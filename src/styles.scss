@@ -1,1 +1,21 @@
 /* You can add global styles to this file, and also import other style files */
+@import "~@angular/material/prebuilt-themes/indigo-pink.css";
+@import "theme";
+
+@import url('https://fonts.googleapis.com/css?family=Raleway:300,400,700,900');
+
+:root {
+  font-size: 62.5%;
+  line-height: 1.6em;
+  --background: rgba(0, 214, 170, .85);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Raleway', sans-serif;
+  font-size: 1.6rem;
+}
