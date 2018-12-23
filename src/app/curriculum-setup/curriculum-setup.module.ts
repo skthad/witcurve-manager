@@ -6,7 +6,7 @@ import {AssignFacultyComponent} from './assign-faculty/assign-faculty.component'
 import {TimeTableComponent} from './time-table/time-table.component';
 import {SubjectCourseComponent} from './subject-course/subject-course.component';
 import {AddClassSectionComponent} from './add-class-section/add-class-section.component';
-import {SectionTimetableComponent} from './add-class-section/section-timetable/section-timetable.component';
+import {SectionTimetableComponent} from './section-timetable/section-timetable.component';
 
 @NgModule({
     imports: [WitcurveManagerSharedModule, RouterModule.forChild([...CURRICULUM_SETUP_ROUTES])],

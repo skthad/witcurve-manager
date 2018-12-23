@@ -23,5 +23,17 @@ export class SectionsSelectComponent implements OnInit {
 
   sectionChange(section) {
         this.sectionChanged.emit(section);
-    }
+  }
+
+  allSectionInput(event) {
+      if (event.target.checked) {
+        for (const section of this.sections) {
+          section.isSelected = true;
+        }
+      } else {
+        for (const section of this.sections) {
+          section.isSelected = false;
+        }
+      }
+  }
 }

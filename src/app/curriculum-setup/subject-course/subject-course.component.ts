@@ -53,19 +53,24 @@ export class SubjectCourseComponent implements OnInit {
             const prevCourseId = this.courses[this.courses.length - 1].courseId;
             this.course.courseId = prevCourseId + 1;
             this.courses.push(this.course);
-            this.course = null;
+            this.setInitialCourse();
+            this.assignAllSections();
         }
     }
 
+    setInitialCourse() {
+      this.course = {
+        masterCourse: '',
+        courseCode: '',
+        displayName: '',
+        subCourse: '',
+        sections: [],
+        courseId: null
+      };
+    }
+
     cancelSectionDetails() {
-        this.course = {
-          masterCourse: '',
-          courseCode: '',
-          displayName: '',
-          subCourse: '',
-          sections: [],
-          courseId: null
-        };
+        this.setInitialCourse();
         this.assignAllSections();
     }
 

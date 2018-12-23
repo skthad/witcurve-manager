@@ -3,6 +3,7 @@ import {TimeTableComponent} from './time-table/time-table.component';
 import {AssignFacultyComponent} from './assign-faculty/assign-faculty.component';
 import {ADD_SUBJECT_COURSE_ROUTES} from './subject-course/subject-course.route';
 import {ADD_CLASS_SECTION_ROUTES} from './add-class-section/add-class-section.route';
+import {ADD_SECTION_TIMETABLE_ROUTES} from './section-timetable/section-timetable.route';
 
 const CHILD_ROUTES: Routes = [
     {
@@ -25,7 +26,8 @@ const CHILD_ROUTES: Routes = [
         }
     },
     ADD_CLASS_SECTION_ROUTES,
-    ADD_SUBJECT_COURSE_ROUTES
+    ADD_SUBJECT_COURSE_ROUTES,
+    ADD_SECTION_TIMETABLE_ROUTES
 ];
 
 export const CURRICULUM_SETUP_ROUTES: Routes = [
