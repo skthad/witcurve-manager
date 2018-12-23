@@ -6,6 +6,9 @@ import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import { AppComponent } from './app.component';
 import {MainComponent} from './main/main.component';
 import {MaterialModule} from './material.module';
+import {WitcurveManagerSharedModule} from './shared';
+import {WitcurveCurriculumSetupModule} from './curriculum-setup/curriculum-setup.module';
+import {WitcurveManagerAcademicsModule} from './academics/academics.module';
 
 @NgModule({
   declarations: [
@@ -17,6 +20,9 @@ import {MaterialModule} from './material.module';
     AppRoutingModule,
     BrowserAnimationsModule,
     MaterialModule,
+    WitcurveManagerSharedModule,
+    WitcurveManagerAcademicsModule,
+    WitcurveCurriculumSetupModule
   ],
   providers: [],
   bootstrap: [AppComponent]

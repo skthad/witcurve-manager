@@ -5,3 +5,6 @@ $accent:  mat-palette($mat-light-blue, 600, 100, 800);
 $warn:    mat-palette($mat-amber, 600);
 $theme: mat-light-theme($primary, $accent, $warn);
 @include angular-material-theme($theme);
+$white:    #fff !default;
+$witcurve-color: #60C0FE;
+$witcurve-black: #171923;
