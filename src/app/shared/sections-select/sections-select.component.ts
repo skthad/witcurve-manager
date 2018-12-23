@@ -1,4 +1,4 @@
-import {Component, EventEmitter, Input, Output} from '@angular/core';
+import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 
 @Component({
     selector: 'app-sections-select',
@@ -7,20 +7,21 @@ import {Component, EventEmitter, Input, Output} from '@angular/core';
         'sections-select.scss'
     ]
 })
-export class SectionsSelectComponent {
+export class SectionsSelectComponent implements OnInit {
     @Input() sections = [{
         name: 'A',
         isSelected: true
     }, {
         name: 'B',
         isSelected: false
-    }, {
-        name: 'C',
-        isSelected: true
     }];
     @Output() sectionChanged = new EventEmitter();
 
-    sectionChange(section) {
+    ngOnInit() {
+      console.log(this.sections);
+    }
+
+  sectionChange(section) {
         this.sectionChanged.emit(section);
     }
 }

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import { courses } from './subject-course-data';
 import { Subscription } from 'rxjs/Subscription';
 
@@ -7,7 +7,7 @@ import { Subscription } from 'rxjs/Subscription';
     templateUrl: './subject-course.component.html',
     styleUrls: ['subject-course.scss']
 })
-export class SubjectCourseComponent {
+export class SubjectCourseComponent implements OnInit {
     courses = courses;
     course = {
         masterCourse: '',
@@ -17,9 +17,28 @@ export class SubjectCourseComponent {
         sections: [],
         courseId: null
     };
+    allSections = [{
+      name: 'A',
+      isSelected: false
+    }, {
+      name: 'B',
+      isSelected: false
+    }, {
+      name: 'C',
+      isSelected: false
+    }];
     showCourseCodeError = false;
 
     constructor() {}
+
+    ngOnInit() {
+      this.assignAllSections();
+    }
+
+    assignAllSections() {
+      this.course.sections = Object.assign([], this.allSections);
+      console.log(this.course);
+    }
 
     saveSectionDetails() {
         this.showCourseCodeError = false;
@@ -39,7 +58,15 @@ export class SubjectCourseComponent {
     }
 
     cancelSectionDetails() {
-        this.course = null;
+        this.course = {
+          masterCourse: '',
+          courseCode: '',
+          displayName: '',
+          subCourse: '',
+          sections: [],
+          courseId: null
+        };
+        this.assignAllSections();
     }
 
     changeInput($event, inputTypeVal) {
