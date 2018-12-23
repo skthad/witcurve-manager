@@ -47,8 +47,23 @@ mat-toolbar {
   margin-top: 0;
 }
 
+.mat-expansion-indicator::after {
+  color: wheat !important;
+}
+
+.solo-link {
+  height: 4.8rem;
+  display: flex !important;
+  align-items: center;
+}
+
 .mat-expansion-panel-header {
   padding: 0;
+  height: 4.8rem !important;
+}
+
+.mat-expansion-panel {
+  box-shadow: none !important;
 }
 
 .nav-list {
