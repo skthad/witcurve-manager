@@ -1,0 +1,62 @@
+<div>
+    <div class="table-wrapper">
+        <table class="table table-striped add-app-section-timetable">
+            <thead>
+            <tr>
+                <th></th>
+                <th id="monday-header">Monday</th>
+                <th>Tuesday</th>
+                <th>Wednesday</th>
+                <th>Thursday</th>
+                <th>Friday</th>
+                <th>Saturday</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr *ngFor="let data of timeTableData; let $i = index;">
+                <td>{{ data.label }}</td>
+                <td *ngFor="let day of getKeysFromObj(data.details); let $dayIndex = index;">
+                    <i *ngIf="$dayIndex < getKeysFromObj(data.details).length - 1" class="fa fa-plus-circle" triggers="click" [autoClose]="'outside'"
+                       [ngbTooltip]=htmlContent placement="top" (click)="sendDetailsForToolTip($i, day)"
+                    ></i>
+                    <i *ngIf="$dayIndex == getKeysFromObj(data.details).length - 1" class="fa fa-plus-circle"
+                       triggers="click" [autoClose]="'outside'"
+                       [ngbTooltip]=htmlContent placement="left" (click)="sendDetailsForToolTip($i, day)"
+                    ></i>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+<ng-template #htmlContent>
+    <div class="course-teacher-div" (click)="clickedOnCourse($event)">
+        <div class="course-details-div">
+            <span class="tooltip-detail-title d-inline-block">COURSE</span>
+            <span class="d-inline-block">
+                <select name="course" id="select-course" [(ngModel)]="activatedPeriod.courseId" style="width: 200px">
+                    <option value="1">c1</option>
+                    <option value="2">c2</option>
+                    <option value="3">c3</option>
+                    <option value="4">c4</option>
+                </select>
+                <!--<i class="fa fa-save" (click)="saveCourse()"></i>-->
+            </span>
+        </div>
+        <div class="teacher-details-div">
+            <span class="tooltip-detail-title d-inline-block">TEACHER</span>
+            <span class="d-inline-block">
+                <select name="faculty" id="select-faculty" [(ngModel)]="activatedPeriod.teacherId" style="width: 200px">
+                    <option value="1">t1</option>
+                    <option value="2">t2</option>
+                    <option value="3">t3</option>
+                    <option value="4">t4</option>
+                </select>
+                <!--<i class="fa fa-save" (click)="saveTeacher()"></i>-->
+            </span>
+        </div>
+        <div class="save-btn-div">
+            <button class="pointer" (click)="saveSectionDetails($event)">SAVE</button>
+        </div>
+    </div>
+</ng-template>
