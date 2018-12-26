@@ -19,13 +19,14 @@
                                     (inputChanged)="changeInput($event, 'subCourse')"></witcurve-input>
                 </div>
                 <div class="edit-section-inputs">
-                    <app-sections-select [sections]="course?.sections" (sectionChanged)="sectionChanged($event)"></app-sections-select>
+                    <app-sections-select [sections]="course?.sections" (sectionChanged)="changeSection($event)"></app-sections-select>
                 </div>
                 <div class="margin-left-10">
                     <em class="error-message" *ngIf="showCourseCodeError">*Course code is unique</em>
                 </div>
                 <div class="margin-top-40 text-center">
-                    <button class="pointer edit-section-save-btn" (click)="saveSectionDetails()">SAVE</button>
+                    <button *ngIf="course.courseId" class="pointer edit-section-save-btn" (click)="saveSectionDetails()">UPDATE</button>
+                    <button *ngIf="!course.courseId" class="pointer edit-section-save-btn" (click)="saveSectionDetails()">ADD</button>
                     <button class="pointer edit-section-cancel-btn" (click)="cancelSectionDetails()">CANCEL</button>
                 </div>
             </div>

@@ -17,12 +17,11 @@ export class SectionsSelectComponent implements OnInit {
     }];
     @Output() sectionChanged = new EventEmitter();
 
-    ngOnInit() {
-      console.log(this.sections);
-    }
+    ngOnInit() {}
 
   sectionChange(section) {
-        this.sectionChanged.emit(section);
+      section.isSelected = !section.isSelected;
+      this.sectionChanged.emit(this.sections);
   }
 
   allSectionInput(event) {

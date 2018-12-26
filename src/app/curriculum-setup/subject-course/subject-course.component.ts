@@ -37,7 +37,6 @@ export class SubjectCourseComponent implements OnInit {
 
     assignAllSections() {
       this.course.sections = Object.assign([], this.allSections);
-      console.log(this.course);
     }
 
     saveSectionDetails() {
@@ -48,14 +47,15 @@ export class SubjectCourseComponent implements OnInit {
         }
         if (this.course.courseId) {
             //          update course course code should be here
+          this.setCourseById(this.course);
         } else {
             //          add course course code should be here
             const prevCourseId = this.courses[this.courses.length - 1].courseId;
             this.course.courseId = prevCourseId + 1;
             this.courses.push(this.course);
-            this.setInitialCourse();
-            this.assignAllSections();
         }
+      this.setInitialCourse();
+      this.assignAllSections();
     }
 
     setInitialCourse() {
@@ -82,7 +82,22 @@ export class SubjectCourseComponent implements OnInit {
         this.course = Object.assign({}, course);
     }
 
-    sectionChanged(section) {
-        console.log(section);
+    changeSection(sections) {
+        this.course.sections = Object.assign([], sections);
+    }
+
+    setCourseById(course) {
+      let index = 0;
+      let updatedCourse = null;
+      for (let i = 0; i < this.courses.length; i++) {
+        if (this.courses[i].courseId === course.courseId) {
+          index = i;
+          updatedCourse = Object.assign({}, course);
+        }
+      }
+      if (updatedCourse) {
+        this.courses[index] = null;
+        this.courses[index] = updatedCourse;
+      }
     }
 }
