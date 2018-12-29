@@ -25,9 +25,9 @@
                     <em class="error-message" *ngIf="showCourseCodeError">*Course code is unique</em>
                 </div>
                 <div class="margin-top-40 text-center">
-                    <button *ngIf="course.courseId" class="pointer edit-section-save-btn" (click)="saveSectionDetails()">UPDATE</button>
-                    <button *ngIf="!course.courseId" class="pointer edit-section-save-btn" (click)="saveSectionDetails()">ADD</button>
-                    <button class="pointer edit-section-cancel-btn" (click)="cancelSectionDetails()">CANCEL</button>
+                    <button *ngIf="course.courseId" class="pointer witcurve-btn" (click)="saveSectionDetails()">UPDATE</button>
+                    <button *ngIf="!course.courseId" class="pointer witcurve-btn" (click)="saveSectionDetails()">ADD</button>
+                    <button class="pointer witcurve-btn" (click)="cancelSectionDetails()">CANCEL</button>
                 </div>
             </div>
         </div>
@@ -59,7 +59,7 @@
                               </td>
                                 <td class="witcurve-blue text-center">
                                     <i class="fa fa-pencil pointer margin-right-10" [title]="'Edit'" aria-hidden="true" (click)="editCourse(course)"></i>
-                                    <i class="fa fa-trash pointer margin-right-10" [title]="'History'" aria-hidden="true"></i>
+                                    <i class="fa fa-trash pointer margin-right-10" [title]="'History'" aria-hidden="true" (click)="deleteCourse(course)"></i>
                                 </td>
                             </tr>
                         </tbody>
@@ -69,3 +69,5 @@
         </div>
     </div>
 </div>
+
+<app-confirm-delete></app-confirm-delete>

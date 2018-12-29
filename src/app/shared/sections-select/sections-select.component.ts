@@ -1,4 +1,4 @@
-import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
+import {Component, EventEmitter, Input, OnChanges, OnInit, Output} from '@angular/core';
 
 @Component({
     selector: 'app-sections-select',
@@ -7,7 +7,7 @@ import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
         'sections-select.scss'
     ]
 })
-export class SectionsSelectComponent implements OnInit {
+export class SectionsSelectComponent implements OnInit, OnChanges {
     @Input() sections = [{
         name: 'A',
         isSelected: true
@@ -15,24 +15,55 @@ export class SectionsSelectComponent implements OnInit {
         name: 'B',
         isSelected: false
     }];
+    allSectionsSelected = false;
     @Output() sectionChanged = new EventEmitter();
 
     ngOnInit() {}
 
-  sectionChange(section) {
-      section.isSelected = !section.isSelected;
-      this.sectionChanged.emit(this.sections);
-  }
-
-  allSectionInput(event) {
-      if (event.target.checked) {
-        for (const section of this.sections) {
-          section.isSelected = true;
-        }
-      } else {
-        for (const section of this.sections) {
-          section.isSelected = false;
+    ngOnChanges(changes?: any) {
+      if (changes.sections && changes.sections.currentValue) {
+        if (this.checkForAnyUnSelectedSections(changes.sections.currentValue)) {
+          this.allSectionsSelected = false;
+        } else if (this.checkForAllSelectedSections(changes.sections.currentValue)) {
+          this.allSectionsSelected = true;
         }
       }
-  }
+    }
+
+    checkForAnyUnSelectedSections(sections) {
+      for (const section of sections) {
+        if (!section.isSelected) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    checkForAllSelectedSections(sections) {
+      for (const section of sections) {
+        if (!section.isSelected) {
+          return false;
+        }
+      }
+      return true;
+    }
+
+    sectionChange(section) {
+        section.isSelected = !section.isSelected;
+        this.sectionChanged.emit(this.sections);
+    }
+
+    allSectionInput(event) {
+        if (event.target.checked) {
+          this.allSectionsSelected = true;
+          for (const section of this.sections) {
+            section.isSelected = true;
+          }
+        } else {
+          this.allSectionsSelected = false;
+          for (const section of this.sections) {
+            section.isSelected = false;
+          }
+        }
+    }
 }

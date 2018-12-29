@@ -1,13 +1,15 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, OnDestroy, OnInit} from '@angular/core';
 import { courses } from './subject-course-data';
 import { Subscription } from 'rxjs/Subscription';
+import {ConfirmDeleteService} from '../../shared/confirm-delete/confirm-delete.service';
+import {ToastrService} from 'ngx-toastr';
 
 @Component({
     selector: 'app-add-subject-course',
     templateUrl: './subject-course.component.html',
     styleUrls: ['subject-course.scss']
 })
-export class SubjectCourseComponent implements OnInit {
+export class SubjectCourseComponent implements OnInit, OnDestroy {
     courses = courses;
     course = {
         masterCourse: '',
@@ -28,15 +30,22 @@ export class SubjectCourseComponent implements OnInit {
       isSelected: false
     }];
     showCourseCodeError = false;
+    subscriptionList: Subscription[] = [];
 
-    constructor() {}
+    constructor(private sharedService: ConfirmDeleteService,
+                private toastr: ToastrService) {}
 
     ngOnInit() {
       this.assignAllSections();
+      this.subscriptionList.push(
+        this.sharedService.confirmDelete.subscribe((course) => {
+          this.removeCourse(course);
+        }),
+      );
     }
 
     assignAllSections() {
-      this.course.sections = Object.assign([], this.allSections);
+      this.course.sections = JSON.parse(JSON.stringify(this.allSections));
     }
 
     saveSectionDetails() {
@@ -47,12 +56,14 @@ export class SubjectCourseComponent implements OnInit {
         }
         if (this.course.courseId) {
             //          update course course code should be here
-          this.setCourseById(this.course);
+          this.updateCourseById(this.course);
+          this.toastr.success('Course Updated', 'Success', { closeButton: true });
         } else {
             //          add course course code should be here
             const prevCourseId = this.courses[this.courses.length - 1].courseId;
             this.course.courseId = prevCourseId + 1;
             this.courses.push(this.course);
+            this.toastr.success('Course Added', 'Success', { closeButton: true });
         }
       this.setInitialCourse();
       this.assignAllSections();
@@ -82,22 +93,50 @@ export class SubjectCourseComponent implements OnInit {
         this.course = Object.assign({}, course);
     }
 
-    changeSection(sections) {
-        this.course.sections = Object.assign([], sections);
+    deleteCourse(course) {
+        this.sharedService.delete.emit({data: course, deleteMessage: 'course'});
     }
 
-    setCourseById(course) {
-      let index = 0;
-      let updatedCourse = null;
+    changeSection(sections) {
+      if (sections) {
+        this.course.sections = JSON.parse(JSON.stringify(sections));
+      }
+    }
+
+    getIndexBasedOnCourseId(courseId) {
+      let index = null;
       for (let i = 0; i < this.courses.length; i++) {
-        if (this.courses[i].courseId === course.courseId) {
+        if (this.courses[i].courseId === courseId) {
           index = i;
-          updatedCourse = Object.assign({}, course);
+          break;
         }
       }
-      if (updatedCourse) {
+
+      return index;
+    }
+
+    updateCourseById(course) {
+      const index = this.getIndexBasedOnCourseId(course.courseId);
+      if (index != null) {
         this.courses[index] = null;
-        this.courses[index] = updatedCourse;
+        this.courses[index] = Object.assign({}, course);
       }
+    }
+
+    removeCourse(course) {
+      if (course) {
+        const index = this.getIndexBasedOnCourseId(course.courseId);
+        if (index != null) {
+          this.courses.splice(index, 1);
+          this.toastr.success('Course Deleted', 'Success', { closeButton: true });
+        } else {
+          this.toastr.error('Course Not Available', 'Success', { closeButton: true });
+        }
+      }
+    }
+
+    ngOnDestroy() {
+      this.subscriptionList.forEach((s) => s.unsubscribe());
+      this.subscriptionList = [];
     }
 }
