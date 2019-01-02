@@ -1,7 +1,8 @@
+<p>Setup TimeTable</p>
 <br><br><br><br><br><br>
 <div>
     <div class="table-wrapper">
-        <table class="table table-striped add-app-section-timetable">
+        <table class="table table-striped table-bordered add-app-section-timetable">
             <thead>
             <tr>
                 <th></th>
@@ -16,15 +17,20 @@
             <tbody>
             <tr *ngFor="let data of timeTableData; let $i = index;">
                 <td>{{ data.label }}</td>
-                <td *ngFor="let day of getKeysFromObj(data.details); let $dayIndex = index;">
-                    <i *ngIf="$dayIndex < getKeysFromObj(data.details).length - 1" class="fa fa-plus-circle" triggers="click" [autoClose]="'outside'"
-                       [ngbTooltip]=htmlContent placement="top" (click)="sendDetailsForToolTip($i, day)"
-                    ></i>
-                    <i *ngIf="$dayIndex == getKeysFromObj(data.details).length - 1" class="fa fa-plus-circle"
-                       triggers="click" [autoClose]="'outside'"
-                       [ngbTooltip]=htmlContent placement="left" (click)="sendDetailsForToolTip($i, day)"
-                    ></i>
+              <ng-container *ngFor="let day of getKeysFromObj(data.details); let $dayIndex = index;">
+                <td *ngIf="!isCourseAndTeacherAvailable($i, day)">
+                  <i *ngIf="$dayIndex < getKeysFromObj(data.details).length - 1" class="fa fa-plus-circle" triggers="click" [autoClose]="'outside'"
+                     [ngbTooltip]=htmlContent placement="top" (click)="sendDetailsForToolTip($i, day)"
+                  ></i>
+                  <i *ngIf="$dayIndex == getKeysFromObj(data.details).length - 1" class="fa fa-plus-circle"
+                     triggers="click" [autoClose]="'outside'"
+                     [ngbTooltip]=htmlContent placement="top" (click)="sendDetailsForToolTip($i, day)"
+                  ></i>
                 </td>
+                <td *ngIf="isCourseAndTeacherAvailable($i, day)" class="course-teacher-td">
+                    {{ getCourseName($i, day) }} | {{ getTeacherName($i, day) }}
+                </td>
+              </ng-container>
             </tr>
             </tbody>
         </table>
