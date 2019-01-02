@@ -1,19 +1,27 @@
-.add-app-section-timetable {
-  thead {
-    th {
-      text-align: center;
-    }
-  }
-  tbody {
-    td {
-      text-align: center;
+table.table {
+  margin-bottom: 0;
+}
 
-      .fa {
-        font-size: 29px;
-        cursor: pointer;
-      }
+thead {
+  th {
+    text-align: center;
+  }
+}
+
+tbody {
+  td {
+    text-align: center;
+
+    .fa {
+      font-size: 29px;
+      cursor: pointer;
     }
   }
+}
+
+.table-wrapper {
+  width: 85%;
+  margin: auto;
 }
 
 .course-teacher-div {
@@ -43,4 +51,8 @@
     font-size: 14px !important;
     margin-left: 30px;
   }
+}
+
+.course-teacher-td {
+  background-color: #1F8060;
 }

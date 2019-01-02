@@ -34,9 +34,8 @@ export const timeTableData = [
                 'courseEdit': true,
                 'teacherEdit': true
             }, 'saturday': {
-                'courseId': 1,
+                'courseId': null,
                 'teacherId': 1,
-                'courseName': 'c1',
                 'teacherName': 't1',
                 'courseEdit': false,
                 'teacherEdit': false
