@@ -7,6 +7,7 @@ import {SectionsSelectComponent} from './sections-select/sections-select.compone
 import {ConfirmDeleteComponent} from './confirm-delete/confirm-delete.component';
 import {ConfirmDeleteService} from './confirm-delete/confirm-delete.service';
 import {ToastrModule} from 'ngx-toastr';
+import {NgxMaterialTimepickerModule} from 'ngx-material-timepicker';
 
 @NgModule({
     imports: [

@@ -112,7 +112,7 @@
 }
 
 .witcurve-field {
-  border: 2px solid #000000;
+  border: 1px solid #000000;
   border-radius: 10px;
   display: flex;
   label {
@@ -127,6 +127,22 @@
     border-top-left-radius: 10px;
     border-bottom-left-radius: 10px;
   }
+
+  .mat-select-value {
+    line-height: 31px;
+  }
+
+  .mat-select-placeholder {
+    font-size: 1.2rem;
+  }
+
+  .mat-select-value-text {
+    font-size: 1.2rem;
+  }
+}
+
+.flex-3 {
+  display: flex;
 }
 
 .border-radius-5 {

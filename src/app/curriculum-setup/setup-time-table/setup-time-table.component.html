@@ -10,5 +10,66 @@
         </mat-select>
     </div>
 
+    <div class="margin-top-20">
+      <label>Select Time:&nbsp;</label>
+      <input [ngxTimepicker]="picker">
+      <ngx-material-timepicker #picker></ngx-material-timepicker>
+    </div>
+
+    <div class="contain margin-top-20">
+      <div>Define Teaching Periods:</div>
+
+      <div class="margin-top-5 flex-3">
+        <div class="margin-right-25">
+          <mat-form-field>
+            <input min="0" max="10" matInput type="number" placeholder="No. of Periods" value="">
+          </mat-form-field>
+        </div>
+
+        <div class="margin-right-25">
+          <mat-form-field>
+            <input min="0" max="75" matInput type="number" placeholder="Duration(mins)" value="">
+          </mat-form-field>
+        </div>
+    </div>
+
+    <div class="contain margin-top-20" *ngFor="let i of Arr(breaksCount).fill(1)">
+      <div>Define Breaks:</div>
+
+      <div class="margin-top-5 flex-3">
+        <div class="margin-right-25">
+          <mat-form-field>
+            <mat-select placeholder="Start After">
+              <mat-option value="1">
+                P1
+              </mat-option>
+              <mat-option value="1">
+                P2
+              </mat-option>
+              <mat-option value="1">
+                P3
+              </mat-option>
+              <mat-option value="1">
+                P4
+              </mat-option>
+              <mat-option value="1">
+                P5
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <div class="margin-right-25">
+          <mat-form-field>
+            <input min="0" max="75" matInput type="number" placeholder="Duration(mins)" value="">
+          </mat-form-field>
+        </div>
+      </div>
+    </div>
+
+    <button (click)="addBreak()" class="margin-right-25">Add Break</button>
+
+    <button>Show Preview</button>
+
   </div>
 </div>
