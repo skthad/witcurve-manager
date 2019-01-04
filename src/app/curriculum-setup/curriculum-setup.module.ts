@@ -9,11 +9,13 @@ import {AddClassSectionComponent} from './add-class-section/add-class-section.co
 import {SectionTimetableComponent} from './section-timetable/section-timetable.component';
 import {SetupTimeTableComponent} from './setup-time-table/setup-time-table.component';
 import {MaterialModule} from '../material.module';
+import {NgxMaterialTimepickerModule} from 'ngx-material-timepicker';
 
 @NgModule({
     imports: [
       WitcurveManagerSharedModule,
       RouterModule.forChild([...CURRICULUM_SETUP_ROUTES]),
+      NgxMaterialTimepickerModule.forRoot(),
       MaterialModule,
     ],
     declarations: [

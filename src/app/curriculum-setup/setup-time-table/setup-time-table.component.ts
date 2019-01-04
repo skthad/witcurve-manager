@@ -9,10 +9,16 @@ export class SetupTimeTableComponent implements OnInit {
   sectionList = [
     '1A', '1B', '2A', '2B', '2C'
   ];
+  Arr = Array;
+  breaksCount = 1;
 
   sections = [];
 
   constructor() {}
 
   ngOnInit() {}
+
+  addBreak() {
+    this.breaksCount++;
+  }
 }
