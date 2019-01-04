@@ -4,22 +4,29 @@ import {WitcurveInputComponent} from './witcurve-input/witcurve-input.component'
 import {WitcurveManagerSharedLibsModule} from './shared-libs.module';
 import {WitcurveManagerSharedCommonModule} from './shared-common.module';
 import {SectionsSelectComponent} from './sections-select/sections-select.component';
+import {ConfirmDeleteComponent} from './confirm-delete/confirm-delete.component';
+import {ConfirmDeleteService} from './confirm-delete/confirm-delete.service';
+import {ToastrModule} from 'ngx-toastr';
 
 @NgModule({
     imports: [
       WitcurveManagerSharedLibsModule,
       WitcurveManagerSharedCommonModule,
+      ToastrModule.forRoot(),
     ],
     declarations: [
         WitcurveInputComponent,
-        SectionsSelectComponent
+        SectionsSelectComponent,
+        ConfirmDeleteComponent
     ],
     providers: [
+      ConfirmDeleteService
     ],
     exports: [
         WitcurveManagerSharedCommonModule,
         WitcurveInputComponent,
-        SectionsSelectComponent
+        SectionsSelectComponent,
+        ConfirmDeleteComponent
     ],
     schemas: [CUSTOM_ELEMENTS_SCHEMA]
 
