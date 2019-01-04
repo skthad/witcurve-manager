@@ -8,9 +8,14 @@ import {SubjectCourseComponent} from './subject-course/subject-course.component'
 import {AddClassSectionComponent} from './add-class-section/add-class-section.component';
 import {SectionTimetableComponent} from './section-timetable/section-timetable.component';
 import {SetupTimeTableComponent} from './setup-time-table/setup-time-table.component';
+import {MaterialModule} from '../material.module';
 
 @NgModule({
-    imports: [WitcurveManagerSharedModule, RouterModule.forChild([...CURRICULUM_SETUP_ROUTES])],
+    imports: [
+      WitcurveManagerSharedModule,
+      RouterModule.forChild([...CURRICULUM_SETUP_ROUTES]),
+      MaterialModule,
+    ],
     declarations: [
       AddClassSectionComponent,
       TimeTableComponent,

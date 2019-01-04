@@ -1,1 +1,14 @@
-Setup TT
+<div>
+  <div>Setup TT</div>
+
+  <div class="setup-tt-form">
+    <div class="witcurve-field">
+        <label>Select Sections</label>
+
+        <mat-select name="sections" placeholder="Sections" multiple [(ngModel)]="sections">
+          <mat-option *ngFor="let section of sectionList" [value]="sections">{{section}}</mat-option>
+        </mat-select>
+    </div>
+
+  </div>
+</div>

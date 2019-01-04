@@ -6,6 +6,12 @@ import {Component, OnInit} from '@angular/core';
   styleUrls: ['./setup-time-table.component.scss']
 })
 export class SetupTimeTableComponent implements OnInit {
+  sectionList = [
+    '1A', '1B', '2A', '2B', '2C'
+  ];
+
+  sections = [];
+
   constructor() {}
 
   ngOnInit() {}
