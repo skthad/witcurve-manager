@@ -1,5 +1,7 @@
 @import '../../theme';
-
+.mat-elevation-z10 {
+  box-shadow: none;
+}
 .sidenav-container {
     position: absolute;
     top: 0;

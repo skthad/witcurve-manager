@@ -47,12 +47,14 @@ export class SectionTimetableComponent implements OnInit {
         }
     }
 
+    // @TODO currently sending id, change it to name
     getTeacherName(timeTableDataIndex, day) {
-        return this.timeTableData[timeTableDataIndex].details[day].teacherName;
+        return this.timeTableData[timeTableDataIndex].details[day].teacherId;
     }
 
+    // @TODO currently sending id, change it to name
     getCourseName(timeTableDataIndex, day) {
-        return this.timeTableData[timeTableDataIndex].details[day].courseName;
+        return this.timeTableData[timeTableDataIndex].details[day].courseId;
     }
 
     getKeysFromObj(obj) {
