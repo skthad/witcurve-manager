@@ -1,0 +1,18 @@
+table.prev {
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin-top: 20px;
+  td {
+    padding: 10px;
+    border: 1px solid #000000;
+    text-align: center;
+  }
+  .period {
+    padding: 10px;
+    background-color: greenyellow;
+  }
+  .break {
+    padding: 10px;
+    background-color: red;
+  }
+}
