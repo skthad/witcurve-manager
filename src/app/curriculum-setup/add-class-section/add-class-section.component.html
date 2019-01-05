@@ -1,5 +1,67 @@
-<div>Add C/S</div>
-
-<br>
-<br>
-<br>
+<div class="classes-list d-inline-block">
+  <div class="table-wrapper">
+    <table class="table table-striped">
+      <thead>
+      <tr>
+        <th>CLASS</th>
+        <th>SECTIONS</th>
+        <th>ACTIONS</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr *ngFor="let class of classes;">
+        <td>{{ class.name }}</td>
+        <td>
+        <span *ngFor="let section of class.sections;let $i = index">
+          {{ section.name }}{{($i < class.sections.length - 1) ? ',' : ''}}&nbsp;
+        </span>
+        </td>
+        <td>
+          <i class="fa fa-pencil pointer" (click)="setActiveClass(class)"></i>
+          &nbsp;&nbsp;
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<div class="edit-class-section-div d-inline-block" *ngIf="activeClass">
+  <div class="table-wrapper">
+    <table class="table table-striped">
+      <thead>
+      <tr>
+        <th colspan="2">{{activeClass.name}}</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr *ngFor="let section of activeClass.sections; let $i = index;">
+        <td *ngIf="!section.edit && !section.add">{{ section.name }}</td>
+        <td *ngIf="section.edit || section.add">
+          <input id="name" type="text" [(ngModel)]="section.name" />
+        </td>
+        <td *ngIf="!section.edit && !section.add" class="text-center">
+          <i class="fa fa-pencil pointer" (click)="editSection(section)"></i>
+          &nbsp;&nbsp;
+          <i class="fa fa-trash pointer" (click)="deleteSection(section)"></i>
+        </td>
+        <td *ngIf="section.edit" class="text-center">
+          <i class="fa fa-save pointer" (click)="updateSection(section, $i)"></i>
+          &nbsp;
+        </td>
+        <td *ngIf="section.add" class="text-center">
+          <i class="fa fa-save pointer" (click)="saveNewSection(section, $i)"></i>
+          &nbsp;
+        </td>
+      </tr>
+      <tr>
+        <td colspan="2">
+          <button type="button pointer" class="font-13" (click)="addNewSection()">
+            <i class="fa fa-plus"></i>&nbsp;Add New
+          </button>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<app-confirm-delete></app-confirm-delete>

@@ -32,13 +32,14 @@ export class SubjectCourseComponent implements OnInit, OnDestroy {
     showCourseCodeError = false;
     subscriptionList: Subscription[] = [];
 
-    constructor(private sharedService: ConfirmDeleteService,
+    /*** confirmDeleteService is to show the popup for confirm delete***/
+    constructor(private confirmDeleteService: ConfirmDeleteService,
                 private toastr: ToastrService) {}
 
     ngOnInit() {
       this.assignAllSections();
       this.subscriptionList.push(
-        this.sharedService.confirmDelete.subscribe((course) => {
+        this.confirmDeleteService.confirmDelete.subscribe((course) => {
           this.removeCourse(course);
         }),
       );
@@ -94,7 +95,8 @@ export class SubjectCourseComponent implements OnInit, OnDestroy {
     }
 
     deleteCourse(course) {
-        this.sharedService.delete.emit({data: course, deleteMessage: 'course'});
+      /*** send the object that you want to get in return after confirming delete in confirmDeleteService here as data***/
+      this.confirmDeleteService.delete.emit({data: course, deleteMessage: 'course'});
     }
 
     changeSection(sections) {
