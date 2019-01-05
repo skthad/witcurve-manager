@@ -40,9 +40,9 @@
 <ng-template #htmlContent>
     <div class="course-teacher-div" (click)="clickedOnCourse($event)">
         <div class="course-details-div">
-            <span class="tooltip-detail-title d-inline-block">COURSE</span>
+            <span class="tooltip-detail-title d-inline-block font-weight-bold font-12">COURSE</span>
             <span class="d-inline-block">
-                <select name="course" id="select-course" [(ngModel)]="activatedPeriod.courseId" style="width: 200px">
+                <select name="course" id="select-course" class="font-11" [(ngModel)]="activatedPeriod.courseId" style="width: 200px">
                     <option value="1">c1</option>
                     <option value="2">c2</option>
                     <option value="3">c3</option>
@@ -52,9 +52,9 @@
             </span>
         </div>
         <div class="teacher-details-div">
-            <span class="tooltip-detail-title d-inline-block">TEACHER</span>
+            <span class="tooltip-detail-title d-inline-block font-weight-bold font-12">TEACHER</span>
             <span class="d-inline-block">
-                <select name="faculty" id="select-faculty" [(ngModel)]="activatedPeriod.teacherId" style="width: 200px">
+                <select name="faculty" id="select-faculty" class="font-11" [(ngModel)]="activatedPeriod.teacherId" style="width: 200px">
                     <option value="1">t1</option>
                     <option value="2">t2</option>
                     <option value="3">t3</option>
@@ -64,7 +64,7 @@
             </span>
         </div>
         <div class="save-btn-div">
-            <button class="witcurve-btn" (click)="saveSectionDetails($event)">SAVE</button>
+            <button class="witcurve-btn font-11" (click)="saveSectionDetails($event)">SAVE</button>
         </div>
     </div>
 </ng-template>
