@@ -7,10 +7,25 @@ import {TimeTableComponent} from './time-table/time-table.component';
 import {SubjectCourseComponent} from './subject-course/subject-course.component';
 import {AddClassSectionComponent} from './add-class-section/add-class-section.component';
 import {SectionTimetableComponent} from './section-timetable/section-timetable.component';
+import {SetupTimeTableComponent} from './setup-time-table/setup-time-table.component';
+import {MaterialModule} from '../material.module';
+import {NgxMaterialTimepickerModule} from 'ngx-material-timepicker';
 
 @NgModule({
-    imports: [WitcurveManagerSharedModule, RouterModule.forChild([...CURRICULUM_SETUP_ROUTES])],
-    declarations: [AddClassSectionComponent, TimeTableComponent, AssignFacultyComponent, SectionTimetableComponent, SubjectCourseComponent],
+    imports: [
+      WitcurveManagerSharedModule,
+      RouterModule.forChild([...CURRICULUM_SETUP_ROUTES]),
+      NgxMaterialTimepickerModule.forRoot(),
+      MaterialModule,
+    ],
+    declarations: [
+      AddClassSectionComponent,
+      TimeTableComponent,
+      AssignFacultyComponent,
+      SectionTimetableComponent,
+      SubjectCourseComponent,
+      SetupTimeTableComponent
+    ],
     providers: [],
     schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })

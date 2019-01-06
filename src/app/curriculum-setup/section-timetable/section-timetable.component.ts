@@ -38,6 +38,25 @@ export class SectionTimetableComponent implements OnInit {
         this.activatedPeriodCopy = Object.assign({}, this.activatedPeriod);
     }
 
+    isCourseAndTeacherAvailable(timeTableDataIndex, day) {
+      const details = this.timeTableData[timeTableDataIndex].details[day];
+        if (details.courseId && details.teacherId) {
+          return true;
+        } else {
+          return false;
+        }
+    }
+
+    // @TODO currently sending id, change it to name
+    getTeacherName(timeTableDataIndex, day) {
+        return this.timeTableData[timeTableDataIndex].details[day].teacherId;
+    }
+
+    // @TODO currently sending id, change it to name
+    getCourseName(timeTableDataIndex, day) {
+        return this.timeTableData[timeTableDataIndex].details[day].courseId;
+    }
+
     getKeysFromObj(obj) {
         return Object.keys(obj);
     }

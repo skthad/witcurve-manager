@@ -54,8 +54,11 @@
                 <a class="side-nav-details" [routerLink]="['/curriculum_setup/add_class_section']" routerLinkActive="active">
                   &nbsp;Add Class/Section
                 </a>
-                <a class="side-nav-details" [routerLink]="['/curriculum_setup/section_timetable']" routerLinkActive="active">
+                <a class="side-nav-details" [routerLink]="['/curriculum_setup/setup_time_table']" routerLinkActive="active">
                   &nbsp;Setup Timetable
+                </a>
+                <a class="side-nav-details" [routerLink]="['/curriculum_setup/section_timetable']" routerLinkActive="active">
+                  &nbsp;Map Timetable
                 </a>
                 <a class="side-nav-details" [routerLink]="['/curriculum_setup/assign_faculty']" routerLinkActive="active">
                   &nbsp;Assign Faculty
@@ -72,7 +75,7 @@
 
   </mat-sidenav>
 
-  <mat-sidenav-content style="margin-top:64px;">
+  <mat-sidenav-content style="margin-top:64px; padding: 0 20px;">
     <div style="margin: 10px;">
       <router-outlet></router-outlet>
     </div>
