@@ -80,13 +80,13 @@ export class SetupTimeTableComponent implements OnInit {
     const hr = parseInt(lastPer.split(':')[0], 10);
     const min = parseInt(lastPer.split(':')[1], 10);
     console.log(lastPer, hr, min);
-    let totalMin, hrCurr, minCurr, x, y;
+    let totalMin: number, hrCurr: number, minCurr: number, x: number, y: number;
 
     for (const br in this.breaks) {
       if (this.breaks[br].startAfter === count - 2) {
         totalMin = min + this.breaks[br].duration;
-        x = parseInt(totalMin / 60, 10);
-        y = parseInt(totalMin % 60, 10);
+        x = Math.floor(totalMin / 60);
+        y = (totalMin % 60);
         hrCurr = hr + x;
         minCurr = y;
         return {
@@ -97,8 +97,8 @@ export class SetupTimeTableComponent implements OnInit {
     }
 
     totalMin = min + this.durationPeriod;
-    x = parseInt(totalMin / 60, 10);
-    y = parseInt(totalMin % 60, 10);
+    x = Math.floor(totalMin / 60);
+    y = (totalMin % 60);
     hrCurr = hr + x;
     minCurr = y;
 
