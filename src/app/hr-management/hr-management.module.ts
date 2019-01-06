@@ -1,0 +1,25 @@
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { StaffDirectoryComponent } from './staff-directory/staff-directory.component';
+import { StaffAttendanceComponent } from './staff-attendance/staff-attendance.component';
+import { LeaveManagementComponent } from './leave-management/leave-management.component';
+import { SubAllocationComponent } from './sub-allocation/sub-allocation.component';
+import { StaffPayrollComponent } from './staff-payroll/staff-payroll.component';
+import {WitcurveManagerSharedModule} from '../shared';
+import {RouterModule} from '@angular/router';
+import {HR_MANAGEMENT} from './hr-management.route';
+
+@NgModule({
+  declarations: [
+    StaffDirectoryComponent,
+    StaffAttendanceComponent,
+    LeaveManagementComponent,
+    SubAllocationComponent,
+    StaffPayrollComponent
+  ],
+  imports: [
+    WitcurveManagerSharedModule,
+    RouterModule.forChild([...HR_MANAGEMENT]),
+  ]
+})
+export class WitcurveHrManagementModule { }
