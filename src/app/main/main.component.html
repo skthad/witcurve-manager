@@ -30,6 +30,34 @@
                 <mat-expansion-panel-header>
                   <mat-panel-title>
                     <div>
+                      <i class="fa fa-users witcurve-blue" aria-hidden="true"></i>
+                      <span class="expanded-nav-titles witcurve-blue">HR Management</span></div>
+                  </mat-panel-title>
+                </mat-expansion-panel-header>
+                <a class="side-nav-details" [routerLink]="['/hr_management/staff_directory']" routerLinkActive="active">
+                  &nbsp;Staff Directory
+                </a>
+                <a class="side-nav-details" [routerLink]="['/hr_management/staff_attendance']" routerLinkActive="active">
+                  &nbsp;Staff Attendance
+                </a>
+                <a class="side-nav-details" [routerLink]="['/hr_management/leave_management']" routerLinkActive="active">
+                  &nbsp;Leave Management
+                </a>
+                <a class="side-nav-details" [routerLink]="['/hr_management/sub_allocation']" routerLinkActive="active">
+                  &nbsp;Substitute Allocation
+                </a>
+                <a class="side-nav-details" [routerLink]="['/hr_management/staff_payroll']" routerLinkActive="active">
+                  &nbsp;Payroll
+                </a>
+              </mat-expansion-panel>
+            </mat-accordion>
+          </li>
+          <li>
+            <mat-accordion>
+              <mat-expansion-panel [expanded]="true">
+                <mat-expansion-panel-header>
+                  <mat-panel-title>
+                    <div>
                       <i class="fa fa-graduation-cap witcurve-blue" aria-hidden="true"></i>
                       <span class="expanded-nav-titles witcurve-blue">Academics</span></div>
                   </mat-panel-title>

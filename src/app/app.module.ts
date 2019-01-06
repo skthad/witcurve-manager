@@ -9,6 +9,7 @@ import {MaterialModule} from './material.module';
 import {WitcurveManagerSharedModule} from './shared';
 import {WitcurveCurriculumSetupModule} from './curriculum-setup/curriculum-setup.module';
 import {WitcurveManagerAcademicsModule} from './academics/academics.module';
+import {WitcurveHrManagementModule} from './hr-management/hr-management.module';
 
 @NgModule({
   declarations: [
@@ -22,7 +23,8 @@ import {WitcurveManagerAcademicsModule} from './academics/academics.module';
     MaterialModule,
     WitcurveManagerSharedModule,
     WitcurveManagerAcademicsModule,
-    WitcurveCurriculumSetupModule
+    WitcurveCurriculumSetupModule,
+    WitcurveHrManagementModule
   ],
   providers: [],
   bootstrap: [AppComponent]
