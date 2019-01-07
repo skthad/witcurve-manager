@@ -56,7 +56,14 @@ mat-toolbar {
 .solo-link {
   height: 4.8rem;
   display: flex !important;
+  justify-content: start;
   align-items: center;
+  a {
+    padding: 0 !important;
+  }
+  a:hover {
+    background-color: transparent !important;
+  }
 }
 
 .mat-expansion-panel-header {
