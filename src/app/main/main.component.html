@@ -97,6 +97,29 @@
               </mat-expansion-panel>
             </mat-accordion>
           </li>
+          <li>
+            <mat-accordion>
+              <mat-expansion-panel [expanded]="true">
+                <mat-expansion-panel-header>
+                  <mat-panel-title>
+                    <div>
+                      <i class="fa fa-eye witcurve-blue" aria-hidden="true"></i>
+                      <span class="expanded-nav-titles witcurve-blue">Interaction</span>
+                    </div>
+                  </mat-panel-title>
+                </mat-expansion-panel-header>
+                <a class="side-nav-details" [routerLink]="['/interaction/school_app']" routerLinkActive="active">
+                  &nbsp;School App
+                </a>
+                <a class="side-nav-details">
+                  &nbsp;Email
+                </a>
+                <a class="side-nav-details">
+                  &nbsp;SMS
+                </a>
+              </mat-expansion-panel>
+            </mat-accordion>
+          </li>
         </ul>
 
       </div>
