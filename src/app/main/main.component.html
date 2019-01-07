@@ -20,9 +20,12 @@
       <div class="expanded-side-nav">
         <ul class="nav-list">
           <li>
-            <div class="solo-link" (click)="navigateTo('home')" routerLink="home" routerLinkActive="active">
-              <i class="fa fa-home witcurve-blue" aria-hidden="true"></i>
-              <span class="expanded-nav-titles witcurve-blue">Home</span></div>
+            <div class="solo-link" >
+              <a [routerLink]="['/']">
+                <i class="fa fa-home witcurve-blue" aria-hidden="true"></i>
+                <span class="expanded-nav-titles witcurve-blue">Home</span>
+              </a>
+            </div>
           </li>
           <li>
             <mat-accordion>
