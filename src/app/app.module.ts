@@ -10,6 +10,7 @@ import {WitcurveManagerSharedModule} from './shared';
 import {WitcurveCurriculumSetupModule} from './curriculum-setup/curriculum-setup.module';
 import {WitcurveManagerAcademicsModule} from './academics/academics.module';
 import {WitcurveHrManagementModule} from './hr-management/hr-management.module';
+import {WitcurveManagerInteractionModule} from './interaction/interaction.module';
 
 @NgModule({
   declarations: [
@@ -24,7 +25,8 @@ import {WitcurveHrManagementModule} from './hr-management/hr-management.module';
     WitcurveManagerSharedModule,
     WitcurveManagerAcademicsModule,
     WitcurveCurriculumSetupModule,
-    WitcurveHrManagementModule
+    WitcurveHrManagementModule,
+    WitcurveManagerInteractionModule
   ],
   providers: [],
   bootstrap: [AppComponent]
