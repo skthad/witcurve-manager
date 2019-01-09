@@ -8,6 +8,7 @@ import { StaffPayrollComponent } from './staff-payroll/staff-payroll.component';
 import {WitcurveManagerSharedModule} from '../shared';
 import {RouterModule} from '@angular/router';
 import {HR_MANAGEMENT} from './hr-management.route';
+import {MaterialModule} from '../material.module'
 
 @NgModule({
   declarations: [
@@ -19,6 +20,7 @@ import {HR_MANAGEMENT} from './hr-management.route';
   ],
   imports: [
     WitcurveManagerSharedModule,
+    MaterialModule,
     RouterModule.forChild([...HR_MANAGEMENT]),
   ]
 })
