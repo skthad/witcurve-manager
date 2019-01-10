@@ -2,8 +2,6 @@
 @import "~@angular/material/prebuilt-themes/indigo-pink.css";
 @import "theme";
 
-@import url('https://fonts.googleapis.com/css?family=Raleway:300,400,700,900');
-
 :root {
   font-size: 62.5%;
   line-height: 1.6em;
@@ -14,9 +12,13 @@
   box-sizing: border-box;
 }
 
+*:not(.fa, .mat-icon) {
+  font-family: 'Lato', sans-serif !important;
+}
+
 body {
   margin: 0;
-  font-family: 'Raleway', sans-serif;
+  font-family: 'Lato', sans-serif !important;
   font-size: 1.6rem !important;
 }
 
