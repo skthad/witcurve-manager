@@ -1,0 +1,43 @@
+// Dialog Start
+
+.mat-dialog-container {
+  padding: 0 !important;
+}
+.heading {
+  font-size: 1.3rem;
+  font-weight: bolder;
+  padding: 5px 10px;
+  background-color: #eeeeee;
+}
+.selected, .classes {
+  border-bottom: 1px solid #eeeeee;
+}
+.selected, .classes, .sections {
+  text-align: center;
+  padding: 1rem;
+}
+.unit-class, .unit-section {
+  font-size: 10px;
+  display: inline-block;
+  text-align: center;
+  padding: 5px 0;
+  border: 1px solid #999999;
+  margin-right: 10px;
+  margin-bottom: 5px;
+  border-radius: 5px;
+}
+
+.unit-class {
+  width: 3.5rem;
+}
+
+.abd {
+  background-color: #0ebeff;
+}
+
+.unit-section {
+  width: 5.5rem;
+}
+
+
+// Dialog End

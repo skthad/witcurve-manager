@@ -1,0 +1,16 @@
+<div>
+  <div class="heading">CLASS/SECTION</div>
+  <div class="selected padding-10">
+
+  </div>
+
+  <div class="classes">
+    <div class="unit-class" [ngClass]="cs == selectedClass ? 'abd' : ''" *ngFor="let cs of data.csFormatted" (click)="selectClass(cs)">{{cs.grade}}</div>
+  </div>
+
+  <div class="sections">
+    <div *ngIf="selectedClass">
+      <div class="unit-section" *ngFor="let c of selectedClass.sections"> {{'Section ' + c}}</div>
+    </div>
+  </div>
+</div>
