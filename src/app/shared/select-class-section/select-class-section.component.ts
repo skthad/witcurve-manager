@@ -694,8 +694,8 @@ export class SelectClassSectionComponent {
 
   openDialog(): void {
     const dialogRef = this.dialog.open(SelectCSDialog, {
-      width: '250px',
-      data: {gradeList: this.gradeList, csFormatted: this.csFormatted, selectedCS: this.selectedCS}
+      width: '400px',
+      data: {csFormatted: this.csFormatted}
     });
 
     dialogRef.afterClosed().subscribe(result => {
@@ -717,7 +717,7 @@ export class SelectClassSectionComponent {
       const sectionList = [];
       for (const cs of this.csRaw) {
         if (cs.grade === gr) {
-          sectionList.push(cs.section);
+          sectionList.push({section: cs.section, isSelected: false});
         }
       }
       csFormatted.push({grade: gr, sections: sectionList});
@@ -742,7 +742,7 @@ export class SelectCSDialog {
   constructor(
     public dialogRef: MatDialogRef<SelectCSDialog>,
     @Inject(MAT_DIALOG_DATA) public data: any) {
-    let {gradeList, csFormatted, selectedCS} = data;
+    let {csFormatted} = data;
     console.log(csFormatted);
   }
 
@@ -752,6 +752,41 @@ export class SelectCSDialog {
 
   selectClass(cs) {
     this.selectedClass = cs;
+  }
+
+  isAllSelected() {
+    for (let sec of this.selectedClass.sections) {
+      if (!sec.isSelected) {
+        return false;
+      }
+    }
+
+    return true;
+  }
+
+  selectSection(sect) {
+    const isAllSelected = this.isAllSelected();
+    if (sect === 'ALL') {
+      if (!isAllSelected) {
+        for (let sec of this.selectedClass.sections) {
+          sec.isSelected = true;
+        }
+      } else {
+        for (let sec of this.selectedClass.sections) {
+          sec.isSelected = false;
+        }
+      }
+    } else {
+      for (let std of this.data.csFormatted) {
+        if (std.grade === this.selectedClass.grade) {
+          for (let sec of std.sections) {
+            if (sec.section === sect.section) {
+              sec.isSelected = !sec.isSelected;
+            }
+          }
+        }
+      }
+    }
   }
 
 }

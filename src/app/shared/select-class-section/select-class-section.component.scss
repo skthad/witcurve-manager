@@ -25,14 +25,35 @@
   margin-right: 10px;
   margin-bottom: 5px;
   border-radius: 5px;
+  cursor: pointer;
 }
 
 .unit-class {
   width: 3.5rem;
 }
 
-.abd {
+.unit-class.selected, .unit-section.selected {
   background-color: #0ebeff;
+}
+
+.inline-block {
+  display: inline-block;
+}
+
+.unit-c-s {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: bold;
+  border: 1px solid #999999;
+  margin-right: 10px;
+  margin-bottom: 5px;
+  border-radius: 5px;
+  padding: 5px 10px;
+}
+
+.unit-section.big {
+  font-weight: bold;
+  width: 7rem;
 }
 
 .unit-section {
