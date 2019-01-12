@@ -1,0 +1,118 @@
+$font-size: 14px;
+$line-height: 1.6;
+$lines-to-show: 3;
+
+.filter-notice-div {
+  width: 300px;
+  margin-right: 30px;
+  margin-top:20px;
+
+  .filter-div {
+    border: 1px solid #171923;
+    border-radius: 5px;
+  }
+  .filter-heading {
+    height: 40px;
+    font-weight: 900;
+    background-color: #f0f0f0;
+    padding-left: 10px;
+    padding-top: 8px;
+    border-radius: 5px;
+  }
+
+  .filter-date-body {
+    background-color: #ffffff;
+    border-radius: 5px;
+    .filter-date-inner-div:first-child {
+      border-bottom: 1px solid #171923;
+    }
+  }
+
+  .filter-date-inner-div {
+    height: 40px;
+    padding-left: 10px;
+    padding-top: 8px;
+    padding-right: 5px;
+
+    .date-span {
+      float: right;
+    }
+  }
+
+  .filter-posted-by-body {
+    min-height: 90px;
+  }
+
+  .filter-subjects-body {
+    min-height: 90px;
+  }
+}
+.notice-details-div {
+  vertical-align: top;
+  width:calc(100% - 335px);
+  min-width: 585px;
+  margin-top:20px;
+  border-radius: 5px;
+}
+.notice-div {
+  //max-width: 800px;
+  padding: 15px 20px 5px 15px;
+  margin-bottom: 25px;
+  background-color: #ffffff;
+  border-radius: 5px;
+  border: 1px solid #171923;
+
+  .notice-desc {
+    display: block;
+    display: -webkit-box;
+    height: $font-size*$line-height*$lines-to-show; /* Fallback for non-webkit */
+    font-size: $font-size;
+    line-height: $line-height;
+    -webkit-line-clamp: $lines-to-show;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    position: relative;
+    color: #171923;
+  }
+  .notice-desc:before {
+    content: '...';
+    position: absolute;
+    right: 0;
+    bottom: 0;
+  }
+  .notice-desc:after {
+    content: '';
+    position: absolute;
+    right: 0;
+    width: 1em;
+    height: 1em;
+    margin-top: 0.2em;
+    background: white;
+  }
+
+  .notice-footer {
+    padding: 15px 0 10px;
+  }
+
+  .notice-footer-date-div, .notice-footer-teacher-div {
+    width: 220px;
+    border-radius: 2px;
+    background-color: #f0f0f0;
+    padding: 5px 10px;
+    margin-right: 25px;
+    height: 35px;
+  }
+
+  .notice-footer-teacher-div {
+    width: 290px;
+  }
+
+  .notice-footer-relatedTo-div {
+    width: 140px;
+    border-radius: 2px;
+    background-color: #f0f0f0;
+    float: right;
+    padding: 5px 10px;
+  }
+}

@@ -1,6 +1,9 @@
 .edit-section {
   background-color: #ffffff;
   padding-bottom: 40px;
+  width: 375px;
+  margin-right: 30px;
+  margin-top:20px;
 
   .edit-section-inputs {
     margin-top: 10px;
@@ -12,6 +15,10 @@
   background-color: #60C0FE;
   border-radius: 8px;
   border: 1px solid #171923;
+  vertical-align: top;
+  width:calc(100% - 410px);
+  min-width: 585px;
+  margin-top:20px;
 }
 
 .section-names {
