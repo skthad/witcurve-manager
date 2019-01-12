@@ -80,7 +80,6 @@
 
 .main-cs {
   display: flex;
-  border-radius: 10px;
   margin-bottom: 1rem;
   align-items: center;
   cursor: pointer;
@@ -88,5 +87,6 @@
     flex: 1;
     padding: 1rem;
     border: 1px solid #dddddd;
+    border-radius: 10px;
   }
 }
