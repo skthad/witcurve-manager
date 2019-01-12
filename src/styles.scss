@@ -494,3 +494,8 @@ app-section-timetable {
     opacity: 1;
   }
 }
+.diary-input {
+  .mat-form-field-infix {
+    height: 60px !important;
+  }
+}
