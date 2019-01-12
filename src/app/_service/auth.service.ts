@@ -14,7 +14,7 @@ export class AuthenticationService {
         // login successful if there's a jwt token in the response
         if (token && token.id_token) {
           // store user details and jwt token in local storage to keep user logged in between page refreshes
-          localStorage.setItem('token_jwt', token);
+          localStorage.setItem('token_jwt', JSON.stringify(token));
         }
 
         return token;

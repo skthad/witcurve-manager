@@ -34,6 +34,11 @@ export class MainComponent implements OnInit {
                 this.changeMode();
             });
         };
+        // auth
+      const jwtToken = localStorage.getItem('token_jwt');
+      if (jwtToken) {
+        this.isLoggedIn = true;
+      }
     }
 
     ngOnInit() {
