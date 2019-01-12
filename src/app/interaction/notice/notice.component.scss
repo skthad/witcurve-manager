@@ -4,25 +4,25 @@ $lines-to-show: 3;
 
 .filter-notice-div {
   width: 300px;
-  margin-right: 30px;
-  margin-top:20px;
+  margin-right: 3rem;
+  margin-top: 2rem;
 
   .filter-div {
-    border: 1px solid #171923;
-    border-radius: 5px;
+    border: 0.1rem solid #171923;
+    border-radius: 0.5rem;
   }
   .filter-heading {
     height: 40px;
     font-weight: 900;
     background-color: #f0f0f0;
-    padding-left: 10px;
-    padding-top: 8px;
-    border-radius: 5px;
+    padding-left: 1rem;
+    padding-top: 0.8rem;
+    border-radius: 0.5rem;
   }
 
   .filter-date-body {
     background-color: #ffffff;
-    border-radius: 5px;
+    border-radius: 0.5rem;
     .filter-date-inner-div:first-child {
       border-bottom: 1px solid #171923;
     }
@@ -30,9 +30,9 @@ $lines-to-show: 3;
 
   .filter-date-inner-div {
     height: 40px;
-    padding-left: 10px;
-    padding-top: 8px;
-    padding-right: 5px;
+    padding-left: 1rem;
+    padding-top: 0.8rem;
+    padding-right: 0.5rem;
 
     .date-span {
       float: right;
@@ -51,15 +51,15 @@ $lines-to-show: 3;
   vertical-align: top;
   width:calc(100% - 335px);
   min-width: 585px;
-  margin-top:20px;
-  border-radius: 5px;
+  margin-top: 2rem;
+  border-radius: 0.5rem;
 }
 .notice-div {
   //max-width: 800px;
-  padding: 15px 20px 5px 15px;
-  margin-bottom: 25px;
+  padding: 1.5rem 2rem 0.5rem 1.5rem;
+  margin-bottom: 2.5rem;
   background-color: #ffffff;
-  border-radius: 5px;
+  border-radius: 0.5rem;
   border: 1px solid #171923;
 
   .notice-desc {
@@ -92,15 +92,15 @@ $lines-to-show: 3;
   }
 
   .notice-footer {
-    padding: 15px 0 10px;
+    padding: 1.5rem 0 1rem;
   }
 
   .notice-footer-date-div, .notice-footer-teacher-div {
     width: 220px;
-    border-radius: 2px;
+    border-radius: 0.2rem;
     background-color: #f0f0f0;
-    padding: 5px 10px;
-    margin-right: 25px;
+    padding: 0.5rem 1rem;
+    margin-right: 2.5rem;
     height: 35px;
   }
 
@@ -110,9 +110,9 @@ $lines-to-show: 3;
 
   .notice-footer-relatedTo-div {
     width: 140px;
-    border-radius: 2px;
+    border-radius: 0.2rem;
     background-color: #f0f0f0;
     float: right;
-    padding: 5px 10px;
+    padding: 0.5rem 1rem;
   }
 }
