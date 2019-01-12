@@ -1,5 +1,9 @@
 import {Component, NgZone, OnInit} from '@angular/core';
 import {Router} from '@angular/router';
+import {FormBuilder, FormGroup, Validators} from '@angular/forms';
+import {AuthenticationService} from '../_service/auth.service';
+import { first } from 'rxjs/operators';
+import {AlertService} from '../_service/alert.service';
 
 @Component({
     selector: 'app-main',
@@ -13,10 +17,17 @@ export class MainComponent implements OnInit {
     mode = 'side';
     open = 'true';
     title = 'Witcurve: Admin App';
-    isLoggedIn = true;
+    isLoggedIn = false;
+    loginForm: FormGroup;
+    loading = false;
+    submitted = false;
+    returnUrl: string;
 
     constructor(public ngZone: NgZone,
-                public route: Router, ) {
+                private formBuilder: FormBuilder,
+                private router: Router,
+                private alertService: AlertService,
+                private authenticationService: AuthenticationService) {
         this.changeMode();
         window.onresize = (e) => {
             ngZone.run(() => {
@@ -26,8 +37,37 @@ export class MainComponent implements OnInit {
     }
 
     ngOnInit() {
+      this.loginForm = this.formBuilder.group({
+        username: ['', Validators.required],
+        password: ['', Validators.required]
+      });
 
+      // reset login status
+      this.authenticationService.logout();
     }
+
+  get f() { return this.loginForm.controls; }
+
+  onSubmit() {
+    this.submitted = true;
+
+    // stop here if form is invalid
+    if (this.loginForm.invalid) {
+      return;
+    }
+
+    this.loading = true;
+    this.authenticationService.login(this.f.username.value, this.f.password.value)
+      .pipe(first())
+      .subscribe(
+        data => {
+          this.isLoggedIn = true;
+        },
+        error => {
+          this.alertService.error(error);
+          this.loading = false;
+        });
+  }
 
     changeMode() {
         this.width = window.innerWidth;

@@ -12,9 +12,11 @@ import {WitcurveManagerAcademicsModule} from './academics/academics.module';
 import {WitcurveHrManagementModule} from './hr-management/hr-management.module';
 import {WitcurveManagerInteractionModule} from './interaction/interaction.module';
 import {AuthenticationService} from './_service/auth.service';
-import {HTTP_INTERCEPTORS} from '@angular/common/http';
+import {HTTP_INTERCEPTORS, HttpClientModule} from '@angular/common/http';
 import {JwtInterceptor} from './_interceptors/jwt.interceptor';
 import {ErrorInterceptor} from './_interceptors/error.interceptor';
+import {AlertService} from './_service/alert.service';
+import {ReactiveFormsModule} from '@angular/forms';
 
 @NgModule({
   declarations: [
@@ -25,6 +27,8 @@ import {ErrorInterceptor} from './_interceptors/error.interceptor';
     BrowserModule,
     AppRoutingModule,
     BrowserAnimationsModule,
+    ReactiveFormsModule,
+    HttpClientModule,
     MaterialModule,
     WitcurveManagerSharedModule,
     WitcurveManagerAcademicsModule,
@@ -34,6 +38,7 @@ import {ErrorInterceptor} from './_interceptors/error.interceptor';
   ],
   providers: [
     AuthenticationService,
+    AlertService,
     { provide: HTTP_INTERCEPTORS, useClass: JwtInterceptor, multi: true },
     { provide: HTTP_INTERCEPTORS, useClass: ErrorInterceptor, multi: true },
   ],

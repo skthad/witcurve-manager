@@ -10,14 +10,14 @@ export class AuthenticationService {
 
   login(username: string, password: string) {
     return this.http.post<any>(`${environment.apiUrl}/api/authenticate`, { username: username, password: password })
-      .pipe(map(user => {
+      .pipe(map(token => {
         // login successful if there's a jwt token in the response
-        if (user && user.token) {
+        if (token && token.id_token) {
           // store user details and jwt token in local storage to keep user logged in between page refreshes
-          localStorage.setItem('currentUser', JSON.stringify(user));
+          localStorage.setItem('token_jwt', token);
         }
 
-        return user;
+        return token;
       }));
   }
 
