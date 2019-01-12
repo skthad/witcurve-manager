@@ -13,6 +13,7 @@ export class MainComponent implements OnInit {
     mode = 'side';
     open = 'true';
     title = 'Witcurve: Admin App';
+    isLoggedIn = true;
 
     constructor(public ngZone: NgZone,
                 public route: Router, ) {

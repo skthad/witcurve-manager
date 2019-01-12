@@ -11,6 +11,10 @@ import {WitcurveCurriculumSetupModule} from './curriculum-setup/curriculum-setup
 import {WitcurveManagerAcademicsModule} from './academics/academics.module';
 import {WitcurveHrManagementModule} from './hr-management/hr-management.module';
 import {WitcurveManagerInteractionModule} from './interaction/interaction.module';
+import {AuthenticationService} from './_service/auth.service';
+import {HTTP_INTERCEPTORS} from '@angular/common/http';
+import {JwtInterceptor} from './_interceptors/jwt.interceptor';
+import {ErrorInterceptor} from './_interceptors/error.interceptor';
 
 @NgModule({
   declarations: [
@@ -28,7 +32,11 @@ import {WitcurveManagerInteractionModule} from './interaction/interaction.module
     WitcurveHrManagementModule,
     WitcurveManagerInteractionModule
   ],
-  providers: [],
+  providers: [
+    AuthenticationService,
+    { provide: HTTP_INTERCEPTORS, useClass: JwtInterceptor, multi: true },
+    { provide: HTTP_INTERCEPTORS, useClass: ErrorInterceptor, multi: true },
+  ],
   bootstrap: [AppComponent]
 })
 export class AppModule { }
