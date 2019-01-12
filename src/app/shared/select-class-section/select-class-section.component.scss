@@ -32,8 +32,14 @@
   width: 3.5rem;
 }
 
+.unit-class:hover, .unit-section:hover {
+  background-color: #0ebeff;
+  color: #ffffff;
+}
+
 .unit-class.selected, .unit-section.selected {
   background-color: #0ebeff;
+  color: #ffffff;
 }
 
 .inline-block {
@@ -62,3 +68,24 @@
 
 
 // Dialog End
+
+.tag-d {
+  color: #aaaaaa;
+  cursor: pointer;
+}
+
+.tag-d:hover {
+  color: #0ebeff;
+}
+
+.main-cs {
+  display: flex;
+  margin-bottom: 1rem;
+  align-items: center;
+  cursor: pointer;
+  .cs-container {
+    flex: 1;
+    padding: 1rem;
+    border: 1px solid #dddddd;
+  }
+}
