@@ -4,6 +4,7 @@ import {RouterModule} from '@angular/router';
 import {MaterialModule} from '../material.module';
 import {INTERACTION_ROUTES} from './interaction.route';
 import {SchoolAppComponent} from './school-app/school-app.component';
+import {NoticeComponent} from './notice/notice.component';
 
 @NgModule({
   imports: [
@@ -12,7 +13,8 @@ import {SchoolAppComponent} from './school-app/school-app.component';
     MaterialModule,
   ],
   declarations: [
-    SchoolAppComponent
+    SchoolAppComponent,
+    NoticeComponent
   ],
   providers: [],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]

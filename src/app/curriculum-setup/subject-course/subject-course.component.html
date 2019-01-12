@@ -1,71 +1,65 @@
 <div class="container-fluid">
-    <div class="row">
-        <div class="col-sm-12 col-md-4">
-            <div class="edit-section">
-                <div class="edit-section-inputs">
-                    <witcurve-input [displayName]="'Master Subject'" [model]="course?.masterCourse"
-                                    (inputChanged)="changeInput($event, 'masterCourse')"></witcurve-input>
-                </div>
-                <div class="edit-section-inputs">
-                    <witcurve-input [displayName]="'Course Code*'" [model]="course?.courseCode"
-                                    (inputChanged)="changeInput($event, 'courseCode')"></witcurve-input>
-                </div>
-                <div class="edit-section-inputs">
-                    <witcurve-input [displayName]="'Display Name*'" [model]="course?.displayName"
-                                    (inputChanged)="changeInput($event, 'displayName')"></witcurve-input>
-                </div>
-                <div class="edit-section-inputs">
-                    <witcurve-input [displayName]="'SubCourse'" [model]="course?.subCourse"
-                                    (inputChanged)="changeInput($event, 'subCourse')"></witcurve-input>
-                </div>
-                <div class="edit-section-inputs">
-                    <app-sections-select [sections]="course?.sections" (sectionChanged)="changeSection($event)"></app-sections-select>
-                </div>
-                <div class="margin-left-10">
-                    <em class="error-message" *ngIf="showCourseCodeError">*Course code is unique</em>
-                </div>
-                <div class="margin-top-40 text-center">
-                    <button *ngIf="course.courseId" class="pointer witcurve-btn" (click)="saveSectionDetails()">UPDATE</button>
-                    <button *ngIf="!course.courseId" class="pointer witcurve-btn" (click)="saveSectionDetails()">ADD</button>
-                    <button class="pointer witcurve-btn" (click)="cancelSectionDetails()">CANCEL</button>
-                </div>
-            </div>
+    <div class="edit-section d-inline-block">
+        <div class="edit-section-inputs">
+            <witcurve-input [displayName]="'Master Subject'" [model]="course?.masterCourse"
+                            (inputChanged)="changeInput($event, 'masterCourse')"></witcurve-input>
         </div>
-        <div class="col-sm12 col-md-8">
-            <div class="courses-table-section">
-                <p>Courses and course code list for 10th standard </p>
-                <div class="table-wrapper">
-                    <table class="table table-striped">
-                        <thead>
-                            <tr>
-                                <th>Master Course</th>
-                                <th>Course Code</th>
-                                <th>Display Name</th>
-                                <th>SubCourse</th>
-                                <th>Sections</th>
-                                <th>Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr *ngFor="let course of courses">
-                                <td>{{ course.masterCourse }}</td>
-                                <td>{{ course.courseCode }}</td>
-                                <td>{{ course.displayName }}</td>
-                                <td>{{ course.subCourse }}</td>
-                              <td>
-                                <span class="section-names" *ngFor="let section of course.sections">
-                                  {{ section?.isSelected ? section?.name : "" }}
-                                </span>
-                              </td>
-                                <td class="witcurve-blue text-center">
-                                    <i class="fa fa-pencil pointer margin-right-10" [title]="'Edit'" aria-hidden="true" (click)="editCourse(course)"></i>
-                                    <i class="fa fa-trash pointer margin-right-10" [title]="'History'" aria-hidden="true" (click)="deleteCourse(course)"></i>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
+        <div class="edit-section-inputs">
+            <witcurve-input [displayName]="'Course Code*'" [model]="course?.courseCode"
+                            (inputChanged)="changeInput($event, 'courseCode')"></witcurve-input>
+        </div>
+        <div class="edit-section-inputs">
+            <witcurve-input [displayName]="'Display Name*'" [model]="course?.displayName"
+                            (inputChanged)="changeInput($event, 'displayName')"></witcurve-input>
+        </div>
+        <div class="edit-section-inputs">
+            <witcurve-input [displayName]="'SubCourse'" [model]="course?.subCourse"
+                            (inputChanged)="changeInput($event, 'subCourse')"></witcurve-input>
+        </div>
+        <div class="edit-section-inputs">
+            <app-sections-select [sections]="course?.sections" (sectionChanged)="changeSection($event)"></app-sections-select>
+        </div>
+        <div class="margin-left-10">
+            <em class="error-message" *ngIf="showCourseCodeError">*Course code is unique</em>
+        </div>
+        <div class="margin-top-40 text-center">
+            <button *ngIf="course.courseId" class="pointer witcurve-btn" (click)="saveSectionDetails()">UPDATE</button>
+            <button *ngIf="!course.courseId" class="pointer witcurve-btn" (click)="saveSectionDetails()">ADD</button>
+            <button class="pointer witcurve-btn" (click)="cancelSectionDetails()">CANCEL</button>
+        </div>
+    </div>
+    <div class="courses-table-section d-inline-block">
+        <p>Courses and course code list for 10th standard </p>
+        <div class="table-wrapper">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Master Course</th>
+                        <th>Course Code</th>
+                        <th>Display Name</th>
+                        <th>SubCourse</th>
+                        <th>Sections</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let course of courses">
+                        <td>{{ course.masterCourse }}</td>
+                        <td>{{ course.courseCode }}</td>
+                        <td>{{ course.displayName }}</td>
+                        <td>{{ course.subCourse }}</td>
+                      <td>
+                        <span class="section-names" *ngFor="let section of course.sections">
+                          {{ section?.isSelected ? section?.name : "" }}
+                        </span>
+                      </td>
+                        <td class="witcurve-blue text-center">
+                            <i class="fa fa-pencil pointer margin-right-10" [title]="'Edit'" aria-hidden="true" (click)="editCourse(course)"></i>
+                            <i class="fa fa-trash pointer margin-right-10" [title]="'History'" aria-hidden="true" (click)="deleteCourse(course)"></i>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
         </div>
     </div>
 </div>
