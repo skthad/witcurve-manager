@@ -1,5 +1,5 @@
-<div class="main-cs"  (click)="openDialog()">
-  <div>Select Class/Section:&nbsp;</div>
+<div class="main-cs">
+  <div (click)="openDialog()" class="link">Select Class/Section:&nbsp;&nbsp;</div>
   <div class="cs-container">
     <div class="inline-block" *ngFor="let std of csFormatted">
       <ng-container *ngFor="let s of std.sections">
