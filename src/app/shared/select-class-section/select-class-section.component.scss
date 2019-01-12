@@ -82,11 +82,10 @@
   display: flex;
   margin-bottom: 1rem;
   align-items: center;
-  cursor: pointer;
   .cs-container {
     flex: 1;
     padding: 1rem;
     border: 1px solid #dddddd;
-    border-radius: 10px;
+    border-radius: 0.5rem;
   }
 }
