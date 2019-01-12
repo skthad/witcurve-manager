@@ -1,19 +1,23 @@
 import {Routes} from '@angular/router';
 import {TimeTableComponent} from '../curriculum-setup/time-table/time-table.component';
 import {SchoolAppComponent} from './school-app/school-app.component';
+import {NoticeComponent} from './notice/notice.component';
 
 const CHILD_ROUTES: Routes = [
   {
     path: '',
     redirectTo: 'school_app',
     pathMatch: 'full'
-  },  {
+  }, {
     path: 'school_app',
     component: SchoolAppComponent,
     data: {
       authorities: [],
       pageTitle: 'school_app.title'
     }
+  }, {
+    path: 'notice',
+    component: NoticeComponent,
   }
 ];
 

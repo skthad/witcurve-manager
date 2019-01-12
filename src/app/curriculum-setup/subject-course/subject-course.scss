@@ -1,19 +1,26 @@
 .edit-section {
   background-color: #ffffff;
-  padding-bottom: 40px;
+  padding-bottom: 4rem;
+  width: 375px;
+  margin-right: 3rem;
+  margin-top: 2rem;
 
   .edit-section-inputs {
-    margin-top: 10px;
+    margin-top: 1rem;
   }
 }
 
 .courses-table-section {
-  padding: 15px;
+  padding: 1.5rem;
   background-color: #60C0FE;
-  border-radius: 8px;
+  border-radius: 0.8rem;
   border: 1px solid #171923;
+  vertical-align: top;
+  width:calc(100% - 410px);
+  min-width: 585px;
+  margin-top: 2rem;
 }
 
 .section-names {
-  padding-right: 3px;
+  padding-right: 0.3rem;
 }
