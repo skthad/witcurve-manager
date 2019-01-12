@@ -7,27 +7,34 @@ import {SectionsSelectComponent} from './sections-select/sections-select.compone
 import {ConfirmDeleteComponent} from './confirm-delete/confirm-delete.component';
 import {ConfirmDeleteService} from './confirm-delete/confirm-delete.service';
 import {ToastrModule} from 'ngx-toastr';
-import {NgxMaterialTimepickerModule} from 'ngx-material-timepicker';
+import {SelectClassSectionComponent, SelectCSDialog} from './select-class-section/select-class-section.component';
+import {MaterialModule} from '../material.module';
 
 @NgModule({
     imports: [
       WitcurveManagerSharedLibsModule,
       WitcurveManagerSharedCommonModule,
+      MaterialModule,
       ToastrModule.forRoot(),
     ],
     declarations: [
-        WitcurveInputComponent,
-        SectionsSelectComponent,
-        ConfirmDeleteComponent
+      WitcurveInputComponent,
+      SectionsSelectComponent,
+      ConfirmDeleteComponent,
+      SelectClassSectionComponent,
+      SelectCSDialog,
     ],
+    entryComponents: [SelectClassSectionComponent, SelectCSDialog],
     providers: [
       ConfirmDeleteService
     ],
     exports: [
-        WitcurveManagerSharedCommonModule,
-        WitcurveInputComponent,
-        SectionsSelectComponent,
-        ConfirmDeleteComponent
+      WitcurveManagerSharedCommonModule,
+      WitcurveInputComponent,
+      SectionsSelectComponent,
+      ConfirmDeleteComponent,
+      SelectClassSectionComponent,
+      SelectCSDialog,
     ],
     schemas: [CUSTOM_ELEMENTS_SCHEMA]
 
