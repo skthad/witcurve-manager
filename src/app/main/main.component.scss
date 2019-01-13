@@ -274,5 +274,16 @@ mat-toolbar {
 }
 // Navigation Sidebar end
 
+.login-main {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  align-items: center;
+}
 
+.login-widget{
+  width: 30rem;
+  margin: auto;
+}
 

@@ -11,6 +11,12 @@ import {WitcurveCurriculumSetupModule} from './curriculum-setup/curriculum-setup
 import {WitcurveManagerAcademicsModule} from './academics/academics.module';
 import {WitcurveHrManagementModule} from './hr-management/hr-management.module';
 import {WitcurveManagerInteractionModule} from './interaction/interaction.module';
+import {AuthenticationService} from './_service/auth.service';
+import {HTTP_INTERCEPTORS, HttpClientModule} from '@angular/common/http';
+import {JwtInterceptor} from './_interceptors/jwt.interceptor';
+import {ErrorInterceptor} from './_interceptors/error.interceptor';
+import {AlertService} from './_service/alert.service';
+import {ReactiveFormsModule} from '@angular/forms';
 
 @NgModule({
   declarations: [
@@ -21,6 +27,8 @@ import {WitcurveManagerInteractionModule} from './interaction/interaction.module
     BrowserModule,
     AppRoutingModule,
     BrowserAnimationsModule,
+    ReactiveFormsModule,
+    HttpClientModule,
     MaterialModule,
     WitcurveManagerSharedModule,
     WitcurveManagerAcademicsModule,
@@ -28,7 +36,12 @@ import {WitcurveManagerInteractionModule} from './interaction/interaction.module
     WitcurveHrManagementModule,
     WitcurveManagerInteractionModule
   ],
-  providers: [],
+  providers: [
+    AuthenticationService,
+    AlertService,
+    { provide: HTTP_INTERCEPTORS, useClass: JwtInterceptor, multi: true },
+    { provide: HTTP_INTERCEPTORS, useClass: ErrorInterceptor, multi: true },
+  ],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

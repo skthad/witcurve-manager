@@ -3,7 +3,8 @@
 // The list of file replacements can be found in `angular.json`.
 
 export const environment = {
-  production: false
+  production: false,
+  apiUrl: 'http://18.191.105.113:8080/witcurve-0.0.1-SNAPSHOT'
 };
 
 /*
