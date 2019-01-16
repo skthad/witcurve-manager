@@ -9,12 +9,15 @@ import {ConfirmDeleteService} from './confirm-delete/confirm-delete.service';
 import {ToastrModule} from 'ngx-toastr';
 import {SelectClassSectionComponent, SelectCSDialog} from './select-class-section/select-class-section.component';
 import {MaterialModule} from '../material.module';
+import {BreadcrumbComponent} from './breadcrumb/breadcrumb.component';
+import {RouterModule} from '@angular/router';
 
 @NgModule({
     imports: [
       WitcurveManagerSharedLibsModule,
       WitcurveManagerSharedCommonModule,
       MaterialModule,
+      RouterModule,
       ToastrModule.forRoot(),
     ],
     declarations: [
@@ -23,6 +26,7 @@ import {MaterialModule} from '../material.module';
       ConfirmDeleteComponent,
       SelectClassSectionComponent,
       SelectCSDialog,
+      BreadcrumbComponent,
     ],
     entryComponents: [SelectClassSectionComponent, SelectCSDialog],
     providers: [
@@ -35,6 +39,7 @@ import {MaterialModule} from '../material.module';
       ConfirmDeleteComponent,
       SelectClassSectionComponent,
       SelectCSDialog,
+      BreadcrumbComponent,
     ],
     schemas: [CUSTOM_ELEMENTS_SCHEMA]
 
