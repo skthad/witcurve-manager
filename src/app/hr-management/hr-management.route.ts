@@ -8,42 +8,47 @@ import {StaffPayrollComponent} from './staff-payroll/staff-payroll.component';
 const CHILD_ROUTES: Routes = [
     {
         path: '',
-        redirectTo: 'add_class_section',
+        redirectTo: 'staff_directory',
         pathMatch: 'full'
     }, {
       path: 'staff_directory',
       component: StaffDirectoryComponent,
       data: {
         authorities: [],
-        pageTitle: 'staff_directory.title'
+        pageTitle: 'staff_directory.title',
+        breadcrumb: 'Staff Directory'
       }
     }, {
         path: 'staff_attendance',
         component: StaffAttendanceComponent,
         data: {
             authorities: [],
-            pageTitle: 'staff_attendance.title'
+            pageTitle: 'staff_attendance.title',
+            breadcrumb: 'Staff Attendance'
         }
     }, {
         path: 'leave_management',
         component: LeaveManagementComponent,
         data: {
             authorities: [],
-            pageTitle: 'leave_management.title'
+            pageTitle: 'leave_management.title',
+            breadcrumb: 'Leave Management'
         }
     }, {
         path: 'sub_allocation',
         component: SubAllocationComponent,
         data: {
           authorities: [],
-          pageTitle: 'sub_allocation.title'
+          pageTitle: 'sub_allocation.title',
+          breadcrumb: 'Substitute Allocation'
         }
     }, {
         path: 'staff_payroll',
         component: StaffPayrollComponent,
         data: {
           authorities: [],
-          pageTitle: 'staff_payroll.title'
+          pageTitle: 'staff_payroll.title',
+          breadcrumb: 'Staff Payroll'
         }
       },
 ];
@@ -53,7 +58,8 @@ export const HR_MANAGEMENT: Routes = [
         path: 'hr_management',
         data: {
             authorities: [],
-            pageTitle: 'hr_management.title'
+            pageTitle: 'hr_management.title',
+            breadcrumb: 'HR Management'
         },
         children: CHILD_ROUTES
     }
