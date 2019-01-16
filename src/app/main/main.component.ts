@@ -34,10 +34,14 @@ export class MainComponent implements OnInit {
                 this.changeMode();
             });
         };
-        // auth
+    }
+
+    checkLogin() {
       const jwtToken = localStorage.getItem('token_jwt');
       if (jwtToken) {
         this.isLoggedIn = true;
+      } else {
+        this.isLoggedIn = false;
       }
     }
 
@@ -47,7 +51,6 @@ export class MainComponent implements OnInit {
         password: ['', Validators.required]
       });
 
-      // reset login status
       this.authenticationService.logout();
     }
 
@@ -67,6 +70,7 @@ export class MainComponent implements OnInit {
       .subscribe(
         data => {
           this.isLoggedIn = true;
+          this.loading = false;
         },
         error => {
           this.alertService.error(error);
@@ -74,18 +78,24 @@ export class MainComponent implements OnInit {
         });
   }
 
-    changeMode() {
-        this.width = window.innerWidth;
-        this.height = window.innerHeight;
-        if (this.width <= 800) {
-            this.mode = 'over';
-            this.open = 'false';
-        }
-        if (this.width > 800) {
-            this.mode = 'side';
-            this.open = 'true';
-        }
-    }
+  logout() {
+      this.router.navigateByUrl('/');
+      this.authenticationService.logout();
+      this.checkLogin();
+  }
+
+  changeMode() {
+      this.width = window.innerWidth;
+      this.height = window.innerHeight;
+      if (this.width <= 800) {
+          this.mode = 'over';
+          this.open = 'false';
+      }
+      if (this.width > 800) {
+          this.mode = 'side';
+          this.open = 'true';
+      }
+  }
 
 }
 
