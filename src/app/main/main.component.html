@@ -35,8 +35,12 @@
     <!-- This fills the remaining space of the current row -->
     <span class="fill-remaining-space"></span>
 
-    <button mat-icon-button class="icon-padding">
-      <mat-icon aria-hidden="true">account_box</mat-icon>
+    <mat-menu #appMenu="matMenu">
+      <button mat-menu-item (click)="logout()">Logout</button>
+    </mat-menu>
+
+    <button mat-icon-button [matMenuTriggerFor]="appMenu">
+      <mat-icon>account_box</mat-icon>
     </button>
   </mat-toolbar>
 
