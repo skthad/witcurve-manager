@@ -9,6 +9,7 @@ import {WitcurveManagerSharedModule} from '../shared';
 import {RouterModule} from '@angular/router';
 import {HR_MANAGEMENT} from './hr-management.route';
 import {MaterialModule} from '../material.module'
+import {StaffService} from '../_service/staff.service';
 
 @NgModule({
   declarations: [
@@ -18,6 +19,7 @@ import {MaterialModule} from '../material.module'
     SubAllocationComponent,
     StaffPayrollComponent
   ],
+  providers: [StaffService],
   imports: [
     WitcurveManagerSharedModule,
     MaterialModule,

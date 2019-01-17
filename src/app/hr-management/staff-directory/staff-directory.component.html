@@ -15,25 +15,25 @@
           <!-- Name Column -->
           <ng-container matColumnDef="name">
             <th mat-header-cell *matHeaderCellDef mat-sort-header> Name </th>
-            <td mat-cell *matCellDef="let row"> {{row.name}} </td>
+            <td mat-cell *matCellDef="let row"> {{row.firstName + ' ' + row.lastName}} </td>
           </ng-container>
 
           <!-- Staff Id Column -->
           <ng-container matColumnDef="id">
             <th mat-header-cell *matHeaderCellDef mat-sort-header> Staff Id </th>
-            <td mat-cell *matCellDef="let row"> {{row.id}} </td>
+            <td mat-cell *matCellDef="let row"> {{row.staffId}} </td>
           </ng-container>
 
           <!-- Mobile Column -->
           <ng-container matColumnDef="mob">
             <th mat-header-cell *matHeaderCellDef mat-sort-header> Mobile </th>
-            <td mat-cell *matCellDef="let row"> {{row.mob}} </td>
+            <td mat-cell *matCellDef="let row"> {{row.primaryPhone}} </td>
           </ng-container>
 
           <!-- Course Column -->
           <ng-container matColumnDef="courseType">
             <th mat-header-cell *matHeaderCellDef mat-sort-header> Course </th>
-            <td mat-cell *matCellDef="let row"> {{row.courseType}} </td>
+            <td mat-cell *matCellDef="let row"> {{row.schoolInfo.board}} </td>
           </ng-container>
 
           <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
@@ -54,14 +54,14 @@
         <mat-card class="hr-card" *ngFor="let staff of staffList">
           <mat-card-header>
             <div mat-card-avatar class="example-header-image"></div>
-            <mat-card-title title="{{staff.name}}">{{staff.name}}</mat-card-title>
-            <mat-card-subtitle>{{staff.id}}</mat-card-subtitle>
+            <mat-card-title title="{{staff.firstName+' '+staff.lastName}}">{{staff.firstName + ' ' + staff.lastName}}</mat-card-title>
+            <mat-card-subtitle>{{staff.staffId}}</mat-card-subtitle>
           </mat-card-header>
           <mat-card-content>
-            <div>{{staff.courseType}}</div>
+            <div>{{staff.schoolInfo.board}}</div>
             <div>
               <i class="fa fa-phone" aria-hidden="true"></i>
-              &nbsp;+91-{{staff.mob}}
+              &nbsp;+91-{{staff.primaryPhone}}
             </div>
             <div class="back-grey">
               <span class="border-right">
@@ -77,11 +77,11 @@
 
             <span class="tag-look" *ngFor="let c of staff.courses">{{c}}</span>
           </mat-card-content>
-          <mat-card-footer>
+          <!--<mat-card-footer>
             <i class="fa fa-file-pdf-o"></i>&nbsp;
             <i class="fa fa-file-excel-o"></i>&nbsp;
             <i class="fa"></i>&nbsp;
-          </mat-card-footer>
+          </mat-card-footer>-->
         </mat-card>
       </div>
     </mat-tab>
