@@ -9,7 +9,7 @@ import {StaffService} from '../../_service/staff.service';
 })
 export class StaffDirectoryComponent implements OnInit {
   staffList;
-  displayedColumns: string[] = ['name', 'id', 'mob', 'courseType'];
+  displayedColumns: string[] = ['name', 'staffId', 'mob', 'courseType'];
   dataSource: MatTableDataSource<any>;
   @ViewChild(MatPaginator) paginator: MatPaginator;
   @ViewChild(MatSort) sort: MatSort;
