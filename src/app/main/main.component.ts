@@ -79,7 +79,6 @@ export class MainComponent implements OnInit {
   }
 
   logout() {
-      this.router.navigateByUrl('/');
       this.authenticationService.logout();
       this.checkLogin();
   }
