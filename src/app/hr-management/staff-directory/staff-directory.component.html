@@ -14,25 +14,25 @@
 
           <!-- Name Column -->
           <ng-container matColumnDef="name">
-            <th mat-header-cell *matHeaderCellDef mat-sort-header> Name </th>
+            <th mat-header-cell *matHeaderCellDef mat-sort-header="firstName"> Name </th>
             <td mat-cell *matCellDef="let row"> {{row.firstName + ' ' + row.lastName}} </td>
           </ng-container>
 
           <!-- Staff Id Column -->
-          <ng-container matColumnDef="id">
+          <ng-container matColumnDef="staffId">
             <th mat-header-cell *matHeaderCellDef mat-sort-header> Staff Id </th>
             <td mat-cell *matCellDef="let row"> {{row.staffId}} </td>
           </ng-container>
 
           <!-- Mobile Column -->
           <ng-container matColumnDef="mob">
-            <th mat-header-cell *matHeaderCellDef mat-sort-header> Mobile </th>
+            <th mat-header-cell *matHeaderCellDef mat-sort-header="primaryPhone"> Mobile </th>
             <td mat-cell *matCellDef="let row"> {{row.primaryPhone}} </td>
           </ng-container>
 
           <!-- Course Column -->
           <ng-container matColumnDef="courseType">
-            <th mat-header-cell *matHeaderCellDef mat-sort-header> Course </th>
+            <th mat-header-cell *matHeaderCellDef mat-sort-header="schoolInfo.board"> Course </th>
             <td mat-cell *matCellDef="let row"> {{row.schoolInfo.board}} </td>
           </ng-container>
 
