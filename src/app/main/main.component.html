@@ -30,10 +30,16 @@
     <button mat-icon-button (click)="start.toggle()" class="icon-padding">
       <mat-icon aria-hidden="true">menu</mat-icon>
     </button>
-    <button mat-button routerLink="/"><strong>{{title}}</strong></button>
+    <div id="logo" class="logo cursor-pointer" routerLink="/">
+      <img src="../../assets/images/WC_Logo.svg" alt="Witcurve: Admin App">
+    </div>
 
     <!-- This fills the remaining space of the current row -->
     <span class="fill-remaining-space"></span>
+
+    <span class="greetings" *ngIf="uc">
+      {{'Welcome ' + uc.currentUser.firstName}}
+    </span>
 
     <mat-menu #appMenu="matMenu">
       <button mat-menu-item (click)="logout()">Logout</button>

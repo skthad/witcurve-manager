@@ -15,7 +15,6 @@ export class AuthenticationService {
         if (token && token.id_token) {
           // store user details and jwt token in local storage to keep user logged in between page refreshes
           localStorage.setItem('token_jwt', JSON.stringify(token));
-          this.setUserContext();
         }
 
         return token;
@@ -29,17 +28,13 @@ export class AuthenticationService {
   }
 
   setUserContext() {
-    return this.http.get<any> (`${environment.apiUrl}/api/user-context`)
-      .subscribe(user => {
-        localStorage.setItem('user_context', JSON.stringify(user));
-        console.log(user);
-      });
+    return this.http.get<any> (`${environment.apiUrl}/api/user-context`);
   }
 
   getUserContext() {
-    const userContext = JSON.parse(localStorage.getItem('user_context'));
+    const userContext = localStorage.getItem('user_context');
     if (userContext) {
-      return userContext;
+      return JSON.parse(userContext);
     } else {
       this.logout();
     }
