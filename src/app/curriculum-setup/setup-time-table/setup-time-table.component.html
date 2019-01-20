@@ -1,14 +1,6 @@
 <div>
-  <div>Setup TT</div>
-
   <div class="setup-tt-form">
-    <div class="witcurve-field">
-        <label>Select Sections</label>
-
-        <mat-select name="sections" placeholder="Sections" multiple [(value)]="sections">
-          <mat-option *ngFor="let section of sectionList" [value]="section">{{section}}</mat-option>
-        </mat-select>
-    </div>
+    <select-class-section></select-class-section>
 
     <div class="margin-top-20 center-all">
       <label>Select Time:&nbsp;&nbsp;</label>
