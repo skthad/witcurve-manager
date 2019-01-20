@@ -46,6 +46,7 @@ export class MainComponent implements OnInit {
     }
 
     ngOnInit() {
+      this.checkLogin();
       this.loginForm = this.formBuilder.group({
         username: ['', Validators.required],
         password: ['', Validators.required]

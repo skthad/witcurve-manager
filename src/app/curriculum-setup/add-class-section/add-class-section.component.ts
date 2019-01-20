@@ -1,52 +1,96 @@
 import {Component, OnDestroy, OnInit} from '@angular/core';
-import {classes} from './add-class-section-data';
 import {ToastrService} from 'ngx-toastr';
 import {ConfirmDeleteService} from '../../shared/confirm-delete/confirm-delete.service';
-import {Subscription} from 'rxjs';
+import {SchoolService} from '../../_service/school.service';
 
 @Component({
     selector: 'app-add-class-section',
     templateUrl: './add-class-section.component.html',
     styleUrls: ['./add-class-section.scss']
 })
-export class AddClassSectionComponent implements OnInit, OnDestroy {
-    classes = classes;
-    activeClass;
-    subscriptionList: Subscription[] = [];
+export class AddClassSectionComponent implements OnInit {
+    /*gradesList = {LKG:{grade: 'LKG',sections: [of sections]}*/
+    gradesList = {};
+    activeGrade;
 
     constructor(private toastr: ToastrService,
-                private confirmDeleteService: ConfirmDeleteService) {}
+                private confirmDeleteService: ConfirmDeleteService,
+                private schoolService: SchoolService) {}
 
     ngOnInit() {
-      this.subscriptionList.push(
-        this.confirmDeleteService.confirmDelete.subscribe((section) => {
-          this.removeSection(section);
-        }),
-      );
+      this.getGradeList();
+      this.confirmDeleteService.confirmDelete.subscribe((section) => {
+        this.removeSection(section);
+      });
     }
 
-    setActiveClass(selectedClass) {
-      // @TODO change this only after getting backend response(for edit or delete section)
-      this.activeClass = JSON.parse(JSON.stringify(selectedClass));
+    getGradeList() {
+      this.schoolService.getStandardListBySchoolId()
+        .subscribe((data) => {
+          this.updateGradesList(data);
+        });
+    }
+
+    updateGradesList(data) {
+      for (const standard of data) {
+        if (!this.gradesList[standard.grade]) {
+          this.gradesList[standard.grade] = {
+            grade: standard.grade,
+            sections: [],
+            classTeacherId: standard.classTeacherId,
+            school: {
+              id: standard.schoolInfo.id
+            },
+            term: {
+              id: standard.term.id
+            },
+          };
+        }
+        this.gradesList[standard.grade].sections.push({
+          section: standard.section,
+          grade: standard.grade,
+          id: standard.id,
+          classTeacherId: standard.classTeacherId,
+          school: {
+            id: standard.schoolInfo.id
+          },
+          term: {
+            id: standard.term.id
+          },
+        });
+      }
+    }
+
+    getGradeNames() {
+      return Object.keys(this.gradesList);
+    }
+
+    setActiveGrade(selectedClass) {
+      // @TODO change this only after getting backend response(for edit or delete section) or add a loader in page
+      this.activeGrade = JSON.parse(JSON.stringify(selectedClass));
     }
 
     editSection(section) {
-      for (const se of this.activeClass.sections) {
+      for (const se of this.activeGrade.sections) {
         se.edit = false;
       }
       section.edit = true;
     }
 
-    updateSection(section, sectionIndex) {
-      if (section.name) {
-        // @TODO add this in backend success function
-        for (const cl of this.classes) {
-          if (cl.id === this.activeClass.id) {
-            cl.sections[sectionIndex].name = section.name;
-          }
-        }
-        section.edit = false;
-        this.toastr.success('Section Name changed for class ' + this.activeClass.name, 'Success', { closeButton: true });
+    updateSection(section) {
+      if (section.section) {
+        this.schoolService.updateStandard(section).subscribe((data) => {
+          // this.gradesList[grade].sections[sectionIndex] = data;
+          // section.edit = false;
+          this.getGradeList();
+          this.gradesList[section.grade].edit = true;
+          this.setActiveGrade(this.gradesList[section.grade]);
+          this.toastr.success('Section Name changed for class ' + section.grade, 'Success', { closeButton: true });
+        }, error => {
+          console.log(error);
+          section.edit = false;
+          this.toastr.error('Error while updating Section name', 'Error', { closeButton: true });
+        });
       } else {
         this.toastr.error('Provide Section name', 'Error', { closeButton: true });
       }
@@ -58,58 +102,53 @@ export class AddClassSectionComponent implements OnInit, OnDestroy {
     }
 
     removeSection(section) {
-      // @TODO add this in backend success function
-      for (const cl of this.classes) {
-        if (cl.id === this.activeClass.id) {
-          for (let i = 0; i < cl.sections.length; i++) {
-            if (section.id === cl.sections[i].id) {
-              cl.sections.splice(i, 1);
-              this.activeClass.sections.splice(i, 1);
-              break;
-            }
-          }
-        }
-      }
-      this.toastr.success('Section ' + section.name + ' Deleted for class ' + this.activeClass.name, 'Success', { closeButton: true });
+      this.schoolService.deleteStandard(section.id).subscribe(() => {
+        // this.gradesList[grade].sections[sectionIndex] = data;
+        // section.edit = false;
+        this.getGradeList();
+        this.gradesList[section.grade].edit = true;
+        this.setActiveGrade(this.gradesList[section.grade]);
+        this.toastr.success('Section ' + section.section + ' Deleted for class ' +
+          this.activeGrade.grade, 'Success', { closeButton: true });
+      }, error => {
+        console.log(error);
+        this.toastr.error('Error while Deleting Section ' + section.name, 'Error', { closeButton: true });
+      });
     }
 
-    addNewSection() {
-      for (const se of this.activeClass.sections) {
+    addNewSection(grade) {
+      for (const se of this.activeGrade.sections) {
         se.edit = false;
       }
       const newSection = {
-        name: null,
-        add: true
+        section: null,
+        add: true,
+        grade: grade,
+        classTeacherId: this.gradesList[grade].classTeacherId,
+        school: this.gradesList[grade].school,
+        term: this.gradesList[grade].term,
       };
-      this.activeClass.sections.push(newSection);
+      this.activeGrade.sections.push(newSection);
     }
 
-    saveNewSection(section, sectionIndex) {
-      if (section.name) {
-        // @TODO add this in backend success function
-        for (const cl of this.classes) {
-          if (cl.id === this.activeClass.id) {
-            for (const se of cl.sections) {
-              if (section.name && se.name.trim() === section.name.trim()) {
-                this.toastr.error('Section Name already exists, Change Name', 'Error', {closeButton: true});
-                return;
-              }
-            }
-            cl.sections.push(section);
-            // @TODO this will be updated from backend
-            cl.sections[sectionIndex].id = this.activeClass.sections[this.activeClass.sections.length - 2].id + 1;
-            this.activeClass.sections[sectionIndex].id = this.activeClass.sections[this.activeClass.sections.length - 2].id + 1;
+    saveNewSection(section) {
+      if (section.section) {
+        this.schoolService.addNewStandard(section).subscribe((data) => {
+          // this.gradesList[grade].sections[sectionIndex] = data;
+          // section.edit = false;
+          this.getGradeList();
+          this.gradesList[section.grade].edit = true;
+          this.setActiveGrade(this.gradesList[section.grade]);
+          this.toastr.success('Section ' + section.section + ' Added for class ' + this.activeGrade.grade, 'Success', {closeButton: true});
+        }, error => {
+          console.log(error);
+          this.toastr.error('Error while updating Section name', 'Error', { closeButton: true });
+          if (this.activeGrade.grade === section.grade) {
+            this.activeGrade.sections.pop();
           }
-        }
-        delete section.add;
-        this.toastr.success('Section ' + section.name + ' Added for class ' + this.activeClass.name, 'Success', {closeButton: true});
+        });
       } else {
         this.toastr.error('Provide Section name', 'Error', { closeButton: true });
       }
-    }
-
-    ngOnDestroy() {
-      this.subscriptionList.forEach((s) => s.unsubscribe());
-      this.subscriptionList = [];
     }
 }
