@@ -3,7 +3,7 @@ import {Router} from '@angular/router';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {AuthenticationService} from '../_service/auth.service';
 import { first } from 'rxjs/operators';
-import {AlertService} from '../_service/alert.service';
+import {ToastrService} from 'ngx-toastr';
 
 @Component({
     selector: 'app-main',
@@ -21,12 +21,11 @@ export class MainComponent implements OnInit {
     loginForm: FormGroup;
     loading = false;
     submitted = false;
-    returnUrl: string;
 
     constructor(public ngZone: NgZone,
                 private formBuilder: FormBuilder,
                 private router: Router,
-                private alertService: AlertService,
+                private toastr: ToastrService,
                 private authenticationService: AuthenticationService) {
         this.changeMode();
         window.onresize = (e) => {
@@ -50,8 +49,6 @@ export class MainComponent implements OnInit {
         username: ['', Validators.required],
         password: ['', Validators.required]
       });
-
-      this.authenticationService.logout();
     }
 
   get f() { return this.loginForm.controls; }
@@ -73,7 +70,7 @@ export class MainComponent implements OnInit {
           this.loading = false;
         },
         error => {
-          this.alertService.error(error);
+          this.toastr.error(`Login Failed ${error}`, 'Error', { closeButton: true });
           this.loading = false;
         });
   }

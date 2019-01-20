@@ -15,7 +15,7 @@
           <!-- Name Column -->
           <ng-container matColumnDef="name">
             <th mat-header-cell *matHeaderCellDef mat-sort-header="firstName"> Name </th>
-            <td mat-cell *matCellDef="let row"> {{row.firstName + ' ' + row.lastName}} </td>
+            <td mat-cell *matCellDef="let row" (click)="redirectToProfile(row)"> {{row.firstName + ' ' + row.lastName}} </td>
           </ng-container>
 
           <!-- Staff Id Column -->
@@ -33,10 +33,10 @@
           <!-- Course Column -->
           <ng-container matColumnDef="courseType">
             <th mat-header-cell *matHeaderCellDef mat-sort-header="schoolInfo.board"> Course </th>
-            <td mat-cell *matCellDef="let row"> {{row.schoolInfo.board}} </td>
+            <td mat-cell class="cursor-pointer" *matCellDef="let row"> {{row.schoolInfo.board}} </td>
           </ng-container>
 
-          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
           <tr mat-row *matRowDef="let row; columns: displayedColumns;">
           </tr>
         </table>

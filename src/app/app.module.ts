@@ -15,7 +15,6 @@ import {AuthenticationService} from './_service/auth.service';
 import {HTTP_INTERCEPTORS, HttpClientModule} from '@angular/common/http';
 import {JwtInterceptor} from './_interceptors/jwt.interceptor';
 import {ErrorInterceptor} from './_interceptors/error.interceptor';
-import {AlertService} from './_service/alert.service';
 import {ReactiveFormsModule} from '@angular/forms';
 
 @NgModule({
@@ -38,7 +37,6 @@ import {ReactiveFormsModule} from '@angular/forms';
   ],
   providers: [
     AuthenticationService,
-    AlertService,
     { provide: HTTP_INTERCEPTORS, useClass: JwtInterceptor, multi: true },
     { provide: HTTP_INTERCEPTORS, useClass: ErrorInterceptor, multi: true },
   ],

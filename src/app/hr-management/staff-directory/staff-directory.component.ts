@@ -1,11 +1,12 @@
 import {Component, OnInit, ViewChild} from '@angular/core';
 import {MatPaginator, MatSort, MatTableDataSource} from '@angular/material';
 import {StaffService} from '../../_service/staff.service';
+import {Router} from '@angular/router';
 
 @Component({
   selector: 'app-staff-directory',
   templateUrl: './staff-directory.component.html',
-  styleUrls: ['./staff-directory.component.scss']
+  styleUrls: ['./staff-directory.component.scss'],
 })
 export class StaffDirectoryComponent implements OnInit {
   staffList;
@@ -14,7 +15,7 @@ export class StaffDirectoryComponent implements OnInit {
   @ViewChild(MatPaginator) paginator: MatPaginator;
   @ViewChild(MatSort) sort: MatSort;
 
-  constructor(private staffService: StaffService) {}
+  constructor(private staffService: StaffService, private router: Router) {}
 
   ngOnInit() {
     this.staffService.getStaffListBySchoolId()
@@ -32,5 +33,9 @@ export class StaffDirectoryComponent implements OnInit {
     if (this.dataSource.paginator) {
       this.dataSource.paginator.firstPage();
     }
+  }
+
+  redirectToProfile(row) {
+    this.router.navigate([`/hr_management/profile/${row.id}`]);
   }
 }
