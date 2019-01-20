@@ -21,6 +21,7 @@ export class MainComponent implements OnInit {
     loginForm: FormGroup;
     loading = false;
     submitted = false;
+    uc;
 
     constructor(public ngZone: NgZone,
                 private formBuilder: FormBuilder,
@@ -68,6 +69,11 @@ export class MainComponent implements OnInit {
         data => {
           this.isLoggedIn = true;
           this.loading = false;
+          this.authenticationService.setUserContext().subscribe(user => {
+            localStorage.setItem('user_context', JSON.stringify(user));
+            this.uc = user;
+            console.log(this.uc);
+          });
         },
         error => {
           this.toastr.error(`Login Failed ${error}`, 'Error', { closeButton: true });

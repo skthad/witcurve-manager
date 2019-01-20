@@ -53,6 +53,17 @@ mat-toolbar {
   color: wheat !important;
 }
 
+.logo {
+  height: 3.5rem;
+  img {
+    height: 100%;
+  }
+}
+
+.greetings {
+  font-size: 1.4rem;
+}
+
 .solo-link {
   height: 4.8rem;
   display: flex !important;
