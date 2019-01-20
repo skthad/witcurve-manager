@@ -7,9 +7,6 @@ import {ToastrService} from 'ngx-toastr';
   styleUrls: ['./setup-time-table.component.scss']
 })
 export class SetupTimeTableComponent implements OnInit {
-  sectionList = [
-    '1A', '1B', '2A', '2B', '2C', '3A', '3B', '4A', '4B'
-  ];
   Arr = Array;
   breaksCount = 0;
   breaks = [];
@@ -83,7 +80,7 @@ export class SetupTimeTableComponent implements OnInit {
     let totalMin: number, hrCurr: number, minCurr: number, x: number, y: number;
 
     for (const br in this.breaks) {
-      if (this.breaks[br].startAfter === count - 2) {
+      if (this.breaks[br].startAfter === count - 1) {
         totalMin = min + this.breaks[br].duration;
         x = Math.floor(totalMin / 60);
         y = (totalMin % 60);
