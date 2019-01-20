@@ -8,7 +8,7 @@ import { StaffPayrollComponent } from './staff-payroll/staff-payroll.component';
 import {WitcurveManagerSharedModule} from '../shared';
 import {RouterModule} from '@angular/router';
 import {HR_MANAGEMENT} from './hr-management.route';
-import {MaterialModule} from '../material.module'
+import {MaterialModule} from '../material.module';
 import {StaffService} from '../_service/staff.service';
 import {ProfileComponent} from './profile/profile.component';
 
