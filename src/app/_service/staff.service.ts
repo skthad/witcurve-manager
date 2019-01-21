@@ -3,13 +3,29 @@ import { HttpClient } from '@angular/common/http';
 import { map } from 'rxjs/operators';
 
 import { environment } from '../../environments/environment';
+import * as moment from 'moment';
 
 @Injectable()
 export class StaffService {
   constructor(private http: HttpClient) { }
 
   getStaffListBySchoolId(schoolId = 1) {
+    console.log(moment().subtract(30, 'days').format('YYYY-MM-DD'));
     return this.http.get<any>(`${environment.apiUrl}/api/staff/schools/${schoolId}`);
+  }
+
+  getStaffDetailById(id) {
+    return this.http.get<any>(`${environment.apiUrl}/api/staff/${id}`);
+  }
+
+  getStaffAttendanceById(id) {
+    const toDate = moment().format('YYYY-MM-DD');
+    const fromDate = moment().subtract(30, 'days').format('YYYY-MM-DD');
+    return this.http.get<any>(`${environment.apiUrl}/api/event/attendance?fromDate=${fromDate}&toDate=${toDate}&staffId=${id}`);
+  }
+
+  getStaffPayrollById(id) {
+    return this.http.get<any>(`${environment.apiUrl}/api/payroll-details/${id}`);
   }
 
 }
