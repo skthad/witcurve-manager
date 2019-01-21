@@ -73,22 +73,58 @@
             </li>
           </ul>
           <div class="tab-content" id="myTabContent">
-            <div class="tab-pane fade show active padding-10" id="inbox" role="tabpanel" aria-labelledby="home-tab">
-              <div class="form-group row">
+            <div class="tab-pane fade show active" id="inbox" role="tabpanel" aria-labelledby="home-tab">
+              <div class="form-group row" style="margin: 0;">
                 <select class="form-control col-sm-3" [(ngModel)]="inboxType">
-                  <option value="1" selected>Meeting Request</option>
-                  <option value="2">Personal</option>
+                  <option value="MEETING_REQUEST" selected>Meeting Request</option>
+                  <option value="PERSONAL">Personal</option>
                 </select>
+              </div>
+
+              <div class="margin-top-10 io-wrapper">
+                <mat-accordion>
+                  <mat-expansion-panel *ngFor="let m of inbox[inboxType].content; let index;">
+                    <mat-expansion-panel-header>
+                      <mat-panel-title>
+                        {{'From: ' + m.messageDTOs[0].fromUserName}}
+                      </mat-panel-title>
+                      <mat-panel-description>
+                        {{moment(m.createdDate).format('DD/MM/YYYY hh:mmA')}}
+                      </mat-panel-description>
+                    </mat-expansion-panel-header>
+                    <div class="padding-15">
+                      hi
+                    </div>
+                  </mat-expansion-panel>
+                </mat-accordion>
               </div>
             </div>
 
-            <div class="tab-pane fade padding-10" id="outbox" role="tabpanel" aria-labelledby="profile-tab">
-              <div class="form-group row">
+            <div class="tab-pane fade" id="outbox" role="tabpanel" aria-labelledby="profile-tab">
+              <div class="form-group row" style="margin: 0;">
                 <select class="form-control col-sm-3" [(ngModel)]="outboxType">
-                  <option value="1" selected>Meeting Request</option>
-                  <option value="2">Personal</option>
-                  <option value="3">Subject Note</option>
+                  <option value="MEETING_REQUEST" selected>Meeting Request</option>
+                  <option value="PERSONAL">Personal</option>
+                  <option value="SUBJECT_NOTE">Subject Note</option>
                 </select>
+              </div>
+
+              <div class="margin-top-10 io-wrapper">
+                <mat-accordion>
+                  <mat-expansion-panel *ngFor="let m of outbox[outboxType].content; let index;">
+                    <mat-expansion-panel-header>
+                      <mat-panel-title>
+                        {{'From: ' + m.messageDTOs[0].fromUserName}}
+                      </mat-panel-title>
+                      <mat-panel-description>
+                        {{moment(m.createdDate).format('DD/MM/YYYY hh:mmA')}}
+                      </mat-panel-description>
+                    </mat-expansion-panel-header>
+                    <div class="padding-15">
+                      hi
+                    </div>
+                  </mat-expansion-panel>
+                </mat-accordion>
               </div>
             </div>
           </div>

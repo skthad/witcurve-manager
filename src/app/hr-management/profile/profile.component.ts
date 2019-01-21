@@ -19,16 +19,16 @@ export class ProfileComponent {
   staffInfo;
 
   inbox = {
-    MEETING_REQUEST: [],
-    PERSONAL: []
+    MEETING_REQUEST: {},
+    PERSONAL: {}
   };
   outbox = {
-    MEETING_REQUEST: [],
-    PERSONAL: [],
-    SUBJECT_NOTE: [],
+    MEETING_REQUEST: {},
+    PERSONAL: {},
+    SUBJECT_NOTE: {},
   };
-  inboxType = 1;
-  outboxType = 1;
+  inboxType = 'MEETING_REQUEST';
+  outboxType = 'MEETING_REQUEST';
 
   constructor(private staffService: StaffService, private route: ActivatedRoute) {
     this.route.params.subscribe(params => {

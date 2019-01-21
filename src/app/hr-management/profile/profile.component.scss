@@ -34,3 +34,10 @@
     background-size: cover;
   }
 }
+
+.io-wrapper {
+  .mat-expansion-panel-header {
+    padding: 0 15px;
+    height: 35px;
+  }
+}
