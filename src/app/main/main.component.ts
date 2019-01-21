@@ -34,6 +34,10 @@ export class MainComponent implements OnInit {
                 this.changeMode();
             });
         };
+        const uc = this.authenticationService.getUserContext();
+        if (uc) {
+          this.uc = uc;
+        }
     }
 
     checkLogin() {

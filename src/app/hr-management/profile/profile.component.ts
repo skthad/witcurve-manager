@@ -9,9 +9,16 @@ import {ActivatedRoute} from '@angular/router';
   styleUrls: ['./profile.component.scss']
 })
 export class ProfileComponent {
+  staffId;
   constructor(private staffService: StaffService, private route: ActivatedRoute) {
     this.route.params.subscribe(params => {
+      this.staffId = params.id;
+      this.setStaffDetails();
       console.log(params);
     });
+  }
+
+  setStaffDetails() {
+
   }
 }
