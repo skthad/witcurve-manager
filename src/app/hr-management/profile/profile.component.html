@@ -32,7 +32,14 @@
             <tbody>
               <tr *ngFor="let i of Arr(miy).fill(1), let x = index">
                 <td class="bold">{{moment().subtract(x, 'months').format('MMM YYYY')}}</td>
-                <td *ngFor="let i of Arr(daysInMonth).fill(1), let x = index">P</td>
+                <td class="pa" *ngFor="let i of Arr(daysInMonth).fill(1), let ind = index">
+                  <div class="invalid-date" *ngIf="moment().subtract(x, 'months').daysInMonth() < ind+1">
+                    <i class="fa fa-close"></i>
+                  </div>
+                  <div class="valid-date" *ngIf="moment().subtract(x, 'months').daysInMonth() >= ind+1">
+                    <div>P</div>
+                  </div>
+                </td>
               </tr>
             </tbody>
           </table>
