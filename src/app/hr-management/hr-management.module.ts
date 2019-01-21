@@ -11,6 +11,7 @@ import {HR_MANAGEMENT} from './hr-management.route';
 import {MaterialModule} from '../material.module';
 import {StaffService} from '../_service/staff.service';
 import {ProfileComponent} from './profile/profile.component';
+import { AddStaffComponent } from './add-staff/add-staff.component';
 
 @NgModule({
   declarations: [
@@ -20,6 +21,7 @@ import {ProfileComponent} from './profile/profile.component';
     SubAllocationComponent,
     StaffPayrollComponent,
     ProfileComponent,
+    AddStaffComponent,
   ],
   providers: [StaffService],
   imports: [

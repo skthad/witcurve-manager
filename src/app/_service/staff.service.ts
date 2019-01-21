@@ -28,4 +28,8 @@ export class StaffService {
     return this.http.get<any>(`${environment.apiUrl}/api/payroll-details/${id}`);
   }
 
+  createStaff(staff) {
+    return this.http.post<any>(`${environment.apiUrl}/api/staff`, staff);
+}
+
 }
