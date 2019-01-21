@@ -1,6 +1,17 @@
 <div class="profile-container">
-  <div class="staff-info">
-
+  <div class="staff-info mat-elevation-z8" *ngIf="staffInfo">
+    <h3>
+      <div mat-card-avatar class="example-header-image"></div>
+      {{staffInfo.firstName + ' ' + staffInfo.lastName }}
+    </h3>
+    <h5>{{staffInfo.staffId}}</h5>
+    <div class="minor-info">
+      <span>{{staffInfo.schoolInfo.board}}</span>
+      <span>
+        <i class="fa fa-phone" aria-hidden="true"></i>
+              &nbsp;+91-{{staffInfo.primaryPhone}}
+      </span>
+    </div>
   </div>
 
   <div class="tab-container mat-elevation-z8">
@@ -10,7 +21,21 @@
           &nbsp;Attendance
         </ng-template>
         <div class="padding-15">
-          Attendance
+          <table class="table table-bordered att-table">
+            <thead>
+              <tr>
+                <th>Month</th>
+                <th *ngFor="let i of Arr(daysInMonth).fill(1), let x = index">{{x+1 > 9 ? '' + (x+1) : '0' + (x+1)}}</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr *ngFor="let i of Arr(miy).fill(1), let x = index">
+                <td class="bold">{{moment().subtract(x, 'months').format('MMM YYYY')}}</td>
+                <td *ngFor="let i of Arr(daysInMonth).fill(1), let x = index">P</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </mat-tab>
 
