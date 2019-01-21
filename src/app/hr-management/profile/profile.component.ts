@@ -3,6 +3,7 @@ import {MatPaginator, MatSort, MatTableDataSource} from '@angular/material';
 import {StaffService} from '../../_service/staff.service';
 import {ActivatedRoute} from '@angular/router';
 import * as moment from 'moment';
+import {forkJoin} from 'rxjs';
 
 @Component({
   selector: 'staff-profile',
@@ -17,11 +18,46 @@ export class ProfileComponent {
   moment = moment;
   staffInfo;
 
+  inbox = {
+    MEETING_REQUEST: [],
+    PERSONAL: []
+  };
+  outbox = {
+    MEETING_REQUEST: [],
+    PERSONAL: [],
+    SUBJECT_NOTE: [],
+  };
+  inboxType = 1;
+  outboxType = 1;
+
   constructor(private staffService: StaffService, private route: ActivatedRoute) {
     this.route.params.subscribe(params => {
       this.staffId = params.id;
       this.setStaffDetails();
       console.log(params);
+    });
+  }
+
+  tabChanged(ev) {
+    if (ev.index === 2) {
+      this.setUpActivityLogs();
+    }
+  }
+
+  setUpActivityLogs() {
+    forkJoin(
+      this.staffService.getActivityLog(this.staffId, 'inbox', 'MEETING_REQUEST'),
+      this.staffService.getActivityLog(this.staffId, 'inbox', 'PERSONAL'),
+      this.staffService.getActivityLog(this.staffId, 'out', 'MEETING_REQUEST'),
+      this.staffService.getActivityLog(this.staffId, 'out', 'PERSONAL'),
+      this.staffService.getActivityLog(this.staffId, 'out', 'SUBJECT_NOTE'),
+    ).subscribe(([r1, r2, r3, r4, r5]) => {
+      this.inbox.MEETING_REQUEST = r1;
+      this.inbox.PERSONAL = r2;
+      this.outbox.MEETING_REQUEST = r3;
+      this.outbox.PERSONAL = r4;
+      this.outbox.SUBJECT_NOTE = r5;
+      console.log(this.outbox);
     });
   }
 

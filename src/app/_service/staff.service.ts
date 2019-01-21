@@ -30,6 +30,14 @@ export class StaffService {
 
   createStaff(staff) {
     return this.http.post<any>(`${environment.apiUrl}/api/staff`, staff);
-}
+  }
+
+  getActivityLog(id, io, type) {
+    if (io === 'inbox') {
+      return this.http.get<any>(`${environment.apiUrl}/api/message-thread/user/${id}/inbox?type=${type}`);
+    } else {
+      return this.http.get<any>(`${environment.apiUrl}/api/message-thread/user/${id}/outbox?type=${type}`);
+    }
+  }
 
 }
