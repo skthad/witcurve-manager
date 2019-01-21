@@ -36,6 +36,6 @@ export class StaffDirectoryComponent implements OnInit {
   }
 
   redirectToProfile(row) {
-    this.router.navigate([`/hr_management/profile/${row.id}`]);
+    this.router.navigate([`/hr_management/staff_directory/${row.id}`]);
   }
 }
