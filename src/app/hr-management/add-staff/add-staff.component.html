@@ -1,0 +1,93 @@
+<div class="add-staff mat-elevation-z8 padding-15">
+  <div class="add-staff-form">
+    <mat-form-field>
+      <mat-select [(value)]="staffInfo.type" placeholder="Staff Role">
+        <mat-option value="TEACHING">
+          Teacher
+        </mat-option>
+        <mat-option value="ADMIN">
+          Admin
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <div class="col-num-3">
+      <mat-form-field class="name">
+        <input [(ngModel)]="staffInfo.firstName" required matInput placeholder="First Name" value="">
+      </mat-form-field>
+
+      <mat-form-field class="name">
+        <input [(ngModel)]="staffInfo.middleName" matInput placeholder="Middle Name" value="">
+      </mat-form-field>
+
+      <mat-form-field class="name">
+        <input [(ngModel)]="staffInfo.lastName" matInput placeholder="Last Name" value="">
+      </mat-form-field>
+    </div>
+
+    <div class="col-num-2">
+      <mat-form-field class="address">
+        <input [(ngModel)]="staffInfo.address1" matInput placeholder="House/Flat No." value="">
+      </mat-form-field>
+
+      <mat-form-field class="address">
+        <input [(ngModel)]="staffInfo.address2" matInput placeholder="Location" value="">
+      </mat-form-field>
+    </div>
+
+    <div class="col-num-5">
+      <mat-form-field class="addex">
+        <input [(ngModel)]="staffInfo.city" matInput placeholder="City" value="">
+      </mat-form-field>
+
+      <mat-form-field class="addex">
+        <input [(ngModel)]="staffInfo.district" matInput placeholder="District" value="">
+      </mat-form-field>
+
+      <mat-form-field class="addex">
+        <input [(ngModel)]="staffInfo.state" matInput placeholder="State" value="">
+      </mat-form-field>
+
+      <mat-form-field class="addex">
+        <input [(ngModel)]="staffInfo.country" matInput placeholder="Country" value="">
+      </mat-form-field>
+
+      <mat-form-field class="addex">
+        <input [(ngModel)]="staffInfo.pincode" type="number" matInput placeholder="ZIP" value="">
+      </mat-form-field>
+    </div>
+
+    <div class="personal-info">
+      <div class="title">Personal Info</div>
+      <div class="col-num-3">
+        <mat-form-field class="name">
+          <input [(ngModel)]="staffInfo.joiningDate" matInput [matDatepicker]="picker" placeholder="Joining Date">
+          <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker startView="year" [startAt]="startDate"></mat-datepicker>
+        </mat-form-field>
+
+        <mat-form-field class="name">
+          <input [(ngModel)]="staffInfo.dateOfBirth" matInput [matDatepicker]="picker1" placeholder="DOB">
+          <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
+          <mat-datepicker #picker1 startView="year" [startAt]="startDate"></mat-datepicker>
+        </mat-form-field>
+
+        <mat-form-field class="name">
+          <input [(ngModel)]="staffInfo.primaryPhone" matInput placeholder="Primary Phone" value="">
+        </mat-form-field>
+      </div>
+
+      <div class="col-num-3">
+        <mat-form-field class="name">
+          <input [(ngModel)]="staffInfo.secondaryPhone" matInput placeholder="Secondary Phone" value="">
+        </mat-form-field>
+
+        <mat-form-field class="name">
+          <input [(ngModel)]="staffInfo.bloodGroup" matInput placeholder="Blood Group" value="">
+        </mat-form-field>
+      </div>
+    </div>
+  </div>
+
+  <button mat-raised-button (click)="addStaff()"><i class="fa fa-plus"></i>&nbsp;Add Staff</button>
+</div>

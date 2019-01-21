@@ -5,6 +5,7 @@ import {LeaveManagementComponent} from './leave-management/leave-management.comp
 import {SubAllocationComponent} from './sub-allocation/sub-allocation.component';
 import {StaffPayrollComponent} from './staff-payroll/staff-payroll.component';
 import {ProfileComponent} from './profile/profile.component';
+import {AddStaffComponent} from './add-staff/add-staff.component';
 
 const CHILD_ROUTES: Routes = [
     {
@@ -59,7 +60,15 @@ const CHILD_ROUTES: Routes = [
           pageTitle: 'Staff Profile',
           breadcrumb: 'Profile'
         }
-    },
+    }, {
+        path: 'add_staff',
+        component: AddStaffComponent,
+        data: {
+          autorities: [],
+          pageTitle: 'Add Staff',
+          breadcrumb: 'Add Staff'
+        }
+    }
 ];
 
 export const HR_MANAGEMENT: Routes = [
