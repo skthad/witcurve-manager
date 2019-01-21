@@ -52,7 +52,7 @@ const CHILD_ROUTES: Routes = [
           breadcrumb: 'Staff Payroll'
         }
     }, {
-        path: 'profile/:id',
+        path: 'staff_directory/:id',
         component: ProfileComponent,
         data: {
           authorities: [],
