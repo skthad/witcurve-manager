@@ -15,6 +15,8 @@ export class ProfileComponent {
   daysInMonth = 31;
   miy = 12;
   moment = moment;
+  staffInfo;
+
   constructor(private staffService: StaffService, private route: ActivatedRoute) {
     this.route.params.subscribe(params => {
       this.staffId = params.id;
@@ -24,6 +26,9 @@ export class ProfileComponent {
   }
 
   setStaffDetails() {
-
+    this.staffService.getStaffDetailById(this.staffId).subscribe(info => {
+      this.staffInfo = info;
+      console.log(this.staffInfo);
+    });
   }
 }

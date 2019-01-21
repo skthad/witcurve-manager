@@ -1,6 +1,17 @@
 <div class="profile-container">
-  <div class="staff-info">
-
+  <div class="staff-info mat-elevation-z8" *ngIf="staffInfo">
+    <h3>
+      <div mat-card-avatar class="example-header-image"></div>
+      {{staffInfo.firstName + ' ' + staffInfo.lastName }}
+    </h3>
+    <h5>{{staffInfo.staffId}}</h5>
+    <div class="minor-info">
+      <span>{{staffInfo.schoolInfo.board}}</span>
+      <span>
+        <i class="fa fa-phone" aria-hidden="true"></i>
+              &nbsp;+91-{{staffInfo.primaryPhone}}
+      </span>
+    </div>
   </div>
 
   <div class="tab-container mat-elevation-z8">
