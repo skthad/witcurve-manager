@@ -10,7 +10,21 @@
           &nbsp;Attendance
         </ng-template>
         <div class="padding-15">
-          Attendance
+          <table class="table table-bordered att-table">
+            <thead>
+              <tr>
+                <th>Month</th>
+                <th *ngFor="let i of Arr(daysInMonth).fill(1), let x = index">{{x+1 > 9 ? '' + (x+1) : '0' + (x+1)}}</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr *ngFor="let i of Arr(miy).fill(1), let x = index">
+                <td class="bold">{{moment().subtract(x, 'months').format('MMM YYYY')}}</td>
+                <td *ngFor="let i of Arr(daysInMonth).fill(1), let x = index">P</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </mat-tab>
 
