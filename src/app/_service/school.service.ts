@@ -32,4 +32,13 @@ export class SchoolService {
         return res;
       }));
   }
+
+  /*get general slot details*/
+  getActiveGSDByStandardId(standardId) {
+    return this.http.get<any>(`${environment.apiUrl}/api/general-slot-details/standard/${standardId}/?status=ACTIVE`);
+  }
+
+  getSCDByStandardId(standardId) {
+    return this.http.get<any>(`${environment.apiUrl}/api/slot-course-details/standard/${standardId}`);
+  }
 }
