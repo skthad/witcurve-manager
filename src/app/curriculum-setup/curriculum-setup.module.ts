@@ -10,7 +10,7 @@ import {SectionTimetableComponent} from './section-timetable/section-timetable.c
 import {SetupTimeTableComponent} from './setup-time-table/setup-time-table.component';
 import {MaterialModule} from '../material.module';
 import {NgxMaterialTimepickerModule} from 'ngx-material-timepicker';
-import {SchoolService} from '../_service/school.service';
+import {StandardService} from '../_service/standard.service';
 
 @NgModule({
     imports: [
@@ -27,7 +27,7 @@ import {SchoolService} from '../_service/school.service';
       SubjectCourseComponent,
       SetupTimeTableComponent
     ],
-    providers: [SchoolService],
+    providers: [StandardService],
     schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 export class WitcurveCurriculumSetupModule {}
