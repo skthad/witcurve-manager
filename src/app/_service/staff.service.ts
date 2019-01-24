@@ -44,4 +44,8 @@ export class StaffService {
     return this.http.get<any>(`${environment.apiUrl}/api/course-teacher/teacher/${id}`);
   }
 
+  getLeaveLettersByStaffId(id) {
+    return this.http.get<any>(`${environment.apiUrl}/api/leave-application/staff/${id}?sessionId=1`);
+  }
+
 }
