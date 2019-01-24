@@ -1,4 +1,4 @@
-import {Component, OnInit, ViewChild} from '@angular/core';
+import {AfterViewInit, Component, OnInit, ViewChild} from '@angular/core';
 import {MatPaginator, MatSort, MatTableDataSource} from '@angular/material';
 import {StaffService} from '../../_service/staff.service';
 import {ActivatedRoute} from '@angular/router';
@@ -10,7 +10,9 @@ import {forkJoin} from 'rxjs';
   templateUrl: './profile.component.html',
   styleUrls: ['./profile.component.scss']
 })
-export class ProfileComponent {
+export class ProfileComponent implements AfterViewInit {
+  @ViewChild('tabGroup') tabGroup;
+
   staffId;
   Arr = Array;
   daysInMonth = 31;
@@ -42,6 +44,10 @@ export class ProfileComponent {
     if (ev.index === 2) {
       this.setUpActivityLogs();
     }
+  }
+
+  ngAfterViewInit() {
+    console.log('afterViewInit => ', this.tabGroup.selectedIndex);
   }
 
   setUpActivityLogs() {

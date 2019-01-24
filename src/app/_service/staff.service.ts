@@ -40,4 +40,8 @@ export class StaffService {
     }
   }
 
+  getResponsibilitiesByStaffId(id) {
+    return this.http.get<any>(`${environment.apiUrl}/api/course-teacher/teacher/${id}`);
+  }
+
 }
