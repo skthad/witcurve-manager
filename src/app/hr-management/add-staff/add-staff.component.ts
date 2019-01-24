@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import {StaffService} from '../../_service/staff.service';
 import * as moment from 'moment';
+import {ActivatedRoute} from '@angular/router';
 
 @Component({
   selector: 'app-add-staff',
@@ -11,7 +12,19 @@ export class AddStaffComponent implements OnInit {
   staffInfo = {
     type: 'TEACHING',
   };
-  constructor(private staffService: StaffService) { }
+  staffId;
+  formType = 'add';
+  constructor(private staffService: StaffService, private route: ActivatedRoute) {
+    this.route.params.subscribe(params => {
+      if (params && params.id) {
+        this.formType = 'edit';
+        this.staffId = params.id;
+        this.staffService.getStaffDetailById(this.staffId).subscribe(info => {
+          this.staffInfo = info;
+        });
+      }
+    });
+  }
 
   ngOnInit() {
   }
