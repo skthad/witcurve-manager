@@ -101,6 +101,28 @@
                   <mat-expansion-panel-header>
                     <mat-panel-title>
                       <div>
+                        <i class="fa fa-child witcurve-blue" aria-hidden="true"></i>
+                        <span class="expanded-nav-titles witcurve-blue">Student Information</span></div>
+                    </mat-panel-title>
+                  </mat-expansion-panel-header>
+                  <a class="side-nav-details" [routerLink]="['/student_info/student_directory']" routerLinkActive="active">
+                    &nbsp;Student List
+                  </a>
+                  <a class="side-nav-details" [routerLink]="['/student_info/student_attendance']" routerLinkActive="active">
+                    &nbsp;Student Attendance
+                  </a>
+                  <a class="side-nav-details" [routerLink]="['/student_info/add_student']" routerLinkActive="active">
+                    &nbsp;Add Student
+                  </a>
+                </mat-expansion-panel>
+              </mat-accordion>
+            </li>
+            <li>
+              <mat-accordion>
+                <mat-expansion-panel [expanded]="true">
+                  <mat-expansion-panel-header>
+                    <mat-panel-title>
+                      <div>
                         <i class="fa fa-graduation-cap witcurve-blue" aria-hidden="true"></i>
                         <span class="expanded-nav-titles witcurve-blue">Academics</span></div>
                     </mat-panel-title>
