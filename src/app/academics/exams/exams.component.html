@@ -1,0 +1,76 @@
+
+<mat-horizontal-stepper #stepper>
+  <mat-step [stepControl]="firstFormGroup">
+    <form [formGroup]="firstFormGroup">
+      <ng-template matStepLabel>Step 1</ng-template>
+      <mat-form-field>
+        <input matInput placeholder="Name of Exam" formControlName="examName" required>
+      </mat-form-field>
+      <div class="dates-wrapper">
+        <mat-form-field>
+          <input matInput [min]="minDate" [max]="maxDate" [matDatepicker]="picker1" placeholder="Start date">
+          <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
+          <mat-datepicker #picker1></mat-datepicker>
+        </mat-form-field>
+        <mat-form-field>
+          <input matInput [min]="minDate" [max]="maxDate" [matDatepicker]="picker2" placeholder="End date">
+          <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
+          <mat-datepicker #picker2></mat-datepicker>
+        </mat-form-field>
+      </div>
+      <br/>
+      <div class="slots-wrapper">
+        <mat-list>
+          <mat-list-item>
+            <div class="item-header">
+              <h3>Forenoon Slot</h3>
+            </div>
+            <div class="time-wrapper">
+              <mat-form-field>
+                <input matInput placeholder="Hours" type="number" formControlName="timeHoursSlotOne" required>
+              </mat-form-field>
+              <mat-form-field>
+                <input matInput placeholder="Minutes" type="number" formControlName="timeMiutesSlotOne" required>
+              </mat-form-field>
+              <!-- <mat-slide-toggle [(ngModel)]="forenoonAmPmChange" [checked]="forenoonAmPm == 'AM'">
+                {{forenoonAmPm}}
+              </mat-slide-toggle> -->
+            </div>
+            <div class="duration-wrapper">
+              <mat-form-field>
+                <input matInput placeholder="Duration in Minutes" type="number" formControlName="durationMiutesSlotOne" required>
+              </mat-form-field>
+            </div>
+          </mat-list-item>
+          <mat-divider></mat-divider>
+          <mat-list-item>Item 2</mat-list-item>
+          <mat-divider></mat-divider>
+          <mat-list-item>Item 3</mat-list-item>
+        </mat-list>
+      </div>
+      <div>
+        <button mat-button matStepperNext>Next</button>
+      </div>
+    </form>
+  </mat-step>
+  <mat-step [stepControl]="secondFormGroup">
+    <form [formGroup]="secondFormGroup">
+      <ng-template matStepLabel>Fill out your address</ng-template>
+      <mat-form-field>
+        <input matInput placeholder="Address" formControlName="secondCtrl" required>
+      </mat-form-field>
+      <div>
+        <button mat-button matStepperPrevious>Back</button>
+        <button mat-button matStepperNext>Next</button>
+      </div>
+    </form>
+  </mat-step>
+  <mat-step>
+    <ng-template matStepLabel>Done</ng-template>
+    You are now done.
+    <div>
+      <button mat-button matStepperPrevious>Back</button>
+      <button mat-button (click)="stepper.reset()">Reset</button>
+    </div>
+  </mat-step>
+</mat-horizontal-stepper>

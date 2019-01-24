@@ -1,0 +1,6 @@
+.ng-invalid:not(form) {
+    border-left: none !important;
+  }
+  .ng-valid[required], .ng-valid.required {
+    border-left: none !important;
+}
