@@ -2,7 +2,9 @@
   <div class="staff-info mat-elevation-z8" *ngIf="staffInfo">
     <h3>
       <div mat-card-avatar class="example-header-image"></div>
-      {{staffInfo.firstName + ' ' + staffInfo.lastName }}
+      <div>{{staffInfo.firstName + ' ' + staffInfo.lastName }}</div>
+      <div class="flex1"></div>
+      <a class="pull-right inline-block" [routerLink]="['/hr_management/edit_staff/' + staffId]"><i class="fa fa-pencil"></i></a>
     </h3>
     <h5>{{staffInfo.staffId}}</h5>
     <div class="minor-info">

@@ -68,7 +68,15 @@ const CHILD_ROUTES: Routes = [
           pageTitle: 'Add Staff',
           breadcrumb: 'Add Staff'
         }
-    }
+    }, {
+        path: 'edit_staff/:id',
+        component: AddStaffComponent,
+        data: {
+          autorities: [],
+          pageTitle: 'Edit Staff',
+          breadcrumb: 'Edit Staff'
+        }
+      }
 ];
 
 export const HR_MANAGEMENT: Routes = [
