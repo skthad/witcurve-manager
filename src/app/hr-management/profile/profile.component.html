@@ -15,7 +15,7 @@
   </div>
 
   <div class="tab-container mat-elevation-z8">
-    <mat-tab-group (selectedTabChange)="tabChanged($event)">
+    <mat-tab-group (selectedTabChange)="tabChanged($event)" #tabGroup>
       <mat-tab>
         <ng-template mat-tab-label>
           &nbsp;Attendance
