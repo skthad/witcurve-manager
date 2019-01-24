@@ -32,11 +32,13 @@ export class ProfileComponent implements AfterViewInit {
   inboxType = 'MEETING_REQUEST';
   outboxType = 'MEETING_REQUEST';
 
+  leaveRequests;
+  filterLeave =  {approved: null};
+
   constructor(private staffService: StaffService, private route: ActivatedRoute) {
     this.route.params.subscribe(params => {
       this.staffId = params.id;
       this.setStaffDetails();
-      console.log(params);
     });
   }
 
@@ -70,7 +72,10 @@ export class ProfileComponent implements AfterViewInit {
   setStaffDetails() {
     this.staffService.getStaffDetailById(this.staffId).subscribe(info => {
       this.staffInfo = info;
-      console.log(this.staffInfo);
+    });
+
+    this.staffService.getLeaveLettersByStaffId(this.staffId).subscribe(leaveReqs => {
+      this.leaveRequests = leaveReqs;
     });
   }
 }
