@@ -5,7 +5,7 @@ import { map } from 'rxjs/operators';
 import { environment } from '../../environments/environment';
 
 @Injectable()
-export class SchoolService {
+export class StandardService {
   constructor(private http: HttpClient) { }
 
   getStandardListBySchoolId(schoolId = 1) {
@@ -40,5 +40,23 @@ export class SchoolService {
 
   getSCDByStandardId(standardId) {
     return this.http.get<any>(`${environment.apiUrl}/api/slot-course-details/standard/${standardId}`);
+  }
+
+  getCourseTeacherByStandardId(standardId) {
+    return this.http.get<any>(`${environment.apiUrl}/api/course-teacher/standard/${standardId}`);
+  }
+
+  updateCourseTeacher(courseTeacher) {
+    return this.http.put<any>(`${environment.apiUrl}/api/course-teacher`, courseTeacher)
+      .pipe(map(res => {
+        return res;
+      }));
+  }
+
+  createCourseTeacher(courseTeacher) {
+    return this.http.post<any>(`${environment.apiUrl}/api/course-teacher`, courseTeacher)
+      .pipe(map(res => {
+        return res;
+      }));
   }
 }
