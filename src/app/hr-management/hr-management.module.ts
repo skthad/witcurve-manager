@@ -1,5 +1,4 @@
 import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { StaffDirectoryComponent } from './staff-directory/staff-directory.component';
 import { StaffAttendanceComponent } from './staff-attendance/staff-attendance.component';
 import { LeaveManagementComponent } from './leave-management/leave-management.component';
