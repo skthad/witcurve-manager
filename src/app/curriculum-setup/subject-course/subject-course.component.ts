@@ -15,7 +15,6 @@ export class SubjectCourseComponent implements OnInit, OnDestroy {
         masterCourse: '',
         courseCode: '',
         displayName: '',
-        subCourse: '',
         sections: [],
         courseId: null
     };
@@ -75,7 +74,6 @@ export class SubjectCourseComponent implements OnInit, OnDestroy {
         masterCourse: '',
         courseCode: '',
         displayName: '',
-        subCourse: '',
         sections: [],
         courseId: null
       };
