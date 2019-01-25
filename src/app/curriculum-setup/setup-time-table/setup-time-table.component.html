@@ -30,10 +30,12 @@
       <div class="margin-top-5 flex-3">
         <div class="margin-right-25">
           <mat-form-field>
-            <mat-select placeholder="Start After" [(value)]="br.startAfter">
-              <mat-option [value]="period.value" *ngFor="let period of br.periodDD">
-                {{period.name}}
-              </mat-option>
+            <mat-select placeholder="Start After" [(value)]="br.startAfter" (selectionChange)="breakChange(br)">
+              <ng-container *ngFor="let period of br.periodDD">
+                <mat-option [value]="period.value" *ngIf="!period.isDisable">
+                  {{period.name}}
+                </mat-option>
+              </ng-container>
             </mat-select>
           </mat-form-field>
         </div>
@@ -43,7 +45,7 @@
             <input min="0" max="75" matInput type="number" placeholder="Duration(mins)" [(ngModel)]="br.duration">
           </mat-form-field>
         </div>
-        <div (click)="deleteBreak(br.id)">delete</div>
+        <div (click)="deleteBreak(br)" class="pointer">delete</div>
       </div>
     </div>
 
