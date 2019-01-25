@@ -4,13 +4,13 @@ import { map } from 'rxjs/operators';
 
 import { environment } from '../../environments/environment';
 import * as moment from 'moment';
+import {AuthenticationService} from './auth.service';
 
 @Injectable()
 export class StaffService {
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient, private authService: AuthenticationService) { }
 
   getStaffListBySchoolId(schoolId = 1) {
-    console.log(moment().subtract(30, 'days').format('YYYY-MM-DD'));
     return this.http.get<any>(`${environment.apiUrl}/api/staff/schools/${schoolId}`);
   }
 
@@ -46,6 +46,14 @@ export class StaffService {
 
   getLeaveLettersByStaffId(id) {
     return this.http.get<any>(`${environment.apiUrl}/api/leave-application/staff/${id}?sessionId=1`);
+  }
+
+  getAttendanceForSchoolInfo(date) {
+    const uc = this.authService.getUserContext();
+    const scId = uc.currentUser.staffDTO.schoolInfo.id;
+    const toDate = moment(date).format('YYYY-MM-DD');
+    const fromDate = moment(date).subtract(14, 'days').format('YYYY-MM-DD');
+    return this.http.get<any>(`${environment.apiUrl}/api/event/attendance?fromDate=${fromDate}&toDate=${toDate}&schoolInfoId=${scId}`);
   }
 
 }
