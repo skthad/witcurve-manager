@@ -43,6 +43,7 @@
             <input min="0" max="75" matInput type="number" placeholder="Duration(mins)" [(ngModel)]="br.duration">
           </mat-form-field>
         </div>
+        <div (click)="deleteBreak(br.id)">delete</div>
       </div>
     </div>
 
