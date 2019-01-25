@@ -1,10 +1,10 @@
-<div class="add-staff mat-elevation-z8">
+<div class="add-staff mat-elevation-z8" *ngIf="formType !== 'edit' || this.staffInfo">
   <mat-horizontal-stepper [linear]="formType === 'add'" #stepper>
-    <mat-step>
-      <ng-template matStepLabel>Fill Staff Detail</ng-template>
-      <div class="add-staff-form margin-top-15">
+    <mat-step [stepControl]="employeeFormGroup">
+      <ng-template matStepLabel>Staff Detail</ng-template>
+      <form [formGroup]="employeeFormGroup" class="add-staff-form margin-top-15">
         <mat-form-field>
-          <mat-select [(value)]="staffInfo.type" placeholder="Staff Role">
+          <mat-select formControlName="type" placeholder="Staff Role">
             <mat-option value="TEACHING">
               Teacher
             </mat-option>
@@ -16,47 +16,48 @@
 
         <div class="col-num-3">
           <mat-form-field class="name">
-            <input [(ngModel)]="staffInfo.firstName" required matInput placeholder="First Name" value="">
+            <input formControlName="firstName" matInput placeholder="First Name">
+            <mat-error *ngIf="employeeFormGroup.get('firstName').errors">{{getErrorMessage('firstName')}}</mat-error>
           </mat-form-field>
 
           <mat-form-field class="name">
-            <input [(ngModel)]="staffInfo.middleName" matInput placeholder="Middle Name" value="">
+            <input formControlName="middleName" matInput placeholder="Middle Name">
           </mat-form-field>
 
           <mat-form-field class="name">
-            <input [(ngModel)]="staffInfo.lastName" matInput placeholder="Last Name" value="">
+            <input formControlName="lastName" matInput placeholder="Last Name">
           </mat-form-field>
         </div>
 
         <div class="col-num-2">
           <mat-form-field class="address">
-            <input [(ngModel)]="staffInfo.address1" matInput placeholder="House/Flat No." value="">
+            <input formControlName="address1" matInput placeholder="House/Flat No." >
           </mat-form-field>
 
           <mat-form-field class="address">
-            <input [(ngModel)]="staffInfo.address2" matInput placeholder="Location" value="">
+            <input formControlName="address2" matInput placeholder="Location" >
           </mat-form-field>
         </div>
 
         <div class="col-num-5">
           <mat-form-field class="addex">
-            <input [(ngModel)]="staffInfo.city" matInput placeholder="City" value="">
+            <input formControlName="city" matInput placeholder="City" >
           </mat-form-field>
 
           <mat-form-field class="addex">
-            <input [(ngModel)]="staffInfo.district" matInput placeholder="District" value="">
+            <input formControlName="district" matInput placeholder="District" >
           </mat-form-field>
 
           <mat-form-field class="addex">
-            <input [(ngModel)]="staffInfo.state" matInput placeholder="State" value="">
+            <input formControlName="state" matInput placeholder="State" >
           </mat-form-field>
 
           <mat-form-field class="addex">
-            <input [(ngModel)]="staffInfo.country" matInput placeholder="Country" value="">
+            <input formControlName="country" matInput placeholder="Country" >
           </mat-form-field>
 
           <mat-form-field class="addex">
-            <input [(ngModel)]="staffInfo.pincode" type="number" matInput placeholder="ZIP" value="">
+            <input formControlName="pincode" type="number" matInput placeholder="ZIP" >
           </mat-form-field>
         </div>
 
@@ -64,34 +65,36 @@
           <div class="title">Personal Info</div>
           <div class="col-num-3">
             <mat-form-field class="name">
-              <input [(ngModel)]="staffInfo.joiningDate" matInput [matDatepicker]="picker" placeholder="Joining Date">
+              <input matInput formControlName="joiningDate" [matDatepicker]="picker" placeholder="Joining Date">
               <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
               <mat-datepicker #picker startView="year" [startAt]="startDate"></mat-datepicker>
             </mat-form-field>
 
             <mat-form-field class="name">
-              <input [(ngModel)]="staffInfo.dateOfBirth" matInput [matDatepicker]="picker1" placeholder="DOB">
+              <input matInput formControlName="dateOfBirth" [matDatepicker]="picker1" placeholder="DOB">
               <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
               <mat-datepicker #picker1 startView="year" [startAt]="startDate"></mat-datepicker>
             </mat-form-field>
 
             <mat-form-field class="name">
-              <input [(ngModel)]="staffInfo.primaryPhone" matInput placeholder="Primary Phone" value="">
+              <input formControlName="primaryPhone" matInput placeholder="Primary Phone" >
+              <mat-error *ngIf="employeeFormGroup.get('primaryPhone').errors">{{getErrorMessage('primaryPhone')}}</mat-error>
             </mat-form-field>
           </div>
 
           <div class="col-num-3">
             <mat-form-field class="name">
-              <input [(ngModel)]="staffInfo.secondaryPhone" matInput placeholder="Secondary Phone" value="">
+              <input formControlName="secondaryPhone" matInput placeholder="Secondary Phone" >
+              <mat-error *ngIf="employeeFormGroup.get('secondaryPhone').errors">{{getErrorMessage('secondaryPhone')}}</mat-error>
             </mat-form-field>
 
             <mat-form-field class="name">
-              <input [(ngModel)]="staffInfo.bloodGroup" matInput placeholder="Blood Group" value="">
+              <input formControlName="bloodGroup" matInput placeholder="Blood Group" >
             </mat-form-field>
           </div>
         </div>
-      </div>
-      <button mat-raised-button (click)="addStaff()"><i class="fa fa-plus"></i>&nbsp;Add Staff</button>
+      </form>
+      <button type="submit" mat-raised-button (click)="addStaff()">Add/Update Staff</button>
     </mat-step>
 
     <mat-step>

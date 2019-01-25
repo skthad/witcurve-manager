@@ -11,6 +11,7 @@ import {MaterialModule} from '../material.module';
 import {StaffService} from '../_service/staff.service';
 import {ProfileComponent} from './profile/profile.component';
 import { AddStaffComponent } from './add-staff/add-staff.component';
+import {ReactiveFormsModule} from '@angular/forms';
 
 @NgModule({
   declarations: [
@@ -25,6 +26,7 @@ import { AddStaffComponent } from './add-staff/add-staff.component';
   providers: [StaffService],
   imports: [
     WitcurveManagerSharedModule,
+    ReactiveFormsModule,
     MaterialModule,
     RouterModule.forChild([...HR_MANAGEMENT]),
   ]
