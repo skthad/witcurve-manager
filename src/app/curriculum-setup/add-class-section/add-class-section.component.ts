@@ -41,9 +41,6 @@ export class AddClassSectionComponent implements OnInit {
             school: {
               id: standard.schoolInfo.id
             },
-            term: {
-              id: standard.term.id
-            },
           };
         }
         this.gradesList[standard.grade].sections.push({
@@ -53,9 +50,6 @@ export class AddClassSectionComponent implements OnInit {
           classTeacherId: standard.classTeacherId,
           school: {
             id: standard.schoolInfo.id
-          },
-          term: {
-            id: standard.term.id
           },
         });
       }
@@ -126,7 +120,6 @@ export class AddClassSectionComponent implements OnInit {
         grade: grade,
         classTeacherId: this.gradesList[grade].classTeacherId,
         school: this.gradesList[grade].school,
-        term: this.gradesList[grade].term,
       };
       this.activeGrade.sections.push(newSection);
     }

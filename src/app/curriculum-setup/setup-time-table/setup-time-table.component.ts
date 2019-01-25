@@ -7,8 +7,6 @@ import {ToastrService} from 'ngx-toastr';
   styleUrls: ['./setup-time-table.component.scss']
 })
 export class SetupTimeTableComponent implements OnInit {
-  Arr = Array;
-  breaksCount = 0;
   breaks = [];
   sections = [];
   time: any;
@@ -16,6 +14,9 @@ export class SetupTimeTableComponent implements OnInit {
   durationPeriod = 45;
   viewPreview = false;
   header = [];
+  breakIds = [];
+  /*startAfter: breakId*/
+  selectedBreaks = {};
 
   constructor(private toastr: ToastrService) {
   }
@@ -28,12 +29,60 @@ export class SetupTimeTableComponent implements OnInit {
       return;
     }
     const periodDD = [];
-    for (let i = 0; i < this.numPeriod; i++) {
-      periodDD.push({name: 'Period ' + (i + 1), value: i, isDisabled: this.checkPer(i)});
+    for (let i = 0; i < this.numPeriod - 1; i++) {
+      if (!this.checkPer(i)) {
+        periodDD.push({name: 'Period ' + (i + 1), value: i});
+      }
     }
+    const br = {
+      startAfter: periodDD[0].value,
+      duration: 30,
+      periodDD: periodDD,
+      id: this.getBreakId()
+    };
+    this.breaks.push(br);
+    this.breakChange(br);
+  }
 
-    this.breaksCount++;
-    this.breaks.push({startAfter: null, duration: 30, periodDD: periodDD});
+
+  breakChange(br) {
+    this.selectedBreaks[br.id] = br.startAfter;
+    this.changePeriodsForOtherBreaksOnBreakChange(br);
+  }
+
+  changePeriodsForOtherBreaksOnBreakChange(bk) {
+    for (const br of this.breaks) {
+      if (bk.id !== br.id) {
+        for (let i = 0; i < br.periodDD.length; i++) {
+          if (br.periodDD[i].value === this.selectedBreaks[bk.id]) {
+            br.periodDD[i].isDisable = true;
+          } else {
+            br.periodDD[i].isDisable = false;
+          }
+        }
+      }
+    }
+  }
+
+  deleteBreak(br) {
+    delete this.selectedBreaks[br.id];
+    for (let i = 0; i < this.breaks.length; i++) {
+      if (this.breaks[i].id === br.id) {
+        this.breaks.splice(i, 1);
+        break;
+      }
+    }
+    this.changePeriodsForOtherBreaksOnBreakChange(br);
+  }
+
+  getBreakId() {
+    if (this.breakIds.length === 0) {
+      this.breakIds.push(0);
+    } else {
+      const lastId = this.breakIds[this.breakIds.length - 1];
+      this.breakIds.push(lastId + 1);
+    }
+    return this.breakIds[this.breakIds.length - 1];
   }
 
   checkPer(i) {
@@ -54,54 +103,58 @@ export class SetupTimeTableComponent implements OnInit {
       return;
     }
 
-    this. header = [];
+    this.header = [];
 
-    const count = this.numPeriod + this.breaksCount;
-    for (let i = 0; i < count ; i++) {
-      const time = this.setTime(i);
-      this.header.push(time);
+    for (let i = 0; i < this.numPeriod; i++) {
+      this.addPeriodOrBreak(i);
     }
 
     console.log(this.header);
     this.viewPreview = true;
   }
 
-  setTime(count) {
-    if (count === 0) {
+  addPeriodOrBreak(count) {
+    if (this.header.length === 0) {
       const h = this.time.hour;
       const m = this.time.minute;
-
-      return {time: ((h > 12 ? (h - 12) : h) + ':' +  (m < 10 ? '0' + m : m) + (h < 12 ? 'AM' : 'PM')), isBreak: false};
-    }
-    const lastPer = this.header[this.header.length - 1].time;
-    const hr = parseInt(lastPer.split(':')[0], 10);
-    const min = parseInt(lastPer.split(':')[1], 10);
-    console.log(lastPer, hr, min);
-    let totalMin: number, hrCurr: number, minCurr: number, x: number, y: number;
-
-    for (const br in this.breaks) {
-      if (this.breaks[br].startAfter === count - 1) {
-        totalMin = min + this.breaks[br].duration;
-        x = Math.floor(totalMin / 60);
-        y = (totalMin % 60);
-        hrCurr = hr + x;
-        minCurr = y;
-        return {
-          time: ((hrCurr > 12 ? (hrCurr - 12) : hrCurr) + ':' +  (minCurr < 10 ? '0' + minCurr : minCurr) + (hrCurr < 12 ? 'AM' : 'PM')),
-          isBreak: true
-        };
+      this.header.push(
+        {
+          time: ((h > 12 ? (h - 12) : h) + ':' +  (m < 10 ? '0' + m : m) + (h < 12 ? 'AM' : 'PM')),
+          isBreak: false,
+        });
+    } else {
+      // if (!this.header[this.header.length - 1].isBreak) {
+      const lastPer = this.header[this.header.length - 1].time;
+      const hr = parseInt(lastPer.split(':')[0], 10);
+      const min = parseInt(lastPer.split(':')[1], 10);
+      console.log(lastPer, hr, min);
+      let totalMin: number = min + this.durationPeriod;
+      let hrCurr: number, minCurr: number, x: number, y: number;
+      for (const br in this.breaks) {
+        if (this.breaks[br].startAfter === count - 1) {
+          x = Math.floor(totalMin / 60);
+          y = (totalMin % 60);
+          hrCurr = hr + x;
+          minCurr = y;
+          totalMin = totalMin + this.breaks[br].duration;
+          this.header.push({
+            time: ((hrCurr > 12 ? (hrCurr - 12) : hrCurr) + ':' + (minCurr < 10 ? '0' + minCurr : minCurr) + (hrCurr < 12 ? 'AM' : 'PM')),
+            isBreak: true
+          });
+          break;
+        }
       }
+
+      x = Math.floor(totalMin / 60);
+      y = (totalMin % 60);
+      hrCurr = hr + x;
+      minCurr = y;
+
+      this.header.push({
+        time: ((hrCurr > 12 ? (hrCurr - 12) : hrCurr) + ':' +  (minCurr < 10 ? '0' + minCurr : minCurr) + (hrCurr < 12 ? 'AM' : 'PM')),
+        isBreak: false
+      });
+      // }
     }
-
-    totalMin = min + this.durationPeriod;
-    x = Math.floor(totalMin / 60);
-    y = (totalMin % 60);
-    hrCurr = hr + x;
-    minCurr = y;
-
-    return {
-      time: ((hrCurr > 12 ? (hrCurr - 12) : hrCurr) + ':' +  (minCurr < 10 ? '0' + minCurr : minCurr) + (hrCurr < 12 ? 'AM' : 'PM')),
-      isBreak: false
-    };
   }
 }
