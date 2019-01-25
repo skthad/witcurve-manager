@@ -14,6 +14,7 @@ export class AddStaffComponent implements OnInit {
   staffId;
   formType = 'add';
   employeeFormGroup: FormGroup;
+  empPayrollFG: FormGroup;
 
   constructor(private staffService: StaffService, private route: ActivatedRoute, private fbuilder: FormBuilder) {
     this.route.params.subscribe(params => {
@@ -23,6 +24,7 @@ export class AddStaffComponent implements OnInit {
         this.staffService.getStaffDetailById(this.staffId).subscribe(info => {
           this.staffInfo = info;
           this.initializeForm();
+          this.initializePayroll();
         });
       }
     });
@@ -31,6 +33,7 @@ export class AddStaffComponent implements OnInit {
   ngOnInit() {
     if (this.formType !== 'edit') {
       this.initializeForm();
+      this.initializePayroll();
     }
   }
 
@@ -55,6 +58,20 @@ export class AddStaffComponent implements OnInit {
     });
   }
 
+  initializePayroll() {
+    this.empPayrollFG = this.fbuilder.group({
+      'basicSalary': [0],
+      'houseRentAllowance': [0],
+      'conveyanceAllowance': [0],
+      'medicalAllowance': [0],
+      'managerialAllowance': [0],
+      'leaveTravelAllowance': [0],
+      'providentFund': [0],
+      'professionalTax': [0],
+      'incomeTax': [0]
+    });
+  }
+
   getErrorMessage(prop) {
     console.log(this.employeeFormGroup.get(prop).errors);
     const err = this.employeeFormGroup.get(prop).errors;
@@ -65,6 +82,13 @@ export class AddStaffComponent implements OnInit {
     }
 
     return 'err';
+  }
+
+  getErrorMessageP(prop) {
+    const err = this.empPayrollFG.get(prop).errors;
+    if (err) {
+      return 'err';
+    }
   }
 
   addStaff() {

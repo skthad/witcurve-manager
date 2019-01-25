@@ -109,6 +109,59 @@
 
     <mat-step>
       <ng-template matStepLabel>Payroll</ng-template>
+      <form [formGroup]="empPayrollFG" class="add-staff-form margin-top-15">
+        <div class="col-num-3">
+          <mat-form-field class="name">
+            <input matInput formControlName="basicSalary" placeholder="Basic Salary">
+            <mat-error *ngIf="empPayrollFG.get('basicSalary').errors">{{getErrorMessageP('basicSalary')}}</mat-error>
+          </mat-form-field>
+
+          <mat-form-field class="name">
+            <input matInput formControlName="houseRentAllowance" placeholder="HRA">
+            <mat-error *ngIf="empPayrollFG.get('houseRentAllowance').errors">{{getErrorMessageP('houseRentAllowance')}}</mat-error>
+          </mat-form-field>
+
+          <mat-form-field class="name">
+            <input formControlName="conveyanceAllowance" matInput placeholder="Conveyance Allowance" >
+            <mat-error *ngIf="empPayrollFG.get('conveyanceAllowance').errors">{{getErrorMessageP('conveyanceAllowance')}}</mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="col-num-3">
+          <mat-form-field class="name">
+            <input matInput formControlName="medicalAllowance" placeholder="Medical Allowance">
+            <mat-error *ngIf="empPayrollFG.get('medicalAllowance').errors">{{getErrorMessageP('medicalAllowance')}}</mat-error>
+          </mat-form-field>
+
+          <mat-form-field class="name">
+            <input matInput formControlName="managerialAllowance" placeholder="Managerial Allowance">
+            <mat-error *ngIf="empPayrollFG.get('managerialAllowance').errors">{{getErrorMessageP('managerialAllowance')}}</mat-error>
+          </mat-form-field>
+
+          <mat-form-field class="name">
+            <input formControlName="leaveTravelAllowance" matInput placeholder="Leave Travel Allowance" >
+            <mat-error *ngIf="empPayrollFG.get('leaveTravelAllowance').errors">{{getErrorMessageP('leaveTravelAllowance')}}</mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="col-num-3">
+          <mat-form-field class="name">
+            <input matInput formControlName="providentFund" placeholder="Provident Fund">
+            <mat-error *ngIf="empPayrollFG.get('providentFund').errors">{{getErrorMessageP('providentFund')}}</mat-error>
+          </mat-form-field>
+
+          <mat-form-field class="name">
+            <input matInput formControlName="professionalTax" placeholder="Professional Tax">
+            <mat-error *ngIf="empPayrollFG.get('professionalTax').errors">{{getErrorMessageP('professionalTax')}}</mat-error>
+          </mat-form-field>
+
+          <mat-form-field class="name">
+            <input formControlName="incomeTax" matInput placeholder="Income Tax" >
+            <mat-error *ngIf="empPayrollFG.get('incomeTax').errors">{{getErrorMessageP('incomeTax')}}</mat-error>
+          </mat-form-field>
+        </div>
+      </form>
+      <button type="submit" mat-raised-button (click)="addPayrollForStaff()">Add/Update Payroll</button>
     </mat-step>
 
     <mat-step>
