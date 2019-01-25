@@ -177,3 +177,10 @@
 .cursor-pointer {
   cursor: pointer !important;
 }
+
+.mat-form-field-subscript-wrapper {
+  margin-top: 0.3rem !important;
+  .mat-error {
+    font-size: 1rem !important;
+  }
+}

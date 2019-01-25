@@ -32,32 +32,39 @@
         <div class="col-num-2">
           <mat-form-field class="address">
             <input formControlName="address1" matInput placeholder="House/Flat No." >
+            <mat-error *ngIf="employeeFormGroup.get('address1').errors">{{getErrorMessage('address1')}}</mat-error>
           </mat-form-field>
 
           <mat-form-field class="address">
             <input formControlName="address2" matInput placeholder="Location" >
+            <mat-error *ngIf="employeeFormGroup.get('address2').errors">{{getErrorMessage('address2')}}</mat-error>
           </mat-form-field>
         </div>
 
         <div class="col-num-5">
           <mat-form-field class="addex">
             <input formControlName="city" matInput placeholder="City" >
+            <mat-error *ngIf="employeeFormGroup.get('city').errors">{{getErrorMessage('city')}}</mat-error>
           </mat-form-field>
 
           <mat-form-field class="addex">
             <input formControlName="district" matInput placeholder="District" >
+            <mat-error *ngIf="employeeFormGroup.get('district').errors">{{getErrorMessage('district')}}</mat-error>
           </mat-form-field>
 
           <mat-form-field class="addex">
             <input formControlName="state" matInput placeholder="State" >
+            <mat-error *ngIf="employeeFormGroup.get('state').errors">{{getErrorMessage('state')}}</mat-error>
           </mat-form-field>
 
           <mat-form-field class="addex">
             <input formControlName="country" matInput placeholder="Country" >
+            <mat-error *ngIf="employeeFormGroup.get('country').errors">{{getErrorMessage('country')}}</mat-error>
           </mat-form-field>
 
           <mat-form-field class="addex">
             <input formControlName="pincode" type="number" matInput placeholder="ZIP" >
+            <mat-error *ngIf="employeeFormGroup.get('pincode').errors">{{getErrorMessage('pincode')}}</mat-error>
           </mat-form-field>
         </div>
 
@@ -66,12 +73,14 @@
           <div class="col-num-3">
             <mat-form-field class="name">
               <input matInput formControlName="joiningDate" [matDatepicker]="picker" placeholder="Joining Date">
+              <mat-error *ngIf="employeeFormGroup.get('joiningDate').errors">{{getErrorMessage('joiningDate')}}</mat-error>
               <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
               <mat-datepicker #picker startView="year" [startAt]="startDate"></mat-datepicker>
             </mat-form-field>
 
             <mat-form-field class="name">
               <input matInput formControlName="dateOfBirth" [matDatepicker]="picker1" placeholder="DOB">
+              <mat-error *ngIf="employeeFormGroup.get('dateOfBirth').errors">{{getErrorMessage('dateOfBirth')}}</mat-error>
               <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
               <mat-datepicker #picker1 startView="year" [startAt]="startDate"></mat-datepicker>
             </mat-form-field>
@@ -90,6 +99,7 @@
 
             <mat-form-field class="name">
               <input formControlName="bloodGroup" matInput placeholder="Blood Group" >
+              <mat-error *ngIf="employeeFormGroup.get('bloodGroup').errors">{{getErrorMessage('bloodGroup')}}</mat-error>
             </mat-form-field>
           </div>
         </div>
