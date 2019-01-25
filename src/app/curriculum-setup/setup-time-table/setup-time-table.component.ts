@@ -107,14 +107,17 @@ export class SetupTimeTableComponent implements OnInit {
       const hr = parseInt(lastPer.split(':')[0], 10);
       const min = parseInt(lastPer.split(':')[1], 10);
       console.log(lastPer, hr, min);
-      let totalMin: number, hrCurr: number, minCurr: number, x: number, y: number;
+      let totalMin: number = min + this.durationPeriod;
+      let hrCurr: number, minCurr: number, x: number, y: number;
+      // let isBreakPresent = false;
       for (const br in this.breaks) {
         if (this.breaks[br].startAfter === count - 1) {
-          totalMin = min + this.breaks[br].duration;
           x = Math.floor(totalMin / 60);
           y = (totalMin % 60);
           hrCurr = hr + x;
           minCurr = y;
+          // isBreakPresent = true;
+          totalMin = totalMin + this.breaks[br].duration;
           this.header.push({
             time: ((hrCurr > 12 ? (hrCurr - 12) : hrCurr) + ':' + (minCurr < 10 ? '0' + minCurr : minCurr) + (hrCurr < 12 ? 'AM' : 'PM')),
             isBreak: true
@@ -123,7 +126,9 @@ export class SetupTimeTableComponent implements OnInit {
         }
       }
 
-      totalMin = min + this.durationPeriod;
+      // if (!isBreakPresent) {
+      //   totalMin = totalMin + this.durationPeriod;
+      // }
       x = Math.floor(totalMin / 60);
       y = (totalMin % 60);
       hrCurr = hr + x;
