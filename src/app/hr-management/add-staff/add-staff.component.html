@@ -1,7 +1,7 @@
-<div class="add-staff mat-elevation-z8">
+<div class="add-staff mat-elevation-z8" *ngIf="formType !== 'edit' || this.staffInfo">
   <mat-horizontal-stepper [linear]="formType === 'add'" #stepper>
     <mat-step [stepControl]="employeeFormGroup">
-      <ng-template matStepLabel>Fill Staff Detail</ng-template>
+      <ng-template matStepLabel>Staff Detail</ng-template>
       <form [formGroup]="employeeFormGroup" class="add-staff-form margin-top-15">
         <mat-form-field>
           <mat-select formControlName="type" placeholder="Staff Role">
@@ -17,6 +17,7 @@
         <div class="col-num-3">
           <mat-form-field class="name">
             <input formControlName="firstName" matInput placeholder="First Name">
+            <mat-error *ngIf="employeeFormGroup.get('firstName').errors">{{getErrorMessage('firstName')}}</mat-error>
           </mat-form-field>
 
           <mat-form-field class="name">
@@ -77,12 +78,14 @@
 
             <mat-form-field class="name">
               <input formControlName="primaryPhone" matInput placeholder="Primary Phone" >
+              <mat-error *ngIf="employeeFormGroup.get('primaryPhone').errors">{{getErrorMessage('primaryPhone')}}</mat-error>
             </mat-form-field>
           </div>
 
           <div class="col-num-3">
             <mat-form-field class="name">
               <input formControlName="secondaryPhone" matInput placeholder="Secondary Phone" >
+              <mat-error *ngIf="employeeFormGroup.get('secondaryPhone').errors">{{getErrorMessage('secondaryPhone')}}</mat-error>
             </mat-form-field>
 
             <mat-form-field class="name">
