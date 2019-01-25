@@ -5,7 +5,13 @@
         Attendance Report
       </ng-template>
       <div class="att-report margin-top-10">
-
+        <div>
+          <mat-form-field class="example-full-width">
+            <input matInput [(ngModel)]="selectedDate" (dateChange)="fetchFresh()" [min]="minDate" [max]="maxDate" [matDatepicker]="picker" placeholder="Choose a date">
+            <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+          </mat-form-field>
+        </div>
         <table class="table table-hover">
           <thead>
           <tr>

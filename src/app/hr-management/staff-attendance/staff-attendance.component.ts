@@ -9,6 +9,7 @@ import * as moment from 'moment';
 })
 export class StaffAttendanceComponent implements OnInit {
   selectedDate = new Date();
+  maxDate = new Date();
   rawAttendance;
   formattedAL;
   dateHeader = [];
@@ -16,6 +17,15 @@ export class StaffAttendanceComponent implements OnInit {
   constructor(private staffService: StaffService) { }
 
   ngOnInit() {
+    this.staffService.getAttendanceForSchoolInfo(this.selectedDate).subscribe(attList => {
+      this.rawAttendance = attList;
+      this.formatAttendanceData();
+    });
+
+    this.setHeader();
+  }
+
+  fetchFresh() {
     this.staffService.getAttendanceForSchoolInfo(this.selectedDate).subscribe(attList => {
       this.rawAttendance = attList;
       this.formatAttendanceData();
