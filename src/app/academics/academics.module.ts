@@ -12,6 +12,11 @@ import {MatDatepickerModule} from '@angular/material/datepicker';
 import {MatListModule} from '@angular/material/list';
 import {MatDividerModule} from '@angular/material/divider';
 import {MatSlideToggleModule} from '@angular/material/slide-toggle';
+import {MatButtonModule} from '@angular/material/button';
+import {MatTableModule} from '@angular/material/table';
+import {MatSelectModule} from '@angular/material/select';
+import {MatButtonToggleModule} from '@angular/material/button-toggle';
+import {MatCardModule} from '@angular/material/card';
 
 
 @NgModule({
@@ -23,8 +28,13 @@ import {MatSlideToggleModule} from '@angular/material/slide-toggle';
         MatInputModule,
         MatDividerModule,
         MatListModule,
+        MatCardModule,
         MatDatepickerModule,
         MatSlideToggleModule,
+        MatTableModule,
+        MatButtonToggleModule,
+        MatSelectModule,
+        MatButtonModule,
         RouterModule.forChild([ ...ACADEMICS_ROUTE ])
     ],
     declarations: [
