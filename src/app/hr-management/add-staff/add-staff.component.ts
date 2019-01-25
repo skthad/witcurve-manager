@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import {StaffService} from '../../_service/staff.service';
 import * as moment from 'moment';
 import {ActivatedRoute} from '@angular/router';
+import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 
 @Component({
   selector: 'app-add-staff',
@@ -9,34 +10,60 @@ import {ActivatedRoute} from '@angular/router';
   styleUrls: ['./add-staff.component.scss']
 })
 export class AddStaffComponent implements OnInit {
-  staffInfo = {
-    type: 'TEACHING',
-  };
+  staffInfo: any;
   staffId;
   formType = 'add';
-  constructor(private staffService: StaffService, private route: ActivatedRoute) {
+  employeeFormGroup: FormGroup;
+
+  constructor(private staffService: StaffService, private route: ActivatedRoute, private fbuilder: FormBuilder) {
     this.route.params.subscribe(params => {
       if (params && params.id) {
         this.formType = 'edit';
         this.staffId = params.id;
         this.staffService.getStaffDetailById(this.staffId).subscribe(info => {
           this.staffInfo = info;
+          this.initializeForm();
         });
       }
     });
   }
 
   ngOnInit() {
+    if (this.formType !== 'edit') {
+      this.initializeForm();
+    }
+  }
+
+  initializeForm() {
+    this.employeeFormGroup = this.fbuilder.group({
+      'firstName': [this.staffInfo ? this.staffInfo.firstName : '', Validators.required],
+      'middleName': [this.staffInfo ? this.staffInfo.middleName : ''],
+      'lastName': [this.staffInfo ? this.staffInfo.lastName : ''],
+      'bloodGroup': [this.staffInfo ? this.staffInfo.bloodGroup : 'O_POSITIVE', Validators.required],
+      'type': [this.staffInfo ? this.staffInfo.type : 'TEACHING', Validators.required],
+      'address1': [this.staffInfo ? this.staffInfo.address1 : '', Validators.required],
+      'address2': [this.staffInfo ? this.staffInfo.address2 : '', Validators.required],
+      'city': [this.staffInfo ? this.staffInfo.city : '', Validators.required],
+      'district': [this.staffInfo ? this.staffInfo.district : '', Validators.required],
+      'state': [this.staffInfo ? this.staffInfo.state : '', Validators.required],
+      'country': [this.staffInfo ? this.staffInfo.country : '', Validators.required],
+      'pincode': [this.staffInfo ? this.staffInfo.pincode : '', Validators.required],
+      'joiningDate': [this.staffInfo ? new Date(this.staffInfo.joiningDate) : '', Validators.required],
+      'dateOfBirth': [this.staffInfo ? new Date(this.staffInfo.dateOfBirth) : '', Validators.required],
+      'primaryPhone': [this.staffInfo ? this.staffInfo.primaryPhone : '', Validators.required],
+      'secondaryPhone': [this.staffInfo ? this.staffInfo.secondaryPhone : ''],
+    });
   }
 
   addStaff() {
     const uc = JSON.parse(localStorage.getItem('user_context'));
-    this.staffInfo['joiningDate'] = moment(this.staffInfo['joiningDate']).format('YYYY-MM-DD');
+    /*this.staffInfo['joiningDate'] = moment(this.staffInfo['joiningDate']).format('YYYY-MM-DD');
     this.staffInfo['dateOfBirth'] = moment(this.staffInfo['dateOfBirth']).format('YYYY-MM-DD');
     this.staffInfo['schoolInfo'] = uc.currentUser.staffDTO.schoolInfo;
     this.staffService.createStaff(this.staffInfo).subscribe(data => {
       console.log(data);
-    });
+    });*/
+    console.log(this.employeeFormGroup.value);
   }
 
 }
