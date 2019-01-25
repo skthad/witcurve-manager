@@ -13,10 +13,6 @@
                             (inputChanged)="changeInput($event, 'displayName')"></witcurve-input>
         </div>
         <div class="edit-section-inputs">
-            <witcurve-input [displayName]="'SubCourse'" [model]="course?.subCourse"
-                            (inputChanged)="changeInput($event, 'subCourse')"></witcurve-input>
-        </div>
-        <div class="edit-section-inputs">
             <app-sections-select [sections]="course?.sections" (sectionChanged)="changeSection($event)"></app-sections-select>
         </div>
         <div class="margin-left-10">
@@ -37,7 +33,6 @@
                         <th>Master Course</th>
                         <th>Course Code</th>
                         <th>Display Name</th>
-                        <th>SubCourse</th>
                         <th>Sections</th>
                         <th>Actions</th>
                     </tr>
@@ -47,7 +42,6 @@
                         <td>{{ course.masterCourse }}</td>
                         <td>{{ course.courseCode }}</td>
                         <td>{{ course.displayName }}</td>
-                        <td>{{ course.subCourse }}</td>
                       <td>
                         <span class="section-names" *ngFor="let section of course.sections">
                           {{ section?.isSelected ? section?.name : "" }}
