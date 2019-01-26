@@ -49,16 +49,20 @@
       </div>
     </div>
 
-    <button (click)="addBreak()" class="margin-right-25">Add Break</button>
+    <button *ngIf="breaks.length < numPeriod - 1" (click)="addBreak()" class="margin-right-25">Add Break</button>
 
-    <button (click)="showPreview()">Show Preview</button>
+    <button (click)="showPreview()" class="margin-right-25">Show Preview</button>
+    <button (click)="savePreview()">Save Preview</button>
     </div>
 
     <div class="preview" *ngIf="viewPreview">
       <table class="prev">
         <tr>
           <td></td>
-          <td *ngFor="let t of header">{{t.time}}</td>
+          <td *ngFor="let t of header">
+            <div>{{t.time}}</div>
+            <div><span *ngIf="!t.isBreak" class="font-12">(Period {{t.period}})</span></div>
+          </td>
         </tr>
         <tr>
           <td>Monday</td>
