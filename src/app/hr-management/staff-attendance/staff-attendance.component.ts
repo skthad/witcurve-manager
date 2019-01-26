@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import {StaffService} from '../../_service/staff.service';
 import * as moment from 'moment';
+import {MatTableDataSource} from '@angular/material';
 
 @Component({
   selector: 'app-staff-attendance',
@@ -14,7 +15,33 @@ export class StaffAttendanceComponent implements OnInit {
   formattedAL;
   dateHeader = [];
 
-  constructor(private staffService: StaffService) { }
+  staffList;
+  attTypes = [
+    {
+      name: 'Present',
+      value: 'PRESENT',
+    }, {
+      name: 'Absent',
+      value: 'ABSENT',
+    }, {
+      name: 'Half Day',
+      value: 'HALF_DAY',
+    }, {
+      name: 'Late',
+      value: 'LATE',
+    }
+  ];
+
+  constructor(private staffService: StaffService) {
+    this.staffService.getStaffListBySchoolId()
+      .subscribe((data) => {
+        this.staffList = data;
+        for (const st of this.staffList) {
+          st.attendance = null;
+          st.isSaved = false;
+        }
+      });
+  }
 
   ngOnInit() {
     this.staffService.getAttendanceForSchoolInfo(this.selectedDate).subscribe(attList => {
@@ -69,6 +96,28 @@ export class StaffAttendanceComponent implements OnInit {
     }
 
     return '';
+  }
+
+  saveAtt(staff) {
+    if (staff.attendance) {
+      const attObj = [{
+        'name': 'Attendance',
+        'description': null,
+        'type': 'ATTENDANCE',
+        'date': moment().format('YYYY-MM-DD'),
+        'eventStartTime': null,
+        'eventEndTime': null,
+        'staffId': staff.id,
+        'grade': null,
+        'attendaceType': staff.attendance,
+        'schoolInfoId': null
+      }];
+
+      this.staffService.takeAttendance(attObj).subscribe(data => {
+        console.log(data);
+        staff.isSaved = true;
+      });
+    }
   }
 
 }
