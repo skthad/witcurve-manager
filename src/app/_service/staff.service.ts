@@ -56,8 +56,20 @@ export class StaffService {
     return this.http.get<any>(`${environment.apiUrl}/api/event/attendance?fromDate=${fromDate}&toDate=${toDate}&schoolInfoId=${scId}`);
   }
 
+  getTodaysAttendance() {
+    const uc = this.authService.getUserContext();
+    const scId = uc.currentUser.staffDTO.schoolInfo.id;
+    const toDate = moment().format('YYYY-MM-DD');
+    const fromDate = moment().format('YYYY-MM-DD');
+    return this.http.get<any>(`${environment.apiUrl}/api/event/attendance?fromDate=${fromDate}&toDate=${toDate}&schoolInfoId=${scId}`);
+  }
+
   takeAttendance(attData) {
     return this.http.post<any>(`${environment.apiUrl}/api/event`, attData);
+  }
+
+  updateAttendance(attData) {
+    return this.http.put<any>(`${environment.apiUrl}/api/event`, attData);
   }
 
 }
