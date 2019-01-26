@@ -108,7 +108,7 @@ export class StaffAttendanceComponent implements OnInit {
         'eventEndTime': null,
         'staffId': staff.id,
         'grade': null,
-        'attendaceType': staff.attendance,
+        'attendanceType': staff.attendance,
         'schoolInfoId': null
       }];
 
@@ -127,7 +127,7 @@ export class StaffAttendanceComponent implements OnInit {
         'eventEndTime': null,
         'staffId': staff.id,
         'grade': null,
-        'attendaceType': staff.attendance,
+        'attendanceType': staff.attendance,
         'schoolInfoId': null
       }];
 
