@@ -33,11 +33,14 @@ export class StandardService {
       }));
   }
 
-  /*get general slot details*/
-  getActiveGSDByStandardId(standardId) {
-    return this.http.get<any>(`${environment.apiUrl}/api/general-slot-details/standard/${standardId}/?status=ACTIVE`);
+  createGSDs(gsds: any[]) {
+    return this.http.post<any>(`${environment.apiUrl}/api/general-slot-details`, gsds)
+      .pipe(map(res => {
+        return res;
+      }));
   }
 
+  /*get general slot details*/
   getSCDByStandardId(standardId) {
     return this.http.get<any>(`${environment.apiUrl}/api/slot-course-details/standard/${standardId}`);
   }

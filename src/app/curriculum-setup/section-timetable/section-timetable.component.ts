@@ -12,7 +12,7 @@ export class SectionTimetableComponent implements OnInit {
     activatedPeriodCopy;
     schoolDaysList = [];
     courseTeacher = {};
-    standardId =  5;
+    standardId =  1;
 
     constructor(private standardService: StandardService) {}
 
