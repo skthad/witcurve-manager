@@ -17,6 +17,7 @@ import {JwtInterceptor} from './_interceptors/jwt.interceptor';
 import {ErrorInterceptor} from './_interceptors/error.interceptor';
 import {ReactiveFormsModule} from '@angular/forms';
 import {WitcurveStudentInfoModule} from './student-info/student-info.module';
+import {GlobalService} from './_service/global.service';
 
 @NgModule({
   declarations: [
@@ -39,6 +40,7 @@ import {WitcurveStudentInfoModule} from './student-info/student-info.module';
   ],
   providers: [
     AuthenticationService,
+    GlobalService,
     { provide: HTTP_INTERCEPTORS, useClass: JwtInterceptor, multi: true },
     { provide: HTTP_INTERCEPTORS, useClass: ErrorInterceptor, multi: true },
   ],

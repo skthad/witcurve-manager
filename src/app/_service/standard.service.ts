@@ -40,6 +40,10 @@ export class StandardService {
       }));
   }
 
+  getActiveGSDsByStandardId(standardId) {
+    return this.http.get<any>(`${environment.apiUrl}/api/general-slot-details/standard/${standardId}?status=ACTIVE`);
+  }
+
   /*get general slot details*/
   getSCDByStandardId(standardId) {
     return this.http.get<any>(`${environment.apiUrl}/api/slot-course-details/standard/${standardId}`);
