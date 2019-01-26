@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import {StaffService} from '../../_service/staff.service';
 import * as moment from 'moment';
-import {MatTableDataSource} from '@angular/material';
+import {forkJoin} from 'rxjs';
 
 @Component({
   selector: 'app-staff-attendance',
@@ -12,8 +12,8 @@ export class StaffAttendanceComponent implements OnInit {
   selectedDate = new Date();
   maxDate = new Date();
   rawAttendance;
-  formattedAL;
   dateHeader = [];
+  keys = Object.keys;
 
   staffList;
   attTypes = [
@@ -26,55 +26,54 @@ export class StaffAttendanceComponent implements OnInit {
     }, {
       name: 'Half Day',
       value: 'HALF_DAY',
-    }, {
-      name: 'Late',
-      value: 'LATE',
     }
   ];
 
-  constructor(private staffService: StaffService) {
-    this.staffService.getStaffListBySchoolId()
-      .subscribe((data) => {
-        this.staffList = data;
-        for (const st of this.staffList) {
+  constructor(private staffService: StaffService) {}
+
+  setUpTakeAttendance() {
+    forkJoin(
+      this.staffService.getStaffListBySchoolId(),
+      this.staffService.getTodaysAttendance()
+    ).subscribe(([r1, r2]) => {
+      this.staffList = r1;
+      for (const st of this.staffList) {
+        for (const key in r2) {
+          if (key === '' + st.id) {
+            st.attendance = r2[key][0].attendanceType;
+            st.eventId = r2[key][0].id;
+            st.isSaved = true;
+          }
+        }
+        if (!st.isSaved) {
           st.attendance = null;
+          st.eventId = null;
           st.isSaved = false;
         }
-      });
+      }
+
+      console.log(this.staffList);
+    });
+  }
+
+  tabChanged(ev) {
+    if (ev.index === 0) {
+      this.fetchFresh();
+    } else {
+      this.setUpTakeAttendance();
+    }
   }
 
   ngOnInit() {
-    this.staffService.getAttendanceForSchoolInfo(this.selectedDate).subscribe(attList => {
-      this.rawAttendance = attList;
-      this.formatAttendanceData();
-    });
-
-    this.setHeader();
+    this.fetchFresh();
   }
 
   fetchFresh() {
     this.staffService.getAttendanceForSchoolInfo(this.selectedDate).subscribe(attList => {
       this.rawAttendance = attList;
-      this.formatAttendanceData();
     });
 
     this.setHeader();
-  }
-
-  formatAttendanceData() {
-    this.formattedAL = [[]];
-    let empId = this.rawAttendance[0].staffId;
-    let index = 0;
-    for (const ap of this.rawAttendance) {
-      if (empId === ap.staffId) {
-        this.formattedAL[index].push(ap);
-      } else {
-        index++
-        empId = ap.staffId;
-        this.formattedAL.push([ap]);
-      }
-    }
-    console.log(this.formattedAL);
   }
 
   setHeader() {
@@ -89,9 +88,9 @@ export class StaffAttendanceComponent implements OnInit {
   }
 
   findAttForDate(d, i) {
-    for (const dp of this.formattedAL[i]) {
+    for (const dp of this.rawAttendance[i]) {
       if (d.match === dp.date) {
-        return dp.attendanceType;
+        return dp.attendanceType.charAt(0);
       }
     }
 
@@ -99,7 +98,7 @@ export class StaffAttendanceComponent implements OnInit {
   }
 
   saveAtt(staff) {
-    if (staff.attendance) {
+    if (staff.attendance && !staff.eventId) {
       const attObj = [{
         'name': 'Attendance',
         'description': null,
@@ -114,6 +113,25 @@ export class StaffAttendanceComponent implements OnInit {
       }];
 
       this.staffService.takeAttendance(attObj).subscribe(data => {
+        staff.eventId = data[0].id;
+        staff.isSaved = true;
+      });
+    } else {
+      const attObj = [{
+        'id': staff.eventId,
+        'name': 'Attendance',
+        'description': null,
+        'type': 'ATTENDANCE',
+        'date': moment().format('YYYY-MM-DD'),
+        'eventStartTime': null,
+        'eventEndTime': null,
+        'staffId': staff.id,
+        'grade': null,
+        'attendaceType': staff.attendance,
+        'schoolInfoId': null
+      }];
+
+      this.staffService.updateAttendance(attObj).subscribe(data => {
         console.log(data);
         staff.isSaved = true;
       });
