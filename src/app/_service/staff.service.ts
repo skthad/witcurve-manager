@@ -56,4 +56,8 @@ export class StaffService {
     return this.http.get<any>(`${environment.apiUrl}/api/event/attendance?fromDate=${fromDate}&toDate=${toDate}&schoolInfoId=${scId}`);
   }
 
+  takeAttendance(attData) {
+    return this.http.post<any>(`${environment.apiUrl}/api/event`, attData);
+  }
+
 }
