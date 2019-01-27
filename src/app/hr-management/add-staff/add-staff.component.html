@@ -2,19 +2,24 @@
   <mat-horizontal-stepper [linear]="formType === 'add'" #stepper>
     <mat-step [stepControl]="employeeFormGroup">
       <ng-template matStepLabel>Staff Detail</ng-template>
-      <form [formGroup]="employeeFormGroup" class="add-staff-form margin-top-15">
+      <form (ngSubmit)="addUpdateStaff()" [formGroup]="employeeFormGroup" class="add-staff-form margin-top-15">
         <mat-form-field>
           <mat-select formControlName="type" placeholder="Staff Role">
             <mat-option value="TEACHING">
-              Teacher
-            </mat-option>
-            <mat-option value="ADMIN">
-              Admin
+              Teaching
             </mat-option>
             <mat-option value="NON_TEACHING">
               Non Teaching
             </mat-option>
+            <mat-option value="ADMIN">
+              Admin
+            </mat-option>
           </mat-select>
+        </mat-form-field>
+
+        <mat-form-field class="margin-left-20">
+          <input formControlName="staffId" matInput placeholder="Employee/Staff ID">
+          <mat-error *ngIf="employeeFormGroup.get('staffId').errors">{{getErrorMessage('staffId')}}</mat-error>
         </mat-form-field>
 
         <div class="col-num-3">
@@ -29,6 +34,7 @@
 
           <mat-form-field class="name">
             <input formControlName="lastName" matInput placeholder="Last Name">
+            <mat-error *ngIf="employeeFormGroup.get('lastName').errors">{{getErrorMessage('lastName')}}</mat-error>
           </mat-form-field>
         </div>
 
@@ -131,8 +137,8 @@
             </mat-form-field>
           </div>
         </div>
+        <button type="submit" class="margin-top-15 inline-block" mat-raised-button>Add/Update Staff</button>
       </form>
-      <button type="button" mat-raised-button (click)="addUpdateStaff()">Add/Update Staff</button>
     </mat-step>
 
     <mat-step>

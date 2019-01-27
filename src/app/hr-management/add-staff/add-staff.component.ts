@@ -12,7 +12,7 @@ import {ToastrService} from 'ngx-toastr';
 })
 export class AddStaffComponent implements OnInit {
   staffInfo: any;
-  staffId;
+  staffDBId;
   formType = 'add';
   employeeFormGroup: FormGroup;
   empPayrollFG: FormGroup;
@@ -24,8 +24,8 @@ export class AddStaffComponent implements OnInit {
     this.route.params.subscribe(params => {
       if (params && params.id) {
         this.formType = 'edit';
-        this.staffId = params.id;
-        this.staffService.getStaffDetailById(this.staffId).subscribe(info => {
+        this.staffDBId = params.id;
+        this.staffService.getStaffDetailById(this.staffDBId).subscribe(info => {
           this.staffInfo = info;
           this.initializeForm();
           this.initializePayroll();
@@ -45,7 +45,8 @@ export class AddStaffComponent implements OnInit {
     this.employeeFormGroup = this.fbuilder.group({
       'firstName': [this.staffInfo ? this.staffInfo.firstName : '', Validators.required],
       'middleName': [this.staffInfo ? this.staffInfo.middleName : ''],
-      'lastName': [this.staffInfo ? this.staffInfo.lastName : ''],
+      'lastName': [this.staffInfo ? this.staffInfo.lastName : '', Validators.required],
+      'staffId': [this.staffInfo ? this.staffInfo.staffId : '', Validators.required],
       'bloodGroup': [this.staffInfo ? this.staffInfo.bloodGroup : 'O_POSITIVE', Validators.required],
       'type': [this.staffInfo ? this.staffInfo.type : 'TEACHING', Validators.required],
       'address1': [this.staffInfo ? this.staffInfo.address1 : '', Validators.required],
@@ -101,21 +102,23 @@ export class AddStaffComponent implements OnInit {
     this.staffInfo = Object.assign(this.staffInfo, this.employeeFormGroup.value);
     this.staffInfo['joiningDate'] = moment(this.staffInfo['joiningDate']).format('YYYY-MM-DD');
     this.staffInfo['dateOfBirth'] = moment(this.staffInfo['dateOfBirth']).format('YYYY-MM-DD');
-    this.staffInfo['schoolInfo'] = uc.currentUser.staffDTO.schoolInfo;
 
-    if (this.staffId) {
+    if (this.staffDBId) {
       this.staffService.updateStaff(this.staffInfo).subscribe(data => {
         this.toastr.success('Staff Updated', 'Success', { closeButton: true });
       });
     } else {
+      this.staffInfo['schoolInfo'] = {};
+      this.staffInfo['schoolInfo']['id'] = uc.currentUser.staffDTO.schoolInfo.id;
+
       if (this.employeeFormGroup.valid) {
         this.staffService.createStaff(this.staffInfo).subscribe(data => {
           console.log(data);
           this.staffInfo = data;
-          this.staffId = data.id;
+          this.staffDBId = data.id;
           this.toastr.success('New Staff Created', 'Success', { closeButton: true });
         }, error => {
-          this.toastr.error(error.message ? error.message : error.title, 'Error', { closeButton: true });
+          this.toastr.error(error, 'Error', { closeButton: true });
         });
       } else {
         this.toastr.error('Form Invalid', 'Error', { closeButton: true });
