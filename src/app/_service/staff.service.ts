@@ -83,7 +83,7 @@ export class StaffService {
     const toDate = moment().format('YYYY-MM-DD');
     const fromDate = moment().subtract(365, 'days').format('YYYY-MM-DD');
 
-    return this.http.get(`api/leave-application?fromDate=${fromDate}&toDate=${toDate}&schoolInfoId=${scId}&status=PENDING`);
+    return this.http.get(`${environment.apiUrl}/api/leave-application?fromDate=${fromDate}&toDate=${toDate}&schoolInfoId=${scId}&status=PENDING`);
   }
 
 }
