@@ -65,6 +65,7 @@ export class StaffService {
     const scId = uc.currentUser.staffDTO.schoolInfo.id;
     const toDate = moment().format('YYYY-MM-DD');
     const fromDate = moment().format('YYYY-MM-DD');
+
     return this.http.get<any>(`${environment.apiUrl}/api/event/attendance?fromDate=${fromDate}&toDate=${toDate}&schoolInfoId=${scId}`);
   }
 
@@ -74,6 +75,16 @@ export class StaffService {
 
   updateAttendance(attData) {
     return this.http.put<any>(`${environment.apiUrl}/api/event`, attData);
+  }
+
+  getAllPendingStaffLeaveLetters() {
+    const uc = this.authService.getUserContext();
+    const scId = uc.currentUser.staffDTO.schoolInfo.id;
+    const toDate = moment().format('YYYY-MM-DD');
+    const fromDate = moment().subtract(365, 'days').format('YYYY-MM-DD');
+
+    return this.http
+      .get(`${environment.apiUrl}/api/leave-application?fromDate=${fromDate}&toDate=${toDate}&schoolInfoId=${scId}&status=PENDING`);
   }
 
 }

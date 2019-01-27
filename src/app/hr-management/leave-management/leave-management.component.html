@@ -1,3 +1,25 @@
-<p>
-  leave-management works!
-</p>
+<div class="leave-management" *ngIf="leaveRequests">
+  <div class="leave-req" *ngFor="let ll of keys(leaveRequests)">
+    <div class="rep" *ngFor="let leave of leaveRequests[ll]">
+      <div class="action-req">
+        <div class="item">
+          <div class="label">Name of Applicant:</div>
+          <div class="value">{{staffInfo.firstName + ' ' + staffInfo.lastName }}</div>
+        </div>
+
+        <div class="item">
+          <div class="label">Dates Applied For:</div>
+          <div class="value">{{leave.fromLeaveDate + ' to ' + leave.toLeaveDate}}</div>
+        </div>
+
+        <div class="item">
+          <div class="label">Reason:</div>
+          <div class="value">{{leave.reason}}</div>
+        </div>
+        <div class="status text-center padding-10">
+          <a class="md-button" [routerLink]="['/hr_management/leave_management']">Manage Leaves</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
