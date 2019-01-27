@@ -101,7 +101,6 @@
             </mat-form-field>
 
             <mat-form-field class="name">
-              <mat-form-field>
                 <mat-select formControlName="bloodGroup" placeholder="Blood Group">
                   <mat-option value="A_POSITIVE">
                     A+
@@ -128,7 +127,6 @@
                     O-
                   </mat-option>
                 </mat-select>
-              </mat-form-field>
               <mat-error *ngIf="employeeFormGroup.get('bloodGroup').errors">{{getErrorMessage('bloodGroup')}}</mat-error>
             </mat-form-field>
           </div>
