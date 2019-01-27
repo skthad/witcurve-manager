@@ -3,6 +3,7 @@ import {StaffService} from '../../_service/staff.service';
 import * as moment from 'moment';
 import {ActivatedRoute} from '@angular/router';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
+import {ToastrService} from 'ngx-toastr';
 
 @Component({
   selector: 'app-add-staff',
@@ -16,7 +17,10 @@ export class AddStaffComponent implements OnInit {
   employeeFormGroup: FormGroup;
   empPayrollFG: FormGroup;
 
-  constructor(private staffService: StaffService, private route: ActivatedRoute, private fbuilder: FormBuilder) {
+  constructor(private staffService: StaffService,
+              private route: ActivatedRoute,
+              private toastr: ToastrService,
+              private fbuilder: FormBuilder) {
     this.route.params.subscribe(params => {
       if (params && params.id) {
         this.formType = 'edit';
@@ -91,15 +95,30 @@ export class AddStaffComponent implements OnInit {
     }
   }
 
-  addStaff() {
+  addUpdateStaff() {
     const uc = JSON.parse(localStorage.getItem('user_context'));
-    /*this.staffInfo['joiningDate'] = moment(this.staffInfo['joiningDate']).format('YYYY-MM-DD');
+    this.staffInfo = this.staffInfo || {};
+    this.staffInfo = Object.assign(this.staffInfo, this.employeeFormGroup.value);
+    this.staffInfo['joiningDate'] = moment(this.staffInfo['joiningDate']).format('YYYY-MM-DD');
     this.staffInfo['dateOfBirth'] = moment(this.staffInfo['dateOfBirth']).format('YYYY-MM-DD');
     this.staffInfo['schoolInfo'] = uc.currentUser.staffDTO.schoolInfo;
-    this.staffService.createStaff(this.staffInfo).subscribe(data => {
-      console.log(data);
-    });*/
-    console.log(this.employeeFormGroup.value);
+
+    if (this.staffId) {
+      this.staffService.updateStaff(this.staffInfo).subscribe(data => {
+        this.toastr.success('Staff Updated', 'Success', { closeButton: true });
+      });
+    } else {
+      if (this.employeeFormGroup.valid) {
+        this.staffService.createStaff(this.staffInfo).subscribe(data => {
+          console.log(data);
+          this.staffInfo = data;
+          this.staffId = data.id;
+          this.toastr.success('New Staff Created', 'Success', { closeButton: true });
+        });
+      } else {
+        this.toastr.error('Form Invalid', 'Error', { closeButton: true });
+      }
+    }
   }
 
 }
