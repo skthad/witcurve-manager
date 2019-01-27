@@ -11,6 +11,9 @@
             <mat-option value="ADMIN">
               Admin
             </mat-option>
+            <mat-option value="NON_TEACHING">
+              Non Teaching
+            </mat-option>
           </mat-select>
         </mat-form-field>
 
@@ -98,13 +101,40 @@
             </mat-form-field>
 
             <mat-form-field class="name">
-              <input formControlName="bloodGroup" matInput placeholder="Blood Group" >
+              <mat-form-field>
+                <mat-select formControlName="bloodGroup" placeholder="Blood Group">
+                  <mat-option value="A_POSITIVE">
+                    A+
+                  </mat-option>
+                  <mat-option value="A_NEGATIVE">
+                    A-
+                  </mat-option>
+                  <mat-option value="B_POSITIVE">
+                    B+
+                  </mat-option>
+                  <mat-option value="B_NEGATIVE">
+                    B-
+                  </mat-option>
+                  <mat-option value="AB_POSITIVE">
+                    AB+
+                  </mat-option>
+                  <mat-option value="AB_NEGATIVE">
+                    AB-
+                  </mat-option>
+                  <mat-option value="O_POSITIVE">
+                    O+
+                  </mat-option>
+                  <mat-option value="O_NEGATIVE">
+                    O-
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
               <mat-error *ngIf="employeeFormGroup.get('bloodGroup').errors">{{getErrorMessage('bloodGroup')}}</mat-error>
             </mat-form-field>
           </div>
         </div>
       </form>
-      <button type="submit" mat-raised-button (click)="addStaff()">Add/Update Staff</button>
+      <button type="button" mat-raised-button (click)="addUpdateStaff()">Add/Update Staff</button>
     </mat-step>
 
     <mat-step>
