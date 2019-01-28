@@ -52,7 +52,17 @@
           &nbsp;Responsibilities
         </ng-template>
         <div class="padding-15">
-          Responsibilities
+          <table class="table table-striped">
+            <thead>
+            <tr><th>Section</th><th>Responsibility</th></tr>
+            </thead>
+            <tbody>
+            <tr *ngFor="let res of responsibilities">
+              <td>{{res.standard.grade + '-' +res.standard.section}}</td>
+              <td>{{res.course.masterSubject + '-' + res.course.courseCode}}</td>
+            </tr>
+            </tbody>
+          </table>
         </div>
       </mat-tab>
 
