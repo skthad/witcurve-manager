@@ -35,6 +35,15 @@ export class StaffDirectoryComponent implements OnInit {
     }
   }
 
+  setBG(bg) {
+    if (bg) {
+      const temp = bg.split('_');
+      return temp[0] + (temp[1] === 'POSITIVE' ? '+' : '-');
+    } else {
+      return '';
+    }
+  }
+
   redirectToProfile(row) {
     this.router.navigate([`/hr_management/staff_directory/${row.id}`]);
   }
