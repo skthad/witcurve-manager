@@ -19,6 +19,7 @@ export class ProfileComponent implements AfterViewInit {
   miy = 12;
   moment = moment;
   staffInfo;
+  responsibilities;
 
   inbox = {
     MEETING_REQUEST: {},
@@ -76,6 +77,11 @@ export class ProfileComponent implements AfterViewInit {
 
     this.staffService.getLeaveLettersByStaffId(this.staffId).subscribe(leaveReqs => {
       this.leaveRequests = leaveReqs;
+    });
+
+    this.staffService.getResponsibilitiesByStaffId(this.staffId).subscribe(res => {
+      this.responsibilities = res;
+      console.log(this.responsibilities);
     });
   }
 }
