@@ -21,7 +21,7 @@
         <ng-template mat-tab-label>
           &nbsp;Attendance
         </ng-template>
-        <div class="padding-15">
+        <div class="padding-15" *ngIf="fullAttendance">
           <table class="table table-bordered att-table">
             <thead>
               <tr>
@@ -38,7 +38,7 @@
                     <i class="fa fa-close"></i>
                   </div>
                   <div class="valid-date" *ngIf="moment().subtract(x, 'months').daysInMonth() >= ind+1">
-                    <div>P</div>
+                    <div>{{getAttendance(moment().subtract(x, 'months'), ind + 1)}}</div>
                   </div>
                 </td>
               </tr>

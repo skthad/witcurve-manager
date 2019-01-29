@@ -18,6 +18,12 @@ export class StaffService {
     return this.http.get<any>(`${environment.apiUrl}/api/staff/${id}`);
   }
 
+  getStaffAttendanceForfullYearById(id) {
+    const toDate = moment().format('YYYY-MM-DD');
+    const fromDate = moment().subtract(396, 'days').format('YYYY-MM-DD');
+    return this.http.get<any>(`${environment.apiUrl}/api/event/attendance?fromDate=${fromDate}&toDate=${toDate}&staffId=${id}`);
+  }
+
   getStaffAttendanceById(id) {
     const toDate = moment().format('YYYY-MM-DD');
     const fromDate = moment().subtract(30, 'days').format('YYYY-MM-DD');
