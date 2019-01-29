@@ -20,6 +20,7 @@ export class ProfileComponent implements AfterViewInit {
   moment = moment;
   staffInfo;
   responsibilities;
+  fullAttendance;
 
   inbox = {
     MEETING_REQUEST: {},
@@ -70,9 +71,27 @@ export class ProfileComponent implements AfterViewInit {
     });
   }
 
+  getAttendance(d, i) {
+    const partDate = moment(d).format('YYYY-MM-');
+    const dd = (partDate + (i > 9 ? i : '0' + i));
+
+    for (const dp of this.fullAttendance[this.staffId]) {
+      if (dp.date === dd) {
+        return dp.attendanceType.charAt(0);
+      }
+    }
+
+    return '';
+  }
+
   setStaffDetails() {
     this.staffService.getStaffDetailById(this.staffId).subscribe(info => {
       this.staffInfo = info;
+    });
+
+    this.staffService.getStaffAttendanceForfullYearById(this.staffId).subscribe(attendanceData => {
+      this.fullAttendance = attendanceData;
+      console.log(this.fullAttendance);
     });
 
     this.staffService.getLeaveLettersByStaffId(this.staffId).subscribe(leaveReqs => {
@@ -81,7 +100,6 @@ export class ProfileComponent implements AfterViewInit {
 
     this.staffService.getResponsibilitiesByStaffId(this.staffId).subscribe(res => {
       this.responsibilities = res;
-      console.log(this.responsibilities);
     });
   }
 }
