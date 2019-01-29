@@ -11,13 +11,22 @@ import {SetupTimeTableComponent} from './setup-time-table/setup-time-table.compo
 import {MaterialModule} from '../material.module';
 import {NgxMaterialTimepickerModule} from 'ngx-material-timepicker';
 import {StandardService} from '../_service/standard.service';
+import {MatInputModule, MatAutocompleteModule, MatButtonModule, MatFormFieldModule, MatProgressSpinnerModule} from '@angular/material';
+import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 
 @NgModule({
     imports: [
       WitcurveManagerSharedModule,
       RouterModule.forChild([...CURRICULUM_SETUP_ROUTES]),
       NgxMaterialTimepickerModule.forRoot(),
+      FormsModule,
+      ReactiveFormsModule,
       MaterialModule,
+      MatInputModule,
+      MatAutocompleteModule,
+      MatFormFieldModule,
+      MatButtonModule,
+      MatProgressSpinnerModule,
     ],
     declarations: [
       AddClassSectionComponent,

@@ -24,3 +24,28 @@
 .section-names {
   padding-right: 0.3rem;
 }
+
+.input-div {
+  width: 90%;
+  margin: auto;
+  mat-form-field {
+    width: 100%;
+  }
+}
+
+.master-subject-form {
+  width: 90%;
+  margin: auto;
+  mat-form-field {
+    width: 100%;
+  }
+}
+
+.master-subject-div {
+  position: relative;
+  .add-master-subject {
+    position: absolute;
+    right: 5%;
+    top: 2px;
+  }
+}
