@@ -1,16 +1,39 @@
 <div>
     <div class="edit-section d-inline-block">
-        <div class="edit-section-inputs">
-            <witcurve-input [displayName]="'Master Subject'" [model]="course?.masterCourse"
-                            (inputChanged)="changeInput($event, 'masterCourse')"></witcurve-input>
+        <div class="edit-section-inputs master-subject-div">
+          <form class="master-subject-form" [formGroup]='SubjectCourseForm'>
+            <mat-form-field>
+              <input matInput placeholder="Master Subject"
+                     [matAutocomplete]="auto" formControlName='masterSubjectInput'>
+            </mat-form-field>
+
+            <mat-autocomplete #auto="matAutocomplete" [displayWith]="displayFn" (optionSelected)="onSelectionChanged($event)">
+              <mat-option *ngFor="let user of filteredMasterSubjects" [value]="user">
+                <span>{{ user.name }}</span>
+              </mat-option>
+            </mat-autocomplete>
+          </form>
+          <p *ngIf="newMasterSubject" class="font-12 add-master-subject">Add New Master Subject</p>
         </div>
         <div class="edit-section-inputs">
-            <witcurve-input [displayName]="'Course Code*'" [model]="course?.courseCode"
-                            (inputChanged)="changeInput($event, 'courseCode')"></witcurve-input>
+            <!--<witcurve-input [displayName]="'Course Code*'" [model]="course?.courseCode"-->
+                            <!--(inputChanged)="changeInput($event, 'courseCode')"></witcurve-input>-->
+          <div class="input-div">
+            <mat-form-field>
+              <input matInput type="text" [(ngModel)]="course.courseCode"
+                     placeholder="Course Code" value="">
+            </mat-form-field>
+          </div>
         </div>
         <div class="edit-section-inputs">
-            <witcurve-input [displayName]="'Display Name*'" [model]="course?.displayName"
-                            (inputChanged)="changeInput($event, 'displayName')"></witcurve-input>
+            <!--<witcurve-input [displayName]="'Display Name*'" [model]="course?.description"-->
+                            <!--(inputChanged)="changeInput($event, 'description')"></witcurve-input>-->
+          <div class="input-div">
+            <mat-form-field>
+              <input matInput type="text" [(ngModel)]="course.description"
+                     placeholder="Description" value="">
+            </mat-form-field>
+          </div>
         </div>
         <div class="edit-section-inputs">
             <app-sections-select [sections]="course?.sections" (sectionChanged)="changeSection($event)"></app-sections-select>
@@ -30,9 +53,9 @@
             <table class="table table-striped">
                 <thead>
                     <tr>
-                        <th>Master Course</th>
+                        <th>Master Subject</th>
                         <th>Course Code</th>
-                        <th>Display Name</th>
+                        <th>Description</th>
                         <th>Sections</th>
                         <th>Actions</th>
                     </tr>
@@ -41,7 +64,7 @@
                     <tr *ngFor="let course of courses">
                         <td>{{ course.masterCourse }}</td>
                         <td>{{ course.courseCode }}</td>
-                        <td>{{ course.displayName }}</td>
+                        <td>{{ course.description }}</td>
                       <td>
                         <span class="section-names" *ngFor="let section of course.sections">
                           {{ section?.isSelected ? section?.name : "" }}

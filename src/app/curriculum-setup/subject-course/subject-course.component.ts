@@ -3,6 +3,10 @@ import { courses } from './subject-course-data';
 import { Subscription } from 'rxjs/Subscription';
 import {ConfirmDeleteService} from '../../shared/confirm-delete/confirm-delete.service';
 import {ToastrService} from 'ngx-toastr';
+import {FormGroup, FormBuilder} from '@angular/forms';
+import {Observable} from 'rxjs';
+import {map, startWith, switchMap, debounceTime, tap, finalize} from 'rxjs/operators';
+import {SubjectService} from 'src/app/_service/subject.service';
 
 @Component({
     selector: 'app-add-subject-course',
@@ -14,7 +18,7 @@ export class SubjectCourseComponent implements OnInit, OnDestroy {
     course = {
         masterCourse: '',
         courseCode: '',
-        displayName: '',
+        description: '',
         sections: [],
         courseId: null
     };
@@ -31,9 +35,15 @@ export class SubjectCourseComponent implements OnInit, OnDestroy {
     showCourseCodeError = false;
     subscriptionList: Subscription[] = [];
 
+    filteredMasterSubjects = [];
+    SubjectCourseForm: FormGroup;
+    newMasterSubject = false;
+
     /*** confirmDeleteService is to show the popup for confirm delete***/
     constructor(private confirmDeleteService: ConfirmDeleteService,
-                private toastr: ToastrService) {}
+                private subjectService: SubjectService,
+                private toastr: ToastrService,
+                private fb: FormBuilder) {}
 
     ngOnInit() {
       this.assignAllSections();
@@ -42,6 +52,51 @@ export class SubjectCourseComponent implements OnInit, OnDestroy {
           this.removeCourse(course);
         }),
       );
+      this.SubjectCourseForm = this.fb.group({
+        masterSubjectInput: null
+      })
+
+      this.SubjectCourseForm
+        .get('masterSubjectInput')
+        .valueChanges
+        .pipe(
+          switchMap(value => {
+              if (value.length > 3) {
+                return this.subjectService.searchMasterSubject(value);
+              }
+              this.newMasterSubject = false;
+              return [];
+            }
+          )
+        )
+        .subscribe(masterSubjects => {
+          this.filteredMasterSubjects = masterSubjects;
+          this.newMasterSubject = this.checkForNewMasterSubject(masterSubjects);
+        });
+    }
+
+    onSelectionChanged($event) {
+      this.newMasterSubject = false;
+    }
+
+    checkForNewMasterSubject(masterSubjects) {
+      for (const subject of masterSubjects) {
+        if (subject.name === this.SubjectCourseForm.get('masterSubjectInput').value) {
+          return false;
+        }
+      }
+      return true;
+    }
+
+    displayFn(user): string | undefined {
+      return user ? user.name : undefined;
+    }
+
+    private _filter(name: string) {
+      const filterValue = name.toLowerCase();
+      this.subjectService.searchMasterSubject(name).subscribe((data) => {
+        return data;
+      });
     }
 
     assignAllSections() {
@@ -50,6 +105,9 @@ export class SubjectCourseComponent implements OnInit, OnDestroy {
 
     saveSectionDetails() {
         this.showCourseCodeError = false;
+
+        this.course.masterCourse = this.SubjectCourseForm.get('masterSubjectInput').value.name;
+
         if (!this.course.courseCode) {
             this.showCourseCodeError = true;
             return;
@@ -73,10 +131,14 @@ export class SubjectCourseComponent implements OnInit, OnDestroy {
       this.course = {
         masterCourse: '',
         courseCode: '',
-        displayName: '',
+        description: '',
         sections: [],
         courseId: null
       };
+      this.SubjectCourseForm = this.fb.group({
+        masterSubjectInput: null
+      });
+      this.newMasterSubject = false;
     }
 
     cancelSectionDetails() {
@@ -88,7 +150,14 @@ export class SubjectCourseComponent implements OnInit, OnDestroy {
         this.course[inputTypeVal] = $event;
     }
 
+    onMasterSubjectChange($event, inputTypeVal) {
+      console.log($event);
+    }
+
     editCourse(course) {
+      this.SubjectCourseForm = this.fb.group({
+        masterSubjectInput: course.masterCourse
+      })
         this.course = Object.assign({}, course);
     }
 
