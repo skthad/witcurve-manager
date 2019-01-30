@@ -93,4 +93,8 @@ export class StaffService {
       .get(`${environment.apiUrl}/api/leave-application?fromDate=${fromDate}&toDate=${toDate}&schoolInfoId=${scId}&status=PENDING`);
   }
 
+  approveDeclineLeaveRequest(leaveReq) {
+    return this.http.put(`${environment.apiUrl}/api/leave-application`, leaveReq);
+  }
+
 }
