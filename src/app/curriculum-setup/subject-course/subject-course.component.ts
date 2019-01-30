@@ -3,10 +3,11 @@ import { courses } from './subject-course-data';
 import { Subscription } from 'rxjs/Subscription';
 import {ConfirmDeleteService} from '../../shared/confirm-delete/confirm-delete.service';
 import {ToastrService} from 'ngx-toastr';
-import {FormGroup, FormBuilder} from '@angular/forms';
+import {FormGroup, FormBuilder, FormControl} from '@angular/forms';
 import {Observable} from 'rxjs';
 import {map, startWith, switchMap, debounceTime, tap, finalize} from 'rxjs/operators';
 import {SubjectService} from 'src/app/_service/subject.service';
+import {AuthenticationService} from '../../_service/auth.service';
 
 @Component({
     selector: 'app-add-subject-course',
@@ -14,41 +15,66 @@ import {SubjectService} from 'src/app/_service/subject.service';
     styleUrls: ['subject-course.scss']
 })
 export class SubjectCourseComponent implements OnInit, OnDestroy {
-    courses = courses;
+    courses;
+    grade = 'III';
+    userContext;
+    schoolInfoId;
     course = {
-        masterCourse: '',
+        masterSubject: '',
         courseCode: '',
         description: '',
-        courseId: null
+        courseId: null,
+        grade: this.grade
     };
     showCourseCodeError = false;
     subscriptionList: Subscription[] = [];
 
     filteredMasterSubjects = [];
-    SubjectCourseForm: FormGroup;
+    SubjectCourseForm: FormGroup = new FormGroup({
+      masterSubjectInput: new FormControl('')
+    });
     newMasterSubject = false;
 
     /*** confirmDeleteService is to show the popup for confirm delete***/
     constructor(private confirmDeleteService: ConfirmDeleteService,
                 private subjectService: SubjectService,
+                private authenticationService: AuthenticationService,
                 private toastr: ToastrService,
                 private fb: FormBuilder) {}
 
     ngOnInit() {
+      this.userContext = this.authenticationService.getUserContext();
+      this.schoolInfoId = this.userContext.currentAcademicSession.schoolInfo.id;
+      this.getCourses();
+      this.autoPopulateMasterCode('sdasd');
       this.subscriptionList.push(
         this.confirmDeleteService.confirmDelete.subscribe((course) => {
           this.removeCourse(course);
         }),
       );
-      this.SubjectCourseForm = this.fb.group({
-        masterSubjectInput: null
-      })
+    }
+
+    getCourses() {
+      this.subjectService.getCoursesBySchoolInfoAndGrade(this.schoolInfoId, this.grade).subscribe((data) => {
+        console.log(data);
+        this.courses = data;
+      }, (error) => {
+        console.log(error);
+      });
+    }
+
+    autoPopulateMasterCode(masterSubject) {
+      // this.SubjectCourseForm = this.fb.group({
+      //   masterSubjectInput: masterSubject
+      // })
+      this.SubjectCourseForm.setValue({masterSubjectInput: masterSubject});
 
       this.SubjectCourseForm
         .get('masterSubjectInput')
         .valueChanges
         .pipe(
           switchMap(value => {
+              console.log(value);
               if (value.length > 3) {
                 return this.subjectService.searchMasterSubject(value);
               }
@@ -90,7 +116,7 @@ export class SubjectCourseComponent implements OnInit, OnDestroy {
     saveSectionDetails() {
         this.showCourseCodeError = false;
 
-        this.course.masterCourse = this.SubjectCourseForm.get('masterSubjectInput').value.name;
+        this.course.masterSubject = this.SubjectCourseForm.get('masterSubjectInput').value.name;
 
         if (!this.course.courseCode) {
             this.showCourseCodeError = true;
@@ -102,20 +128,25 @@ export class SubjectCourseComponent implements OnInit, OnDestroy {
           this.toastr.success('Course Updated', 'Success', { closeButton: true });
         } else {
             //          add course course code should be here
-            const prevCourseId = this.courses[this.courses.length - 1].courseId;
-            this.course.courseId = prevCourseId + 1;
-            this.courses.push(this.course);
-            this.toastr.success('Course Added', 'Success', { closeButton: true });
+            this.subjectService.createCourse(this.course).subscribe((data) => {
+              const prevCourseId = this.courses[this.courses.length - 1].courseId;
+              this.course.courseId = prevCourseId + 1;
+              this.courses.push(this.course);
+              this.toastr.success('Course Added', 'Success', { closeButton: true });
+            }, (error) => {
+              console.log(error);
+            });
         }
       this.setInitialCourse();
     }
 
     setInitialCourse() {
       this.course = {
-        masterCourse: '',
+        masterSubject: '',
         courseCode: '',
         description: '',
-        courseId: null
+        courseId: null,
+        grade: this.grade,
       };
       this.SubjectCourseForm = this.fb.group({
         masterSubjectInput: null
@@ -131,15 +162,9 @@ export class SubjectCourseComponent implements OnInit, OnDestroy {
         this.course[inputTypeVal] = $event;
     }
 
-    onMasterSubjectChange($event, inputTypeVal) {
-      console.log($event);
-    }
-
     editCourse(course) {
-      this.SubjectCourseForm = this.fb.group({
-        masterSubjectInput: course.masterCourse
-      })
-        this.course = Object.assign({}, course);
+      this.course = Object.assign({}, course);
+      this.SubjectCourseForm.setValue({masterSubjectInput: course.masterSubject});
     }
 
     deleteCourse(course) {
