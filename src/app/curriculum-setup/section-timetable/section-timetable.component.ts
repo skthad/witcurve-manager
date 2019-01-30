@@ -17,7 +17,7 @@ export class SectionTimetableComponent implements OnInit {
     courseTeacher = {};
     standardCourseTeachersObj = [];
     // TODO change the below standardId based on class, section selection
-    standardId =  1;
+    standardId =  5;
     daysOfWeek = ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY'];
 
     constructor(private toastr: ToastrService,

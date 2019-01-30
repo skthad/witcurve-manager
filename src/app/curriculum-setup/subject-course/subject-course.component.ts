@@ -19,19 +19,8 @@ export class SubjectCourseComponent implements OnInit, OnDestroy {
         masterCourse: '',
         courseCode: '',
         description: '',
-        sections: [],
         courseId: null
     };
-    allSections = [{
-      name: 'A',
-      isSelected: false
-    }, {
-      name: 'B',
-      isSelected: false
-    }, {
-      name: 'C',
-      isSelected: false
-    }];
     showCourseCodeError = false;
     subscriptionList: Subscription[] = [];
 
@@ -46,7 +35,6 @@ export class SubjectCourseComponent implements OnInit, OnDestroy {
                 private fb: FormBuilder) {}
 
     ngOnInit() {
-      this.assignAllSections();
       this.subscriptionList.push(
         this.confirmDeleteService.confirmDelete.subscribe((course) => {
           this.removeCourse(course);
@@ -99,10 +87,6 @@ export class SubjectCourseComponent implements OnInit, OnDestroy {
       });
     }
 
-    assignAllSections() {
-      this.course.sections = JSON.parse(JSON.stringify(this.allSections));
-    }
-
     saveSectionDetails() {
         this.showCourseCodeError = false;
 
@@ -124,7 +108,6 @@ export class SubjectCourseComponent implements OnInit, OnDestroy {
             this.toastr.success('Course Added', 'Success', { closeButton: true });
         }
       this.setInitialCourse();
-      this.assignAllSections();
     }
 
     setInitialCourse() {
@@ -132,7 +115,6 @@ export class SubjectCourseComponent implements OnInit, OnDestroy {
         masterCourse: '',
         courseCode: '',
         description: '',
-        sections: [],
         courseId: null
       };
       this.SubjectCourseForm = this.fb.group({
@@ -143,7 +125,6 @@ export class SubjectCourseComponent implements OnInit, OnDestroy {
 
     cancelSectionDetails() {
         this.setInitialCourse();
-        this.assignAllSections();
     }
 
     changeInput($event, inputTypeVal) {
@@ -164,12 +145,6 @@ export class SubjectCourseComponent implements OnInit, OnDestroy {
     deleteCourse(course) {
       /*** send the object that you want to get in return after confirming delete in confirmDeleteService here as data***/
       this.confirmDeleteService.delete.emit({data: course, deleteMessage: 'course'});
-    }
-
-    changeSection(sections) {
-      if (sections) {
-        this.course.sections = JSON.parse(JSON.stringify(sections));
-      }
     }
 
     getIndexBasedOnCourseId(courseId) {

@@ -35,9 +35,9 @@
             </mat-form-field>
           </div>
         </div>
-        <div class="edit-section-inputs">
-            <app-sections-select [sections]="course?.sections" (sectionChanged)="changeSection($event)"></app-sections-select>
-        </div>
+        <!--<div class="edit-section-inputs">-->
+            <!--<app-sections-select [sections]="course?.sections" (sectionChanged)="changeSection($event)"></app-sections-select>-->
+        <!--</div>-->
         <div class="margin-left-10">
             <em class="error-message" *ngIf="showCourseCodeError">*Course code is unique</em>
         </div>
@@ -56,7 +56,6 @@
                         <th>Master Subject</th>
                         <th>Course Code</th>
                         <th>Description</th>
-                        <th>Sections</th>
                         <th>Actions</th>
                     </tr>
                 </thead>
@@ -65,11 +64,6 @@
                         <td>{{ course.masterCourse }}</td>
                         <td>{{ course.courseCode }}</td>
                         <td>{{ course.description }}</td>
-                      <td>
-                        <span class="section-names" *ngFor="let section of course.sections">
-                          {{ section?.isSelected ? section?.name : "" }}
-                        </span>
-                      </td>
                         <td class="witcurve-blue text-center">
                             <i class="fa fa-pencil pointer margin-right-10" [title]="'Edit'" aria-hidden="true" (click)="editCourse(course)"></i>
                             <i class="fa fa-trash pointer margin-right-10" [title]="'History'" aria-hidden="true" (click)="deleteCourse(course)"></i>
