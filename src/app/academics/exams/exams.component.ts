@@ -1,4 +1,5 @@
-import { SchoolService } from './../../_service/school.service';
+import { StandardService } from './../../_service/standard.service';
+import { StaffService } from './../../_service/staff.service';
 import { Component, OnInit } from '@angular/core';
 import {FormBuilder, FormGroup, Validators, FormArray} from '@angular/forms';
 import * as moment from 'moment';
@@ -48,7 +49,8 @@ export class ExamsComponent implements OnInit {
   foreNoonGsdId: any;
   afterNoonGsdId: any;
   examId: any;
-  constructor(private _formBuilder: FormBuilder, private schoolService: SchoolService, private toastr: ToastrService) { }
+  constructor(private _formBuilder: FormBuilder,
+    private staffService: StaffService, private toastr: ToastrService, private standardService: StandardService) { }
 
   ngOnInit() {
     this.getStandardList();
@@ -82,7 +84,7 @@ export class ExamsComponent implements OnInit {
       schoolInfoId : 1
     };
     console.log('this.apiBody1', apiBody);
-    // this.schoolService.createExam();
+    // this.staffService.createExam();
     if (this.firstFormGroup.valid) {
       this.startDate = moment(this.firstFormGroup.controls.startDate.value).format('YYYY-MM-DD');
       this.endDate = moment(this.firstFormGroup.controls.endDate.value).format('YYYY-MM-DD');
@@ -91,7 +93,7 @@ export class ExamsComponent implements OnInit {
       this.getCourseList(this.selectedGrade);
       this.foreNoonGsdId = 1;
       this.afterNoonGsdId = 2;
-      this.schoolService.createExam(apiBody).subscribe((res: any) => {
+      this.staffService.createExam(apiBody).subscribe((res: any) => {
         if (res) {
           this.firstFormResponse = res;
           console.log('firstFormResponse', this.firstFormResponse);
@@ -132,18 +134,23 @@ export class ExamsComponent implements OnInit {
         }
       ];
       console.log('slots apiBody', apiBody);
-      this.schoolService.createExamSlots(apiBody).subscribe(res => {
+      this.staffService.createExamSlots(apiBody).subscribe(res => {
         if (res) {
           this.foreNoonGsdId = res[0].id;
           this.afterNoonGsdId = res[1].id;
+          this.secondFormGroup.reset();
           stepper.next();
         }
+      },
+      err => {
+          this.toastr.error('Please check the data', 'Error', { closeButton: true });
+        console.log(err);
       });
     }
   }
 
   getCourseList(grade) {
-    this.schoolService.getCourseBySchoolInfoAndGrade(grade).subscribe((res) => {
+    this.staffService.getCourseBySchoolInfoAndGrade(grade).subscribe((res) => {
       if (res) {
         this.selectedGradeCourses = res;
         console.log('selectedGradeCourses', this.selectedGradeCourses);
@@ -171,7 +178,7 @@ export class ExamsComponent implements OnInit {
           date: this.examCreationArray[index].date,
           course: { id: this.examCreationArray[index].courseId}
         };
-        this.schoolService.updateExamCourseDetails(apiBodyExamPUT, this.examId).subscribe( res => {
+        this.staffService.updateExamCourseDetails(apiBodyExamPUT, this.examId).subscribe( res => {
             this.examCreationArray[index].saved = true;
             this.examCreationArray[index].savedId = res.id;
         },
@@ -190,7 +197,7 @@ export class ExamsComponent implements OnInit {
           date: this.examCreationArray[index].date,
           course: { id: this.examCreationArray[index].courseId}
         };
-        this.schoolService.createExamCourseDetails(apiBodyExam, this.examId).subscribe( res => {
+        this.staffService.createExamCourseDetails(apiBodyExam, this.examId).subscribe( res => {
           if (res) {
             this.examCreationArray[index].saved = true;
             this.examCreationArray[index].savedId = res.id;
@@ -229,7 +236,7 @@ export class ExamsComponent implements OnInit {
 
   getStandardList() {
     let responseBody: any;
-    this.schoolService.getStandardListBySchoolId().subscribe((res) => {
+    this.standardService.getStandardListBySchoolId().subscribe((res) => {
       responseBody = res;
       responseBody.forEach(element => {
         if ( this.baseClassList.indexOf(element.grade) !== -1) {
