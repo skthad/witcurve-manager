@@ -32,4 +32,12 @@ export class SchoolService {
         return res;
       }));
   }
+
+  createExam(body) {
+    return this.http.post<any>(`${environment.apiUrl}/api/exams`, body);
+  }
+
+  getCourseBySchoolInfoAndGrade(grade, schoolId = 1) {
+    return this.http.get<any>(`${environment.apiUrl}/api/course/school-info/${schoolId}/grade/${grade}`);
+  }
 }

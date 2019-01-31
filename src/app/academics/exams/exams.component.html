@@ -1,23 +1,41 @@
-<mat-horizontal-stepper #stepper>
+<mat-horizontal-stepper  #stepper>
   <mat-step [stepControl]="firstFormGroup">
-    <form [formGroup]="firstFormGroup" class="first-form">
+    <form [formGroup]="firstFormGroup" class="first-form" #form1>
       <ng-template matStepLabel>Step 1</ng-template>
       <mat-form-field>
         <input matInput placeholder="Name of Exam" formControlName="examName" required>
       </mat-form-field>
+      <div class="class-select">
+          <mat-form-field>
+              <mat-select [(value)]="selectedClass" formControlName="selectedGrade" placeholder="Select Class" required>
+                <mat-option>None</mat-option>
+                <div class="multiple-options" *ngFor="let class of schoolClassList" >
+                    <mat-option [value]="class">{{class}}</mat-option>
+                </div>
+              </mat-select>
+            </mat-form-field>
+      </div>
       <div class="dates-wrapper">
         <mat-form-field>
-          <input matInput [min]="minDate" [max]="maxDate" [matDatepicker]="picker1" placeholder="Start date">
+          <input matInput [min]="minDate" [max]="maxDate" formControlName="startDate" [matDatepicker]="picker1" placeholder="Start date">
           <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
           <mat-datepicker #picker1></mat-datepicker>
         </mat-form-field>
         <mat-form-field>
-          <input matInput [min]="minDate" [max]="maxDate" [matDatepicker]="picker2" placeholder="End date">
+          <input matInput [min]="minDate" [max]="maxDate" formControlName="endDate" [matDatepicker]="picker2" placeholder="End date">
           <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
           <mat-datepicker #picker2></mat-datepicker>
         </mat-form-field>
       </div>
       <br />
+      <div>
+        <button mat-button color="primary" (click)="firstStepSubmit(stepper)">Next</button>
+      </div>
+    </form>
+  </mat-step>
+  <mat-step [stepControl]="secondFormGroup">
+    <form [formGroup]="secondFormGroup">
+      <ng-template matStepLabel>Step 2</ng-template>
       <div class="slots-wrapper">
         <mat-list>
           <mat-list-item>
@@ -27,10 +45,10 @@
               </div>
               <div class="time-wrapper">
                 <mat-form-field>
-                  <input matInput placeholder="Hours" type="number" formControlName="timeHoursSlotOne" required>
+                  <input matInput placeholder="Hours" [min]="0" [max]="23" type="number" maxlength="2" formControlName="timeHoursSlotOne" required>
                 </mat-form-field>
                 <mat-form-field>
-                  <input matInput placeholder="Minutes" type="number" formControlName="timeMiutesSlotOne" required>
+                  <input matInput placeholder="Minutes" [min]="0" [max]="59" type="number" type="number" formControlName="timeMiutesSlotOne" required>
                 </mat-form-field>
               </div>
               <div class="duration-wrapper">
@@ -49,10 +67,10 @@
               </div>
               <div class="time-wrapper">
                 <mat-form-field>
-                  <input matInput placeholder="Hours" type="number" formControlName="timeHoursSlotTwo" required>
+                  <input matInput placeholder="Hours" [min]="0" [max]="23" type="number" formControlName="timeHoursSlotTwo" required>
                 </mat-form-field>
                 <mat-form-field>
-                  <input matInput placeholder="Minutes" type="number" formControlName="timeMiutesSlotTwo" required>
+                  <input matInput placeholder="Minutes" type="number" [min]="0" [max]="59" type="number" formControlName="timeMiutesSlotTwo" required>
                 </mat-form-field>
               </div>
               <div class="duration-wrapper">
@@ -65,37 +83,29 @@
           </mat-list-item>
         </mat-list>
       </div>
-      <div>
-        <button mat-button color="primary" matStepperNext>Next</button>
-      </div>
-    </form>
-  </mat-step>
-  <mat-step [stepControl]="secondFormGroup">
-    <form [formGroup]="secondFormGroup">
-      <ng-template matStepLabel>Step 2</ng-template>
       <mat-table [dataSource]="dataSource" class="mat-elevation-z8">
         <!-- Position Column -->
-        <ng-container matColumnDef="position">
+        <ng-container matColumnDef="date">
           <mat-header-cell *matHeaderCellDef> Date </mat-header-cell>
-          <mat-cell *matCellDef="let element"> {{element.position}} </mat-cell>
+          <mat-cell *matCellDef="let element"> {{element.date}} </mat-cell>
         </ng-container>
 
         <!-- Name Column -->
         <ng-container matColumnDef="name">
           <mat-header-cell *matHeaderCellDef> Exam Day/ Holiday </mat-header-cell>
-          <mat-cell *matCellDef="let element"> {{element.name}} </mat-cell>
+          <mat-cell *matCellDef="let element"> Exam Day </mat-cell>
         </ng-container>
 
         <!-- Weight Column -->
         <ng-container matColumnDef="weight">
           <mat-header-cell *matHeaderCellDef> Slot One </mat-header-cell>
-          <mat-cell *matCellDef="let element"> {{element.weight}} </mat-cell>
+          <mat-cell *matCellDef="let element"> Forenoon Slot </mat-cell>
         </ng-container>
 
         <!-- Symbol Column -->
         <ng-container matColumnDef="symbol">
           <mat-header-cell *matHeaderCellDef> Slot Two </mat-header-cell>
-          <mat-cell *matCellDef="let element"> {{element.symbol}} </mat-cell>
+          <mat-cell *matCellDef="let element"> Afternoon Slot </mat-cell>
         </ng-container>
 
         <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
@@ -108,41 +118,43 @@
     </form>
   </mat-step>
   <mat-step [stepControl]="thirdFormGroup">
+    
+    
     <form [formGroup]="thirdFormGroup" class="third-form">
       <ng-template matStepLabel>Step 3</ng-template>
-      <mat-form-field>
-        <mat-select [(value)]="selectedClass" placeholder="Select Class">
-          <mat-option>None</mat-option>
-          <mat-option value="option1">Option 1</mat-option>
-          <mat-option value="option2">Option 2</mat-option>
-          <mat-option value="option3">Option 3</mat-option>
-        </mat-select>
-      </mat-form-field>
-      <p>You selected: {{selectedClass}}</p>
+      <p>You selected Grade: {{selectedGrade}}</p>
       <div class="time-table-wrapper">
-        <mat-card>
-          <div class="card-content-wrapper">
-            <div class="subject-name">
-              <p>Subject Name</p>
-            </div>
-            <div class="date-select">
-              <mat-form-field>
-                <mat-select [(value)]="selectedDate" placeholder="Select Date">
-                  <mat-option>None</mat-option>
-                  <mat-option value="option1">Option 1</mat-option>
-                  <mat-option value="option2">Option 2</mat-option>
-                  <mat-option value="option3">Option 3</mat-option>
-                </mat-select>
-              </mat-form-field>
-            </div>
-            <div class="slot-select">
-              <mat-button-toggle-group name="slotSelect" aria-label="Font Style">
-                <mat-button-toggle value="foreNoon">Forenoon</mat-button-toggle>
-                <mat-button-toggle value="afterNoon">Afternoon</mat-button-toggle>
-              </mat-button-toggle-group>
-            </div>
-          </div>
-        </mat-card>
+        <div class="form-array" formArrayName="courseDateSlots">
+            <mat-card *ngFor="let item of examCreationArray.controls; let i = index" [formGroupName]="i">
+                <div class="card-content-wrapper">
+                  <div class="subject-name">
+                    <p>{{item.masterSubject}}</p>
+                  </div>
+                  <div class="date-select">
+                    <mat-form-field>
+                      <mat-select formControlName="examDate" placeholder="Select Date">
+                        <mat-option>None</mat-option>
+                        <div class="dates" *ngFor="let date of examDays" >
+                            <mat-option [value]="getDate(date)">{{getDate(date)}}</mat-option>
+                        </div>
+                      </mat-select>
+                    </mat-form-field>
+                  </div>
+                  <div class="slot-select">
+                      <mat-form-field>
+                    <mat-button-toggle-group name="slotSelect" formControlName="slotGsdId">
+                      <mat-button-toggle [value]="foreNoonGsdId">Forenoon</mat-button-toggle>
+                      <mat-button-toggle [value]="afterNoonGsdId">Afternoon</mat-button-toggle>
+                    </mat-button-toggle-group>
+                  </mat-form-field>
+                  </div>
+                </div>
+              </mat-card>
+              <div class="button">
+                  <button mat-button color="primary" (click)="consoleForm()" >Go</button>
+              </div>
+        </div>
+        
       </div>
       <div>
         <button mat-button color="primary" matStepperPrevious>Back</button>
