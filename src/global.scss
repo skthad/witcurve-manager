@@ -119,6 +119,10 @@
   padding: 25px;
 }
 
+.padding-top-15 {
+  padding-top: 1.5rem;
+}
+
 .witcurve-field {
   border: 1px solid #000000;
   border-radius: 10px;
@@ -176,4 +180,11 @@
 
 .cursor-pointer {
   cursor: pointer !important;
+}
+
+.mat-form-field-subscript-wrapper {
+  margin-top: 0.3rem !important;
+  .mat-error {
+    font-size: 1rem !important;
+  }
 }

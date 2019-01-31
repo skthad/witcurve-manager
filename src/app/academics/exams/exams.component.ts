@@ -4,6 +4,7 @@ import {FormBuilder, FormGroup, Validators, FormArray} from '@angular/forms';
 import * as moment from 'moment';
 import { MatStepper } from '@angular/material/stepper';
 import { MatTableDataSource } from '@angular/material/table';
+import { ToastrService } from 'ngx-toastr';
 
 export interface PeriodicElement {
   date: string;
@@ -47,7 +48,7 @@ export class ExamsComponent implements OnInit {
   foreNoonGsdId: any;
   afterNoonGsdId: any;
   examId: any;
-  constructor(private _formBuilder: FormBuilder, private schoolService: SchoolService) { }
+  constructor(private _formBuilder: FormBuilder, private schoolService: SchoolService, private toastr: ToastrService) { }
 
   ngOnInit() {
     this.getStandardList();
@@ -97,6 +98,10 @@ export class ExamsComponent implements OnInit {
           this.examId = this.firstFormResponse.id;
           stepper.next();
         }
+      },
+      err => {
+          this.toastr.error('Please check the data', 'Error', { closeButton: true });
+        console.log(err);
       });
     }
   }
@@ -126,6 +131,7 @@ export class ExamsComponent implements OnInit {
           examId: this.examId
         }
       ];
+      console.log('slots apiBody', apiBody);
       this.schoolService.createExamSlots(apiBody).subscribe(res => {
         if (res) {
           this.foreNoonGsdId = res[0].id;

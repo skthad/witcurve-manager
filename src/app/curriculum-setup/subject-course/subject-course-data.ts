@@ -2,8 +2,7 @@ export const courses = [
     {
         masterCourse: 'Subject',
         courseCode: 'Subject',
-        displayName: 'desc',
-        subCourse: '',
+        description: 'desc',
         sections: [{
             name: 'A',
             isSelected: true
@@ -18,8 +17,7 @@ export const courses = [
     }, {
         masterCourse: 'Subject2',
         courseCode: 'Subject2',
-        displayName: 'desc2',
-        subCourse: '',
+        description: 'desc2',
         sections: [{
             name: 'A',
             isSelected: false

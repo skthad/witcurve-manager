@@ -30,10 +30,12 @@
       <div class="margin-top-5 flex-3">
         <div class="margin-right-25">
           <mat-form-field>
-            <mat-select placeholder="Start After" [(value)]="br.startAfter">
-              <mat-option [value]="period.value" *ngFor="let period of br.periodDD">
-                {{period.name}}
-              </mat-option>
+            <mat-select placeholder="Start After" [(value)]="br.startAfter" (selectionChange)="breakChange(br)">
+              <ng-container *ngFor="let period of br.periodDD">
+                <mat-option [value]="period.value" *ngIf="!period.isDisable">
+                  {{period.name}}
+                </mat-option>
+              </ng-container>
             </mat-select>
           </mat-form-field>
         </div>
@@ -43,19 +45,24 @@
             <input min="0" max="75" matInput type="number" placeholder="Duration(mins)" [(ngModel)]="br.duration">
           </mat-form-field>
         </div>
+        <div (click)="deleteBreak(br)" class="pointer">delete</div>
       </div>
     </div>
 
-    <button (click)="addBreak()" class="margin-right-25">Add Break</button>
+    <button *ngIf="breaks.length < numPeriod - 1" (click)="addBreak()" class="margin-right-25">Add Break</button>
 
-    <button (click)="showPreview()">Show Preview</button>
+    <button (click)="showPreview()" class="margin-right-25">Show Preview</button>
+    <button (click)="savePreview()">Save Preview</button>
     </div>
 
     <div class="preview" *ngIf="viewPreview">
       <table class="prev">
         <tr>
           <td></td>
-          <td *ngFor="let t of header">{{t.time}}</td>
+          <td *ngFor="let t of header">
+            <div>{{t.time}}</div>
+            <div><span *ngIf="!t.isBreak" class="font-12">(Period {{t.period}})</span></div>
+          </td>
         </tr>
         <tr>
           <td>Monday</td>
@@ -66,7 +73,7 @@
         </tr>
 
         <tr>
-          <td>Teusday</td>
+          <td>Tuesday</td>
           <td *ngFor="let t of header">
             <div class="period" *ngIf="!t.isBreak"></div>
             <div class="break" *ngIf="t.isBreak"></div>

@@ -4,6 +4,9 @@
 .add-staff-form{
   margin-bottom: 15px;
 }
+.mat-stepper-horizontal {
+  background: transparent !important;
+}
 .col-num-3, .col-num-2, .col-num-5 {
   display: flex;
   justify-content: space-between;
@@ -31,4 +34,9 @@
     margin-left: 10px;
     background: #fafafa;
   }
+}
+
+.inline-block {
+  display: inline-block !important;
+  margin-top: 15px;
 }

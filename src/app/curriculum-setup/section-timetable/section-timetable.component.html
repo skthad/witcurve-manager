@@ -1,36 +1,43 @@
-<br><br><br><br><br><br>
+<br><br><br>
 <div>
     <div class="table-wrapper">
         <table class="table table-striped table-bordered add-app-section-timetable">
             <thead>
             <tr>
                 <th></th>
-                <th id="monday-header">Monday</th>
-                <th>Tuesday</th>
-                <th>Wednesday</th>
-                <th>Thursday</th>
-                <th>Friday</th>
-                <th>Saturday</th>
+                <ng-container *ngFor="let day of daysOfWeek; let $i = index;">
+                  <th [attr.id]="'timetable-th-' + $i">{{ day }}</th>
+                </ng-container>
             </tr>
             </thead>
             <tbody>
-            <tr *ngFor="let data of timeTableData; let $i = index;">
-                <td>{{ data.label }}</td>
-                <ng-container *ngFor="let day of getKeysFromObj(data.details); let $dayIndex = index;">
-                  <td *ngIf="!isCourseAndTeacherAvailable($i, day)">
-                    <div class="pointer" triggers="click" [autoClose]="'outside'"
-                         [ngbTooltip]=htmlContent [placement]="$dayIndex < getKeysFromObj(data.details).length - 1 ? 'top' : 'left'"
-                         (click)="sendDetailsForToolTip($i, day)">
-                      <i class="fa fa-plus-circle"></i>
-                    </div>
-                  </td>
-                  <td *ngIf="isCourseAndTeacherAvailable($i, day)" class="course-teacher-td">
-                    <div class="pointer" triggers="click" [autoClose]="'outside'"
-                         [ngbTooltip]=htmlContent [placement]="$dayIndex < getKeysFromObj(data.details).length - 1 ? 'top' : 'left'"
-                         (click)="sendDetailsForToolTip($i, day)">
-                      {{ getCourseName($i, day) }} | {{ getTeacherName($i, day) }}
-                    </div>
-                  </td>
+            <tr *ngFor="let timeTable of timeTableList">
+                <td class="label-td">{{ timeTable.label }}</td>
+                <ng-container *ngIf="!timeTable.recess" >
+                  <ng-container *ngFor="let day of daysOfWeek; let $dayIndex = index;">
+                    <td *ngIf="!isCourseAndTeacherAvailable(timeTable, day)" class="create-course-td">
+                      <div class="pointer" triggers="click" [autoClose]="'outside'"
+                           [ngbTooltip]=htmlContent [placement]="$dayIndex < daysOfWeek.length - 1 ? 'top' : 'left'"
+                           (click)="sendDetailsForToolTip(timeTable, day)">
+                        <i class="fa fa-plus-circle"></i>
+                      </div>
+                    </td>
+                    <td *ngIf="isCourseAndTeacherAvailable(timeTable, day)" class="course-teacher-td">
+                      <div class="pointer" triggers="click" [autoClose]="'outside'"
+                           [ngbTooltip]=htmlContent [placement]="$dayIndex < daysOfWeek.length - 1 ? 'top' : 'left'"
+                           (click)="sendDetailsForToolTip(timeTable, day)">
+                        <div>
+                          {{ timeTable.details[day].courseCode }}
+                        </div>
+                        <div>
+                          {{ timeTable.details[day].teacherName }}
+                        </div>
+                      </div>
+                    </td>
+                  </ng-container>
+                </ng-container>
+                <ng-container *ngIf="timeTable.recess">
+                  <td [colSpan]=daysOfWeek.length class="text-center font-weight-bold"> Break </td>
                 </ng-container>
             </tr>
             </tbody>
@@ -43,22 +50,21 @@
             <span class="tooltip-detail-title d-inline-block font-weight-bold font-12">COURSE</span>
             <span class="d-inline-block">
                 <select name="course" id="select-course" class="font-11" [(ngModel)]="activatedPeriod.courseId" style="width: 200px">
-                    <option value="1">c1</option>
-                    <option value="2">c2</option>
-                    <option value="3">c3</option>
-                    <option value="4">c4</option>
+                    <!--<option value="{{null}}"></option>-->
+                    <option *ngFor="let ct of getKeysFromObj(courseTeacher)" value="{{ct}}">
+                      {{courseTeacher[ct].courseCode}}
+                    </option>
                 </select>
                 <!--<i class="fa fa-save" (click)="saveCourse()"></i>-->
             </span>
         </div>
         <div class="teacher-details-div">
             <span class="tooltip-detail-title d-inline-block font-weight-bold font-12">TEACHER</span>
-            <span class="d-inline-block">
+            <span class="d-inline-block" *ngIf="courseTeacher[activatedPeriod.courseId]">
                 <select name="faculty" id="select-faculty" class="font-11" [(ngModel)]="activatedPeriod.teacherId" style="width: 200px">
-                    <option value="1">t1</option>
-                    <option value="2">t2</option>
-                    <option value="3">t3</option>
-                    <option value="4">t4</option>
+                  <option *ngFor="let teacher of courseTeacher[activatedPeriod.courseId].teachers" value="{{teacher.id}}">
+                      {{teacher.firstName}} {{teacher.lastName}}
+                    </option>
                 </select>
                 <!--<i class="fa fa-save" (click)="saveTeacher()"></i>-->
             </span>

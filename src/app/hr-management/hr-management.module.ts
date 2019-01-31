@@ -1,5 +1,4 @@
 import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { StaffDirectoryComponent } from './staff-directory/staff-directory.component';
 import { StaffAttendanceComponent } from './staff-attendance/staff-attendance.component';
 import { LeaveManagementComponent } from './leave-management/leave-management.component';
@@ -12,6 +11,7 @@ import {MaterialModule} from '../material.module';
 import {StaffService} from '../_service/staff.service';
 import {ProfileComponent} from './profile/profile.component';
 import { AddStaffComponent } from './add-staff/add-staff.component';
+import {ReactiveFormsModule} from '@angular/forms';
 
 @NgModule({
   declarations: [
@@ -26,6 +26,7 @@ import { AddStaffComponent } from './add-staff/add-staff.component';
   providers: [StaffService],
   imports: [
     WitcurveManagerSharedModule,
+    ReactiveFormsModule,
     MaterialModule,
     RouterModule.forChild([...HR_MANAGEMENT]),
   ]

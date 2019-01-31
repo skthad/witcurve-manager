@@ -1,7 +1,7 @@
 import {Component, OnDestroy, OnInit} from '@angular/core';
 import {ToastrService} from 'ngx-toastr';
 import {ConfirmDeleteService} from '../../shared/confirm-delete/confirm-delete.service';
-import {SchoolService} from '../../_service/school.service';
+import {StandardService} from '../../_service/standard.service';
 
 @Component({
     selector: 'app-add-class-section',
@@ -15,7 +15,7 @@ export class AddClassSectionComponent implements OnInit {
 
     constructor(private toastr: ToastrService,
                 private confirmDeleteService: ConfirmDeleteService,
-                private schoolService: SchoolService) {}
+                private standardService: StandardService) {}
 
     ngOnInit() {
       this.getGradeList();
@@ -25,7 +25,7 @@ export class AddClassSectionComponent implements OnInit {
     }
 
     getGradeList() {
-      this.schoolService.getStandardListBySchoolId()
+      this.standardService.getStandardListBySchoolId()
         .subscribe((data) => {
           this.updateGradesList(data);
         });
@@ -41,9 +41,6 @@ export class AddClassSectionComponent implements OnInit {
             school: {
               id: standard.schoolInfo.id
             },
-            term: {
-              id: standard.term.id
-            },
           };
         }
         this.gradesList[standard.grade].sections.push({
@@ -53,9 +50,6 @@ export class AddClassSectionComponent implements OnInit {
           classTeacherId: standard.classTeacherId,
           school: {
             id: standard.schoolInfo.id
-          },
-          term: {
-            id: standard.term.id
           },
         });
       }
@@ -79,7 +73,7 @@ export class AddClassSectionComponent implements OnInit {
 
     updateSection(section) {
       if (section.section) {
-        this.schoolService.updateStandard(section).subscribe((data) => {
+        this.standardService.updateStandard(section).subscribe((data) => {
           // this.gradesList[grade].sections[sectionIndex] = data;
           // section.edit = false;
           this.getGradeList();
@@ -102,7 +96,7 @@ export class AddClassSectionComponent implements OnInit {
     }
 
     removeSection(section) {
-      this.schoolService.deleteStandard(section.id).subscribe(() => {
+      this.standardService.deleteStandard(section.id).subscribe(() => {
         // this.gradesList[grade].sections[sectionIndex] = data;
         // section.edit = false;
         this.getGradeList();
@@ -126,14 +120,13 @@ export class AddClassSectionComponent implements OnInit {
         grade: grade,
         classTeacherId: this.gradesList[grade].classTeacherId,
         school: this.gradesList[grade].school,
-        term: this.gradesList[grade].term,
       };
       this.activeGrade.sections.push(newSection);
     }
 
     saveNewSection(section) {
       if (section.section) {
-        this.schoolService.addNewStandard(section).subscribe((data) => {
+        this.standardService.addNewStandard(section).subscribe((data) => {
           // this.gradesList[grade].sections[sectionIndex] = data;
           // section.edit = false;
           this.getGradeList();
