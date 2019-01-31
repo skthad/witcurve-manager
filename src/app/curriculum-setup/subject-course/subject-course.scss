@@ -12,13 +12,17 @@
 
 .courses-table-section {
   padding: 1.5rem;
-  background-color: #60C0FE;
+  //background-color: #60C0FE;
   border-radius: 0.8rem;
   border: 1px solid #171923;
   vertical-align: top;
   width: calc(100% - 410px);
   min-width: 585px;
   margin-top: 2rem;
+
+  table {
+    width: 100%;
+  }
 }
 
 .section-names {

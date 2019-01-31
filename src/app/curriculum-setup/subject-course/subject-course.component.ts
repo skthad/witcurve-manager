@@ -1,12 +1,13 @@
-import {Component, OnDestroy, OnInit} from '@angular/core';
+import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import { Subscription } from 'rxjs/Subscription';
 import {ConfirmDeleteService} from '../../shared/confirm-delete/confirm-delete.service';
 import {ToastrService} from 'ngx-toastr';
-import {FormGroup, FormBuilder, FormControl} from '@angular/forms';
+import {FormGroup, FormBuilder, FormControl, Validators} from '@angular/forms';
 import {Observable} from 'rxjs';
 import {map, startWith, switchMap, debounceTime, tap, finalize} from 'rxjs/operators';
 import {SubjectService} from 'src/app/_service/subject.service';
 import {AuthenticationService} from '../../_service/auth.service';
+import {MatPaginator, MatSort, MatTableDataSource} from '@angular/material';
 
 @Component({
     selector: 'app-add-subject-course',
@@ -18,24 +19,19 @@ export class SubjectCourseComponent implements OnInit, OnDestroy {
     grade = 'III';
     userContext;
     schoolInfoId;
-    course = {
-        masterSubject: '',
-        courseCode: '',
-        description: '',
-        courseId: null,
-        grade: this.grade,
-        schoolInfoId: ''
-    };
-    showCourseCodeError = false;
+    course = {};
     subscriptionList: Subscription[] = [];
 
     filteredMasterSubjects = [];
-    subjectCourseForm: FormGroup = new FormGroup({
-      masterSubjectInput: new FormControl('')
-    });
+    subjectCourseForm: FormGroup;
     newMasterSubject = false;
 
-    /*** confirmDeleteService is to show the popup for confirm delete***/
+    displayedColumns: string[] = ['masterSubject', 'courseCode', 'description', 'actions'];
+    dataSource: MatTableDataSource<any>;
+    @ViewChild(MatPaginator) paginator: MatPaginator;
+    @ViewChild(MatSort) sort: MatSort;
+
+  /*** confirmDeleteService is to show the popup for confirm delete***/
     constructor(private confirmDeleteService: ConfirmDeleteService,
                 private subjectService: SubjectService,
                 private authenticationService: AuthenticationService,
@@ -45,9 +41,8 @@ export class SubjectCourseComponent implements OnInit, OnDestroy {
     ngOnInit() {
       this.userContext = this.authenticationService.getUserContext();
       this.schoolInfoId = this.userContext.currentAcademicSession.schoolInfo.id;
-      this.course.schoolInfoId = this.userContext.currentAcademicSession.schoolInfo.id;
+      this.setInitialCourse();
       this.getCourses();
-      this.autoPopulateMasterCode('');
       this.subscriptionList.push(
         this.confirmDeleteService.confirmDelete.subscribe((course) => {
           this.removeCourse(course);
@@ -59,19 +54,32 @@ export class SubjectCourseComponent implements OnInit, OnDestroy {
       this.subjectService.getCoursesBySchoolInfoAndGrade(this.schoolInfoId, this.grade).subscribe((data) => {
         console.log(data);
         this.courses = data;
+        this.dataSource = new MatTableDataSource(this.courses);
+        this.dataSource.paginator = this.paginator;
+        this.dataSource.sort = this.sort;
       }, (error) => {
         console.log(error);
       });
     }
 
-    autoPopulateMasterCode(masterSubject) {
-      // this.subjectCourseForm = this.fb.group({
-      //   masterSubjectInput: masterSubject
-      // })
-      this.subjectCourseForm.setValue({masterSubjectInput: masterSubject});
+    setInitialCourse() {
+      this.course = {
+        grade: this.grade,
+        schoolInfoId: this.schoolInfoId,
+      };
+      this.autoPopulateMasterCode();
+      this.newMasterSubject = false;
+    }
+
+    autoPopulateMasterCode() {
+      this.subjectCourseForm = this.fb.group({
+        'masterSubject': [this.course && this.course['masterSubject'] ? this.course['masterSubject'] : '', Validators.required],
+        'courseCode': [this.course && this.course['courseCode'] ? this.course['courseCode'] : '', Validators.required],
+        'description': [this.course && this.course['description'] ? this.course['description'] : ''],
+      });
 
       this.subjectCourseForm
-        .get('masterSubjectInput')
+        .get('masterSubject')
         .valueChanges
         .pipe(
           switchMap(value => {
@@ -96,15 +104,15 @@ export class SubjectCourseComponent implements OnInit, OnDestroy {
 
     checkForNewMasterSubject(masterSubjects) {
       for (const subject of masterSubjects) {
-        if (subject.name === this.subjectCourseForm.get('masterSubjectInput').value) {
+        if (subject.name === this.subjectCourseForm.get('masterSubject').value) {
           return false;
         }
       }
       return true;
     }
 
-    displayFn(user): string | undefined {
-      return user ? user.name : undefined;
+    displayFn(subject): string | undefined {
+      return subject.name ? subject.name : subject;
     }
 
     private _filter(name: string) {
@@ -114,55 +122,53 @@ export class SubjectCourseComponent implements OnInit, OnDestroy {
       });
     }
 
+    markFormGroupTouched(formGroup: FormGroup) {
+      (<any>Object).values(formGroup.controls).forEach(control => {
+        control.markAsTouched();
+
+        if (control.controls) {
+          this.markFormGroupTouched(control);
+        }
+      });
+    }
+
     saveSectionDetails() {
-        this.showCourseCodeError = false;
+      if (!this.subjectCourseForm.valid) {
+        this.markFormGroupTouched(this.subjectCourseForm);
+        return
+      }
+      this.course = this.course || {};
+      this.course = Object.assign(this.course, this.subjectCourseForm.value);
+      this.course['masterSubject'] = this.subjectCourseForm.get('masterSubject').value.name;
 
-        this.course.masterSubject = this.subjectCourseForm.get('masterSubjectInput').value.name;
-
-        if (!this.course.courseCode) {
-            this.showCourseCodeError = true;
-            return;
-        }
-        if (this.course.courseId) {
-            //          update course course code should be here
-          this.updateCourseById(this.course);
+      if (this.course['id']) {
+        //update course course code should be here
+        this.subjectService.updateCourse(this.course).subscribe((data) => {
           this.toastr.success('Course Updated', 'Success', { closeButton: true });
-        } else {
-            //          add course course code should be here
-            this.subjectService.createCourse(this.course).subscribe((data) => {
-              this.toastr.success('Course Added', 'Success', { closeButton: true });
-              this.getCourses();
-            }, (error) => {
-              console.log(error);
-            });
-        }
+          this.getCourses();
+        }, (error) => {
+          console.log(error);
+          this.toastr.error('Error while updating Course', 'Error', { closeButton: true });
+        });
+      } else {
+          this.subjectService.createCourse(this.course).subscribe((data) => {
+            this.toastr.success('Course Added', 'Success', { closeButton: true });
+            this.getCourses();
+          }, (error) => {
+            console.log(error);
+            this.toastr.error('Error while adding Course', 'Error', { closeButton: true });
+          });
+      }
       this.setInitialCourse();
     }
 
-    setInitialCourse() {
-      this.course = {
-        masterSubject: '',
-        courseCode: '',
-        description: '',
-        courseId: null,
-        grade: this.grade,
-        schoolInfoId: this.schoolInfoId
-      };
-      this.subjectCourseForm.setValue({masterSubjectInput: ''});
-      this.newMasterSubject = false;
-    }
-
     cancelSectionDetails() {
-        this.setInitialCourse();
-    }
-
-    changeInput($event, inputTypeVal) {
-        this.course[inputTypeVal] = $event;
+      this.setInitialCourse();
     }
 
     editCourse(course) {
       this.course = Object.assign({}, course);
-      this.subjectCourseForm.setValue({masterSubjectInput: course.masterSubject});
+      this.autoPopulateMasterCode();
     }
 
     deleteCourse(course) {
@@ -170,36 +176,14 @@ export class SubjectCourseComponent implements OnInit, OnDestroy {
       this.confirmDeleteService.delete.emit({data: course, deleteMessage: 'course'});
     }
 
-    getIndexBasedOnCourseId(courseId) {
-      let index = null;
-      for (let i = 0; i < this.courses.length; i++) {
-        if (this.courses[i].courseId === courseId) {
-          index = i;
-          break;
-        }
-      }
-
-      return index;
-    }
-
-    updateCourseById(course) {
-      const index = this.getIndexBasedOnCourseId(course.courseId);
-      if (index != null) {
-        this.courses[index] = null;
-        this.courses[index] = Object.assign({}, course);
-      }
-    }
-
     removeCourse(course) {
-      if (course) {
-        const index = this.getIndexBasedOnCourseId(course.courseId);
-        if (index != null) {
-          this.courses.splice(index, 1);
-          this.toastr.success('Course Deleted', 'Success', { closeButton: true });
-        } else {
-          this.toastr.error('Course Not Available', 'Success', { closeButton: true });
-        }
-      }
+      this.subjectService.deleteCourse(course.id).subscribe((data) => {
+        this.toastr.success('Course Deleted', 'Success', { closeButton: true });
+        this.getCourses();
+      }, (error) => {
+        console.log(error);
+        this.toastr.error('Error while deleting Course', 'Error', { closeButton: true });
+      });
     }
 
     ngOnDestroy() {

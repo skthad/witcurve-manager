@@ -21,4 +21,18 @@ export class SubjectService {
         return res;
       }));
   }
+
+  updateCourse(course) {
+    return this.http.put<any>(`${environment.apiUrl}/api/course`, course)
+      .pipe(map(res => {
+        return res;
+      }));
+  }
+
+  deleteCourse(courseId) {
+    return this.http.delete<any>(`${environment.apiUrl}/api/course/${courseId}`)
+      .pipe(map(res => {
+        return res;
+      }));
+  }
 }
