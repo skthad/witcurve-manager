@@ -1,4 +1,4 @@
-<mat-horizontal-stepper  #stepper>
+<mat-horizontal-stepper linear  #stepper>
   <mat-step [stepControl]="firstFormGroup">
     <form [formGroup]="firstFormGroup" class="first-form" #form1>
       <ng-template matStepLabel>Step 1</ng-template>
@@ -112,8 +112,7 @@
         <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
       </mat-table>
       <div>
-        <button mat-button color="primary" matStepperPrevious>Back</button>
-        <button mat-button color="primary" matStepperNext>Next</button>
+        <button mat-button color="primary" (click)="secondStepSubmit(stepper)">Next</button>
       </div>
     </form>
   </mat-step>
@@ -121,32 +120,29 @@
     
     
     <form [formGroup]="thirdFormGroup" class="third-form">
+      </form>
       <ng-template matStepLabel>Step 3</ng-template>
       <p>You selected Grade: {{selectedGrade}}</p>
       <div class="time-table-wrapper">
-        <div class="form-array" formArrayName="courseDateSlots">
-            <mat-card *ngFor="let item of examCreationArray.controls; let i = index" [formGroupName]="i">
+        <div class="form-array">
+            <mat-card *ngFor="let item of examCreationArray; let i = index">
                 <div class="card-content-wrapper">
                   <div class="subject-name">
-                    <p>{{item.masterSubject}}</p>
+                    <p>{{item.courseName}}</p>
                   </div>
                   <div class="date-select">
-                    <mat-form-field>
-                      <mat-select formControlName="examDate" placeholder="Select Date">
+                      <mat-select [(ngModel)]="item.date" (ngModelChange)="changed($event, i)" placeholder="Select Date">
                         <mat-option>None</mat-option>
                         <div class="dates" *ngFor="let date of examDays" >
                             <mat-option [value]="getDate(date)">{{getDate(date)}}</mat-option>
                         </div>
                       </mat-select>
-                    </mat-form-field>
                   </div>
                   <div class="slot-select">
-                      <mat-form-field>
-                    <mat-button-toggle-group name="slotSelect" formControlName="slotGsdId">
+                    <mat-button-toggle-group name="slotSelect" [(ngModel)]="item.gsdId"  (ngModelChange)="changed($event, i)">
                       <mat-button-toggle [value]="foreNoonGsdId">Forenoon</mat-button-toggle>
                       <mat-button-toggle [value]="afterNoonGsdId">Afternoon</mat-button-toggle>
                     </mat-button-toggle-group>
-                  </mat-form-field>
                   </div>
                 </div>
               </mat-card>
@@ -154,13 +150,11 @@
                   <button mat-button color="primary" (click)="consoleForm()" >Go</button>
               </div>
         </div>
-        
       </div>
       <div>
         <button mat-button color="primary" matStepperPrevious>Back</button>
         <button mat-button color="primary" matStepperNext>Next</button>
       </div>
-    </form>
   </mat-step>
   <mat-step>
     <ng-template matStepLabel>Step 4</ng-template>

@@ -46,6 +46,7 @@ export class ExamsComponent implements OnInit {
   examCreationArray: any[] = [];
   foreNoonGsdId: any;
   afterNoonGsdId: any;
+  examId: any;
   constructor(private _formBuilder: FormBuilder, private schoolService: SchoolService) { }
 
   ngOnInit() {
@@ -65,19 +66,13 @@ export class ExamsComponent implements OnInit {
       durationMiutesSlotTwo: ['', Validators.required]
     });
     this.thirdFormGroup = this._formBuilder.group({
-      secondCtrl: ['', Validators.required],
-      courseDateSlots: this._formBuilder.array([])
+      allExamsCreated: [false],
     });
-    // const courseDateSlot = this._formBuilder.group({
-    //   gsdId: [],
-    // });
-    // console.log('stepper');
-    // console.log(JSON.parse(localStorage.getItem('user_context')).holidayList);
   }
   create_courseDateSlots() {
 
   }
-  firstStepSubmit(stepper: MatStepper, form) {
+  firstStepSubmit(stepper: MatStepper) {
     const apiBody = {
       startDate: moment(this.firstFormGroup.controls.startDate.value).format('YYYY-MM-DD'),
       endDate: moment(this.firstFormGroup.controls.endDate.value).format('YYYY-MM-DD'),
@@ -95,14 +90,49 @@ export class ExamsComponent implements OnInit {
       this.getCourseList(this.selectedGrade);
       this.foreNoonGsdId = 1;
       this.afterNoonGsdId = 2;
-      // this.schoolService.createExam(apiBody).subscribe((res: any) => {
-      //   if (res) {
-      //     this.firstFormResponse = res;
-      //     console.log('firstFormResponse', this.firstFormResponse);
-      //     stepper.next();
-      //   }
-      // });
-      stepper.next();
+      this.schoolService.createExam(apiBody).subscribe((res: any) => {
+        if (res) {
+          this.firstFormResponse = res;
+          console.log('firstFormResponse', this.firstFormResponse);
+          this.examId = this.firstFormResponse.id;
+          stepper.next();
+        }
+      });
+    }
+  }
+
+  secondStepSubmit(stepper: MatStepper) {
+    // tslint:disable-next-line:max-line-length
+    if (this.secondFormGroup.controls.timeHoursSlotOne && this.secondFormGroup.controls.timeHoursSlotTwo && this.secondFormGroup.controls.timeMiutesSlotOne && this.secondFormGroup.controls.timeMiutesSlotTwo && this.secondFormGroup.controls.durationMiutesSlotOne && this.secondFormGroup.controls.durationMiutesSlotTwo ) {
+      const slotOneStart = `${this.secondFormGroup.controls.timeHoursSlotOne}${this.secondFormGroup.controls.timeMiutesSlotOne}`;
+      const slotTwoStart = `${this.secondFormGroup.controls.timeHoursSlotTwo}${this.secondFormGroup.controls.timeMiutesSlotTwo}`;
+      const durationSlotOne = this.secondFormGroup.controls.durationMiutesSlotOne;
+      const durationSlotTwo = this.secondFormGroup.controls.durationMiutesSlotTwo;
+      const apiBody = [
+        {
+          start: slotOneStart,
+          duration: durationSlotOne,
+          recess: false,
+          grade: this.selectedGrade,
+          status: 'ACTIVE',
+          examId: this.examId
+        },
+        {
+          start: slotTwoStart,
+          duration: durationSlotTwo,
+          recess: false,
+          grade: this.selectedGrade,
+          status: 'ACTIVE',
+          examId: this.examId
+        }
+      ];
+      this.schoolService.createExamSlots(apiBody).subscribe(res => {
+        if (res) {
+          this.foreNoonGsdId = res[0].id;
+          this.afterNoonGsdId = res[1].id;
+          stepper.next();
+        }
+      });
     }
   }
 
@@ -116,22 +146,56 @@ export class ExamsComponent implements OnInit {
             courseName: element.masterSubject,
             courseId: element.id,
             date: null,
-            gsdId: null
+            gsdId: null,
+            saved: false,
+            savedId: null
           });
         });
-        this.thirdFormGroup = this._formBuilder.group({
-          secondCtrl: ['', Validators.required],
-          courseDateSlots: this._formBuilder.array(this.examCreationArray)
-        });
-        let departmentControl =   <FormArray>this.thirdFormGroup.controls.courseDateSlots;
-        this.examCreationArray.forEach(department => {
-        control.push(this.fb.group({name: department.yourProperty}))
-        })
-        // get courseDateSlotForms() {
-        //   return this.thirdFormGroup.get('courseDateSlots') as FormArray;
-        // }
       }
     });
+  }
+  changed(e, index) {
+    console.log(e);
+    if (this.examCreationArray[index].date && this.examCreationArray[index].gsdId ) {
+      if (this.examCreationArray[index].saved && this.examCreationArray[index].savedId) {
+        // PUT method
+        const apiBodyExamPUT = {
+          id: this.examCreationArray[index].savedId,
+          gsd : { id: this.examCreationArray[index].gsdId},
+          date: this.examCreationArray[index].date,
+          course: { id: this.examCreationArray[index].courseId}
+        };
+        this.schoolService.updateExamCourseDetails(apiBodyExamPUT, this.examId).subscribe( res => {
+            this.examCreationArray[index].saved = true;
+            this.examCreationArray[index].savedId = res.id;
+        },
+        err => {
+          console.log('err', err);
+          this.examCreationArray[index].saved = false;
+            this.examCreationArray[index].savedId = null;
+            this.examCreationArray[index].date = null;
+            this.examCreationArray[index].gsdId = null;
+        });
+        console.log(apiBodyExamPUT);
+      } else {
+        // POST method
+        const apiBodyExam = {
+          gsd : { id: this.examCreationArray[index].gsdId},
+          date: this.examCreationArray[index].date,
+          course: { id: this.examCreationArray[index].courseId}
+        };
+        this.schoolService.createExamCourseDetails(apiBodyExam, this.examId).subscribe( res => {
+          if (res) {
+            this.examCreationArray[index].saved = true;
+            this.examCreationArray[index].savedId = res.id;
+          }
+        },
+        err => {
+          console.log('err', err);
+        });
+      }
+      console.log('this.examCreationArray[index]', this.examCreationArray[index]);
+    }
   }
 
   getExamBuffferBoard() {
