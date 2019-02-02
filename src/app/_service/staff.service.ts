@@ -97,4 +97,24 @@ export class StaffService {
     return this.http.put(`${environment.apiUrl}/api/leave-application`, leaveReq);
   }
 
+  createExam(body) {
+    return this.http.post<any>(`${environment.apiUrl}/api/exams`, body);
+  }
+
+  getCourseBySchoolInfoAndGrade(grade, schoolId = 1) {
+    return this.http.get<any>(`${environment.apiUrl}/api/course/school-info/${schoolId}/grade/${grade}`);
+  }
+
+  createExamSlots(body) {
+    return this.http.post<any>(`${environment.apiUrl}/api/general-slot-details?exam=true`, body);
+  }
+
+  createExamCourseDetails(body, examId) {
+    return this.http.post<any>(`${environment.apiUrl}/api/exam-course-details/exams/${examId}`, body);
+  }
+
+  updateExamCourseDetails(body, examId) {
+    return this.http.put<any>(`${environment.apiUrl}/api/exam-course-details/exams/${examId}`, body);
+  }
+
 }
