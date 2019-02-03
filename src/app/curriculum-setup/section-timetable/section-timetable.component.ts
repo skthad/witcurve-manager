@@ -108,8 +108,8 @@ export class SectionTimetableComponent implements OnInit {
           this.courseTeacher[ct.course.id]['courseTeacherId'] = ct.course.id;
           this.courseTeacher[ct.course.id]['courseCode'] = ct.course.courseCode;
           this.courseTeacher[ct.course.id]['masterSubject'] = ct.course.masterSubject;
-          if (!this.courseTeacher[ct.course.id]['teachers']) {
-            this.courseTeacher[ct.course.id]['teachers'] = [];
+          if (!this.courseTeacher[ct.course.id]['teachersWithMasterSubject']) {
+            this.courseTeacher[ct.course.id]['teachersWithMasterSubject'] = [];
           }
           const teacherObj = {
             id: ct.teacher.id,
@@ -117,7 +117,7 @@ export class SectionTimetableComponent implements OnInit {
             middleName: ct.teacher.middleName,
             lastName: ct.teacher.lastName,
           };
-          this.courseTeacher[ct.course.id]['teachers'].push(teacherObj);
+          this.courseTeacher[ct.course.id]['teachersWithMasterSubject'].push(teacherObj);
         }
       }
     }

@@ -1,32 +1,129 @@
-import { Component, OnInit } from '@angular/core';
+import {Component, OnInit, ViewChild} from '@angular/core';
+import {MatPaginator, MatSort, MatTableDataSource} from '@angular/material';
+import {SubjectService} from '../../_service/subject.service';
+import {AuthenticationService} from '../../_service/auth.service';
+import {StaffService} from 'src/app/_service/staff.service';
+import {forkJoin, Observable} from 'rxjs';
+import {StandardService} from 'src/app/_service/standard.service';
 
 @Component({
     selector: 'app-time-table',
-    templateUrl: './assign-faculty.component.html'
+    templateUrl: './assign-faculty.component.html',
+    styles: [
+      '.assign-faculty-table {width: 100%}'
+    ]
 })
 export class AssignFacultyComponent implements OnInit {
+    courses = [];
+    grade = 'III';
+    userContext;
+    schoolInfoId;
+    // TODO change the below standardId based on class, section selection
+    standardId =  5;
     changedVal;
-    dataSource = [
-        { master_subject: 'Maths', code: 'MAT_09', desc: 'qazxswedc', course: 'Maths', assigned: null },
-        { master_subject: 'Maths', code: 'MAT_09', desc: 'qazxswedc', course: 'Maths', assigned: 'Chandu' },
-        { master_subject: 'Maths', code: 'MAT_09', desc: 'qazxswedc', course: 'Maths', assigned: null },
-        { master_subject: 'Maths', code: 'MAT_09', desc: 'qazxswedc', course: 'Maths', assigned: null },
-        { master_subject: 'Maths', code: 'MAT_09', desc: 'qazxswedc', course: 'Maths', assigned: null },
-        { master_subject: 'Maths', code: 'MAT_09', desc: 'qazxswedc', course: 'Maths', assigned: null },
-        { master_subject: 'Maths', code: 'MAT_09', desc: 'qazxswedc', course: 'Maths', assigned: null }
+    facultyData = [
+        { masterSubject: 'Maths', courseCode: 'MAT_09', description: 'qazxswedc', course: 'Maths', assigned: null },
+        { masterSubject: 'Maths', courseCode: 'MAT_09', description: 'qazxswedc', course: 'Maths', assigned: 'Chandu' },
     ];
+    /*contains obj of courseId: {teacherObj}*/
+    standardCourseTeachersObj = [];
+    /*contains masterSubject as key and array of teachers as value*/
+    teachersWithMasterSubject = {};
+    allTeachersForStandard = [];
 
-    constructor() {
-        for (const i in this.dataSource) {
-            if (this.dataSource[i].assigned) {
-                this.dataSource[i]['edit'] = false;
-            } else {
-                this.dataSource[i]['edit'] = true;
-            }
-        }
-    }
+    displayedColumns: string[] = ['masterSubject', 'courseCode', 'description', 'assignFaculty'];
+    dataSource: MatTableDataSource<any>;
+    @ViewChild(MatPaginator) paginator: MatPaginator;
+    @ViewChild(MatSort) sort: MatSort;
+
+    constructor(private authenticationService: AuthenticationService,
+                private subjectService: SubjectService,
+                private standardService: StandardService,
+                private staffService: StaffService) {}
 
     ngOnInit() {
-        console.log('hello!');
+      this.userContext = this.authenticationService.getUserContext();
+      this.schoolInfoId = this.userContext.currentAcademicSession.schoolInfo.id;
+      this.requestDataFromMultipleSources().subscribe(responseList => {
+        this.updateCourseTeacher(responseList[0]);
+        this.updateCourses(responseList[1]);
+        this.allTeachersForStandard = JSON.parse(JSON.stringify(responseList[2]));
+        this.updateTeachers(responseList[2]);
+        console.log(this.standardCourseTeachersObj);
+        console.log(this.teachersWithMasterSubject);
+      });
+    }
+
+    requestDataFromMultipleSources(): Observable<any[]> {
+      const response1 = this.standardService.getCourseTeacherByStandardId(this.standardId);
+      const response2 = this.subjectService.getCoursesBySchoolInfoAndGrade(this.schoolInfoId, this.grade);
+      const response3 = this.staffService.getStaffListBySchoolInfoAndGrade(this.schoolInfoId, this.grade);
+      return forkJoin([response1, response2, response3]);
+    }
+
+    updateCourseTeacher(courseTeachersObjData) {
+      if (courseTeachersObjData) {
+        for (const courseObj of courseTeachersObjData) {
+          if (!this.standardCourseTeachersObj[courseObj.course.id]) {
+            this.standardCourseTeachersObj[courseObj.course.id] = [];
+          }
+          this.standardCourseTeachersObj[courseObj.course.id].push(
+            courseObj.teacher
+          );
+        }
+      }
+    }
+
+    updateCourses(data) {
+      this.subjectService.getCoursesBySchoolInfoAndGrade(this.schoolInfoId, this.grade).subscribe((data) => {
+        // console.log(data);
+        this.courses = data;
+        for (const course of this.courses) {
+          if (!course.assigned) {
+            course.assigned = [];
+            course.edit = true;
+          }
+          if (this.standardCourseTeachersObj[course.id] && this.standardCourseTeachersObj[course.id].length > 0) {
+            course.assigned = this.standardCourseTeachersObj[course.id].map((teacher) => teacher.id);
+            course.edit = false;
+          }
+        }
+        this.dataSource = new MatTableDataSource(this.courses);
+        this.dataSource.paginator = this.paginator;
+        this.dataSource.sort = this.sort;
+      }, (error) => {
+        console.log(error);
+      });
+    }
+
+    updateTeachers(data) {
+      for (const te of data) {
+        if (!this.teachersWithMasterSubject[te.masterSubject]) {
+          this.teachersWithMasterSubject[te.masterSubject] = [];
+        }
+        const staff = te.staff;
+        this.teachersWithMasterSubject[te.masterSubject].push(staff);
+      }
+    }
+
+    getTeacherNamesFromIds(assignedTeachers) {
+      const teacherNames = [];
+      for (const assignedTeacherId of assignedTeachers) {
+        for (const teacher of this.allTeachersForStandard) {
+          if (teacher.staff.id === assignedTeacherId) {
+            teacherNames.push(
+              teacher.staff.firstName + ' '  +
+              (teacher.staff.middleName ? teacher.staff.middleName : '') +  ' ' +
+              teacher.staff.lastName);
+            break;
+          }
+        }
+      }
+      return teacherNames;
+    }
+
+    saveCourseTeacher(row) {
+      row.edit = false;
+      console.log(row);
     }
 }
