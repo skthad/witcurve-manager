@@ -21,7 +21,7 @@
         <ng-container matColumnDef="assignFaculty">
           <th mat-header-cell *matHeaderCellDef> Assign Faculty </th>
           <td mat-cell *matCellDef="let row">
-            <div *ngIf="row.assigned && !row.edit" style="width: 200px; position: relative">
+            <div *ngIf="row.assigned && !row.edit" style="width: 200px; position: relative; top: 15px;">
               <p *ngFor="let teacherName of getTeacherNamesFromIds(row.assigned)">
                 {{teacherName}}
               </p>
