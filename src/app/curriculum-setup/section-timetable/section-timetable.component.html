@@ -62,7 +62,7 @@
             <span class="tooltip-detail-title d-inline-block font-weight-bold font-12">TEACHER</span>
             <span class="d-inline-block" *ngIf="courseTeacher[activatedPeriod.courseId]">
                 <select name="faculty" id="select-faculty" class="font-11" [(ngModel)]="activatedPeriod.teacherId" style="width: 200px">
-                  <option *ngFor="let teacher of courseTeacher[activatedPeriod.courseId].teachers" value="{{teacher.id}}">
+                  <option *ngFor="let teacher of courseTeacher[activatedPeriod.courseId].teachersWithMasterSubject" value="{{teacher.id}}">
                       {{teacher.firstName}} {{teacher.lastName}}
                     </option>
                 </select>

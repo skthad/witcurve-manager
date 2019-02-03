@@ -1,5 +1,4 @@
 import { Routes } from '@angular/router';
-import {TimeTableComponent} from './time-table/time-table.component';
 import {AssignFacultyComponent} from './assign-faculty/assign-faculty.component';
 import {SetupTimeTableComponent} from './setup-time-table/setup-time-table.component';
 import {AddClassSectionComponent} from './add-class-section/add-class-section.component';
@@ -27,14 +26,6 @@ const CHILD_ROUTES: Routes = [
         pageTitle: 'setup_time_table.title',
         breadcrumb: 'Setup Time Table'
       }
-    }, {
-        path: 'time_table',
-        component: TimeTableComponent,
-        data: {
-          authorities: [],
-          pageTitle: 'time_table.title',
-          breadcrumb: 'Time Table'
-        }
     }, {
         path: 'add_subject_course',
         component: SubjectCourseComponent,
