@@ -3,39 +3,53 @@
     <br>
 
     <div class="table-wrapper">
-        <table class="table table-striped">
-            <thead>
-            <tr>
-                <th>Master Subject</th>
-                <th>Course Code</th>
-                <th>Description</th>
-                <th>Sub Course</th>
-                <th>Actions</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr *ngFor="let data of dataSource">
-                <td>{{data.master_subject}}</td>
-                <td>{{data.code}}</td>
-                <td>{{data.desc}}</td>
-                <td>{{data.course}}</td>
-                <td>
-                    <div *ngIf="data.assigned && !data.edit">
-                        <span style="display: inline-block; width: 200px">{{data.assigned}}</span>
-                        &nbsp;<i class="fa fa-pencil" (click)="data.edit = true"></i>
-                    </div>
-                    <div *ngIf="!data.assigned || data.edit">
-                        <select name="faculty" id="select-faculty" [(ngModel)]="data.assigned" style="width: 200px">
-                            <option value="qw">qw</option>
-                            <option value="qw1">qw1</option>
-                            <option value="qw2">qw2</option>
-                            <option value="qw3">qw3</option>
-                        </select>
-                        &nbsp;<i class="fa fa-save" (click)="data.edit = false"></i>
-                    </div>
-                </td>
-            </tr>
-            </tbody>
-        </table>
+      <table mat-table [dataSource]="dataSource" matSort class="assign-faculty-table">
+        <ng-container matColumnDef="masterSubject">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header> Master Subject </th>
+          <td mat-cell *matCellDef="let row"> {{row.masterSubject}} </td>
+        </ng-container>
+        <ng-container matColumnDef="courseCode">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header> Course Code </th>
+          <td mat-cell *matCellDef="let row"> {{row.courseCode}} </td>
+        </ng-container>
+
+        <ng-container matColumnDef="description">
+          <th mat-header-cell *matHeaderCellDef> Description </th>
+          <td mat-cell *matCellDef="let row"> {{row.description}} </td>
+        </ng-container>
+
+        <ng-container matColumnDef="assignFaculty">
+          <th mat-header-cell *matHeaderCellDef> Assign Faculty </th>
+          <td mat-cell *matCellDef="let row">
+            <div *ngIf="row.assigned && !row.edit" style="width: 200px; position: relative">
+              <p *ngFor="let teacherName of getTeacherNamesFromIds(row.assigned)">
+                {{teacherName}}
+              </p>
+              &nbsp;<i class="fa fa-pencil" style="position: absolute; top: 5px; right: 0" (click)="row.edit = true"></i>
+            </div>
+            <div *ngIf="!row.assigned || row.edit">
+              <!--<select name="faculty" id="select-faculty" [(ngModel)]="row.assigned" style="width: 200px">-->
+              <!--<option value="qw">qw</option>-->
+              <!--<option value="qw1">qw1</option>-->
+              <!--<option value="qw2">qw2</option>-->
+              <!--<option value="qw3">qw3</option>-->
+              <!--</select>-->
+              <mat-form-field>
+                <mat-select placeholder="Select Teachers" [(ngModel)]="row.assigned" multiple>
+                  <ng-container *ngIf="teachersWithMasterSubject[row.masterSubject]">
+                    <mat-option *ngFor="let teacher of teachersWithMasterSubject[row.masterSubject]"
+                                [value]="teacher.id">
+                      {{teacher.firstName}} {{teacher.middleName ? teacher.middleName : ''}} {{teacher.lastName}}</mat-option>
+                  </ng-container>
+                </mat-select>
+              </mat-form-field>
+              &nbsp;<i class="fa fa-save" (click)="saveCourseTeacher(row)" ></i>
+            </div></td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+      </table>
+      <mat-paginator [pageSizeOptions]="[10, 25, 50, 100]"></mat-paginator>
     </div>
 </div>
