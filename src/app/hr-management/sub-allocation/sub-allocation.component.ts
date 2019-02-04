@@ -32,6 +32,7 @@ export class SubAllocationComponent implements OnInit {
     this.selectedAbsentee = ab;
     this.staffService.getTeacherSlotCourseDetail(ab.staffId).subscribe(scd => {
       this.slotCourseDetails = [];
+      // @ts-ignore
       for (const period of scd) {
         if (period.dayOfWeek === this.day) {
           this.slotCourseDetails.push(period);
