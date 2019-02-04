@@ -67,8 +67,10 @@ export class AssignFacultyComponent implements OnInit {
           if (!this.standardCourseTeachersObj[courseObj.course.id]) {
             this.standardCourseTeachersObj[courseObj.course.id] = [];
           }
-          this.standardCourseTeachersObj[courseObj.course.id].push(
-            courseObj.teacher
+          this.standardCourseTeachersObj[courseObj.course.id].push({
+              teacher: courseObj.teacher,
+              courseTeacherId: courseObj.id
+            }
           );
         }
       }
@@ -82,9 +84,17 @@ export class AssignFacultyComponent implements OnInit {
           if (!course.assigned) {
             course.assigned = [];
             course.edit = true;
+            /*contains objects of teacherId: courseTeacherId*/
+            course.courseObj = [];
           }
           if (this.standardCourseTeachersObj[course.id] && this.standardCourseTeachersObj[course.id].length > 0) {
-            course.assigned = this.standardCourseTeachersObj[course.id].map((teacher) => teacher.id);
+            for (const standardCourseTeacher of this.standardCourseTeachersObj[course.id]) {
+              course.assigned.push(standardCourseTeacher.teacher.id);
+              const courseObj = {};
+              courseObj[standardCourseTeacher.teacher.id] = standardCourseTeacher.courseTeacherId;
+              course.courseObj.push(courseObj);
+            }
+            course.assigned = this.standardCourseTeachersObj[course.id].map((obj) => obj.teacher.id);
             course.edit = false;
           }
         }
