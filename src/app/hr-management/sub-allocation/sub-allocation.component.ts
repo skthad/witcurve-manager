@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import {StaffService} from '../../_service/staff.service';
 
+import * as moment from 'moment';
+
 @Component({
   selector: 'app-sub-allocation',
   templateUrl: './sub-allocation.component.html',
@@ -9,15 +11,17 @@ import {StaffService} from '../../_service/staff.service';
 export class SubAllocationComponent implements OnInit {
   absentees = [];
   selectedAbsentee;
+  day = moment().format('dddd').toUpperCase();
+  slotCourseDetails = [];
 
   constructor(private staffService: StaffService) {
+    console.log(this.day);
     staffService.getTodaysAttendance().subscribe(data => {
       for (const key in data) {
         if (data[key][0].attendanceType === 'ABSENT') {
           this.absentees.push(data[key][0]);
         }
       }
-      console.log(this.absentees);
     });
   }
 
@@ -26,6 +30,15 @@ export class SubAllocationComponent implements OnInit {
 
   selectAbsentee(ev, ab) {
     this.selectedAbsentee = ab;
+    this.staffService.getTeacherSlotCourseDetail(ab.staffId).subscribe(scd => {
+      this.slotCourseDetails = [];
+      for (const period of scd) {
+        if (period.dayOfWeek === this.day) {
+          this.slotCourseDetails.push(period);
+        }
+      }
+      console.log(this.slotCourseDetails);
+    });
   }
 
 }
