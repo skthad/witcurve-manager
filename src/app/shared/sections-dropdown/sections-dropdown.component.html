@@ -1,0 +1,11 @@
+<mat-form-field *ngIf="selectedGrade">
+  <mat-select *ngIf="multiple" placeholder="Select Sections" [(ngModel)]="sections" multiple (selectionChange)="sectionsSelected()">
+      <mat-option *ngFor="let sc of gradesList[selectedGrade].sections"
+                  [value]="sc.id">{{sc.section}}</mat-option>
+  </mat-select>
+  <mat-select *ngIf="!multiple" placeholder="Select Section" [(ngModel)]="section" (selectionChange)="sectionsSelected()">
+    <mat-option [value]="null"></mat-option>
+    <mat-option *ngFor="let sc of gradesList[selectedGrade].sections"
+                  [value]="sc.id">{{sc.section}}</mat-option>
+  </mat-select>
+</mat-form-field>

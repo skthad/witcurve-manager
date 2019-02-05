@@ -18,7 +18,8 @@ export class SetupTimeTableComponent implements OnInit {
   breakIds = [];
   /*breakId: startAfter*/
   selectedBreaks = {};
-  standardId = 1;
+  grade;
+  standardId;
   gsds = [];
 
   constructor(private toastr: ToastrService,
@@ -26,6 +27,26 @@ export class SetupTimeTableComponent implements OnInit {
   }
 
   ngOnInit() {}
+
+  setInitialValues() {
+
+  }
+
+  changeClass($event) {
+    this.grade = $event;
+    this.setInitialValues();
+    this.standardId = null;
+  }
+
+  sectionChanged($event) {
+    this.standardId = $event;
+    this.setInitialValues();
+    if (this.standardId) {
+      this.standardService.getActiveGSDsByStandardId(this.standardId).subscribe((data) => {
+        console.log(data);
+      })
+    }
+  }
 
   addBreak() {
     if (!this.numPeriod || this.numPeriod < 0) {

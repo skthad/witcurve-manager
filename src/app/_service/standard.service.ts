@@ -8,10 +8,6 @@ import { environment } from '../../environments/environment';
 export class StandardService {
   constructor(private http: HttpClient) { }
 
-  getStandardListBySchoolId(schoolId = 1) {
-    return this.http.get<any>(`${environment.apiUrl}/api/standard/school-info/${schoolId}`);
-  }
-
   updateStandard(standard) {
     return this.http.put<any>(`${environment.apiUrl}/api/standard`, standard)
       .pipe(map(res => {

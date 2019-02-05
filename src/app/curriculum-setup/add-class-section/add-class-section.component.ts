@@ -2,6 +2,7 @@ import {Component, OnDestroy, OnInit} from '@angular/core';
 import {ToastrService} from 'ngx-toastr';
 import {ConfirmDeleteService} from '../../shared/confirm-delete/confirm-delete.service';
 import {StandardService} from '../../_service/standard.service';
+import {GlobalService} from '../../_service/global.service';
 
 @Component({
     selector: 'app-add-class-section',
@@ -15,7 +16,8 @@ export class AddClassSectionComponent implements OnInit {
 
     constructor(private toastr: ToastrService,
                 private confirmDeleteService: ConfirmDeleteService,
-                private standardService: StandardService) {}
+                private standardService: StandardService,
+                private globalService: GlobalService) {}
 
     ngOnInit() {
       this.getGradeList();
@@ -24,8 +26,8 @@ export class AddClassSectionComponent implements OnInit {
       });
     }
 
-    getGradeList() {
-      this.standardService.getStandardListBySchoolId()
+    getGradeList(updated = false) {
+      this.globalService.getStandardListForSchool(updated)
         .subscribe((data) => {
           this.updateGradesList(data);
         });
@@ -76,7 +78,7 @@ export class AddClassSectionComponent implements OnInit {
         this.standardService.updateStandard(section).subscribe((data) => {
           // this.gradesList[grade].sections[sectionIndex] = data;
           // section.edit = false;
-          this.getGradeList();
+          this.getGradeList(true);
           this.gradesList[section.grade].edit = true;
           this.setActiveGrade(this.gradesList[section.grade]);
           this.toastr.success('Section Name changed for class ' + section.grade, 'Success', { closeButton: true });
@@ -99,7 +101,7 @@ export class AddClassSectionComponent implements OnInit {
       this.standardService.deleteStandard(section.id).subscribe(() => {
         // this.gradesList[grade].sections[sectionIndex] = data;
         // section.edit = false;
-        this.getGradeList();
+        this.getGradeList(true);
         this.gradesList[section.grade].edit = true;
         this.setActiveGrade(this.gradesList[section.grade]);
         this.toastr.success('Section ' + section.section + ' Deleted for class ' +
@@ -129,7 +131,7 @@ export class AddClassSectionComponent implements OnInit {
         this.standardService.addNewStandard(section).subscribe((data) => {
           // this.gradesList[grade].sections[sectionIndex] = data;
           // section.edit = false;
-          this.getGradeList();
+          this.getGradeList(true);
           this.gradesList[section.grade].edit = true;
           this.setActiveGrade(this.gradesList[section.grade]);
           this.toastr.success('Section ' + section.section + ' Added for class ' + this.activeGrade.grade, 'Success', {closeButton: true});

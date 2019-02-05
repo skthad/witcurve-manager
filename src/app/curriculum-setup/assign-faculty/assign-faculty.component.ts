@@ -15,16 +15,10 @@ import {StandardService} from 'src/app/_service/standard.service';
 })
 export class AssignFacultyComponent implements OnInit {
     courses = [];
-    grade = 'III';
+    grade;
     userContext;
     schoolInfoId;
-    // TODO change the below standardId based on class, section selection
-    standardId =  5;
-    changedVal;
-    facultyData = [
-        { masterSubject: 'Maths', courseCode: 'MAT_09', description: 'qazxswedc', course: 'Maths', assigned: null },
-        { masterSubject: 'Maths', courseCode: 'MAT_09', description: 'qazxswedc', course: 'Maths', assigned: 'Chandu' },
-    ];
+    standardId;
     /*contains obj of courseId: {teacherObj}*/
     standardCourseTeachersObj = [];
     /*contains masterSubject as key and array of teachers as value*/
@@ -44,14 +38,34 @@ export class AssignFacultyComponent implements OnInit {
     ngOnInit() {
       this.userContext = this.authenticationService.getUserContext();
       this.schoolInfoId = this.userContext.currentAcademicSession.schoolInfo.id;
-      this.requestDataFromMultipleSources().subscribe(responseList => {
-        this.updateCourseTeacher(responseList[0]);
-        this.updateCourses(responseList[1]);
-        this.allTeachersForStandard = JSON.parse(JSON.stringify(responseList[2]));
-        this.updateTeachers(responseList[2]);
-        console.log(this.standardCourseTeachersObj);
-        console.log(this.teachersWithMasterSubject);
-      });
+    }
+
+    setInitialValues() {
+      this.dataSource = null;
+      this.standardCourseTeachersObj = [];
+      this.teachersWithMasterSubject = {};
+      this.allTeachersForStandard = [];
+    }
+
+    changeClass($event) {
+      this.grade = $event;
+      this.setInitialValues();
+      this.standardId = null;
+    }
+
+    sectionChanged($event) {
+      this.standardId = $event;
+      this.setInitialValues();
+      if (this.standardId) {
+        this.requestDataFromMultipleSources().subscribe(responseList => {
+          this.updateCourseTeacher(responseList[0]);
+          this.updateCourses(responseList[1]);
+          this.allTeachersForStandard = JSON.parse(JSON.stringify(responseList[2]));
+          this.updateTeachers(responseList[2]);
+          // console.log(this.standardCourseTeachersObj);
+          // console.log(this.teachersWithMasterSubject);
+        });
+      }
     }
 
     requestDataFromMultipleSources(): Observable<any[]> {

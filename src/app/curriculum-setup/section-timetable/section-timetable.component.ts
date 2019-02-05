@@ -16,21 +16,38 @@ export class SectionTimetableComponent implements OnInit {
     activatedPeriodCopy;
     courseTeacher = {};
     standardCourseTeachersObj = [];
-    // TODO change the below standardId based on class, section selection
-    standardId =  5;
+    grade;
+    standardId;
     daysOfWeek = ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY'];
 
     constructor(private toastr: ToastrService,
                 private standardService: StandardService,
                 private globalService: GlobalService) {}
 
-    ngOnInit() {
-      this.requestDataFromMultipleSources().subscribe(responseList => {
-        this.updateTimetableList(responseList[0]);
-        this.standardCourseTeachersObj = responseList[1];
-        this.updateCourseTeacherList(responseList[1]);
-        this.updateCourseTeacherDetailsInTimetableList(responseList[2]);
-      });
+    ngOnInit() {}
+
+    setInitialValues() {
+      this.standardCourseTeachersObj = [];
+      this.courseTeacher = {};
+    }
+
+    changeClass($event) {
+      this.grade = $event;
+      this.setInitialValues();
+      this.standardId = null;
+    }
+
+    sectionChanged($event) {
+      this.standardId = $event;
+      this.setInitialValues();
+      if (this.standardId) {
+        this.requestDataFromMultipleSources().subscribe(responseList => {
+          this.updateTimetableList(responseList[0]);
+          this.standardCourseTeachersObj = responseList[1];
+          this.updateCourseTeacherList(responseList[1]);
+          this.updateCourseTeacherDetailsInTimetableList(responseList[2]);
+        });
+      }
     }
 
     requestDataFromMultipleSources(): Observable<any[]> {

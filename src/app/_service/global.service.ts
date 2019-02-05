@@ -1,8 +1,32 @@
 import {Injectable} from '@angular/core';
+import {HttpClient, HttpErrorResponse} from '@angular/common/http';
+import {AuthenticationService} from './auth.service';
+import {StandardService} from './standard.service';
+import {Observable, of, throwError} from 'rxjs';
+import { environment } from '../../environments/environment';
+import {map, catchError} from 'rxjs/operators';
 
 @Injectable()
 export class GlobalService {
-  constructor() { }
+  gradeList;
+  constructor(private http: HttpClient,
+              private authenticationService: AuthenticationService,
+              private standardService: StandardService) { }
+
+  getStandardListForSchool(updated = false): Observable<any> {
+    if (!this.gradeList || updated) {
+      const userContext = this.authenticationService.getUserContext();
+      const schoolId = userContext.currentAcademicSession.schoolInfo.school.id;
+      return this.http
+        .get(`${environment.apiUrl}/api/standard/school-info/${schoolId}`)
+        .pipe(map((response: Response) => {
+          this.gradeList = response;
+          return response;
+        }), this.catchHttpError());
+    } else {
+      return of(this.gradeList);
+    }
+  }
 
   /*Convert 1200 to 12:00*/
   convertTimeValuetoTime(time) {
@@ -14,22 +38,29 @@ export class GlobalService {
     return '';
   }
 
-    /*time should be in hh:mm or hhmm, duration in mins*/
-    addDurationToTime(time, duration) {
-      if (time && duration) {
-        if (!time.includes(':')) {
-          time = this.convertTimeValuetoTime(time);
-        }
-        const hr = parseInt(time.split(':')[0], 10);
-        const min = parseInt(time.split(':')[1], 10);
-        const totalMin: number = min + duration;
-
-        const x = Math.floor(totalMin / 60);
-        const y = (totalMin % 60);
-        const hrCurr = hr + x;
-        const minCurr = y;
-
-        return (hrCurr < 10 ? '0' + hrCurr : hrCurr) + ':' + (minCurr < 10 ? '0' + minCurr : minCurr);
+  /*time should be in hh:mm or hhmm, duration in mins*/
+  addDurationToTime(time, duration) {
+    if (time && duration) {
+      if (!time.includes(':')) {
+        time = this.convertTimeValuetoTime(time);
       }
+      const hr = parseInt(time.split(':')[0], 10);
+      const min = parseInt(time.split(':')[1], 10);
+      const totalMin: number = min + duration;
+
+      const x = Math.floor(totalMin / 60);
+      const y = (totalMin % 60);
+      const hrCurr = hr + x;
+      const minCurr = y;
+
+      return (hrCurr < 10 ? '0' + hrCurr : hrCurr) + ':' + (minCurr < 10 ? '0' + minCurr : minCurr);
     }
+  }
+
+  catchHttpError = () =>
+    catchError((error: HttpErrorResponse) => {
+      const msg = `${error.status} ${error.statusText} -  ${error.url}`;
+
+      return throwError(new Error(msg));
+    });
 }

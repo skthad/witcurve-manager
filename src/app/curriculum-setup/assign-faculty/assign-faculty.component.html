@@ -1,8 +1,15 @@
 <div>
-    <div>Assign Faculty</div>
     <br>
-
-    <div class="table-wrapper">
+    <div class="class-section-dropdown-divs">
+      <div class="class-dropdown-div">
+        <class-dropdown (classChanged)="changeClass($event)"></class-dropdown>
+      </div>
+      <div class="section-dropdown-div">
+        <sections-dropdown *ngIf="grade" [section]="standardId"
+                           [selectedGrade]="grade" (sectionChanged)="sectionChanged($event)"></sections-dropdown>
+      </div>
+    </div>
+    <div class="table-wrapper" *ngIf="grade && standardId">
       <table mat-table [dataSource]="dataSource" matSort class="assign-faculty-table">
         <ng-container matColumnDef="masterSubject">
           <th mat-header-cell *matHeaderCellDef mat-sort-header> Master Subject </th>
@@ -34,16 +41,19 @@
               <!--<option value="qw2">qw2</option>-->
               <!--<option value="qw3">qw3</option>-->
               <!--</select>-->
-              <mat-form-field>
-                <mat-select placeholder="Select Teachers" [(ngModel)]="row.assigned" multiple>
-                  <ng-container *ngIf="teachersWithMasterSubject[row.masterSubject]">
-                    <mat-option *ngFor="let teacher of teachersWithMasterSubject[row.masterSubject]"
-                                [value]="teacher.id">
-                      {{teacher.firstName}} {{teacher.middleName ? teacher.middleName : ''}} {{teacher.lastName}}</mat-option>
-                  </ng-container>
-                </mat-select>
-              </mat-form-field>
-              &nbsp;<i class="fa fa-save" (click)="saveCourseTeacher(row)" ></i>
+              <ng-container *ngIf="teachersWithMasterSubject[row.masterSubject]">
+                <mat-form-field>
+                  <mat-select placeholder="Select Teachers" [(ngModel)]="row.assigned" multiple>
+                      <mat-option *ngFor="let teacher of teachersWithMasterSubject[row.masterSubject]"
+                                  [value]="teacher.id">
+                        {{teacher.firstName}} {{teacher.middleName ? teacher.middleName : ''}} {{teacher.lastName}}</mat-option>
+                  </mat-select>
+                </mat-form-field>
+                &nbsp;<i class="fa fa-save" (click)="saveCourseTeacher(row)" ></i>
+              </ng-container>
+              <ng-container *ngIf="!teachersWithMasterSubject[row.masterSubject]">
+                <b>Please add staff for this Master Subject and Standard</b>
+              </ng-container>
             </div></td>
         </ng-container>
 
