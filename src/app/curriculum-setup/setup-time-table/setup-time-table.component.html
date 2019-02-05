@@ -1,7 +1,14 @@
 <div>
-  <div class="setup-tt-form">
-    <select-class-section></select-class-section>
-
+  <div class="class-section-dropdown-divs">
+    <div class="class-dropdown-div">
+      <class-dropdown (classChanged)="changeClass($event)"></class-dropdown>
+    </div>
+    <div class="section-dropdown-div">
+      <sections-dropdown *ngIf="grade" [section]="standardId"
+                         [selectedGrade]="grade" (sectionChanged)="sectionChanged($event)"></sections-dropdown>
+    </div>
+  </div>
+  <div class="setup-tt-form" *ngIf="grade && standardId">
     <div class="margin-top-20 center-all">
       <label>Select Time:&nbsp;&nbsp;</label>
       <ngb-timepicker [(ngModel)]="time" meridian="ON"></ngb-timepicker>

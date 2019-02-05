@@ -520,3 +520,13 @@ app-section-timetable {
     height: 60px !important;
   }
 }
+
+.class-section-dropdown-divs {
+  .class-dropdown-div {
+    display: inline-block;
+  }
+  .section-dropdown-div {
+    display: inline-block;
+    margin-left: 30px;
+  }
+}

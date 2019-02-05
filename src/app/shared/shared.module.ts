@@ -12,6 +12,8 @@ import {MaterialModule} from '../material.module';
 import {BreadcrumbComponent} from './breadcrumb/breadcrumb.component';
 import {RouterModule} from '@angular/router';
 import {NoRecordsComponent} from './exceptional/no-records.component';
+import {ClassDropdownComponent} from './class-dropdown/class-dropdown.component';
+import {SectionsDropdownComponent} from './sections-dropdown/sections-dropdown.component';
 
 @NgModule({
     imports: [
@@ -29,6 +31,8 @@ import {NoRecordsComponent} from './exceptional/no-records.component';
       SelectCSDialog,
       BreadcrumbComponent,
       NoRecordsComponent,
+      ClassDropdownComponent,
+      SectionsDropdownComponent,
     ],
     entryComponents: [SelectClassSectionComponent, SelectCSDialog],
     providers: [
@@ -43,6 +47,8 @@ import {NoRecordsComponent} from './exceptional/no-records.component';
       SelectCSDialog,
       BreadcrumbComponent,
       NoRecordsComponent,
+      ClassDropdownComponent,
+      SectionsDropdownComponent,
     ],
     schemas: [CUSTOM_ELEMENTS_SCHEMA]
 
