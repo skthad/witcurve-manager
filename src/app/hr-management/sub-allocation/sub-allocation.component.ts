@@ -36,11 +36,19 @@ export class SubAllocationComponent implements OnInit {
       // @ts-ignore
       for (const period of scd) {
         if (period.dayOfWeek === this.day) {
-          this.slotCourseDetails.push(period);
+          this.slotCourseDetails.push({period: period, isEdit: true});
         }
       }
-      console.log(this.slotCourseDetails);
+      for (const scd1 of this.slotCourseDetails) {
+        this.staffService.getSubstituteTeacher(scd1.period.gsd.id, ab.staffId).subscribe((subs) => {
+          scd1.substitutes = subs;
+        });
+      }
     });
+  }
+
+  staffSelected(tId, scd) {
+    console.log(tId, scd);
   }
 
 }

@@ -101,6 +101,15 @@ export class StaffService {
     return this.http.get(`${environment.apiUrl}/api/slot-course-details/teacher/${id}?termId=2`);
   }
 
+  getSubstituteTeacher(gsdId, teacherId) {
+    const currDate = moment().format('YYYY-MM-DD');
+    return this.http.get(`${environment.apiUrl}/api/substitution?teacherId=${teacherId}&gsdId=${gsdId}&date=${currDate}`);
+  }
+
+  setSubstituteTeacher(sub) {
+    return this.http.post(`${environment.apiUrl}/api/substitution`, sub);
+  }
+
   createExam(body) {
     return this.http.post<any>(`${environment.apiUrl}/api/exams`, body);
   }

@@ -24,9 +24,22 @@
             </div>
 
             <div *ngIf="slotCourseDetails.length !== 0">
-              <div class="sub-dd" *ngFor="let scd of slotCourseDetails">
-                <p class="margin-bottom-5 bold">{{scd.courseTeacher.standard.grade + '-' + scd.courseTeacher.standard.section + '(' + scd.courseTeacher.course.courseCode +')'}}</p>
-                <p class="font-12">{{moment(scd.gsd.start, 'HHmm').format('hh:mm A') + ' - ' + moment(scd.gsd.start, 'HHmm').add(scd.gsd.duration, 'minutes').format('hh:mm A')}}</p>
+              <div class="sub-dd flex" *ngFor="let scd of slotCourseDetails">
+                <div>
+                  <p class="margin-bottom-5 bold">{{scd.period.courseTeacher.standard.grade + '-' + scd.period.courseTeacher.standard.section + '(' + scd.period.courseTeacher.course.courseCode +')'}}</p>
+                  <p class="font-12">{{moment(scd.period.gsd.start, 'HHmm').format('hh:mm A') + ' - ' + moment(scd.period.gsd.start, 'HHmm').add(scd.period.gsd.duration, 'minutes').format('hh:mm A')}}</p>
+                </div>
+                <div class="flex1 margin-left-25">
+                  <div>
+                    <mat-form-field>
+                      <mat-select placeholder="Substitute Teacher" (selectionChange)="staffSelected($event, scd)">
+                        <mat-option value="{{t.userId}}" *ngFor="let t of scd.substitutes">
+                          {{t.firstName + ' ' + t.lastName}}
+                        </mat-option>
+                      </mat-select>
+                    </mat-form-field>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
