@@ -47,8 +47,21 @@ export class SubAllocationComponent implements OnInit {
     });
   }
 
-  staffSelected(tId, scd) {
-    console.log(tId, scd);
+  staffSelected(ev, scd) {
+    console.log(scd);
+    const subObj = {
+      'scd': {
+        'id': scd.period.id
+      },
+      'teacher': {
+        'id': parseInt(ev.value, 10)
+      },
+      'date': this.moment().format('DD/MM/YYYY')
+    };
+
+    this.staffService.setSubstituteTeacher(subObj).subscribe((teacher) => {
+      console.log(teacher);
+    });
   }
 
 }
