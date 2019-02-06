@@ -56,7 +56,7 @@ export class SubAllocationComponent implements OnInit {
       'teacher': {
         'id': parseInt(ev.value, 10)
       },
-      'date': this.moment().format('DD/MM/YYYY')
+      'date': this.moment().format('YYYY-MM-DD')
     };
 
     this.staffService.setSubstituteTeacher(subObj).subscribe((teacher) => {
