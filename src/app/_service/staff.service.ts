@@ -1,10 +1,10 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { map } from 'rxjs/operators';
-
 import { environment } from '../../environments/environment';
-import * as moment from 'moment';
 import {AuthenticationService} from './auth.service';
+
+import * as moment from 'moment';
 
 @Injectable()
 export class StaffService {
@@ -95,6 +95,19 @@ export class StaffService {
 
   approveDeclineLeaveRequest(leaveReq) {
     return this.http.put(`${environment.apiUrl}/api/leave-application`, leaveReq);
+  }
+
+  getTeacherSlotCourseDetail(id) {
+    return this.http.get(`${environment.apiUrl}/api/slot-course-details/teacher/${id}?termId=2`);
+  }
+
+  getSubstituteTeacher(gsdId, teacherId) {
+    const currDate = moment().format('YYYY-MM-DD');
+    return this.http.get(`${environment.apiUrl}/api/substitution?teacherId=${teacherId}&gsdId=${gsdId}&date=${currDate}`);
+  }
+
+  setSubstituteTeacher(sub) {
+    return this.http.post(`${environment.apiUrl}/api/substitution`, sub);
   }
 
   createExam(body) {

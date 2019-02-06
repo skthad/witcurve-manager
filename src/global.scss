@@ -43,6 +43,14 @@
   font-weight: bold;
 }
 
+.margin-bottom-0 {
+  margin-bottom: 0;
+}
+
+.margin-bottom-5 {
+  margin-bottom: 5px;
+}
+
 .margin-left-5 {
   margin-left: 5px;
 }
@@ -187,4 +195,12 @@
   .mat-error {
     font-size: 1rem !important;
   }
+}
+
+.flex {
+  display: flex;
+}
+
+.flex1 {
+  flex: 1;
 }
