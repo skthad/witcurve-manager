@@ -24,7 +24,10 @@
             </div>
 
             <div *ngIf="slotCourseDetails.length !== 0">
-              Hi
+              <div class="sub-dd" *ngFor="let scd of slotCourseDetails">
+                <p class="margin-bottom-5 bold">{{scd.courseTeacher.standard.grade + '-' + scd.courseTeacher.standard.section + '(' + scd.courseTeacher.course.courseCode +')'}}</p>
+                <p class="font-12">{{moment(scd.gsd.start, 'HHmm').format('hh:mm A') + ' - ' + moment(scd.gsd.start, 'HHmm').add(scd.gsd.duration, 'minutes').format('hh:mm A')}}</p>
+              </div>
             </div>
           </div>
         </div>

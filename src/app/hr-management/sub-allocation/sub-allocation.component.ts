@@ -11,6 +11,7 @@ import * as moment from 'moment';
 export class SubAllocationComponent implements OnInit {
   absentees = [];
   selectedAbsentee;
+  moment = moment;
   day = moment().format('dddd').toUpperCase();
   slotCourseDetails = [];
 
