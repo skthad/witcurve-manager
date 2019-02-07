@@ -37,7 +37,7 @@ export class StandardService {
   }
 
   getActiveGSDsByStandardId(standardId) {
-    return this.http.get<any>(`${environment.apiUrl}/api/general-slot-details/standards/${standardId}?status=ACTIVE`);
+    return this.http.get<any>(`${environment.apiUrl}/api/general-slot-details/standard/${standardId}?status=ACTIVE`);
   }
 
   /*get general slot details*/
