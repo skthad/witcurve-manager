@@ -25,13 +25,13 @@ export class StaffService {
   getStaffAttendanceForfullYearById(id) {
     const toDate = moment().format('YYYY-MM-DD');
     const fromDate = moment().subtract(396, 'days').format('YYYY-MM-DD');
-    return this.http.get<any>(`${environment.apiUrl}/api/event/attendance?fromDate=${fromDate}&toDate=${toDate}&staffId=${id}`);
+    return this.http.get<any>(`${environment.apiUrl}/api/events/attendance?fromDate=${fromDate}&toDate=${toDate}&staffId=${id}`);
   }
 
   getStaffAttendanceById(id) {
     const toDate = moment().format('YYYY-MM-DD');
     const fromDate = moment().subtract(30, 'days').format('YYYY-MM-DD');
-    return this.http.get<any>(`${environment.apiUrl}/api/event/attendance?fromDate=${fromDate}&toDate=${toDate}&staffId=${id}`);
+    return this.http.get<any>(`${environment.apiUrl}/api/events/attendance?fromDate=${fromDate}&toDate=${toDate}&staffId=${id}`);
   }
 
   getStaffPayrollById(id) {
@@ -67,7 +67,7 @@ export class StaffService {
     const scId = uc.currentUser.staffDTO.schoolInfo.id;
     const toDate = moment(date).format('YYYY-MM-DD');
     const fromDate = moment(date).subtract(14, 'days').format('YYYY-MM-DD');
-    return this.http.get<any>(`${environment.apiUrl}/api/event/attendance?fromDate=${fromDate}&toDate=${toDate}&schoolInfoId=${scId}`);
+    return this.http.get<any>(`${environment.apiUrl}/api/events/attendance?fromDate=${fromDate}&toDate=${toDate}&schoolInfoId=${scId}`);
   }
 
   getTodaysAttendance() {
@@ -76,15 +76,15 @@ export class StaffService {
     const toDate = moment().format('YYYY-MM-DD');
     const fromDate = moment().format('YYYY-MM-DD');
 
-    return this.http.get<any>(`${environment.apiUrl}/api/event/attendance?fromDate=${fromDate}&toDate=${toDate}&schoolInfoId=${scId}`);
+    return this.http.get<any>(`${environment.apiUrl}/api/events/attendance?fromDate=${fromDate}&toDate=${toDate}&schoolInfoId=${scId}`);
   }
 
   takeAttendance(attData) {
-    return this.http.post<any>(`${environment.apiUrl}/api/event`, attData);
+    return this.http.post<any>(`${environment.apiUrl}/api/events`, attData);
   }
 
   updateAttendance(attData) {
-    return this.http.put<any>(`${environment.apiUrl}/api/event`, attData);
+    return this.http.put<any>(`${environment.apiUrl}/api/events`, attData);
   }
 
   getAllPendingStaffLeaveLetters() {
