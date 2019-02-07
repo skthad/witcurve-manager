@@ -68,6 +68,7 @@ export class MainComponent implements OnInit {
     }
 
     this.loading = true;
+    this.authenticationService.isLoading = true;
     this.authenticationService.login(this.f.username.value, this.f.password.value)
       .pipe(first())
       .subscribe(
@@ -76,6 +77,7 @@ export class MainComponent implements OnInit {
           this.loading = false;
           this.authenticationService.setUserContext().subscribe(user => {
             localStorage.setItem('user_context', JSON.stringify(user));
+            this.authenticationService.isLoading = false;
             this.uc = user;
             console.log(this.uc);
           });
@@ -83,6 +85,7 @@ export class MainComponent implements OnInit {
         error => {
           this.toastr.error(`Login Failed ${error}`, 'Error', { closeButton: true });
           this.loading = false;
+          this.authenticationService.isLoading = false;
         });
   }
 
