@@ -54,12 +54,13 @@
         <div class="padding-15">
           <table class="table table-striped">
             <thead>
-            <tr><th>Section</th><th>Responsibility</th></tr>
+            <tr><th>Section</th><th>Course</th><th>Responsibility</th></tr>
             </thead>
             <tbody>
             <tr *ngFor="let res of responsibilities">
               <td>{{res.standard.grade + '-' +res.standard.section}}</td>
               <td>{{res.course.masterSubject + '-' + res.course.courseCode}}</td>
+              <td>{{res.standard.classTeacherId === res.teacher.id ? 'Class Teacher' : 'Subject Teacher'}}</td>
             </tr>
             </tbody>
           </table>
