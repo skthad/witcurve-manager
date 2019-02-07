@@ -1,8 +1,34 @@
 @import '~@angular/material/theming';
+
+$brand-witcurve: (
+  50: #e0ebf3,
+  100: #b3cee1,
+  200: #80adce,
+  300: #4d8cba,
+  400: #2673ab,
+  500: #3DBAFC,
+  600: #005294,
+  700: #00488a,
+  800: #60C0FE,
+  A200: #6a9bff,
+  A400: #3778ff,
+  A700: #1e67ff,
+  contrast: (
+    500: white,
+    600: white,
+    700: white,
+    800: white,
+    900: white,
+    A700: white,
+  )
+);
+
+
 $custom-typography: mat-typography-config(
   $font-family: 'Lato'
 );
 @include mat-core($custom-typography);
+/*$primary: mat-palette($brand-witcurve, 800);*/
 $primary: mat-palette($mat-light-blue, 800);
 $accent:  mat-palette($mat-light-blue, 600, 100, 800);
 $warn:    mat-palette($mat-amber, 600);

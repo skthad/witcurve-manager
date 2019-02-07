@@ -15,8 +15,8 @@ export class AuthenticationService {
         if (token && token.id_token) {
           // store user details and jwt token in local storage to keep user logged in between page refreshes
           localStorage.setItem('token_jwt', JSON.stringify(token));
+          location.reload();
         }
-
         return token;
       }));
   }

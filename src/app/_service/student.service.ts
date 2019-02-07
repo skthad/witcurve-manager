@@ -1,0 +1,16 @@
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { map } from 'rxjs/operators';
+import { environment } from '../../environments/environment';
+import {AuthenticationService} from './auth.service';
+
+import * as moment from 'moment';
+
+@Injectable()
+export class StudentService {
+  constructor(private http: HttpClient, private authService: AuthenticationService) { }
+
+  getStudentListBySchoolId(schoolId = 1) {
+    return this.http.get<any>(`${environment.apiUrl}/api/student/schools/${schoolId}`);
+  }
+}
