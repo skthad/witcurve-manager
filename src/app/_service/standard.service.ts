@@ -42,11 +42,11 @@ export class StandardService {
 
   /*get general slot details*/
   getSCDByStandardId(standardId) {
-    return this.http.get<any>(`${environment.apiUrl}/api/slot-course-details/standard/${standardId}`);
+    return this.http.get<any>(`${environment.apiUrl}/api/slot-course-details/standards/${standardId}`);
   }
 
   getCourseTeacherByStandardId(standardId) {
-    return this.http.get<any>(`${environment.apiUrl}/api/course-teacher/standard/${standardId}`);
+    return this.http.get<any>(`${environment.apiUrl}/api/course-teacher/standards/${standardId}`);
   }
 
   updateCourseTeacher(courseTeacher) {
