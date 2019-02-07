@@ -6,6 +6,7 @@ import * as moment from 'moment';
 import { MatStepper } from '@angular/material/stepper';
 import { MatTableDataSource } from '@angular/material/table';
 import { ToastrService } from 'ngx-toastr';
+import {GlobalService} from '../../_service/global.service';
 
 export interface PeriodicElement {
   date: string;
@@ -52,7 +53,7 @@ export class ExamsComponent implements OnInit {
   examId: any;
   filteredExamCreationArray: any;
   constructor(private _formBuilder: FormBuilder,
-    private staffService: StaffService, private toastr: ToastrService, private standardService: StandardService) { }
+    private staffService: StaffService, private toastr: ToastrService, private globalService: GlobalService) { }
 
   ngOnInit() {
     this.getStandardList();
@@ -232,7 +233,7 @@ export class ExamsComponent implements OnInit {
   }
 
   getStandardList() {
-    this.standardService.getStandardListBySchoolId().subscribe((res) => {
+    this.globalService.getStandardListForSchool().subscribe((res) => {
       let responseBody: any;
       responseBody = res;
       this.schoolClassList = [];

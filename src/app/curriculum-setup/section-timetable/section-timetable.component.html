@@ -1,6 +1,15 @@
-<br><br><br>
 <div>
-    <div class="table-wrapper">
+    <div class="class-section-dropdown-divs">
+      <div class="class-dropdown-div">
+        <class-dropdown (classChanged)="changeClass($event)"></class-dropdown>
+      </div>
+      <div class="section-dropdown-div">
+        <sections-dropdown *ngIf="grade" [section]="standardId"
+                           [selectedGrade]="grade" (sectionChanged)="sectionChanged($event)"></sections-dropdown>
+      </div>
+    </div>
+    <br>
+    <div class="table-wrapper" *ngIf="grade && standardId">
         <table class="table table-striped table-bordered add-app-section-timetable">
             <thead>
             <tr>
@@ -62,7 +71,7 @@
             <span class="tooltip-detail-title d-inline-block font-weight-bold font-12">TEACHER</span>
             <span class="d-inline-block" *ngIf="courseTeacher[activatedPeriod.courseId]">
                 <select name="faculty" id="select-faculty" class="font-11" [(ngModel)]="activatedPeriod.teacherId" style="width: 200px">
-                  <option *ngFor="let teacher of courseTeacher[activatedPeriod.courseId].teachers" value="{{teacher.id}}">
+                  <option *ngFor="let teacher of courseTeacher[activatedPeriod.courseId].teachersWithMasterSubject" value="{{teacher.id}}">
                       {{teacher.firstName}} {{teacher.lastName}}
                     </option>
                 </select>

@@ -1,6 +1,7 @@
 import {Component, OnInit} from '@angular/core';
 import {ToastrService} from 'ngx-toastr';
 import {StandardService} from '../../_service/standard.service';
+import {GlobalService} from '../../_service/global.service';
 
 @Component({
   selector: 'app-setup-timetable',
@@ -9,7 +10,6 @@ import {StandardService} from '../../_service/standard.service';
 })
 export class SetupTimeTableComponent implements OnInit {
   breaks = [];
-  sections = [];
   time: any;
   numPeriod = 1;
   durationPeriod = 45;
@@ -18,14 +18,80 @@ export class SetupTimeTableComponent implements OnInit {
   breakIds = [];
   /*breakId: startAfter*/
   selectedBreaks = {};
-  standardId = 1;
+  grade;
+  standardId;
   gsds = [];
 
   constructor(private toastr: ToastrService,
-              private standardService: StandardService) {
+              private standardService: StandardService,
+              private globalService: GlobalService) {
   }
 
   ngOnInit() {}
+
+  setInitialValues() {
+    this.breaks = [];
+    this.time = null;
+    this.numPeriod = 1;
+    this.durationPeriod = 45;
+    this.selectedBreaks = {};
+    this.breakIds = [];
+    this.gsds = [];
+    this.viewPreview = false;
+    this.header = [];
+  }
+
+  changeClass($event) {
+    this.grade = $event;
+    this.setInitialValues();
+    this.standardId = null;
+  }
+
+  sectionChanged($event) {
+    this.standardId = $event;
+    this.setInitialValues();
+    if (this.standardId) {
+      this.standardService.getActiveGSDsByStandardId(this.standardId).subscribe((data) => {
+        console.log(data);
+        this.updateData(data);
+      })
+    }
+  }
+
+  updateData(data) {
+    if (data && data.length > 0) {
+      this.durationPeriod = data[0].duration;
+      this.time = this.globalService.getHoursAndMinsFromTimeString(data[0].start);
+      let numPeriod = 0;
+      const totalPeriods = [];
+      for (const scd of data) {
+        if (!scd.recess) {
+          totalPeriods.push({
+            name: 'Period ' + (numPeriod + 1),
+            value: numPeriod
+          });
+          numPeriod++;
+        } else {
+          const br = {
+            startAfter: (numPeriod - 1),
+            duration: scd.duration,
+            periodDD: [],
+            id: scd.id
+          };
+          this.selectedBreaks[br.id] = br.startAfter;
+          this.breaks.push(br);
+        }
+      }
+      this.numPeriod = numPeriod;
+      for (const bk of this.breaks) {
+          bk.periodDD = this.globalService.copyObj(totalPeriods);
+      }
+      for (const bk of this.breaks) {
+        this.changePeriodsForOtherBreaksOnBreakChange(bk);
+      }
+      this.showPreview();
+    }
+  }
 
   addBreak() {
     if (!this.numPeriod || this.numPeriod < 0) {
@@ -53,7 +119,6 @@ export class SetupTimeTableComponent implements OnInit {
     this.breaks.push(br);
     this.breakChange(br);
   }
-
 
   breakChange(br) {
     this.selectedBreaks[br.id] = br.startAfter;
@@ -111,6 +176,7 @@ export class SetupTimeTableComponent implements OnInit {
       this.toastr.error('Select start time', 'Error', { closeButton: true });
       return;
     }
+    console.log(this.time);
 
     this.header = [];
 

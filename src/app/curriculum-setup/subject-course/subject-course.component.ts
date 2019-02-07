@@ -16,7 +16,7 @@ import {MatPaginator, MatSort, MatTableDataSource} from '@angular/material';
 })
 export class SubjectCourseComponent implements OnInit, OnDestroy {
     courses;
-    grade = 'III';
+    grade;
     userContext;
     schoolInfoId;
     course = {};
@@ -41,13 +41,21 @@ export class SubjectCourseComponent implements OnInit, OnDestroy {
     ngOnInit() {
       this.userContext = this.authenticationService.getUserContext();
       this.schoolInfoId = this.userContext.currentAcademicSession.schoolInfo.id;
-      this.setInitialCourse();
-      this.getCourses();
+
       this.subscriptionList.push(
         this.confirmDeleteService.confirmDelete.subscribe((course) => {
           this.removeCourse(course);
         }),
       );
+    }
+
+    changeClass($event) {
+      this.grade = $event;
+      this.setInitialCourse();
+      this.dataSource = null;
+      if (this.grade) {
+        this.getCourses();
+      }
     }
 
     getCourses() {

@@ -1,5 +1,4 @@
 import {Routes} from '@angular/router';
-import {TimeTableComponent} from '../curriculum-setup/time-table/time-table.component';
 import {SchoolAppComponent} from './school-app/school-app.component';
 import {NoticeComponent} from './notice/notice.component';
 import {DiaryComponent} from './diary/diary.component';

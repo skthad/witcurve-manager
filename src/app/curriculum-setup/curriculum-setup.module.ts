@@ -3,7 +3,6 @@ import { RouterModule } from '@angular/router';
 import {WitcurveManagerSharedModule} from '../shared';
 import {CURRICULUM_SETUP_ROUTES} from './curriculum-setup.route';
 import {AssignFacultyComponent} from './assign-faculty/assign-faculty.component';
-import {TimeTableComponent} from './time-table/time-table.component';
 import {SubjectCourseComponent} from './subject-course/subject-course.component';
 import {AddClassSectionComponent} from './add-class-section/add-class-section.component';
 import {SectionTimetableComponent} from './section-timetable/section-timetable.component';
@@ -30,7 +29,6 @@ import {FormsModule, ReactiveFormsModule} from '@angular/forms';
     ],
     declarations: [
       AddClassSectionComponent,
-      TimeTableComponent,
       AssignFacultyComponent,
       SectionTimetableComponent,
       SubjectCourseComponent,

@@ -16,21 +16,38 @@ export class SectionTimetableComponent implements OnInit {
     activatedPeriodCopy;
     courseTeacher = {};
     standardCourseTeachersObj = [];
-    // TODO change the below standardId based on class, section selection
-    standardId =  5;
+    grade;
+    standardId;
     daysOfWeek = ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY'];
 
     constructor(private toastr: ToastrService,
                 private standardService: StandardService,
                 private globalService: GlobalService) {}
 
-    ngOnInit() {
-      this.requestDataFromMultipleSources().subscribe(responseList => {
-        this.updateTimetableList(responseList[0]);
-        this.standardCourseTeachersObj = responseList[1];
-        this.updateCourseTeacherList(responseList[1]);
-        this.updateCourseTeacherDetailsInTimetableList(responseList[2]);
-      });
+    ngOnInit() {}
+
+    setInitialValues() {
+      this.standardCourseTeachersObj = [];
+      this.courseTeacher = {};
+    }
+
+    changeClass($event) {
+      this.grade = $event;
+      this.setInitialValues();
+      this.standardId = null;
+    }
+
+    sectionChanged($event) {
+      this.standardId = $event;
+      this.setInitialValues();
+      if (this.standardId) {
+        this.requestDataFromMultipleSources().subscribe(responseList => {
+          this.updateTimetableList(responseList[0]);
+          this.standardCourseTeachersObj = responseList[1];
+          this.updateCourseTeacherList(responseList[1]);
+          this.updateCourseTeacherDetailsInTimetableList(responseList[2]);
+        });
+      }
     }
 
     requestDataFromMultipleSources(): Observable<any[]> {
@@ -108,8 +125,8 @@ export class SectionTimetableComponent implements OnInit {
           this.courseTeacher[ct.course.id]['courseTeacherId'] = ct.course.id;
           this.courseTeacher[ct.course.id]['courseCode'] = ct.course.courseCode;
           this.courseTeacher[ct.course.id]['masterSubject'] = ct.course.masterSubject;
-          if (!this.courseTeacher[ct.course.id]['teachers']) {
-            this.courseTeacher[ct.course.id]['teachers'] = [];
+          if (!this.courseTeacher[ct.course.id]['teachersWithMasterSubject']) {
+            this.courseTeacher[ct.course.id]['teachersWithMasterSubject'] = [];
           }
           const teacherObj = {
             id: ct.teacher.id,
@@ -117,7 +134,7 @@ export class SectionTimetableComponent implements OnInit {
             middleName: ct.teacher.middleName,
             lastName: ct.teacher.lastName,
           };
-          this.courseTeacher[ct.course.id]['teachers'].push(teacherObj);
+          this.courseTeacher[ct.course.id]['teachersWithMasterSubject'].push(teacherObj);
         }
       }
     }
