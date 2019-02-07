@@ -13,7 +13,7 @@ import * as moment from 'moment';
 })
 export class StudentDirectoryComponent implements OnInit {
   studentList;
-  displayedColumns: string[] = ['name', 'admissionId', 'dateOfBirth', 'mob', 'board'];
+  displayedColumns: string[] = ['name', 'admissionId', 'dateOfBirth', 'mob'];
   dataSource: MatTableDataSource<any>;
   @ViewChild(MatPaginator) paginator: MatPaginator;
   @ViewChild(MatSort) sort: MatSort;
