@@ -18,7 +18,7 @@ export class GlobalService {
       const userContext = this.authenticationService.getUserContext();
       const schoolInfoId = userContext.currentAcademicSession.schoolInfo.id;
       return this.http
-        .get(`${environment.apiUrl}/api/standard/school-info/${schoolInfoId}`)
+        .get(`${environment.apiUrl}/api/standards/school-info/${schoolInfoId}`)
         .pipe(map((response: Response) => {
           this.gradeList = response;
           return response;
