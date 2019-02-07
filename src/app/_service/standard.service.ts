@@ -9,21 +9,21 @@ export class StandardService {
   constructor(private http: HttpClient) { }
 
   updateStandard(standard) {
-    return this.http.put<any>(`${environment.apiUrl}/api/standard`, standard)
+    return this.http.put<any>(`${environment.apiUrl}/api/standards`, standard)
       .pipe(map(res => {
         return res;
       }));
   }
 
   addNewStandard(standard) {
-    return this.http.post<any>(`${environment.apiUrl}/api/standard`, standard)
+    return this.http.post<any>(`${environment.apiUrl}/api/standards`, standard)
       .pipe(map(res => {
         return res;
       }));
   }
 
   deleteStandard(standardId) {
-    return this.http.delete<any>(`${environment.apiUrl}/api/standard/${standardId}`)
+    return this.http.delete<any>(`${environment.apiUrl}/api/standards/${standardId}`)
       .pipe(map(res => {
         return res;
       }));
@@ -37,7 +37,7 @@ export class StandardService {
   }
 
   getActiveGSDsByStandardId(standardId) {
-    return this.http.get<any>(`${environment.apiUrl}/api/general-slot-details/standard/${standardId}?status=ACTIVE`);
+    return this.http.get<any>(`${environment.apiUrl}/api/general-slot-details/standards/${standardId}?status=ACTIVE`);
   }
 
   /*get general slot details*/

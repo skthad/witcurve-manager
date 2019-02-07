@@ -11,6 +11,6 @@ export class StudentService {
   constructor(private http: HttpClient, private authService: AuthenticationService) { }
 
   getStudentListBySchoolId(schoolId = 1) {
-    return this.http.get<any>(`${environment.apiUrl}/api/student/schools/${schoolId}`);
+    return this.http.get<any>(`${environment.apiUrl}/api/student-standard/school-info/${schoolId}`);
   }
 }
