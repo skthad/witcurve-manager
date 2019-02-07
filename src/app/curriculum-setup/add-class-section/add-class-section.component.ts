@@ -3,6 +3,7 @@ import {ToastrService} from 'ngx-toastr';
 import {ConfirmDeleteService} from '../../shared/confirm-delete/confirm-delete.service';
 import {StandardService} from '../../_service/standard.service';
 import {GlobalService} from '../../_service/global.service';
+import {AuthenticationService} from '../../_service/auth.service';
 
 @Component({
     selector: 'app-add-class-section',
@@ -13,17 +14,24 @@ export class AddClassSectionComponent implements OnInit {
     /*gradesList = {LKG:{grade: 'LKG',sections: [of sections]}*/
     gradesList = {};
     activeGrade;
+    userContext;
+    currentTerm;
 
     constructor(private toastr: ToastrService,
                 private confirmDeleteService: ConfirmDeleteService,
                 private standardService: StandardService,
-                private globalService: GlobalService) {}
+                private globalService: GlobalService,
+                private authenticationService: AuthenticationService) {}
 
     ngOnInit() {
-      this.getGradeList();
-      this.confirmDeleteService.confirmDelete.subscribe((section) => {
-        this.removeSection(section);
-      });
+      this.authenticationService.getUserContextObservable().subscribe((data) => {
+        this.userContext = data;
+        this.currentTerm = this.userContext.currentTerm;
+        this.getGradeList();
+        this.confirmDeleteService.confirmDelete.subscribe((section) => {
+          this.removeSection(section);
+        });
+      })
     }
 
     getGradeList(updated = false) {
@@ -39,8 +47,9 @@ export class AddClassSectionComponent implements OnInit {
           this.gradesList[standard.grade] = {
             grade: standard.grade,
             sections: [],
+            termId: this.currentTerm.id,
             classTeacherId: standard.classTeacherId,
-            school: {
+            schoolInfo: {
               id: standard.schoolInfo.id
             },
           };
@@ -49,8 +58,9 @@ export class AddClassSectionComponent implements OnInit {
           section: standard.section,
           grade: standard.grade,
           id: standard.id,
+          termId: this.currentTerm.id,
           classTeacherId: standard.classTeacherId,
-          school: {
+          schoolInfo: {
             id: standard.schoolInfo.id
           },
         });
@@ -120,7 +130,6 @@ export class AddClassSectionComponent implements OnInit {
         section: null,
         add: true,
         grade: grade,
-        classTeacherId: this.gradesList[grade].classTeacherId,
         school: this.gradesList[grade].school,
       };
       this.activeGrade.sections.push(newSection);

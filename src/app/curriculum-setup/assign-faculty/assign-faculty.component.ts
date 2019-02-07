@@ -19,7 +19,7 @@ export class AssignFacultyComponent implements OnInit {
     userContext;
     schoolInfoId;
     standardId;
-    /*contains obj of courseId: {teacherObj}*/
+    /*contains obj of courseId: [{teacherObj}]*/
     standardCourseTeachersObj = [];
     /*contains masterSubject as key and array of teachers as value*/
     teachersWithMasterSubject = {};
@@ -149,5 +149,23 @@ export class AssignFacultyComponent implements OnInit {
     saveCourseTeacher(row) {
       row.edit = false;
       console.log(row);
+      const courseTeachers = [];
+      for (const teachers of row.assigned) {
+
+      }
     }
+
+    /*This will return ADD, DELETE course teacher objects*/
+    getCourseAddOrDeleteObjects(selectedTeachers, courseId) {
+      const addCourses = [];
+      const deleteCourses = [];
+      if (this.standardCourseTeachersObj[courseId]) {
+        for (const courseTeacherObj of this.standardCourseTeachersObj[courseId]) {
+          if (selectedTeachers.includes(courseTeacherObj.teacher.id)) {
+
+          }
+        }
+      }
+      }
+
 }

@@ -1,11 +1,13 @@
-import { Injectable } from '@angular/core';
+import {EventEmitter, Injectable, Output} from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { map } from 'rxjs/operators';
 
 import { environment } from '../../environments/environment';
+import {Observable, of} from 'rxjs';
 
 @Injectable()
 export class AuthenticationService {
+  isLoading = false;
   constructor(private http: HttpClient) { }
 
   login(username: string, password: string) {
@@ -35,7 +37,20 @@ export class AuthenticationService {
     if (userContext) {
       return JSON.parse(userContext);
     } else {
-      this.logout();
+      if (!this.isLoading) {
+        this.logout();
+      }
+    }
+  }
+
+  getUserContextObservable(): Observable<any> {
+    const userContext = localStorage.getItem('user_context');
+    if (userContext) {
+      return of(JSON.parse(userContext));
+    } else if (this.isLoading) {
+      return this.http.get<any> (`${environment.apiUrl}/api/user-context`);
+    } else {
+        this.logout();
     }
   }
 }
