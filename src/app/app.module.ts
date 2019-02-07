@@ -19,6 +19,7 @@ import {ReactiveFormsModule} from '@angular/forms';
 import {WitcurveStudentInfoModule} from './student-info/student-info.module';
 import {GlobalService} from './_service/global.service';
 import {SubjectService} from './_service/subject.service';
+import {WitcurveSettingsModule} from './settings/settings.module';
 
 @NgModule({
   declarations: [
@@ -37,7 +38,8 @@ import {SubjectService} from './_service/subject.service';
     WitcurveCurriculumSetupModule,
     WitcurveHrManagementModule,
     WitcurveStudentInfoModule,
-    WitcurveManagerInteractionModule
+    WitcurveManagerInteractionModule,
+    WitcurveSettingsModule,
   ],
   providers: [
     AuthenticationService,
