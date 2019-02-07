@@ -55,7 +55,7 @@ export class StaffService {
   }
 
   getResponsibilitiesByStaffId(id) {
-    return this.http.get<any>(`${environment.apiUrl}/api/course-teacher/teacher/${id}`);
+    return this.http.get<any>(`${environment.apiUrl}/api/course-teacher/teachers/${id}`);
   }
 
   getLeaveLettersByStaffId(id) {
@@ -102,7 +102,7 @@ export class StaffService {
   }
 
   getTeacherSlotCourseDetail(id) {
-    return this.http.get(`${environment.apiUrl}/api/slot-course-details/teacher/${id}?termId=2`);
+    return this.http.get(`${environment.apiUrl}/api/slot-course-details/teachers/${id}`);
   }
 
   getSubstituteTeacher(gsdId, teacherId) {
