@@ -57,6 +57,30 @@ export class GlobalService {
     }
   }
 
+  /*time should be in hhmm or hh:mm*/
+  getHoursAndMinsFromTimeString(time) {
+    if (time) {
+      if (!time.includes(':')) {
+        time = this.convertTimeValuetoTime(time);
+      }
+      const hr = parseInt(time.split(':')[0], 10);
+      const min = parseInt(time.split(':')[1], 10);
+
+      return {
+        hour: hr,
+        minute: min,
+        second: 0
+      };
+    }
+  }
+
+  copyObj(obj) {
+    if (obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+    return obj;
+  }
+
   catchHttpError = () =>
     catchError((error: HttpErrorResponse) => {
       const msg = `${error.status} ${error.statusText} -  ${error.url}`;
