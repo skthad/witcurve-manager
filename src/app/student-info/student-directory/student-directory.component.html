@@ -1,3 +1,40 @@
-<p>
-  student-directory works!
-</p>
+<div class="wrapper">
+  <mat-form-field>
+    <input matInput (keyup)="applyFilter($event.target.value)" placeholder="Filter">
+  </mat-form-field>
+
+  <div class="mat-elevation-z8">
+    <table mat-table [dataSource]="dataSource" matSort>
+
+      <!-- Name Column -->
+      <ng-container matColumnDef="name">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header="firstName"> Name </th>
+        <td mat-cell *matCellDef="let row" (click)="redirectToProfile(row)"> {{row.firstName + ' ' + row.lastName}} </td>
+      </ng-container>
+
+      <!-- Staff Id Column -->
+      <ng-container matColumnDef="admissionId">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Admission Id </th>
+        <td mat-cell *matCellDef="let row"> {{row.admissionId}} </td>
+      </ng-container>
+
+      <!-- Mobile Column -->
+      <ng-container matColumnDef="mob">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header="primaryPhone"> Mobile </th>
+        <td mat-cell *matCellDef="let row"> {{row.primaryPhone}} </td>
+      </ng-container>
+
+      <!-- Course Column -->
+      <ng-container matColumnDef="courseType">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header="schoolInfo.board"> Course </th>
+        <td mat-cell class="cursor-pointer" *matCellDef="let row"> {{row.schoolInfo.board}} </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;">
+      </tr>
+    </table>
+
+    <mat-paginator [pageSizeOptions]="[10, 25, 50, 100]"></mat-paginator>
+  </div>
+</div>

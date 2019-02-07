@@ -7,6 +7,7 @@ import { StudentDirectoryComponent } from './student-directory/student-directory
 import { AddStudentComponent } from './add-student/add-student.component';
 import { StudentAttendanceComponent } from './student-attendance/student-attendance.component';
 import {STUDENT_INFO} from './student-info.route';
+import {StudentService} from '../_service/student.service';
 
 @NgModule({
   declarations: [
@@ -14,7 +15,7 @@ import {STUDENT_INFO} from './student-info.route';
   AddStudentComponent,
   StudentAttendanceComponent,
   ],
-  providers: [StaffService],
+  providers: [StudentService],
   imports: [
     WitcurveManagerSharedModule,
     MaterialModule,
