@@ -8,12 +8,14 @@ import { AddStudentComponent } from './add-student/add-student.component';
 import { StudentAttendanceComponent } from './student-attendance/student-attendance.component';
 import {STUDENT_INFO} from './student-info.route';
 import {StudentService} from '../_service/student.service';
+import { StudentProfileComponent } from './student-profile/student-profile.component';
 
 @NgModule({
   declarations: [
   StudentDirectoryComponent,
   AddStudentComponent,
   StudentAttendanceComponent,
+  StudentProfileComponent,
   ],
   providers: [StudentService],
   imports: [

@@ -183,18 +183,15 @@
 };
 
 .link:hover {
-  color: #0ebeff;
+  color: #60C0FE;
 }
 
 .cursor-pointer {
   cursor: pointer !important;
 }
 
-.mat-form-field-subscript-wrapper {
-  margin-top: 0.3rem !important;
-  .mat-error {
-    font-size: 1rem !important;
-  }
+.clear {
+  clear: both;
 }
 
 .flex {
@@ -203,4 +200,11 @@
 
 .flex1 {
   flex: 1;
+}
+
+.mat-form-field-subscript-wrapper {
+  margin-top: 0.3rem !important;
+  .mat-error {
+    font-size: 1rem !important;
+  }
 }

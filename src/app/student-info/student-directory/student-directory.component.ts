@@ -4,6 +4,8 @@ import {StudentService} from '../../_service/student.service';
 import {StaffService} from '../../_service/staff.service';
 import {Router} from '@angular/router';
 
+import * as moment from 'moment';
+
 @Component({
   selector: 'app-student-directory',
   templateUrl: './student-directory.component.html',
@@ -11,10 +13,12 @@ import {Router} from '@angular/router';
 })
 export class StudentDirectoryComponent implements OnInit {
   studentList;
-  displayedColumns: string[] = ['name', 'admissionId', 'mob', 'courseType'];
+  displayedColumns: string[] = ['name', 'admissionId', 'dateOfBirth', 'mob', 'courseType'];
   dataSource: MatTableDataSource<any>;
   @ViewChild(MatPaginator) paginator: MatPaginator;
   @ViewChild(MatSort) sort: MatSort;
+
+  moment = moment;
 
   constructor(private studentService: StudentService, private router: Router) { }
 
@@ -35,6 +39,10 @@ export class StudentDirectoryComponent implements OnInit {
     if (this.dataSource.paginator) {
       this.dataSource.paginator.firstPage();
     }
+  }
+
+  redirectToProfile(student) {
+
   }
 
 }

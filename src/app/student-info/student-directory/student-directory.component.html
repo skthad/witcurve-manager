@@ -4,24 +4,30 @@
   </mat-form-field>
 
   <div class="mat-elevation-z8">
-    <table mat-table [dataSource]="dataSource" matSort>
+    <table class="directory" mat-table [dataSource]="dataSource" matSort>
 
       <!-- Name Column -->
       <ng-container matColumnDef="name">
         <th mat-header-cell *matHeaderCellDef mat-sort-header="firstName"> Name </th>
-        <td mat-cell *matCellDef="let row" (click)="redirectToProfile(row)"> {{row.firstName + ' ' + row.lastName}} </td>
+        <td class="link" mat-cell *matCellDef="let row" (click)="redirectToProfile(row)"> {{row.firstName + ' ' + row.lastName}} </td>
       </ng-container>
 
-      <!-- Staff Id Column -->
+      <!-- Admission Id Column -->
       <ng-container matColumnDef="admissionId">
         <th mat-header-cell *matHeaderCellDef mat-sort-header> Admission Id </th>
         <td mat-cell *matCellDef="let row"> {{row.admissionId}} </td>
       </ng-container>
 
+      <!-- DOB Column -->
+      <ng-container matColumnDef="dateOfBirth">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> DOB </th>
+        <td mat-cell *matCellDef="let row"> {{moment(row.dateOfBirth).format('DD/MM/YYYY')}} </td>
+      </ng-container>
+
       <!-- Mobile Column -->
       <ng-container matColumnDef="mob">
         <th mat-header-cell *matHeaderCellDef mat-sort-header="primaryPhone"> Mobile </th>
-        <td mat-cell *matCellDef="let row"> {{row.primaryPhone}} </td>
+        <td mat-cell *matCellDef="let row"> {{row.registeredMobileNumber}} </td>
       </ng-container>
 
       <!-- Course Column -->
