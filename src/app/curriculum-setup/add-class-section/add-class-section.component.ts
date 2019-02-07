@@ -34,10 +34,15 @@ export class AddClassSectionComponent implements OnInit {
       })
     }
 
-    getGradeList(updated = false) {
+    getGradeList(updated = false, activeGradeName = null) {
+      this.gradesList = {};
+      this.activeGrade = null;
       this.globalService.getStandardListForSchool(updated)
         .subscribe((data) => {
           this.updateGradesList(data);
+          if (activeGradeName) {
+            this.setActiveGrade(this.gradesList[activeGradeName]);
+          }
         });
     }
 
@@ -88,9 +93,7 @@ export class AddClassSectionComponent implements OnInit {
         this.standardService.updateStandard(section).subscribe((data) => {
           // this.gradesList[grade].sections[sectionIndex] = data;
           // section.edit = false;
-          this.getGradeList(true);
-          this.gradesList[section.grade].edit = true;
-          this.setActiveGrade(this.gradesList[section.grade]);
+          this.getGradeList(true, section.grade);
           this.toastr.success('Section Name changed for class ' + section.grade, 'Success', { closeButton: true });
         }, error => {
           console.log(error);
@@ -111,9 +114,7 @@ export class AddClassSectionComponent implements OnInit {
       this.standardService.deleteStandard(section.id).subscribe(() => {
         // this.gradesList[grade].sections[sectionIndex] = data;
         // section.edit = false;
-        this.getGradeList(true);
-        this.gradesList[section.grade].edit = true;
-        this.setActiveGrade(this.gradesList[section.grade]);
+        this.getGradeList(true, section.grade);
         this.toastr.success('Section ' + section.section + ' Deleted for class ' +
           this.activeGrade.grade, 'Success', { closeButton: true });
       }, error => {
@@ -140,9 +141,7 @@ export class AddClassSectionComponent implements OnInit {
         this.standardService.addNewStandard(section).subscribe((data) => {
           // this.gradesList[grade].sections[sectionIndex] = data;
           // section.edit = false;
-          this.getGradeList(true);
-          this.gradesList[section.grade].edit = true;
-          this.setActiveGrade(this.gradesList[section.grade]);
+          this.getGradeList(true, section.grade);
           this.toastr.success('Section ' + section.section + ' Added for class ' + this.activeGrade.grade, 'Success', {closeButton: true});
         }, error => {
           console.log(error);
