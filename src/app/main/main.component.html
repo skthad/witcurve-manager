@@ -64,7 +64,7 @@
                 </a>
               </div>
             </li>
-            <li>
+            <li *ngIf="uc.currentUser && uc.currentUser.authorities.indexOf('ROLE_ADMIN') !== -1">
               <mat-accordion>
                 <mat-expansion-panel [expanded]="true">
                   <mat-expansion-panel-header>

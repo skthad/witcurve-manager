@@ -13,7 +13,7 @@ import * as moment from 'moment';
 })
 export class StudentDirectoryComponent implements OnInit {
   studentList;
-  displayedColumns: string[] = ['name', 'admissionId', 'dateOfBirth', 'mob', 'courseType'];
+  displayedColumns: string[] = ['name', 'admissionId', 'dateOfBirth', 'mob', 'board'];
   dataSource: MatTableDataSource<any>;
   @ViewChild(MatPaginator) paginator: MatPaginator;
   @ViewChild(MatSort) sort: MatSort;
@@ -42,7 +42,7 @@ export class StudentDirectoryComponent implements OnInit {
   }
 
   redirectToProfile(student) {
-
+    this.router.navigate([`/student_info/student_directory/${student.id}`]);
   }
 
 }
