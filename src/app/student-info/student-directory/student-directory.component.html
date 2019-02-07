@@ -8,33 +8,33 @@
 
       <!-- Name Column -->
       <ng-container matColumnDef="name">
-        <th mat-header-cell *matHeaderCellDef mat-sort-header="firstName"> Name </th>
-        <td class="link" mat-cell *matCellDef="let row" (click)="redirectToProfile(row)"> {{row.firstName + ' ' + row.lastName}} </td>
+        <th mat-header-cell *matHeaderCellDef mat-sort-header="student.firstName"> Name </th>
+        <td class="link" mat-cell *matCellDef="let row" (click)="redirectToProfile(row)"> {{row.student.firstName + ' ' + row.student.lastName}} </td>
       </ng-container>
 
       <!-- Admission Id Column -->
       <ng-container matColumnDef="admissionId">
-        <th mat-header-cell *matHeaderCellDef mat-sort-header> Admission Id </th>
-        <td mat-cell *matCellDef="let row"> {{row.admissionId}} </td>
+        <th mat-header-cell *matHeaderCellDef mat-sort-header="student.admissionId"> Admission Id </th>
+        <td mat-cell *matCellDef="let row"> {{row.student.admissionId}} </td>
       </ng-container>
 
       <!-- DOB Column -->
       <ng-container matColumnDef="dateOfBirth">
-        <th mat-header-cell *matHeaderCellDef mat-sort-header> DOB </th>
-        <td mat-cell *matCellDef="let row"> {{moment(row.dateOfBirth).format('DD/MM/YYYY')}} </td>
+        <th mat-header-cell *matHeaderCellDef mat-sort-header="student.dateOfBirth"> DOB </th>
+        <td mat-cell *matCellDef="let row"> {{moment(row.student.dateOfBirth).format('DD/MM/YYYY')}} </td>
       </ng-container>
 
       <!-- Mobile Column -->
       <ng-container matColumnDef="mob">
-        <th mat-header-cell *matHeaderCellDef mat-sort-header="primaryPhone"> Mobile </th>
-        <td mat-cell *matCellDef="let row"> {{row.registeredMobileNumber}} </td>
+        <th mat-header-cell *matHeaderCellDef mat-sort-header="student.primaryPhone"> Mobile </th>
+        <td mat-cell *matCellDef="let row"> {{row.student.registeredMobileNumber}} </td>
       </ng-container>
 
       <!-- Course Column -->
-      <ng-container matColumnDef="board">
-        <th mat-header-cell *matHeaderCellDef mat-sort-header="schoolInfo.board"> Board </th>
-        <td mat-cell class="cursor-pointer" *matCellDef="let row"> {{row.schoolInfo.board}} </td>
-      </ng-container>
+      <!--<ng-container matColumnDef="board">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header="student.schoolInfo.board"> Board </th>
+        <td mat-cell class="cursor-pointer" *matCellDef="let row"> {{rowstudent.schoolInfo.board}} </td>
+      </ng-container>-->
 
       <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
       <tr mat-row *matRowDef="let row; columns: displayedColumns;">
