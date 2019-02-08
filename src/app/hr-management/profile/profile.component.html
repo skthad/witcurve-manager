@@ -35,7 +35,7 @@
                 <td class="bold">{{moment().subtract(x, 'months').format('MMM YYYY')}}</td>
                 <td class="pa" *ngFor="let i of Arr(daysInMonth).fill(1), let ind = index">
                   <div class="invalid-date" *ngIf="moment().subtract(x, 'months').daysInMonth() < ind+1">
-                    <i class="fa fa-close"></i>
+                    <i class="fa fa-close darker"></i>
                   </div>
                   <div class="valid-date" *ngIf="moment().subtract(x, 'months').daysInMonth() >= ind+1">
                     <div>{{getAttendance(moment().subtract(x, 'months'), ind + 1)}}</div>
