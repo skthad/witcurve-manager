@@ -33,4 +33,26 @@ export class StudentService {
   getStudentStandardListByStaffId(staffId) {
     return this.http.get<any>(`${environment.apiUrl}/api/student-standard/staff/${staffId}`);
   }
+
+  getStudentAttendanceForfullYearById(id) {
+    const toDate = moment().format('YYYY-MM-DD');
+    const fromDate = moment().subtract(396, 'days').format('YYYY-MM-DD');
+    return this.http.get<any>(`${environment.apiUrl}/api/events/attendance?fromDate=${fromDate}&toDate=${toDate}&studentId=${id}`);
+  }
+
+  getStudentCoursesById(id) {
+    return this.http.get<any>(`${environment.apiUrl}/api/course-teacher/students/${id}`);
+  }
+
+  getStudentLeaveLettersById(id) {
+    return this.http.get<any>(`${environment.apiUrl}/leave-application/student/${id}`);
+  }
+
+  getActivityLog(id, io, type) {
+    if (io === 'inbox') {
+      return this.http.get<any>(`${environment.apiUrl}/api/message-thread/user/${id}/inbox?type=${type}`);
+    } else {
+      return this.http.get<any>(`${environment.apiUrl}/api/message-thread/user/${id}/outbox?type=${type}`);
+    }
+  }
 }
