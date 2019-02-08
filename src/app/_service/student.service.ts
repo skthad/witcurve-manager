@@ -56,4 +56,33 @@ export class StudentService {
       return this.http.get<any>(`${environment.apiUrl}/api/message-thread/user/${id}/outbox?type=${type}`);
     }
   }
+
+  getAttendanceByClassId(date, stdId) {
+    const uc = this.authService.getUserContext();
+    const scId = uc.currentUser.staffDTO.schoolInfo.id;
+    const toDate = moment(date).format('YYYY-MM-DD');
+    const fromDate = moment(date).subtract(14, 'days').format('YYYY-MM-DD');
+    return this.http.get<any>(`${environment.apiUrl}/api/events/attendance?fromDate=${fromDate}&toDate=${toDate}&standardId=${stdId}`);
+  }
+
+  getTodaysAttendanceByClassId(stdId) {
+    const uc = this.authService.getUserContext();
+    const scId = uc.currentUser.staffDTO.schoolInfo.id;
+    const toDate = moment().format('YYYY-MM-DD');
+    const fromDate = moment().format('YYYY-MM-DD');
+
+    return this.http.get<any>(`${environment.apiUrl}/api/events/attendance?fromDate=${fromDate}&toDate=${toDate}&standardId=${stdId}`);
+  }
+
+  getStudentByStandardId(stdId) {
+    return this.http.get<any>(`${environment.apiUrl}/api/students/standards/${stdId}`);
+  }
+
+  takeAttendance(attData) {
+    return this.http.post<any>(`${environment.apiUrl}/api/events`, attData);
+  }
+
+  updateAttendance(attData) {
+    return this.http.put<any>(`${environment.apiUrl}/api/events`, attData);
+  }
 }

@@ -31,8 +31,6 @@ export class StudentProfileComponent implements OnInit {
   };
   inboxType = 'MEETING_REQUEST';
   outboxType = 'MEETING_REQUEST';
-
-  leaveRequests;
   filterLeave =  {approved: null};
 
   constructor(private studentService: StudentService, private route: ActivatedRoute) {
