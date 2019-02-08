@@ -95,7 +95,7 @@ export class ProfileComponent implements AfterViewInit {
     });
 
     this.staffService.getLeaveLettersByStaffId(this.staffId).subscribe(leaveReqs => {
-      this.leaveRequests = leaveReqs;
+      this.leaveRequests = leaveReqs[('' + this.staffId)];
     });
 
     this.staffService.getResponsibilitiesByStaffId(this.staffId).subscribe(res => {

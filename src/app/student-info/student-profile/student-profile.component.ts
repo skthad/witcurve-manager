@@ -15,6 +15,10 @@ export class StudentProfileComponent implements OnInit {
   fullAttendance;
   leaveRequests;
   courses;
+  Arr = Array;
+  daysInMonth = 31;
+  miy = 12;
+  moment = moment;
 
   inbox = {
     MEETING_REQUEST: {},
@@ -87,7 +91,7 @@ export class StudentProfileComponent implements OnInit {
     });
 
     this.studentService.getStudentLeaveLettersById(this.studentId).subscribe(leaveReqs => {
-      this.leaveRequests = leaveReqs;
+      this.leaveRequests = leaveReqs[('' + this.studentId)];
     });
 
     this.studentService.getStudentCoursesById(this.studentId).subscribe(res => {

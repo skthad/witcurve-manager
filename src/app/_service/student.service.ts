@@ -45,7 +45,8 @@ export class StudentService {
   }
 
   getStudentLeaveLettersById(id) {
-    return this.http.get<any>(`${environment.apiUrl}/leave-application/student/${id}`);
+    // @ts-ignore
+    return this.http.get<any>(`${environment.apiUrl}/api/leave-application?fromDate=${this.uc.currentSessionStartDate}&toDate=${this.uc.currentSessionEndDate}&studentId=${id}`);
   }
 
   getActivityLog(id, io, type) {

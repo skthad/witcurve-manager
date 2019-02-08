@@ -128,7 +128,7 @@
                   <mat-expansion-panel *ngFor="let m of outbox[outboxType].content; let index;">
                     <mat-expansion-panel-header>
                       <mat-panel-title>
-                        {{'From: ' + m.messageDTOs[0].fromUserName}}
+                        {{'To: ' + m.messageDTOs[0].fromUserName}}
                       </mat-panel-title>
                       <mat-panel-description>
                         {{moment(m.createdDate).format('DD/MM/YYYY hh:mmA')}}

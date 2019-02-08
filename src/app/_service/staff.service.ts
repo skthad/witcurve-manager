@@ -64,7 +64,8 @@ export class StaffService {
   }
 
   getLeaveLettersByStaffId(id) {
-    return this.http.get<any>(`${environment.apiUrl}/api/leave-application/staff/${id}?sessionId=1`);
+    // @ts-ignore
+    return this.http.get<any>(`${environment.apiUrl}/api/leave-application?fromDate=${this.uc.currentSessionStartDate}&toDate=${this.uc.currentSessionEndDate}&staffId=${id}`);
   }
 
   getAttendanceForSchoolInfo(date) {
