@@ -20,6 +20,7 @@ import {WitcurveStudentInfoModule} from './student-info/student-info.module';
 import {GlobalService} from './_service/global.service';
 import {SubjectService} from './_service/subject.service';
 import {ExamService} from "./_service/exam.service";
+import {WitcurveSettingsModule} from './settings/settings.module';
 
 @NgModule({
   declarations: [
@@ -38,7 +39,8 @@ import {ExamService} from "./_service/exam.service";
     WitcurveCurriculumSetupModule,
     WitcurveHrManagementModule,
     WitcurveStudentInfoModule,
-    WitcurveManagerInteractionModule
+    WitcurveManagerInteractionModule,
+    WitcurveSettingsModule,
   ],
   providers: [
     AuthenticationService,

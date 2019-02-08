@@ -4,7 +4,7 @@
 
 export const environment = {
   production: false,
-  apiUrl: 'http://18.191.105.113:8080/witcurve-0.0.1-SNAPSHOT'
+  apiUrl: 'http://3.16.56.2:8080/witcurve-0.0.1-SNAPSHOT'
 };
 
 /*

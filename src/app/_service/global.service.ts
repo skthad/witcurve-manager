@@ -16,9 +16,9 @@ export class GlobalService {
   getStandardListForSchool(updated = false): Observable<any> {
     if (!this.gradeList || updated) {
       const userContext = this.authenticationService.getUserContext();
-      const schoolId = userContext.currentAcademicSession.schoolInfo.school.id;
+      const schoolInfoId = userContext.currentAcademicSession.schoolInfo.id;
       return this.http
-        .get(`${environment.apiUrl}/api/standard/school-info/${schoolId}`)
+        .get(`${environment.apiUrl}/api/standards/school-info/${schoolInfoId}`)
         .pipe(map((response: Response) => {
           this.gradeList = response;
           return response;

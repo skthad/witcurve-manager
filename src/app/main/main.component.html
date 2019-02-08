@@ -194,6 +194,29 @@
                 </mat-expansion-panel>
               </mat-accordion>
             </li>
+            <li>
+              <mat-accordion>
+                <mat-expansion-panel>
+                  <mat-expansion-panel-header>
+                    <mat-panel-title>
+                      <div>
+                        <i class="fa fa-cogs witcurve-blue" aria-hidden="true"></i>
+                        <span class="expanded-nav-titles witcurve-blue">Settings</span>
+                      </div>
+                    </mat-panel-title>
+                  </mat-expansion-panel-header>
+                  <a class="side-nav-details" [routerLink]="['/settings/mark_holidays']" routerLinkActive="active">
+                    &nbsp;Mark Holidays
+                  </a>
+                  <a class="side-nav-details" [routerLink]="['/settings/define_grades']" routerLinkActive="active">
+                    &nbsp;Define Grades
+                  </a>
+                  <a class="side-nav-details" [routerLink]="['/settings/payroll_cycle']" routerLinkActive="active">
+                    &nbsp;Payroll Cycle
+                  </a>
+                </mat-expansion-panel>
+              </mat-accordion>
+            </li>
           </ul>
 
         </div>
