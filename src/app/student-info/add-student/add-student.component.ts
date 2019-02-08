@@ -3,6 +3,7 @@ import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {ActivatedRoute} from '@angular/router';
 import {ToastrService} from 'ngx-toastr';
 import {StudentService} from '../../_service/student.service';
+import * as moment from 'moment';
 
 @Component({
   selector: 'app-add-student',
@@ -43,7 +44,7 @@ export class AddStudentComponent implements OnInit {
       'middleName': [this.studentInfo ? this.studentInfo.middleName : ''],
       'lastName': [this.studentInfo ? this.studentInfo.lastName : '', Validators.required],
       'admissionId': [this.studentInfo ? this.studentInfo.admissionId : '', Validators.required],
-      'bloodGroup': [this.studentInfo ? this.studentInfo.bloodGroup : ''],
+      'bloodGroup': [this.studentInfo ? this.studentInfo.bloodGroup : null],
       'address1': [this.studentInfo ? this.studentInfo.address1 : '', Validators.required],
       'address2': [this.studentInfo ? this.studentInfo.address2 : ''],
       'city': [this.studentInfo ? this.studentInfo.city : ''],
@@ -83,7 +84,31 @@ export class AddStudentComponent implements OnInit {
   }
 
   addUpdateStudent() {
+    const uc = JSON.parse(localStorage.getItem('user_context'));
+    this.studentInfo = this.studentInfo || {};
+    this.studentInfo = Object.assign(this.studentInfo, this.studentFormGroup.value);
+    this.studentInfo['dateOfBirth'] = moment(this.studentInfo['dateOfBirth']).format('YYYY-MM-DD');
 
+    if (this.studentDBId) {
+      this.studentService.updateStudent(this.studentInfo).subscribe(data => {
+        this.toastr.success('Student Info Updated', 'Success', { closeButton: true });
+      });
+    } else {
+      this.studentInfo['schoolInfo'] = {};
+      this.studentInfo['schoolInfo']['id'] = uc.currentUser.staffDTO.schoolInfo.id;
+
+      if (this.studentFormGroup.valid) {
+        this.studentService.createStudent(this.studentInfo).subscribe(data => {
+          this.studentInfo = data;
+          this.studentDBId = data.id;
+          this.toastr.success('New Student Created', 'Success', { closeButton: true });
+        }, error => {
+          this.toastr.error(error, 'Error', { closeButton: true });
+        });
+      } else {
+        this.toastr.error('Form Invalid', 'Error', { closeButton: true });
+      }
+    }
   }
 
 }

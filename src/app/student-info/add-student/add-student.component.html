@@ -83,7 +83,7 @@
       </mat-form-field>
 
       <mat-form-field class="field">
-        <input formControlName="birthPlace" type="number" matInput placeholder="Birth Place" >
+        <input formControlName="birthPlace" matInput placeholder="Birth Place" >
         <mat-error *ngIf="studentFormGroup.get('birthPlace').errors">{{getErrorMessage('birthPlace')}}</mat-error>
       </mat-form-field>
     </div>
@@ -173,5 +173,14 @@
         <mat-error *ngIf="studentFormGroup.get('previousSchoolStandard').errors">{{getErrorMessage('previousSchoolStandard')}}</mat-error>
       </mat-form-field>
     </div>
+
+    <div>
+      <mat-form-field class="field">
+        <input formControlName="registeredMobileNumber" matInput placeholder="Registered Mobile Number" >
+        <mat-error *ngIf="studentFormGroup.get('registeredMobileNumber').errors">{{getErrorMessage('registeredMobileNumber')}}</mat-error>
+      </mat-form-field>
+    </div>
+
+    <button type="submit" class="margin-top-15 inline-block" mat-raised-button>Add/Update Student</button>
   </form>
 </div>

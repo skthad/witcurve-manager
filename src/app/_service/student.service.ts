@@ -18,6 +18,14 @@ export class StudentService {
     return this.http.get<any>(`${environment.apiUrl}/api/students/${id}`);
   }
 
+  createStudent(studentInfo) {
+    return this.http.post<any>(`${environment.apiUrl}/api/students`, studentInfo);
+  }
+
+  updateStudent(studentInfo) {
+    return this.http.put<any>(`${environment.apiUrl}/api/students`, studentInfo);
+  }
+
   getStudentStandardListBySchoolId() {
     const schoolId = this.uc.currentUser.staffDTO.schoolInfo.id;
     return this.http.get<any>(`${environment.apiUrl}/api/student-standard/school-info/${schoolId}`);
