@@ -10,7 +10,11 @@ import * as moment from 'moment';
 export class StudentService {
   constructor(private http: HttpClient, private authService: AuthenticationService) { }
 
-  getStudentListBySchoolId(schoolId = 1) {
+  getStudentStandardListBySchoolId(schoolId = 1) {
     return this.http.get<any>(`${environment.apiUrl}/api/student-standard/school-info/${schoolId}`);
+  }
+
+  getStudentStandardListByStaffId(staffId) {
+    return this.http.get<any>(`${environment.apiUrl}/api/student-standard/staff/${staffId}`);
   }
 }
