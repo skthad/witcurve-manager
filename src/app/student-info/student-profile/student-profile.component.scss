@@ -1,0 +1,49 @@
+.student-info {
+  padding: 10px;
+  margin-bottom: 15px;
+  h3 {
+    display: flex;
+    align-items: center;
+    span {
+      font-size: 1.2rem;
+    }
+  }
+  .minor-info span {
+    font-size: 1.3rem;
+    display: inline-block;
+    margin-right: 10px;
+  }
+  .example-header-image {
+    display: inline-block;
+    width: 3rem;
+    height: 3rem;
+    margin-right: 5px;
+    background-image: url('../../../assets/images/generic.png');
+    background-size: cover;
+  }
+}
+
+.att-table {
+  th, td {
+    font-size: 12px;
+    min-height: 20px;
+    max-height: 20px;
+    line-height: 20px;
+  }
+  tr th:not(:first-child), tr td:not(:first-child) {
+    text-align: center;
+  }
+  td.pa {
+    .invalid-date {
+      color: darkred;
+      font-size: 16px;
+    }
+    .valid-date{
+
+    }
+  }
+}
+
+.row {
+  margin: 0;
+}
