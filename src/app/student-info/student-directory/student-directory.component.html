@@ -8,26 +8,32 @@
 
       <!-- Name Column -->
       <ng-container matColumnDef="name">
-        <th mat-header-cell *matHeaderCellDef mat-sort-header="student.firstName"> Name </th>
-        <td class="link" mat-cell *matCellDef="let row" (click)="redirectToProfile(row)"> {{row.student.firstName + ' ' + row.student.lastName}} </td>
+        <th mat-header-cell *matHeaderCellDef mat-sort-header="name"> Name </th>
+        <td class="link" mat-cell *matCellDef="let row" (click)="redirectToProfile(row)"> {{row.name}} </td>
       </ng-container>
 
       <!-- Admission Id Column -->
       <ng-container matColumnDef="admissionId">
-        <th mat-header-cell *matHeaderCellDef mat-sort-header="student.admissionId"> Admission Id </th>
-        <td mat-cell *matCellDef="let row"> {{row.student.admissionId}} </td>
+        <th mat-header-cell *matHeaderCellDef mat-sort-header="admissionId"> Admission Id </th>
+        <td mat-cell *matCellDef="let row"> {{row.admissionId}} </td>
+      </ng-container>
+
+      <!-- Grade Column -->
+      <ng-container matColumnDef="grade">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header="grade"> Grade </th>
+        <td mat-cell *matCellDef="let row"> {{row.grade}} </td>
       </ng-container>
 
       <!-- DOB Column -->
       <ng-container matColumnDef="dateOfBirth">
-        <th mat-header-cell *matHeaderCellDef mat-sort-header="student.dateOfBirth"> DOB </th>
-        <td mat-cell *matCellDef="let row"> {{moment(row.student.dateOfBirth).format('DD/MM/YYYY')}} </td>
+        <th mat-header-cell *matHeaderCellDef mat-sort-header="sortDate"> DOB </th>
+        <td mat-cell *matCellDef="let row"> {{row.dateOfBirth}} </td>
       </ng-container>
 
       <!-- Mobile Column -->
       <ng-container matColumnDef="mob">
-        <th mat-header-cell *matHeaderCellDef mat-sort-header="student.primaryPhone"> Mobile </th>
-        <td mat-cell *matCellDef="let row"> {{row.student.registeredMobileNumber}} </td>
+        <th mat-header-cell *matHeaderCellDef mat-sort-header="phone"> Mobile </th>
+        <td mat-cell *matCellDef="let row"> {{row.phone}} </td>
       </ng-container>
 
       <!-- Course Column -->
