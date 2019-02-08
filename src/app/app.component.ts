@@ -13,7 +13,6 @@ export class AppComponent {
   constructor(private httpStatus: HTTPStatus) {
     this.httpStatus.getHttpStatus().subscribe((status: boolean) => {
       this.HTTPActivity = status;
-      console.log(status);
     });
   }
 }
