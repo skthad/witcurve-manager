@@ -124,7 +124,7 @@ export class StaffService {
   }
 
   getCourseBySchoolInfoAndGrade(grade, schoolId = 1) {
-    return this.http.get<any>(`${environment.apiUrl}/api/course/school-info/${schoolId}/grade/${grade}`);
+    return this.http.get<any>(`${environment.apiUrl}/api/courses/school-info/${schoolId}/grades/${grade}`);
   }
 
   createExamSlots(body) {
