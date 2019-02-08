@@ -1,4 +1,4 @@
-<div class="add-student padding-15">
+<div class="add-student padding-15" *ngIf="formType !== 'edit' || this.studentInfo">
   <form (ngSubmit)="addUpdateStudent()" [formGroup]="studentFormGroup" class="add-student-form">
     <mat-form-field>
       <input formControlName="admissionId" matInput placeholder="Admission ID">
