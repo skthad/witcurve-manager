@@ -1,3 +1,17 @@
-<p>
-  student-profile works!
-</p>
+<div class="profile-container">
+  <div class="student-info" *ngIf="studentInfo">
+    <h3>
+      <div mat-card-avatar class="example-header-image"></div>
+      <div>{{studentInfo.firstName + ' ' + studentInfo.lastName }}&nbsp;<span></span></div>
+      <div class="flex1"></div>
+      <a class="pull-right inline-block" [routerLink]="['/student_info/edit_student/' + studentId]"><i class="fa fa-pencil"></i></a>
+    </h3>
+    <div class="minor-info">
+      <span>{{studentInfo.schoolInfo.board}}</span>
+      <span>
+        <i class="fa fa-phone" aria-hidden="true"></i>
+              &nbsp;+91-{{studentInfo.registeredMobileNumber}}
+      </span>
+    </div>
+  </div>
+</div>
