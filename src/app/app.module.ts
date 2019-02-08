@@ -20,6 +20,7 @@ import {WitcurveStudentInfoModule} from './student-info/student-info.module';
 import {GlobalService} from './_service/global.service';
 import {SubjectService} from './_service/subject.service';
 import {WitcurveSettingsModule} from './settings/settings.module';
+import {HTTPListener, HTTPStatus} from './_interceptors/loader.interceptor';
 
 @NgModule({
   declarations: [
@@ -45,8 +46,11 @@ import {WitcurveSettingsModule} from './settings/settings.module';
     AuthenticationService,
     GlobalService,
     SubjectService,
+    HTTPListener,
+    HTTPStatus,
     { provide: HTTP_INTERCEPTORS, useClass: JwtInterceptor, multi: true },
     { provide: HTTP_INTERCEPTORS, useClass: ErrorInterceptor, multi: true },
+    { provide: HTTP_INTERCEPTORS, useClass: HTTPListener, multi: true },
   ],
   bootstrap: [AppComponent]
 })

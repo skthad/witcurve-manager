@@ -1,10 +1,10 @@
 import {Component, OnInit, ViewChild} from '@angular/core';
 import {MatPaginator, MatSort, MatTableDataSource} from '@angular/material';
 import {StudentService} from '../../_service/student.service';
-import {StaffService} from '../../_service/staff.service';
 import {Router} from '@angular/router';
 
 import * as moment from 'moment';
+import {AuthenticationService} from '../../_service/auth.service';
 
 @Component({
   selector: 'app-student-directory',
@@ -12,25 +12,64 @@ import * as moment from 'moment';
   styleUrls: ['./student-directory.component.scss']
 })
 export class StudentDirectoryComponent implements OnInit {
-  studentList;
-  displayedColumns: string[] = ['name', 'admissionId', 'dateOfBirth', 'mob'];
+  studentListRaw;
+  studentList = [];
+  uc;
+  roles = [];
+  displayedColumns: string[] = ['name', 'admissionId', 'grade', 'dateOfBirth', 'mob'];
   dataSource: MatTableDataSource<any>;
   @ViewChild(MatPaginator) paginator: MatPaginator;
   @ViewChild(MatSort) sort: MatSort;
 
   moment = moment;
 
-  constructor(private studentService: StudentService, private router: Router) { }
+  constructor(private studentService: StudentService, private router: Router, private authService: AuthenticationService) {}
 
   ngOnInit() {
-    this.studentService.getStudentListBySchoolId()
-      .subscribe((studList) => {
-        this.studentList = studList;
-        this.dataSource = new MatTableDataSource(this.studentList);
-        this.dataSource.paginator = this.paginator;
-        this.dataSource.sort = this.sort;
-        console.log(this.studentList);
-      });
+    this.uc = this.authService.getUserContext();
+    if (!this.uc) {
+      this.router.navigate(['/']);
+    } else {
+      this.roles = this.uc.currentUser.authorities;
+
+      if (this.roles.indexOf('ROLE_ADMIN') !== -1) {
+        this.studentService.getStudentStandardListBySchoolId()
+          .subscribe((studList) => {
+            this.studentListRaw = studList;
+            for (const stud of this.studentListRaw) {
+              this.studentList.push({
+                name: stud.student.firstName + ' ' + stud.student.lastName,
+                admissionId: stud.student.admissionId,
+                dateOfBirth: this.moment(stud.student.dateOfBirth).format('DD/MM/YYYY'),
+                sortDate: this.moment(stud.student.dateOfBirth).format('YYYY/MM/DD'),
+                phone: stud.student.registeredMobileNumber,
+                grade: stud.standard.grade + '-' + stud.standard.section,
+              });
+            }
+            this.dataSource = new MatTableDataSource(this.studentList);
+            this.dataSource.paginator = this.paginator;
+            this.dataSource.sort = this.sort;
+          });
+      } else {
+        this.studentService.getStudentStandardListByStaffId(this.uc.currentUser.staffDTO.id)
+          .subscribe((studList) => {
+            this.studentListRaw = studList;
+            for (const stud of this.studentListRaw) {
+              this.studentList.push({
+                name: stud.student.firstName + ' ' + stud.student.lastName,
+                admissionId: stud.student.admissionId,
+                dateOfBirth: this.moment(stud.student.dateOfBirth).format('DD/MM/YYYY'),
+                sortDate: this.moment(stud.student.dateOfBirth).format('YYYY/MM/DD'),
+                phone: stud.student.registeredMobileNumber,
+                grade: stud.standard.grade + '-' + stud.standard.section,
+              });
+            }
+            this.dataSource = new MatTableDataSource(this.studentList);
+            this.dataSource.paginator = this.paginator;
+            this.dataSource.sort = this.sort;
+          });
+      }
+    }
   }
 
   applyFilter(filterValue: string) {
