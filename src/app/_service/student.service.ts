@@ -15,7 +15,7 @@ export class StudentService {
   }
 
   getStudentInfoById(id) {
-
+    return this.http.get<any>(`${environment.apiUrl}/api/students/${id}`);
   }
 
   getStudentStandardListBySchoolId() {

@@ -1,3 +1,177 @@
-<p>
-  add-student works!
-</p>
+<div class="add-student padding-15">
+  <form (ngSubmit)="addUpdateStudent()" [formGroup]="studentFormGroup" class="add-student-form">
+    <mat-form-field>
+      <input formControlName="admissionId" matInput placeholder="Admission ID">
+      <mat-error *ngIf="studentFormGroup.get('admissionId').errors">{{getErrorMessage('admissionId')}}</mat-error>
+    </mat-form-field>
+
+    <div class="col-num-3">
+      <mat-form-field class="field">
+        <input formControlName="firstName" matInput placeholder="First Name">
+        <mat-error *ngIf="studentFormGroup.get('firstName').errors">{{getErrorMessage('firstName')}}</mat-error>
+      </mat-form-field>
+      <mat-form-field class="field">
+        <input formControlName="middleName" matInput placeholder="Middle Name">
+        <mat-error *ngIf="studentFormGroup.get('middleName').errors">{{getErrorMessage('middleName')}}</mat-error>
+      </mat-form-field>
+      <mat-form-field class="field">
+        <input formControlName="lastName" matInput placeholder="Last Name">
+        <mat-error *ngIf="studentFormGroup.get('lastName').errors">{{getErrorMessage('lastName')}}</mat-error>
+      </mat-form-field>
+    </div>
+
+    <div class="col-num-2">
+      <mat-form-field class="field">
+        <input formControlName="address1" matInput placeholder="House/Flat No." >
+        <mat-error *ngIf="studentFormGroup.get('address1').errors">{{getErrorMessage('address1')}}</mat-error>
+      </mat-form-field>
+
+      <mat-form-field class="field">
+        <input formControlName="address2" matInput placeholder="Location" >
+        <mat-error *ngIf="studentFormGroup.get('address2').errors">{{getErrorMessage('address2')}}</mat-error>
+      </mat-form-field>
+    </div>
+
+    <div class="col-num-5">
+      <mat-form-field class="field">
+        <input formControlName="city" matInput placeholder="City" >
+        <mat-error *ngIf="studentFormGroup.get('city').errors">{{getErrorMessage('city')}}</mat-error>
+      </mat-form-field>
+
+      <mat-form-field class="field">
+        <input formControlName="district" matInput placeholder="District" >
+        <mat-error *ngIf="studentFormGroup.get('district').errors">{{getErrorMessage('district')}}</mat-error>
+      </mat-form-field>
+
+      <mat-form-field class="field">
+        <input formControlName="state" matInput placeholder="State" >
+        <mat-error *ngIf="studentFormGroup.get('state').errors">{{getErrorMessage('state')}}</mat-error>
+      </mat-form-field>
+
+      <mat-form-field class="field">
+        <input formControlName="country" matInput placeholder="Country" >
+        <mat-error *ngIf="studentFormGroup.get('country').errors">{{getErrorMessage('country')}}</mat-error>
+      </mat-form-field>
+
+      <mat-form-field class="field">
+        <input formControlName="pincode" type="number" matInput placeholder="ZIP" >
+        <mat-error *ngIf="studentFormGroup.get('pincode').errors">{{getErrorMessage('pincode')}}</mat-error>
+      </mat-form-field>
+    </div>
+
+    <div class="col-num-5">
+      <mat-form-field class="field">
+        <input formControlName="nationality" matInput placeholder="Nationality" >
+        <mat-error *ngIf="studentFormGroup.get('nationality').errors">{{getErrorMessage('nationality')}}</mat-error>
+      </mat-form-field>
+
+      <mat-form-field class="field">
+        <input matInput formControlName="dateOfBirth" [matDatepicker]="picker1" placeholder="DOB">
+        <mat-error *ngIf="studentFormGroup.get('dateOfBirth').errors">{{getErrorMessage('dateOfBirth')}}</mat-error>
+        <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
+        <mat-datepicker #picker1 startView="year" [startAt]="startDate"></mat-datepicker>
+      </mat-form-field>
+
+      <mat-form-field class="field">
+        <input formControlName="category" matInput placeholder="Category" >
+        <mat-error *ngIf="studentFormGroup.get('category').errors">{{getErrorMessage('category')}}</mat-error>
+      </mat-form-field>
+
+      <mat-form-field class="field">
+        <input formControlName="motherTongue" matInput placeholder="Mother Tongue" >
+        <mat-error *ngIf="studentFormGroup.get('motherTongue').errors">{{getErrorMessage('motherTongue')}}</mat-error>
+      </mat-form-field>
+
+      <mat-form-field class="field">
+        <input formControlName="birthPlace" type="number" matInput placeholder="Birth Place" >
+        <mat-error *ngIf="studentFormGroup.get('birthPlace').errors">{{getErrorMessage('birthPlace')}}</mat-error>
+      </mat-form-field>
+    </div>
+
+    <div class="col-num-5">
+      <mat-form-field class="field">
+        <mat-select formControlName="bloodGroup" placeholder="Blood Group">
+          <mat-option value="A_POSITIVE">
+            A+
+          </mat-option>
+          <mat-option value="A_NEGATIVE">
+            A-
+          </mat-option>
+          <mat-option value="B_POSITIVE">
+            B+
+          </mat-option>
+          <mat-option value="B_NEGATIVE">
+            B-
+          </mat-option>
+          <mat-option value="AB_POSITIVE">
+            AB+
+          </mat-option>
+          <mat-option value="AB_NEGATIVE">
+            AB-
+          </mat-option>
+          <mat-option value="O_POSITIVE">
+            O+
+          </mat-option>
+          <mat-option value="O_NEGATIVE">
+            O-
+          </mat-option>
+        </mat-select>
+        <mat-error *ngIf="studentFormGroup.get('bloodGroup').errors">{{getErrorMessage('bloodGroup')}}</mat-error>
+      </mat-form-field>
+
+      <mat-form-field class="field">
+        <input formControlName="identificationMark1" matInput placeholder="Identification Mark1" >
+        <mat-error *ngIf="studentFormGroup.get('identificationMark1').errors">{{getErrorMessage('identificationMark1')}}</mat-error>
+      </mat-form-field>
+
+      <mat-form-field class="field">
+        <input formControlName="identificationMark2" matInput placeholder="Identification Mark2" >
+        <mat-error *ngIf="studentFormGroup.get('identificationMark2').errors">{{getErrorMessage('identificationMark2')}}</mat-error>
+      </mat-form-field>
+
+      <mat-form-field class="field">
+        <input formControlName="religion" matInput placeholder="Religion" >
+        <mat-error *ngIf="studentFormGroup.get('religion').errors">{{getErrorMessage('religion')}}</mat-error>
+      </mat-form-field>
+
+      <mat-form-field class="field">
+        <input formControlName="subCaste" type="number" matInput placeholder="Sub Caste" >
+        <mat-error *ngIf="studentFormGroup.get('subCaste').errors">{{getErrorMessage('subCaste')}}</mat-error>
+      </mat-form-field>
+    </div>
+
+    <div class="col-num-5">
+      <mat-form-field class="field">
+        <mat-select formControlName="gender" placeholder="Gender">
+          <mat-option value="MALE">
+            Male
+          </mat-option>
+          <mat-option value="FEMALE">
+            Female
+          </mat-option>
+        </mat-select>
+        <mat-error *ngIf="studentFormGroup.get('gender').errors">{{getErrorMessage('gender')}}</mat-error>
+      </mat-form-field>
+
+      <mat-form-field class="field">
+        <input formControlName="adhaarNo" matInput placeholder="Aadhar No" >
+        <mat-error *ngIf="studentFormGroup.get('adhaarNo').errors">{{getErrorMessage('adhaarNo')}}</mat-error>
+      </mat-form-field>
+
+      <mat-form-field class="field">
+        <input formControlName="previousSchoolName" matInput placeholder="Previous School Name" >
+        <mat-error *ngIf="studentFormGroup.get('previousSchoolName').errors">{{getErrorMessage('previousSchoolName')}}</mat-error>
+      </mat-form-field>
+
+      <mat-form-field class="field">
+        <input formControlName="previousSchoolAddress" matInput placeholder="Previous School Address" >
+        <mat-error *ngIf="studentFormGroup.get('previousSchoolAddress').errors">{{getErrorMessage('previousSchoolAddress')}}</mat-error>
+      </mat-form-field>
+
+      <mat-form-field class="field">
+        <input formControlName="previousSchoolStandard" type="number" matInput placeholder="Previous School Standard" >
+        <mat-error *ngIf="studentFormGroup.get('previousSchoolStandard').errors">{{getErrorMessage('previousSchoolStandard')}}</mat-error>
+      </mat-form-field>
+    </div>
+  </form>
+</div>
