@@ -3,6 +3,7 @@ import {StudentDirectoryComponent} from './student-directory/student-directory.c
 import {StudentAttendanceComponent} from './student-attendance/student-attendance.component';
 import {AddStudentComponent} from './add-student/add-student.component';
 import {StudentProfileComponent} from './student-profile/student-profile.component';
+import {RoleAuthGuard} from '../_guards/role-auth.guard';
 
 const CHILD_ROUTES: Routes = [
   {
@@ -36,10 +37,20 @@ const CHILD_ROUTES: Routes = [
   }, {
     path: 'add_student',
     component: AddStudentComponent,
+    canActivate: [RoleAuthGuard],
     data: {
       autorities: [],
       pageTitle: 'Add Student',
       breadcrumb: 'Add Student'
+    }
+  }, {
+    path: 'edit_student/:id',
+    component: AddStudentComponent,
+    canActivate: [RoleAuthGuard],
+    data: {
+      autorities: [],
+      pageTitle: 'Edit Student',
+      breadcrumb: 'Edit Student'
     }
   }
 ];

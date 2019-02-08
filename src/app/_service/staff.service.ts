@@ -8,9 +8,14 @@ import * as moment from 'moment';
 
 @Injectable()
 export class StaffService {
-  constructor(private http: HttpClient, private authService: AuthenticationService) { }
+  uc;
 
-  getStaffListBySchoolId(schoolId = 1) {
+  constructor(private http: HttpClient, private authService: AuthenticationService) {
+    this.uc = authService.getUserContext();
+  }
+
+  getStaffListBySchoolId() {
+    const schoolId = this.uc.currentUser.staffDTO.schoolInfo.id;
     return this.http.get<any>(`${environment.apiUrl}/api/staff/schools/${schoolId}`);
   }
 

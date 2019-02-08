@@ -47,8 +47,8 @@ export class AddStaffComponent implements OnInit {
       'middleName': [this.staffInfo ? this.staffInfo.middleName : ''],
       'lastName': [this.staffInfo ? this.staffInfo.lastName : '', Validators.required],
       'staffId': [this.staffInfo ? this.staffInfo.staffId : '', Validators.required],
-      'bloodGroup': [this.staffInfo ? this.staffInfo.bloodGroup : 'O_POSITIVE', Validators.required],
-      'type': [this.staffInfo ? this.staffInfo.type : 'TEACHING', Validators.required],
+      'bloodGroup': [this.staffInfo ? this.staffInfo.bloodGroup : null],
+      'type': [this.staffInfo ? this.staffInfo.type : '', Validators.required],
       'address1': [this.staffInfo ? this.staffInfo.address1 : '', Validators.required],
       'address2': [this.staffInfo ? this.staffInfo.address2 : '', Validators.required],
       'city': [this.staffInfo ? this.staffInfo.city : '', Validators.required],
@@ -105,7 +105,7 @@ export class AddStaffComponent implements OnInit {
 
     if (this.staffDBId) {
       this.staffService.updateStaff(this.staffInfo).subscribe(data => {
-        this.toastr.success('Staff Updated', 'Success', { closeButton: true });
+        this.toastr.success('Staff Info Updated', 'Success', { closeButton: true });
       });
     } else {
       this.staffInfo['schoolInfo'] = {};
@@ -113,7 +113,6 @@ export class AddStaffComponent implements OnInit {
 
       if (this.employeeFormGroup.valid) {
         this.staffService.createStaff(this.staffInfo).subscribe(data => {
-          console.log(data);
           this.staffInfo = data;
           this.staffDBId = data.id;
           this.toastr.success('New Staff Created', 'Success', { closeButton: true });

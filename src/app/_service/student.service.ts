@@ -1,6 +1,5 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { map } from 'rxjs/operators';
 import { environment } from '../../environments/environment';
 import {AuthenticationService} from './auth.service';
 
@@ -8,9 +7,26 @@ import * as moment from 'moment';
 
 @Injectable()
 export class StudentService {
-  constructor(private http: HttpClient, private authService: AuthenticationService) { }
+  uc;
 
-  getStudentStandardListBySchoolId(schoolId = 1) {
+  constructor(private http: HttpClient, private authService: AuthenticationService) {
+    this.uc = authService.getUserContext();
+  }
+
+  getStudentInfoById(id) {
+    return this.http.get<any>(`${environment.apiUrl}/api/students/${id}`);
+  }
+
+  createStudent(studentInfo) {
+    return this.http.post<any>(`${environment.apiUrl}/api/students`, studentInfo);
+  }
+
+  updateStudent(studentInfo) {
+    return this.http.put<any>(`${environment.apiUrl}/api/students`, studentInfo);
+  }
+
+  getStudentStandardListBySchoolId() {
+    const schoolId = this.uc.currentUser.staffDTO.schoolInfo.id;
     return this.http.get<any>(`${environment.apiUrl}/api/student-standard/school-info/${schoolId}`);
   }
 
