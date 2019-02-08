@@ -19,6 +19,7 @@ import {ReactiveFormsModule} from '@angular/forms';
 import {WitcurveStudentInfoModule} from './student-info/student-info.module';
 import {GlobalService} from './_service/global.service';
 import {SubjectService} from './_service/subject.service';
+import {ExamService} from "./_service/exam.service";
 import {WitcurveSettingsModule} from './settings/settings.module';
 
 @NgModule({
@@ -44,6 +45,7 @@ import {WitcurveSettingsModule} from './settings/settings.module';
   providers: [
     AuthenticationService,
     GlobalService,
+    ExamService,
     SubjectService,
     { provide: HTTP_INTERCEPTORS, useClass: JwtInterceptor, multi: true },
     { provide: HTTP_INTERCEPTORS, useClass: ErrorInterceptor, multi: true },

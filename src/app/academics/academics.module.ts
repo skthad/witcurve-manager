@@ -17,6 +17,7 @@ import {MatTableModule} from '@angular/material/table';
 import {MatSelectModule} from '@angular/material/select';
 import {MatButtonToggleModule} from '@angular/material/button-toggle';
 import {MatCardModule} from '@angular/material/card';
+import { ExamComponent } from './exam/exam.component';
 
 
 @NgModule({
@@ -40,7 +41,8 @@ import {MatCardModule} from '@angular/material/card';
     declarations: [
         AcademicsComponent,
         AttendanceComponent,
-        ExamsComponent
+        ExamsComponent,
+        ExamComponent
     ],
     exports: [FormsModule, ReactiveFormsModule],
     schemas: [CUSTOM_ELEMENTS_SCHEMA]
