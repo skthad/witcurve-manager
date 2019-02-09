@@ -1,5 +1,5 @@
 <div class="add-student padding-15" *ngIf="formType !== 'edit' || this.studentInfo">
-  <form (ngSubmit)="addUpdateStudent()" [formGroup]="studentFormGroup" class="add-student-form">
+  <form [formGroup]="studentFormGroup" class="add-student-form">
     <mat-form-field>
       <input formControlName="admissionId" matInput placeholder="Admission ID">
       <mat-error *ngIf="studentFormGroup.get('admissionId').errors">{{getErrorMessage('admissionId')}}</mat-error>
@@ -180,7 +180,8 @@
         <mat-error *ngIf="studentFormGroup.get('registeredMobileNumber').errors">{{getErrorMessage('registeredMobileNumber')}}</mat-error>
       </mat-form-field>
     </div>
-
-    <button type="submit" class="margin-top-15 inline-block" mat-raised-button>Add/Update Student</button>
   </form>
+
+
+  <button type="button" (click)="addUpdateStudent()" class="margin-top-15 inline-block" mat-raised-button>Add/Update Student</button>
 </div>
