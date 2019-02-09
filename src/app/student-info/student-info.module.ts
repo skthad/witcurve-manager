@@ -9,6 +9,7 @@ import { StudentAttendanceComponent } from './student-attendance/student-attenda
 import {STUDENT_INFO} from './student-info.route';
 import {StudentService} from '../_service/student.service';
 import { StudentProfileComponent } from './student-profile/student-profile.component';
+import { LeaveManagementComponent } from './leave-management/leave-management.component';
 
 @NgModule({
   declarations: [
@@ -16,6 +17,7 @@ import { StudentProfileComponent } from './student-profile/student-profile.compo
   AddStudentComponent,
   StudentAttendanceComponent,
   StudentProfileComponent,
+  LeaveManagementComponent,
   ],
   providers: [StudentService],
   imports: [

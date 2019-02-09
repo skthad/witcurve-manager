@@ -64,7 +64,8 @@ export class StaffService {
   }
 
   getLeaveLettersByStaffId(id) {
-    return this.http.get<any>(`${environment.apiUrl}/api/leave-application/staff/${id}?sessionId=1`);
+    // @ts-ignore
+    return this.http.get<any>(`${environment.apiUrl}/api/leave-application?fromDate=${this.uc.currentSessionStartDate}&toDate=${this.uc.currentSessionEndDate}&staffId=${id}`);
   }
 
   getAttendanceForSchoolInfo(date) {
@@ -95,8 +96,8 @@ export class StaffService {
   getAllPendingStaffLeaveLetters() {
     const uc = this.authService.getUserContext();
     const scId = uc.currentUser.staffDTO.schoolInfo.id;
-    const toDate = moment().format('YYYY-MM-DD');
-    const fromDate = moment().subtract(365, 'days').format('YYYY-MM-DD');
+    const toDate = moment(this.uc.currentSessionEndDate).format('YYYY-MM-DD');
+    const fromDate = moment(this.uc.currentSessionStartDate).format('YYYY-MM-DD');
 
     return this.http
       .get(`${environment.apiUrl}/api/leave-application?fromDate=${fromDate}&toDate=${toDate}&schoolInfoId=${scId}&status=PENDING`);
