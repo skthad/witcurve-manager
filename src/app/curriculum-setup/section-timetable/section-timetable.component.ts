@@ -208,7 +208,7 @@ export class SectionTimetableComponent implements OnInit {
             this.toastr.success('Updated Course, Teacher', 'Success', { closeButton: true });
           }, error => {
             console.log(error);
-            this.toastr.error('Error while updating Course, Teacher', 'Success', { closeButton: true });
+            this.toastr.error('Error while updating Course, Teacher', 'Error', { closeButton: true });
           });
         } else {
           const courseTeacher = {
@@ -226,7 +226,7 @@ export class SectionTimetableComponent implements OnInit {
             this.toastr.success('Added Course, Teacher', 'Success', { closeButton: true });
           }, error => {
             console.log(error);
-            this.toastr.error('Error while adding Course, Teacher', 'Success', { closeButton: true });
+            this.toastr.error('Error while adding Course, Teacher', 'Error', { closeButton: true });
           });
         }
         document.getElementById('timetable-th-0').click();

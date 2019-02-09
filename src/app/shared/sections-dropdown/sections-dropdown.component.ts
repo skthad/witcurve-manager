@@ -1,5 +1,6 @@
 import {Component, OnInit, Input, Output, EventEmitter} from '@angular/core';
 import {GlobalService} from '../../_service/global.service';
+import {AuthenticationService} from '../../_service/auth.service';
 
 @Component({
   selector: 'sections-dropdown',
@@ -15,10 +16,13 @@ export class SectionsDropdownComponent implements OnInit {
   @Output() sectionChanged = new EventEmitter();
   @Input() sections = [];
   @Input() section;
-  constructor(private globalService: GlobalService) {}
+  constructor(private globalService: GlobalService,
+              private authenticationService: AuthenticationService) {}
 
   ngOnInit() {
-    this.getGradeList();
+    this.authenticationService.getUserContextObservable().subscribe((data) => {
+      this.getGradeList();
+    });
   }
 
   getGradeList() {
