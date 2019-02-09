@@ -58,6 +58,7 @@ export class StudentAttendanceComponent implements OnInit {
   }
 
   gradeChanged(val) {
+    this.standardId = null;
     this.standardId = val;
     if (this.standardId) {
       console.log(this.standardId);
@@ -70,6 +71,7 @@ export class StudentAttendanceComponent implements OnInit {
   }
 
   sectionChanged($event) {
+    this.standardId = null;
     this.standardId = $event;
     if (this.standardId) {
       console.log(this.standardId);
