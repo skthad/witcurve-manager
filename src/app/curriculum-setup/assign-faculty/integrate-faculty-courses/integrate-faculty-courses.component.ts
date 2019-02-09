@@ -1,5 +1,6 @@
 import {Component, Input, OnInit, ViewChild} from '@angular/core';
 import {MatPaginator, MatSort, MatTableDataSource} from '@angular/material';
+import {StaffService} from '../../../_service/staff.service';
 
 @Component({
   selector: 'app-integrate-faculty-table',
@@ -12,11 +13,15 @@ import {MatPaginator, MatSort, MatTableDataSource} from '@angular/material';
 export class IntegrateFacultyCoursesComponent implements OnInit {
   @Input() courses = [];
   @Input() allTeachersForStandard = [];
+  @Input() teachersWithMasterSubject = {};
   selectedCourse;
   courseObj;
+  masterSubject;
 
   teachers = [];
   isNewTeacherRowPresent = false;
+
+  constructor(private staffService: StaffService) {}
   ngOnInit() {
   }
 
@@ -35,6 +40,22 @@ export class IntegrateFacultyCoursesComponent implements OnInit {
     return '';
   }
 
+  deleteCourseTeacherObj(id) {
+
+  }
+
+  addNewTeacher() {
+    this.teachers.push({
+      isNew: true,
+      courseId: this.courseObj.id,
+      masterSubject: this.masterSubject
+    });
+  }
+
+  saveNewFaculty(teacher) {
+    console.log(teacher);
+  }
+
   courseChanged() {
     console.log(this.selectedCourse);
     console.log(this.courses);
@@ -44,15 +65,27 @@ export class IntegrateFacultyCoursesComponent implements OnInit {
       for (const course of this.courses) {
         if (this.selectedCourse === course.id) {
           this.courseObj = course;
-          for (const teacherId of course.assigned) {
+          this.masterSubject = course.masterSubject;
+          for (const teacherCourse of course.courseObj) {
+            console.log(teacherCourse);
+            const teacherIds = Object.keys(teacherCourse);
+            console.log(teacherIds[0]);
             this.teachers.push({
-              id: teacherId,
-              name: this.getTeacherNamesFromId(teacherId),
+              id: parseInt(teacherIds[0]),
+              name: this.getTeacherNamesFromId(parseInt(teacherIds[0])),
+              courseObjId: teacherCourse[teacherIds[0]]
             });
           }
           break;
         }
       }
     }
+  }
+
+  getAllTeachers() {
+    if (this.teachersWithMasterSubject && this.masterSubject) {
+      return this.teachersWithMasterSubject[this.masterSubject];
+    }
+    return [];
   }
 }

@@ -66,8 +66,12 @@
         </div>
       </mat-tab>
       <mat-tab label="Assign Faculty">
-        <app-integrate-faculty-table [courses]="courses" [dataSource]="dataSource"
-                                     [allTeachersForStandard]="allTeachersForStandard"></app-integrate-faculty-table>
+        <app-integrate-faculty-table
+          [courses]="courses"
+          [dataSource]="dataSource"
+          [allTeachersForStandard]="allTeachersForStandard"
+          [teachersWithMasterSubject]="teachersWithMasterSubject">
+        </app-integrate-faculty-table>
       </mat-tab>
     </mat-tab-group>
   </div>

@@ -140,4 +140,8 @@ export class StaffService {
     return this.http.put<any>(`${environment.apiUrl}/api/exam-course-details/exams/${examId}`, body);
   }
 
+  getStaffBySchoolInfoAndSubjectAndGrade(schoolInfoId, masterSubject, grade) {
+    return this.http.get<any>(`${environment.apiUrl}/api/staff-eligibility/school-info/${schoolInfoId}?subject=${masterSubject}&grade=${grade}`);
+  }
+
 }

@@ -21,22 +21,42 @@
         <td [rowSpan]="courseObj.assigned.length">{{ courseObj.masterSubject }}</td>
         <td [rowSpan]="courseObj.assigned.length">{{ courseObj.courseCode }}</td>
         <td [rowSpan]="courseObj.assigned.length">{{ courseObj.description }}</td>
-        <td>
-          <p>
-            {{teacher.name}}
-          </p>
-        </td>
-        <td>
-          &nbsp;
-          <i class="fa fa-trash pointer" (click)="deleteTeacher()"></i>
-        </td>
+        <ng-container *ngIf="!teacher.isNew">
+          <td>
+            <p>
+              {{teacher.name}}
+            </p>
+          </td>
+          <td>
+            &nbsp;
+            <i class="fa fa-trash pointer" (click)="deleteCourseTeacherObj(teacher.courseObjId)"></i>
+          </td>
+        </ng-container>
+        <ng-container *ngIf="teacher.isNew">
+          <td>
+            <p>
+              <mat-form-field>
+                <mat-select placeholder="Select Teacher" [(ngModel)]="teacher.id">
+                  <mat-option *ngFor="let teacher of getAllTeachers()"
+                              [value]="teacher.id">
+                    {{teacher.firstName}} {{teacher.middleName ? teacher.middleName : '' }}
+                    {{teacher.lastName}}
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+            </p>
+          </td>
+          <td>
+            &nbsp;
+            <i class="fa fa-save pointer" (click)="saveNewFaculty(teacher)"></i>
+          </td>
+        </ng-container>
+
       </tr>
       <tr>
-        <td [colSpan]="2">
-          <button class="pointer" mat-raised-button>Add Faculty</button>
+        <td [colSpan]="5">
+          <button class="pointer" mat-raised-button (click)="addNewTeacher()">Add Faculty</button>
         </td>
-        <td></td>
-        <td></td>
       </tr>
       </tbody>
     </table>
