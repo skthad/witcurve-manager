@@ -89,13 +89,14 @@ export class SetupTimeTableComponent implements OnInit {
         id: this.standardId
       };
     }
-    console.log(gsds);
     this.standardService.createGSDs(gsds).subscribe((data) => {
       console.log(data);
+      this.gsdAlreadyExist = true;
       this.gsdData = data;
       this.toastr.success('Created Setup Timetable', 'Success', { closeButton: true });
     }, error => {
       console.log(error);
+      this.gsdAlreadyExist = false;
       this.toastr.error('Error while creating setup timetabe', 'Error', { closeButton: true });
     });
   }
