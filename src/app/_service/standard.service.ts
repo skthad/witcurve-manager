@@ -56,6 +56,13 @@ export class StandardService {
       }));
   }
 
+  addCourseTeacher(courseTeacher) {
+    return this.http.post<any>(`${environment.apiUrl}/api/course-teacher`, courseTeacher)
+      .pipe(map(res => {
+        return res;
+      }));
+  }
+
   createCourseTeacher(courseTeacher) {
     return this.http.post<any>(`${environment.apiUrl}/api/course-teacher`, courseTeacher)
       .pipe(map(res => {
