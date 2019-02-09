@@ -11,9 +11,9 @@
 
   <div class="class-sec-dd" *ngIf="!isAdmin">
     <mat-form-field class="field">
-      <mat-select formControlName="bloodGroup" placeholder="Select Standard" (selectionChange)="gradeChanged($event.value)">
+      <mat-select placeholder="Select Standard" (selectionChange)="gradeChanged($event.value)">
         <mat-option [value]="null"></mat-option>
-        <mat-option value="std.id" *ngFor="let std of staffStandards">
+        <mat-option [value]="std.id" *ngFor="let std of staffStandards">
           {{std.grade + '-' + std.section}}
         </mat-option>
       </mat-select>
