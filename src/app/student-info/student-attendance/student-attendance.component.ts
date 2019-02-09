@@ -3,6 +3,7 @@ import {StudentService} from '../../_service/student.service';
 import {AuthenticationService} from '../../_service/auth.service';
 import * as moment from 'moment';
 import {forkJoin} from 'rxjs';
+import {Router} from '@angular/router';
 
 @Component({
   selector: 'app-student-attendance',
@@ -18,8 +19,11 @@ export class StudentAttendanceComponent implements OnInit {
   maxDate = new Date();
   rawAttendance;
   dateHeader = [];
+  roles = [];
+  isAdmin;
   keys = Object.keys;
   studentList;
+  staffStandards = [];
   attTypes = [
     {
       name: 'Present',
@@ -34,17 +38,35 @@ export class StudentAttendanceComponent implements OnInit {
   ];
   tabIndex = 0;
 
-  constructor(private studentService: StudentService, private authService: AuthenticationService) {
-    this.uc = authService.getUserContext();
-    this.schoolInfoId = this.uc.currentUser.staffDTO.schoolInfo.id;
-  }
+  constructor(private studentService: StudentService, private authService: AuthenticationService, private router: Router) {}
 
   ngOnInit() {
+    this.uc = this.authService.getUserContext();
+    if (!this.uc) {
+      this.router.navigate(['/']);
+    } else {
+      this.schoolInfoId = this.uc.currentUser.staffDTO.schoolInfo.id;
+      this.roles = this.uc.currentUser.authorities;
+      this.isAdmin = this.roles.indexOf('ROLE_ADMIN') !== -1;
+      this.staffStandards = this.uc.staffStandards;
+    }
   }
 
   changeClass($event) {
     this.grade = $event;
     this.standardId = null;
+  }
+
+  gradeChanged(val) {
+    this.standardId = val;
+    if (this.standardId) {
+      console.log(this.standardId);
+      if (this.tabIndex === 0) {
+        this.fetchFresh();
+      } else {
+        this.setUpTakeAttendance();
+      }
+    }
   }
 
   sectionChanged($event) {
