@@ -94,7 +94,7 @@ export class StudentService {
 
     // @ts-ignore
     return this.http.get
-    (`${environment.apiUrl}/api/leave-application?fromDate=${fromDate}&toDate=${toDate}&schoolInfoId=${scId}&status=PENDING&standardId=${standardId}`);
+    (`${environment.apiUrl}/api/leave-application?fromDate=${fromDate}&toDate=${toDate}&status=PENDING&standardId=${standardId}`);
   }
 
   approveDeclineLeaveRequest(leaveReq) {
