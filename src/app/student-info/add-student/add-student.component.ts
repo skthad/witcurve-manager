@@ -89,7 +89,7 @@ export class AddStudentComponent implements OnInit {
     this.studentInfo = Object.assign(this.studentInfo, this.studentFormGroup.value);
     this.studentInfo['dateOfBirth'] = moment(this.studentInfo['dateOfBirth']).format('YYYY-MM-DD');
 
-    if (this.studentDBId) {
+    if (this.studentDBId && this.studentFormGroup.valid) {
       this.studentService.updateStudent(this.studentInfo).subscribe(data => {
         this.toastr.success('Student Info Updated', 'Success', { closeButton: true });
       });
