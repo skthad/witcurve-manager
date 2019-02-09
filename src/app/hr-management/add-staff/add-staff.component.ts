@@ -53,6 +53,7 @@ export class AddStaffComponent implements OnInit {
       'address2': [this.staffInfo ? this.staffInfo.address2 : '', Validators.required],
       'city': [this.staffInfo ? this.staffInfo.city : '', Validators.required],
       'district': [this.staffInfo ? this.staffInfo.district : '', Validators.required],
+      'gender': [this.staffInfo && this.staffInfo.gender ? this.staffInfo.gender : '', Validators.required],
       'state': [this.staffInfo ? this.staffInfo.state : '', Validators.required],
       'country': [this.staffInfo ? this.staffInfo.country : '', Validators.required],
       'pincode': [this.staffInfo ? this.staffInfo.pincode : '', Validators.required],
@@ -100,10 +101,11 @@ export class AddStaffComponent implements OnInit {
     const uc = JSON.parse(localStorage.getItem('user_context'));
     this.staffInfo = this.staffInfo || {};
     this.staffInfo = Object.assign(this.staffInfo, this.employeeFormGroup.value);
+    console.log(this.staffInfo, this.employeeFormGroup.value);
     this.staffInfo['joiningDate'] = moment(this.staffInfo['joiningDate']).format('YYYY-MM-DD');
     this.staffInfo['dateOfBirth'] = moment(this.staffInfo['dateOfBirth']).format('YYYY-MM-DD');
 
-    if (this.staffDBId) {
+    if (this.staffDBId && this.employeeFormGroup.valid) {
       this.staffService.updateStaff(this.staffInfo).subscribe(data => {
         this.toastr.success('Staff Info Updated', 'Success', { closeButton: true });
       });

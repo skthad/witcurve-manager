@@ -19,7 +19,7 @@
           <mat-error *ngIf="employeeFormGroup.get('staffId').errors">{{getErrorMessage('staffId')}}</mat-error>
         </mat-form-field>
 
-        <div class="col-num-3">
+        <div class="col-num-4">
           <mat-form-field class="name">
             <input formControlName="firstName" matInput placeholder="First Name">
             <mat-error *ngIf="employeeFormGroup.get('firstName').errors">{{getErrorMessage('firstName')}}</mat-error>
@@ -32,6 +32,18 @@
           <mat-form-field class="name">
             <input formControlName="lastName" matInput placeholder="Last Name">
             <mat-error *ngIf="employeeFormGroup.get('lastName').errors">{{getErrorMessage('lastName')}}</mat-error>
+          </mat-form-field>
+
+          <mat-form-field class="name">
+            <mat-select formControlName="gender" placeholder="Gender">
+              <mat-option value="MALE">
+                Male
+              </mat-option>
+              <mat-option value="FEMALE">
+                Female
+              </mat-option>
+            </mat-select>
+            <mat-error *ngIf="employeeFormGroup.get('gender').errors">{{getErrorMessage('gender')}}</mat-error>
           </mat-form-field>
         </div>
 
