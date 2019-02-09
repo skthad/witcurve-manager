@@ -4,6 +4,7 @@ import {StudentAttendanceComponent} from './student-attendance/student-attendanc
 import {AddStudentComponent} from './add-student/add-student.component';
 import {StudentProfileComponent} from './student-profile/student-profile.component';
 import {RoleAuthGuard} from '../_guards/role-auth.guard';
+import {LeaveManagementComponent} from './leave-management/leave-management.component';
 
 const CHILD_ROUTES: Routes = [
   {
@@ -51,6 +52,15 @@ const CHILD_ROUTES: Routes = [
       autorities: [],
       pageTitle: 'Edit Student',
       breadcrumb: 'Edit Student'
+    }
+  }, {
+    path: 'leave_management',
+    component: LeaveManagementComponent,
+    canActivate: [RoleAuthGuard],
+    data: {
+      autorities: [],
+      pageTitle: 'Leave Management',
+      breadcrumb: 'Leave Management'
     }
   }
 ];
