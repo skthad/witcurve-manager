@@ -17,7 +17,7 @@ const CHILD_ROUTES: Routes = [
     data: {
       authorities: [],
       pageTitle: 'student_directory.title',
-      breadcrumb: 'Student List'
+      breadcrumb: 'Student Directory'
     }
   }, {
     path: 'student_directory/:id',
