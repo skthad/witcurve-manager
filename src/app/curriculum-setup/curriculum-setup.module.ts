@@ -12,6 +12,9 @@ import {NgxMaterialTimepickerModule} from 'ngx-material-timepicker';
 import {StandardService} from '../_service/standard.service';
 import {MatInputModule, MatAutocompleteModule, MatButtonModule, MatFormFieldModule, MatProgressSpinnerModule} from '@angular/material';
 import {FormsModule, ReactiveFormsModule} from '@angular/forms';
+import {IntegrateFacultyCoursesComponent} from './assign-faculty/integrate-faculty-courses/integrate-faculty-courses.component';
+import {SetupTimeTablePreviewComponent} from './setup-time-table/setup-time-table-preview/setup-time-table-preview.component';
+import {SetupTimeTableFormComponent} from './setup-time-table/setup-time-table-form/setup-time-table-form.component';
 
 @NgModule({
     imports: [
@@ -32,7 +35,10 @@ import {FormsModule, ReactiveFormsModule} from '@angular/forms';
       AssignFacultyComponent,
       SectionTimetableComponent,
       SubjectCourseComponent,
-      SetupTimeTableComponent
+      SetupTimeTableComponent,
+      IntegrateFacultyCoursesComponent,
+      SetupTimeTablePreviewComponent,
+      SetupTimeTableFormComponent,
     ],
     providers: [StandardService],
     schemas: [CUSTOM_ELEMENTS_SCHEMA]

@@ -12,25 +12,25 @@ export class SubjectService {
   }
 
   getCoursesBySchoolInfoAndGrade(schoolInfo, grade) {
-    return this.http.get<any>(`${environment.apiUrl}/api/course/school-info/${schoolInfo}/grade/${grade}`);
+    return this.http.get<any>(`${environment.apiUrl}/api/courses/school-info/${schoolInfo}/grades/${grade}`);
   }
 
   createCourse(course) {
-    return this.http.post<any>(`${environment.apiUrl}/api/course`, course)
+    return this.http.post<any>(`${environment.apiUrl}/api/courses`, course)
       .pipe(map(res => {
         return res;
       }));
   }
 
   updateCourse(course) {
-    return this.http.put<any>(`${environment.apiUrl}/api/course`, course)
+    return this.http.put<any>(`${environment.apiUrl}/api/courses`, course)
       .pipe(map(res => {
         return res;
       }));
   }
 
   deleteCourse(courseId) {
-    return this.http.delete<any>(`${environment.apiUrl}/api/course/${courseId}`)
+    return this.http.delete<any>(`${environment.apiUrl}/api/courses/${courseId}`)
       .pipe(map(res => {
         return res;
       }));

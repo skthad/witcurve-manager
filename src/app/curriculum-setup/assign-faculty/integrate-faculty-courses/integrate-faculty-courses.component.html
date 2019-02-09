@@ -1,0 +1,64 @@
+<div class="integrate-faculty-div">
+    <mat-form-field>
+      <mat-select placeholder="Select Course" [(ngModel)]="selectedCourse" (selectionChange)="courseChanged()">
+        <mat-option *ngFor="let course of courses"
+                    [value]="course.id">{{course.courseCode}}</mat-option>
+      </mat-select>
+    </mat-form-field>
+  <div class="table-wrapper" *ngIf="selectedCourse">
+    <table class="table table-striped" *ngIf="courseObj">
+      <thead>
+      <tr>
+        <th>Master Subject</th>
+        <th>Course Code</th>
+        <th>Description</th>
+        <th>Faculty</th>
+        <th>Action</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr *ngFor="let teacher of teachers">
+        <td [rowSpan]="courseObj.assigned.length">{{ courseObj.masterSubject }}</td>
+        <td [rowSpan]="courseObj.assigned.length">{{ courseObj.courseCode }}</td>
+        <td [rowSpan]="courseObj.assigned.length">{{ courseObj.description }}</td>
+        <ng-container *ngIf="!teacher.isNew">
+          <td>
+            <p>
+              {{teacher.name}}
+            </p>
+          </td>
+          <td>
+            &nbsp;
+            <i class="fa fa-trash pointer" (click)="deleteCourseTeacherObj(teacher.courseObjId)"></i>
+          </td>
+        </ng-container>
+        <ng-container *ngIf="teacher.isNew">
+          <td>
+            <p>
+              <mat-form-field>
+                <mat-select placeholder="Select Teacher" [(ngModel)]="teacher.id">
+                  <mat-option *ngFor="let teacher of getAllTeachers()"
+                              [value]="teacher.id">
+                    {{teacher.firstName}} {{teacher.middleName ? teacher.middleName : '' }}
+                    {{teacher.lastName}}
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+            </p>
+          </td>
+          <td>
+            &nbsp;
+            <i class="fa fa-save pointer" (click)="saveNewFaculty(teacher)"></i>
+          </td>
+        </ng-container>
+
+      </tr>
+      <tr>
+        <td [colSpan]="5">
+          <button class="pointer" mat-raised-button (click)="addNewTeacher()">Add Faculty</button>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

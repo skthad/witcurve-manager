@@ -10,7 +10,8 @@ import {StandardService} from 'src/app/_service/standard.service';
     selector: 'app-time-table',
     templateUrl: './assign-faculty.component.html',
     styles: [
-      '.assign-faculty-table {width: 100%}'
+      `.assign-faculty-table {width: 100%}
+      .all-courses-div {margin-top: 20px;}`
     ]
 })
 export class AssignFacultyComponent implements OnInit {
@@ -112,6 +113,7 @@ export class AssignFacultyComponent implements OnInit {
             course.edit = false;
           }
         }
+        console.log(this.courses);
         this.dataSource = new MatTableDataSource(this.courses);
         this.dataSource.paginator = this.paginator;
         this.dataSource.sort = this.sort;
