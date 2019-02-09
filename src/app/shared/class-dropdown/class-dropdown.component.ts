@@ -8,7 +8,7 @@ import {AuthenticationService} from 'src/app/_service/auth.service';
 })
 export class ClassDropdownComponent implements OnInit {
   gradesList = [];
-  selectedClass;
+  @Input() selectedClass;
   @Output() classChanged = new EventEmitter();
   constructor(private globalService: GlobalService,
               private authenticationService: AuthenticationService) {}
@@ -35,6 +35,7 @@ export class ClassDropdownComponent implements OnInit {
   }
 
   classSelected() {
+    console.log(this.selectedClass);
     this.classChanged.emit(this.selectedClass);
   }
 }
