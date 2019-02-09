@@ -1,0 +1,57 @@
+<div class="leave-management">
+  <div class="class-section-dropdown-divs" *ngIf="isAdmin">
+    <div class="class-dropdown-div">
+      <class-dropdown (classChanged)="changeClass($event)"></class-dropdown>
+    </div>
+    <div class="section-dropdown-div">
+      <sections-dropdown *ngIf="grade" [section]="standardId"
+                         [selectedGrade]="grade" (sectionChanged)="sectionChanged($event)"></sections-dropdown>
+    </div>
+  </div>
+
+  <div class="class-sec-dd" *ngIf="!isAdmin">
+    <mat-form-field class="field">
+      <mat-select formControlName="bloodGroup" placeholder="Select Standard" (selectionChange)="gradeChanged($event.value)">
+        <mat-option [value]="null"></mat-option>
+        <mat-option value="std.id" *ngFor="let std of staffStandards">
+          {{std.grade + '-' + std.section}}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <div class="leave-management" *ngIf="standardId && leaveRequests">
+    <div class="leave-req" *ngFor="let ll of keys(leaveRequests)">
+      <div class="rep" *ngFor="let leave of leaveRequests[ll]">
+        <div class="action-req" *ngIf="leave.status === 'PENDING'">
+          <div class="item">
+            <div class="label">Name of Applicant:</div>
+            <div class="value">{{leave.staffName}}</div>
+          </div>
+
+          <div class="item">
+            <div class="label">Dates Applied For:</div>
+            <div class="value">{{leave.fromLeaveDate + ' to ' + leave.toLeaveDate}}</div>
+          </div>
+
+          <div class="item">
+            <div class="label">Reason:</div>
+            <div class="value">{{leave.reason}}</div>
+          </div>
+          <div class="status padding-10">
+            <button mat-flat-button color="primary" (click)="approveRequest(leave)">Approve</button>
+            <button class="margin-left-10" mat-flat-button color="warn" (click)="declineRequest(leave)">Decline</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="no-pending" *ngIf="!standardId">
+    Select Class and Section
+  </div>
+
+  <div class="no-pending" *ngIf="standardId && !leaveRequests">
+    No Pending Requests.
+  </div>
+</div>

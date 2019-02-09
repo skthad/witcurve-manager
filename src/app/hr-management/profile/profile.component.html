@@ -1,7 +1,7 @@
 <div class="profile-container">
   <div class="staff-info" *ngIf="staffInfo">
     <h3>
-      <div mat-card-avatar class="example-header-image"></div>
+      <div mat-card-avatar [ngClass]="staffInfo.gender && staffInfo.gender === 'FEMALE' ? 'she-avatar-image' : 'he-avatar-image'"></div>
       <div>{{staffInfo.firstName + ' ' + staffInfo.lastName }}&nbsp;<span>{{'(' + staffInfo.staffId + ')'}}</span></div>
       <div class="flex1"></div>
       <a class="pull-right inline-block" [routerLink]="['/hr_management/edit_staff/' + staffId]"><i class="fa fa-pencil"></i></a>
