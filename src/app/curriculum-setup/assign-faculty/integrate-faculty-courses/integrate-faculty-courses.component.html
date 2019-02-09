@@ -1,0 +1,44 @@
+<div class="integrate-faculty-div">
+    <mat-form-field>
+      <mat-select placeholder="Select Course" [(ngModel)]="selectedCourse" (selectionChange)="courseChanged()">
+        <mat-option *ngFor="let course of courses"
+                    [value]="course.id">{{course.courseCode}}</mat-option>
+      </mat-select>
+    </mat-form-field>
+  <div class="table-wrapper" *ngIf="selectedCourse">
+    <table class="table table-striped" *ngIf="courseObj">
+      <thead>
+      <tr>
+        <th>Master Subject</th>
+        <th>Course Code</th>
+        <th>Description</th>
+        <th>Faculty</th>
+        <th>Action</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr *ngFor="let teacher of teachers">
+        <td [rowSpan]="courseObj.assigned.length">{{ courseObj.masterSubject }}</td>
+        <td [rowSpan]="courseObj.assigned.length">{{ courseObj.courseCode }}</td>
+        <td [rowSpan]="courseObj.assigned.length">{{ courseObj.description }}</td>
+        <td>
+          <p>
+            {{teacher.name}}
+          </p>
+        </td>
+        <td>
+          &nbsp;
+          <i class="fa fa-trash pointer" (click)="deleteTeacher()"></i>
+        </td>
+      </tr>
+      <tr>
+        <td [colSpan]="2">
+          <button class="pointer" mat-raised-button>Add Faculty</button>
+        </td>
+        <td></td>
+        <td></td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
