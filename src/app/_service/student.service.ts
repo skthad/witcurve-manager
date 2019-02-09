@@ -17,6 +17,10 @@ export class StudentService {
     return this.http.get<any>(`${environment.apiUrl}/api/students/${id}`);
   }
 
+  getStudentStandardById(id) {
+    return this.http.get<any>(`${environment.apiUrl}/api/student-standard/students/${id}`);
+  }
+
   createStudent(studentInfo) {
     return this.http.post<any>(`${environment.apiUrl}/api/students`, studentInfo);
   }
@@ -99,5 +103,9 @@ export class StudentService {
 
   approveDeclineLeaveRequest(leaveReq) {
     return this.http.put(`${environment.apiUrl}/api/leave-application`, leaveReq);
+  }
+
+  createStudentStandard(ss, stdId) {
+    return this.http.post(`${environment.apiUrl}/api/student-standard/standards/${stdId}`, ss);
   }
 }

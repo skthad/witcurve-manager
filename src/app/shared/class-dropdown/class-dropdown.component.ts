@@ -7,7 +7,7 @@ import {AuthenticationService} from 'src/app/_service/auth.service';
   templateUrl: './class-dropdown.component.html',
 })
 export class ClassDropdownComponent implements OnInit {
-  selectedClass;
+  @Input() selectedClass;
   selectedClasses = [];
   @Input() multiple;
   @Output() classChanged = new EventEmitter();
