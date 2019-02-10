@@ -39,9 +39,10 @@ export class SubjectCourseComponent implements OnInit, OnDestroy {
                 private fb: FormBuilder) {}
 
     ngOnInit() {
-      this.userContext = this.authenticationService.getUserContext();
-      this.schoolInfoId = this.userContext.currentAcademicSession.schoolInfo.id;
-
+      this.subscriptionList.push(this.authenticationService.getUserContextObservable().subscribe((data) => {
+        this.userContext = data;
+        this.schoolInfoId = this.userContext.currentAcademicSession.schoolInfo.id;
+      }));
       this.subscriptionList.push(
         this.confirmDeleteService.confirmDelete.subscribe((course) => {
           this.removeCourse(course);
