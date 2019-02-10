@@ -1,52 +1,60 @@
 <div class="wrapper">
-  <mat-form-field>
-    <input matInput (keyup)="applyFilter($event.target.value)" placeholder="Filter">
-  </mat-form-field>
+  <mat-tab-group (selectedTabChange)="tabChanged($event)" #tabGroup>
+    <mat-tab>
+      <ng-template mat-tab-label>
+        &nbsp;Students
+      </ng-template>
 
-  <div class="mat-elevation-z8">
-    <table class="directory" mat-table [dataSource]="dataSource" matSort>
+      <mat-form-field>
+        <input matInput (keyup)="applyFilter($event.target.value)" placeholder="Filter">
+      </mat-form-field>
 
-      <!-- Name Column -->
-      <ng-container matColumnDef="name">
-        <th mat-header-cell *matHeaderCellDef mat-sort-header="name"> Name </th>
-        <td class="link" mat-cell *matCellDef="let row" (click)="redirectToProfile(row)"> {{row.name}} </td>
-      </ng-container>
+      <div class="mat-elevation-z8">
+        <table class="directory" mat-table [dataSource]="dataSource" matSort>
 
-      <!-- Admission Id Column -->
-      <ng-container matColumnDef="admissionId">
-        <th mat-header-cell *matHeaderCellDef mat-sort-header="admissionId"> Admission Id </th>
-        <td mat-cell *matCellDef="let row"> {{row.admissionId}} </td>
-      </ng-container>
+          <!-- Name Column -->
+          <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header="name"> Name </th>
+            <td class="link" mat-cell *matCellDef="let row" (click)="redirectToProfile(row)"> {{row.name}} </td>
+          </ng-container>
 
-      <!-- Grade Column -->
-      <ng-container matColumnDef="grade">
-        <th mat-header-cell *matHeaderCellDef mat-sort-header="grade"> Class </th>
-        <td mat-cell *matCellDef="let row"> {{row.grade}} </td>
-      </ng-container>
+          <!-- Admission Id Column -->
+          <ng-container matColumnDef="admissionId">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header="admissionId"> Admission Id </th>
+            <td mat-cell *matCellDef="let row"> {{row.admissionId}} </td>
+          </ng-container>
 
-      <!-- DOB Column -->
-      <ng-container matColumnDef="dateOfBirth">
-        <th mat-header-cell *matHeaderCellDef mat-sort-header="sortDate"> DOB </th>
-        <td mat-cell *matCellDef="let row"> {{row.dateOfBirth}} </td>
-      </ng-container>
+          <!-- Grade Column -->
+          <ng-container matColumnDef="grade">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header="grade"> Class </th>
+            <td mat-cell *matCellDef="let row"> {{row.grade}} </td>
+          </ng-container>
 
-      <!-- Mobile Column -->
-      <ng-container matColumnDef="mob">
-        <th mat-header-cell *matHeaderCellDef mat-sort-header="phone"> Mobile </th>
-        <td mat-cell *matCellDef="let row"> {{row.phone}} </td>
-      </ng-container>
+          <!-- DOB Column -->
+          <ng-container matColumnDef="dateOfBirth">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header="sortDate"> DOB </th>
+            <td mat-cell *matCellDef="let row"> {{row.dateOfBirth}} </td>
+          </ng-container>
 
-      <!-- Course Column -->
-      <!--<ng-container matColumnDef="board">
-        <th mat-header-cell *matHeaderCellDef mat-sort-header="student.schoolInfo.board"> Board </th>
-        <td mat-cell class="cursor-pointer" *matCellDef="let row"> {{rowstudent.schoolInfo.board}} </td>
-      </ng-container>-->
+          <!-- Mobile Column -->
+          <ng-container matColumnDef="mob">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header="phone"> Mobile </th>
+            <td mat-cell *matCellDef="let row"> {{row.phone}} </td>
+          </ng-container>
 
-      <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
-      <tr mat-row *matRowDef="let row; columns: displayedColumns;">
-      </tr>
-    </table>
+          <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;">
+          </tr>
+        </table>
 
-    <mat-paginator [pageSizeOptions]="[10, 25, 50, 100]"></mat-paginator>
-  </div>
+        <mat-paginator [pageSizeOptions]="[10, 25, 50, 100]"></mat-paginator>
+      </div>
+    </mat-tab>
+
+    <mat-tab>
+      <ng-template mat-tab-label>
+        &nbsp;Unassigned Students
+      </ng-template>
+    </mat-tab>
+  </mat-tab-group>
 </div>

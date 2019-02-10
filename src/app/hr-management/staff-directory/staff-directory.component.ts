@@ -10,7 +10,7 @@ import {Router} from '@angular/router';
 })
 export class StaffDirectoryComponent implements OnInit {
   staffList;
-  displayedColumns: string[] = ['name', 'staffId', 'mob', 'board'];
+  displayedColumns: string[] = ['staffId', 'name', 'mob', 'board'];
   dataSource: MatTableDataSource<any>;
   @ViewChild(MatPaginator) paginator: MatPaginator;
   @ViewChild(MatSort) sort: MatSort;
