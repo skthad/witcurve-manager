@@ -50,7 +50,7 @@ export class AddStaffComponent implements OnInit {
       'bloodGroup': [this.staffInfo ? this.staffInfo.bloodGroup : null],
       'type': [this.staffInfo ? this.staffInfo.type : '', Validators.required],
       'address1': [this.staffInfo ? this.staffInfo.address1 : '', Validators.required],
-      'address2': [this.staffInfo ? this.staffInfo.address2 : '', Validators.required],
+      'address2': [this.staffInfo ? this.staffInfo.address2 : ''],
       'city': [this.staffInfo ? this.staffInfo.city : '', Validators.required],
       'district': [this.staffInfo ? this.staffInfo.district : '', Validators.required],
       'gender': [this.staffInfo && this.staffInfo.gender ? this.staffInfo.gender : '', Validators.required],
@@ -60,7 +60,7 @@ export class AddStaffComponent implements OnInit {
       'joiningDate': [this.staffInfo ? new Date(this.staffInfo.joiningDate) : '', Validators.required],
       'dateOfBirth': [this.staffInfo ? new Date(this.staffInfo.dateOfBirth) : '', Validators.required],
       'primaryPhone': [this.staffInfo ? this.staffInfo.primaryPhone : '', [Validators.required, Validators.pattern('(6|7|8|9)\\d{9}')]],
-      'secondaryPhone': [this.staffInfo ? this.staffInfo.secondaryPhone : '', [Validators.required, Validators.pattern('(6|7|8|9)\\d{9}')]],
+      'secondaryPhone': [this.staffInfo ? this.staffInfo.secondaryPhone : '', [Validators.pattern('(6|7|8|9)\\d{9}')]],
     });
   }
 
