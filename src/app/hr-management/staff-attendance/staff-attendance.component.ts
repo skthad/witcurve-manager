@@ -33,7 +33,7 @@ export class StaffAttendanceComponent implements OnInit {
 
   setUpTakeAttendance() {
     forkJoin(
-      this.staffService.getStaffListBySchoolId(),
+      this.staffService.getStaffListBySchoolInfoId(),
       this.staffService.getTodaysAttendance()
     ).subscribe(([r1, r2]) => {
       this.staffList = r1;

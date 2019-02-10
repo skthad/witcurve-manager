@@ -29,9 +29,14 @@ export class StudentService {
     return this.http.put<any>(`${environment.apiUrl}/api/students`, studentInfo);
   }
 
-  getStudentStandardListBySchoolId() {
-    const schoolId = this.uc.currentUser.staffDTO.schoolInfo.id;
-    return this.http.get<any>(`${environment.apiUrl}/api/student-standard/school-info/${schoolId}`);
+  getStudentStandardListBySchoolInfoId() {
+    const schoolInfoId = this.uc.currentUser.staffDTO.schoolInfo.id;
+    return this.http.get<any>(`${environment.apiUrl}/api/student-standard/school-info/${schoolInfoId}`);
+  }
+  
+  getUnallocatedStudentsBySchoolInfoId() {
+    const schoolInfoId = this.uc.currentUser.staffDTO.schoolInfo.id;
+    return this.http.get<any>(`${environment.apiUrl}/api/students/school-info/${schoolInfoId}`);
   }
 
   getStudentStandardListByStaffId(staffId) {

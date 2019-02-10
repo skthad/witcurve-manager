@@ -10,7 +10,7 @@ import {Router} from '@angular/router';
 })
 export class StaffDirectoryComponent implements OnInit {
   staffList;
-  displayedColumns: string[] = ['name', 'staffId', 'mob', 'board'];
+  displayedColumns: string[] = ['staffId', 'name', 'mob', 'board'];
   dataSource: MatTableDataSource<any>;
   @ViewChild(MatPaginator) paginator: MatPaginator;
   @ViewChild(MatSort) sort: MatSort;
@@ -18,7 +18,7 @@ export class StaffDirectoryComponent implements OnInit {
   constructor(private staffService: StaffService, private router: Router) {}
 
   ngOnInit() {
-    this.staffService.getStaffListBySchoolId()
+    this.staffService.getStaffListBySchoolInfoId()
       .subscribe((data) => {
         this.staffList = data;
         this.dataSource = new MatTableDataSource(this.staffList);
@@ -38,7 +38,7 @@ export class StaffDirectoryComponent implements OnInit {
   setBG(bg) {
     if (bg) {
       const temp = bg.split('_');
-      return temp[0] + (temp[1] === 'POSITIVE' ? '+' : '-');
+      return (temp[0] + (temp[1] === 'POSITIVE' ? '+' : '-'));
     } else {
       return '';
     }

@@ -180,7 +180,7 @@
         <mat-error *ngIf="studentFormGroup.get('registeredMobileNumber').errors">{{getErrorMessage('registeredMobileNumber')}}</mat-error>
       </mat-form-field>
     </div>
-    <button type="submit" class="margin-top-15 inline-block" mat-raised-button>{{(studentDBId ? 'Update' : 'Add') + 'Student'}}</button>
+    <button type="submit" class="margin-top-15 inline-block" mat-raised-button>{{(studentDBId ? 'Update' : 'Add') + ' Student'}}</button>
   </form>
 
   <div class="add-standard margin-top-20" *ngIf="studentDBId">
@@ -197,7 +197,7 @@
           <input [(ngModel)]="rollNo" matInput placeholder="Roll No" >
         </mat-form-field>
       </div>
-      <button class="inline-block margin-left-15" (click)="addStandardToStudent();" mat-raised-button>{{(standardId ? 'Update' : 'Add') + 'Standard'}}</button>
+      <button class="inline-block margin-left-15" (click)="addStandardToStudent();" mat-raised-button>{{(standardId ? 'Update' : 'Add') + ' Standard'}}</button>
     </div>
   </div>
 </div>

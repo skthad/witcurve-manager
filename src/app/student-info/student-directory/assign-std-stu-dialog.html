@@ -1,0 +1,20 @@
+<h1 mat-dialog-title>{{data.firstName + ' ' + data.lastName}}</h1>
+<div class="dialog-wrapper" mat-dialog-content>
+  <div class="add-standard margin-top-20">
+    <div class="class-section-dropdown-divs">
+      <div class="class-dropdown-div">
+        <class-dropdown [selectedClass]="grade" (classChanged)="changeClass($event)"></class-dropdown>
+      </div>
+      <div class="section-dropdown-div">
+        <sections-dropdown *ngIf="grade"
+                           [selectedGrade]="grade" (sectionChanged)="sectionChanged($event)"></sections-dropdown>
+      </div>
+      <div class="inline-block margin-left-15 margin-right-15">
+        <mat-form-field class="field">
+          <input type="number" [(ngModel)]="rollNo" matInput placeholder="Roll No" >
+        </mat-form-field>
+      </div>
+      <button class="inline-block margin-left-15" (click)="addStandardToStudent();" mat-raised-button>{{'Set Standard'}}</button>
+    </div>
+  </div>
+</div>
