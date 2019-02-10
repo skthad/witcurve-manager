@@ -1,14 +1,16 @@
-import {Component, EventEmitter, Input, OnChanges, OnInit, Output} from '@angular/core';
+import {Component, EventEmitter, Input, OnChanges, OnDestroy, OnInit, Output} from '@angular/core';
 import {ToastrService} from 'ngx-toastr';
 import {StandardService} from '../../../_service/standard.service';
 import {GlobalService} from '../../../_service/global.service';
+import {ConfirmDeleteService} from '../../../shared/confirm-delete/confirm-delete.service';
+import {Subscription} from 'rxjs';
 
 @Component({
   selector: 'app-setup-time-table-form',
   templateUrl: './setup-time-table-form.component.html',
   styleUrls: ['../setup-time-table.component.scss']
 })
-export class SetupTimeTableFormComponent implements OnInit, OnChanges {
+export class SetupTimeTableFormComponent implements OnInit, OnChanges, OnDestroy {
   @Input() standardId;
   @Input() gsdAlreadyExist = false;
   @Input() data = [];
@@ -23,15 +25,22 @@ export class SetupTimeTableFormComponent implements OnInit, OnChanges {
   selectedBreaks = {};
   gsds = [];
   viewPreview = false;
+  subscriptionList: Subscription[] = [];
 
   @Output() savePreviewEmitter = new EventEmitter();
+  @Output() deactivatePreviewEmitter = new EventEmitter();
 
   constructor(private toastr: ToastrService,
               private standardService: StandardService,
-              private globalService: GlobalService) {
+              private globalService: GlobalService,
+              private confirmDeleteService: ConfirmDeleteService) {
   }
 
-  ngOnInit() {}
+  ngOnInit() {
+    this.subscriptionList.push(this.confirmDeleteService.confirmDelete.subscribe((gsds) => {
+      this.removePreview(gsds);
+    }));
+  }
 
   setInitialValues() {
     this.breaks = [];
@@ -248,5 +257,20 @@ export class SetupTimeTableFormComponent implements OnInit, OnChanges {
   savePreview() {
     this.showPreview();
     this.savePreviewEmitter.emit(this.gsds);
+  }
+
+  deactivatePreview() {
+    /*** send the object that you want to get in return after confirming delete in confirmDeleteService here as data***/
+    this.confirmDeleteService.delete.emit({data: this.gsds, completeDeleteMessage: 'Do you want to deactive this timetable'});
+  }
+
+  removePreview(gsds) {
+    console.log(gsds);
+    this.deactivatePreviewEmitter.emit()
+  }
+
+  ngOnDestroy() {
+    this.subscriptionList.forEach((s) => s.unsubscribe());
+    this.subscriptionList = [];
   }
 }

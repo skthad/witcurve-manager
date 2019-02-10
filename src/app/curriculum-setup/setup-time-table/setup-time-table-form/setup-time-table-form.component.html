@@ -56,6 +56,8 @@
   <app-setup-time-table-preview [header]="header"></app-setup-time-table-preview>
 </div>
 <div class="delete-preview-div" *ngIf="gsdAlreadyExist && header.length > 0">
-  <button mat-raised-button  class="icon-padding" (click)="deletePreview()">Delete Preview</button>
-  <p>* To change timetable, delete existing one, and create a new timetable</p>
+  <button mat-raised-button  class="icon-padding" (click)="deactivatePreview()">Deactivate Preview</button>
+  <p>* To change timetable, deactivate existing one, and create a new timetable</p>
+  <app-confirm-delete></app-confirm-delete>
 </div>
+

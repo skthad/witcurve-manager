@@ -7,19 +7,23 @@ import {AuthenticationService} from 'src/app/_service/auth.service';
   templateUrl: './class-dropdown.component.html',
 })
 export class ClassDropdownComponent implements OnInit {
-  gradesList = [];
   selectedClass;
   selectedClasses = [];
   @Input() multiple;
   @Output() classChanged = new EventEmitter();
   @Output() classesChanged = new EventEmitter();
+
+  @Input() isCustomGradesList = false;
+  @Input() gradesList = [];
   constructor(private globalService: GlobalService,
               private authenticationService: AuthenticationService) {}
 
   ngOnInit() {
-    this.authenticationService.getUserContextObservable().subscribe((data) => {
-      this.getGradeList();
-    });
+    if (!this.isCustomGradesList) {
+      this.authenticationService.getUserContextObservable().subscribe((data) => {
+        this.getGradeList();
+      });
+    }
   }
 
   getGradeList() {

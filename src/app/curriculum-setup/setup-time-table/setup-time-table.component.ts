@@ -1,18 +1,20 @@
-import {Component, OnInit, ViewChild, Inject} from '@angular/core';
+import {Component, OnInit, ViewChild, Inject, OnDestroy, Input} from '@angular/core';
 import {ToastrService} from 'ngx-toastr';
 import {StandardService} from '../../_service/standard.service';
 import {GlobalService} from '../../_service/global.service';
 import {ConfirmDeleteService} from '../../shared/confirm-delete/confirm-delete.service';
 import {NgbModal} from '@ng-bootstrap/ng-bootstrap';
 import {MAT_DIALOG_DATA, MatDialog, MatDialogRef} from '@angular/material/dialog';
+import {forkJoin, Observable, Subscription} from 'rxjs';
+import {AuthenticationService} from '../../_service/auth.service';
 
 @Component({
   selector: 'app-setup-timetable',
   templateUrl: './setup-time-table.component.html',
   styleUrls: ['./setup-time-table.component.scss']
 })
-export class SetupTimeTableComponent implements OnInit {
-
+export class SetupTimeTableComponent implements OnInit, OnDestroy {
+  schoolInfoId;
   header = [];
   grade;
   standardId;
@@ -32,14 +34,39 @@ export class SetupTimeTableComponent implements OnInit {
 
   showCloneToOthersPopup = false;
 
+  slotAssignedStandards = [];
+  slotAssignedGrades = [];
+
+  slotUnAssignedStandards = [];
+  slotUnAssignedGrades = [];
+
+  subscriptionList: Subscription[] = [];
   constructor(private toastr: ToastrService,
               private standardService: StandardService,
               private globalService: GlobalService,
               public modalService: NgbModal,
-              public dialog: MatDialog) {
+              public dialog: MatDialog,
+              private authenticationService: AuthenticationService) {}
+
+  ngOnInit() {
+    this.subscriptionList.push(this.authenticationService.getUserContextObservable().subscribe((data) => {
+      this.schoolInfoId = data.currentAcademicSession.schoolInfo.id;
+      this.updateSlotAssignedGradesAndStandards();
+    }));
   }
 
-  ngOnInit() {}
+  updateSlotAssignedGradesAndStandards() {
+    this.slotAssignedGrades = [];
+    this.slotAssignedStandards = [];
+    this.standardService.getAllStandardsWithAssignedSlots(this.schoolInfoId).subscribe((slotAssignedStandards) => {
+      for (const sc of slotAssignedStandards) {
+        if (!this.slotAssignedGrades.includes(sc.grade)) {
+          this.slotAssignedGrades.push(sc.grade);
+        }
+      }
+      this.slotAssignedStandards = slotAssignedStandards;
+    });
+  }
 
   setInitialValues() {
     this.header = [];
@@ -58,18 +85,35 @@ export class SetupTimeTableComponent implements OnInit {
     this.standardId = null;
   }
 
+  requestDataFromMultipleSources(): Observable<any[]> {
+    const response1 = this.standardService.getActiveGSDsByStandardId(this.standardId);
+    const response2 = this.standardService.getAllStandardsWithUnassignedSlots(this.schoolInfoId);
+    return forkJoin([response1, response2]);
+  }
+
   sectionChanged($event) {
     this.standardId = $event;
     this.setInitialValues();
     if (this.standardId) {
-      this.standardService.getActiveGSDsByStandardId(this.standardId).subscribe((data) => {
-        if (data && data.length > 0) {
+      this.slotUnAssignedGrades = [];
+      this.slotUnAssignedStandards = [];
+      this.requestDataFromMultipleSources().subscribe(responseList => {
+        if (responseList[0] && responseList[0].length > 0) {
           this.gsdAlreadyExist = true;
-          this.gsdData = data;
+          this.gsdData = responseList[0];
         } else {
           this.gsdAlreadyExist = false;
           this.gsdData = [];
         }
+        for (const sc of responseList[1]) {
+          if (sc.id !== this.standardId) {
+            if (!this.slotUnAssignedGrades.includes(sc.grade)) {
+              this.slotUnAssignedGrades.push(sc.grade);
+            }
+            this.slotUnAssignedStandards.push(sc);
+          }
+        }
+        console.log(this.slotUnAssignedStandards);
       }, (err) => {
         this.toastr.error('Error while Fetching Timetable', 'Error', { closeButton: true });
       });
@@ -94,8 +138,14 @@ export class SetupTimeTableComponent implements OnInit {
     }
   }
 
-  deletePreview() {
-
+  deactivatePreview() {
+    this.standardService.deactiveGSDsByStandardId(this.standardId).subscribe((data) => {
+      this.toastr.success('Timetable deactivated', 'Success', { closeButton: true });
+      this.setInitialValues();
+      this.gsdAlreadyExist = false;
+    }, (err) => {
+      this.toastr.error( 'Error while Deactivating Timetable', 'Error', { closeButton: true });
+    })
   }
 
   savePreview(gsds) {
@@ -112,11 +162,13 @@ export class SetupTimeTableComponent implements OnInit {
     this.cloneToStandards = [];
     const dialogRef = this.dialog.open(CloneToOthersDialogComponent, {
       width: '600px',
-      data: gsds
+      data: {
+        slotUnAssignedStandards: this.slotUnAssignedStandards,
+        slotUnAssignedGrades: this.slotUnAssignedGrades
+      }
     });
 
     dialogRef.afterClosed().subscribe(result => {
-      console.log(result);
       if (result && result.cloneToOthers) {
         this.cloneToStandards = result.cloneToStandards;
         this.saveGsds(gsds, true);
@@ -128,22 +180,39 @@ export class SetupTimeTableComponent implements OnInit {
   }
 
   saveGsds(gsds, cloneToOthers) {
-    const newGsds = [];
+    let newGsds = [];
     if (cloneToOthers) {
-    //  todo add new gsd here based on this.cloneToStandards
-    } else {
-      newGsds = gsds;
+      for (const sc of this.cloneToStandards) {
+        for (const gsd of gsds) {
+          const newGsd = this.globalService.copyObj(gsd);
+          newGsd.standard = {
+            id: sc
+          }
+          newGsds.push(newGsd);
+        }
+      }
     }
-    this.standardService.createGSDs(gsds).subscribe((data) => {
-      console.log(data);
+    const finalGsds = newGsds.concat(gsds);
+    this.standardService.createGSDs(finalGsds).subscribe((data) => {
       this.gsdAlreadyExist = true;
-      this.gsdData = data;
+      this.gsdData = [];
+      for (const gsd of data) {
+        if (gsd.standard.id === this.standardId) {
+          this.gsdData.push(gsd);
+        }
+      }
+
       this.toastr.success('Created Setup Timetable', 'Success', { closeButton: true });
     }, error => {
       console.log(error);
       this.gsdAlreadyExist = false;
       this.toastr.error('Error while creating setup timetabe', 'Error', { closeButton: true });
     });
+  }
+
+  ngOnDestroy() {
+    this.subscriptionList.forEach((s) => s.unsubscribe());
+    this.subscriptionList = [];
   }
 }
 

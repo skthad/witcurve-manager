@@ -8,31 +8,46 @@ import {AuthenticationService} from '../../_service/auth.service';
 })
 export class SectionsDropdownComponent implements OnInit, OnChanges {
   gradesList = [];
+
   @Input() selectedGrade;
+  /***when multiple grades are selected*/
   @Input() selectedGrades = [];
   @Input() multiple = false;
   /***if multiple use sectionsChanged***/
   @Output() sectionsChanged = new EventEmitter();
   /***if not multiple use sectionChanged***/
   @Output() sectionChanged = new EventEmitter();
-  @Input() sections = [];
-  @Input() section;
-  /*..true when multiple grades can be selected*/
+  @Input() selectedSections = [];
+  @Input() selectedSection;
+  /***true when multiple grades can be selected*/
   @Input() multipleGrades;
   /***contains sections for all the grades selected***/
   allGradeSections = [];
+
+  /***true when you want selected section to be show in dropdown*/
+  @Input() isCustomSections = false;
+  @Input() sectionsData = [];
+  customMultipleSections = [];
   constructor(private globalService: GlobalService,
               private authenticationService: AuthenticationService) {}
 
   ngOnInit() {
-    this.authenticationService.getUserContextObservable().subscribe((data) => {
-      this.getGradeList();
-    });
+    if (!this.isCustomSections) {
+      this.authenticationService.getUserContextObservable().subscribe((data) => {
+        this.getGradeList();
+      });
+    } else {
+      this.updateGradesList(this.sectionsData);
+    }
   }
 
   ngOnChanges(changes?: any) {
     if (changes.selectedGrades && changes.selectedGrades.currentValue) {
-      this.updateAllGradeSections();
+      if (!this.isCustomSections) {
+        this.updateAllGradeSections();
+      } else {
+        this.updateCustomeGradeSections();
+      }
     }
   }
 
@@ -44,28 +59,32 @@ export class SectionsDropdownComponent implements OnInit, OnChanges {
   }
 
   updateGradesList(data) {
-    for (const standard of data) {
-      if (!this.gradesList[standard.grade]) {
-        this.gradesList[standard.grade] = {
+    if (data) {
+      for (const standard of data) {
+        if (!this.gradesList[standard.grade]) {
+          this.gradesList[standard.grade] = {
+            grade: standard.grade,
+            sections: [],
+            classTeacherId: standard.classTeacherId,
+            school: {
+              id: standard.schoolInfo.id
+            },
+          };
+        }
+        this.gradesList[standard.grade].sections.push({
+          section: standard.section,
           grade: standard.grade,
-          sections: [],
+          id: standard.id,
           classTeacherId: standard.classTeacherId,
           school: {
             id: standard.schoolInfo.id
           },
-        };
+        });
       }
-      this.gradesList[standard.grade].sections.push({
-        section: standard.section,
-        grade: standard.grade,
-        id: standard.id,
-        classTeacherId: standard.classTeacherId,
-        school: {
-          id: standard.schoolInfo.id
-        },
-      });
-      if (this.multipleGrades) {
+      if (this.multipleGrades && !this.isCustomSections) {
         this.updateAllGradeSections();
+      } else {
+        this.updateCustomeGradeSections();
       }
     }
   }
@@ -79,13 +98,22 @@ export class SectionsDropdownComponent implements OnInit, OnChanges {
     }
   }
 
+  updateCustomeGradeSections() {
+    this.customMultipleSections = [];
+    for (const grade of this.selectedGrades) {
+      for (const section of this.gradesList[grade].sections) {
+        this.customMultipleSections.push({...section})
+      }
+    }
+  }
+
   sectionsSelected() {
     if (this.multiple) {
-      this.sectionsChanged.emit(this.sections);
+      this.sectionsChanged.emit(this.selectedSections);
     } else if (!this.multipleGrades) {
-      this.sectionChanged.emit(this.section);
+      this.sectionChanged.emit(this.selectedSection);
     } else {
-      this.sectionsChanged.emit(this.allGradeSections);
+      this.sectionsChanged.emit(this.selectedSections);
     }
   }
 }
