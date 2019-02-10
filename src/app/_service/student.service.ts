@@ -106,6 +106,10 @@ export class StudentService {
   }
 
   createStudentStandard(ss, stdId) {
-    return this.http.post(`${environment.apiUrl}/api/student-standard/standards/${stdId}`, ss);
+    return this.http.post(`${environment.apiUrl}/api/student-standard/standards/${stdId}`, [ss]);
+  }
+
+  updateStudentStandard(ss) {
+    return this.http.put(`${environment.apiUrl}/api/student-standard`, ss);
   }
 }

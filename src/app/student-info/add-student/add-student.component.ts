@@ -48,6 +48,7 @@ export class AddStudentComponent implements OnInit {
   }
 
   changeClass($event) {
+    console.log($event);
     this.grade = $event;
     this.standardId = null;
   }
@@ -93,7 +94,6 @@ export class AddStudentComponent implements OnInit {
   }
 
   getErrorMessage(prop) {
-    console.log(this.studentFormGroup.get(prop).errors);
     const err = this.studentFormGroup.get(prop).errors;
     if (err.required) {
       return 'This is a required field';
@@ -148,6 +148,19 @@ export class AddStudentComponent implements OnInit {
         'rollNo': this.rollNo
       };
 
+      if (this.standardInfo) {
+        this.studentService.updateStudentStandard(ssObj).subscribe((data) => {
+          this.toastr.success('Standard Updated', 'Success', { closeButton: true });
+        }, error1 => {
+          this.toastr.error('Couldn\'t Update Student\'s Standard', 'Error', { closeButton: true });
+        });
+      } else {
+        this.studentService.createStudentStandard(ssObj, this.standardId).subscribe((data) => {
+          this.toastr.success('Standard Updated', 'Success', { closeButton: true });
+        }, error1 => {
+          this.toastr.error('Couldn\'t Update Student\'s Standard', 'Error', { closeButton: true });
+        });
+      }
     }
   }
 
