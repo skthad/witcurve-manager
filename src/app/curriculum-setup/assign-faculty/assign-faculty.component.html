@@ -31,10 +31,13 @@
               <th mat-header-cell *matHeaderCellDef> Faculty </th>
               <td mat-cell *matCellDef="let row">
                 <div *ngIf="row.teachers">
-                  <p *ngFor="let teacher of row.teachers">
-                    {{teacher?.firstName}} {{teacher?.middleName ? teacher?.middleName : '' }}
-                    {{teacher?.lastName}}
-                  </p>
+                  <ng-container *ngFor="let teacher of row.teachers">
+                    <p *ngIf="teacher.courseTeacherActive">
+                      {{teacher?.firstName}} {{teacher?.middleName ? teacher?.middleName : '' }}
+                      {{teacher?.lastName}}
+                    </p>
+                  </ng-container>
+
                 </div>
               </td>
             </ng-container>
@@ -51,7 +54,7 @@
           [dataSource]="dataSource"
           [standardCourseTeachersObj]="standardCourseTeachersObj"
           [teachersWithMasterSubject]="teachersWithMasterSubject"
-          (courseTeacherAddedorDeletedEmitter)="courseAdded()"
+          (courseTeacherAddedorDeletedEmitter)="courseTeacherAddedorModified()"
         >
         </app-integrate-faculty-table>
       </mat-tab>

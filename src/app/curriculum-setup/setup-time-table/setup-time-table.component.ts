@@ -142,6 +142,7 @@ export class SetupTimeTableComponent implements OnInit, OnDestroy {
     this.standardService.deactiveGSDsByStandardId(this.standardId).subscribe((data) => {
       this.toastr.success('Timetable deactivated', 'Success', { closeButton: true });
       this.setInitialValues();
+      this.updateSlotAssignedGradesAndStandards();
       this.gsdAlreadyExist = false;
     }, (err) => {
       this.toastr.error( 'Error while Deactivating Timetable', 'Error', { closeButton: true });

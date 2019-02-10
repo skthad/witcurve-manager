@@ -48,8 +48,9 @@ export class AssignFacultyComponent implements OnInit {
     setInitialValues() {
       this.dataSource = null;
       this.standardCourseTeachersObj = [];
-      this.teachersWithMasterSubject = {};
+      this.allCourseIds = [];
       this.allTeachersForStandard = [];
+      this.teachersWithMasterSubject = {};
     }
 
     changeClass($event) {
@@ -62,15 +63,19 @@ export class AssignFacultyComponent implements OnInit {
       this.standardId = $event;
       this.setInitialValues();
       if (this.standardId) {
-        this.requestDataFromMultipleSources().subscribe(responseList => {
-          this.courses = responseList[1];
-          this.updateCourseTeacher(responseList[0]);
-          this.allTeachersForStandard = JSON.parse(JSON.stringify(responseList[2]));
-          this.updateTeachers(responseList[2]);
-          // console.log(this.standardCourseTeachersObj);
-          // console.log(this.teachersWithMasterSubject);
-        });
+        this.dataUpdated();
       }
+    }
+
+    dataUpdated() {
+      this.requestDataFromMultipleSources().subscribe(responseList => {
+        this.courses = responseList[1];
+        this.updateCourseTeacher(responseList[0]);
+        this.allTeachersForStandard = JSON.parse(JSON.stringify(responseList[2]));
+        this.updateTeachers(responseList[2]);
+      }, (err) => {
+        this.toastr.error(err, 'Error', { closeButton: true });
+      });
     }
 
     requestDataFromMultipleSources(): Observable<any[]> {
@@ -94,9 +99,11 @@ export class AssignFacultyComponent implements OnInit {
             const index = this.allCourseIds.indexOf(courseObj.course.id);
             const teacher = courseObj.teacher;
             teacher.courseTeacherId = courseObj.id;
+            teacher.courseTeacherActive = courseObj.active;
             this.standardCourseTeachersObj[index].teachers.push(teacher);
           }
         }
+        /***if courseTeacher not present for any course then we just add courses into standardCourseTeachersObj*/
         for (const course of this.courses) {
           if (!this.allCourseIds.includes(course.id)) {
             this.standardCourseTeachersObj.push({
@@ -107,17 +114,12 @@ export class AssignFacultyComponent implements OnInit {
         this.dataSource = new MatTableDataSource(this.standardCourseTeachersObj);
         this.dataSource.paginator = this.paginator;
         this.dataSource.sort = this.sort;
-        console.log(this.standardCourseTeachersObj);
-        console.log(this.standardCourseTeachersObj.length);
       }
     }
 
-    courseAdded() {
-      this.standardService.getCourseTeacherByStandardId(this.standardId).subscribe((data) => {
-        this.updateCourseTeacher(data);
-      }, (err) => {
-        this.toastr.error(err, 'Error', { closeButton: true });
-      })
+    courseTeacherAddedorModified() {
+      this.setInitialValues();
+      this.dataUpdated();
     }
 
     updateTeachers(data) {
