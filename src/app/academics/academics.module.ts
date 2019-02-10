@@ -3,7 +3,6 @@ import { RouterModule } from '@angular/router';
 import {WitcurveManagerSharedModule} from '../shared';
 import {ACADEMICS_ROUTE} from './academics.route';
 import {AcademicsComponent} from './academics.component';
-import {AttendanceComponent} from './attendance/attendance.component';
 import { ExamsComponent } from './exams/exams.component';
 import {MatStepperModule} from '@angular/material/stepper';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -23,28 +22,28 @@ import { SyllabusComponent } from './syllabus/syllabus.component';
 
 @NgModule({
     imports: [
-        WitcurveManagerSharedModule,
-        MatStepperModule,
-        ReactiveFormsModule,
-        FormsModule,
-        MatInputModule,
-        MatDividerModule,
-        MatListModule,
-        MatCardModule,
-        MatDatepickerModule,
-        MatSlideToggleModule,
-        MatTableModule,
-        MatButtonToggleModule,
-        MatSelectModule,
-        MatButtonModule,
-        RouterModule.forChild([ ...ACADEMICS_ROUTE ])
+      WitcurveManagerSharedModule,
+      MatStepperModule,
+      ReactiveFormsModule,
+      FormsModule,
+      MatInputModule,
+      MatDividerModule,
+      MatListModule,
+      MatCardModule,
+      MatDatepickerModule,
+      MatSlideToggleModule,
+      MatTableModule,
+      MatButtonToggleModule,
+      MatSelectModule,
+      MatButtonModule,
+      RouterModule.forChild([ ...ACADEMICS_ROUTE ])
     ],
     declarations: [
-        AcademicsComponent,
-        AttendanceComponent,
-        ExamsComponent,
-        ExamComponent,
-        SyllabusComponent
+      AcademicsComponent,
+      SyllabusComponent,
+      ExamsComponent,
+      ExamComponent,
+      SyllabusComponent
     ],
     exports: [FormsModule, ReactiveFormsModule],
     schemas: [CUSTOM_ELEMENTS_SCHEMA]
