@@ -14,10 +14,13 @@ import {AuthenticationService} from '../../_service/auth.service';
 export class StudentDirectoryComponent implements OnInit {
   studentListRaw;
   studentList = [];
+  unassignedStudentsList = [];
   uc;
   roles = [];
-  displayedColumns: string[] = ['name', 'admissionId', 'grade', 'dateOfBirth', 'mob'];
+  displayedColumns: string[] = ['admissionId', 'name', 'grade', 'dateOfBirth', 'mob'];
+  displayedCol: string[] = ['admissionId', 'name', 'dateOfBirth', 'mob', 'action'];
   dataSource: MatTableDataSource<any>;
+  datasrc: MatTableDataSource<any>;
   @ViewChild(MatPaginator) paginator: MatPaginator;
   @ViewChild(MatSort) sort: MatSort;
 
@@ -30,46 +33,51 @@ export class StudentDirectoryComponent implements OnInit {
     if (!this.uc) {
       this.router.navigate(['/']);
     } else {
-      this.roles = this.uc.currentUser.authorities;
+      this.getStudentStandardList();
+    }
+  }
 
-      if (this.roles.indexOf('ROLE_ADMIN') !== -1) {
-        this.studentService.getStudentStandardListBySchoolId()
-          .subscribe((studList) => {
-            this.studentListRaw = studList;
-            for (const stud of this.studentListRaw) {
-              this.studentList.push({
-                id: stud.student.id,
-                name: stud.student.firstName + ' ' + stud.student.lastName,
-                admissionId: stud.student.admissionId,
-                dateOfBirth: this.moment(stud.student.dateOfBirth).format('DD/MM/YYYY'),
-                sortDate: this.moment(stud.student.dateOfBirth).format('YYYY/MM/DD'),
-                phone: stud.student.registeredMobileNumber,
-                grade: stud.standard.grade + '-' + stud.standard.section,
-              });
-            }
-            this.dataSource = new MatTableDataSource(this.studentList);
-            this.dataSource.paginator = this.paginator;
-            this.dataSource.sort = this.sort;
-          });
-      } else {
-        this.studentService.getStudentStandardListByStaffId(this.uc.currentUser.staffDTO.id)
-          .subscribe((studList) => {
-            this.studentListRaw = studList;
-            for (const stud of this.studentListRaw) {
-              this.studentList.push({
-                name: stud.student.firstName + ' ' + stud.student.lastName,
-                admissionId: stud.student.admissionId,
-                dateOfBirth: this.moment(stud.student.dateOfBirth).format('DD/MM/YYYY'),
-                sortDate: this.moment(stud.student.dateOfBirth).format('YYYY/MM/DD'),
-                phone: stud.student.registeredMobileNumber,
-                grade: stud.standard.grade + '-' + stud.standard.section,
-              });
-            }
-            this.dataSource = new MatTableDataSource(this.studentList);
-            this.dataSource.paginator = this.paginator;
-            this.dataSource.sort = this.sort;
-          });
-      }
+  getStudentStandardList() {
+    this.roles = this.uc.currentUser.authorities;
+
+    if (this.roles.indexOf('ROLE_ADMIN') !== -1) {
+      this.studentList = [];
+      this.studentService.getStudentStandardListBySchoolId()
+        .subscribe((studList) => {
+          this.studentListRaw = studList;
+          for (const stud of this.studentListRaw) {
+            this.studentList.push({
+              id: stud.student.id,
+              name: stud.student.firstName + ' ' + stud.student.lastName,
+              admissionId: stud.student.admissionId,
+              dateOfBirth: this.moment(stud.student.dateOfBirth).format('DD/MM/YYYY'),
+              sortDate: this.moment(stud.student.dateOfBirth).format('YYYY/MM/DD'),
+              phone: stud.student.registeredMobileNumber,
+              grade: stud.standard.grade + '-' + stud.standard.section,
+            });
+          }
+          this.dataSource = new MatTableDataSource(this.studentList);
+          this.dataSource.paginator = this.paginator;
+          this.dataSource.sort = this.sort;
+        });
+    } else {
+      this.studentService.getStudentStandardListByStaffId(this.uc.currentUser.staffDTO.id)
+        .subscribe((studList) => {
+          this.studentListRaw = studList;
+          for (const stud of this.studentListRaw) {
+            this.studentList.push({
+              name: stud.student.firstName + ' ' + stud.student.lastName,
+              admissionId: stud.student.admissionId,
+              dateOfBirth: this.moment(stud.student.dateOfBirth).format('DD/MM/YYYY'),
+              sortDate: this.moment(stud.student.dateOfBirth).format('YYYY/MM/DD'),
+              phone: stud.student.registeredMobileNumber,
+              grade: stud.standard.grade + '-' + stud.standard.section,
+            });
+          }
+          this.dataSource = new MatTableDataSource(this.studentList);
+          this.dataSource.paginator = this.paginator;
+          this.dataSource.sort = this.sort;
+        });
     }
   }
 
@@ -78,6 +86,14 @@ export class StudentDirectoryComponent implements OnInit {
 
     if (this.dataSource.paginator) {
       this.dataSource.paginator.firstPage();
+    }
+  }
+
+  tabChanged(ev) {
+    if (ev.index === 0) {
+      this.getStudentStandardList();
+    } else {
+      this.getUnassignedStudents();
     }
   }
 
