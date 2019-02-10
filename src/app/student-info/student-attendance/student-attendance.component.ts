@@ -61,7 +61,6 @@ export class StudentAttendanceComponent implements OnInit {
     this.standardId = null;
     this.standardId = val;
     if (this.standardId) {
-      console.log(this.standardId);
       if (this.tabIndex === 0) {
         this.fetchFresh();
       } else {
@@ -74,7 +73,6 @@ export class StudentAttendanceComponent implements OnInit {
     this.standardId = null;
     this.standardId = $event;
     if (this.standardId) {
-      console.log(this.standardId);
       if (this.tabIndex === 0) {
         this.fetchFresh();
       } else {
@@ -99,7 +97,6 @@ export class StudentAttendanceComponent implements OnInit {
         display: moment(this.selectedDate).subtract(i, 'days').format('Do MMM')
       });
     }
-    console.log(this.dateHeader);
   }
 
   findAttForDate(d, i) {
@@ -141,8 +138,6 @@ export class StudentAttendanceComponent implements OnInit {
           st.isSaved = false;
         }
       }
-
-      console.log(this.studentList);
     });
   }
 
@@ -183,7 +178,6 @@ export class StudentAttendanceComponent implements OnInit {
       }];
 
       this.studentService.updateAttendance(attObj).subscribe(data => {
-        console.log(data);
         stud.isSaved = true;
       });
     }

@@ -48,16 +48,12 @@ export class AddStudentComponent implements OnInit {
   }
 
   changeClass($event) {
-    console.log($event);
     this.grade = $event;
     this.standardId = null;
   }
 
   sectionChanged($event) {
     this.standardId = $event;
-    if (this.standardId) {
-      console.log(this.standardId);
-    }
   }
 
   initializeForm() {

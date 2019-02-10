@@ -79,7 +79,6 @@ export class AddStaffComponent implements OnInit {
   }
 
   getErrorMessage(prop) {
-    console.log(this.employeeFormGroup.get(prop).errors);
     const err = this.employeeFormGroup.get(prop).errors;
     if (err.required) {
       return 'This is a required field';
@@ -101,7 +100,6 @@ export class AddStaffComponent implements OnInit {
     const uc = JSON.parse(localStorage.getItem('user_context'));
     this.staffInfo = this.staffInfo || {};
     this.staffInfo = Object.assign(this.staffInfo, this.employeeFormGroup.value);
-    console.log(this.staffInfo, this.employeeFormGroup.value);
     this.staffInfo['joiningDate'] = moment(this.staffInfo['joiningDate']).format('YYYY-MM-DD');
     this.staffInfo['dateOfBirth'] = moment(this.staffInfo['dateOfBirth']).format('YYYY-MM-DD');
 
