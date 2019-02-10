@@ -60,7 +60,7 @@ export class AddStaffComponent implements OnInit {
       'joiningDate': [this.staffInfo ? new Date(this.staffInfo.joiningDate) : '', Validators.required],
       'dateOfBirth': [this.staffInfo ? new Date(this.staffInfo.dateOfBirth) : '', Validators.required],
       'primaryPhone': [this.staffInfo ? this.staffInfo.primaryPhone : '', [Validators.required, Validators.pattern('(6|7|8|9)\\d{9}')]],
-      'secondaryPhone': [this.staffInfo ? this.staffInfo.secondaryPhone : '', [Validators.pattern('(6|7|8|9)\\d{9}')]],
+      'secondaryPhone': [this.staffInfo ? this.staffInfo.secondaryPhone : null, [Validators.pattern('(6|7|8|9)\\d{9}')]],
     });
   }
 
