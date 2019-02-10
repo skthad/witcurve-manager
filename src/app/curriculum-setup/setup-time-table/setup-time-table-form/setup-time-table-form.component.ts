@@ -208,6 +208,8 @@ export class SetupTimeTableFormComponent implements OnInit, OnChanges, OnDestroy
           time: ((h > 12 ? '0' + (h - 12) : h < 10 ? '0' + h : h) + ':' +  (m < 10 ? '0' + m : m) + (h < 12 ? 'AM' : 'PM')),
           isBreak: false,
           period: count + 1,
+          timeString: `${h}${m}`,
+          duration: this.durationPeriod,
         });
       const gsdStartTime = ((h < 10 ? '0' + h : h) + (m < 10 ? '0' + m : m));
       this.updateGsd(this.durationPeriod, gsdStartTime, false);
@@ -231,7 +233,9 @@ export class SetupTimeTableFormComponent implements OnInit, OnChanges, OnDestroy
           this.header.push({
             time: ((hrCurr > 12 ? '0' + (hrCurr - 12) : hrCurr < 10 ? '0' + hrCurr : hrCurr) + ':' +
               (minCurr < 10 ? '0' + minCurr : minCurr) + (hrCurr < 12 ? 'AM' : 'PM')),
-            isBreak: true
+            isBreak: true,
+            timeString: `${hrCurr}${minCurr}`,
+            duration: this.breaks[br].duration,
           });
           const gsdBreakStartTime = ((hrCurr < 10 ? '0' + hrCurr : hrCurr) + '' + (minCurr < 10 ? '0' + minCurr : minCurr));
           this.updateGsd(this.breaks[br].duration, gsdBreakStartTime, true);
@@ -248,6 +252,8 @@ export class SetupTimeTableFormComponent implements OnInit, OnChanges, OnDestroy
           (minCurr < 10 ? '0' + minCurr : minCurr) + (hrCurr < 12 ? 'AM' : 'PM')),
         isBreak: false,
         period: count + 1,
+        timeString: `${hrCurr}${minCurr}`,
+        duration: this.durationPeriod,
       });
       const gsdStartTime = ((hrCurr < 10 ? '0' + hrCurr : hrCurr) + '' + (minCurr < 10 ? '0' + minCurr : minCurr));
       this.updateGsd(this.durationPeriod, gsdStartTime, false);
@@ -256,7 +262,9 @@ export class SetupTimeTableFormComponent implements OnInit, OnChanges, OnDestroy
 
   savePreview() {
     this.showPreview();
-    this.savePreviewEmitter.emit(this.gsds);
+    if (this.time) {
+      this.savePreviewEmitter.emit(this.gsds);
+    }
   }
 
   deactivatePreview() {
@@ -265,7 +273,6 @@ export class SetupTimeTableFormComponent implements OnInit, OnChanges, OnDestroy
   }
 
   removePreview(gsds) {
-    console.log(gsds);
     this.deactivatePreviewEmitter.emit()
   }
 

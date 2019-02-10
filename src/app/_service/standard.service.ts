@@ -37,24 +37,46 @@ export class StandardService {
   }
 
   deactiveGSDsByStandardId(standardId) {
-    return this.http.put<any>(`${environment.apiUrl}/api/general-slot-details/deactivate?standardIds=${standardId}`);
+    return this.http.put<any>(`${environment.apiUrl}/api/general-slot-details/deactivate?standardIds=${standardId}`, null);
   }
 
   getActiveGSDsByStandardId(standardId) {
     return this.http.get<any>(`${environment.apiUrl}/api/general-slot-details/standards/${standardId}?status=ACTIVE`);
   }
 
-  /*get general slot details*/
   getSCDByStandardId(standardId) {
     return this.http.get<any>(`${environment.apiUrl}/api/slot-course-details/standards/${standardId}`);
+  }
+
+  createSCD(scd) {
+    return this.http.post<any>(`${environment.apiUrl}/api/slot-course-details`, scd).pipe(map(res => {
+      return res;
+    }));
+  }
+
+  updateSCD(scd) {
+    return this.http.put<any>(`${environment.apiUrl}/api/slot-course-details`, scd).pipe(map(res => {
+      return res;
+    }));
   }
 
   getCourseTeacherByStandardId(standardId) {
     return this.http.get<any>(`${environment.apiUrl}/api/course-teacher/standards/${standardId}`);
   }
 
+  getCourseTeacherSuggestions(gsdId, dayOfWeek) {
+    return this.http.get<any>(`${environment.apiUrl}/api/course-teacher/suggestion?gsdId=${gsdId}&dayOfWeek=${dayOfWeek}`);
+  }
+
   updateCourseTeacher(courseTeacher) {
     return this.http.put<any>(`${environment.apiUrl}/api/course-teacher`, courseTeacher)
+      .pipe(map(res => {
+        return res;
+      }));
+  }
+
+  activeOrDeactiveCourseTeacher(courseTeacherId, status) {
+    return this.http.put<any>(`${environment.apiUrl}/api/course-teacher/${courseTeacherId}?active=${status}`, null)
       .pipe(map(res => {
         return res;
       }));

@@ -1,63 +1,17 @@
 <table class="prev">
   <tr>
     <td></td>
-    <td *ngFor="let t of header">
-      <div>{{t.time}}</div>
+    <td *ngFor="let day of daysOfWeek">{{day}}</td>
+  </tr>
+  <tr *ngFor="let t of header">
+    <td>
+      <div>{{t.time}} - {{getEndTime(t.time, t.duration)}}</div>
       <div><span *ngIf="!t.isBreak" class="font-12">(Period {{t.period}})</span></div>
+      <div><span *ngIf="t.isBreak" class="font-12">(Break)</span></div>
     </td>
-  </tr>
-  <tr>
-    <td>Monday</td>
-    <td *ngFor="let t of header">
+    <td *ngFor="let day of daysOfWeek">
       <div class="period" *ngIf="!t.isBreak"></div>
       <div class="break" *ngIf="t.isBreak"></div>
-    </td>
-  </tr>
-
-  <tr>
-    <td>Tuesday</td>
-    <td *ngFor="let t of header">
-      <div class="period" *ngIf="!t.isBreak"></div>
-      <div class="break" *ngIf="t.isBreak"></div>
-    </td>
-  </tr>
-
-  <tr>
-    <td>Wednesday</td>
-    <td *ngFor="let t of header">
-      <div class="period" *ngIf="!t.isBreak"></div>
-      <div class="break" *ngIf="t.isBreak"></div>
-    </td>
-  </tr>
-
-  <tr>
-    <td>Thursday</td>
-    <td *ngFor="let t of header">
-      <div class="period" *ngIf="!t.isBreak"></div>
-      <div class="break" *ngIf="t.isBreak"></div>
-    </td>
-  </tr>
-
-  <tr>
-    <td>Friday</td>
-    <td *ngFor="let t of header">
-      <div class="period" *ngIf="!t.isBreak"></div>
-      <div class="break" *ngIf="t.isBreak"></div>
-    </td>
-  </tr>
-
-  <tr>
-    <td>Saturday</td>
-    <td *ngFor="let t of header">
-      <div class="period" *ngIf="!t.isBreak"></div>
-      <div class="break" *ngIf="t.isBreak"></div>
-    </td>
-  </tr>
-
-  <tr>
-    <td>Sunday</td>
-    <td *ngFor="let t of header">
-      <div></div>
     </td>
   </tr>
 </table>
