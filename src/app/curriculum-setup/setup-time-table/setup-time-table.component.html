@@ -13,7 +13,7 @@
     <div *ngIf="!gsdAlreadyExist">
       <div class="margin-bottom-20">
         <mat-radio-group [(ngModel)]="neworCloneTimeTable">
-          <mat-radio-button value="clone" style="margin-right: 20px;">Clone Table</mat-radio-button>
+          <mat-radio-button value="clone" style="margin-right: 20px;">Clone Time Table</mat-radio-button>
           <mat-radio-button value="newTable">New Time Table</mat-radio-button>
         </mat-radio-group>
       </div>
@@ -25,7 +25,7 @@
           </div>
           <div class="section-dropdown-div">
             <sections-dropdown *ngIf="grade" [section]="selectedCloneStandardId"
-                               [selectedGrade]="selectedCloneClass" (sectionChanged)="cloneSectionChanged($event)"></sections-dropdown>
+                               [selectedGrade]="selectedCloneGrade" (sectionChanged)="cloneSectionChanged($event)"></sections-dropdown>
           </div>
         </div>
         <div *ngIf="selectedCloneStandardId">
@@ -53,3 +53,7 @@
     </div>
   </div>
 </div>
+<div *ngIf="showCloneToOthersPopup">
+  <app-clone-to-others-dialog></app-clone-to-others-dialog>
+</div>
+

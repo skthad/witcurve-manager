@@ -1,4 +1,4 @@
-import {Component, OnInit, Input, Output, EventEmitter} from '@angular/core';
+import {Component, OnInit, Input, Output, EventEmitter, OnChanges} from '@angular/core';
 import {GlobalService} from '../../_service/global.service';
 import {AuthenticationService} from '../../_service/auth.service';
 
@@ -6,9 +6,10 @@ import {AuthenticationService} from '../../_service/auth.service';
   selector: 'sections-dropdown',
   templateUrl: './sections-dropdown.component.html',
 })
-export class SectionsDropdownComponent implements OnInit {
+export class SectionsDropdownComponent implements OnInit, OnChanges {
   gradesList = [];
   @Input() selectedGrade;
+  @Input() selectedGrades = [];
   @Input() multiple = false;
   /***if multiple use sectionsChanged***/
   @Output() sectionsChanged = new EventEmitter();
@@ -16,6 +17,10 @@ export class SectionsDropdownComponent implements OnInit {
   @Output() sectionChanged = new EventEmitter();
   @Input() sections = [];
   @Input() section;
+  /*..true when multiple grades can be selected*/
+  @Input() multipleGrades;
+  /***contains sections for all the grades selected***/
+  allGradeSections = [];
   constructor(private globalService: GlobalService,
               private authenticationService: AuthenticationService) {}
 
@@ -23,6 +28,12 @@ export class SectionsDropdownComponent implements OnInit {
     this.authenticationService.getUserContextObservable().subscribe((data) => {
       this.getGradeList();
     });
+  }
+
+  ngOnChanges(changes?: any) {
+    if (changes.selectedGrades && changes.selectedGrades.currentValue) {
+      this.updateAllGradeSections();
+    }
   }
 
   getGradeList() {
@@ -53,14 +64,28 @@ export class SectionsDropdownComponent implements OnInit {
           id: standard.schoolInfo.id
         },
       });
+      if (this.multipleGrades) {
+        this.updateAllGradeSections();
+      }
+    }
+  }
+
+  updateAllGradeSections() {
+    this.allGradeSections = [];
+    for (const grade of this.selectedGrades) {
+      for (const section of this.gradesList[grade].sections) {
+        this.allGradeSections.push({...section})
+      }
     }
   }
 
   sectionsSelected() {
     if (this.multiple) {
       this.sectionsChanged.emit(this.sections);
-    } else {
+    } else if (!this.multipleGrades) {
       this.sectionChanged.emit(this.section);
+    } else {
+      this.sectionsChanged.emit(this.allGradeSections);
     }
   }
 }

@@ -1,7 +1,10 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, OnInit, ViewChild, Inject} from '@angular/core';
 import {ToastrService} from 'ngx-toastr';
 import {StandardService} from '../../_service/standard.service';
 import {GlobalService} from '../../_service/global.service';
+import {ConfirmDeleteService} from '../../shared/confirm-delete/confirm-delete.service';
+import {NgbModal} from '@ng-bootstrap/ng-bootstrap';
+import {MAT_DIALOG_DATA, MatDialog, MatDialogRef} from '@angular/material/dialog';
 
 @Component({
   selector: 'app-setup-timetable',
@@ -17,15 +20,23 @@ export class SetupTimeTableComponent implements OnInit {
   gsdAlreadyExist = true;
 
   neworCloneTimeTable;
-  selectedCloneClass;
+  selectedCloneGrade;
   selectedCloneStandardId;
+
+
+  /*same preview is required for these grades*/
+  cloneToStandards = [];
 
   gsdData = [];
   cloneGsdData = [];
 
+  showCloneToOthersPopup = false;
+
   constructor(private toastr: ToastrService,
               private standardService: StandardService,
-              private globalService: GlobalService) {
+              private globalService: GlobalService,
+              public modalService: NgbModal,
+              public dialog: MatDialog) {
   }
 
   ngOnInit() {}
@@ -37,7 +48,7 @@ export class SetupTimeTableComponent implements OnInit {
     this.gsdAlreadyExist = true;
 
     this.neworCloneTimeTable = null;
-    this.selectedCloneClass = null;
+    this.selectedCloneGrade = null;
     this.selectedCloneStandardId = null;
   }
 
@@ -61,12 +72,12 @@ export class SetupTimeTableComponent implements OnInit {
         }
       }, (err) => {
         this.toastr.error('Error while Fetching Timetable', 'Error', { closeButton: true });
-      })
+      });
     }
   }
 
   cloneClassChanged($event) {
-    this.selectedCloneClass = $event;
+    this.selectedCloneGrade = $event;
     this.selectedCloneStandardId = null;
   }
 
@@ -79,8 +90,12 @@ export class SetupTimeTableComponent implements OnInit {
         } else {
           this.cloneGsdData = [];
         }
-      })
+      });
     }
+  }
+
+  deletePreview() {
+
   }
 
   savePreview(gsds) {
@@ -88,6 +103,36 @@ export class SetupTimeTableComponent implements OnInit {
       gsd.standard = {
         id: this.standardId
       };
+    }
+    this.openDialog(gsds);
+  }
+
+  openDialog(gsds): void {
+    this.showCloneToOthersPopup = true;
+    this.cloneToStandards = [];
+    const dialogRef = this.dialog.open(CloneToOthersDialogComponent, {
+      width: '600px',
+      data: gsds
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      console.log(result);
+      if (result && result.cloneToOthers) {
+        this.cloneToStandards = result.cloneToStandards;
+        this.saveGsds(gsds, true);
+      } else {
+        this.saveGsds(gsds, false);
+      }
+      this.showCloneToOthersPopup = false;
+    });
+  }
+
+  saveGsds(gsds, cloneToOthers) {
+    const newGsds = [];
+    if (cloneToOthers) {
+    //  todo add new gsd here based on this.cloneToStandards
+    } else {
+      newGsds = gsds;
     }
     this.standardService.createGSDs(gsds).subscribe((data) => {
       console.log(data);
@@ -100,9 +145,31 @@ export class SetupTimeTableComponent implements OnInit {
       this.toastr.error('Error while creating setup timetabe', 'Error', { closeButton: true });
     });
   }
+}
 
-  deletePreview() {
+@Component({
+  selector: 'app-clone-to-others-dialog',
+  templateUrl: './clone-to-others-dialog.component.html',
+})
+export class CloneToOthersDialogComponent {
+  /*same preview is required for these grades*/
+  cloneToGrades = [];
+  cloneToStandards = [];
 
+  constructor(
+    public dialogRef: MatDialogRef<CloneToOthersDialogComponent>,
+    @Inject(MAT_DIALOG_DATA) public data) {}
+
+  onNoClick(): void {
+    this.dialogRef.close();
   }
 
+  cloneToGradesChanged($event) {
+    this.cloneToGrades = $event;
+  }
+
+  cloneToSectionsChanged($event) {
+    this.cloneToStandards = $event;
+  }
 }
+

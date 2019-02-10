@@ -170,14 +170,14 @@ export class SetupTimeTableFormComponent implements OnInit, OnChanges {
       this.toastr.error('Select start time', 'Error', { closeButton: true });
       return;
     }
-    console.log(this.time);
+    // console.log(this.time);
 
     this.header = [];
 
     for (let i = 0; i < this.numPeriod; i++) {
       this.addPeriodOrBreak(i);
     }
-    console.log(this.gsds);
+    // console.log(this.gsds);
     this.viewPreview = true;
   }
 
