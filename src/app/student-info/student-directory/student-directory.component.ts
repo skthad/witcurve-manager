@@ -89,10 +89,10 @@ export class StudentDirectoryComponent implements OnInit {
     this.unassignedStudentsList = [];
     this.studentService.getUnallocatedStudentsBySchoolInfoId().subscribe(usl => {
       this.unassignedStudentsList = usl;
+      this.datasrc = new MatTableDataSource(this.unassignedStudentsList);
+      this.datasrc.paginator = this.paginatorU;
+      this.datasrc.sort = this.sortU;
     });
-    this.datasrc = new MatTableDataSource(this.studentList);
-    this.datasrc.paginator = this.paginatorU;
-    this.datasrc.sort = this.sortU;
   }
 
   applyFilter(filterValue: string) {
