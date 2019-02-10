@@ -1,10 +1,11 @@
-import {Component, OnInit, ViewChild} from '@angular/core';
-import {MatPaginator, MatSort, MatTableDataSource} from '@angular/material';
+import {Component, Inject, OnInit, ViewChild} from '@angular/core';
+import {MAT_DIALOG_DATA, MatDialog, MatDialogRef, MatPaginator, MatSort, MatTableDataSource} from '@angular/material';
 import {StudentService} from '../../_service/student.service';
 import {Router} from '@angular/router';
 
 import * as moment from 'moment';
 import {AuthenticationService} from '../../_service/auth.service';
+import {ToastrService} from 'ngx-toastr';
 
 @Component({
   selector: 'app-student-directory',
@@ -30,7 +31,8 @@ export class StudentDirectoryComponent implements OnInit {
 
   moment = moment;
 
-  constructor(private studentService: StudentService, private router: Router, private authService: AuthenticationService) {}
+  constructor(private studentService: StudentService, private router: Router, private authService: AuthenticationService,
+              public dialog: MatDialog) {}
 
   ngOnInit() {
     this.uc = this.authService.getUserContext();
@@ -119,8 +121,81 @@ export class StudentDirectoryComponent implements OnInit {
     }
   }
 
+  openAssignDialog(row) {
+    console.log(row);
+    const dialogRef = this.dialog.open(AssignStandardToStudentDialogComponent, {
+      width: '60vw',
+      data: row
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result && result[0].standard) {
+        const arr = this.unassignedStudentsList;
+        let i = arr.length;
+        while (i--) {
+          if (arr[i].id === row.id) {
+            arr.splice(i, 1);
+            break;
+          }
+        }
+
+        this.datasrc = new MatTableDataSource(this.unassignedStudentsList);
+      }
+    });
+  }
+
   redirectToProfile(student) {
     this.router.navigate([`/student_info/student_directory/${student.id}`]);
   }
 
+}
+
+@Component({
+  selector: 'assign-std-stu-dialog',
+  templateUrl: './assign-std-stu-dialog.html',
+  styleUrls: ['./student-directory.component.scss']
+})
+export class AssignStandardToStudentDialogComponent {
+  grade;
+  standardId;
+  rollNo;
+
+  constructor(
+    public dialogRef: MatDialogRef<AssignStandardToStudentDialogComponent>,
+    @Inject(MAT_DIALOG_DATA) public data, private toastr: ToastrService,
+    private studentService: StudentService) {
+  }
+
+  changeClass($event) {
+    this.grade = $event;
+    this.standardId = null;
+  }
+
+  sectionChanged($event) {
+    this.standardId = $event;
+  }
+
+  addStandardToStudent() {
+    if (!this.rollNo) {
+      this.toastr.error('Input Roll No.', 'Error', { closeButton: true });
+    } else if (!this.standardId) {
+      this.toastr.error('Please Select Class and Section', 'Error', { closeButton: true });
+    } else {
+      const ssObj = {
+        'student': {
+          'id': this.data.id
+        },
+        'standard': {
+          'id': this.standardId
+        },
+        'rollNo': this.rollNo
+      };
+      this.studentService.createStudentStandard(ssObj, this.standardId).subscribe((data) => {
+        this.toastr.success('Standard Updated', 'Success', { closeButton: true });
+        this.dialogRef.close(data);
+      }, error1 => {
+        this.toastr.error('error1', 'Error', { closeButton: true });
+      });
+    }
+  }
 }
