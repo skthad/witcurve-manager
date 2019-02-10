@@ -38,7 +38,7 @@ export class StaffDirectoryComponent implements OnInit {
   setBG(bg) {
     if (bg) {
       const temp = bg.split('_');
-      return temp[0] + (temp[1] === 'POSITIVE' ? '+' : '-');
+      return (temp[0] + (temp[1] === 'POSITIVE' ? '+' : '-'));
     } else {
       return '';
     }
