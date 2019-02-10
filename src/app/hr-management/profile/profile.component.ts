@@ -67,7 +67,6 @@ export class ProfileComponent implements AfterViewInit {
       this.outbox.MEETING_REQUEST = r3;
       this.outbox.PERSONAL = r4;
       this.outbox.SUBJECT_NOTE = r5;
-      console.log(this.outbox);
     });
   }
 
@@ -91,7 +90,6 @@ export class ProfileComponent implements AfterViewInit {
 
     this.staffService.getStaffAttendanceForfullYearById(this.staffId).subscribe(attendanceData => {
       this.fullAttendance = attendanceData;
-      console.log(this.fullAttendance);
     });
 
     this.staffService.getLeaveLettersByStaffId(this.staffId).subscribe(leaveReqs => {

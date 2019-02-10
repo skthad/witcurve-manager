@@ -1,4 +1,4 @@
-<mat-form-field *ngIf="selectedGrade && !multipleGrades">
+<mat-form-field *ngIf="selectedGrade && !multipleGrades && gradesList[selectedGrade]">
   <mat-select *ngIf="multiple" placeholder="Select Sections"
               [(ngModel)]="selectedSections" multiple
               (selectionChange)="sectionsSelected()">

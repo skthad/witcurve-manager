@@ -15,6 +15,11 @@ export class AddStudentComponent implements OnInit {
   studentDBId;
   formType = 'add';
   studentFormGroup: FormGroup;
+  standardId;
+  standardInfo;
+  grade;
+  section;
+  rollNo;
 
   constructor(private studentService: StudentService,
               private route: ActivatedRoute,
@@ -24,8 +29,12 @@ export class AddStudentComponent implements OnInit {
       if (params && params.id) {
         this.formType = 'edit';
         this.studentDBId = params.id;
-        this.studentService.getStudentInfoById(this.studentDBId).subscribe(info => {
-          this.studentInfo = info;
+        this.studentService.getStudentStandardById(this.studentDBId).subscribe(info => {
+          this.studentInfo = info.student;
+          this.standardInfo = info.standard;
+          this.standardId = this.standardInfo.id;
+          this.grade = this.standardInfo.grade;
+          this.rollNo = info.rollNo;
           this.initializeForm();
         });
       }
@@ -36,6 +45,15 @@ export class AddStudentComponent implements OnInit {
     if (this.formType !== 'edit') {
       this.initializeForm();
     }
+  }
+
+  changeClass($event) {
+    this.grade = $event;
+    this.standardId = null;
+  }
+
+  sectionChanged($event) {
+    this.standardId = $event;
   }
 
   initializeForm() {
@@ -72,7 +90,6 @@ export class AddStudentComponent implements OnInit {
   }
 
   getErrorMessage(prop) {
-    console.log(this.studentFormGroup.get(prop).errors);
     const err = this.studentFormGroup.get(prop).errors;
     if (err.required) {
       return 'This is a required field';
@@ -107,6 +124,38 @@ export class AddStudentComponent implements OnInit {
         });
       } else {
         this.toastr.error('Form Invalid', 'Error', { closeButton: true });
+      }
+    }
+  }
+
+  addStandardToStudent() {
+    if (!this.rollNo) {
+      this.toastr.error('Input Roll No.', 'Error', { closeButton: true });
+    } else if (!this.standardId) {
+      this.toastr.error('Please Select Class and Section', 'Error', { closeButton: true });
+    } else {
+      const ssObj = {
+        'student': {
+          'id': this.studentDBId
+        },
+        'standard': {
+          'id': this.standardId
+        },
+        'rollNo': this.rollNo
+      };
+
+      if (this.standardInfo) {
+        this.studentService.updateStudentStandard(ssObj).subscribe((data) => {
+          this.toastr.success('Standard Updated', 'Success', { closeButton: true });
+        }, error1 => {
+          this.toastr.error('Couldn\'t Update Student\'s Standard', 'Error', { closeButton: true });
+        });
+      } else {
+        this.studentService.createStudentStandard(ssObj, this.standardId).subscribe((data) => {
+          this.toastr.success('Standard Updated', 'Success', { closeButton: true });
+        }, error1 => {
+          this.toastr.error('Couldn\'t Update Student\'s Standard', 'Error', { closeButton: true });
+        });
       }
     }
   }

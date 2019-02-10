@@ -1,5 +1,5 @@
 <div class="add-student padding-15" *ngIf="formType !== 'edit' || this.studentInfo">
-  <form [formGroup]="studentFormGroup" class="add-student-form">
+  <form (submit)="addUpdateStudent()" [formGroup]="studentFormGroup" class="add-student-form">
     <mat-form-field>
       <input formControlName="admissionId" matInput placeholder="Admission ID">
       <mat-error *ngIf="studentFormGroup.get('admissionId').errors">{{getErrorMessage('admissionId')}}</mat-error>
@@ -180,8 +180,24 @@
         <mat-error *ngIf="studentFormGroup.get('registeredMobileNumber').errors">{{getErrorMessage('registeredMobileNumber')}}</mat-error>
       </mat-form-field>
     </div>
+    <button type="submit" class="margin-top-15 inline-block" mat-raised-button>{{(studentDBId ? 'Update' : 'Add') + 'Student'}}</button>
   </form>
 
-
-  <button type="button" (click)="addUpdateStudent()" class="margin-top-15 inline-block" mat-raised-button>Add/Update Student</button>
+  <div class="add-standard margin-top-20" *ngIf="studentDBId">
+    <div class="class-section-dropdown-divs">
+      <div class="class-dropdown-div">
+        <class-dropdown [selectedClass]="grade" (classChanged)="changeClass($event)"></class-dropdown>
+      </div>
+      <div class="section-dropdown-div">
+        <sections-dropdown *ngIf="grade" [selectedSection]="standardId"
+                           [selectedGrade]="grade" (sectionChanged)="sectionChanged($event)"></sections-dropdown>
+      </div>
+      <div class="inline-block margin-left-15 margin-right-15">
+        <mat-form-field class="field">
+          <input [(ngModel)]="rollNo" matInput placeholder="Roll No" >
+        </mat-form-field>
+      </div>
+      <button class="inline-block margin-left-15" (click)="addStandardToStudent();" mat-raised-button>{{(standardId ? 'Update' : 'Add') + 'Standard'}}</button>
+    </div>
+  </div>
 </div>
