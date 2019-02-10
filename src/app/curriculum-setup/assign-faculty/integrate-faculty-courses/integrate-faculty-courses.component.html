@@ -13,6 +13,7 @@
         <th>Course Code</th>
         <th>Description</th>
         <th>Faculty</th>
+        <th>Active</th>
         <th>Action</th>
       </tr>
       </thead>
@@ -30,8 +31,19 @@
               </p>
             </td>
             <td>
-              &nbsp;
-              <i class="fa fa-trash pointer" (click)="deleteCourseTeacherObj(teacher)"></i>
+              {{teacher.courseTeacherActive}}
+            </td>
+            <td>
+              <span (click)="activateOrDeactiveCourseTeacher(teacher)"
+                    *ngIf="teacher.courseTeacherActive" class="witcurve-blue pointer">
+                Deactivate
+              </span>
+              <span (click)="activateOrDeactiveCourseTeacher(teacher)"
+                    *ngIf="!teacher.courseTeacherActive" class="witcurve-blue pointer">
+                Activate
+              </span>
+              <!--&nbsp;-->
+              <!--<i *ngIf="teacher.courseTeacherActive" class="fa fa-trash pointer" (click)="deleteCourseTeacherObj(teacher)"></i>-->
             </td>
           </ng-container>
           <ng-container *ngIf="teacher.isNew">
@@ -50,17 +62,18 @@
               &nbsp;
               <i class="fa fa-save pointer" (click)="saveNewCourseTeacher(teacher)"></i>
             </td>
+            <td></td>
           </ng-container>
         </tr>
         <tr>
-          <td [colSpan]="5">
+          <td [colSpan]="6">
             <button class="pointer" mat-raised-button (click)="addNewCourseTeacher()">Add Faculty</button>
           </td>
         </tr>
       </ng-container>
       <ng-container *ngIf="!getAllTeachersBasedOnMasterSubject()">
         <tr>
-          <td [colSpan]="5"><b>Please add staff for this Master Subject</b></td>
+          <td [colSpan]="6"><b>Please add staff for this Master Subject</b></td>
         </tr>
       </ng-container>
       </tbody>

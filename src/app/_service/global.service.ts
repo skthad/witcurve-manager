@@ -57,6 +57,20 @@ export class GlobalService {
     }
   }
 
+  /*time should be in hh:mm or hhmm, duration in mins*/
+  addAMorPMtoTime(time) {
+    if (time) {
+      if (!time.includes(':')) {
+        time = this.convertTimeValuetoTime(time);
+      }
+      const hr = parseInt(time.split(':')[0], 10);
+      const min = parseInt(time.split(':')[1], 10);
+
+      return ((hr > 12 ? '0' + (hr - 12) : hr < 10 ? '0' + hr : hr) + ':' +
+        (min < 10 ? '0' + min : min) + (hr < 12 ? 'AM' : 'PM'));
+    }
+  }
+
   /*time should be in hhmm or hh:mm*/
   getHoursAndMinsFromTimeString(time) {
     if (time) {
