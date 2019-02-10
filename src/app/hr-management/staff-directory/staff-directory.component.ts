@@ -18,7 +18,7 @@ export class StaffDirectoryComponent implements OnInit {
   constructor(private staffService: StaffService, private router: Router) {}
 
   ngOnInit() {
-    this.staffService.getStaffListBySchoolId()
+    this.staffService.getStaffListBySchoolInfoId()
       .subscribe((data) => {
         this.staffList = data;
         this.dataSource = new MatTableDataSource(this.staffList);
