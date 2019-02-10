@@ -14,9 +14,9 @@ export class StaffService {
     this.uc = authService.getUserContext();
   }
 
-  getStaffListBySchoolId() {
-    const schoolId = this.uc.currentUser.staffDTO.schoolInfo.id;
-    return this.http.get<any>(`${environment.apiUrl}/api/staff/schools/${schoolId}`);
+  getStaffListBySchoolInfoId() {
+    const schoolInfoId = this.uc.currentUser.staffDTO.schoolInfo.id;
+    return this.http.get<any>(`${environment.apiUrl}/api/staff/schools/${schoolInfoId}`);
   }
 
   getStaffListBySchoolInfoAndGrade(schoolInfoId, grade) {
@@ -124,8 +124,8 @@ export class StaffService {
     return this.http.post<any>(`${environment.apiUrl}/api/exams`, body);
   }
 
-  getCourseBySchoolInfoAndGrade(grade, schoolId = 1) {
-    return this.http.get<any>(`${environment.apiUrl}/api/courses/school-info/${schoolId}/grades/${grade}`);
+  getCourseBySchoolInfoAndGrade(grade, schoolInfoId = 1) {
+    return this.http.get<any>(`${environment.apiUrl}/api/courses/school-info/${schoolInfoId}/grades/${grade}`);
   }
 
   createExamSlots(body) {

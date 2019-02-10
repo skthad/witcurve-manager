@@ -15,13 +15,13 @@
           <!-- Name Column -->
           <ng-container matColumnDef="name">
             <th mat-header-cell *matHeaderCellDef mat-sort-header="firstName"> Name </th>
-            <td class="link" mat-cell *matCellDef="let row" (click)="redirectToProfile(row)"> {{row.firstName + ' ' + row.lastName}} </td>
+            <td mat-cell *matCellDef="let row"> {{row.firstName + ' ' + row.lastName}} </td>
           </ng-container>
 
           <!-- Staff Id Column -->
           <ng-container matColumnDef="staffId">
             <th mat-header-cell *matHeaderCellDef mat-sort-header> Staff Id </th>
-            <td mat-cell *matCellDef="let row"> {{row.staffId}} </td>
+            <td class="link" mat-cell *matCellDef="let row" (click)="redirectToProfile(row)"> {{row.staffId}} </td>
           </ng-container>
 
           <!-- Mobile Column -->
@@ -53,8 +53,8 @@
       <div class="grid-view">
         <mat-card class="hr-card" *ngFor="let staff of staffList">
           <mat-card-header>
-            <div mat-card-avatar [ngClass]="staff.gender && staff.gender === 'FEMALE' ? 'she-avatar-image' : 'he-avatar-image'"></div>
-            <mat-card-title title="{{staff.firstName+' '+staff.lastName}}">{{staff.firstName + ' ' + staff.lastName}}</mat-card-title>
+            <div class="cursor-pointer" (click)="redirectToProfile(staff)" mat-card-avatar [ngClass]="staff.gender && staff.gender === 'FEMALE' ? 'she-avatar-image' : 'he-avatar-image'"></div>
+            <mat-card-title class="link" (click)="redirectToProfile(staff)" title="{{staff.firstName+' '+staff.lastName}}">{{staff.firstName + ' ' + staff.lastName}}</mat-card-title>
             <mat-card-subtitle>{{staff.staffId}}</mat-card-subtitle>
           </mat-card-header>
           <mat-card-content>

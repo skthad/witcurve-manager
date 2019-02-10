@@ -21,6 +21,10 @@ export class StudentDirectoryComponent implements OnInit {
   displayedCol: string[] = ['admissionId', 'name', 'dateOfBirth', 'mob', 'action'];
   dataSource: MatTableDataSource<any>;
   datasrc: MatTableDataSource<any>;
+
+  @ViewChild(MatPaginator) paginatorU: MatPaginator;
+  @ViewChild(MatSort) sortU: MatSort;
+
   @ViewChild(MatPaginator) paginator: MatPaginator;
   @ViewChild(MatSort) sort: MatSort;
 
@@ -42,7 +46,7 @@ export class StudentDirectoryComponent implements OnInit {
 
     if (this.roles.indexOf('ROLE_ADMIN') !== -1) {
       this.studentList = [];
-      this.studentService.getStudentStandardListBySchoolId()
+      this.studentService.getStudentStandardListBySchoolInfoId()
         .subscribe((studList) => {
           this.studentListRaw = studList;
           for (const stud of this.studentListRaw) {
@@ -81,11 +85,29 @@ export class StudentDirectoryComponent implements OnInit {
     }
   }
 
+  getUnassignedStudents() {
+    this.unassignedStudentsList = [];
+    this.studentService.getUnallocatedStudentsBySchoolInfoId().subscribe(usl => {
+      this.unassignedStudentsList = usl;
+    });
+    this.datasrc = new MatTableDataSource(this.studentList);
+    this.datasrc.paginator = this.paginatorU;
+    this.datasrc.sort = this.sortU;
+  }
+
   applyFilter(filterValue: string) {
     this.dataSource.filter = filterValue.trim().toLowerCase();
 
     if (this.dataSource.paginator) {
       this.dataSource.paginator.firstPage();
+    }
+  }
+
+  applyFilterU(filterValue: string) {
+    this.datasrc.filter = filterValue.trim().toLowerCase();
+
+    if (this.datasrc.paginator) {
+      this.datasrc.paginator.firstPage();
     }
   }
 
