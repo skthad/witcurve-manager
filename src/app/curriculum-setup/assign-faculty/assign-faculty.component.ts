@@ -5,6 +5,7 @@ import {AuthenticationService} from '../../_service/auth.service';
 import {StaffService} from 'src/app/_service/staff.service';
 import {forkJoin, Observable} from 'rxjs';
 import {StandardService} from 'src/app/_service/standard.service';
+import {ToastrService} from 'ngx-toastr';
 
 @Component({
     selector: 'app-time-table',
@@ -20,7 +21,9 @@ export class AssignFacultyComponent implements OnInit {
     userContext;
     schoolInfoId;
     standardId;
-    /*contains obj of courseId: [{teacherObj}]*/
+    /*contains ids of all the courses objects*/
+    allCourseIds = [];
+    /*contains obj of courseId: [{teacherObj, courseobj}, {}]*/
     standardCourseTeachersObj = [];
     /*contains masterSubject as key and array of teachers as value*/
     teachersWithMasterSubject = {};
@@ -34,7 +37,8 @@ export class AssignFacultyComponent implements OnInit {
     constructor(private authenticationService: AuthenticationService,
                 private subjectService: SubjectService,
                 private standardService: StandardService,
-                private staffService: StaffService) {}
+                private staffService: StaffService,
+                private toastr: ToastrService) {}
 
     ngOnInit() {
       this.userContext = this.authenticationService.getUserContext();
@@ -59,8 +63,8 @@ export class AssignFacultyComponent implements OnInit {
       this.setInitialValues();
       if (this.standardId) {
         this.requestDataFromMultipleSources().subscribe(responseList => {
+          this.courses = responseList[1];
           this.updateCourseTeacher(responseList[0]);
-          this.updateCourses(responseList[1]);
           this.allTeachersForStandard = JSON.parse(JSON.stringify(responseList[2]));
           this.updateTeachers(responseList[2]);
           // console.log(this.standardCourseTeachersObj);
@@ -79,47 +83,41 @@ export class AssignFacultyComponent implements OnInit {
     updateCourseTeacher(courseTeachersObjData) {
       if (courseTeachersObjData) {
         for (const courseObj of courseTeachersObjData) {
-          if (!this.standardCourseTeachersObj[courseObj.course.id]) {
-            this.standardCourseTeachersObj[courseObj.course.id] = [];
-          }
-          this.standardCourseTeachersObj[courseObj.course.id].push({
-              teacher: courseObj.teacher,
-              courseTeacherId: courseObj.id
+          if (courseObj.course.id) {
+            if (!this.allCourseIds.includes(courseObj.course.id)) {
+              this.standardCourseTeachersObj.push({
+                teachers: [],
+                course: courseObj.course,
+              });
+              this.allCourseIds.push(courseObj.course.id);
             }
-          );
+            const index = this.allCourseIds.indexOf(courseObj.course.id);
+            const teacher = courseObj.teacher;
+            teacher.courseTeacherId = courseObj.id;
+            this.standardCourseTeachersObj[index].teachers.push(teacher);
+          }
         }
+        for (const course of this.courses) {
+          if (!this.allCourseIds.includes(course.id)) {
+            this.standardCourseTeachersObj.push({
+              course: course,
+            });
+          }
+        }
+        this.dataSource = new MatTableDataSource(this.standardCourseTeachersObj);
+        this.dataSource.paginator = this.paginator;
+        this.dataSource.sort = this.sort;
+        console.log(this.standardCourseTeachersObj);
+        console.log(this.standardCourseTeachersObj.length);
       }
     }
 
-    updateCourses(data) {
-      this.subjectService.getCoursesBySchoolInfoAndGrade(this.schoolInfoId, this.grade).subscribe((data) => {
-        // console.log(data);
-        this.courses = data;
-        for (const course of this.courses) {
-          if (!course.assigned) {
-            course.assigned = [];
-            course.edit = true;
-            /*contains objects of teacherId: courseTeacherId*/
-            course.courseObj = [];
-          }
-          if (this.standardCourseTeachersObj[course.id] && this.standardCourseTeachersObj[course.id].length > 0) {
-            for (const standardCourseTeacher of this.standardCourseTeachersObj[course.id]) {
-              course.assigned.push(standardCourseTeacher.teacher.id);
-              const courseObj = {};
-              courseObj[standardCourseTeacher.teacher.id] = standardCourseTeacher.courseTeacherId;
-              course.courseObj.push(courseObj);
-            }
-            course.assigned = this.standardCourseTeachersObj[course.id].map((obj) => obj.teacher.id);
-            course.edit = false;
-          }
-        }
-        console.log(this.courses);
-        this.dataSource = new MatTableDataSource(this.courses);
-        this.dataSource.paginator = this.paginator;
-        this.dataSource.sort = this.sort;
-      }, (error) => {
-        console.log(error);
-      });
+    courseAdded() {
+      this.standardService.getCourseTeacherByStandardId(this.standardId).subscribe((data) => {
+        this.updateCourseTeacher(data);
+      }, (err) => {
+        this.toastr.error(err, 'Error', { closeButton: true });
+      })
     }
 
     updateTeachers(data) {
@@ -131,43 +129,5 @@ export class AssignFacultyComponent implements OnInit {
         this.teachersWithMasterSubject[te.masterSubject].push(staff);
       }
     }
-
-    getTeacherNamesFromIds(assignedTeachers) {
-      const teacherNames = [];
-      for (const assignedTeacherId of assignedTeachers) {
-        for (const teacher of this.allTeachersForStandard) {
-          if (teacher.staff.id === assignedTeacherId) {
-            teacherNames.push(
-              teacher.staff.firstName + ' '  +
-              (teacher.staff.middleName ? teacher.staff.middleName : '') +  ' ' +
-              teacher.staff.lastName);
-            break;
-          }
-        }
-      }
-      return teacherNames;
-    }
-
-    saveCourseTeacher(row) {
-      row.edit = false;
-      console.log(row);
-      const courseTeachers = [];
-      for (const teachers of row.assigned) {
-
-      }
-    }
-
-    /*This will return ADD, DELETE course teacher objects*/
-    getCourseAddOrDeleteObjects(selectedTeachers, courseId) {
-      const addCourses = [];
-      const deleteCourses = [];
-      if (this.standardCourseTeachersObj[courseId]) {
-        for (const courseTeacherObj of this.standardCourseTeachersObj[courseId]) {
-          if (selectedTeachers.includes(courseTeacherObj.teacher.id)) {
-
-          }
-        }
-      }
-      }
 
 }

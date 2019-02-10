@@ -36,6 +36,10 @@ export class StandardService {
       }));
   }
 
+  deactiveGSDsByStandardId(standardId) {
+    return this.http.put<any>(`${environment.apiUrl}/api/general-slot-details/deactivate?standardIds=${standardId}`);
+  }
+
   getActiveGSDsByStandardId(standardId) {
     return this.http.get<any>(`${environment.apiUrl}/api/general-slot-details/standards/${standardId}?status=ACTIVE`);
   }
@@ -51,6 +55,13 @@ export class StandardService {
 
   updateCourseTeacher(courseTeacher) {
     return this.http.put<any>(`${environment.apiUrl}/api/course-teacher`, courseTeacher)
+      .pipe(map(res => {
+        return res;
+      }));
+  }
+
+  addCourseTeacher(courseTeacher) {
+    return this.http.post<any>(`${environment.apiUrl}/api/course-teacher`, courseTeacher)
       .pipe(map(res => {
         return res;
       }));
@@ -72,5 +83,13 @@ export class StandardService {
       .pipe(map(res => {
         return res;
       }));
+  }
+
+  getAllStandardsWithUnassignedSlots(schoolInfoId) {
+    return this.http.get<any>(`${environment.apiUrl}/api/standards/school-info/${schoolInfoId}?slotAssigned=false`);
+  }
+
+  getAllStandardsWithAssignedSlots(schoolInfoId) {
+    return this.http.get<any>(`${environment.apiUrl}/api/standards/school-info/${schoolInfoId}?slotAssigned=true`);
   }
 }

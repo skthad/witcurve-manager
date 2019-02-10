@@ -1,6 +1,10 @@
-import {Component, Input, OnInit, ViewChild} from '@angular/core';
+import {Component, EventEmitter, Input, OnInit, ViewChild, Output} from '@angular/core';
 import {MatPaginator, MatSort, MatTableDataSource} from '@angular/material';
 import {StaffService} from '../../../_service/staff.service';
+import {StandardService} from '../../../_service/standard.service';
+import {SubjectService} from '../../../_service/subject.service';
+import {ToastrService} from 'ngx-toastr';
+import {ConfirmDeleteService} from '../../../shared/confirm-delete/confirm-delete.service';
 
 @Component({
   selector: 'app-integrate-faculty-table',
@@ -10,82 +14,98 @@ import {StaffService} from '../../../_service/staff.service';
     .integrate-faculty-table {width: 100%}`
   ]
 })
-export class IntegrateFacultyCoursesComponent implements OnInit {
+export class IntegrateFacultyCoursesComponent {
+  @Input() standardId;
   @Input() courses = [];
-  @Input() allTeachersForStandard = [];
   @Input() teachersWithMasterSubject = {};
+  @Input() standardCourseTeachersObj = [];
   selectedCourse;
-  courseObj;
   masterSubject;
-
   teachers = [];
+  courseObj;
   isNewTeacherRowPresent = false;
+  @Output() courseTeacherAddedorDeletedEmitter = new EventEmitter();
 
-  constructor(private staffService: StaffService) {}
+  constructor(private standardService: StandardService,
+              private toastr: ToastrService,
+              private confirmDeleteService: ConfirmDeleteService) {}
+
   ngOnInit() {
+    this.confirmDeleteService.confirmDelete.subscribe((teacher) => {
+      this.removeCourseTeacher(teacher);
+    });
+  }
+  deleteCourseTeacherObj(teacher) {
+    /*** send the object that you want to get in return after confirming delete in confirmDeleteService here as data***/
+    const teacherName = `${teacher.firstName} ${(teacher.middleName ? teacher.middleName : '' )}
+      ${teacher.lastName}`;
+    this.confirmDeleteService.delete.emit({data: teacher, deleteMessage: `${teacherName} for course ${this.courseObj.courseCode}`});
   }
 
-  ngOnChanges(changes?: any) {
-    if (changes.courses && changes.courses.currentValue) {
-      // this.dataSource = new MatTableDataSource(this.courses);
-    }
+  removeCourseTeacher(teacher) {
+    const teacherName = `${teacher.firstName} ${(teacher.middleName ? teacher.middleName : '' )}
+      ${teacher.lastName}`;
+    this.standardService.deleteCourseTeacher(teacher.courseTeacherId).subscribe(() => {
+      this.courseTeacherAddedorDeletedEmitter.emit();
+      this.toastr.success(`${teacherName} removed for course ${this.courseObj.courseCode}`, 'Success', { closeButton: true });
+    }, error => {
+      console.log(error);
+      this.toastr.error(`Error while Removing Teacher ${teacherName} for course ${this.courseObj.courseCode}`, 'Error', { closeButton: true });
+    });
   }
 
-  getTeacherNamesFromId(assignedTeacherId) {
-    for (const teacher of this.allTeachersForStandard) {
-      if (teacher.staff.id === assignedTeacherId) {
-        return`${teacher.staff.firstName} ${(teacher.staff.middleName ? teacher.staff.middleName : '')} ${teacher.staff.lastName}`;
-      }
-    }
-    return '';
-  }
-
-  deleteCourseTeacherObj(id) {
-
-  }
-
-  addNewTeacher() {
+  addNewCourseTeacher() {
     this.teachers.push({
       isNew: true,
-      courseId: this.courseObj.id,
+      courseId: this.selectedCourse,
       masterSubject: this.masterSubject
     });
   }
 
-  saveNewFaculty(teacher) {
-    console.log(teacher);
+  saveNewCourseTeacher(teacher) {
+    const newCourseObj = {
+      teacher: {
+        id: teacher.id,
+      }, course: {
+        id: this.selectedCourse
+      }, standard: {
+        id: this.standardId
+      }
+    };
+    this.standardService.addCourseTeacher(newCourseObj).subscribe((data) => {
+      console.log(data);
+      this.toastr.success('Added New Course', 'Success', { closeButton: true });
+      this.courseTeacherAddedorDeletedEmitter.emit();
+    }, (err) => {
+      console.log(err);
+      this.teachers.splice(-1,1);
+      this.toastr.error(err, 'Error', { closeButton: true });
+    });
   }
 
   courseChanged() {
-    console.log(this.selectedCourse);
-    console.log(this.courses);
-    this.courseObj = null;
     this.teachers = [];
     if (this.selectedCourse) {
+      for (const courseTeacher of this.standardCourseTeachersObj) {
+        if (this.selectedCourse === courseTeacher.course.id && courseTeacher.teachers) {
+          this.teachers = courseTeacher.teachers;
+          this.courseObj = courseTeacher.course;
+          break;
+        }
+      }
       for (const course of this.courses) {
         if (this.selectedCourse === course.id) {
-          this.courseObj = course;
           this.masterSubject = course.masterSubject;
-          for (const teacherCourse of course.courseObj) {
-            console.log(teacherCourse);
-            const teacherIds = Object.keys(teacherCourse);
-            console.log(teacherIds[0]);
-            this.teachers.push({
-              id: parseInt(teacherIds[0]),
-              name: this.getTeacherNamesFromId(parseInt(teacherIds[0])),
-              courseObjId: teacherCourse[teacherIds[0]]
-            });
-          }
           break;
         }
       }
     }
   }
 
-  getAllTeachers() {
+  getAllTeachersBasedOnMasterSubject() {
     if (this.teachersWithMasterSubject && this.masterSubject) {
       return this.teachersWithMasterSubject[this.masterSubject];
     }
-    return [];
+    return null;
   }
 }

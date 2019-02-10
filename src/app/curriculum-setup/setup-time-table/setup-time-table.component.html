@@ -5,15 +5,18 @@
       <class-dropdown (classChanged)="changeClass($event)"></class-dropdown>
     </div>
     <div class="section-dropdown-div">
-      <sections-dropdown *ngIf="grade" [section]="standardId"
-                         [selectedGrade]="grade" (sectionChanged)="sectionChanged($event)"></sections-dropdown>
+      <sections-dropdown *ngIf="grade"
+                         [selectedSection]="standardId"
+                         [selectedGrade]="grade"
+                         (sectionChanged)="sectionChanged($event)">
+      </sections-dropdown>
     </div>
   </div>
   <div class="setup-tt-form" *ngIf="grade && standardId">
     <div *ngIf="!gsdAlreadyExist">
       <div class="margin-bottom-20">
         <mat-radio-group [(ngModel)]="neworCloneTimeTable">
-          <mat-radio-button value="clone" style="margin-right: 20px;">Clone Table</mat-radio-button>
+          <mat-radio-button value="clone" style="margin-right: 20px;">Clone Time Table</mat-radio-button>
           <mat-radio-button value="newTable">New Time Table</mat-radio-button>
         </mat-radio-group>
       </div>
@@ -21,11 +24,22 @@
         <!--clone class and section dropdown-->
         <div class="class-section-dropdown-divs">
           <div class="class-dropdown-div">
-            <class-dropdown (classChanged)="cloneClassChanged($event)"></class-dropdown>
+            <class-dropdown
+              [isCustomGradesList]="true"
+              [gradesList]="slotAssignedGrades"
+              (classChanged)="cloneClassChanged($event)"
+            >
+            </class-dropdown>
           </div>
           <div class="section-dropdown-div">
-            <sections-dropdown *ngIf="grade" [section]="selectedCloneStandardId"
-                               [selectedGrade]="selectedCloneClass" (sectionChanged)="cloneSectionChanged($event)"></sections-dropdown>
+            <sections-dropdown *ngIf="grade"
+                               [selectedSection]="selectedCloneStandardId"
+                               [selectedGrade]="selectedCloneGrade"
+                               (sectionChanged)="cloneSectionChanged($event)"
+                               [isCustomSections]="true"
+                               [sectionsData]="slotAssignedStandards"
+            >
+            </sections-dropdown>
           </div>
         </div>
         <div *ngIf="selectedCloneStandardId">
@@ -48,8 +62,19 @@
       <app-setup-time-table-form
         [gsdAlreadyExist]="true"
         [standardId]="standardId"
-        [data]="gsdData">
+        [data]="gsdData"
+        (deactivatePreviewEmitter)="deactivatePreview()"
+      >
       </app-setup-time-table-form>
     </div>
   </div>
 </div>
+<div *ngIf="showCloneToOthersPopup">
+  <app-clone-to-others-dialog
+    [slotUnAssignedStandards]="slotUnAssignedStandards"
+    [slotUnAssignedGrades]="slotUnAssignedGrades"
+  >
+  </app-clone-to-others-dialog>
+</div>
+
+

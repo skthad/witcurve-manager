@@ -202,14 +202,15 @@ export class SectionTimetableComponent implements OnInit {
               id: this.standardId,
             }, active: true
           };
-          this.standardService.updateCourseTeacher(courseTeacher).subscribe((data) => {
-            // console.log(data);
-            this.updateCourseTeacherDetails();
-            this.toastr.success('Updated Course, Teacher', 'Success', { closeButton: true });
-          }, error => {
-            console.log(error);
-            this.toastr.error('Error while updating Course, Teacher', 'Error', { closeButton: true });
-          });
+          // TODO add update scd here
+          // this.standardService.updateCourseTeacher(courseTeacher).subscribe((data) => {
+          //   // console.log(data);
+          //   this.updateCourseTeacherDetails();
+          //   this.toastr.success('Updated Course, Teacher', 'Success', { closeButton: true });
+          // }, error => {
+          //   console.log(error);
+          //   this.toastr.error('Error while updating Course, Teacher', 'Error', { closeButton: true });
+          // });
         } else {
           const courseTeacher = {
             teacher: {
