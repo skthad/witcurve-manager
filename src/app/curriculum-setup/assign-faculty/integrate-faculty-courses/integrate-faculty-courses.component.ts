@@ -41,6 +41,7 @@ export class IntegrateFacultyCoursesComponent implements OnInit, OnChanges, OnDe
   ngOnChanges(changes): void {
     if (changes.standardCourseTeachersObj && changes.standardCourseTeachersObj.currentValue) {
       this.selectedCourse = null;
+      // this.courseChanged();
     }
   }
 
@@ -103,6 +104,10 @@ export class IntegrateFacultyCoursesComponent implements OnInit, OnChanges, OnDe
       this.teachers.splice(-1,1);
       this.toastr.error(err, 'Error', { closeButton: true });
     });
+  }
+
+  removeNewCourseTeacher(teacher) {
+    this.teachers.splice(-1, 1);
   }
 
   courseChanged() {

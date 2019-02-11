@@ -58,16 +58,19 @@
                 </mat-select>
               </mat-form-field>
             </td>
-            <td>
+            <td></td>
+            <td [colSpan]="2">
               &nbsp;
               <i class="fa fa-save pointer" (click)="saveNewCourseTeacher(teacher)"></i>
+              <i class="fa fa-times pointer margin-left-10" (click)="removeNewCourseTeacher(teacher)"></i>
             </td>
-            <td></td>
           </ng-container>
         </tr>
         <tr>
           <td [colSpan]="6">
-            <button class="pointer" mat-raised-button (click)="addNewCourseTeacher()">Add Faculty</button>
+            <button class="pointer" mat-raised-button (click)="addNewCourseTeacher()">
+              <i class="fa fa-plus"></i>Add Faculty
+            </button>
           </td>
         </tr>
       </ng-container>
