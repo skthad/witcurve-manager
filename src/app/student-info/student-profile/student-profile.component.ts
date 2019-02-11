@@ -28,11 +28,9 @@ export class StudentProfileComponent implements OnInit {
   outbox = {
     MEETING_REQUEST: {},
     PERSONAL: {},
-    SUBJECT_NOTE: {},
   };
   inboxType = 'MEETING_REQUEST';
   outboxType = 'MEETING_REQUEST';
-  filterLeave =  {approved: null};
 
   constructor(private studentService: StudentService, private route: ActivatedRoute) {
     this.route.params.subscribe(params => {
@@ -56,13 +54,11 @@ export class StudentProfileComponent implements OnInit {
       this.studentService.getActivityLog(this.userId, 'inbox', 'PERSONAL'),
       this.studentService.getActivityLog(this.userId, 'out', 'MEETING_REQUEST'),
       this.studentService.getActivityLog(this.userId, 'out', 'PERSONAL'),
-      this.studentService.getActivityLog(this.userId, 'out', 'SUBJECT_NOTE'),
-    ).subscribe(([r1, r2, r3, r4, r5]) => {
+    ).subscribe(([r1, r2, r3, r4]) => {
       this.inbox.MEETING_REQUEST = r1;
       this.inbox.PERSONAL = r2;
       this.outbox.MEETING_REQUEST = r3;
       this.outbox.PERSONAL = r4;
-      this.outbox.SUBJECT_NOTE = r5;
     });
   }
 
