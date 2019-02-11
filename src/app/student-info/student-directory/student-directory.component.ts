@@ -123,7 +123,6 @@ export class StudentDirectoryComponent implements OnInit {
   }
 
   openAssignDialog(row) {
-    console.log(row);
     const dialogRef = this.dialog.open(AssignStandardToStudentDialogComponent, {
       width: '60vw',
       data: row

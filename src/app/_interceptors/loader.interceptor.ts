@@ -35,6 +35,7 @@ export class HTTPListener implements HttpInterceptor {
     req: HttpRequest<any>,
     next: HttpHandler
   ): Observable<HttpEvent<any>> {
+    this.status.setHttpStatus(true);
     return next.handle(req).pipe(
       map(event => {
         return event;

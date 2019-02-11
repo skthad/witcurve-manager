@@ -23,6 +23,8 @@ import {ExamService} from './_service/exam.service';
 import {WitcurveSettingsModule} from './settings/settings.module';
 import {HTTPListener, HTTPStatus} from './_interceptors/loader.interceptor';
 
+const LoaderServices = [HTTPListener, HTTPStatus];
+
 @NgModule({
   declarations: [
     AppComponent,
@@ -48,11 +50,10 @@ import {HTTPListener, HTTPStatus} from './_interceptors/loader.interceptor';
     GlobalService,
     ExamService,
     SubjectService,
-    HTTPListener,
-    HTTPStatus,
+    ...LoaderServices,
+    { provide: HTTP_INTERCEPTORS, useClass: HTTPListener, multi: true },
     { provide: HTTP_INTERCEPTORS, useClass: JwtInterceptor, multi: true },
     { provide: HTTP_INTERCEPTORS, useClass: ErrorInterceptor, multi: true },
-    { provide: HTTP_INTERCEPTORS, useClass: HTTPListener, multi: true },
   ],
   bootstrap: [AppComponent]
 })
