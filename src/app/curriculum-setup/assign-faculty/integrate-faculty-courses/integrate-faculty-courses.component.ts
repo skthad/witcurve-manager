@@ -97,7 +97,6 @@ export class IntegrateFacultyCoursesComponent implements OnInit, OnChanges, OnDe
       }
     };
     this.standardService.addCourseTeacher(newCourseObj).subscribe((data) => {
-      console.log(data);
       this.toastr.success('Assigned Faculty and Course', 'Success', { closeButton: true });
       this.courseTeacherAddedorDeletedEmitter.emit();
     }, (err) => {
@@ -128,7 +127,6 @@ export class IntegrateFacultyCoursesComponent implements OnInit, OnChanges, OnDe
         }
       }
     }
-    console.log(this.teachersWithMasterSubject[this.masterSubject]);
   }
 
   getAllTeachersBasedOnMasterSubject() {
