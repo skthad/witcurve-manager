@@ -11,6 +11,7 @@ import {forkJoin} from 'rxjs';
 })
 export class StudentProfileComponent implements OnInit {
   studentId;
+  userId;
   studentInfo;
   fullAttendance;
   leaveRequests;
@@ -51,11 +52,11 @@ export class StudentProfileComponent implements OnInit {
 
   setUpActivityLogs() {
     forkJoin(
-      this.studentService.getActivityLog(this.studentId, 'inbox', 'MEETING_REQUEST'),
-      this.studentService.getActivityLog(this.studentId, 'inbox', 'PERSONAL'),
-      this.studentService.getActivityLog(this.studentId, 'out', 'MEETING_REQUEST'),
-      this.studentService.getActivityLog(this.studentId, 'out', 'PERSONAL'),
-      this.studentService.getActivityLog(this.studentId, 'out', 'SUBJECT_NOTE'),
+      this.studentService.getActivityLog(this.userId, 'inbox', 'MEETING_REQUEST'),
+      this.studentService.getActivityLog(this.userId, 'inbox', 'PERSONAL'),
+      this.studentService.getActivityLog(this.userId, 'out', 'MEETING_REQUEST'),
+      this.studentService.getActivityLog(this.userId, 'out', 'PERSONAL'),
+      this.studentService.getActivityLog(this.userId, 'out', 'SUBJECT_NOTE'),
     ).subscribe(([r1, r2, r3, r4, r5]) => {
       this.inbox.MEETING_REQUEST = r1;
       this.inbox.PERSONAL = r2;
@@ -81,6 +82,7 @@ export class StudentProfileComponent implements OnInit {
   setStudentDetails() {
     this.studentService.getStudentInfoById(this.studentId).subscribe((si) => {
       this.studentInfo = si;
+      this.userId = si.userId;
     });
 
     this.studentService.getStudentAttendanceForfullYearById(this.studentId).subscribe((attendanceData) => {

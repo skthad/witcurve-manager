@@ -50,7 +50,7 @@ export class StaffService {
     return this.http.put<any>(`${environment.apiUrl}/api/staff`, staff);
   }
 
-  getActivityLog(id, io, type) {
+  getActivityLogUserId(id, io, type) {
     if (io === 'inbox') {
       return this.http.get<any>(`${environment.apiUrl}/api/message-thread/user/${id}/inbox?type=${type}`);
     } else {
