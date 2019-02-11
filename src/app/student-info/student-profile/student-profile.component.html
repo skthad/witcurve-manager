@@ -104,11 +104,22 @@
                         {{'From: ' + m.messageDTOs[0].fromUserName}}
                       </mat-panel-title>
                       <mat-panel-description>
-                        {{moment(m.createdDate).format('DD/MM/YYYY hh:mmA')}}
+                        <div class="inline-block"> {{m.messageDTOs[0].subject}}</div>
+                        <div class="inline-block font-12 margin-left-10 mato-4">({{ moment(m.createdDate).format('DD/MM/YYYY hh:mmA')}})</div>
                       </mat-panel-description>
                     </mat-expansion-panel-header>
                     <div class="padding-15">
-                      hi
+                      <div class="subject margin-bottom-20">
+                        <b>Subject: {{m.messageDTOs[0].subject}}</b>
+                      </div>
+                      <div class="thread-unit margin-bottom-20" *ngFor="let tu of m.messageDTOs">
+                        <div class="title">
+                          <i>From: {{tu.fromUserName}}</i>
+                        </div>
+                        <div class="message">
+                          {{tu.body}}
+                        </div>
+                      </div>
                     </div>
                   </mat-expansion-panel>
                 </mat-accordion>
@@ -120,7 +131,6 @@
                 <select class="form-control col-sm-3" [(ngModel)]="outboxType">
                   <option value="MEETING_REQUEST" selected>Meeting Request</option>
                   <option value="PERSONAL">Personal</option>
-                  <option value="SUBJECT_NOTE">Subject Note</option>
                 </select>
               </div>
 
@@ -129,14 +139,25 @@
                   <mat-expansion-panel *ngFor="let m of outbox[outboxType].content; let index;">
                     <mat-expansion-panel-header>
                       <mat-panel-title>
-                        {{'To: ' + m.messageDTOs[0].fromUserName}}
+                        {{'To: ' + m.messageDTOs[0].toUserName}}
                       </mat-panel-title>
                       <mat-panel-description>
-                        {{moment(m.createdDate).format('DD/MM/YYYY hh:mmA')}}
+                        <div class="inline-block"> {{m.messageDTOs[0].subject}}</div>
+                        <div class="inline-block font-12 margin-left-10 mato-4">({{ moment(m.createdDate).format('DD/MM/YYYY hh:mmA')}})</div>
                       </mat-panel-description>
                     </mat-expansion-panel-header>
                     <div class="padding-15">
-                      hi
+                      <div class="subject margin-bottom-20">
+                        <b>Subject: {{m.messageDTOs[0].subject}}</b>
+                      </div>
+                      <div class="thread-unit margin-bottom-20" *ngFor="let tu of m.messageDTOs">
+                        <div class="title">
+                          <i>From: {{tu.fromUserName}}</i>
+                        </div>
+                        <div class="message">
+                          {{tu.body}}
+                        </div>
+                      </div>
                     </div>
                   </mat-expansion-panel>
                 </mat-accordion>
