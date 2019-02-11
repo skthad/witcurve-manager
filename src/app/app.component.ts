@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {HTTPStatus} from './_interceptors/loader.interceptor';
 
 @Component({
@@ -6,13 +6,20 @@ import {HTTPStatus} from './_interceptors/loader.interceptor';
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss']
 })
-export class AppComponent {
+export class AppComponent implements OnInit{
   title = 'witcurve-manager';
+  display = 'none';
 
   HTTPActivity: boolean;
   constructor(private httpStatus: HTTPStatus) {
     this.httpStatus.getHttpStatus().subscribe((status: boolean) => {
-      this.HTTPActivity = status;
+      setTimeout(() => {
+        this.HTTPActivity = status;
+        this.display = this.HTTPActivity ? 'flex' : 'none';
+      });
     });
+  }
+
+  ngOnInit() {
   }
 }

@@ -72,6 +72,7 @@ export class StudentDirectoryComponent implements OnInit {
           this.studentListRaw = studList;
           for (const stud of this.studentListRaw) {
             this.studentList.push({
+              id: stud.student.id,
               name: stud.student.firstName + ' ' + stud.student.lastName,
               admissionId: stud.student.admissionId,
               dateOfBirth: this.moment(stud.student.dateOfBirth).format('DD/MM/YYYY'),
@@ -122,7 +123,6 @@ export class StudentDirectoryComponent implements OnInit {
   }
 
   openAssignDialog(row) {
-    console.log(row);
     const dialogRef = this.dialog.open(AssignStandardToStudentDialogComponent, {
       width: '60vw',
       data: row

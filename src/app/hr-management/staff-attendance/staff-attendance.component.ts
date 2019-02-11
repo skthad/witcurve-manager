@@ -51,8 +51,6 @@ export class StaffAttendanceComponent implements OnInit {
           st.isSaved = false;
         }
       }
-
-      console.log(this.staffList);
     });
   }
 
@@ -84,7 +82,6 @@ export class StaffAttendanceComponent implements OnInit {
         display: moment(this.selectedDate).subtract(i, 'days').format('Do MMM')
       });
     }
-    console.log(this.dateHeader);
   }
 
   findAttForDate(d, i) {
@@ -132,7 +129,6 @@ export class StaffAttendanceComponent implements OnInit {
       }];
 
       this.staffService.updateAttendance(attObj).subscribe(data => {
-        console.log(data);
         staff.isSaved = true;
       });
     }

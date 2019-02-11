@@ -16,7 +16,6 @@ export class SubAllocationComponent implements OnInit {
   slotCourseDetails = [];
 
   constructor(private staffService: StaffService) {
-    console.log(this.day);
     staffService.getTodaysAttendance().subscribe(data => {
       for (const key in data) {
         if (data[key][0].attendanceType === 'ABSENT') {
