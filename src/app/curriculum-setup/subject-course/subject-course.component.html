@@ -3,6 +3,9 @@
       <div class="class-dropdown-div">
         <class-dropdown (classChanged)="changeClass($event)"></class-dropdown>
       </div>
+      <p *ngIf="!grade">
+        * Select class to proceed further
+      </p>
     </div>
     <div *ngIf="grade">
       <div class="edit-section d-inline-block" >

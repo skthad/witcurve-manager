@@ -13,7 +13,8 @@ import { IntegrateFacultyCoursesComponent } from './integrate-faculty-courses/in
     templateUrl: './assign-faculty.component.html',
     styles: [
       `.assign-faculty-table {width: 100%}
-      .all-courses-div {margin-top: 20px;}`
+      .all-courses-div {margin-top: 20px;}
+      .inactive-teacher {opacity: 0.3}`
     ]
 })
 export class AssignFacultyComponent implements OnInit, OnDestroy {
