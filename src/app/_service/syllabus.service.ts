@@ -6,13 +6,17 @@ import {AuthenticationService} from './auth.service';
 @Injectable()
 export class SyllabusService {
   uc;
+  schoolInfoId;
 
   constructor(
     private http: HttpClient,
     private authService: AuthenticationService
   ) {
     this.uc = authService.getUserContext();
+    this.schoolInfoId = this.uc.currentUser.staffDTO.schoolInfo.id;
   }
 
-
+  getCoursesBySchoolInfoIdandGrade(grade) {
+    return this.http.get<any>(`${environment.apiUrl}/api/courses/school-info/${this.schoolInfoId}/grades/${grade}`);
+  }
 }
