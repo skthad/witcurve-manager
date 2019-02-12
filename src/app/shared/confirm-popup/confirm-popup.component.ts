@@ -1,36 +1,37 @@
 import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import {Subscription} from 'rxjs';
-import {ConfirmDeleteService} from './confirm-delete.service';
+import {ConfirmPopupService} from './confirm-popup.service';
 import {NgbModal} from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
-  selector: 'app-confirm-delete',
-  templateUrl: './confirm-delete.component.html',
-  styleUrls: ['confirm-delete.scss']
+  selector: 'app-confirm-popup',
+  templateUrl: './confirm-popup.component.html',
 })
-export class ConfirmDeleteComponent implements OnInit, OnDestroy {
-  @ViewChild('confirmDelete') confirmDelete;
+export class ConfirmPopupComponent implements OnInit, OnDestroy {
+  @ViewChild('confirmPopup') confirmPopup;
   deleteMessage;
-  completeDeleteMessage;
+  completeMessage;
+  popUpHeader = 'Delete';
   subscriptionList: Subscription[] = [];
 
-  constructor(private confirmDeleteService: ConfirmDeleteService,
+  constructor(private confirmPopupService: ConfirmPopupService,
               public modalService: NgbModal) {}
 
   ngOnInit() {
     this.subscriptionList.push(
-      this.confirmDeleteService.delete.subscribe((res) => {
+      this.confirmPopupService.delete.subscribe((res) => {
         this.deleteMessage = res.deleteMessage;
-        this.completeDeleteMessage = res.completeDeleteMessage;
+        this.completeMessage = res.completeMessage;
+        this.popUpHeader = res.popUpHeader;
         this.showModal(res.data);
       }),
     );
   }
 
   showModal(data) {
-      this.modalService.open(this.confirmDelete, { backdrop: 'static' }).result.then(
+      this.modalService.open(this.confirmPopup, { backdrop: 'static' }).result.then(
         (result) => {
-          this.confirmDeleteService.confirmDelete.emit(data);
+          this.confirmPopupService.confirmDelete.emit(data);
           return;
         },
         (reason) => {

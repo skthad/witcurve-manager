@@ -1,6 +1,6 @@
 import {Component, OnDestroy, OnInit} from '@angular/core';
 import {ToastrService} from 'ngx-toastr';
-import {ConfirmDeleteService} from '../../shared/confirm-delete/confirm-delete.service';
+import {ConfirmPopupService} from '../../shared/confirm-popup/confirm-popup.service';
 import {StandardService} from '../../_service/standard.service';
 import {GlobalService} from '../../_service/global.service';
 import {AuthenticationService} from '../../_service/auth.service';
@@ -22,7 +22,7 @@ export class AddClassSectionComponent implements OnInit, OnDestroy {
   editedSectionCopy;
 
   constructor(private toastr: ToastrService,
-              private confirmDeleteService: ConfirmDeleteService,
+              private confirmPopupService: ConfirmPopupService,
               private standardService: StandardService,
               private globalService: GlobalService,
               private authenticationService: AuthenticationService) {}
@@ -34,7 +34,7 @@ export class AddClassSectionComponent implements OnInit, OnDestroy {
       this.currentTerm = this.userContext.currentTerm;
       this.getGradeList();
     }));
-    this.subscriptionList.push(this.confirmDeleteService.confirmDelete.subscribe((section) => {
+    this.subscriptionList.push(this.confirmPopupService.confirmDelete.subscribe((section) => {
       this.removeSection(section);
     }));
   }
@@ -112,8 +112,8 @@ export class AddClassSectionComponent implements OnInit, OnDestroy {
   }
 
   deleteSection(section) {
-    /*** send the object that you want to get in return after confirming delete in confirmDeleteService here as data***/
-    this.confirmDeleteService.delete.emit({data: section, deleteMessage: 'section'});
+    /*** send the object that you want to get in return after confirming delete in confirmPopupService here as data***/
+    this.confirmPopupService.delete.emit({data: section, deleteMessage: 'section'});
   }
 
   removeSection(section) {

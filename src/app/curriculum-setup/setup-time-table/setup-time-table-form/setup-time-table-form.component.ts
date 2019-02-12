@@ -2,7 +2,7 @@ import {Component, EventEmitter, Input, OnChanges, OnDestroy, OnInit, Output} fr
 import {ToastrService} from 'ngx-toastr';
 import {StandardService} from '../../../_service/standard.service';
 import {GlobalService} from '../../../_service/global.service';
-import {ConfirmDeleteService} from '../../../shared/confirm-delete/confirm-delete.service';
+import {ConfirmPopupService} from '../../../shared/confirm-popup/confirm-popup.service';
 import {Subscription} from 'rxjs';
 
 @Component({
@@ -33,11 +33,11 @@ export class SetupTimeTableFormComponent implements OnInit, OnChanges, OnDestroy
   constructor(private toastr: ToastrService,
               private standardService: StandardService,
               private globalService: GlobalService,
-              private confirmDeleteService: ConfirmDeleteService) {
+              private confirmPopupService: ConfirmPopupService) {
   }
 
   ngOnInit() {
-    this.subscriptionList.push(this.confirmDeleteService.confirmDelete.subscribe((gsds) => {
+    this.subscriptionList.push(this.confirmPopupService.confirmDelete.subscribe((gsds) => {
       this.removePreview(gsds);
     }));
   }
@@ -268,8 +268,8 @@ export class SetupTimeTableFormComponent implements OnInit, OnChanges, OnDestroy
   }
 
   deactivatePreview() {
-    /*** send the object that you want to get in return after confirming delete in confirmDeleteService here as data***/
-    this.confirmDeleteService.delete.emit({data: this.gsds, completeDeleteMessage: 'Do you want to deactive this timetable'});
+    /*** send the object that you want to get in return after confirming delete in confirmPopupService here as data***/
+    this.confirmPopupService.delete.emit({data: this.gsds, completeMessage: 'Do you want to deactive this timetable'});
   }
 
   removePreview(gsds) {
