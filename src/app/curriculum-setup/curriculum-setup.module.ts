@@ -23,7 +23,6 @@ import {
   MAT_DIALOG_DATA,
 } from '@angular/material/dialog';
 import {FormsModule, ReactiveFormsModule} from '@angular/forms';
-import {IntegrateFacultyCoursesComponent} from './assign-faculty/integrate-faculty-courses/integrate-faculty-courses.component';
 import {SetupTimeTablePreviewComponent} from './setup-time-table/setup-time-table-preview/setup-time-table-preview.component';
 import {SetupTimeTableFormComponent} from './setup-time-table/setup-time-table-form/setup-time-table-form.component';
 
@@ -48,7 +47,6 @@ import {SetupTimeTableFormComponent} from './setup-time-table/setup-time-table-f
       SectionTimetableComponent,
       SubjectCourseComponent,
       SetupTimeTableComponent,
-      IntegrateFacultyCoursesComponent,
       SetupTimeTablePreviewComponent,
       SetupTimeTableFormComponent,
       CloneToOthersDialogComponent,

@@ -1,7 +1,7 @@
 import {EventEmitter, Injectable, Output} from '@angular/core';
 
 @Injectable()
-export class ConfirmDeleteService {
+export class ConfirmPopupService {
   @Output() delete = new EventEmitter();
   @Output() confirmDelete = new EventEmitter();
 
