@@ -6,7 +6,8 @@ import {StaffService} from 'src/app/_service/staff.service';
 import {forkJoin, Observable, Subscription} from 'rxjs';
 import {StandardService} from 'src/app/_service/standard.service';
 import {ToastrService} from 'ngx-toastr';
-import { IntegrateFacultyCoursesComponent } from './integrate-faculty-courses/integrate-faculty-courses.component';
+import { GlobalService } from '../../_service/global.service';
+import { ConfirmPopupService } from 'src/app/shared/confirm-popup/confirm-popup.service';
 
 @Component({
     selector: 'app-time-table',
@@ -23,17 +24,19 @@ export class AssignFacultyComponent implements OnInit, OnDestroy {
   userContext;
   schoolInfoId;
   standardId;
-  selectedTabIndex = 0;
-  /*contains ids of all the courses objects*/
-  allCourseIds = [];
-  /*contains obj of courseId: [{teacherObj, courseobj}, {}]*/
+  /*contains ids of all courses which has courseTeacherObj*/
+  allCourseIdsWhichHasCourseTeacherObj = [];
+  /*contains ids of all teachers which has courseTeacherObj*/
+  allTeacherIdsWhichHasCourseTeacherObj = [];
+
   standardCourseTeachersObj = [];
   /*contains masterSubject as key and array of teachers as value*/
   teachersWithMasterSubject = {};
-  allTeachersForStandard = [];
 
-  displayedColumns: string[] = ['masterSubject', 'courseCode', 'description', 'assignFaculty'];
+  displayedColumns: string[] = ['masterSubject', 'courseCode', 'description', 'faculty', 'actions'];
+  spanningColumns = ['masterSubject', 'courseCode', 'description'];
   dataSource: MatTableDataSource<any>;
+  spans = [];
   @ViewChild(MatPaginator) paginator: MatPaginator;
   @ViewChild(MatSort) sort: MatSort;
   subscriptionList: Subscription[] = [];
@@ -42,21 +45,27 @@ export class AssignFacultyComponent implements OnInit, OnDestroy {
               private subjectService: SubjectService,
               private standardService: StandardService,
               private staffService: StaffService,
-              private toastr: ToastrService) {}
+              private toastr: ToastrService,
+              private globalService: GlobalService,
+              private confirmPopupService: ConfirmPopupService) {}
 
   ngOnInit() {
     this.subscriptionList.push(this.authenticationService.getUserContextObservable().subscribe((data) => {
       this.userContext = data;
       this.schoolInfoId = this.userContext.currentAcademicSession.schoolInfo.id;
     }));
+    this.subscriptionList.push(this.confirmPopupService.confirmDelete.subscribe((data) => {
+      this.changeActiveStatusOrcreateNewCourseTeacher(data);
+    }));
   }
 
   setInitialValues() {
     this.dataSource = null;
     this.standardCourseTeachersObj = [];
-    this.allCourseIds = [];
-    this.allTeachersForStandard = [];
+    this.allCourseIdsWhichHasCourseTeacherObj = [];
+    this.allTeacherIdsWhichHasCourseTeacherObj = [];
     this.teachersWithMasterSubject = {};
+    this.spans = [];
   }
 
   changeClass($event) {
@@ -68,64 +77,34 @@ export class AssignFacultyComponent implements OnInit, OnDestroy {
   sectionChanged($event) {
     this.standardId = $event;
     this.setInitialValues();
+    if (this.paginator) {
+      this.paginator.pageIndex = 0;
+    }
     if (this.standardId) {
       this.dataUpdated();
     }
   }
 
   dataUpdated() {
+    this.setInitialValues();
     this.requestDataFromMultipleSources().subscribe(responseList => {
-      this.courses = responseList[1];
-      this.updateCourseTeacher(responseList[0]);
-      this.allTeachersForStandard = JSON.parse(JSON.stringify(responseList[2]));
-      this.updateTeachers(responseList[2]);
+      this.courses = responseList[0];
+      this.updateTeachers(responseList[1]);
+      const courseTeacherObj = responseList[2].sort((a, b) => {
+        return (a.course.masterSubject > b.course.masterSubject) ? 1 : ((b.course.masterSubject > a.course.masterSubject) ? -1 : 0);
+      });
+      this.standardCourseTeachersObj = this.globalService.copyObj(courseTeacherObj);
+      this.updateCourseTeacher(courseTeacherObj);
     }, (err) => {
       this.toastr.error(err, 'Error', { closeButton: true });
     });
   }
 
   requestDataFromMultipleSources(): Observable<any[]> {
-    const response1 = this.standardService.getCourseTeacherByStandardId(this.standardId);
-    const response2 = this.subjectService.getCoursesBySchoolInfoAndGrade(this.schoolInfoId, this.grade);
-    const response3 = this.staffService.getStaffListBySchoolInfoAndGrade(this.schoolInfoId, this.grade);
+    const response1 = this.subjectService.getCoursesBySchoolInfoAndGrade(this.schoolInfoId, this.grade);
+    const response2 = this.staffService.getStaffListBySchoolInfoAndGrade(this.schoolInfoId, this.grade);
+    const response3 = this.standardService.getCourseTeacherByStandardId(this.standardId);
     return forkJoin([response1, response2, response3]);
-  }
-
-  updateCourseTeacher(courseTeachersObjData) {
-    if (courseTeachersObjData) {
-      for (const courseObj of courseTeachersObjData) {
-        if (courseObj.course.id) {
-          if (!this.allCourseIds.includes(courseObj.course.id)) {
-            this.standardCourseTeachersObj.push({
-              teachers: [],
-              course: courseObj.course,
-            });
-            this.allCourseIds.push(courseObj.course.id);
-          }
-          const index = this.allCourseIds.indexOf(courseObj.course.id);
-          const teacher = courseObj.teacher;
-          teacher.courseTeacherId = courseObj.id;
-          teacher.courseTeacherActive = courseObj.active;
-          this.standardCourseTeachersObj[index].teachers.push(teacher);
-        }
-      }
-      /***if courseTeacher not present for any course then we just add courses into standardCourseTeachersObj*/
-      for (const course of this.courses) {
-        if (!this.allCourseIds.includes(course.id)) {
-          this.standardCourseTeachersObj.push({
-            course: course,
-          });
-        }
-      }
-      this.dataSource = new MatTableDataSource(this.standardCourseTeachersObj);
-      this.dataSource.paginator = this.paginator;
-      this.dataSource.sort = this.sort;
-    }
-  }
-
-  courseTeacherAddedorModified() {
-    this.setInitialValues();
-    this.dataUpdated();
   }
 
   updateTeachers(data) {
@@ -138,8 +117,155 @@ export class AssignFacultyComponent implements OnInit, OnDestroy {
     }
   }
 
-  goToAssignFacultyTab(row) {
-    this.selectedTabIndex = 1;
+  updateCourseTeacher(courseTeachersObjData) {
+    if (courseTeachersObjData) {
+      for (const courseObj of courseTeachersObjData) {
+        if (courseObj.course.id) {
+          if (!this.allCourseIdsWhichHasCourseTeacherObj.includes(courseObj.course.id)) {
+            this.allCourseIdsWhichHasCourseTeacherObj.push(courseObj.course.id);
+          }
+          if (!this.allTeacherIdsWhichHasCourseTeacherObj.includes(courseObj.teacher.id)) {
+            this.allTeacherIdsWhichHasCourseTeacherObj.push(courseObj.teacher.id);
+          }
+        }
+      }
+      /***if courseTeacher not present for any course then we just add courses into standardCourseTeachersObj***/
+      for (const course of this.courses) {
+        if (this.teachersWithMasterSubject[course.masterSubject]) {
+          for (const teacher of this.teachersWithMasterSubject[course.masterSubject]) {
+            if (!this.allTeacherIdsWhichHasCourseTeacherObj.includes(teacher.id)) {
+              // TODO push this based on master subject position
+              this.standardCourseTeachersObj.push({
+                isNew: true,
+                teacher: teacher,
+                course: course,
+              });
+            }
+          }
+        } else {
+          this.standardCourseTeachersObj.push({
+            isNew: true,
+            teacher: null,
+            course: course,
+          });
+        }
+
+      }
+      // console.log(this.standardCourseTeachersObj);
+      this.cacheSpanAll();
+      this.dataSource = new MatTableDataSource(this.standardCourseTeachersObj);
+      this.dataSource.paginator = this.paginator;
+      this.dataSource.sort = this.sort;
+    }
+  }
+
+  cacheSpanAll() {
+    this.cacheSpan('masterSubject', d => d.course.masterSubject);
+    this.cacheSpan('courseCode', d => d.course.masterSubject + d.course.courseCode);
+    this.cacheSpan('description', d => d.course.masterSubject + d.course.description);
+  }
+
+  /**
+   * Evaluated and store an evaluation of the rowspan for each row.
+   * The key determines the column it affects, and the accessor determines the
+   * value that should be checked for spanning.
+   */
+  cacheSpan(key, accessor) {
+    for (let i = 0; i < this.standardCourseTeachersObj.length;) {
+      let currentValue = accessor(this.standardCourseTeachersObj[i]);
+      let count = 1;
+
+      // Iterate through the remaining rows to see how many match
+      // the current value as retrieved through the accessor.
+      for (let j = i + 1; j < this.standardCourseTeachersObj.length; j++) {
+        if (currentValue != accessor(this.standardCourseTeachersObj[j])) {
+          break;
+        }
+
+        count++;
+      }
+
+      if (!this.spans[i]) {
+        this.spans[i] = {};
+      }
+
+      // Store the number of similar values that were found (the span)
+      // and skip i to the next unique row.
+      this.spans[i][key] = count;
+      i += count;
+    }
+  }
+
+  getRowSpan(col, index) {
+    return this.spans[index] && this.spans[index][col];
+  }
+
+  confirmChangeActiveStatusOrcreateNewCourseTeacher(e, row) {
+    e.preventDefault();
+    console.log(row);
+    let message = '';
+    let popUpHeader = '';
+    const teacherName = `${row.teacher.firstName} ${row.teacher.middleName ? row.teacher.middleName : '' }
+              ${row.teacher.lastName}`;
+    if (row.isNew) {
+      message = `Do you want to assign ${teacherName} to ${row.course.courseCode}`;
+      popUpHeader = 'Assign';
+    } else if (row.active) {
+      message = `Do you want to unassign ${teacherName} to ${row.course.courseCode}`;
+      popUpHeader = 'Unassign';
+    } else {
+      message = `Do you want to assign ${teacherName} to ${row.course.courseCode}`;
+      popUpHeader = 'Assign';
+    }
+    /*** send the object that you want to get in return after confirming delete in confirmPopupService here as data***/
+    this.confirmPopupService.delete.emit({data: row, completeMessage: message, popUpHeader: popUpHeader});
+  }
+
+  changeActiveStatusOrcreateNewCourseTeacher(data) {
+    if (data.isNew) {
+      this.saveNewCourseTeacher(data);
+    } else {
+      this.confirmActivateOrDeactiveCourseTeacher(data);
+    }
+  }
+
+  saveNewCourseTeacher(row) {
+    const newCourseObj = {
+      teacher: {
+        id: row.teacher.id,
+      }, course: {
+        id: row.course.id
+      }, standard: {
+        id: this.standardId
+      }
+    };
+    this.standardService.addCourseTeacher(newCourseObj).subscribe((data) => {
+      this.toastr.success('Assigned Faculty and Course', 'Success', { closeButton: true });
+      this.dataUpdated();
+    }, (err) => {
+      console.log(err);
+      this.toastr.error(err, 'Error', { closeButton: true });
+    });
+  }
+
+  confirmActivateOrDeactiveCourseTeacher(row) {
+    const teacherName = `${row.teacher.firstName} ${(row.teacher.middleName ? row.teacher.middleName : '' )}
+      ${row.teacher.lastName}`;
+    this.standardService.activeOrDeactiveCourseTeacher(row.id, !row.active).subscribe(() => {
+      let message = `Assigned ${teacherName} for course ${row.course.courseCode}`;
+      if (row.active) {
+        message = `Unassigned ${teacherName} for course ${row.course.courseCode}`;
+      }
+      this.dataUpdated();
+      this.toastr.success(message, 'Success', { closeButton: true });
+    }, error => {
+      console.log(error);
+      let message = `Error while Assigning ${teacherName} for course ${row.course.courseCode}`;
+      if (row.active) {
+        message = `Error while Unassigning ${teacherName} for course ${row.course.courseCode}`;
+      }
+      this.toastr.error(message, 'Error', { closeButton: true });
+    });
   }
 
   ngOnDestroy() {

@@ -2,7 +2,7 @@ import {Component, OnInit, ViewChild, Inject, OnDestroy, Input} from '@angular/c
 import {ToastrService} from 'ngx-toastr';
 import {StandardService} from '../../_service/standard.service';
 import {GlobalService} from '../../_service/global.service';
-import {ConfirmDeleteService} from '../../shared/confirm-delete/confirm-delete.service';
+import {ConfirmPopupService} from '../../shared/confirm-popup/confirm-popup.service';
 import {NgbModal} from '@ng-bootstrap/ng-bootstrap';
 import {MAT_DIALOG_DATA, MatDialog, MatDialogRef} from '@angular/material/dialog';
 import {forkJoin, Observable, Subscription} from 'rxjs';

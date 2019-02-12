@@ -1,6 +1,6 @@
 import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import { Subscription } from 'rxjs/Subscription';
-import {ConfirmDeleteService} from '../../shared/confirm-delete/confirm-delete.service';
+import {ConfirmPopupService} from '../../shared/confirm-popup/confirm-popup.service';
 import {ToastrService} from 'ngx-toastr';
 import {FormGroup, FormBuilder, FormControl, Validators} from '@angular/forms';
 import {Observable} from 'rxjs';
@@ -31,8 +31,8 @@ export class SubjectCourseComponent implements OnInit, OnDestroy {
     @ViewChild(MatPaginator) paginator: MatPaginator;
     @ViewChild(MatSort) sort: MatSort;
 
-  /*** confirmDeleteService is to show the popup for confirm delete***/
-    constructor(private confirmDeleteService: ConfirmDeleteService,
+  /*** confirmPopupService is to show the popup for confirm delete***/
+    constructor(private confirmPopupService: ConfirmPopupService,
                 private subjectService: SubjectService,
                 private authenticationService: AuthenticationService,
                 private toastr: ToastrService,
@@ -44,7 +44,7 @@ export class SubjectCourseComponent implements OnInit, OnDestroy {
         this.schoolInfoId = this.userContext.currentAcademicSession.schoolInfo.id;
       }));
       this.subscriptionList.push(
-        this.confirmDeleteService.confirmDelete.subscribe((course) => {
+        this.confirmPopupService.confirmDelete.subscribe((course) => {
           this.removeCourse(course);
         }),
       );
@@ -184,8 +184,8 @@ export class SubjectCourseComponent implements OnInit, OnDestroy {
     }
 
     deleteCourse(course) {
-      /*** send the object that you want to get in return after confirming delete in confirmDeleteService here as data***/
-      this.confirmDeleteService.delete.emit({data: course, deleteMessage: 'course'});
+      /*** send the object that you want to get in return after confirming delete in confirmPopupService here as data***/
+      this.confirmPopupService.delete.emit({data: course, deleteMessage: 'course'});
     }
 
     removeCourse(course) {
