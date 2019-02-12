@@ -36,7 +36,6 @@ export class ProfileComponent implements AfterViewInit {
   outboxType = 'MEETING_REQUEST';
 
   leaveRequests;
-  filterLeave =  {approved: null};
 
   constructor(private staffService: StaffService, private route: ActivatedRoute) {
     this.route.params.subscribe(params => {
