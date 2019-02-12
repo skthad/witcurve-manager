@@ -61,13 +61,13 @@ export class SubjectCourseComponent implements OnInit, OnDestroy {
 
     getCourses() {
       this.subjectService.getCoursesBySchoolInfoAndGrade(this.schoolInfoId, this.grade).subscribe((data) => {
-        console.log(data);
         this.courses = data;
         this.dataSource = new MatTableDataSource(this.courses);
         this.dataSource.paginator = this.paginator;
         this.dataSource.sort = this.sort;
       }, (error) => {
         console.log(error);
+        this.toastr.error(error, 'Error', { closeButton: true });
       });
     }
 
@@ -92,7 +92,6 @@ export class SubjectCourseComponent implements OnInit, OnDestroy {
         .valueChanges
         .pipe(
           switchMap(value => {
-              console.log(value);
               if (value.length > 3) {
                 return this.subjectService.searchMasterSubject(value);
               }
@@ -148,7 +147,11 @@ export class SubjectCourseComponent implements OnInit, OnDestroy {
       }
       this.course = this.course || {};
       this.course = Object.assign(this.course, this.subjectCourseForm.value);
-      this.course['masterSubject'] = this.subjectCourseForm.get('masterSubject').value.name;
+      if (this.subjectCourseForm.get('masterSubject').value.name) {
+        this.course['masterSubject'] = this.subjectCourseForm.get('masterSubject').value.name;
+      } else {
+        this.course['masterSubject'] = this.subjectCourseForm.get('masterSubject').value;
+      }
 
       if (this.course['id']) {
         //update course course code should be here
@@ -157,7 +160,7 @@ export class SubjectCourseComponent implements OnInit, OnDestroy {
           this.getCourses();
         }, (error) => {
           console.log(error);
-          this.toastr.error('Error while updating Course', 'Error', { closeButton: true });
+          this.toastr.error(error, 'Error', { closeButton: true });
         });
       } else {
           this.subjectService.createCourse(this.course).subscribe((data) => {
@@ -165,7 +168,7 @@ export class SubjectCourseComponent implements OnInit, OnDestroy {
             this.getCourses();
           }, (error) => {
             console.log(error);
-            this.toastr.error('Error while adding Course', 'Error', { closeButton: true });
+            this.toastr.error(error, 'Error', { closeButton: true });
           });
       }
       this.setInitialCourse();
@@ -191,7 +194,7 @@ export class SubjectCourseComponent implements OnInit, OnDestroy {
         this.getCourses();
       }, (error) => {
         console.log(error);
-        this.toastr.error('Error while deleting Course', 'Error', { closeButton: true });
+        this.toastr.error(error, 'Error', { closeButton: true });
       });
     }
 

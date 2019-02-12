@@ -46,10 +46,14 @@
         </td>
         <td *ngIf="section.edit" class="text-center">
           <i class="fa fa-save pointer" (click)="updateSection(section)"></i>
+          &nbsp;&nbsp;
+          <i class="fa fa-times pointer" (click)="cancelEditSection(section)"></i>
           &nbsp;
         </td>
         <td *ngIf="section.add" class="text-center">
           <i class="fa fa-save pointer" (click)="saveNewSection(section)"></i>
+          &nbsp;&nbsp;
+          <i class="fa fa-times pointer" (click)="removeNewSection(section)"></i>
           &nbsp;
         </td>
       </tr>

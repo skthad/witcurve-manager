@@ -19,61 +19,68 @@
       </thead>
       <tbody>
       <ng-container *ngIf="getAllTeachersBasedOnMasterSubject()">
-        <tr *ngFor="let teacher of teachers">
-          <td>{{ courseObj.masterSubject }}</td>
-          <td>{{ courseObj.courseCode }}</td>
-          <td>{{ courseObj.description }}</td>
-          <ng-container *ngIf="!teacher.isNew">
-            <td>
-              <p>
-                {{teacher.firstName}} {{teacher.middleName ? teacher.middleName : '' }}
-                {{teacher.lastName}}
-              </p>
-            </td>
-            <td>
-              {{teacher.courseTeacherActive}}
-            </td>
-            <td>
-              <span (click)="activateOrDeactiveCourseTeacher(teacher)"
-                    *ngIf="teacher.courseTeacherActive" class="witcurve-blue pointer">
-                Deactivate
-              </span>
-              <span (click)="activateOrDeactiveCourseTeacher(teacher)"
-                    *ngIf="!teacher.courseTeacherActive" class="witcurve-blue pointer">
-                Activate
-              </span>
-              <!--&nbsp;-->
-              <!--<i *ngIf="teacher.courseTeacherActive" class="fa fa-trash pointer" (click)="deleteCourseTeacherObj(teacher)"></i>-->
-            </td>
-          </ng-container>
-          <ng-container *ngIf="teacher.isNew">
-            <td>
-              <mat-form-field>
-                <mat-select placeholder="Select Teacher" [(ngModel)]="teacher.id">
-                  <mat-option *ngFor="let tr of getAllTeachersBasedOnMasterSubject()"
-                              [value]="tr.id">
-                    {{tr.firstName}} {{tr.middleName ? tr.middleName : '' }}
-                    {{tr.lastName}}
-                  </mat-option>
-                </mat-select>
-              </mat-form-field>
-            </td>
-            <td>
-              &nbsp;
-              <i class="fa fa-save pointer" (click)="saveNewCourseTeacher(teacher)"></i>
-            </td>
-            <td></td>
-          </ng-container>
-        </tr>
+        <ng-container *ngIf="teachers && teachers.length > 0">
+          <tr *ngFor="let teacher of teachers">
+            <td>{{ courseObj?.masterSubject }}</td>
+            <td>{{ courseObj?.courseCode }}</td>
+            <td>{{ courseObj?.description }}</td>
+            <ng-container *ngIf="!teacher.isNew">
+              <td>
+                <p>
+                  {{teacher.firstName}} {{teacher.middleName ? teacher.middleName : '' }}
+                  {{teacher.lastName}}
+                </p>
+              </td>
+              <td>
+                {{teacher.courseTeacherActive}}
+              </td>
+              <td>
+                <span (click)="activateOrDeactiveCourseTeacher(teacher)"
+                      *ngIf="teacher.courseTeacherActive" class="witcurve-blue pointer">
+                  Deactivate
+                </span>
+                <span (click)="activateOrDeactiveCourseTeacher(teacher)"
+                      *ngIf="!teacher.courseTeacherActive" class="witcurve-blue pointer">
+                  Activate
+                </span>
+                <!--&nbsp;-->
+                <!--<i *ngIf="teacher.courseTeacherActive" class="fa fa-trash pointer" (click)="deleteCourseTeacherObj(teacher)"></i>-->
+              </td>
+            </ng-container>
+            <ng-container *ngIf="teacher.isNew">
+              <td>
+                <mat-form-field>
+                  <mat-select placeholder="Select Teacher" [(ngModel)]="teacher.id">
+                    <mat-option *ngFor="let tr of getAllTeachersBasedOnMasterSubject()"
+                                [value]="tr.id">
+                      {{tr.firstName}} {{tr.middleName ? tr.middleName : '' }}
+                      {{tr.lastName}}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </td>
+              <td></td>
+              <td [colSpan]="2">
+                &nbsp;
+                <i class="fa fa-save pointer" (click)="saveNewCourseTeacher(teacher)"></i>
+                <i class="fa fa-times pointer margin-left-10" (click)="removeNewCourseTeacher(teacher)"></i>
+              </td>
+            </ng-container>
+          </tr>
+        </ng-container>
         <tr>
           <td [colSpan]="6">
-            <button class="pointer" mat-raised-button (click)="addNewCourseTeacher()">Add Faculty</button>
+            <button class="pointer" mat-raised-button (click)="addNewCourseTeacher()">
+              <i class="fa fa-plus"></i>Add Faculty
+            </button>
           </td>
         </tr>
       </ng-container>
       <ng-container *ngIf="!getAllTeachersBasedOnMasterSubject()">
         <tr>
-          <td [colSpan]="6"><b>Please add staff for this Master Subject</b></td>
+          <td [colSpan]="6">
+            <b>There is no staff eligibility for this staff for grade {{grade}} and subject {{masterSubject}}</b>
+          </td>
         </tr>
       </ng-container>
       </tbody>

@@ -16,8 +16,10 @@ export class AddClassSectionComponent implements OnInit, OnDestroy {
   gradesList = {};
   activeGrade;
   userContext;
+  schoolInfoId;
   currentTerm;
   subscriptionList: Subscription[] = [];
+  editedSectionCopy;
 
   constructor(private toastr: ToastrService,
               private confirmDeleteService: ConfirmDeleteService,
@@ -28,6 +30,7 @@ export class AddClassSectionComponent implements OnInit, OnDestroy {
   ngOnInit() {
     this.subscriptionList.push(this.authenticationService.getUserContextObservable().subscribe((data) => {
       this.userContext = data;
+      this.schoolInfoId = this.userContext.currentAcademicSession.schoolInfo.id;
       this.currentTerm = this.userContext.currentTerm;
       this.getGradeList();
     }));
@@ -79,8 +82,8 @@ export class AddClassSectionComponent implements OnInit, OnDestroy {
   }
 
   setActiveGrade(selectedClass) {
-    // @TODO change this only after getting backend response(for edit or delete section) or add a loader in page
     this.activeGrade = JSON.parse(JSON.stringify(selectedClass));
+    this.editedSectionCopy = null;
   }
 
   editSection(section) {
@@ -88,6 +91,7 @@ export class AddClassSectionComponent implements OnInit, OnDestroy {
       se.edit = false;
     }
     section.edit = true;
+    this.editedSectionCopy = section.section;
   }
 
   updateSection(section) {
@@ -100,7 +104,7 @@ export class AddClassSectionComponent implements OnInit, OnDestroy {
       }, error => {
         console.log(error);
         section.edit = false;
-        this.toastr.error('Error while updating Section name', 'Error', { closeButton: true });
+        this.toastr.error(error, 'Error', { closeButton: true });
       });
     } else {
       this.toastr.error('Provide Section name', 'Error', { closeButton: true });
@@ -121,7 +125,7 @@ export class AddClassSectionComponent implements OnInit, OnDestroy {
         this.activeGrade.grade, 'Success', { closeButton: true });
     }, error => {
       console.log(error);
-      this.toastr.error('Error while Deleting Section ' + section.name, 'Error', { closeButton: true });
+      this.toastr.error(error, 'Error', { closeButton: true });
     });
   }
 
@@ -133,13 +137,16 @@ export class AddClassSectionComponent implements OnInit, OnDestroy {
       section: null,
       add: true,
       grade: grade,
-      school: this.gradesList[grade].school,
+      schoolInfo: {
+        id: this.schoolInfoId
+      },
     };
     this.activeGrade.sections.push(newSection);
   }
 
   saveNewSection(section) {
     if (section.section) {
+      this.editedSectionCopy = null;
       this.standardService.addNewStandard(section).subscribe((data) => {
         // this.gradesList[grade].sections[sectionIndex] = data;
         // section.edit = false;
@@ -147,7 +154,7 @@ export class AddClassSectionComponent implements OnInit, OnDestroy {
         this.toastr.success('Section ' + section.section + ' Added for class ' + this.activeGrade.grade, 'Success', {closeButton: true});
       }, error => {
         console.log(error);
-        this.toastr.error('Error while updating Section name', 'Error', { closeButton: true });
+        this.toastr.error(error, 'Error', { closeButton: true });
         if (this.activeGrade.grade === section.grade) {
           this.activeGrade.sections.pop();
         }
@@ -155,6 +162,16 @@ export class AddClassSectionComponent implements OnInit, OnDestroy {
     } else {
       this.toastr.error('Provide Section name', 'Error', { closeButton: true });
     }
+  }
+
+  removeNewSection(section) {
+    this.activeGrade.sections.splice(-1, 1);
+  }
+
+  cancelEditSection(section) {
+    section.section = this.editedSectionCopy;
+    section.edit = false;
+    this.editedSectionCopy = null;
   }
 
   ngOnDestroy() {

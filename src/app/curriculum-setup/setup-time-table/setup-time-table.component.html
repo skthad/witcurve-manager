@@ -11,6 +11,12 @@
                          (sectionChanged)="sectionChanged($event)">
       </sections-dropdown>
     </div>
+    <p *ngIf="!grade">
+      * Select class to proceed further
+    </p>
+    <p *ngIf="!standardId && grade">
+      * Select section to proceed further
+    </p>
   </div>
   <div class="setup-tt-form" *ngIf="grade && standardId">
     <div *ngIf="!gsdAlreadyExist">
@@ -41,6 +47,9 @@
             >
             </sections-dropdown>
           </div>
+          <p *ngIf="!selectedCloneGrade || !selectedCloneStandardId">
+            * Select class and section from which you want to clone
+          </p>
         </div>
         <div *ngIf="selectedCloneStandardId">
           <app-setup-time-table-form

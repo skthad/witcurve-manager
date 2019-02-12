@@ -17,6 +17,7 @@ import {Subscription} from 'rxjs';
 })
 export class IntegrateFacultyCoursesComponent implements OnInit, OnChanges, OnDestroy {
   @Input() standardId;
+  @Input() grade;
   @Input() courses = [];
   @Input() teachersWithMasterSubject = {};
   @Input() standardCourseTeachersObj;
@@ -41,6 +42,7 @@ export class IntegrateFacultyCoursesComponent implements OnInit, OnChanges, OnDe
   ngOnChanges(changes): void {
     if (changes.standardCourseTeachersObj && changes.standardCourseTeachersObj.currentValue) {
       this.selectedCourse = null;
+      // this.courseChanged();
     }
   }
 
@@ -95,8 +97,7 @@ export class IntegrateFacultyCoursesComponent implements OnInit, OnChanges, OnDe
       }
     };
     this.standardService.addCourseTeacher(newCourseObj).subscribe((data) => {
-      console.log(data);
-      this.toastr.success('Added New Course', 'Success', { closeButton: true });
+      this.toastr.success('Assigned Faculty and Course', 'Success', { closeButton: true });
       this.courseTeacherAddedorDeletedEmitter.emit();
     }, (err) => {
       console.log(err);
@@ -105,19 +106,23 @@ export class IntegrateFacultyCoursesComponent implements OnInit, OnChanges, OnDe
     });
   }
 
+  removeNewCourseTeacher(teacher) {
+    this.teachers.splice(-1, 1);
+  }
+
   courseChanged() {
     this.teachers = [];
     if (this.standardCourseTeachersObj && this.selectedCourse) {
       for (const courseTeacher of this.standardCourseTeachersObj) {
         if (this.selectedCourse === courseTeacher.course.id && courseTeacher.teachers) {
           this.teachers = courseTeacher.teachers;
-          this.courseObj = courseTeacher.course;
           break;
         }
       }
       for (const course of this.courses) {
         if (this.selectedCourse === course.id) {
           this.masterSubject = course.masterSubject;
+          this.courseObj = course;
           break;
         }
       }
