@@ -3,20 +3,19 @@
     <div class="class-dropdown-div">
       <class-dropdown (classChanged)="changeClass($event)"></class-dropdown>
     </div>
-    <div class="section-dropdown-div">
-      <sections-dropdown *ngIf="grade" [selectedSection]="standardId"
-                         [selectedGrade]="grade" (sectionChanged)="sectionChanged($event)"></sections-dropdown>
-    </div>
   </div>
 
-  <div class="class-sec-dd" *ngIf="!isAdmin">
-    <mat-form-field class="field">
-      <mat-select placeholder="Select Standard" (selectionChange)="gradeChanged($event.value)">
-        <mat-option [value]="null"></mat-option>
-        <mat-option value="std.id" *ngFor="let std of staffStandards">
-          {{std.grade + '-' + std.section}}
-        </mat-option>
-      </mat-select>
-    </mat-form-field>
+  <div class="row" *ngIf="courseList.length > 0">
+    <div class="col-md-2">
+      <div class="list-group">
+        <div class="grey">Courses</div>
+        <a *ngFor="let ab of courseList" class="font-12 list-group-item list-group-item-action"
+           [ngClass]="selectedCourse && selectedCourse.id == ab.id ? 'active' : ''" (click)="selectcourse($event, ab)">{{ab.masterSubject}}</a>
+      </div>
+    </div>
+
+    <div class="col-md-10">
+
+    </div>
   </div>
 </div>
