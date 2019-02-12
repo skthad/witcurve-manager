@@ -139,8 +139,28 @@ export class StaffService {
     return this.http.put<any>(`${environment.apiUrl}/api/exam-course-details/exams/${examId}`, body);
   }
 
+  getStaffEligibilityListByStaffId(id) {
+    return this.http.get<any>(`${environment.apiUrl}/api/staff-eligibility/staff/${id}`);
+  }
+
   getStaffBySchoolInfoAndSubjectAndGrade(schoolInfoId, masterSubject, grade) {
     return this.http.get<any>(`${environment.apiUrl}/api/staff-eligibility/school-info/${schoolInfoId}?subject=${masterSubject}&grade=${grade}`);
+  }
+
+  getAllMasterCourses() {
+    return this.http.get<any>(`${environment.apiUrl}/api/master-subject?like=`);
+  }
+
+  createStaffElig(se) {
+    return this.http.post<any>(`${environment.apiUrl}/api/staff-eligibility`, se);
+  }
+
+  updateStaffElig(se) {
+    return this.http.put<any>(`${environment.apiUrl}/api/staff-eligibility`, se);
+  }
+
+  deleteStaffElig(seid) {
+    return this.http.delete<any>(`${environment.apiUrl}/api/staff-eligibility/${seid}`);
   }
 
 }

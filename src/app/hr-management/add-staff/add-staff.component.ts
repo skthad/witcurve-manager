@@ -4,6 +4,7 @@ import * as moment from 'moment';
 import {ActivatedRoute} from '@angular/router';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {ToastrService} from 'ngx-toastr';
+import {el} from '@angular/platform-browser/testing/src/browser_util';
 
 @Component({
   selector: 'app-add-staff',
@@ -16,6 +17,8 @@ export class AddStaffComponent implements OnInit {
   formType = 'add';
   employeeFormGroup: FormGroup;
   empPayrollFG: FormGroup;
+  staffEligibilityList = [];
+  masterCourses = [];
 
   constructor(private staffService: StaffService,
               private route: ActivatedRoute,
@@ -30,15 +33,21 @@ export class AddStaffComponent implements OnInit {
           this.initializeForm();
           this.initializePayroll();
         });
+
+        this.staffService.getStaffEligibilityListByStaffId(this.staffDBId).subscribe(eligList => {
+          this.staffEligibilityList = eligList;
+        });
+      } else {
+        this.initializeForm();
+        this.initializePayroll();
       }
     });
   }
 
   ngOnInit() {
-    if (this.formType !== 'edit') {
-      this.initializeForm();
-      this.initializePayroll();
-    }
+    this.staffService.getAllMasterCourses().subscribe(mc => {
+      this.masterCourses = mc;
+    });
   }
 
   initializeForm() {
@@ -122,6 +131,64 @@ export class AddStaffComponent implements OnInit {
       } else {
         this.toastr.error('Form Invalid', 'Error', { closeButton: true });
       }
+    }
+  }
+
+  addElig() {
+    this.staffEligibilityList.unshift({
+      staff : {
+        id: this.staffDBId
+      },
+      grade: '',
+      masterSubject: ''
+    });
+  }
+
+  private _filter(value: string): string[] {
+    const filterValue = value.toLowerCase();
+
+    return this.masterCourses.filter(option => option.toLowerCase().includes(filterValue));
+  }
+
+  classChanged($event, e) {
+    e.grade = $event;
+  }
+
+  subChanged($event, e) {
+    e.masterSubject = $event.source.value;
+  }
+
+  subChangedInput($event, e) {
+    e.masterSubject = $event.target.value;
+  }
+
+  updateCourse(e, i) {
+    this.staffService.updateStaffElig(e).subscribe(data => {
+      this.toastr.success('Done', 'Success', { closeButton: true });
+    }, err => {
+      this.toastr.error(err, 'Error', { closeButton: true });
+    });
+  }
+
+  addCourse(e, i) {
+    this.staffService.createStaffElig(e).subscribe(data => {
+      e.id = data.id;
+      this.toastr.success('Done', 'Success', { closeButton: true });
+    }, err => {
+      this.toastr.error(err, 'Error', { closeButton: true });
+    });
+  }
+
+  deleteCourse(e, i) {
+    if (!e.id) {
+      this.staffEligibilityList.splice(i, 1);
+    } else {
+      this.staffService.deleteStaffElig(e.id).subscribe(data => {
+        this.toastr.success('Done', 'Success', { closeButton: true });
+        this.staffEligibilityList.splice(i, 1);
+      }, err => {
+        this.toastr.error(err, 'Error', { closeButton: true });
+      });
     }
   }
 
