@@ -35,7 +35,6 @@ export class ExamComponent implements OnInit {
       selectedGrade: ['', Validators.required]
     });
   }
-  h
   goToExamCreation() {
     this.router.navigate(['/academics/exams']);
   }
@@ -58,18 +57,23 @@ export class ExamComponent implements OnInit {
 
   getExams() {
     if (this.firstFormGroup.value.startDate != null && this.firstFormGroup.value.endDate && this.firstFormGroup.value.selectedGrade) {
-      var schoolInfo = {
+      const schoolInfo = {
         startDate: moment(this.firstFormGroup.value.startDate).format('YYYY-MM-DD'),
         endDate: moment(this.firstFormGroup.value.endDate).format('YYYY-MM-DD'),
         schoolInfo: 1,
         grade: this.firstFormGroup.value.selectedGrade
-      }
+      };
       this.examService.getExamsBySchoolInfoAndGrade(schoolInfo).subscribe((data) => {
         this.examsData = data;
+        console.log(' this.examsData',  this.examsData);
         this.showcard = true;
       });
 
     }
+  }
+
+  goToExam(grade, examId) {
+    this.router.navigate(['/academics/marks'], {queryParams: {examId: examId, grade: grade}});
   }
   onChange(event): void {
     this.examsData = null;

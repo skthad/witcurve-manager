@@ -55,7 +55,7 @@
             <div>{{exam.grade}}</div>
           </div>
           <div class="exam-view">
-            <mat-card-actions align="end"> <button mat-stroked-button>View / Add Scores</button> </mat-card-actions>
+            <mat-card-actions align="end"> <button mat-stroked-button (click)="goToExam(exam.grade, exam.id)" >View / Add Scores</button> </mat-card-actions>
           </div>
           <div class="clearfix"></div>
         </mat-card-content>
