@@ -208,6 +208,32 @@
 
     <mat-step>
       <ng-template matStepLabel>Eligibility</ng-template>
+      <div class="elig-container">
+        <div class="margin-bottom-25">
+          <span class="link inline-block" (click)="addElig()"><i class="fa fa-plus"></i>&nbsp;&nbsp;Add Eligibility</span>
+        </div>
+
+        <div *ngFor="let e of staffEligibilityList; let i = index" class="elig-unit">
+          <div class="inline-block margin-right-25">
+            <class-dropdown [selectedClass]="e.grade" (classChanged)="classChanged($event, e)"></class-dropdown>
+          </div>
+
+          <div class="inline-block margin-right-25">
+            <mat-form-field>
+              <input type="text" (change)="subChangedInput($event, e)" [value]="e.masterSubject" placeholder="Select Course" matInput [matAutocomplete]="auto">
+              <mat-autocomplete #auto="matAutocomplete" >
+                <mat-option (onSelectionChange)="subChanged($event, e)" *ngFor="let option of masterCourses" [value]="option.name">
+                  {{option.name}}
+                </mat-option>
+              </mat-autocomplete>
+            </mat-form-field>
+          </div>
+
+          <span *ngIf="e.id" class="link margin-right-25" title="Update Eligibility" (click)="updateCourse(e, i)"><i class="fa fa-refresh"></i></span>
+          <span class="link margin-right-25" title="Delete Eligibility" (click)="deleteCourse(e, i)"><i class="fa fa-trash"></i></span>
+          <button mat-raised-button *ngIf="!e.id" class="link margin-right-25" title="Add Eligibility" (click)="addCourse(e, i)"><i class="fa fa-plus"></i>&nbsp; Add</button>
+        </div>
+      </div>
     </mat-step>
   </mat-horizontal-stepper>
 </div>
