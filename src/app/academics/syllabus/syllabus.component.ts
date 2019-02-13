@@ -19,7 +19,8 @@ export class SyllabusComponent implements OnInit {
   staffStandards = [];
   courseList = [];
   selectedCourse;
-  courseContent = [];
+  courseContentRaw = [];
+  modifiedCC = [];
 
   constructor(private syllabusService: SyllabusService,
               private toastr: ToastrService,
@@ -48,8 +49,34 @@ export class SyllabusComponent implements OnInit {
   selectcourse($event, course) {
     this.selectedCourse = course;
     this.syllabusService.getCourseContentByCourseId(course.id).subscribe(courseContent => {
-      this.courseContent = courseContent;
+      this.courseContentRaw = courseContent;
+      this.modifyCC();
     });
+  }
+
+  modifyCC() {
+    this.modifiedCC = [];
+    if (this.courseContentRaw.length > 0) {
+      let co = this.courseContentRaw[0].index;
+      const contentDs = [];
+      let ind = 0;
+      contentDs.push({parent: this.courseContentRaw[0], children: [], showChildren: false});
+      for (const cc of this.courseContentRaw) {
+        if (cc.index.charAt(0) === co && cc.parentContentId) {
+          contentDs[ind].children.push(cc);
+        } else if (cc.index.charAt(0) !== co) {
+          ind++;
+          contentDs.push({parent: cc, children: []});
+          co = cc.index;
+        }
+      }
+
+      this.modifiedCC = contentDs;
+    }
+  }
+
+  toggleChildren(cont) {
+    cont.showChildren = !cont.showChildren;
   }
 
 }
