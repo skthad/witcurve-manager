@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
-import {StudentService} from '../../_service/student.service';
 import {ToastrService} from 'ngx-toastr';
 import {AuthenticationService} from '../../_service/auth.service';
 import {Router} from '@angular/router';
+import {SyllabusService} from '../../_service/syllabus.service';
 
 @Component({
   selector: 'app-syllabus',
@@ -17,7 +17,12 @@ export class SyllabusComponent implements OnInit {
   roles = [];
   isAdmin;
   staffStandards = [];
-  constructor(private studentService: StudentService,
+  courseList = [];
+  selectedCourse;
+  courseContentRaw = [];
+  modifiedCC = [];
+
+  constructor(private syllabusService: SyllabusService,
               private toastr: ToastrService,
               private authService: AuthenticationService,
               private router: Router) {}
@@ -36,23 +41,42 @@ export class SyllabusComponent implements OnInit {
 
   changeClass($event) {
     this.grade = $event;
-    this.standardId = null;
+    this.syllabusService.getCoursesBySchoolInfoIdandGrade(this.grade).subscribe(courses => {
+      this.courseList = courses;
+    });
   }
 
-  gradeChanged(val) {
-    this.standardId = null;
-    this.standardId = val;
-    if (this.standardId) {
-      // this.fetchLL();
+  selectcourse($event, course) {
+    this.selectedCourse = course;
+    this.syllabusService.getCourseContentByCourseId(course.id).subscribe(courseContent => {
+      this.courseContentRaw = courseContent;
+      this.modifyCC();
+    });
+  }
+
+  modifyCC() {
+    this.modifiedCC = [];
+    if (this.courseContentRaw.length > 0) {
+      let co = this.courseContentRaw[0].index;
+      const contentDs = [];
+      let ind = 0;
+      contentDs.push({parent: this.courseContentRaw[0], children: [], showChildren: false});
+      for (const cc of this.courseContentRaw) {
+        if (cc.index.charAt(0) === co && cc.parentContentId) {
+          contentDs[ind].children.push(cc);
+        } else if (cc.index.charAt(0) !== co) {
+          ind++;
+          contentDs.push({parent: cc, children: []});
+          co = cc.index;
+        }
+      }
+
+      this.modifiedCC = contentDs;
     }
   }
 
-  sectionChanged($event) {
-    this.standardId = null;
-    this.standardId = $event;
-    if (this.standardId) {
-      // this.fetchLL();
-    }
+  toggleChildren(cont) {
+    cont.showChildren = !cont.showChildren;
   }
 
 }

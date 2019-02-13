@@ -3,20 +3,69 @@
     <div class="class-dropdown-div">
       <class-dropdown (classChanged)="changeClass($event)"></class-dropdown>
     </div>
-    <div class="section-dropdown-div">
-      <sections-dropdown *ngIf="grade" [selectedSection]="standardId"
-                         [selectedGrade]="grade" (sectionChanged)="sectionChanged($event)"></sections-dropdown>
-    </div>
   </div>
 
-  <div class="class-sec-dd" *ngIf="!isAdmin">
-    <mat-form-field class="field">
-      <mat-select placeholder="Select Standard" (selectionChange)="gradeChanged($event.value)">
-        <mat-option [value]="null"></mat-option>
-        <mat-option value="std.id" *ngFor="let std of staffStandards">
-          {{std.grade + '-' + std.section}}
-        </mat-option>
-      </mat-select>
-    </mat-form-field>
+  <div class="row" *ngIf="courseList.length > 0">
+    <div class="col-md-2">
+      <div class="list-group">
+        <div class="grey">Courses</div>
+        <a *ngFor="let course of courseList" class="font-12 list-group-item list-group-item-action"
+           [ngClass]="selectedCourse && selectedCourse.id == course.id ? 'active' : ''" (click)="selectcourse($event, course)">{{course.masterSubject + '(' + course.courseCode + ')'}}</a>
+      </div>
+    </div>
+
+    <div class="col-md-10">
+      <div *ngIf="!selectedCourse">Please Select a course to Proceed</div>
+      <div *ngIf="selectedCourse">
+        <h3>{{selectedCourse.masterSubject + '(' + selectedCourse.courseCode + ')'}}</h3>
+        <div class="content-details">
+          <div class="content-unit" *ngFor="let cont of modifiedCC">
+            <div class="title-row">
+              <mat-form-field class="title">
+                <input matInput placeholder="Title" [value]="cont.parent.contentName">
+              </mat-form-field>
+
+              <div class="flex1"></div>
+
+              <div>
+                <span class="link font-12" (click)="toggleChildren(cont)">Toggle Children</span>&nbsp;&nbsp;
+                <i class="fa fa-save font-16 link" title="save/update"></i>&nbsp;&nbsp;
+                <i class="fa fa-trash font-16 link" title="delete"></i>&nbsp;&nbsp;
+                <i class="fa fa-plus font-16 link" title="Add Children"></i>
+              </div>
+            </div>
+
+            <mat-form-field class="desc">
+              <input matInput placeholder="Description" [value]="cont.parent.desc ? cont.parent.desc : 'Add Description.'">
+            </mat-form-field>
+
+            <div *ngIf="cont.children.length > 0 && cont.showChildren">
+              <div class="children-unit" *ngFor="let ch of cont.children">
+                <div class="title-row">
+                  <mat-form-field class="title">
+                    <input matInput placeholder="Title" [value]="ch.contentName">
+                  </mat-form-field>
+
+                  <div class="flex1"></div>
+
+                  <div>
+                    <i class="fa fa-save font-16 link" title="save/update"></i>&nbsp;&nbsp;
+                    <i class="fa fa-trash font-16 link" title="delete"></i>&nbsp;&nbsp;
+                  </div>
+                </div>
+
+                <mat-form-field class="desc">
+                  <textarea matInput placeholder="Description" [value]="ch.desc ? ch.desc : 'Add Description.'"></textarea>
+                </mat-form-field>
+              </div>
+            </div>
+
+            <div class=" padding-15" *ngIf="cont.children.length === 0 && cont.showChildren">
+              No Available Children
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </div>

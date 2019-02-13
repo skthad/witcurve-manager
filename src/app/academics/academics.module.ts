@@ -18,6 +18,7 @@ import {MatButtonToggleModule} from '@angular/material/button-toggle';
 import {MatCardModule} from '@angular/material/card';
 import { ExamComponent } from './exam/exam.component';
 import { SyllabusComponent } from './syllabus/syllabus.component';
+import {SyllabusService} from '../_service/syllabus.service';
 
 
 @NgModule({
@@ -38,6 +39,7 @@ import { SyllabusComponent } from './syllabus/syllabus.component';
       MatButtonModule,
       RouterModule.forChild([ ...ACADEMICS_ROUTE ])
     ],
+    providers: [SyllabusService],
     declarations: [
       AcademicsComponent,
       SyllabusComponent,
