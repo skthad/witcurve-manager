@@ -122,9 +122,8 @@ export class AddClassSectionComponent implements OnInit, OnDestroy {
       // section.edit = false;
       this.getGradeList(true, section.grade);
       this.toastr.success('Section ' + section.section + ' Deleted for class ' +
-        this.activeGrade.grade, 'Success', { closeButton: true });
-    }, error => {
-      console.log(error);
+        section.grade, 'Success', { closeButton: true });
+    }, (error) => {
       this.toastr.error(error, 'Error', { closeButton: true });
     });
   }
@@ -151,13 +150,10 @@ export class AddClassSectionComponent implements OnInit, OnDestroy {
         // this.gradesList[grade].sections[sectionIndex] = data;
         // section.edit = false;
         this.getGradeList(true, section.grade);
-        this.toastr.success('Section ' + section.section + ' Added for class ' + this.activeGrade.grade, 'Success', {closeButton: true});
+        this.toastr.success('Section ' + section.section + ' Added for class ' + section.grade, 'Success', {closeButton: true});
       }, error => {
         console.log(error);
         this.toastr.error(error, 'Error', { closeButton: true });
-        if (this.activeGrade.grade === section.grade) {
-          this.activeGrade.sections.pop();
-        }
       });
     } else {
       this.toastr.error('Provide Section name', 'Error', { closeButton: true });
