@@ -1,8 +1,9 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { map } from 'rxjs/operators';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { map, catchError } from 'rxjs/operators';
 
 import { environment } from '../../environments/environment';
+import { throwError } from 'rxjs';
 
 @Injectable()
 export class StandardService {
@@ -24,9 +25,18 @@ export class StandardService {
 
   deleteStandard(standardId) {
     return this.http.delete<any>(`${environment.apiUrl}/api/standards/${standardId}`)
-      .pipe(map(res => {
-        return res;
-      }));
+      .pipe(catchError(this.handleError));
+  }
+
+  handleError(error: HttpErrorResponse, data) {
+    console.log('in handle');
+    if (error.error) {
+      console.log(error.error.message);
+    }
+    console.log(error);
+    console.log(data);
+    return throwError(
+      error);
   }
 
   createGSDs(gsds: any[]) {
