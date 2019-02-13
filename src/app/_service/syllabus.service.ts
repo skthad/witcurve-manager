@@ -19,4 +19,8 @@ export class SyllabusService {
   getCoursesBySchoolInfoIdandGrade(grade) {
     return this.http.get<any>(`${environment.apiUrl}/api/courses/school-info/${this.schoolInfoId}/grades/${grade}`);
   }
+
+  getCourseContentByCourseId(cid) {
+    return this.http.get<any>(`${environment.apiUrl}/api/course-content/courses/${cid}`);
+  }
 }

@@ -19,6 +19,8 @@ export class SyllabusComponent implements OnInit {
   staffStandards = [];
   courseList = [];
   selectedCourse;
+  courseContent = [];
+
   constructor(private syllabusService: SyllabusService,
               private toastr: ToastrService,
               private authService: AuthenticationService,
@@ -43,8 +45,11 @@ export class SyllabusComponent implements OnInit {
     });
   }
 
-  selectcourse($event, ab) {
-    this.selectedCourse = ab;
+  selectcourse($event, course) {
+    this.selectedCourse = course;
+    this.syllabusService.getCourseContentByCourseId(course.id).subscribe(courseContent => {
+      this.courseContent = courseContent;
+    });
   }
 
 }

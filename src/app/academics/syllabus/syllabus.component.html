@@ -9,13 +9,19 @@
     <div class="col-md-2">
       <div class="list-group">
         <div class="grey">Courses</div>
-        <a *ngFor="let ab of courseList" class="font-12 list-group-item list-group-item-action"
-           [ngClass]="selectedCourse && selectedCourse.id == ab.id ? 'active' : ''" (click)="selectcourse($event, ab)">{{ab.masterSubject}}</a>
+        <a *ngFor="let course of courseList" class="font-12 list-group-item list-group-item-action"
+           [ngClass]="selectedCourse && selectedCourse.id == course.id ? 'active' : ''" (click)="selectcourse($event, course)">{{course.masterSubject + '(' + course.courseCode + ')'}}</a>
       </div>
     </div>
 
     <div class="col-md-10">
+      <div *ngIf="!selectedCourse">Please Select a course to Proceed</div>
+      <div *ngIf="selectedCourse">
+        <h3>{{course.masterSubject + '(' + course.courseCode + ')'}}</h3>
+        <div class="content-details">
 
+        </div>
+      </div>
     </div>
   </div>
 </div>
