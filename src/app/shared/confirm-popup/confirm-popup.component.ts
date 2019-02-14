@@ -19,7 +19,7 @@ export class ConfirmPopupComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
     this.subscriptionList.push(
-      this.confirmPopupService.delete.subscribe((res) => {
+      this.confirmPopupService.showPopup.subscribe((res) => {
         this.deleteMessage = res.deleteMessage;
         this.completeMessage = res.completeMessage;
         this.popUpHeader = res.popUpHeader;

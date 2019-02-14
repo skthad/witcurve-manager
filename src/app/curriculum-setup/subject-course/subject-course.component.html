@@ -10,7 +10,7 @@
     <div *ngIf="grade">
       <div class="edit-section d-inline-block" >
         <div class="edit-section-inputs master-subject-div">
-          <p *ngIf="newMasterSubject" class="font-12 add-master-subject">Add New Master Subject</p>
+          <p *ngIf="newMasterSubject" class="font-12 add-master-subject witcurve-blue pointer" (click)="addNewMasterSubject()">Add New Master Subject</p>
           <form class="master-subject-form" [formGroup]='subjectCourseForm'>
             <mat-form-field>
               <input matInput placeholder="Master Subject"

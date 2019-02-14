@@ -113,7 +113,7 @@ export class AddClassSectionComponent implements OnInit, OnDestroy {
 
   deleteSection(section) {
     /*** send the object that you want to get in return after confirming delete in confirmPopupService here as data***/
-    this.confirmPopupService.delete.emit({data: section, deleteMessage: 'section'});
+    this.confirmPopupService.showPopup.emit({data: section, deleteMessage: 'section'});
   }
 
   removeSection(section) {

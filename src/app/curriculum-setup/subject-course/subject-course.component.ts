@@ -44,8 +44,12 @@ export class SubjectCourseComponent implements OnInit, OnDestroy {
         this.schoolInfoId = this.userContext.currentAcademicSession.schoolInfo.id;
       }));
       this.subscriptionList.push(
-        this.confirmPopupService.confirmDelete.subscribe((course) => {
-          this.removeCourse(course);
+        this.confirmPopupService.confirmDelete.subscribe((data) => {
+          if (data.popupType === 'newMasterSubject') {
+            this.confirmAddNewMasterSubject(data.masterSubject);
+          } else {
+            this.removeCourse(data.course);
+          }
         }),
       );
     }
@@ -73,6 +77,7 @@ export class SubjectCourseComponent implements OnInit, OnDestroy {
 
     setInitialCourse() {
       this.course = {
+        id: null,
         grade: this.grade,
         schoolInfoId: this.schoolInfoId,
       };
@@ -117,6 +122,22 @@ export class SubjectCourseComponent implements OnInit, OnDestroy {
         }
       }
       return true;
+    }
+
+    confirmAddNewMasterSubject(masterSubject) {
+      this.subjectService.createMasterSubject({name: masterSubject}).subscribe((data) => {
+        this.toastr.success('Master Subject Added', 'Success', { closeButton: true });
+      }, (error) => {
+        console.log(error);
+        this.toastr.error(error, 'Error', { closeButton: true });
+      });
+    }
+
+    addNewMasterSubject() {
+      const masterSubject = this.subjectCourseForm.get('masterSubject').value;
+      /*** send the object that you want to get in return after confirming delete in confirmPopupService here as data***/
+      this.confirmPopupService.showPopup.emit({data: {masterSubject: masterSubject, popupType: "newMasterSubject"},
+        completeMessage: `Do you want to add ${masterSubject} as Master Subject?`, popUpHeader: 'Add Master Subject'});
     }
 
     displayFn(subject): string | undefined {
@@ -185,7 +206,7 @@ export class SubjectCourseComponent implements OnInit, OnDestroy {
 
     deleteCourse(course) {
       /*** send the object that you want to get in return after confirming delete in confirmPopupService here as data***/
-      this.confirmPopupService.delete.emit({data: course, deleteMessage: 'course'});
+      this.confirmPopupService.showPopup.emit({data: {course: course, popupType: "deleteCourse"}, deleteMessage: 'course'});
     }
 
     removeCourse(course) {
