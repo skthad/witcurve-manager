@@ -90,6 +90,16 @@ export class SyllabusComponent implements OnInit {
     }
   }
 
+  newSubTopic(cont) {
+    cont.children.unshift({
+      contentName: '',
+      description: '',
+      parentContentId: cont.parent.id,
+      courseId: this.selectedCourse.id
+    });
+    cont.showChildren = true;
+  }
+
   newTopic() {
     this.modifiedCC.unshift({
       parent: {
@@ -102,8 +112,47 @@ export class SyllabusComponent implements OnInit {
     });
   }
 
+  getMaxContentOrderSubtopic(topic) {
+    let maxCO = 0;
+    for (const key of topic.children) {
+      maxCO = (key.contentOrder  && key.contentOrder > maxCO) ? key.contentOrder : maxCO;
+    }
+
+    return maxCO + 1;
+  }
+
+  saveSubTopic(topic, subtopic) {
+    if (!subtopic.id) {
+      const mco = this.getMaxContentOrderSubtopic(topic);
+      subtopic.contentOrder = mco;
+    }
+    this.syllabusService.createOrUpdateTopicsForCourse([subtopic], this.selectedCourse.id).subscribe(data => {
+      this.syllabusService.getCourseContentByCourseId(this.selectedCourse.id).subscribe(courseContent => {
+        this.courseContentRaw = courseContent;
+        this.modifyCC();
+      });
+    }, err => {
+      this.toastr.error(err, 'Error', { closeButton: true });
+    });
+  }
+
+  deleteSubTopic(topic, subtopic, index) {
+    if (!subtopic.id) {
+      topic.children.splice(index, 1);
+    } else {
+      this.syllabusService.deleteSubTopic(subtopic.id).subscribe(data => {
+        this.syllabusService.getCourseContentByCourseId(this.selectedCourse.id).subscribe(courseContent => {
+          this.courseContentRaw = courseContent;
+          this.modifyCC();
+        });
+      }, err => {
+        this.toastr.error(err, 'Error', { closeButton: true });
+      });
+    }
+  }
+
   getMaxCOntentOrder(): Number {
-    let maxCO = 1;
+    let maxCO = 0;
     for (const key of this.modifiedCC) {
       maxCO = (key.parent.contentOrder  && key.parent.contentOrder > maxCO) ? key.parent.contentOrder : maxCO;
     }

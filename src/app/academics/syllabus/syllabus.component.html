@@ -33,7 +33,7 @@
 
               <div>&nbsp;
                 <i (click)="saveTopic(cont.parent)" class="fa fa-save font-16 link" title="save/update"></i>&nbsp;&nbsp;&nbsp;
-                <i *ngIf="cont.parent.id" class="fa fa-plus font-16 link" title="Add Subtopic"></i>&nbsp;&nbsp;&nbsp;
+                <i (click)="newSubTopic(cont)" *ngIf="cont.parent.id" class="fa fa-plus font-16 link" title="Add Subtopic"></i>&nbsp;&nbsp;&nbsp;
                 <i *ngIf="!cont.parent.showChildren" class="fa fa-angle-down font-20 link" title="Show Subtopic" (click)="toggleChildren(cont)"></i>
                 <i *ngIf="cont.parent.showChildren" class="fa fa-angle-down font-20 link" title="Hide Subtopic" (click)="toggleChildren(cont)"></i>
               </div>
@@ -44,7 +44,7 @@
             </mat-form-field>
 
             <div *ngIf="cont.children.length > 0 && cont.showChildren">
-              <div class="children-unit" *ngFor="let ch of cont.children">
+              <div class="children-unit" *ngFor="let ch of cont.children, let i = index;">
                 <div class="title-row">
                   <div *ngIf="ch.index" class="inline-block cont-index">{{ch.index}}</div>
                   <mat-form-field class="title">
@@ -54,8 +54,8 @@
                   <div class="flex1"></div>
 
                   <div>
-                    <i class="fa fa-save font-16 link" title="save/update"></i>&nbsp;&nbsp;
-                    <i class="fa fa-trash font-16 link" title="delete"></i>&nbsp;&nbsp;
+                    <i (click)="saveSubTopic(cont, ch)" class="fa fa-save font-16 link" title="save/update"></i>&nbsp;&nbsp;
+                    <i (click)="deleteSubTopic(cont, ch, i)" class="fa fa-trash font-16 link" title="delete"></i>&nbsp;&nbsp;
                   </div>
                 </div>
 

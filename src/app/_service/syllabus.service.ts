@@ -27,4 +27,8 @@ export class SyllabusService {
   createOrUpdateTopicsForCourse(topic, cid) {
     return this.http.post<any>(`${environment.apiUrl}/api/course-content/courses/${cid}`, topic);
   }
+
+  deleteSubTopic(topicId) {
+    return this.http.delete<any>(`${environment.apiUrl}/api/course-content/${topicId}`);
+  }
 }
