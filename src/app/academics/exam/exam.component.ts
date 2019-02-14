@@ -36,7 +36,7 @@ export class ExamComponent implements OnInit {
     });
   }
   goToExamCreation() {
-    this.router.navigate(['/academics/exams']);
+    this.router.navigate(['/academics/exams'], {queryParams : {edit: false}});
   }
 
   getStandardList() {
@@ -80,4 +80,15 @@ export class ExamComponent implements OnInit {
     this.showcard = false;
   }
 
+  deleteExam(examId) {
+    this.examService.deleteExamById(examId).subscribe(
+      res => {
+        this.getExams();
+      }
+    );
+  }
+
+  editExam(grade, examId) {
+    this.router.navigate(['/academics/exams'], {queryParams : {edit: true, grade: grade, examId: examId}});
+  }
 }

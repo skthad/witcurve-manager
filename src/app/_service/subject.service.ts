@@ -12,7 +12,7 @@ export class SubjectService {
   }
 
   getCoursesBySchoolInfoAndGrade(schoolInfo, grade) {
-    return this.http.get<any>(`${environment.apiUrl}/api/course/school-info/${schoolInfo}/grade/${grade}`);
+    return this.http.get<any>(`${environment.apiUrl}/api/courses/school-info/${schoolInfo}/grades/${grade}`);
   }
 
   createCourse(course) {

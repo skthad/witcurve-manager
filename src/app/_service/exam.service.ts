@@ -14,4 +14,36 @@ export class ExamService {
     getExamCourseDetailsByGradeAndExamId(grade, examId) {
         return this.http.get<any>(`${environment.apiUrl}/api/exam-course-details/grades/${grade}/exams/${examId}`);
     }
+
+    deleteExamSlotsByGradeAndExamId(grade, examId) {
+        return this.http.delete<any>(`${environment.apiUrl}/api/general-slot-details/grades/${grade}/exams/${examId}`);
+    }
+    deleteExamById(examId) {
+        return this.http.delete<any>(`${environment.apiUrl}/api/exams/${examId}`);
+    }
+    deleteExamCourseDetailsById(id) {
+        return this.http.delete<any>(`${environment.apiUrl}/api/exam-course-details/${id}`);
+    }
+
+    getExamById(examId) {
+        return this.http.get<any>(`${environment.apiUrl}/api/exams/${examId}`);
+    }
+
+    createExamSlots(body) {
+        return this.http.post<any>(`${environment.apiUrl}/api/general-slot-details?exam=true`, body);
+    }
+
+    updateExamSlots(body) {
+        return this.http.put<any>(`${environment.apiUrl}/api/general-slot-details?exam=true`, body);
+    }
+
+    getExamSlotsByGradeAndExamId(grade, examId) {
+        return this.http.get<any>(`${environment.apiUrl}/api/general-slot-details/grades/${grade}/exams/${examId}`);
+    }
+    updateExam(body) {
+        return this.http.put<any>(`${environment.apiUrl}/api/exams`, body);
+    }
+    updateExamCourseDetails(body, examId) {
+        return this.http.put<any>(`${environment.apiUrl}/api/exam-course-details/exams/${examId}`, body);
+    }
 }
