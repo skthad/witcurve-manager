@@ -8,23 +8,18 @@ import {map, catchError} from 'rxjs/operators';
 
 @Injectable()
 export class GlobalService {
-  gradeList;
+  standardList;
   constructor(private http: HttpClient,
               private authenticationService: AuthenticationService,
               private standardService: StandardService) { }
 
   getStandardListForSchool(updated = false): Observable<any> {
-    if (!this.gradeList || updated) {
+    if (!this.standardList || updated) {
       const userContext = this.authenticationService.getUserContext();
       const schoolInfoId = userContext.currentAcademicSession.schoolInfo.id;
-      return this.http
-        .get(`${environment.apiUrl}/api/standards/school-info/${schoolInfoId}`)
-        .pipe(map((response: Response) => {
-          this.gradeList = response;
-          return response;
-        }), this.catchHttpError());
+      return this.http.get(`${environment.apiUrl}/api/standards/school-info/${schoolInfoId}`);
     } else {
-      return of(this.gradeList);
+      return of(this.standardList);
     }
   }
 
@@ -94,11 +89,4 @@ export class GlobalService {
     }
     return obj;
   }
-
-  catchHttpError = () =>
-    catchError((error: HttpErrorResponse) => {
-      const msg = `${error.status} ${error.statusText} -  ${error.url}`;
-
-      return throwError(new Error(msg));
-    });
 }

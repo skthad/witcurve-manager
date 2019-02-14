@@ -15,24 +15,19 @@ export class SubjectService {
     return this.http.get<any>(`${environment.apiUrl}/api/courses/school-info/${schoolInfo}/grades/${grade}`);
   }
 
+  createMasterSubject(masterSubject) {
+    return this.http.post<any>(`${environment.apiUrl}/api/master-subject`, masterSubject);
+  }
+
   createCourse(course) {
-    return this.http.post<any>(`${environment.apiUrl}/api/courses`, course)
-      .pipe(map(res => {
-        return res;
-      }));
+    return this.http.post<any>(`${environment.apiUrl}/api/courses`, course);
   }
 
   updateCourse(course) {
-    return this.http.put<any>(`${environment.apiUrl}/api/courses`, course)
-      .pipe(map(res => {
-        return res;
-      }));
+    return this.http.put<any>(`${environment.apiUrl}/api/courses`, course);
   }
 
   deleteCourse(courseId) {
-    return this.http.delete<any>(`${environment.apiUrl}/api/courses/${courseId}`)
-      .pipe(map(res => {
-        return res;
-      }));
+    return this.http.delete<any>(`${environment.apiUrl}/api/courses/${courseId}`);
   }
 }
