@@ -218,7 +218,7 @@ export class AssignFacultyComponent implements OnInit, OnDestroy {
       popUpHeader = 'Assign';
     }
     /*** send the object that you want to get in return after confirming delete in confirmPopupService here as data***/
-    this.confirmPopupService.delete.emit({data: row, completeMessage: message, popUpHeader: popUpHeader});
+    this.confirmPopupService.showPopup.emit({data: row, completeMessage: message, popUpHeader: popUpHeader});
   }
 
   changeActiveStatusOrcreateNewCourseTeacher(data) {

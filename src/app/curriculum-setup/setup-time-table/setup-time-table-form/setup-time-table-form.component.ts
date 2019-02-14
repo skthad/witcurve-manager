@@ -269,7 +269,7 @@ export class SetupTimeTableFormComponent implements OnInit, OnChanges, OnDestroy
 
   deactivatePreview() {
     /*** send the object that you want to get in return after confirming delete in confirmPopupService here as data***/
-    this.confirmPopupService.delete.emit({data: this.gsds, completeMessage: 'Do you want to deactive this timetable'});
+    this.confirmPopupService.showPopup.emit({data: this.gsds, completeMessage: 'Do you want to deactive this timetable'});
   }
 
   removePreview(gsds) {
