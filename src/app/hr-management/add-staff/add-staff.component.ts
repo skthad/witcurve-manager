@@ -111,6 +111,7 @@ export class AddStaffComponent implements OnInit {
     this.staffInfo = Object.assign(this.staffInfo, this.employeeFormGroup.value);
     this.staffInfo['joiningDate'] = moment(this.staffInfo['joiningDate']).format('YYYY-MM-DD');
     this.staffInfo['dateOfBirth'] = moment(this.staffInfo['dateOfBirth']).format('YYYY-MM-DD');
+    this.staffInfo['secondaryPhone'] = this.staffInfo['secondaryPhone'] === '' ? null : this.staffInfo['secondaryPhone'];
 
     if (this.staffDBId && this.employeeFormGroup.valid) {
       this.staffService.updateStaff(this.staffInfo).subscribe(data => {
