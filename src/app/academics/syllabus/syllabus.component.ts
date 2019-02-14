@@ -3,9 +3,24 @@ import {ToastrService} from 'ngx-toastr';
 import {AuthenticationService} from '../../_service/auth.service';
 import {Router} from '@angular/router';
 import {SyllabusService} from '../../_service/syllabus.service';
+import {animate, style, transition, trigger} from '@angular/animations';
 
 @Component({
   selector: 'app-syllabus',
+  animations: [
+    trigger(
+      'enterAnimation', [
+        transition(':enter', [
+          style({transform: 'translateX(100%)', opacity: 0}),
+          animate('500ms', style({transform: 'translateX(0)', opacity: 1}))
+        ]),
+        transition(':leave', [
+          style({transform: 'translateX(0)', opacity: 1}),
+          animate('500ms', style({transform: 'translateX(100%)', opacity: 0}))
+        ])
+      ]
+    )
+  ],
   templateUrl: './syllabus.component.html',
   styleUrls: ['./syllabus.component.scss']
 })

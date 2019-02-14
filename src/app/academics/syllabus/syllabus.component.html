@@ -21,6 +21,7 @@
         <div class="content-details">
           <div class="content-unit" *ngFor="let cont of modifiedCC">
             <div class="title-row">
+              <div class="inline-block cont-index">{{cont.parent.index}}</div>
               <mat-form-field class="title">
                 <input matInput placeholder="Title" [value]="cont.parent.contentName">
               </mat-form-field>
@@ -42,6 +43,7 @@
             <div *ngIf="cont.children.length > 0 && cont.showChildren">
               <div class="children-unit" *ngFor="let ch of cont.children">
                 <div class="title-row">
+                  <div class="inline-block cont-index">{{ch.index}}</div>
                   <mat-form-field class="title">
                     <input matInput placeholder="Title" [value]="ch.contentName">
                   </mat-form-field>
