@@ -17,7 +17,10 @@
     <div class="col-md-10">
       <div *ngIf="!selectedCourse">Please Select a course to Proceed</div>
       <div *ngIf="selectedCourse">
-        <h3>{{selectedCourse.masterSubject + '(' + selectedCourse.courseCode + ')'}}</h3>
+        <h3>
+          {{selectedCourse.masterSubject + '(' + selectedCourse.courseCode + ')'}}
+          <span class="link pull-right"><i class="fa fa-plus font-16"></i>&nbsp;Add Topic</span>
+        </h3>
         <div class="content-details">
           <div class="content-unit" *ngFor="let cont of modifiedCC">
             <div class="title-row">
@@ -28,11 +31,11 @@
 
               <div class="flex1"></div>
 
-              <div>
-                <span class="link font-12" (click)="toggleChildren(cont)">Toggle Children</span>&nbsp;&nbsp;
-                <i class="fa fa-save font-16 link" title="save/update"></i>&nbsp;&nbsp;
-                <i class="fa fa-trash font-16 link" title="delete"></i>&nbsp;&nbsp;
-                <i class="fa fa-plus font-16 link" title="Add Children"></i>
+              <div>&nbsp;
+                <i class="fa fa-save font-16 link" title="save/update"></i>&nbsp;&nbsp;&nbsp;
+                <i class="fa fa-plus font-16 link" title="Add Subtopic"></i>&nbsp;&nbsp;&nbsp;
+                <i *ngIf="!cont.parent.showChildren" class="fa fa-angle-down font-20 link" title="Show Subtopic" (click)="toggleChildren(cont)"></i>
+                <i *ngIf="cont.parent.showChildren" class="fa fa-angle-down font-20 link" title="Hide Subtopic" (click)="toggleChildren(cont)"></i>
               </div>
             </div>
 
