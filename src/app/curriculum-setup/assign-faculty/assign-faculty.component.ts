@@ -24,6 +24,10 @@ export class AssignFacultyComponent implements OnInit, OnDestroy {
   userContext;
   schoolInfoId;
   standardId;
+  allClassTeachers = [];
+  existingClassTeachers = [];
+  selectedClassTeacher;
+
   /*contains ids of all courses which has courseTeacherObj*/
   allCourseIdsWhichHasCourseTeacherObj = [];
   /*contains ids of all teachers which has courseTeacherObj*/
@@ -40,6 +44,8 @@ export class AssignFacultyComponent implements OnInit, OnDestroy {
   @ViewChild(MatPaginator) paginator: MatPaginator;
   @ViewChild(MatSort) sort: MatSort;
   subscriptionList: Subscription[] = [];
+
+  showAddStaffMsg = false;
 
   constructor(private authenticationService: AuthenticationService,
               private subjectService: SubjectService,
@@ -66,6 +72,9 @@ export class AssignFacultyComponent implements OnInit, OnDestroy {
     this.allTeacherIdsWhichHasCourseTeacherObj = [];
     this.teachersWithMasterSubject = {};
     this.spans = [];
+    this.selectedClassTeacher = null;
+    this.allClassTeachers = [];
+    this.existingClassTeachers = [];
   }
 
   changeClass($event) {
@@ -85,16 +94,32 @@ export class AssignFacultyComponent implements OnInit, OnDestroy {
     }
   }
 
+  changeClassTeacher($event) {
+    this.staffService.addClassTeacher(this.standardId, this.selectedClassTeacher).subscribe((data) => {
+      this.dataUpdated();
+      this.toastr.success('Class Teacher Changed', 'Success', { closeButton: true });
+    }, err => {
+      this.toastr.error(err, 'Error', { closeButton: true });
+    });
+  }
+
   dataUpdated() {
     this.setInitialValues();
     this.requestDataFromMultipleSources().subscribe(responseList => {
       this.courses = responseList[0];
+      if (responseList[1] && responseList[1].length === 0) {
+        this.showAddStaffMsg = true;
+      } else {
+        this.showAddStaffMsg = false;
+      }
       this.updateTeachers(responseList[1]);
       const courseTeacherObj = responseList[2].sort((a, b) => {
         return (a.course.masterSubject > b.course.masterSubject) ? 1 : ((b.course.masterSubject > a.course.masterSubject) ? -1 : 0);
       });
       this.standardCourseTeachersObj = this.globalService.copyObj(courseTeacherObj);
       this.updateCourseTeacher(courseTeacherObj);
+      this.selectedClassTeacher = responseList[3].classTeacherId;
+      this.updateAllClassTeachers(responseList[1], responseList[4])
     }, (err) => {
       this.toastr.error(err, 'Error', { closeButton: true });
     });
@@ -104,7 +129,45 @@ export class AssignFacultyComponent implements OnInit, OnDestroy {
     const response1 = this.subjectService.getCoursesBySchoolInfoAndGrade(this.schoolInfoId, this.grade);
     const response2 = this.staffService.getStaffListBySchoolInfoAndGrade(this.schoolInfoId, this.grade);
     const response3 = this.standardService.getCourseTeacherByStandardId(this.standardId);
-    return forkJoin([response1, response2, response3]);
+    const response4 = this.standardService.getStandardById(this.standardId);
+    const response5 = this.staffService.getClassTeachersBySchoolInfoId(this.schoolInfoId);
+    return forkJoin([response1, response2, response3, response4, response5]);
+  }
+
+  updateAllClassTeachers(staffEligibilityData, classTeachersData) {
+    this.allClassTeachers = [
+      {
+        name: 'Unassigned Teachers',
+        teachers: []
+      }, {
+        name: 'Already Assigned',
+        disabled: true,
+        teachers: []
+      }];
+    const addedTeachers = [];
+    for (const obj of staffEligibilityData) {
+      const teacher = obj.staff;
+      if (!addedTeachers.includes(teacher.id)) {
+        addedTeachers.push(teacher.id);
+        let alreadyClassTeacher = false;
+        const teacherName = `${teacher.firstName} ${teacher.middleName ? teacher.middleName : '' }
+              ${teacher.lastName}`;
+        const teacherObj = {
+          id: teacher.id,
+          name: teacherName + teacher.id,
+        };
+        for (const classTeacher of classTeachersData) {
+          if (teacher.id === classTeacher.id) {
+            this.allClassTeachers[1].teachers.push(teacherObj);
+            alreadyClassTeacher = true;
+            break;
+          }
+        }
+        if (!alreadyClassTeacher) {
+          this.allClassTeachers[0].teachers.push(teacherObj);
+        }
+      }
+    }
   }
 
   updateTeachers(data) {
@@ -149,7 +212,6 @@ export class AssignFacultyComponent implements OnInit, OnDestroy {
             course: course,
           });
         }
-
       }
       // console.log(this.standardCourseTeachersObj);
       this.cacheSpanAll();

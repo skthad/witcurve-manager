@@ -147,6 +147,14 @@ export class StaffService {
     return this.http.get<any>(`${environment.apiUrl}/api/staff-eligibility/school-info/${schoolInfoId}?subject=${masterSubject}&grade=${grade}`);
   }
 
+  getClassTeachersBySchoolInfoId(schoolInfoId) {
+    return this.http.get<any>(`${environment.apiUrl}/api/staff/school-info/${schoolInfoId}?areClassTeacher=true`);
+  }
+
+  addClassTeacher(standardId, teacherId) {
+    return this.http.put<any>(`${environment.apiUrl}/api/standards/${standardId}?classTeacherId=${teacherId}`, null);
+  }
+
   getAllMasterCourses() {
     return this.http.get<any>(`${environment.apiUrl}/api/master-subject?like=`);
   }
