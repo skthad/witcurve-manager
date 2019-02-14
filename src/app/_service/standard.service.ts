@@ -10,40 +10,19 @@ export class StandardService {
   constructor(private http: HttpClient) { }
 
   updateStandard(standard) {
-    return this.http.put<any>(`${environment.apiUrl}/api/standards`, standard)
-      .pipe(map(res => {
-        return res;
-      }));
+    return this.http.put<any>(`${environment.apiUrl}/api/standards`, standard);
   }
 
   addNewStandard(standard) {
-    return this.http.post<any>(`${environment.apiUrl}/api/standards`, standard)
-      .pipe(map(res => {
-        return res;
-      }));
+    return this.http.post<any>(`${environment.apiUrl}/api/standards`, standard);
   }
 
   deleteStandard(standardId) {
-    return this.http.delete<any>(`${environment.apiUrl}/api/standards/${standardId}`)
-      .pipe(catchError(this.handleError));
-  }
-
-  handleError(error: HttpErrorResponse, data) {
-    console.log('in handle');
-    if (error.error) {
-      console.log(error.error.message);
-    }
-    console.log(error);
-    console.log(data);
-    return throwError(
-      error);
+    return this.http.delete<any>(`${environment.apiUrl}/api/standards/${standardId}`);
   }
 
   createGSDs(gsds: any[]) {
-    return this.http.post<any>(`${environment.apiUrl}/api/general-slot-details`, gsds)
-      .pipe(map(res => {
-        return res;
-      }));
+    return this.http.post<any>(`${environment.apiUrl}/api/general-slot-details`, gsds);
   }
 
   deactiveGSDsByStandardId(standardId) {
@@ -59,15 +38,11 @@ export class StandardService {
   }
 
   createSCD(scd) {
-    return this.http.post<any>(`${environment.apiUrl}/api/slot-course-details`, scd).pipe(map(res => {
-      return res;
-    }));
+    return this.http.post<any>(`${environment.apiUrl}/api/slot-course-details`, scd);
   }
 
   updateSCD(scd) {
-    return this.http.put<any>(`${environment.apiUrl}/api/slot-course-details`, scd).pipe(map(res => {
-      return res;
-    }));
+    return this.http.put<any>(`${environment.apiUrl}/api/slot-course-details`, scd);
   }
 
   getCourseTeacherByStandardId(standardId) {
@@ -79,31 +54,19 @@ export class StandardService {
   }
 
   updateCourseTeacher(courseTeacher) {
-    return this.http.put<any>(`${environment.apiUrl}/api/course-teacher`, courseTeacher)
-      .pipe(map(res => {
-        return res;
-      }));
+    return this.http.put<any>(`${environment.apiUrl}/api/course-teacher`, courseTeacher);
   }
 
   activeOrDeactiveCourseTeacher(courseTeacherId, status) {
-    return this.http.put<any>(`${environment.apiUrl}/api/course-teacher/${courseTeacherId}?active=${status}`, null)
-      .pipe(map(res => {
-        return res;
-      }));
+    return this.http.put<any>(`${environment.apiUrl}/api/course-teacher/${courseTeacherId}?active=${status}`, null);
   }
 
   addCourseTeacher(courseTeacher) {
-    return this.http.post<any>(`${environment.apiUrl}/api/course-teacher`, courseTeacher)
-      .pipe(map(res => {
-        return res;
-      }));
+    return this.http.post<any>(`${environment.apiUrl}/api/course-teacher`, courseTeacher);
   }
 
   createCourseTeacher(courseTeacher) {
-    return this.http.post<any>(`${environment.apiUrl}/api/course-teacher`, courseTeacher)
-      .pipe(map(res => {
-        return res;
-      }));
+    return this.http.post<any>(`${environment.apiUrl}/api/course-teacher`, courseTeacher);
   }
 
   getStandardById(standardId) {
@@ -115,10 +78,7 @@ export class StandardService {
   }
 
   deleteCourseTeacher(courseTeacherId) {
-    return this.http.delete<any>(`${environment.apiUrl}/api/course-teacher/${courseTeacherId}`)
-      .pipe(map(res => {
-        return res;
-      }));
+    return this.http.delete<any>(`${environment.apiUrl}/api/course-teacher/${courseTeacherId}`);
   }
 
   getAllStandardsWithUnassignedSlots(schoolInfoId) {

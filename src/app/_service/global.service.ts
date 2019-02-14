@@ -17,12 +17,7 @@ export class GlobalService {
     if (!this.standardList || updated) {
       const userContext = this.authenticationService.getUserContext();
       const schoolInfoId = userContext.currentAcademicSession.schoolInfo.id;
-      return this.http
-        .get(`${environment.apiUrl}/api/standards/school-info/${schoolInfoId}`)
-        .pipe(map((response: Response) => {
-          this.standardList = response;
-          return response;
-        }), this.catchHttpError());
+      return this.http.get(`${environment.apiUrl}/api/standards/school-info/${schoolInfoId}`);
     } else {
       return of(this.standardList);
     }
@@ -94,11 +89,4 @@ export class GlobalService {
     }
     return obj;
   }
-
-  catchHttpError = () =>
-    catchError((error: HttpErrorResponse) => {
-      const msg = `${error.status} ${error.statusText} -  ${error.url}`;
-
-      return throwError(new Error(msg));
-    });
 }
