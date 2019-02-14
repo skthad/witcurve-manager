@@ -126,8 +126,8 @@ export class AddStaffComponent implements OnInit {
           this.staffInfo = data;
           this.staffDBId = data.id;
           this.toastr.success('New Staff Created', 'Success', { closeButton: true });
-        }, error => {
-          this.toastr.error(error, 'Error', { closeButton: true });
+        }, err => {
+          this.toastr.error(err, 'Error', { closeButton: true });
         });
       } else {
         this.toastr.error('Form Invalid', 'Error', { closeButton: true });

@@ -23,4 +23,8 @@ export class SyllabusService {
   getCourseContentByCourseId(cid) {
     return this.http.get<any>(`${environment.apiUrl}/api/course-content/courses/${cid}`);
   }
+
+  createOrUpdateTopicsForCourse(topic, cid) {
+    return this.http.post<any>(`${environment.apiUrl}/api/course-content/courses/${cid}`, topic);
+  }
 }

@@ -90,6 +90,42 @@ export class SyllabusComponent implements OnInit {
     }
   }
 
+  newTopic() {
+    this.modifiedCC.unshift({
+      parent: {
+        contentName: '',
+        description: '',
+        courseId: this.selectedCourse.id
+      },
+      children: [],
+      showChildren: false
+    });
+  }
+
+  getMaxCOntentOrder(): Number {
+    let maxCO = 1;
+    for (const key of this.modifiedCC) {
+      maxCO = (key.parent.contentOrder  && key.parent.contentOrder > maxCO) ? key.parent.contentOrder : maxCO;
+    }
+
+    return maxCO + 1;
+  }
+
+  saveTopic(topic) {
+    if (!topic.id) {
+      const mco = this.getMaxCOntentOrder();
+      topic.contentOrder = mco;
+    }
+    this.syllabusService.createOrUpdateTopicsForCourse([topic], this.selectedCourse.id).subscribe(data => {
+      this.syllabusService.getCourseContentByCourseId(this.selectedCourse.id).subscribe(courseContent => {
+        this.courseContentRaw = courseContent;
+        this.modifyCC();
+      });
+    }, err => {
+      this.toastr.error(err, 'Error', { closeButton: true });
+    });
+  }
+
   toggleChildren(cont) {
     cont.showChildren = !cont.showChildren;
   }
