@@ -22,6 +22,10 @@ h3 {
   display: flex;
   flex-direction: column;
   justify-content: space-around;
+  .cont-index {
+    margin-top: 17px;
+    margin-right: 10px;
+  }
   .title {
     width:25rem;
     margin-right: 3rem;
