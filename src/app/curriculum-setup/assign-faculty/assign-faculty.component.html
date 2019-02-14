@@ -14,7 +14,20 @@
         * Select section to proceed further
       </p>
     </div>
-  <div *ngIf="grade && standardId">
+  <div *ngIf="grade && standardId && !showAddStaffMsg">
+    <div class="class-teacher-div">
+      <mat-form-field>
+        <mat-select placeholder="Assign Class Teacher" [(value)]="selectedClassTeacher" (selectionChange)="changeClassTeacher($event)">
+          <mat-option [value]=null>-- None --</mat-option>
+          <mat-optgroup *ngFor="let teacherObj of allClassTeachers" [label]="teacherObj.name"
+                        [disabled]="teacherObj.disabled">
+            <mat-option *ngFor="let teacher of teacherObj.teachers" [value]="teacher.id">
+              {{teacher.name}}
+            </mat-option>
+          </mat-optgroup>
+        </mat-select>
+      </mat-form-field>
+    </div>
     <div class="all-courses-div table-wrapper">
       <table mat-table [dataSource]="dataSource" matSort class="assign-faculty-table">
         <ng-container matColumnDef="masterSubject">
@@ -73,5 +86,8 @@
       <mat-paginator [pageSizeOptions]="[10, 25, 50, 100]"></mat-paginator>
     </div>
   </div>
+</div>
+<div *ngIf="grade && standardId && showAddStaffMsg">
+  <h2 class="text-center margin-top-15">Please assign staff eligibilty to this standard</h2>
 </div>
 <app-confirm-popup></app-confirm-popup>

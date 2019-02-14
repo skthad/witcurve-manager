@@ -106,6 +106,10 @@ export class StandardService {
       }));
   }
 
+  getStandardById(standardId) {
+    return this.http.get<any>(`${environment.apiUrl}/api/standards/${standardId}`);
+  }
+
   getStandardListBySchoolId(schoolId = 1) {
     return this.http.get<any>(`${environment.apiUrl}/api/standards/school-info/${schoolId}`);
   }
