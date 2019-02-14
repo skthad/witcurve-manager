@@ -311,24 +311,28 @@ export class ExamsComponent implements OnInit {
         if (noUpdate) {
           stepper.next();
         } else {
-          this.examService.updateExam(apiBody).subscribe(res => {
-            if (res) {
-              this.slotList = [];
-              this.slotOneGsdId = res[0].id;
-              this.slotTwoGsdId = res.length > 1 ? res[1].id : null;
-              this.slotList.push({
-                id : this.slotOneGsdId,
-                name: 'Slot 1'
-              });
-              if (this.slotTwoGsdId) {
+          if (apiBody.length === this.initialSlotsApiBody.length) {
+            this.examService.updateExam(apiBody).subscribe(res => {
+              if (res) {
+                this.slotList = [];
+                this.slotOneGsdId = res[0].id;
+                this.slotTwoGsdId = res.length > 1 ? res[1].id : null;
                 this.slotList.push({
-                  id : this.slotTwoGsdId,
-                  name: 'Slot 2'
+                  id : this.slotOneGsdId,
+                  name: 'Slot 1'
                 });
+                if (this.slotTwoGsdId) {
+                  this.slotList.push({
+                    id : this.slotTwoGsdId,
+                    name: 'Slot 2'
+                  });
+                }
+                stepper.next();
               }
-              stepper.next();
-            }
-          });
+            });
+          } else {
+            
+          }
         }
       } else {
         this.examService.createExamSlots(apiBody).subscribe((res: any) => {
