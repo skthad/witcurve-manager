@@ -8,23 +8,18 @@ import {map, catchError} from 'rxjs/operators';
 
 @Injectable()
 export class GlobalService {
-  gradeList;
+  standardList;
   constructor(private http: HttpClient,
               private authenticationService: AuthenticationService,
               private standardService: StandardService) { }
 
   getStandardListForSchool(updated = false): Observable<any> {
-    if (!this.gradeList || updated) {
+    if (!this.standardList || updated) {
       const userContext = this.authenticationService.getUserContext();
       const schoolInfoId = userContext.currentAcademicSession.schoolInfo.id;
-      return this.http
-        .get(`${environment.apiUrl}/api/standards/school-info/${schoolInfoId}`)
-        .pipe(map((response: Response) => {
-          this.gradeList = response;
-          return response;
-        }), this.catchHttpError());
+      return this.http.get(`${environment.apiUrl}/api/standards/school-info/${schoolInfoId}`);
     } else {
-      return of(this.gradeList);
+      return of(this.standardList);
     }
   }
 
@@ -57,6 +52,20 @@ export class GlobalService {
     }
   }
 
+  /*time should be in hh:mm or hhmm, duration in mins*/
+  addAMorPMtoTime(time) {
+    if (time) {
+      if (!time.includes(':')) {
+        time = this.convertTimeValuetoTime(time);
+      }
+      const hr = parseInt(time.split(':')[0], 10);
+      const min = parseInt(time.split(':')[1], 10);
+
+      return ((hr > 12 ? '0' + (hr - 12) : hr < 10 ? '0' + hr : hr) + ':' +
+        (min < 10 ? '0' + min : min) + (hr < 12 ? 'AM' : 'PM'));
+    }
+  }
+
   /*time should be in hhmm or hh:mm*/
   getHoursAndMinsFromTimeString(time) {
     if (time) {
@@ -80,11 +89,4 @@ export class GlobalService {
     }
     return obj;
   }
-
-  catchHttpError = () =>
-    catchError((error: HttpErrorResponse) => {
-      const msg = `${error.status} ${error.statusText} -  ${error.url}`;
-
-      return throwError(new Error(msg));
-    });
 }

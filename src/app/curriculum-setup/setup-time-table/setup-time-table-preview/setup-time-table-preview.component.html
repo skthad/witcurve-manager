@@ -1,0 +1,17 @@
+<table class="prev">
+  <tr>
+    <td></td>
+    <td *ngFor="let day of daysOfWeek">{{day}}</td>
+  </tr>
+  <tr *ngFor="let t of header">
+    <td>
+      <div>{{t.time}} - {{getEndTime(t.time, t.duration)}}</div>
+      <div><span *ngIf="!t.isBreak" class="font-12">(Period {{t.period}})</span></div>
+      <div><span *ngIf="t.isBreak" class="font-12">(Break)</span></div>
+    </td>
+    <td *ngFor="let day of daysOfWeek">
+      <div class="period" *ngIf="!t.isBreak"></div>
+      <div class="break" *ngIf="t.isBreak"></div>
+    </td>
+  </tr>
+</table>

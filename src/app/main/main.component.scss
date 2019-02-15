@@ -294,7 +294,14 @@ mat-toolbar {
 }
 
 .login-widget{
-  width: 30rem;
+  padding: 15px 30px;
+  background-color: #efefef;
+  width: 450px;
   margin: auto;
+  h2 {
+    border-bottom: 1px solid #dddddd;
+    padding-bottom: 5px;
+    margin-bottom: 20px;
+  }
 }
 

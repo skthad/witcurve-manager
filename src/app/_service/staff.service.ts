@@ -1,6 +1,5 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { map } from 'rxjs/operators';
 import { environment } from '../../environments/environment';
 import {AuthenticationService} from './auth.service';
 
@@ -8,10 +7,15 @@ import * as moment from 'moment';
 
 @Injectable()
 export class StaffService {
-  constructor(private http: HttpClient, private authService: AuthenticationService) { }
+  uc;
 
-  getStaffListBySchoolId(schoolId = 1) {
-    return this.http.get<any>(`${environment.apiUrl}/api/staff/schools/${schoolId}`);
+  constructor(private http: HttpClient, private authService: AuthenticationService) {
+    this.uc = authService.getUserContext();
+  }
+
+  getStaffListBySchoolInfoId() {
+    const schoolInfoId = this.uc.currentUser.staffDTO.schoolInfo.id;
+    return this.http.get<any>(`${environment.apiUrl}/api/staff/schools/${schoolInfoId}`);
   }
 
   getStaffListBySchoolInfoAndGrade(schoolInfoId, grade) {
@@ -46,7 +50,7 @@ export class StaffService {
     return this.http.put<any>(`${environment.apiUrl}/api/staff`, staff);
   }
 
-  getActivityLog(id, io, type) {
+  getActivityLogUserId(id, io, type) {
     if (io === 'inbox') {
       return this.http.get<any>(`${environment.apiUrl}/api/message-thread/user/${id}/inbox?type=${type}`);
     } else {
@@ -59,7 +63,8 @@ export class StaffService {
   }
 
   getLeaveLettersByStaffId(id) {
-    return this.http.get<any>(`${environment.apiUrl}/api/leave-application/staff/${id}?sessionId=1`);
+    // @ts-ignore
+    return this.http.get<any>(`${environment.apiUrl}/api/leave-application?fromDate=${this.uc.currentSessionStartDate}&toDate=${this.uc.currentSessionEndDate}&staffId=${id}`);
   }
 
   getAttendanceForSchoolInfo(date) {
@@ -90,8 +95,8 @@ export class StaffService {
   getAllPendingStaffLeaveLetters() {
     const uc = this.authService.getUserContext();
     const scId = uc.currentUser.staffDTO.schoolInfo.id;
-    const toDate = moment().format('YYYY-MM-DD');
-    const fromDate = moment().subtract(365, 'days').format('YYYY-MM-DD');
+    const toDate = moment(this.uc.currentSessionEndDate).format('YYYY-MM-DD');
+    const fromDate = moment(this.uc.currentSessionStartDate).format('YYYY-MM-DD');
 
     return this.http
       .get(`${environment.apiUrl}/api/leave-application?fromDate=${fromDate}&toDate=${toDate}&schoolInfoId=${scId}&status=PENDING`);
@@ -118,8 +123,8 @@ export class StaffService {
     return this.http.post<any>(`${environment.apiUrl}/api/exams`, body);
   }
 
-  getCourseBySchoolInfoAndGrade(grade, schoolId = 1) {
-    return this.http.get<any>(`${environment.apiUrl}/api/courses/school-info/${schoolId}/grades/${grade}`);
+  getCourseBySchoolInfoAndGrade(grade, schoolInfoId = 1) {
+    return this.http.get<any>(`${environment.apiUrl}/api/courses/school-info/${schoolInfoId}/grades/${grade}`);
   }
 
   createExamSlots(body) {
@@ -132,6 +137,38 @@ export class StaffService {
 
   updateExamCourseDetails(body, examId) {
     return this.http.put<any>(`${environment.apiUrl}/api/exam-course-details/exams/${examId}`, body);
+  }
+
+  getStaffEligibilityListByStaffId(id) {
+    return this.http.get<any>(`${environment.apiUrl}/api/staff-eligibility/staff/${id}`);
+  }
+
+  getStaffBySchoolInfoAndSubjectAndGrade(schoolInfoId, masterSubject, grade) {
+    return this.http.get<any>(`${environment.apiUrl}/api/staff-eligibility/school-info/${schoolInfoId}?subject=${masterSubject}&grade=${grade}`);
+  }
+
+  getClassTeachersBySchoolInfoId(schoolInfoId) {
+    return this.http.get<any>(`${environment.apiUrl}/api/staff/school-info/${schoolInfoId}?areClassTeacher=true`);
+  }
+
+  addClassTeacher(standardId, teacherId) {
+    return this.http.put<any>(`${environment.apiUrl}/api/standards/${standardId}?classTeacherId=${teacherId}`, null);
+  }
+
+  getAllMasterCourses() {
+    return this.http.get<any>(`${environment.apiUrl}/api/master-subject?like=`);
+  }
+
+  createStaffElig(se) {
+    return this.http.post<any>(`${environment.apiUrl}/api/staff-eligibility`, se);
+  }
+
+  updateStaffElig(se) {
+    return this.http.put<any>(`${environment.apiUrl}/api/staff-eligibility`, se);
+  }
+
+  deleteStaffElig(seid) {
+    return this.http.delete<any>(`${environment.apiUrl}/api/staff-eligibility/${seid}`);
   }
 
 }

@@ -1,0 +1,27 @@
+<h1 mat-dialog-title>Select Sections</h1>
+<div mat-dialog-content>
+  <p>Do you want to save this preview to other standards?</p>
+  <div class="class-section-dropdown-divs">
+    <div class="class-dropdown-div">
+      <class-dropdown
+        (classesChanged)="cloneToGradesChanged($event)"
+        [multiple]="true"
+        [isCustomGradesList]="true"
+        [gradesList]="data.slotUnAssignedGrades"
+      ></class-dropdown>
+    </div>
+    <div class="section-dropdown-div">
+      <sections-dropdown [multipleGrades]="true"
+                         [selectedGrades]="cloneToGrades"
+                         (sectionsChanged)="cloneToSectionsChanged($event)"
+                         [isCustomSections]="true"
+                         [sectionsData]="data.slotUnAssignedStandards"
+      >
+      </sections-dropdown>
+    </div>
+  </div>
+</div>
+<div mat-dialog-actions>
+  <button mat-raised-button [mat-dialog-close]="{cloneToOthers: true, cloneToStandards: cloneToStandards}" cdkFocusInitial>Ok</button>
+  <button mat-raised-button (click)="onNoClick()">No</button>
+</div>

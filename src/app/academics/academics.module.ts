@@ -3,7 +3,6 @@ import { RouterModule } from '@angular/router';
 import {WitcurveManagerSharedModule} from '../shared';
 import {ACADEMICS_ROUTE} from './academics.route';
 import {AcademicsComponent} from './academics.component';
-import {AttendanceComponent} from './attendance/attendance.component';
 import { ExamsComponent } from './exams/exams.component';
 import {MatStepperModule} from '@angular/material/stepper';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -19,32 +18,35 @@ import {MatButtonToggleModule} from '@angular/material/button-toggle';
 import {MatCardModule} from '@angular/material/card';
 import { ExamComponent } from './exam/exam.component';
 import { MarksEntryComponent } from './exam/marks-entry/marks-entry.component';
+import { SyllabusComponent } from './syllabus/syllabus.component';
+import {SyllabusService} from '../_service/syllabus.service';
 
 
 @NgModule({
     imports: [
-        WitcurveManagerSharedModule,
-        MatStepperModule,
-        ReactiveFormsModule,
-        FormsModule,
-        MatInputModule,
-        MatDividerModule,
-        MatListModule,
-        MatCardModule,
-        MatDatepickerModule,
-        MatSlideToggleModule,
-        MatTableModule,
-        MatButtonToggleModule,
-        MatSelectModule,
-        MatButtonModule,
-        RouterModule.forChild([ ...ACADEMICS_ROUTE ])
+      WitcurveManagerSharedModule,
+      MatStepperModule,
+      ReactiveFormsModule,
+      FormsModule,
+      MatInputModule,
+      MatDividerModule,
+      MatListModule,
+      MatCardModule,
+      MatDatepickerModule,
+      MatSlideToggleModule,
+      MatTableModule,
+      MatButtonToggleModule,
+      MatSelectModule,
+      MatButtonModule,
+      RouterModule.forChild([ ...ACADEMICS_ROUTE ])
     ],
+    providers: [SyllabusService],
     declarations: [
-        AcademicsComponent,
-        AttendanceComponent,
-        ExamsComponent,
-        ExamComponent,
-        MarksEntryComponent
+        MarksEntryComponent,
+      AcademicsComponent,
+      ExamsComponent,
+      ExamComponent,
+      SyllabusComponent
     ],
     exports: [FormsModule, ReactiveFormsModule],
     schemas: [CUSTOM_ELEMENTS_SCHEMA]

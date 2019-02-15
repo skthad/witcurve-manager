@@ -1,44 +1,82 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, OnInit, ViewChild, Inject, OnDestroy, Input} from '@angular/core';
 import {ToastrService} from 'ngx-toastr';
 import {StandardService} from '../../_service/standard.service';
 import {GlobalService} from '../../_service/global.service';
+import {ConfirmPopupService} from '../../shared/confirm-popup/confirm-popup.service';
+import {NgbModal} from '@ng-bootstrap/ng-bootstrap';
+import {MAT_DIALOG_DATA, MatDialog, MatDialogRef} from '@angular/material/dialog';
+import {forkJoin, Observable, Subscription} from 'rxjs';
+import {AuthenticationService} from '../../_service/auth.service';
 
 @Component({
   selector: 'app-setup-timetable',
   templateUrl: './setup-time-table.component.html',
   styleUrls: ['./setup-time-table.component.scss']
 })
-export class SetupTimeTableComponent implements OnInit {
-  breaks = [];
-  time: any;
-  numPeriod = 1;
-  durationPeriod = 45;
-  viewPreview = false;
+export class SetupTimeTableComponent implements OnInit, OnDestroy {
+  schoolInfoId;
   header = [];
-  breakIds = [];
-  /*breakId: startAfter*/
-  selectedBreaks = {};
   grade;
   standardId;
-  gsds = [];
 
+  gsdAlreadyExist = true;
+
+  neworCloneTimeTable;
+  selectedCloneGrade;
+  selectedCloneStandardId;
+
+
+  /*same preview is required for these grades*/
+  cloneToStandards = [];
+
+  gsdData = [];
+  cloneGsdData = [];
+
+  showCloneToOthersPopup = false;
+
+  slotAssignedStandards = [];
+  slotAssignedGrades = [];
+
+  slotUnAssignedStandards = [];
+  slotUnAssignedGrades = [];
+
+  subscriptionList: Subscription[] = [];
   constructor(private toastr: ToastrService,
               private standardService: StandardService,
-              private globalService: GlobalService) {
+              private globalService: GlobalService,
+              public modalService: NgbModal,
+              public dialog: MatDialog,
+              private authenticationService: AuthenticationService) {}
+
+  ngOnInit() {
+    this.subscriptionList.push(this.authenticationService.getUserContextObservable().subscribe((data) => {
+      this.schoolInfoId = data.currentAcademicSession.schoolInfo.id;
+      this.updateSlotAssignedGradesAndStandards();
+    }));
   }
 
-  ngOnInit() {}
+  updateSlotAssignedGradesAndStandards() {
+    this.slotAssignedGrades = [];
+    this.slotAssignedStandards = [];
+    this.standardService.getAllStandardsWithAssignedSlots(this.schoolInfoId).subscribe((slotAssignedStandards) => {
+      for (const sc of slotAssignedStandards) {
+        if (!this.slotAssignedGrades.includes(sc.grade)) {
+          this.slotAssignedGrades.push(sc.grade);
+        }
+      }
+      this.slotAssignedStandards = slotAssignedStandards;
+    });
+  }
 
   setInitialValues() {
-    this.breaks = [];
-    this.time = null;
-    this.numPeriod = 1;
-    this.durationPeriod = 45;
-    this.selectedBreaks = {};
-    this.breakIds = [];
-    this.gsds = [];
-    this.viewPreview = false;
     this.header = [];
+    this.gsdData = [];
+    this.cloneGsdData = [];
+    this.gsdAlreadyExist = true;
+
+    this.neworCloneTimeTable = null;
+    this.selectedCloneGrade = null;
+    this.selectedCloneStandardId = null;
   }
 
   changeClass($event) {
@@ -47,223 +85,161 @@ export class SetupTimeTableComponent implements OnInit {
     this.standardId = null;
   }
 
+  requestDataFromMultipleSources(): Observable<any[]> {
+    const response1 = this.standardService.getActiveGSDsByStandardId(this.standardId);
+    const response2 = this.standardService.getAllStandardsWithUnassignedSlots(this.schoolInfoId);
+    return forkJoin([response1, response2]);
+  }
+
   sectionChanged($event) {
     this.standardId = $event;
     this.setInitialValues();
     if (this.standardId) {
-      this.standardService.getActiveGSDsByStandardId(this.standardId).subscribe((data) => {
-        console.log(data);
-        this.updateData(data);
-      })
-    }
-  }
-
-  updateData(data) {
-    if (data && data.length > 0) {
-      this.durationPeriod = data[0].duration;
-      this.time = this.globalService.getHoursAndMinsFromTimeString(data[0].start);
-      let numPeriod = 0;
-      const totalPeriods = [];
-      for (const scd of data) {
-        if (!scd.recess) {
-          totalPeriods.push({
-            name: 'Period ' + (numPeriod + 1),
-            value: numPeriod
-          });
-          numPeriod++;
+      this.slotUnAssignedGrades = [];
+      this.slotUnAssignedStandards = [];
+      this.requestDataFromMultipleSources().subscribe(responseList => {
+        if (responseList[0] && responseList[0].length > 0) {
+          this.gsdAlreadyExist = true;
+          this.gsdData = responseList[0];
         } else {
-          const br = {
-            startAfter: (numPeriod - 1),
-            duration: scd.duration,
-            periodDD: [],
-            id: scd.id
-          };
-          this.selectedBreaks[br.id] = br.startAfter;
-          this.breaks.push(br);
+          this.gsdAlreadyExist = false;
+          this.gsdData = [];
         }
-      }
-      this.numPeriod = numPeriod;
-      for (const bk of this.breaks) {
-          bk.periodDD = this.globalService.copyObj(totalPeriods);
-      }
-      for (const bk of this.breaks) {
-        this.changePeriodsForOtherBreaksOnBreakChange(bk);
-      }
-      this.showPreview();
-    }
-  }
-
-  addBreak() {
-    if (!this.numPeriod || this.numPeriod < 0) {
-      this.toastr.error('Set number of periods', 'Error', { closeButton: true });
-      return;
-    }
-    const periodDD = [];
-    let startAfter;
-    for (let i = 0; i < this.numPeriod - 1; i++) {
-      if (!this.checkPer(i)) {
-        periodDD.push({name: 'Period ' + (i + 1), value: i});
-        if (!startAfter && startAfter !== 0) {
-          startAfter = i;
-        }
-      } else {
-        periodDD.push({name: 'Period ' + (i + 1), value: i, isDisable: true});
-      }
-    }
-    const br = {
-      startAfter: startAfter,
-      duration: 30,
-      periodDD: periodDD,
-      id: this.getBreakId()
-    };
-    this.breaks.push(br);
-    this.breakChange(br);
-  }
-
-  breakChange(br) {
-    this.selectedBreaks[br.id] = br.startAfter;
-    this.changePeriodsForOtherBreaksOnBreakChange(br);
-  }
-
-  changePeriodsForOtherBreaksOnBreakChange(bk) {
-    for (const br of this.breaks) {
-      if (bk.id !== br.id) {
-        for (let i = 0; i < br.periodDD.length; i++) {
-          if (br.periodDD[i].value === this.selectedBreaks[bk.id]) {
-            br.periodDD[i].isDisable = true;
-          } else {
-            br.periodDD[i].isDisable = false;
+        for (const sc of responseList[1]) {
+          if (sc.id !== this.standardId) {
+            if (!this.slotUnAssignedGrades.includes(sc.grade)) {
+              this.slotUnAssignedGrades.push(sc.grade);
+            }
+            this.slotUnAssignedStandards.push(sc);
           }
         }
+        console.log(this.slotUnAssignedStandards);
+      }, (err) => {
+        this.toastr.error('Error while Fetching Timetable', 'Error', { closeButton: true });
+      });
+    }
+  }
+
+  cloneClassChanged($event) {
+    this.selectedCloneGrade = $event;
+    this.selectedCloneStandardId = null;
+  }
+
+  cloneSectionChanged($event) {
+    this.selectedCloneStandardId = $event;
+    if (this.selectedCloneStandardId) {
+      this.standardService.getActiveGSDsByStandardId(this.selectedCloneStandardId).subscribe((data) => {
+        if (data && data.length > 0) {
+          this.cloneGsdData = data;
+        } else {
+          this.cloneGsdData = [];
+        }
+      });
+    }
+  }
+
+  deactivatePreview() {
+    this.standardService.deactiveGSDsByStandardId(this.standardId).subscribe((data) => {
+      this.toastr.success('Timetable deactivated', 'Success', { closeButton: true });
+      this.setInitialValues();
+      this.updateSlotAssignedGradesAndStandards();
+      this.gsdAlreadyExist = false;
+    }, (err) => {
+      this.toastr.error( 'Error while Deactivating Timetable', 'Error', { closeButton: true });
+    })
+  }
+
+  savePreview(gsds) {
+    for (const gsd of gsds) {
+      gsd.standard = {
+        id: this.standardId
+      };
+    }
+    this.openDialog(gsds);
+  }
+
+  openDialog(gsds): void {
+    this.showCloneToOthersPopup = true;
+    this.cloneToStandards = [];
+    const dialogRef = this.dialog.open(CloneToOthersDialogComponent, {
+      width: '600px',
+      data: {
+        slotUnAssignedStandards: this.slotUnAssignedStandards,
+        slotUnAssignedGrades: this.slotUnAssignedGrades
       }
-    }
-  }
+    });
 
-  deleteBreak(br) {
-    delete this.selectedBreaks[br.id];
-    for (let i = 0; i < this.breaks.length; i++) {
-      if (this.breaks[i].id === br.id) {
-        this.breaks.splice(i, 1);
-        break;
+    dialogRef.afterClosed().subscribe(result => {
+      if (result && result.cloneToOthers) {
+        this.cloneToStandards = result.cloneToStandards;
+        this.saveGsds(gsds, true);
+      } else {
+        this.saveGsds(gsds, false);
       }
-    }
-    this.changePeriodsForOtherBreaksOnBreakChange(br);
-  }
-
-  getBreakId() {
-    if (this.breakIds.length === 0) {
-      this.breakIds.push(0);
-    } else {
-      const lastId = this.breakIds[this.breakIds.length - 1];
-      this.breakIds.push(lastId + 1);
-    }
-    return this.breakIds[this.breakIds.length - 1];
-  }
-
-  checkPer(i) {
-    for (const ind in this.breaks) {
-      if (this.breaks[ind].startAfter === i) {
-        return true;
-      }
-    }
-
-    return false;
-  }
-
-  showPreview() {
-    this.gsds = [];
-    if (!this.time) {
-      this.toastr.error('Select start time', 'Error', { closeButton: true });
-      return;
-    }
-    console.log(this.time);
-
-    this.header = [];
-
-    for (let i = 0; i < this.numPeriod; i++) {
-      this.addPeriodOrBreak(i);
-    }
-
-    // console.log(this.gsds);
-    this.viewPreview = true;
-  }
-
-  updateGsd(duration, gsdStartTime, recess) {
-    this.gsds.push({
-      start: gsdStartTime,
-      recess : recess,
-      duration: duration,
-      standard: {
-        id: this.standardId,
-      }
-      ,
-      status : 'ACTIVE',
+      this.showCloneToOthersPopup = false;
     });
   }
 
-  addPeriodOrBreak(count) {
-    if (this.header.length === 0) {
-      const h = this.time.hour;
-      const m = this.time.minute;
-      this.header.push(
-        {
-          time: ((h > 12 ? '0' + (h - 12) : h < 10 ? '0' + h : h) + ':' +  (m < 10 ? '0' + m : m) + (h < 12 ? 'AM' : 'PM')),
-          isBreak: false,
-          period: count + 1,
-        });
-      const gsdStartTime = ((h < 10 ? '0' + h : h) + (m < 10 ? '0' + m : m));
-      this.updateGsd(this.durationPeriod, gsdStartTime, false);
-    } else {
-      const lastPer = this.header[this.header.length - 1].time;
-      let hr = parseInt(lastPer.split(':')[0], 10);
-      if (lastPer.includes('PM') &&  hr !== 12) {
-        hr = hr + 12;
+  saveGsds(gsds, cloneToOthers) {
+    let newGsds = [];
+    if (cloneToOthers) {
+      for (const sc of this.cloneToStandards) {
+        for (const gsd of gsds) {
+          const newGsd = this.globalService.copyObj(gsd);
+          newGsd.standard = {
+            id: sc
+          }
+          newGsds.push(newGsd);
+        }
       }
-      const min = parseInt(lastPer.split(':')[1], 10);
-      // console.log(lastPer, hr, min);
-      let totalMin: number = min + this.durationPeriod;
-      let hrCurr: number, minCurr: number, x: number, y: number;
-      for (const br in this.breaks) {
-        if (this.breaks[br].startAfter === count - 1) {
-          x = Math.floor(totalMin / 60);
-          y = (totalMin % 60);
-          hrCurr = hr + x;
-          minCurr = y;
-          totalMin = totalMin + this.breaks[br].duration;
-          this.header.push({
-            time: ((hrCurr > 12 ? '0' + (hrCurr - 12) : hrCurr < 10 ? '0' + hrCurr : hrCurr) + ':' +
-              (minCurr < 10 ? '0' + minCurr : minCurr) + (hrCurr < 12 ? 'AM' : 'PM')),
-            isBreak: true
-          });
-          const gsdBreakStartTime = ((hrCurr < 10 ? '0' + hrCurr : hrCurr) + '' + (minCurr < 10 ? '0' + minCurr : minCurr));
-          this.updateGsd(this.breaks[br].duration, gsdBreakStartTime, true);
-          break;
+    }
+    const finalGsds = newGsds.concat(gsds);
+    this.standardService.createGSDs(finalGsds).subscribe((data) => {
+      this.gsdAlreadyExist = true;
+      this.gsdData = [];
+      for (const gsd of data) {
+        if (gsd.standard.id === this.standardId) {
+          this.gsdData.push(gsd);
         }
       }
 
-      x = Math.floor(totalMin / 60);
-      y = (totalMin % 60);
-      hrCurr = hr + x;
-      minCurr = y;
-      this.header.push({
-        time: ((hrCurr > 12 ? '0' + (hrCurr - 12) : hrCurr < 10 ? '0' + hrCurr : hrCurr) + ':' +
-          (minCurr < 10 ? '0' + minCurr : minCurr) + (hrCurr < 12 ? 'AM' : 'PM')),
-        isBreak: false,
-        period: count + 1,
-      });
-      const gsdStartTime = ((hrCurr < 10 ? '0' + hrCurr : hrCurr) + '' + (minCurr < 10 ? '0' + minCurr : minCurr));
-      this.updateGsd(this.durationPeriod, gsdStartTime, false);
-    }
-  }
-
-  savePreview() {
-    this.showPreview();
-    this.standardService.createGSDs(this.gsds).subscribe((data) => {
-      console.log(data);
       this.toastr.success('Created Setup Timetable', 'Success', { closeButton: true });
     }, error => {
       console.log(error);
-      this.toastr.error('Error while creating setup timetabe', 'Success', { closeButton: true });
+      this.gsdAlreadyExist = false;
+      this.toastr.error('Error while creating setup timetabe', 'Error', { closeButton: true });
     });
   }
+
+  ngOnDestroy() {
+    this.subscriptionList.forEach((s) => s.unsubscribe());
+    this.subscriptionList = [];
+  }
 }
+
+@Component({
+  selector: 'app-clone-to-others-dialog',
+  templateUrl: './clone-to-others-dialog.component.html',
+})
+export class CloneToOthersDialogComponent {
+  /*same preview is required for these grades*/
+  cloneToGrades = [];
+  cloneToStandards = [];
+
+  constructor(
+    public dialogRef: MatDialogRef<CloneToOthersDialogComponent>,
+    @Inject(MAT_DIALOG_DATA) public data) {}
+
+  onNoClick(): void {
+    this.dialogRef.close();
+  }
+
+  cloneToGradesChanged($event) {
+    this.cloneToGrades = $event;
+  }
+
+  cloneToSectionsChanged($event) {
+    this.cloneToStandards = $event;
+  }
+}
+

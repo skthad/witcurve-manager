@@ -15,11 +15,20 @@
     width: 30%;
   }
   .address {
-    width: 47%;
+    width: 48%;
   }
 
   .addex {
     width: 18%;
+  }
+}
+
+.col-num-4 {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  .name {
+    width: 24%;
   }
 }
 
@@ -39,4 +48,25 @@
 .inline-block {
   display: inline-block !important;
   margin-top: 15px;
+}
+
+.elig-unit {
+  padding: 10px 40px;
+  margin-bottom: 10px;
+  background-color: #efefef;
+  border: 1px solid #efefef;
+  border-radius: 5px;
+  .mat-form-field-appearance-legacy .mat-form-field-wrapper {
+    padding-bottom: 0 !important;
+  }
+  .inline-block {
+    display: inline-block !important;
+  }
+  div.inline-block {
+    width: 250px;
+  }
+
+  .margin-right-25{
+    margin-right: 25px;
+  }
 }

@@ -1,18 +1,29 @@
 import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 import {GlobalService} from '../../_service/global.service';
+import {AuthenticationService} from 'src/app/_service/auth.service';
 
 @Component({
   selector: 'class-dropdown',
   templateUrl: './class-dropdown.component.html',
 })
 export class ClassDropdownComponent implements OnInit {
-  gradesList = [];
-  selectedClass;
+  @Input() selectedClass;
+  selectedClasses = [];
+  @Input() multiple;
   @Output() classChanged = new EventEmitter();
-  constructor(private globalService: GlobalService) {}
+  @Output() classesChanged = new EventEmitter();
+
+  @Input() isCustomGradesList = false;
+  @Input() gradesList = [];
+  constructor(private globalService: GlobalService,
+              private authenticationService: AuthenticationService) {}
 
   ngOnInit() {
-    this.getGradeList();
+    if (!this.isCustomGradesList) {
+      this.authenticationService.getUserContextObservable().subscribe((data) => {
+        this.getGradeList();
+      });
+    }
   }
 
   getGradeList() {
@@ -31,6 +42,10 @@ export class ClassDropdownComponent implements OnInit {
   }
 
   classSelected() {
-    this.classChanged.emit(this.selectedClass);
+    if (this.multiple) {
+      this.classesChanged.emit(this.selectedClasses);
+    } else {
+      this.classChanged.emit(this.selectedClass);
+    }
   }
 }

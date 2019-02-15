@@ -1,6 +1,5 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { map } from 'rxjs/operators';
 import { environment } from '../../environments/environment';
 import {AuthenticationService} from './auth.service';
 
@@ -8,9 +7,114 @@ import * as moment from 'moment';
 
 @Injectable()
 export class StudentService {
-  constructor(private http: HttpClient, private authService: AuthenticationService) { }
+  uc;
 
-  getStudentListBySchoolId(schoolId = 1) {
-    return this.http.get<any>(`${environment.apiUrl}/api/student-standard/school-info/${schoolId}`);
+  constructor(private http: HttpClient, private authService: AuthenticationService) {
+    this.uc = authService.getUserContext();
+  }
+
+  getStudentInfoById(id) {
+    return this.http.get<any>(`${environment.apiUrl}/api/students/${id}`);
+  }
+
+  getStudentStandardById(id) {
+    return this.http.get<any>(`${environment.apiUrl}/api/student-standard/students/${id}`);
+  }
+
+  createStudent(studentInfo) {
+    return this.http.post<any>(`${environment.apiUrl}/api/students`, studentInfo);
+  }
+
+  updateStudent(studentInfo) {
+    return this.http.put<any>(`${environment.apiUrl}/api/students`, studentInfo);
+  }
+
+  getStudentStandardListBySchoolInfoId() {
+    const schoolInfoId = this.uc.currentUser.staffDTO.schoolInfo.id;
+    return this.http.get<any>(`${environment.apiUrl}/api/student-standard/school-info/${schoolInfoId}`);
+  }
+  
+  getUnallocatedStudentsBySchoolInfoId() {
+    const schoolInfoId = this.uc.currentUser.staffDTO.schoolInfo.id;
+    return this.http.get<any>(`${environment.apiUrl}/api/students/school-info/${schoolInfoId}`);
+  }
+
+  getStudentStandardListByStaffId(staffId) {
+    return this.http.get<any>(`${environment.apiUrl}/api/student-standard/staff/${staffId}`);
+  }
+
+  getStudentAttendanceForfullYearById(id) {
+    const toDate = moment().format('YYYY-MM-DD');
+    const fromDate = moment().subtract(396, 'days').format('YYYY-MM-DD');
+    return this.http.get<any>(`${environment.apiUrl}/api/events/attendance?fromDate=${fromDate}&toDate=${toDate}&studentId=${id}`);
+  }
+
+  getStudentCoursesById(id) {
+    return this.http.get<any>(`${environment.apiUrl}/api/course-teacher/students/${id}`);
+  }
+
+  getStudentLeaveLettersById(id) {
+    // @ts-ignore
+    return this.http.get<any>(`${environment.apiUrl}/api/leave-application?fromDate=${this.uc.currentSessionStartDate}&toDate=${this.uc.currentSessionEndDate}&studentId=${id}`);
+  }
+
+  getActivityLog(id, io, type) {
+    if (io === 'inbox') {
+      return this.http.get<any>(`${environment.apiUrl}/api/message-thread/user/${id}/inbox?type=${type}`);
+    } else {
+      return this.http.get<any>(`${environment.apiUrl}/api/message-thread/user/${id}/outbox?type=${type}`);
+    }
+  }
+
+  getAttendanceByClassId(date, stdId) {
+    const uc = this.authService.getUserContext();
+    const scId = uc.currentUser.staffDTO.schoolInfo.id;
+    const toDate = moment(date).format('YYYY-MM-DD');
+    const fromDate = moment(date).subtract(14, 'days').format('YYYY-MM-DD');
+    return this.http.get<any>(`${environment.apiUrl}/api/events/attendance?fromDate=${fromDate}&toDate=${toDate}&standardId=${stdId}`);
+  }
+
+  getTodaysAttendanceByClassId(stdId) {
+    const uc = this.authService.getUserContext();
+    const scId = uc.currentUser.staffDTO.schoolInfo.id;
+    const toDate = moment().format('YYYY-MM-DD');
+    const fromDate = moment().format('YYYY-MM-DD');
+
+    return this.http.get<any>(`${environment.apiUrl}/api/events/attendance?fromDate=${fromDate}&toDate=${toDate}&standardId=${stdId}`);
+  }
+
+  getStudentByStandardId(stdId) {
+    return this.http.get<any>(`${environment.apiUrl}/api/students/standards/${stdId}`);
+  }
+
+  takeAttendance(attData) {
+    return this.http.post<any>(`${environment.apiUrl}/api/events`, attData);
+  }
+
+  updateAttendance(attData) {
+    return this.http.put<any>(`${environment.apiUrl}/api/events`, attData);
+  }
+
+  getAllPendingStudentLeaveLettersforStandard(standardId) {
+    const uc = this.authService.getUserContext();
+    const scId = uc.currentUser.staffDTO.schoolInfo.id;
+    const toDate = moment(this.uc.currentSessionEndDate).format('YYYY-MM-DD');
+    const fromDate = moment(this.uc.currentSessionStartDate).format('YYYY-MM-DD');
+
+    // @ts-ignore
+    return this.http.get
+    (`${environment.apiUrl}/api/leave-application?fromDate=${fromDate}&toDate=${toDate}&status=PENDING&standardId=${standardId}`);
+  }
+
+  approveDeclineLeaveRequest(leaveReq) {
+    return this.http.put(`${environment.apiUrl}/api/leave-application`, leaveReq);
+  }
+
+  createStudentStandard(ss, stdId) {
+    return this.http.post(`${environment.apiUrl}/api/student-standard/standards/${stdId}`, [ss]);
+  }
+
+  updateStudentStandard(ss) {
+    return this.http.put(`${environment.apiUrl}/api/student-standard`, ss);
   }
 }

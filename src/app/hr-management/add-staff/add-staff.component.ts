@@ -4,6 +4,7 @@ import * as moment from 'moment';
 import {ActivatedRoute} from '@angular/router';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {ToastrService} from 'ngx-toastr';
+import {el} from '@angular/platform-browser/testing/src/browser_util';
 
 @Component({
   selector: 'app-add-staff',
@@ -16,6 +17,8 @@ export class AddStaffComponent implements OnInit {
   formType = 'add';
   employeeFormGroup: FormGroup;
   empPayrollFG: FormGroup;
+  staffEligibilityList = [];
+  masterCourses = [];
 
   constructor(private staffService: StaffService,
               private route: ActivatedRoute,
@@ -30,15 +33,21 @@ export class AddStaffComponent implements OnInit {
           this.initializeForm();
           this.initializePayroll();
         });
+
+        this.staffService.getStaffEligibilityListByStaffId(this.staffDBId).subscribe(eligList => {
+          this.staffEligibilityList = eligList;
+        });
+      } else {
+        this.initializeForm();
+        this.initializePayroll();
       }
     });
   }
 
   ngOnInit() {
-    if (this.formType !== 'edit') {
-      this.initializeForm();
-      this.initializePayroll();
-    }
+    this.staffService.getAllMasterCourses().subscribe(mc => {
+      this.masterCourses = mc;
+    });
   }
 
   initializeForm() {
@@ -47,19 +56,20 @@ export class AddStaffComponent implements OnInit {
       'middleName': [this.staffInfo ? this.staffInfo.middleName : ''],
       'lastName': [this.staffInfo ? this.staffInfo.lastName : '', Validators.required],
       'staffId': [this.staffInfo ? this.staffInfo.staffId : '', Validators.required],
-      'bloodGroup': [this.staffInfo ? this.staffInfo.bloodGroup : 'O_POSITIVE', Validators.required],
-      'type': [this.staffInfo ? this.staffInfo.type : 'TEACHING', Validators.required],
+      'bloodGroup': [this.staffInfo ? this.staffInfo.bloodGroup : null],
+      'type': [this.staffInfo ? this.staffInfo.type : '', Validators.required],
       'address1': [this.staffInfo ? this.staffInfo.address1 : '', Validators.required],
-      'address2': [this.staffInfo ? this.staffInfo.address2 : '', Validators.required],
+      'address2': [this.staffInfo ? this.staffInfo.address2 : ''],
       'city': [this.staffInfo ? this.staffInfo.city : '', Validators.required],
       'district': [this.staffInfo ? this.staffInfo.district : '', Validators.required],
+      'gender': [this.staffInfo && this.staffInfo.gender ? this.staffInfo.gender : '', Validators.required],
       'state': [this.staffInfo ? this.staffInfo.state : '', Validators.required],
       'country': [this.staffInfo ? this.staffInfo.country : '', Validators.required],
       'pincode': [this.staffInfo ? this.staffInfo.pincode : '', Validators.required],
       'joiningDate': [this.staffInfo ? new Date(this.staffInfo.joiningDate) : '', Validators.required],
       'dateOfBirth': [this.staffInfo ? new Date(this.staffInfo.dateOfBirth) : '', Validators.required],
       'primaryPhone': [this.staffInfo ? this.staffInfo.primaryPhone : '', [Validators.required, Validators.pattern('(6|7|8|9)\\d{9}')]],
-      'secondaryPhone': [this.staffInfo ? this.staffInfo.secondaryPhone : '', [Validators.required, Validators.pattern('(6|7|8|9)\\d{9}')]],
+      'secondaryPhone': [this.staffInfo ? this.staffInfo.secondaryPhone : null, [Validators.pattern('(6|7|8|9)\\d{9}')]],
     });
   }
 
@@ -78,7 +88,6 @@ export class AddStaffComponent implements OnInit {
   }
 
   getErrorMessage(prop) {
-    console.log(this.employeeFormGroup.get(prop).errors);
     const err = this.employeeFormGroup.get(prop).errors;
     if (err.required) {
       return 'This is a required field';
@@ -102,10 +111,11 @@ export class AddStaffComponent implements OnInit {
     this.staffInfo = Object.assign(this.staffInfo, this.employeeFormGroup.value);
     this.staffInfo['joiningDate'] = moment(this.staffInfo['joiningDate']).format('YYYY-MM-DD');
     this.staffInfo['dateOfBirth'] = moment(this.staffInfo['dateOfBirth']).format('YYYY-MM-DD');
+    this.staffInfo['secondaryPhone'] = this.staffInfo['secondaryPhone'] === '' ? null : this.staffInfo['secondaryPhone'];
 
-    if (this.staffDBId) {
+    if (this.staffDBId && this.employeeFormGroup.valid) {
       this.staffService.updateStaff(this.staffInfo).subscribe(data => {
-        this.toastr.success('Staff Updated', 'Success', { closeButton: true });
+        this.toastr.success('Staff Info Updated', 'Success', { closeButton: true });
       });
     } else {
       this.staffInfo['schoolInfo'] = {};
@@ -113,16 +123,73 @@ export class AddStaffComponent implements OnInit {
 
       if (this.employeeFormGroup.valid) {
         this.staffService.createStaff(this.staffInfo).subscribe(data => {
-          console.log(data);
           this.staffInfo = data;
           this.staffDBId = data.id;
           this.toastr.success('New Staff Created', 'Success', { closeButton: true });
-        }, error => {
-          this.toastr.error(error, 'Error', { closeButton: true });
+        }, err => {
+          this.toastr.error(err, 'Error', { closeButton: true });
         });
       } else {
         this.toastr.error('Form Invalid', 'Error', { closeButton: true });
       }
+    }
+  }
+
+  addElig() {
+    this.staffEligibilityList.unshift({
+      staff : {
+        id: this.staffDBId
+      },
+      grade: '',
+      masterSubject: ''
+    });
+  }
+
+  private _filter(value: string): string[] {
+    const filterValue = value.toLowerCase();
+
+    return this.masterCourses.filter(option => option.toLowerCase().includes(filterValue));
+  }
+
+  classChanged($event, e) {
+    e.grade = $event;
+  }
+
+  subChanged($event, e) {
+    e.masterSubject = $event.source.value;
+  }
+
+  subChangedInput($event, e) {
+    e.masterSubject = $event.target.value;
+  }
+
+  updateCourse(e, i) {
+    this.staffService.updateStaffElig(e).subscribe(data => {
+      this.toastr.success('Done', 'Success', { closeButton: true });
+    }, err => {
+      this.toastr.error(err, 'Error', { closeButton: true });
+    });
+  }
+
+  addCourse(e, i) {
+    this.staffService.createStaffElig(e).subscribe(data => {
+      e.id = data.id;
+      this.toastr.success('Done', 'Success', { closeButton: true });
+    }, err => {
+      this.toastr.error(err, 'Error', { closeButton: true });
+    });
+  }
+
+  deleteCourse(e, i) {
+    if (!e.id) {
+      this.staffEligibilityList.splice(i, 1);
+    } else {
+      this.staffService.deleteStaffElig(e.id).subscribe(data => {
+        this.toastr.success('Done', 'Success', { closeButton: true });
+        this.staffEligibilityList.splice(i, 1);
+      }, err => {
+        this.toastr.error(err, 'Error', { closeButton: true });
+      });
     }
   }
 

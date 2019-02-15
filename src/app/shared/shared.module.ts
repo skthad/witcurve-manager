@@ -4,8 +4,8 @@ import {WitcurveInputComponent} from './witcurve-input/witcurve-input.component'
 import {WitcurveManagerSharedLibsModule} from './shared-libs.module';
 import {WitcurveManagerSharedCommonModule} from './shared-common.module';
 import {SectionsSelectComponent} from './sections-select/sections-select.component';
-import {ConfirmDeleteComponent} from './confirm-delete/confirm-delete.component';
-import {ConfirmDeleteService} from './confirm-delete/confirm-delete.service';
+import {ConfirmPopupComponent} from './confirm-popup/confirm-popup.component';
+import {ConfirmPopupService} from './confirm-popup/confirm-popup.service';
 import {ToastrModule} from 'ngx-toastr';
 import {SelectClassSectionComponent, SelectCSDialog} from './select-class-section/select-class-section.component';
 import {MaterialModule} from '../material.module';
@@ -26,7 +26,7 @@ import {SectionsDropdownComponent} from './sections-dropdown/sections-dropdown.c
     declarations: [
       WitcurveInputComponent,
       SectionsSelectComponent,
-      ConfirmDeleteComponent,
+      ConfirmPopupComponent,
       SelectClassSectionComponent,
       SelectCSDialog,
       BreadcrumbComponent,
@@ -36,13 +36,13 @@ import {SectionsDropdownComponent} from './sections-dropdown/sections-dropdown.c
     ],
     entryComponents: [SelectClassSectionComponent, SelectCSDialog],
     providers: [
-      ConfirmDeleteService
+      ConfirmPopupService
     ],
     exports: [
       WitcurveManagerSharedCommonModule,
       WitcurveInputComponent,
       SectionsSelectComponent,
-      ConfirmDeleteComponent,
+      ConfirmPopupComponent,
       SelectClassSectionComponent,
       SelectCSDialog,
       BreadcrumbComponent,

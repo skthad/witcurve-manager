@@ -19,8 +19,11 @@ import {ReactiveFormsModule} from '@angular/forms';
 import {WitcurveStudentInfoModule} from './student-info/student-info.module';
 import {GlobalService} from './_service/global.service';
 import {SubjectService} from './_service/subject.service';
-import {ExamService} from "./_service/exam.service";
+import {ExamService} from './_service/exam.service';
 import {WitcurveSettingsModule} from './settings/settings.module';
+import {HTTPListener, HTTPStatus} from './_interceptors/loader.interceptor';
+
+const LoaderServices = [HTTPListener, HTTPStatus];
 
 @NgModule({
   declarations: [
@@ -47,6 +50,8 @@ import {WitcurveSettingsModule} from './settings/settings.module';
     GlobalService,
     ExamService,
     SubjectService,
+    ...LoaderServices,
+    { provide: HTTP_INTERCEPTORS, useClass: HTTPListener, multi: true },
     { provide: HTTP_INTERCEPTORS, useClass: JwtInterceptor, multi: true },
     { provide: HTTP_INTERCEPTORS, useClass: ErrorInterceptor, multi: true },
   ],

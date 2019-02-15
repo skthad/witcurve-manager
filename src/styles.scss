@@ -87,6 +87,26 @@ Generic styles
   cursor: pointer;
 }
 
+.he-avatar-image {
+  display: inline-block;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  margin-right: 5px;
+  background-image: url('/assets/images/avatar/he_avatar.png');
+  background-size: cover;
+}
+
+.she-avatar-image {
+  display: inline-block;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  margin-right: 5px;
+  background-image: url('/assets/images/avatar/she_avatar.png');
+  background-size: cover;
+}
+
 /* ==========================================================================
 make sure browsers use the pointer cursor for anchors, even with no href
 ========================================================================== */
@@ -498,6 +518,9 @@ CUSTOM STYLES
   }
 }
 
+.mat-optgroup-label {
+  color: black;
+}
 
 /*=============================================================
 Tooltip styling
@@ -523,7 +546,7 @@ app-section-timetable {
 
 .class-section-dropdown-divs {
   .class-dropdown-div {
-    display: inline-block;
+    display: inline-block !important;
   }
   .section-dropdown-div {
     display: inline-block;

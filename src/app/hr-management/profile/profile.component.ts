@@ -13,7 +13,8 @@ import {forkJoin} from 'rxjs';
 export class ProfileComponent implements AfterViewInit {
   @ViewChild('tabGroup') tabGroup;
 
-  staffId;
+  staffDBId;
+  userId;
   Arr = Array;
   daysInMonth = 31;
   miy = 12;
@@ -35,11 +36,10 @@ export class ProfileComponent implements AfterViewInit {
   outboxType = 'MEETING_REQUEST';
 
   leaveRequests;
-  filterLeave =  {approved: null};
 
   constructor(private staffService: StaffService, private route: ActivatedRoute) {
     this.route.params.subscribe(params => {
-      this.staffId = params.id;
+      this.staffDBId = params.id;
       this.setStaffDetails();
     });
   }
@@ -56,18 +56,17 @@ export class ProfileComponent implements AfterViewInit {
 
   setUpActivityLogs() {
     forkJoin(
-      this.staffService.getActivityLog(this.staffId, 'inbox', 'MEETING_REQUEST'),
-      this.staffService.getActivityLog(this.staffId, 'inbox', 'PERSONAL'),
-      this.staffService.getActivityLog(this.staffId, 'out', 'MEETING_REQUEST'),
-      this.staffService.getActivityLog(this.staffId, 'out', 'PERSONAL'),
-      this.staffService.getActivityLog(this.staffId, 'out', 'SUBJECT_NOTE'),
+      this.staffService.getActivityLogUserId(this.userId, 'inbox', 'MEETING_REQUEST'),
+      this.staffService.getActivityLogUserId(this.userId, 'inbox', 'PERSONAL'),
+      this.staffService.getActivityLogUserId(this.userId, 'out', 'MEETING_REQUEST'),
+      this.staffService.getActivityLogUserId(this.userId, 'out', 'PERSONAL'),
+      this.staffService.getActivityLogUserId(this.userId, 'out', 'SUBJECT_NOTE'),
     ).subscribe(([r1, r2, r3, r4, r5]) => {
       this.inbox.MEETING_REQUEST = r1;
       this.inbox.PERSONAL = r2;
       this.outbox.MEETING_REQUEST = r3;
       this.outbox.PERSONAL = r4;
       this.outbox.SUBJECT_NOTE = r5;
-      console.log(this.outbox);
     });
   }
 
@@ -75,7 +74,7 @@ export class ProfileComponent implements AfterViewInit {
     const partDate = moment(d).format('YYYY-MM-');
     const dd = (partDate + (i > 9 ? i : '0' + i));
 
-    for (const dp of this.fullAttendance[this.staffId]) {
+    for (const dp of this.fullAttendance[this.staffDBId]) {
       if (dp.date === dd) {
         return dp.attendanceType.charAt(0);
       }
@@ -85,20 +84,20 @@ export class ProfileComponent implements AfterViewInit {
   }
 
   setStaffDetails() {
-    this.staffService.getStaffDetailById(this.staffId).subscribe(info => {
+    this.staffService.getStaffDetailById(this.staffDBId).subscribe(info => {
       this.staffInfo = info;
+      this.userId = info.userId;
     });
 
-    this.staffService.getStaffAttendanceForfullYearById(this.staffId).subscribe(attendanceData => {
+    this.staffService.getStaffAttendanceForfullYearById(this.staffDBId).subscribe(attendanceData => {
       this.fullAttendance = attendanceData;
-      console.log(this.fullAttendance);
     });
 
-    this.staffService.getLeaveLettersByStaffId(this.staffId).subscribe(leaveReqs => {
-      this.leaveRequests = leaveReqs;
+    this.staffService.getLeaveLettersByStaffId(this.staffDBId).subscribe(leaveReqs => {
+      this.leaveRequests = leaveReqs[('' + this.staffDBId)];
     });
 
-    this.staffService.getResponsibilitiesByStaffId(this.staffId).subscribe(res => {
+    this.staffService.getResponsibilitiesByStaffId(this.staffDBId).subscribe(res => {
       this.responsibilities = res;
     });
   }

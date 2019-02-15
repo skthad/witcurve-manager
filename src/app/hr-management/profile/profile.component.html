@@ -1,10 +1,10 @@
 <div class="profile-container">
   <div class="staff-info" *ngIf="staffInfo">
     <h3>
-      <div mat-card-avatar class="example-header-image"></div>
+      <div mat-card-avatar [ngClass]="staffInfo.gender && staffInfo.gender === 'FEMALE' ? 'she-avatar-image' : 'he-avatar-image'"></div>
       <div>{{staffInfo.firstName + ' ' + staffInfo.lastName }}&nbsp;<span>{{'(' + staffInfo.staffId + ')'}}</span></div>
       <div class="flex1"></div>
-      <a class="pull-right inline-block" [routerLink]="['/hr_management/edit_staff/' + staffId]"><i class="fa fa-pencil"></i></a>
+      <a class="pull-right inline-block" [routerLink]="['/hr_management/edit_staff/' + staffDBId]"><i class="fa fa-pencil"></i></a>
     </h3>
     <div class="minor-info">
       <span>{{staffInfo.schoolInfo.board}}</span>
@@ -22,7 +22,7 @@
           &nbsp;Attendance
         </ng-template>
         <div class="padding-15" *ngIf="fullAttendance">
-          <table class="table table-bordered att-table">
+          <table class="table table-hover table-bordered att-table">
             <thead>
               <tr>
                 <th>Month</th>
@@ -35,7 +35,7 @@
                 <td class="bold">{{moment().subtract(x, 'months').format('MMM YYYY')}}</td>
                 <td class="pa" *ngFor="let i of Arr(daysInMonth).fill(1), let ind = index">
                   <div class="invalid-date" *ngIf="moment().subtract(x, 'months').daysInMonth() < ind+1">
-                    <i class="fa fa-close"></i>
+                    <i class="fa fa-close darker"></i>
                   </div>
                   <div class="valid-date" *ngIf="moment().subtract(x, 'months').daysInMonth() >= ind+1">
                     <div>{{getAttendance(moment().subtract(x, 'months'), ind + 1)}}</div>
@@ -49,17 +49,19 @@
 
       <mat-tab>
         <ng-template mat-tab-label>
-          &nbsp;Responsibilities
+          &nbsp;Courses
         </ng-template>
         <div class="padding-15">
-          <table class="table table-striped">
+          <table class="table table-hover">
             <thead>
-            <tr><th>Section</th><th>Course</th><th>Responsibility</th></tr>
+            <tr><th>Class</th><th>Course Code</th><th>Subject Name</th><th>Description</th><th>Responsibility</th></tr>
             </thead>
             <tbody>
             <tr *ngFor="let res of responsibilities">
               <td>{{res.standard.grade + '-' +res.standard.section}}</td>
-              <td>{{res.course.masterSubject + '-' + res.course.courseCode}}</td>
+              <td>{{res.course.courseCode}}</td>
+              <td>{{res.course.masterSubject}}</td>
+              <td>{{res.course.description}}</td>
               <td>{{res.standard.classTeacherId === res.teacher.id ? 'Class Teacher' : 'Subject Teacher'}}</td>
             </tr>
             </tbody>
@@ -101,11 +103,22 @@
                         {{'From: ' + m.messageDTOs[0].fromUserName}}
                       </mat-panel-title>
                       <mat-panel-description>
-                        {{moment(m.createdDate).format('DD/MM/YYYY hh:mmA')}}
+                        <div class="inline-block"> {{m.messageDTOs[0].subject}}</div>
+                        <div class="inline-block font-12 margin-left-10 mato-4">({{ moment(m.createdDate).format('DD/MM/YYYY hh:mmA')}})</div>
                       </mat-panel-description>
                     </mat-expansion-panel-header>
                     <div class="padding-15">
-                      hi
+                      <div class="subject margin-bottom-20">
+                        <b>Subject: {{m.messageDTOs[0].subject}}</b>
+                      </div>
+                      <div class="thread-unit margin-bottom-20" *ngFor="let tu of m.messageDTOs">
+                        <div class="title">
+                          <i>From: {{tu.fromUserName}}</i>
+                        </div>
+                        <div class="message">
+                          {{tu.body}}
+                        </div>
+                      </div>
                     </div>
                   </mat-expansion-panel>
                 </mat-accordion>
@@ -126,29 +139,31 @@
                   <mat-expansion-panel *ngFor="let m of outbox[outboxType].content; let index;">
                     <mat-expansion-panel-header>
                       <mat-panel-title>
-                        {{'From: ' + m.messageDTOs[0].fromUserName}}
+                        {{'To: ' + m.messageDTOs[0].toUserName}}
                       </mat-panel-title>
                       <mat-panel-description>
-                        {{moment(m.createdDate).format('DD/MM/YYYY hh:mmA')}}
+                        <div class="inline-block"> {{m.messageDTOs[0].subject}}</div>
+                        <div class="inline-block font-12 margin-left-10 mato-4">({{ moment(m.createdDate).format('DD/MM/YYYY hh:mmA')}})</div>
                       </mat-panel-description>
                     </mat-expansion-panel-header>
                     <div class="padding-15">
-                      hi
+                      <div class="subject margin-bottom-20">
+                        <b>Subject: {{m.messageDTOs[0].subject}}</b>
+                      </div>
+                      <div class="thread-unit margin-bottom-20" *ngFor="let tu of m.messageDTOs">
+                        <div class="title">
+                          <i>From: {{tu.fromUserName}}</i>
+                        </div>
+                        <div class="message">
+                          {{tu.body}}
+                        </div>
+                      </div>
                     </div>
                   </mat-expansion-panel>
                 </mat-accordion>
               </div>
             </div>
           </div>
-        </div>
-      </mat-tab>
-
-      <mat-tab>
-        <ng-template mat-tab-label>
-          &nbsp;Payroll
-        </ng-template>
-        <div class="padding-15">
-          Payroll
         </div>
       </mat-tab>
 
@@ -216,6 +231,15 @@
               </div>
             </div>
           </div>
+        </div>
+      </mat-tab>
+
+      <mat-tab>
+        <ng-template mat-tab-label>
+          &nbsp;Payroll
+        </ng-template>
+        <div class="padding-15">
+          Payroll
         </div>
       </mat-tab>
     </mat-tab-group>

@@ -1,10 +1,11 @@
-import {Component, OnInit, ViewChild} from '@angular/core';
-import {MatPaginator, MatSort, MatTableDataSource} from '@angular/material';
+import {Component, Inject, OnInit, ViewChild} from '@angular/core';
+import {MAT_DIALOG_DATA, MatDialog, MatDialogRef, MatPaginator, MatSort, MatTableDataSource} from '@angular/material';
 import {StudentService} from '../../_service/student.service';
-import {StaffService} from '../../_service/staff.service';
 import {Router} from '@angular/router';
 
 import * as moment from 'moment';
+import {AuthenticationService} from '../../_service/auth.service';
+import {ToastrService} from 'ngx-toastr';
 
 @Component({
   selector: 'app-student-directory',
@@ -12,25 +13,89 @@ import * as moment from 'moment';
   styleUrls: ['./student-directory.component.scss']
 })
 export class StudentDirectoryComponent implements OnInit {
-  studentList;
-  displayedColumns: string[] = ['name', 'admissionId', 'dateOfBirth', 'mob'];
+  studentListRaw;
+  studentList = [];
+  unassignedStudentsList = [];
+  uc;
+  roles = [];
+  displayedColumns: string[] = ['admissionId', 'name', 'grade', 'dateOfBirth', 'mob'];
+  displayedCol: string[] = ['admissionId', 'name', 'dateOfBirth', 'mob', 'action'];
   dataSource: MatTableDataSource<any>;
+  datasrc: MatTableDataSource<any>;
+
+  @ViewChild(MatPaginator) paginatorU: MatPaginator;
+  @ViewChild(MatSort) sortU: MatSort;
+
   @ViewChild(MatPaginator) paginator: MatPaginator;
   @ViewChild(MatSort) sort: MatSort;
 
   moment = moment;
 
-  constructor(private studentService: StudentService, private router: Router) { }
+  constructor(private studentService: StudentService, private router: Router, private authService: AuthenticationService,
+              public dialog: MatDialog) {}
 
   ngOnInit() {
-    this.studentService.getStudentListBySchoolId()
-      .subscribe((studList) => {
-        this.studentList = studList;
-        this.dataSource = new MatTableDataSource(this.studentList);
-        this.dataSource.paginator = this.paginator;
-        this.dataSource.sort = this.sort;
-        console.log(this.studentList);
-      });
+    this.uc = this.authService.getUserContext();
+    if (!this.uc) {
+      this.router.navigate(['/']);
+    } else {
+      this.getStudentStandardList();
+    }
+  }
+
+  getStudentStandardList() {
+    this.roles = this.uc.currentUser.authorities;
+
+    if (this.roles.indexOf('ROLE_ADMIN') !== -1) {
+      this.studentList = [];
+      this.studentService.getStudentStandardListBySchoolInfoId()
+        .subscribe((studList) => {
+          this.studentListRaw = studList;
+          for (const stud of this.studentListRaw) {
+            this.studentList.push({
+              id: stud.student.id,
+              name: stud.student.firstName + ' ' + stud.student.lastName,
+              admissionId: stud.student.admissionId,
+              dateOfBirth: this.moment(stud.student.dateOfBirth).format('DD/MM/YYYY'),
+              sortDate: this.moment(stud.student.dateOfBirth).format('YYYY/MM/DD'),
+              phone: stud.student.registeredMobileNumber,
+              grade: stud.standard.grade + '-' + stud.standard.section,
+            });
+          }
+          this.dataSource = new MatTableDataSource(this.studentList);
+          this.dataSource.paginator = this.paginator;
+          this.dataSource.sort = this.sort;
+        });
+    } else {
+      this.studentService.getStudentStandardListByStaffId(this.uc.currentUser.staffDTO.id)
+        .subscribe((studList) => {
+          this.studentListRaw = studList;
+          for (const stud of this.studentListRaw) {
+            this.studentList.push({
+              id: stud.student.id,
+              name: stud.student.firstName + ' ' + stud.student.lastName,
+              admissionId: stud.student.admissionId,
+              dateOfBirth: this.moment(stud.student.dateOfBirth).format('DD/MM/YYYY'),
+              sortDate: this.moment(stud.student.dateOfBirth).format('YYYY/MM/DD'),
+              phone: stud.student.registeredMobileNumber,
+              grade: stud.standard.grade + '-' + stud.standard.section,
+            });
+          }
+          this.dataSource = new MatTableDataSource(this.studentList);
+          this.dataSource.paginator = this.paginator;
+          this.dataSource.sort = this.sort;
+        });
+    }
+  }
+
+  getUnassignedStudents() {
+    this.unassignedStudentsList = [];
+    this.studentService.getUnallocatedStudentsBySchoolInfoId().subscribe(usl => {
+      this.unassignedStudentsList = usl;
+      this.datasrc = new MatTableDataSource(this.unassignedStudentsList);
+      this.datasrc.paginator = this.paginatorU;
+      this.datasrc.sort = this.sortU;
+    });
   }
 
   applyFilter(filterValue: string) {
@@ -41,8 +106,96 @@ export class StudentDirectoryComponent implements OnInit {
     }
   }
 
+  applyFilterU(filterValue: string) {
+    this.datasrc.filter = filterValue.trim().toLowerCase();
+
+    if (this.datasrc.paginator) {
+      this.datasrc.paginator.firstPage();
+    }
+  }
+
+  tabChanged(ev) {
+    if (ev.index === 0) {
+      this.getStudentStandardList();
+    } else {
+      this.getUnassignedStudents();
+    }
+  }
+
+  openAssignDialog(row) {
+    const dialogRef = this.dialog.open(AssignStandardToStudentDialogComponent, {
+      width: '60vw',
+      data: row
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result && result[0].standard) {
+        const arr = this.unassignedStudentsList;
+        let i = arr.length;
+        while (i--) {
+          if (arr[i].id === row.id) {
+            arr.splice(i, 1);
+            break;
+          }
+        }
+
+        this.datasrc = new MatTableDataSource(this.unassignedStudentsList);
+      }
+    });
+  }
+
   redirectToProfile(student) {
     this.router.navigate([`/student_info/student_directory/${student.id}`]);
   }
 
+}
+
+@Component({
+  selector: 'assign-std-stu-dialog',
+  templateUrl: './assign-std-stu-dialog.html',
+  styleUrls: ['./student-directory.component.scss']
+})
+export class AssignStandardToStudentDialogComponent {
+  grade;
+  standardId;
+  rollNo;
+
+  constructor(
+    public dialogRef: MatDialogRef<AssignStandardToStudentDialogComponent>,
+    @Inject(MAT_DIALOG_DATA) public data, private toastr: ToastrService,
+    private studentService: StudentService) {
+  }
+
+  changeClass($event) {
+    this.grade = $event;
+    this.standardId = null;
+  }
+
+  sectionChanged($event) {
+    this.standardId = $event;
+  }
+
+  addStandardToStudent() {
+    if (!this.rollNo) {
+      this.toastr.error('Input Roll No.', 'Error', { closeButton: true });
+    } else if (!this.standardId) {
+      this.toastr.error('Please Select Class and Section', 'Error', { closeButton: true });
+    } else {
+      const ssObj = {
+        'student': {
+          'id': this.data.id
+        },
+        'standard': {
+          'id': this.standardId
+        },
+        'rollNo': this.rollNo
+      };
+      this.studentService.createStudentStandard(ssObj, this.standardId).subscribe((data) => {
+        this.toastr.success('Standard Updated', 'Success', { closeButton: true });
+        this.dialogRef.close(data);
+      }, error1 => {
+        this.toastr.error('error1', 'Error', { closeButton: true });
+      });
+    }
+  }
 }

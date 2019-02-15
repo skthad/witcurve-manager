@@ -4,9 +4,15 @@
         <class-dropdown (classChanged)="changeClass($event)"></class-dropdown>
       </div>
       <div class="section-dropdown-div">
-        <sections-dropdown *ngIf="grade" [section]="standardId"
+        <sections-dropdown *ngIf="grade" [selectedSection]="standardId"
                            [selectedGrade]="grade" (sectionChanged)="sectionChanged($event)"></sections-dropdown>
       </div>
+      <p *ngIf="!grade">
+        * Select class to proceed further
+      </p>
+      <p *ngIf="!standardId && grade">
+        * Select section to proceed further
+      </p>
     </div>
     <br>
     <div class="table-wrapper" *ngIf="grade && standardId">
@@ -58,10 +64,11 @@
         <div class="course-details-div">
             <span class="tooltip-detail-title d-inline-block font-weight-bold font-12">COURSE</span>
             <span class="d-inline-block">
-                <select name="course" id="select-course" class="font-11" [(ngModel)]="activatedPeriod.courseId" style="width: 200px">
+                <select name="course" id="select-course" class="font-11" [(ngModel)]="activatedPeriod.courseId" style="width: 200px"
+                (change)="activatedPeriodClassChanged()">
                     <!--<option value="{{null}}"></option>-->
-                    <option *ngFor="let ct of getKeysFromObj(courseTeacher)" value="{{ct}}">
-                      {{courseTeacher[ct].courseCode}}
+                    <option *ngFor="let ct of getKeysFromObj(activatedPeriodCourseTeacherOptions)" value="{{ct}}">
+                      {{activatedPeriodCourseTeacherOptions[ct].courseCode}}
                     </option>
                 </select>
                 <!--<i class="fa fa-save" (click)="saveCourse()"></i>-->
@@ -69,10 +76,13 @@
         </div>
         <div class="teacher-details-div">
             <span class="tooltip-detail-title d-inline-block font-weight-bold font-12">TEACHER</span>
-            <span class="d-inline-block" *ngIf="courseTeacher[activatedPeriod.courseId]">
+            <span class="d-inline-block" *ngIf="activatedPeriodCourseTeacherOptions[activatedPeriod.courseId]">
                 <select name="faculty" id="select-faculty" class="font-11" [(ngModel)]="activatedPeriod.teacherId" style="width: 200px">
-                  <option *ngFor="let teacher of courseTeacher[activatedPeriod.courseId].teachersWithMasterSubject" value="{{teacher.id}}">
-                      {{teacher.firstName}} {{teacher.lastName}}
+                  <option value="null"></option>
+                  <option *ngFor="let teacher of activatedPeriodCourseTeacherOptions[activatedPeriod.courseId].teachers"
+                          value="{{teacher.id}}">
+                      {{teacher.firstName}} {{teacher.middleName ? teacher.middleName : '' }}
+                      {{teacher.lastName}}
                     </option>
                 </select>
                 <!--<i class="fa fa-save" (click)="saveTeacher()"></i>-->

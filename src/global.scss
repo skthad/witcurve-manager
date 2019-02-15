@@ -51,6 +51,10 @@
   margin-bottom: 5px;
 }
 
+.margin-bottom-20 {
+  margin-bottom: 5px;
+}
+
 .margin-left-5 {
   margin-left: 5px;
 }
@@ -69,6 +73,10 @@
 
 .margin-left-25 {
   margin-left: 25px;
+}
+
+.margin-left-50{
+  margin-left: 50px;
 }
 
 .margin-right-5 {
@@ -129,6 +137,10 @@
 
 .padding-top-15 {
   padding-top: 1.5rem;
+}
+
+.mato-4 {
+  margin-top: 4px;
 }
 
 .witcurve-field {
@@ -207,4 +219,8 @@
   .mat-error {
     font-size: 1rem !important;
   }
+}
+
+.inline-block {
+  display: inline-block !important;
 }

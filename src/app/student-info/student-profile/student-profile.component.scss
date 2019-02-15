@@ -1,0 +1,77 @@
+.student-info {
+  padding: 10px;
+  margin-bottom: 15px;
+  h3 {
+    display: flex;
+    align-items: center;
+    span {
+      font-size: 1.2rem;
+    }
+  }
+  .minor-info span {
+    font-size: 1.3rem;
+    display: inline-block;
+    margin-right: 10px;
+  }
+}
+
+.att-table {
+  th, td {
+    font-size: 12px;
+    min-height: 20px;
+    max-height: 20px;
+    line-height: 20px;
+  }
+  tr th:not(:first-child), tr td:not(:first-child) {
+    text-align: center;
+  }
+  td.pa {
+    .invalid-date {
+      color: darkred;
+      font-size: 16px;
+    }
+    .valid-date{
+
+    }
+  }
+}
+
+.row {
+  margin: 0;
+}
+
+.action-req, .action-taken {
+  text-align: left;
+  display: inline-block;
+  background-color: #ffffff;
+  width: 40rem;
+  margin-bottom: 1rem;
+  border-radius: 5px;
+  .item {
+    padding: 10px 15px;
+    border-bottom: 1px solid #ddd;
+  }
+  .label {
+    display: inline-block;
+    width: 40%;
+    font-weight: bolder;
+  }
+  .value {
+    width: 60%;
+    display: inline-block;
+  }
+
+  .appr {
+    display: inline-block;
+    padding: 5px;
+    border-radius: 5px;
+    border: 1px solid greenyellow;
+  }
+
+  .reje {
+    display: inline-block;
+    padding: 5px;
+    border-radius: 5px;
+    border: 1px solid darkred;
+  }
+}

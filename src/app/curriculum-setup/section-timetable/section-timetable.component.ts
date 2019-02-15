@@ -14,11 +14,13 @@ export class SectionTimetableComponent implements OnInit {
     timeTableList = [];
     activatedPeriod;
     activatedPeriodCopy;
+    /*{courseId: {teacherObj: {courseTeacherId: id, teacherdetails}, courseCode: sdas, etc}*/
     courseTeacher = {};
     standardCourseTeachersObj = [];
     grade;
     standardId;
     daysOfWeek = ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY'];
+    activatedPeriodCourseTeacherOptions = [];
 
     constructor(private toastr: ToastrService,
                 private standardService: StandardService,
@@ -88,6 +90,7 @@ export class SectionTimetableComponent implements OnInit {
     }
 
     updateCourseTeacherDetailsInTimetableList(scdData) {
+      // this.timeTableList = [];
       for (const scd of scdData) {
         for (const timeTable of this.timeTableList) {
           if (scd.gsd && scd.gsd.id === timeTable.gsdId) {
@@ -98,10 +101,13 @@ export class SectionTimetableComponent implements OnInit {
               'courseCode': (courseTeacherObj && courseTeacherObj.course) ? courseTeacherObj.course.courseCode : null,
               'teacherId': (courseTeacherObj && courseTeacherObj.teacher) ? courseTeacherObj.teacher.id : null,
               'teacherName': (courseTeacherObj && courseTeacherObj.teacher) ?
-                `${courseTeacherObj.teacher.firstName} ${courseTeacherObj.teacher.lastName}` : null,
+                `${courseTeacherObj.teacher.firstName}  
+                ${courseTeacherObj.teacher.middleName ? courseTeacherObj.teacher.middleName : ''} 
+                ${courseTeacherObj.teacher.lastName}` : '',
               'courseEdit': false,
               'teacherEdit': false,
               'gsdId': scd.gsd.id,
+              'scdId': scd.id,
               'courseTeacherId': courseTeacherObj.id,
             };
             break;
@@ -122,20 +128,18 @@ export class SectionTimetableComponent implements OnInit {
       for (const ct of data) {
         if (!this.courseTeacher[ct.course.id]) {
           this.courseTeacher[ct.course.id] = {};
-          this.courseTeacher[ct.course.id]['courseTeacherId'] = ct.course.id;
           this.courseTeacher[ct.course.id]['courseCode'] = ct.course.courseCode;
           this.courseTeacher[ct.course.id]['masterSubject'] = ct.course.masterSubject;
-          if (!this.courseTeacher[ct.course.id]['teachersWithMasterSubject']) {
-            this.courseTeacher[ct.course.id]['teachersWithMasterSubject'] = [];
-          }
-          const teacherObj = {
-            id: ct.teacher.id,
-            firstName: ct.teacher.firstName,
-            middleName: ct.teacher.middleName,
-            lastName: ct.teacher.lastName,
-          };
-          this.courseTeacher[ct.course.id]['teachersWithMasterSubject'].push(teacherObj);
+          this.courseTeacher[ct.course.id]['teachers'] = [];
         }
+        const teacherObj = {
+          id: ct.teacher.id,
+          firstName: ct.teacher.firstName,
+          middleName: ct.teacher.middleName,
+          lastName: ct.teacher.lastName,
+          courseTeacherId: ct.id
+        };
+        this.courseTeacher[ct.course.id]['teachers'].push(teacherObj);
       }
     }
 
@@ -159,7 +163,31 @@ export class SectionTimetableComponent implements OnInit {
         this.activatedPeriod = Object.assign({}, timeTable.details[day]);
         this.activatedPeriod.period = timeTable.startTime;
         this.activatedPeriod.day = day;
+        console.log(this.activatedPeriod);
+        this.getTeacherOptions();
         this.activatedPeriodCopy = Object.assign({}, this.activatedPeriod);
+    }
+
+    getTeacherOptions() {
+      this.activatedPeriodCourseTeacherOptions = [];
+      this.standardService.getCourseTeacherSuggestions(this.activatedPeriod.gsdId, this.activatedPeriod.day).subscribe((data) => {
+        for (const ct of data) {
+          if (!this.activatedPeriodCourseTeacherOptions[ct.course.id]) {
+            this.activatedPeriodCourseTeacherOptions[ct.course.id] = {};
+            this.activatedPeriodCourseTeacherOptions[ct.course.id]['courseCode'] = ct.course.courseCode;
+            this.activatedPeriodCourseTeacherOptions[ct.course.id]['masterSubject'] = ct.course.masterSubject;
+            this.activatedPeriodCourseTeacherOptions[ct.course.id]['teachers'] = [];
+          }
+          const teacherObj = {
+            id: ct.teacher.id,
+            firstName: ct.teacher.firstName,
+            middleName: ct.teacher.middleName,
+            lastName: ct.teacher.lastName,
+            courseTeacherId: ct.id
+          };
+          this.activatedPeriodCourseTeacherOptions[ct.course.id]['teachers'].push(teacherObj);
+        }
+      })
     }
 
     isCourseAndTeacherAvailable(timeTable, day) {
@@ -186,47 +214,71 @@ export class SectionTimetableComponent implements OnInit {
       });
     }
 
+    activatedPeriodClassChanged() {
+        this.activatedPeriod.teacherId = null;
+    }
+
+    getCourseTeacherIdFromActivatedPeriod() {
+      if (this.activatedPeriod.courseId) {
+        for (const teacher of this.activatedPeriodCourseTeacherOptions[this.activatedPeriod.courseId].teachers) {
+          if (teacher.id === parseInt(this.activatedPeriod.teacherId)) {
+            return teacher.courseTeacherId;
+          }
+        }
+      }
+    }
+
     saveSectionDetails($event) {
         $event.preventDefault();
         $event.stopPropagation();
-
+        console.log(this.activatedPeriod);
+        if (!this.activatedPeriod.courseId) {
+          this.toastr.error('Please select course', 'Error', { closeButton: true });
+          return;
+        }
+        if (!this.activatedPeriod.teacherId) {
+          this.toastr.error('Please select teacher', 'Error', { closeButton: true });
+          return;
+        }
         this.activatedPeriodCopy = Object.assign({}, this.activatedPeriod);
-        if (this.activatedPeriod.courseTeacherId) {
-          const courseTeacher = {
-            id: this.activatedPeriod.courseTeacherId,
-            teacher: {
-              id: this.activatedPeriod.teacherId,
-            }, course: {
-              id: this.activatedPeriod.courseId,
-            }, standard: {
-              id: this.standardId,
-            }, active: true
-          };
-          this.standardService.updateCourseTeacher(courseTeacher).subscribe((data) => {
-            // console.log(data);
-            this.updateCourseTeacherDetails();
-            this.toastr.success('Updated Course, Teacher', 'Success', { closeButton: true });
-          }, error => {
-            console.log(error);
-            this.toastr.error('Error while updating Course, Teacher', 'Success', { closeButton: true });
-          });
-        } else {
-          const courseTeacher = {
-            teacher: {
-              id: this.activatedPeriod.teacherId,
-            }, course: {
-              id: this.activatedPeriod.courseId,
-            }, standard: {
-              id: this.standardId,
+        if (!this.activatedPeriod.scdId) {
+          const scd = {
+            gsd: {
+              id: this.activatedPeriod.gsdId
+            },
+            dayOfWeek: this.activatedPeriod.day,
+            courseTeacher: {
+              id: this.getCourseTeacherIdFromActivatedPeriod()
             }
           };
-          this.standardService.createCourseTeacher(courseTeacher).subscribe((data) => {
-            // console.log(data);
+          console.log(scd);
+          this.standardService.createSCD(scd).subscribe((data) => {
+            console.log(data);
+            this.updateCourseTeacherDetails();
+            this.toastr.success('Added course and teacher for this slot', 'Success', { closeButton: true });
+          }, error => {
+            console.log(error);
+            this.toastr.error('Error while adding course and teacher for this slot', 'Error', { closeButton: true });
+          });
+        } else {
+          const scd = {
+            gsd: {
+              id: this.activatedPeriod.gsdId
+            },
+            dayOfWeek: this.activatedPeriod.day,
+            courseTeacher: {
+              id: this.getCourseTeacherIdFromActivatedPeriod()
+            },
+            id: this.activatedPeriod.scdId,
+          };
+          console.log(scd);
+          this.standardService.updateSCD(scd).subscribe((data) => {
+            console.log(data);
             this.updateCourseTeacherDetails();
             this.toastr.success('Added Course, Teacher', 'Success', { closeButton: true });
           }, error => {
             console.log(error);
-            this.toastr.error('Error while adding Course, Teacher', 'Success', { closeButton: true });
+            this.toastr.error('Error while adding Course, Teacher', 'Error', { closeButton: true });
           });
         }
         document.getElementById('timetable-th-0').click();

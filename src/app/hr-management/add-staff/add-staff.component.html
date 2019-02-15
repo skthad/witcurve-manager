@@ -11,9 +11,6 @@
             <mat-option value="NON_TEACHING">
               Non Teaching
             </mat-option>
-            <mat-option value="ADMIN">
-              Admin
-            </mat-option>
           </mat-select>
         </mat-form-field>
 
@@ -22,7 +19,7 @@
           <mat-error *ngIf="employeeFormGroup.get('staffId').errors">{{getErrorMessage('staffId')}}</mat-error>
         </mat-form-field>
 
-        <div class="col-num-3">
+        <div class="col-num-4">
           <mat-form-field class="name">
             <input formControlName="firstName" matInput placeholder="First Name">
             <mat-error *ngIf="employeeFormGroup.get('firstName').errors">{{getErrorMessage('firstName')}}</mat-error>
@@ -35,6 +32,18 @@
           <mat-form-field class="name">
             <input formControlName="lastName" matInput placeholder="Last Name">
             <mat-error *ngIf="employeeFormGroup.get('lastName').errors">{{getErrorMessage('lastName')}}</mat-error>
+          </mat-form-field>
+
+          <mat-form-field class="name">
+            <mat-select formControlName="gender" placeholder="Gender">
+              <mat-option value="MALE">
+                Male
+              </mat-option>
+              <mat-option value="FEMALE">
+                Female
+              </mat-option>
+            </mat-select>
+            <mat-error *ngIf="employeeFormGroup.get('gender').errors">{{getErrorMessage('gender')}}</mat-error>
           </mat-form-field>
         </div>
 
@@ -77,65 +86,64 @@
           </mat-form-field>
         </div>
 
-        <div class="personal-info">
-          <div class="title">Personal Info</div>
-          <div class="col-num-3">
-            <mat-form-field class="name">
-              <input matInput formControlName="joiningDate" [matDatepicker]="picker" placeholder="Joining Date">
-              <mat-error *ngIf="employeeFormGroup.get('joiningDate').errors">{{getErrorMessage('joiningDate')}}</mat-error>
-              <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
-              <mat-datepicker #picker startView="year" [startAt]="startDate"></mat-datepicker>
-            </mat-form-field>
+        <div class="col-num-5">
+          <mat-form-field class="addex">
+            <input matInput formControlName="joiningDate" [matDatepicker]="picker" placeholder="Joining Date">
+            <mat-error *ngIf="employeeFormGroup.get('joiningDate').errors">{{getErrorMessage('joiningDate')}}</mat-error>
+            <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker startView="year" [startAt]="startDate"></mat-datepicker>
+          </mat-form-field>
 
-            <mat-form-field class="name">
-              <input matInput formControlName="dateOfBirth" [matDatepicker]="picker1" placeholder="DOB">
-              <mat-error *ngIf="employeeFormGroup.get('dateOfBirth').errors">{{getErrorMessage('dateOfBirth')}}</mat-error>
-              <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
-              <mat-datepicker #picker1 startView="year" [startAt]="startDate"></mat-datepicker>
-            </mat-form-field>
+          <mat-form-field class="addex">
+            <input matInput formControlName="dateOfBirth" [matDatepicker]="picker1" placeholder="DOB">
+            <mat-error *ngIf="employeeFormGroup.get('dateOfBirth').errors">{{getErrorMessage('dateOfBirth')}}</mat-error>
+            <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
+            <mat-datepicker #picker1 startView="year" [startAt]="startDate"></mat-datepicker>
+          </mat-form-field>
 
-            <mat-form-field class="name">
-              <input formControlName="primaryPhone" matInput placeholder="Primary Phone" >
-              <mat-error *ngIf="employeeFormGroup.get('primaryPhone').errors">{{getErrorMessage('primaryPhone')}}</mat-error>
-            </mat-form-field>
-          </div>
+          <mat-form-field class="addex">
+            <input formControlName="primaryPhone" matInput placeholder="Primary Phone" >
+            <mat-error *ngIf="employeeFormGroup.get('primaryPhone').errors">{{getErrorMessage('primaryPhone')}}</mat-error>
+          </mat-form-field>
 
-          <div class="col-num-3">
-            <mat-form-field class="name">
-              <input formControlName="secondaryPhone" matInput placeholder="Secondary Phone" >
-              <mat-error *ngIf="employeeFormGroup.get('secondaryPhone').errors">{{getErrorMessage('secondaryPhone')}}</mat-error>
-            </mat-form-field>
+          <mat-form-field class="addex">
+            <input formControlName="secondaryPhone" matInput placeholder="Secondary Phone" >
+            <mat-error *ngIf="employeeFormGroup.get('secondaryPhone').errors">{{getErrorMessage('secondaryPhone')}}</mat-error>
+          </mat-form-field>
 
-            <mat-form-field class="name">
-                <mat-select formControlName="bloodGroup" placeholder="Blood Group">
-                  <mat-option value="A_POSITIVE">
-                    A+
-                  </mat-option>
-                  <mat-option value="A_NEGATIVE">
-                    A-
-                  </mat-option>
-                  <mat-option value="B_POSITIVE">
-                    B+
-                  </mat-option>
-                  <mat-option value="B_NEGATIVE">
-                    B-
-                  </mat-option>
-                  <mat-option value="AB_POSITIVE">
-                    AB+
-                  </mat-option>
-                  <mat-option value="AB_NEGATIVE">
-                    AB-
-                  </mat-option>
-                  <mat-option value="O_POSITIVE">
-                    O+
-                  </mat-option>
-                  <mat-option value="O_NEGATIVE">
-                    O-
-                  </mat-option>
-                </mat-select>
-              <mat-error *ngIf="employeeFormGroup.get('bloodGroup').errors">{{getErrorMessage('bloodGroup')}}</mat-error>
-            </mat-form-field>
-          </div>
+          <mat-form-field class="addex">
+            <mat-select formControlName="bloodGroup" placeholder="Blood Group">
+              <mat-option value="A_POSITIVE">
+                A+
+              </mat-option>
+              <mat-option value="A_NEGATIVE">
+                A-
+              </mat-option>
+              <mat-option value="B_POSITIVE">
+                B+
+              </mat-option>
+              <mat-option value="B_NEGATIVE">
+                B-
+              </mat-option>
+              <mat-option value="AB_POSITIVE">
+                AB+
+              </mat-option>
+              <mat-option value="AB_NEGATIVE">
+                AB-
+              </mat-option>
+              <mat-option value="O_POSITIVE">
+                O+
+              </mat-option>
+              <mat-option value="O_NEGATIVE">
+                O-
+              </mat-option>
+            </mat-select>
+            <mat-error *ngIf="employeeFormGroup.get('bloodGroup').errors">{{getErrorMessage('bloodGroup')}}</mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="col-num-3">
+
         </div>
         <button type="submit" class="margin-top-15 inline-block" mat-raised-button>Add/Update Staff</button>
       </form>
@@ -200,6 +208,32 @@
 
     <mat-step>
       <ng-template matStepLabel>Eligibility</ng-template>
+      <div class="elig-container">
+        <div class="margin-bottom-25">
+          <span class="link inline-block" (click)="addElig()"><i class="fa fa-plus"></i>&nbsp;&nbsp;Add Eligibility</span>
+        </div>
+
+        <div *ngFor="let e of staffEligibilityList; let i = index" class="elig-unit">
+          <div class="inline-block margin-right-25">
+            <class-dropdown [selectedClass]="e.grade" (classChanged)="classChanged($event, e)"></class-dropdown>
+          </div>
+
+          <div class="inline-block margin-right-25">
+            <mat-form-field>
+              <input type="text" (change)="subChangedInput($event, e)" [value]="e.masterSubject" placeholder="Select Course" matInput [matAutocomplete]="auto">
+              <mat-autocomplete #auto="matAutocomplete" >
+                <mat-option (onSelectionChange)="subChanged($event, e)" *ngFor="let option of masterCourses" [value]="option.name">
+                  {{option.name}}
+                </mat-option>
+              </mat-autocomplete>
+            </mat-form-field>
+          </div>
+
+          <span *ngIf="e.id" class="link margin-right-25" title="Update Eligibility" (click)="updateCourse(e, i)"><i title="Update Eligibility" class="fa fa-save"></i></span>
+          <span class="link margin-right-25" title="Delete Eligibility" (click)="deleteCourse(e, i)"><i title="Delete Eligibility" class="fa fa-trash"></i></span>
+          <button mat-raised-button *ngIf="!e.id" class="link margin-right-25" title="Add Eligibility" (click)="addCourse(e, i)"><i class="fa fa-plus"></i>&nbsp; Add</button>
+        </div>
+      </div>
     </mat-step>
   </mat-horizontal-stepper>
 </div>

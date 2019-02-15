@@ -1,6 +1,6 @@
 import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import { Subscription } from 'rxjs/Subscription';
-import {ConfirmDeleteService} from '../../shared/confirm-delete/confirm-delete.service';
+import {ConfirmPopupService} from '../../shared/confirm-popup/confirm-popup.service';
 import {ToastrService} from 'ngx-toastr';
 import {FormGroup, FormBuilder, FormControl, Validators} from '@angular/forms';
 import {Observable} from 'rxjs';
@@ -31,20 +31,25 @@ export class SubjectCourseComponent implements OnInit, OnDestroy {
     @ViewChild(MatPaginator) paginator: MatPaginator;
     @ViewChild(MatSort) sort: MatSort;
 
-  /*** confirmDeleteService is to show the popup for confirm delete***/
-    constructor(private confirmDeleteService: ConfirmDeleteService,
+  /*** confirmPopupService is to show the popup for confirm delete***/
+    constructor(private confirmPopupService: ConfirmPopupService,
                 private subjectService: SubjectService,
                 private authenticationService: AuthenticationService,
                 private toastr: ToastrService,
                 private fb: FormBuilder) {}
 
     ngOnInit() {
-      this.userContext = this.authenticationService.getUserContext();
-      this.schoolInfoId = this.userContext.currentAcademicSession.schoolInfo.id;
-
+      this.subscriptionList.push(this.authenticationService.getUserContextObservable().subscribe((data) => {
+        this.userContext = data;
+        this.schoolInfoId = this.userContext.currentAcademicSession.schoolInfo.id;
+      }));
       this.subscriptionList.push(
-        this.confirmDeleteService.confirmDelete.subscribe((course) => {
-          this.removeCourse(course);
+        this.confirmPopupService.confirmDelete.subscribe((data) => {
+          if (data.popupType === 'newMasterSubject') {
+            this.confirmAddNewMasterSubject(data.masterSubject);
+          } else {
+            this.removeCourse(data.course);
+          }
         }),
       );
     }
@@ -60,18 +65,19 @@ export class SubjectCourseComponent implements OnInit, OnDestroy {
 
     getCourses() {
       this.subjectService.getCoursesBySchoolInfoAndGrade(this.schoolInfoId, this.grade).subscribe((data) => {
-        console.log(data);
         this.courses = data;
         this.dataSource = new MatTableDataSource(this.courses);
         this.dataSource.paginator = this.paginator;
         this.dataSource.sort = this.sort;
       }, (error) => {
         console.log(error);
+        this.toastr.error(error, 'Error', { closeButton: true });
       });
     }
 
     setInitialCourse() {
       this.course = {
+        id: null,
         grade: this.grade,
         schoolInfoId: this.schoolInfoId,
       };
@@ -91,7 +97,6 @@ export class SubjectCourseComponent implements OnInit, OnDestroy {
         .valueChanges
         .pipe(
           switchMap(value => {
-              console.log(value);
               if (value.length > 3) {
                 return this.subjectService.searchMasterSubject(value);
               }
@@ -117,6 +122,22 @@ export class SubjectCourseComponent implements OnInit, OnDestroy {
         }
       }
       return true;
+    }
+
+    confirmAddNewMasterSubject(masterSubject) {
+      this.subjectService.createMasterSubject({name: masterSubject}).subscribe((data) => {
+        this.toastr.success('Master Subject Added', 'Success', { closeButton: true });
+      }, (error) => {
+        console.log(error);
+        this.toastr.error(error, 'Error', { closeButton: true });
+      });
+    }
+
+    addNewMasterSubject() {
+      const masterSubject = this.subjectCourseForm.get('masterSubject').value;
+      /*** send the object that you want to get in return after confirming delete in confirmPopupService here as data***/
+      this.confirmPopupService.showPopup.emit({data: {masterSubject: masterSubject, popupType: "newMasterSubject"},
+        completeMessage: `Do you want to add ${masterSubject} as Master Subject?`, popUpHeader: 'Add Master Subject'});
     }
 
     displayFn(subject): string | undefined {
@@ -147,7 +168,11 @@ export class SubjectCourseComponent implements OnInit, OnDestroy {
       }
       this.course = this.course || {};
       this.course = Object.assign(this.course, this.subjectCourseForm.value);
-      this.course['masterSubject'] = this.subjectCourseForm.get('masterSubject').value.name;
+      if (this.subjectCourseForm.get('masterSubject').value.name) {
+        this.course['masterSubject'] = this.subjectCourseForm.get('masterSubject').value.name;
+      } else {
+        this.course['masterSubject'] = this.subjectCourseForm.get('masterSubject').value;
+      }
 
       if (this.course['id']) {
         //update course course code should be here
@@ -156,7 +181,7 @@ export class SubjectCourseComponent implements OnInit, OnDestroy {
           this.getCourses();
         }, (error) => {
           console.log(error);
-          this.toastr.error('Error while updating Course', 'Error', { closeButton: true });
+          this.toastr.error(error, 'Error', { closeButton: true });
         });
       } else {
           this.subjectService.createCourse(this.course).subscribe((data) => {
@@ -164,7 +189,7 @@ export class SubjectCourseComponent implements OnInit, OnDestroy {
             this.getCourses();
           }, (error) => {
             console.log(error);
-            this.toastr.error('Error while adding Course', 'Error', { closeButton: true });
+            this.toastr.error(error, 'Error', { closeButton: true });
           });
       }
       this.setInitialCourse();
@@ -180,8 +205,8 @@ export class SubjectCourseComponent implements OnInit, OnDestroy {
     }
 
     deleteCourse(course) {
-      /*** send the object that you want to get in return after confirming delete in confirmDeleteService here as data***/
-      this.confirmDeleteService.delete.emit({data: course, deleteMessage: 'course'});
+      /*** send the object that you want to get in return after confirming delete in confirmPopupService here as data***/
+      this.confirmPopupService.showPopup.emit({data: {course: course, popupType: "deleteCourse"}, deleteMessage: 'course'});
     }
 
     removeCourse(course) {
@@ -190,7 +215,7 @@ export class SubjectCourseComponent implements OnInit, OnDestroy {
         this.getCourses();
       }, (error) => {
         console.log(error);
-        this.toastr.error('Error while deleting Course', 'Error', { closeButton: true });
+        this.toastr.error(error, 'Error', { closeButton: true });
       });
     }
 
