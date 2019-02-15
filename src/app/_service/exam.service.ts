@@ -46,4 +46,8 @@ export class ExamService {
     updateExamCourseDetails(body, examId) {
         return this.http.put<any>(`${environment.apiUrl}/api/exam-course-details/exams/${examId}`, body);
     }
+
+    deleteExamSlotById(id) {
+        return this.http.delete<any>(`${environment.apiUrl}/api/general-slot-details/${id}`);
+    }
 }
