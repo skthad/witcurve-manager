@@ -144,7 +144,7 @@ export class ExamsComponent implements OnInit {
             });
           }
           }
-          this.createSecondFormGroup([]);
+          // this.createSecondFormGroup([]);
           this.displayTwo = true;
         }
       );
@@ -166,7 +166,6 @@ export class ExamsComponent implements OnInit {
   createSecondFormGroup(res) {
     console.log('res > 1', res);
     if (res.length > 1) {
-
       this.secondFormGroup = this._formBuilder.group({
         timeHoursSlotOne: [this.timeHoursSlotOne ? this.timeHoursSlotOne : '', [Validators.required, Validators.max(23), Validators.min(0)]],
         timeHoursSlotTwo: [this.timeHoursSlotTwo ? this.timeHoursSlotTwo : '', [Validators.required, Validators.max(23), Validators.min(0)]],
@@ -249,10 +248,10 @@ export class ExamsComponent implements OnInit {
 
   addSecondSlot() {
     if (!this.secondSlot) {
-      this.secondSlot = true;
       this.secondFormGroup.addControl('timeHoursSlotTwo', new FormControl('', [Validators.required, Validators.max(23), Validators.min(0)]));
       this.secondFormGroup.addControl('timeMiutesSlotTwo', new FormControl('', [Validators.required, Validators.max(59), Validators.min(0)]));
       this.secondFormGroup.addControl('durationMiutesSlotTwo', new FormControl('', Validators.required));
+      this.secondSlot = true;
       console.log(this.secondFormGroup.controls);
     }
   }
