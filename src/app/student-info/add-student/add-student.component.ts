@@ -152,6 +152,7 @@ export class AddStudentComponent implements OnInit {
         });
       } else {
         this.studentService.createStudentStandard(ssObj, this.standardId).subscribe((data) => {
+          this.standardInfo = data[0];
           this.toastr.success('Standard Updated', 'Success', { closeButton: true });
         }, error1 => {
           this.toastr.error('Couldn\'t Update Student\'s Standard', 'Error', { closeButton: true });
