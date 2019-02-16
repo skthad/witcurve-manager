@@ -5,9 +5,18 @@
         <i class="fa fa-list-ul"></i>
         &nbsp;List View
       </ng-template>
-      <mat-form-field>
-        <input matInput (keyup)="applyFilter($event.target.value)" placeholder="Filter">
-      </mat-form-field>
+      <div>
+        <mat-form-field>
+          <input matInput (keyup)="applyFilter($event.target.value)" placeholder="Filter">
+        </mat-form-field>
+
+        <div class="pull-right padding-10">
+          <button mat-mini-fab title="Export as Excel" (click)="exportAsExcel()">
+            <i class="fa fa-file-excel-o"></i>
+          </button>
+
+        </div>
+      </div>
 
       <div class="mat-elevation-z8">
         <table class="directory" mat-table [dataSource]="dataSource" matSort>
