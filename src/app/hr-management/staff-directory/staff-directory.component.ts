@@ -60,7 +60,7 @@ export class StaffDirectoryComponent implements OnInit {
       });
     }
 
-    this.excelService.exportAsExcelFile(exportJson, 'sample');
+    this.excelService.exportAsExcelFile(exportJson, 'Employee');
   }
 
   setBG(bg) {
