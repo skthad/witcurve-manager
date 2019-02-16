@@ -5,6 +5,7 @@
         <i class="fa fa-list-ul"></i>
         &nbsp;List View
       </ng-template>
+
       <div>
         <mat-form-field>
           <input matInput (keyup)="applyFilter($event.target.value)" placeholder="Filter">
@@ -14,7 +15,6 @@
           <button mat-mini-fab title="Export as Excel" (click)="exportAsExcel()">
             <i class="fa fa-file-excel-o"></i>
           </button>
-
         </div>
       </div>
 
