@@ -218,7 +218,7 @@ export class AssignStandardToStudentDialogComponent {
         },
         'rollNo': this.rollNo
       };
-      this.studentService.createStudentStandard(ssObj, this.standardId).subscribe((data) => {
+      this.studentService.createUpdateStudentStandard(ssObj).subscribe((data) => {
         this.toastr.success('Standard Updated', 'Success', { closeButton: true });
         this.dialogRef.close(data);
       }, error1 => {
