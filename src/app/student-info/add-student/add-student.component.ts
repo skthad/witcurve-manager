@@ -144,20 +144,12 @@ export class AddStudentComponent implements OnInit {
         'rollNo': this.rollNo
       };
 
-      if (this.standardInfo) {
-        this.studentService.updateStudentStandard(ssObj).subscribe((data) => {
-          this.toastr.success('Standard Updated', 'Success', { closeButton: true });
-        }, error1 => {
-          this.toastr.error('Couldn\'t Update Student\'s Standard', 'Error', { closeButton: true });
-        });
-      } else {
-        this.studentService.createStudentStandard(ssObj, this.standardId).subscribe((data) => {
-          this.standardInfo = data[0];
-          this.toastr.success('Standard Updated', 'Success', { closeButton: true });
-        }, error1 => {
-          this.toastr.error('Couldn\'t Update Student\'s Standard', 'Error', { closeButton: true });
-        });
-      }
+      this.studentService.createUpdateStudentStandard(ssObj).subscribe((data) => {
+        this.standardInfo = data;
+        this.toastr.success('Standard Updated', 'Success', { closeButton: true });
+      }, error1 => {
+        this.toastr.error('Couldn\'t Update Student\'s Standard', 'Error', { closeButton: true });
+      });
     }
   }
 
