@@ -116,7 +116,6 @@ export class ExamsComponent implements OnInit {
   setInitialSlotsData(res) {
     if (res.length > 0) {
       this.initialSlotsApiBody = [];
-      console.log(res);
       this.slotOneGsdId = +res[0].id;
       this.timeHoursSlotOne = +res[0].start.slice(2);
       this.timeMiutesSlotOne = +res[0].start.slice(-2);
