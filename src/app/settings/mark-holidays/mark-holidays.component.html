@@ -1,3 +1,10 @@
-<p>
-  mark-holidays works!
-</p>
+<div class="mark-holiday">
+  <mat-form-field class="field">
+    <input matInput placeholder="Reason for Holiday" >
+  </mat-form-field>
+  <br>
+  <label>Select Date Range:</label>
+  <br><br>
+  <ngx-daterangepicker-material (choosedDate)="choosedDate($event)">
+  </ngx-daterangepicker-material>
+</div>
