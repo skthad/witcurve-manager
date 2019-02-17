@@ -12,4 +12,8 @@ export class MarkHolidaysComponent implements OnInit {
   ngOnInit() {
   }
 
+  choosedDate(ev) {
+    console.log(ev);
+  }
+
 }
