@@ -1,3 +1,4 @@
+import { AuthenticationService } from 'src/app/_service/auth.service';
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { ExamService } from "../../_service/exam.service";
@@ -17,9 +18,12 @@ export class ExamComponent implements OnInit {
   startDate: any;
   endDate: any;
   showcard: boolean;
+  uc: any;
+  schoolInfoId: any;
 
-  constructor(private router: Router, private examService: ExamService, private _formBuilder: FormBuilder, private standardService: StandardService) {
-
+  constructor(private router: Router, private examService: ExamService, private _formBuilder: FormBuilder, private standardService: StandardService, private authService: AuthenticationService) {
+    this.uc = authService.getUserContext();
+    this.schoolInfoId = this.uc.currentUser.staffDTO.schoolInfo.id;
   }
 
   examsData: Array<any> = [{}];

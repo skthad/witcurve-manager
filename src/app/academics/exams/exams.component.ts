@@ -1,3 +1,4 @@
+import { AuthenticationService } from 'src/app/_service/auth.service';
 import { StandardService } from './../../_service/standard.service';
 import { StaffService } from './../../_service/staff.service';
 import { Component, OnInit } from '@angular/core';
@@ -68,15 +69,19 @@ export class ExamsComponent implements OnInit {
   durationMiutesSlotOne: any;
   durationMiutesSlotTwo: any;
   initialSlotsApiBody: any;
+  uc: any;
+  schoolInfoId: any;
   constructor(private _formBuilder: FormBuilder,
     private staffService: StaffService, private toastr: ToastrService,
     private examService: ExamService,
-    private standardService: StandardService, private router: Router, private route: ActivatedRoute) { }
+    private standardService: StandardService, private router: Router, private route: ActivatedRoute, private authService: AuthenticationService) {
+      this.uc = authService.getUserContext();
+      this.schoolInfoId = this.uc.currentUser.staffDTO.schoolInfo.id;
+     }
 
   ngOnInit() {
-    this.editMode = this.route.snapshot.queryParamMap.get('edit');
-    console.log('typeOf(this.editMode)', typeof (this.editMode));
-    if (this.editMode === 'true') {
+    this.editMode = Boolean(this.route.snapshot.queryParamMap.get('edit'));
+    if (this.editMode) {
       this.selectedClass = this.route.snapshot.queryParamMap.get('grade');
       this.examId = this.route.snapshot.queryParamMap.get('examId');
       this.examService.getExamById(this.examId).subscribe(res => {
@@ -95,56 +100,10 @@ export class ExamsComponent implements OnInit {
       this.createFirstFormGroup();
     }
     this.getStandardList();
-    if (this.editMode === 'true') {
+    if (this.editMode) {
       this.examService.getExamSlotsByGradeAndExamId(this.selectedClass, this.examId).subscribe(
         res => {
-          if (res.length > 0) {
-            this.initialSlotsApiBody = [];
-            console.log(res);
-          this.slotOneGsdId = +res[0].id;
-          this.timeHoursSlotOne = +res[0].start.slice(2);
-          this.timeMiutesSlotOne = +res[0].start.slice(-2);
-          this.durationMiutesSlotOne = res[0].duration;
-          this.initialSlotsApiBody.push({
-            start: res[0].start,
-            duration: res[0].durationSlotOne,
-            recess: res[0].recess,
-            grade: res[0].grade,
-            status: res[0].status,
-            examId: res[0].examId,
-            id: res[0].id
-          });
-          if (res.length > 1) {
-            console.log('lenght > 1');
-            
-            this.slotTwoGsdId = +res[1].id;
-            this.timeHoursSlotTwo = +res[1].start.slice(2);
-            this.timeMiutesSlotTwo = +res[1].start.slice(-2);
-            this.durationMiutesSlotTwo = res[1].duration;
-            this.initialSlotsApiBody.push({
-              start: res[1].start,
-              duration: res[1].durationSlotOne,
-              recess: res[1].recess,
-              grade: res[1].grade,
-              status: res[1].status,
-              examId: res[1].examId,
-              id: res[1].id
-            });
-          }
-          this.createSecondFormGroup(res);
-          this.slotList = [];
-          this.slotList.push({
-            id : this.slotOneGsdId,
-            name: 'Slot 1'
-          });
-          if (this.slotTwoGsdId) {
-            this.slotList.push({
-              id : this.slotTwoGsdId,
-              name: 'Slot 2'
-            });
-          }
-          }
-          // this.createSecondFormGroup([]);
+          this.setInitialSlotsData(res);
           this.displayTwo = true;
         }
       );
@@ -154,6 +113,53 @@ export class ExamsComponent implements OnInit {
     }
   }
 
+  setInitialSlotsData(res) {
+    if (res.length > 0) {
+      this.initialSlotsApiBody = [];
+      console.log(res);
+      this.slotOneGsdId = +res[0].id;
+      this.timeHoursSlotOne = +res[0].start.slice(2);
+      this.timeMiutesSlotOne = +res[0].start.slice(-2);
+      this.durationMiutesSlotOne = res[0].duration;
+      this.initialSlotsApiBody.push({
+        start: res[0].start,
+        duration: res[0].durationSlotOne,
+        recess: res[0].recess,
+        grade: res[0].grade,
+        status: res[0].status,
+        examId: res[0].examId,
+        id: res[0].id
+      });
+      if (res.length > 1) {
+        this.secondSlot = true;
+        this.slotTwoGsdId = +res[1].id;
+        this.timeHoursSlotTwo = +res[1].start.slice(2);
+        this.timeMiutesSlotTwo = +res[1].start.slice(-2);
+        this.durationMiutesSlotTwo = res[1].duration;
+        this.initialSlotsApiBody.push({
+          start: res[1].start,
+          duration: res[1].durationSlotOne,
+          recess: res[1].recess,
+          grade: res[1].grade,
+          status: res[1].status,
+          examId: res[1].examId,
+          id: res[1].id
+        });
+      }
+      this.createSecondFormGroup(res);
+      this.slotList = [];
+      this.slotList.push({
+        id: this.slotOneGsdId,
+        name: 'Slot 1'
+      });
+      if (this.slotTwoGsdId) {
+        this.slotList.push({
+          id: this.slotTwoGsdId,
+          name: 'Slot 2'
+        });
+      }
+    }
+  }
   createFirstFormGroup() {
     this.firstFormGroup = this._formBuilder.group({
       examName: [this.examName ? this.examName : '', Validators.required],
@@ -192,22 +198,24 @@ export class ExamsComponent implements OnInit {
 
   firstStepSubmit(stepper: MatStepper) {
     if (this.firstFormGroup.valid) {
-      const apiBody = {
-        startDate: this.startDate,
-        endDate: this.endDate,
-        name: this.firstFormGroup.controls.examName.value,
-        grade: this.selectedGrade,
-        schoolInfoId: 1
-      };
       this.startDate = this.getFormattedDate(this.firstFormGroup.controls.startDate.value);
       this.endDate = this.getFormattedDate(this.firstFormGroup.controls.endDate.value);
       this.selectedGrade = this.firstFormGroup.controls.selectedGrade.value;
       this.getExamBuffferBoard();
       this.getCourseList(this.selectedGrade);
-      if (this.editMode === 'true' || this.examId) {
+      const apiBody = {
+        startDate: this.startDate,
+        endDate: this.endDate,
+        name: this.firstFormGroup.controls.examName.value,
+        grade: this.selectedGrade,
+        schoolInfoId: this.schoolInfoId
+      };
+      if (this.editMode || this.examId) {
         apiBody['id'] = this.examId;
+        console.log('updated exam apiBody', apiBody);
         this.examService.updateExam(apiBody).subscribe((res: any) => {
           if (res) {
+            console.log('updated exam response', res);
             this.firstFormResponse = res;
             this.examId = this.firstFormResponse.id;
             stepper.next();
@@ -218,8 +226,10 @@ export class ExamsComponent implements OnInit {
             console.log(err);
           });
       } else {
+        console.log('created exam apiBody', apiBody);
         this.staffService.createExam(apiBody).subscribe((res: any) => {
           if (res) {
+            console.log('created exam response', res);
             this.firstFormResponse = res;
             this.examId = this.firstFormResponse.id;
             stepper.next();
@@ -278,23 +288,23 @@ export class ExamsComponent implements OnInit {
       const slotOneStart =
         ('0' + this.secondFormGroup.controls.timeHoursSlotOne.value).slice(-2)
         + ('0' + this.secondFormGroup.controls.timeMiutesSlotOne.value).slice(-2);
-        const durationSlotOne = this.secondFormGroup.controls.durationMiutesSlotOne.value;
-        const apiBody = [];
-        apiBody.push({
-          start: slotOneStart,
-          duration: durationSlotOne,
-          recess: false,
-          grade: this.selectedGrade,
-          status: 'ACTIVE',
-          examId: this.examId,
-          id: this.initialSlotsApiBody[0].id ? this.initialSlotsApiBody[0].id : 0
-        });
-        let slotTwoStart = null;
-        let durationSlotTwo = null;
-        if (this.secondSlot) {
-         slotTwoStart =
-        ('0' + this.secondFormGroup.controls.timeHoursSlotTwo.value).slice(-2)
-        + ('0' + this.secondFormGroup.controls.timeMiutesSlotTwo.value).slice(-2);
+      const durationSlotOne = this.secondFormGroup.controls.durationMiutesSlotOne.value;
+      const apiBody = [];
+      apiBody.push({
+        start: slotOneStart,
+        duration: durationSlotOne,
+        recess: false,
+        grade: this.selectedGrade,
+        status: 'ACTIVE',
+        examId: this.examId,
+        id: this.initialSlotsApiBody[0].id ? this.initialSlotsApiBody[0].id : 0
+      });
+      let slotTwoStart = null;
+      let durationSlotTwo = null;
+      if (this.secondSlot) {
+        slotTwoStart =
+          ('0' + this.secondFormGroup.controls.timeHoursSlotTwo.value).slice(-2)
+          + ('0' + this.secondFormGroup.controls.timeMiutesSlotTwo.value).slice(-2);
         durationSlotTwo = this.secondFormGroup.controls.durationMiutesSlotTwo.value;
         apiBody.push({
           start: slotTwoStart,
@@ -305,165 +315,24 @@ export class ExamsComponent implements OnInit {
           examId: this.examId,
           id: this.initialSlotsApiBody[1] ? this.initialSlotsApiBody[1].id : 0
         });
+      }
+      if (this.initialSlotsApiBody.length > 0) {
+        if (!this.areEqual(this.initialSlotsApiBody[0], apiBody[0]) || !this.areEqual(this.initialSlotsApiBody[1], apiBody[1])) {
+          this.examService.updateExamSlots(apiBody).subscribe(res => {
+            if (res) {
+              this.setInitialSlotsData(res);
+              stepper.next();
+            }
+          });
         }
-        if (this.initialSlotsApiBody.length > 0) {
-          if (!this.areEqual(this.initialSlotsApiBody[0], apiBody[0]) || !this.areEqual(this.initialSlotsApiBody[1], apiBody[1])) {
-            this.examService.updateExamSlots(apiBody).subscribe(res => {
-                      if (res) {
-                        if (res.length > 0) {
-                          this.initialSlotsApiBody = [];
-                          console.log(res);
-                        this.slotOneGsdId = +res[0].id;
-                        this.timeHoursSlotOne = +res[0].start.slice(2);
-                        this.timeMiutesSlotOne = +res[0].start.slice(-2);
-                        this.durationMiutesSlotOne = res[0].duration;
-                        this.initialSlotsApiBody.push({
-                          start: res[0].start,
-                          duration: res[0].durationSlotOne,
-                          recess: res[0].recess,
-                          grade: res[0].grade,
-                          status: res[0].status,
-                          examId: res[0].examId,
-                          id: res[0].id
-                        });
-                        if (res.length > 1) {
-                          this.slotTwoGsdId = +res[1].id;
-                          this.timeHoursSlotTwo = +res[1].start.slice(2);
-                          this.timeMiutesSlotTwo = +res[1].start.slice(-2);
-                          this.durationMiutesSlotTwo = res[1].duration;
-                          this.initialSlotsApiBody.push({
-                            start: res[1].start,
-                            duration: res[1].durationSlotOne,
-                            recess: res[1].recess,
-                            grade: res[1].grade,
-                            status: res[1].status,
-                            examId: res[1].examId,
-                            id: res[1].id
-                          });
-                        }
-                      }
-                        this.slotList = [];
-                        this.slotOneGsdId = res[0].id;
-                        this.slotTwoGsdId = res.length > 1 ? res[1].id : null;
-                        this.slotList.push({
-                          id : this.slotOneGsdId,
-                          name: 'Slot 1'
-                        });
-                        if (this.slotTwoGsdId) {
-                          this.secondSlot = true;
-                          this.slotList.push({
-                            id : this.slotTwoGsdId,
-                            name: 'Slot 2'
-                          });
-                        }
-                        stepper.next();
-                      }
-                    });
+      } else {
+        this.examService.createExamSlots(apiBody).subscribe((res: any) => {
+          if (res) {
+            this.setInitialSlotsData(res);
+            stepper.next();
           }
-        } else {
-          this.examService.createExamSlots(apiBody).subscribe((res: any) => {
-                if (res) {
-                  if (res.length > 0) {
-                    this.initialSlotsApiBody = [];
-                    console.log(res);
-                  this.slotOneGsdId = +res[0].id;
-                  this.timeHoursSlotOne = +res[0].start.slice(2);
-                  this.timeMiutesSlotOne = +res[0].start.slice(-2);
-                  this.durationMiutesSlotOne = res[0].duration;
-                  this.initialSlotsApiBody.push({
-                    start: res[0].start,
-                    duration: res[0].durationSlotOne,
-                    recess: res[0].recess,
-                    grade: res[0].grade,
-                    status: res[0].status,
-                    examId: res[0].examId,
-                    id: res[0].id
-                  });
-                  if (res.length > 1) {
-                    this.secondSlot = true;
-                    this.slotTwoGsdId = +res[1].id;
-                    this.timeHoursSlotTwo = +res[1].start.slice(2);
-                    this.timeMiutesSlotTwo = +res[1].start.slice(-2);
-                    this.durationMiutesSlotTwo = res[1].duration;
-                    this.initialSlotsApiBody.push({
-                      start: res[1].start,
-                      duration: res[1].durationSlotOne,
-                      recess: res[1].recess,
-                      grade: res[1].grade,
-                      status: res[1].status,
-                      examId: res[1].examId,
-                      id: res[1].id
-                    });
-                  }
-                }
-                  this.slotOneGsdId = res[0].id;
-                  this.slotTwoGsdId = res.length > 1 ? res[1].id : null;
-                  this.slotList.push({
-                                id : this.slotOneGsdId,
-                                name: 'Slot 1'
-                              });
-                              if (this.slotTwoGsdId) {
-                                this.slotList.push({
-                                  id : this.slotTwoGsdId,
-                                  name: 'Slot 2'
-                                });
-                              }
-                              stepper.next();
-                }
-              });
-        }
-      // if (this.editMode === 'true') {
-      //   let noUpdate = false;
-      //   if (this.initialSlotsApiBody.length > 0) {
-      //     const apiCompare = apiBody;
-      //     apiCompare[0].id = this.initialSlotsApiBody[0].id;
-      //     if (apiBody.length > 1 && this.initialSlotsApiBody.length > 1) {
-      //       apiCompare[1].id = this.initialSlotsApiBody[1].id;
-      //     }
-      //     noUpdate = this.areEqual(apiCompare, this.initialSlotsApiBody);
-      //     console.log('noUpdate', noUpdate);
-      //   }
-      //   // this.examService.deleteExamSlotsByGradeAndExamId(this.selectedClass, this.examId).subscribe(
-      //   //   res => {
-      //   //     console.log('deleted');
-      //   //   }
-      //   // );
-      //   if (noUpdate) {
-      //     stepper.next();
-      //   } else {
-      //     if (apiBody.length === this.initialSlotsApiBody.length) {
-      //       this.examService.updateExam(apiBody).subscribe(res => {
-      //         if (res) {
-      //           this.slotList = [];
-      //           this.slotOneGsdId = res[0].id;
-      //           this.slotTwoGsdId = res.length > 1 ? res[1].id : null;
-      //           this.slotList.push({
-      //             id : this.slotOneGsdId,
-      //             name: 'Slot 1'
-      //           });
-      //           if (this.slotTwoGsdId) {
-      //             this.slotList.push({
-      //               id : this.slotTwoGsdId,
-      //               name: 'Slot 2'
-      //             });
-      //           }
-      //           stepper.next();
-      //         }
-      //       });
-      //     } else {
-            
-      //     }
-      //   }
-      // } else {
-      //   this.examService.createExamSlots(apiBody).subscribe((res: any) => {
-      //     if (res) {
-      //       this.slotOneGsdId = res[0].id;
-      //       this.slotTwoGsdId = res.length > 1 ? res[1].id : null;
-      //       stepper.next();
-      //       // this.secondFormGroup.reset();
-      //     }
-      //   });
-      // }
+        });
+      }
     } else {
       console.log('invalid form');
     }
@@ -551,12 +420,13 @@ export class ExamsComponent implements OnInit {
     for (let i = 0; i <= difference; i++) {
       if (moment(day).format('ddd') !== 'Sun') {
         this.examDays.push({
-          date: day
+          date: moment(day).format('YYYY-MM-DD')
         });
       }
       day = moment(this.startDate).add(i + 1, 'd').format('YYYY-MM-DD');
     }
-    this.dataSource = new MatTableDataSource(this.examDays);
+    console.log('examDays', this.examDays);
+    // this.dataSource = new MatTableDataSource(this.examDays);
   }
 
   getDate(date) {
@@ -568,37 +438,20 @@ export class ExamsComponent implements OnInit {
     const apibodyUpdated = [];
     this.examCreationArray.forEach(element => {
       if (element.date && element.gsdId && element.fullMarks && element.courseId) {
-        if (element.saved === true) {
-          apibodyUpdated.push({
-            fullMarks: Number(element.fullMarks),
-            gsd: { id: element.gsdId },
-            date: element.date,
-            id: element.savedId,
-            course: { id: element.courseId }
-          });
-        } else {
-          apibodyNew.push({
-            fullMarks: Number(element.fullMarks),
-            gsd: { id: element.gsdId },
-            date: element.date,
-            course: { id: element.courseId }
-          });
-        }
+        apibodyUpdated.push({
+          fullMarks: Number(element.fullMarks),
+          gsd: { id: element.gsdId },
+          date: element.date,
+          id: element.savedId,
+          course: { id: element.courseId }
+        });
       }
     });
     if (apibodyUpdated.length > 0) {
       console.log('apibodyUpdated', apibodyUpdated);
-      this.staffService.updateExamCourseDetails(apibodyUpdated, this.examId).subscribe((res) => {
-        console.log('apibodyUpdated res', res);
-      });
-    }
-    if (apibodyNew.length === 0) {
-      this.toastr.error('Please fill the required details', 'Error', { closeButton: true });
-    } else {
-      // createExamCourseDetails POST
-      console.log('apibodyNew', apibodyNew);
-      this.staffService.createExamCourseDetails(apibodyNew, this.examId).subscribe((res) => {
+      this.staffService.createExamCourseDetails(apibodyUpdated, this.examId).subscribe((res) => {
         if (res) {
+          console.log('apibodyUpdated res', res);
           this.toastr.success('Exam Creation Completed Sussesfully', 'Success', { closeButton: true });
           stepper.reset();
           this.router.navigate(['/academics/exam']);
@@ -607,6 +460,9 @@ export class ExamsComponent implements OnInit {
         err => {
           this.toastr.error('Something went wrong, Please call support', 'Error', { closeButton: true });
         });
+      // this.staffService.updateExamCourseDetails(apibodyUpdated, this.examId).subscribe((res) => {
+      //   console.log('apibodyUpdated res', res);
+      // });
     }
   }
 
