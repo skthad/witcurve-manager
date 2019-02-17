@@ -10,7 +10,7 @@
     <div class="col-num-3">
       <div class="class-select">
         <mat-form-field>
-          <mat-select [(value)]="selectedClass" formControlName="selectedGrade" matInput placeholder="Select Grade"
+          <mat-select formControlName="selectedGrade" matInput placeholder="Select Grade"
             (selectionChange)="onChange($event)" required>
             <mat-option>None</mat-option>
             <div class="multiple-options" *ngFor="let class of schoolClassList">
@@ -23,13 +23,13 @@
     <div class="col-num-3">
       <div class="dates-wrapper">
         <mat-form-field class="name">
-          <input matInput [min]="minDate" [max]="maxDate" formControlName="startDate" [matDatepicker]="picker1"
+          <input matInput formControlName="startDate" [matDatepicker]="picker1"
             matInput placeholder="Start date">
           <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
           <mat-datepicker #picker1></mat-datepicker>
         </mat-form-field>
         <mat-form-field class="name">
-          <input matInput [min]="minDate" [max]="maxDate" formControlName="endDate" [matDatepicker]="picker2" matInput
+          <input matInput formControlName="endDate" [matDatepicker]="picker2" matInput
             placeholder="End date">
           <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
           <mat-datepicker #picker2></mat-datepicker>
