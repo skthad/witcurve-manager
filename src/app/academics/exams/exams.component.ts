@@ -170,7 +170,6 @@ export class ExamsComponent implements OnInit {
   }
 
   createSecondFormGroup(res) {
-    console.log('res > 1', res);
     if (res.length > 1) {
       this.secondFormGroup = this._formBuilder.group({
         timeHoursSlotOne: [this.timeHoursSlotOne ? this.timeHoursSlotOne : '', [Validators.required, Validators.max(23), Validators.min(0)]],
@@ -181,7 +180,6 @@ export class ExamsComponent implements OnInit {
         durationMiutesSlotTwo: [this.durationMiutesSlotTwo ? this.durationMiutesSlotTwo : '', Validators.required]
       });
       this.secondSlot = true;
-      console.log('lenght > 1');
     } else {
       this.secondFormGroup = this._formBuilder.group({
         timeHoursSlotOne: [this.timeHoursSlotOne ? this.timeHoursSlotOne : '', [Validators.required, Validators.max(23), Validators.min(0)]],
@@ -189,7 +187,6 @@ export class ExamsComponent implements OnInit {
         durationMiutesSlotOne: [this.durationMiutesSlotOne ? this.durationMiutesSlotOne : '', Validators.required]
       });
     }
-    console.log(this.secondFormGroup.controls);
   }
 
   getFormattedDate(date) {
@@ -212,10 +209,8 @@ export class ExamsComponent implements OnInit {
       };
       if (this.editMode || this.examId) {
         apiBody['id'] = this.examId;
-        console.log('updated exam apiBody', apiBody);
         this.examService.updateExam(apiBody).subscribe((res: any) => {
           if (res) {
-            console.log('updated exam response', res);
             this.firstFormResponse = res;
             this.examId = this.firstFormResponse.id;
             stepper.next();
@@ -226,10 +221,8 @@ export class ExamsComponent implements OnInit {
             console.log(err);
           });
       } else {
-        console.log('created exam apiBody', apiBody);
         this.staffService.createExam(apiBody).subscribe((res: any) => {
           if (res) {
-            console.log('created exam response', res);
             this.firstFormResponse = res;
             this.examId = this.firstFormResponse.id;
             stepper.next();
@@ -246,7 +239,6 @@ export class ExamsComponent implements OnInit {
   getExamCourseDetails() {
     this.examService.getExamCourseDetailsByGradeAndExamId(this.selectedGrade, this.examId).subscribe(
       res => {
-        console.log(res);
         if (res) {
           this.examTable = res;
           this.getCourseList(this.selectedGrade);
@@ -262,7 +254,6 @@ export class ExamsComponent implements OnInit {
       this.secondFormGroup.addControl('timeMiutesSlotTwo', new FormControl('', [Validators.required, Validators.max(59), Validators.min(0)]));
       this.secondFormGroup.addControl('durationMiutesSlotTwo', new FormControl('', Validators.required));
       this.secondSlot = true;
-      console.log(this.secondFormGroup.controls);
     }
   }
 
@@ -273,7 +264,6 @@ export class ExamsComponent implements OnInit {
       this.secondFormGroup.removeControl('timeMiutesSlotTwo');
       this.secondFormGroup.removeControl('durationMiutesSlotTwo');
     }
-    console.log(this.secondFormGroup.controls);
     if (this.initialSlotsApiBody.length > 1) {
       this.examService.deleteExamSlotById(this.initialSlotsApiBody[1].id).subscribe(
         res => {
@@ -341,12 +331,9 @@ export class ExamsComponent implements OnInit {
   getCourseList(grade) {
     this.staffService.getCourseBySchoolInfoAndGrade(grade).subscribe((res) => {
       if (res) {
-        console.log('this.examCreationArray', this.examCreationArray);
         this.selectedGradeCourses = res;
-        console.log('selectedGradeCourses', this.selectedGradeCourses);
         if (this.examTable.length !== 0) {
           const savedData = this.examTable;
-          console.log('savedData', savedData);
           this.examCreationArray = [];
           const bufferArray1 = [];
           const bufferArray2 = [];
@@ -363,10 +350,8 @@ export class ExamsComponent implements OnInit {
             });
             bufferArrayCheck.push(element.course.id);
           });
-          // get elements not in buffer array into excreation array;
           this.selectedGradeCourses.forEach(element => {
             if (bufferArrayCheck.indexOf(element.id) === -1) {
-              // this.examCreationArray.push({
               bufferArray2.push({
                 courseName: element.masterSubject,
                 courseId: element.id,
@@ -379,7 +364,6 @@ export class ExamsComponent implements OnInit {
             }
           });
           this.examCreationArray = [...bufferArray1, ...bufferArray2];
-          console.log('this.examCreationArray', this.examCreationArray);
         } else {
           this.examCreationArray = [];
           this.selectedGradeCourses.forEach(element => {
@@ -393,13 +377,11 @@ export class ExamsComponent implements OnInit {
               fullMarks: null
             });
           });
-          console.log('this.examCreationArray else', this.examCreationArray);
         }
       }
     });
   }
   changed(e, index) {
-    console.log('changed');
     if (this.examCreationArray[index].date && this.examCreationArray[index].gsdId) {
       const result1 = this.examCreationArray.filter(element =>
         (element.date === this.examCreationArray[index].date && element.gsdId === this.examCreationArray[index].gsdId));
@@ -425,8 +407,6 @@ export class ExamsComponent implements OnInit {
       }
       day = moment(this.startDate).add(i + 1, 'd').format('YYYY-MM-DD');
     }
-    console.log('examDays', this.examDays);
-    // this.dataSource = new MatTableDataSource(this.examDays);
   }
 
   getDate(date) {
@@ -448,10 +428,8 @@ export class ExamsComponent implements OnInit {
       }
     });
     if (apibodyUpdated.length > 0) {
-      console.log('apibodyUpdated', apibodyUpdated);
       this.staffService.createExamCourseDetails(apibodyUpdated, this.examId).subscribe((res) => {
         if (res) {
-          console.log('apibodyUpdated res', res);
           this.toastr.success('Exam Creation Completed Sussesfully', 'Success', { closeButton: true });
           stepper.reset();
           this.router.navigate(['/academics/exam']);
@@ -460,9 +438,6 @@ export class ExamsComponent implements OnInit {
         err => {
           this.toastr.error('Something went wrong, Please call support', 'Error', { closeButton: true });
         });
-      // this.staffService.updateExamCourseDetails(apibodyUpdated, this.examId).subscribe((res) => {
-      //   console.log('apibodyUpdated res', res);
-      // });
     }
   }
 
