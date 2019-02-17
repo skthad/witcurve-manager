@@ -69,7 +69,6 @@ export class ExamComponent implements OnInit {
       };
       this.examService.getExamsBySchoolInfoAndGrade(schoolInfo).subscribe((data) => {
         this.examsData = data;
-        console.log(' this.examsData',  this.examsData);
         this.showcard = true;
       });
 
