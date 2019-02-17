@@ -23,8 +23,8 @@
     <div class="col-num-3">
       <div class="dates-wrapper">
         <mat-form-field class="name">
-          <input matInput [min]="minDate" [max]="maxDate" formControlName="startDate" [matDatepicker]="picker1" matInput
-            placeholder="Start date">
+          <input matInput [min]="minDate" [max]="maxDate" formControlName="startDate" [matDatepicker]="picker1"
+            matInput placeholder="Start date">
           <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
           <mat-datepicker #picker1></mat-datepicker>
         </mat-form-field>
@@ -50,12 +50,17 @@
         </mat-card-header>
         <mat-card-content>
           <div class="exam-content">
-            <div>{{exam.startDate}}</div>
-            <div>{{exam.endDate}}</div>
-            <div>{{exam.grade}}</div>
+            <div>Exam Start Date : {{exam.startDate}}</div>
+            <div>Exam End Date : {{exam.endDate}}</div>
+            <div>Grade : {{exam.grade}}</div>
+            <div>Exam Status : {{exam.status}}</div>
           </div>
           <div class="exam-view">
-            <mat-card-actions align="end"> <button mat-stroked-button>View / Add Scores</button> </mat-card-actions>
+            <mat-card-actions align="end">
+              <button mat-stroked-button (click)="goToExam(exam.grade, exam.id)" *ngIf="exam.status === 'PUBLISHED'" >View / Add Scores</button>
+              <button mat-stroked-button (click)="editExam(exam.grade, exam.id)" *ngIf="exam.status === 'DRAFT'">Edit Exam</button>
+              <button mat-stroked-button (click)="deleteExam(exam.id)" *ngIf="exam.status === 'DRAFT'">Delete Exam</button>
+            </mat-card-actions>
           </div>
           <div class="clearfix"></div>
         </mat-card-content>

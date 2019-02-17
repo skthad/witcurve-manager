@@ -4,10 +4,16 @@ import { map, catchError } from 'rxjs/operators';
 
 import { environment } from '../../environments/environment';
 import { throwError } from 'rxjs';
+import { AuthenticationService } from './auth.service';
 
 @Injectable()
 export class StandardService {
-  constructor(private http: HttpClient) { }
+  uc: any;
+  schoolInfoId: any;
+  constructor(private http: HttpClient, private authService: AuthenticationService) { 
+    this.uc = authService.getUserContext();
+    this.schoolInfoId = this.uc.currentUser.staffDTO.schoolInfo.id;
+  }
 
   updateStandard(standard) {
     return this.http.put<any>(`${environment.apiUrl}/api/standards`, standard);
@@ -73,7 +79,7 @@ export class StandardService {
     return this.http.get<any>(`${environment.apiUrl}/api/standards/${standardId}`);
   }
 
-  getStandardListBySchoolId(schoolInfoId = 1) {
+  getStandardListBySchoolId(schoolInfoId = this.schoolInfoId) {
     return this.http.get<any>(`${environment.apiUrl}/api/standards/school-info/${schoolInfoId}`);
   }
 

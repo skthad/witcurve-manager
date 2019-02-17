@@ -17,6 +17,7 @@ import {MatSelectModule} from '@angular/material/select';
 import {MatButtonToggleModule} from '@angular/material/button-toggle';
 import {MatCardModule} from '@angular/material/card';
 import { ExamComponent } from './exam/exam.component';
+import { MarksEntryComponent } from './exam/marks-entry/marks-entry.component';
 import { SyllabusComponent } from './syllabus/syllabus.component';
 import {SyllabusService} from '../_service/syllabus.service';
 
@@ -41,8 +42,8 @@ import {SyllabusService} from '../_service/syllabus.service';
     ],
     providers: [SyllabusService],
     declarations: [
+        MarksEntryComponent,
       AcademicsComponent,
-      SyllabusComponent,
       ExamsComponent,
       ExamComponent,
       SyllabusComponent

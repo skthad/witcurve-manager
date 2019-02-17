@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { AcademicsComponent } from './academics.component';
 import { ExamsComponent } from './exams/exams.component';
+import { MarksEntryComponent } from './exam/marks-entry/marks-entry.component';
 import {ExamComponent} from './exam/exam.component';
 import {SyllabusComponent} from './syllabus/syllabus.component';
 
@@ -35,7 +36,16 @@ const CHILD_ROUTES: Routes = [{
       pageTitle: 'exam.title',
       breadcrumb: 'Exam'
     },
-}
+},
+{
+    path: 'marks',
+    component: MarksEntryComponent,
+    data: {
+        authorities: [],
+        pageTitle: 'attendance.title',
+        breadcrumb: 'Marks'
+    }
+},
 ];
 
 export const ACADEMICS_ROUTE: Routes = [{

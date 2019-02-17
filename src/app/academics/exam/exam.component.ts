@@ -1,3 +1,4 @@
+import { AuthenticationService } from 'src/app/_service/auth.service';
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { ExamService } from "../../_service/exam.service";
@@ -17,9 +18,12 @@ export class ExamComponent implements OnInit {
   startDate: any;
   endDate: any;
   showcard: boolean;
+  uc: any;
+  schoolInfoId: any;
 
-  constructor(private router: Router, private examService: ExamService, private _formBuilder: FormBuilder, private standardService: StandardService) {
-
+  constructor(private router: Router, private examService: ExamService, private _formBuilder: FormBuilder, private standardService: StandardService, private authService: AuthenticationService) {
+    this.uc = authService.getUserContext();
+    this.schoolInfoId = this.uc.currentUser.staffDTO.schoolInfo.id;
   }
 
   examsData: Array<any> = [{}];
@@ -35,9 +39,8 @@ export class ExamComponent implements OnInit {
       selectedGrade: ['', Validators.required]
     });
   }
-  h
   goToExamCreation() {
-    this.router.navigate(['/academics/exams']);
+    this.router.navigate(['/academics/exams'], {queryParams : {edit: false}});
   }
 
   getStandardList() {
@@ -58,12 +61,12 @@ export class ExamComponent implements OnInit {
 
   getExams() {
     if (this.firstFormGroup.value.startDate != null && this.firstFormGroup.value.endDate && this.firstFormGroup.value.selectedGrade) {
-      var schoolInfo = {
+      const schoolInfo = {
         startDate: moment(this.firstFormGroup.value.startDate).format('YYYY-MM-DD'),
         endDate: moment(this.firstFormGroup.value.endDate).format('YYYY-MM-DD'),
         schoolInfo: 1,
         grade: this.firstFormGroup.value.selectedGrade
-      }
+      };
       this.examService.getExamsBySchoolInfoAndGrade(schoolInfo).subscribe((data) => {
         this.examsData = data;
         this.showcard = true;
@@ -71,9 +74,24 @@ export class ExamComponent implements OnInit {
 
     }
   }
+
+  goToExam(grade, examId) {
+    this.router.navigate(['/academics/marks'], {queryParams: {examId: examId, grade: grade}});
+  }
   onChange(event): void {
     this.examsData = null;
     this.showcard = false;
   }
 
+  deleteExam(examId) {
+    this.examService.deleteExamById(examId).subscribe(
+      res => {
+        this.getExams();
+      }
+    );
+  }
+
+  editExam(grade, examId) {
+    this.router.navigate(['/academics/exams'], {queryParams : {edit: true, grade: grade, examId: examId}});
+  }
 }
