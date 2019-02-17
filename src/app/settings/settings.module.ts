@@ -8,6 +8,7 @@ import { MarkHolidaysComponent } from './mark-holidays/mark-holidays.component';
 import { DefineGradesComponent } from './define-grades/define-grades.component';
 import {RouterModule} from '@angular/router';
 import {SETTINGS} from './settings.route';
+import {NgxDaterangepickerMd} from 'ngx-daterangepicker-material';
 
 @NgModule({
   declarations: [PayrollCycleComponent, MarkHolidaysComponent, DefineGradesComponent],
@@ -16,6 +17,7 @@ import {SETTINGS} from './settings.route';
     ReactiveFormsModule,
     MaterialModule,
     CommonModule,
+    NgxDaterangepickerMd.forRoot(),
     RouterModule.forChild([...SETTINGS]),
   ]
 })
