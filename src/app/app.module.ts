@@ -22,6 +22,7 @@ import {SubjectService} from './_service/subject.service';
 import {ExamService} from './_service/exam.service';
 import {WitcurveSettingsModule} from './settings/settings.module';
 import {HTTPListener, HTTPStatus} from './_interceptors/loader.interceptor';
+import {ExcelService} from './_service/excel.service';
 
 const LoaderServices = [HTTPListener, HTTPStatus];
 
@@ -48,6 +49,7 @@ const LoaderServices = [HTTPListener, HTTPStatus];
   providers: [
     AuthenticationService,
     GlobalService,
+    ExcelService,
     ExamService,
     SubjectService,
     ...LoaderServices,

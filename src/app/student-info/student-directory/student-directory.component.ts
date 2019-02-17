@@ -6,6 +6,7 @@ import {Router} from '@angular/router';
 import * as moment from 'moment';
 import {AuthenticationService} from '../../_service/auth.service';
 import {ToastrService} from 'ngx-toastr';
+import {ExcelService} from '../../_service/excel.service';
 
 @Component({
   selector: 'app-student-directory',
@@ -32,7 +33,7 @@ export class StudentDirectoryComponent implements OnInit {
   moment = moment;
 
   constructor(private studentService: StudentService, private router: Router, private authService: AuthenticationService,
-              public dialog: MatDialog) {}
+              public dialog: MatDialog, private excelService: ExcelService) {}
 
   ngOnInit() {
     this.uc = this.authService.getUserContext();
@@ -104,6 +105,33 @@ export class StudentDirectoryComponent implements OnInit {
     if (this.dataSource.paginator) {
       this.dataSource.paginator.firstPage();
     }
+  }
+
+  exportAsExcel() {
+    const exportJson = [];
+    for (const ss of this.studentListRaw) {
+      exportJson.push({
+        'Admission Id': ss.student.admissionId,
+        'User Name': ss.student.userName,
+        'First Name': ss.student.firstName,
+        'Middle Name': ss.student.middleName,
+        'Last Name': ss.student.lastName,
+        'DOB': ss.student.dateOfBirth,
+        'Gender': ss.student.gender,
+        'Class': ss.standard.grade + '-' + ss.standard.section,
+        'Roll No': ss.rollNo,
+        'Phone': ss.student.registeredMobileNumber,
+        'Address line1': ss.student.address1,
+        'Address line2': ss.student.address2,
+        'City': ss.student.city,
+        'District': ss.student.district,
+        'Pincode': ss.student.pincode,
+        'State': ss.student.state,
+        'Country': ss.student.country,
+      });
+    }
+
+    this.excelService.exportAsExcelFile(exportJson, 'Student');
   }
 
   applyFilterU(filterValue: string) {
