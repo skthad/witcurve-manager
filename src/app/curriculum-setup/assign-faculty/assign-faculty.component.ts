@@ -119,7 +119,7 @@ export class AssignFacultyComponent implements OnInit, OnDestroy {
       this.standardCourseTeachersObj = this.globalService.copyObj(courseTeacherObj);
       this.updateCourseTeacher(courseTeacherObj);
       this.selectedClassTeacher = responseList[3].classTeacherId;
-      this.updateAllClassTeachers(responseList[1], responseList[4])
+      this.updateAllClassTeachers(courseTeacherObj, responseList[4])
     }, (err) => {
       this.toastr.error(err, 'Error', { closeButton: true });
     });
@@ -134,7 +134,7 @@ export class AssignFacultyComponent implements OnInit, OnDestroy {
     return forkJoin([response1, response2, response3, response4, response5]);
   }
 
-  updateAllClassTeachers(staffEligibilityData, classTeachersData) {
+  updateAllClassTeachers(courseTeacherObj, classTeachersData) {
     this.allClassTeachers = [
       {
         name: 'Unassigned Teachers',
@@ -145,8 +145,8 @@ export class AssignFacultyComponent implements OnInit, OnDestroy {
         teachers: []
       }];
     const addedTeachers = [];
-    for (const obj of staffEligibilityData) {
-      const teacher = obj.staff;
+    for (const obj of courseTeacherObj) {
+      const teacher = obj.teacher;
       if (!addedTeachers.includes(teacher.id)) {
         addedTeachers.push(teacher.id);
         let alreadyClassTeacher = false;
@@ -154,7 +154,7 @@ export class AssignFacultyComponent implements OnInit, OnDestroy {
               ${teacher.lastName}`;
         const teacherObj = {
           id: teacher.id,
-          name: teacherName + teacher.id,
+          name: teacherName,
         };
         for (const classTeacher of classTeachersData) {
           if (teacher.id === classTeacher.id) {
