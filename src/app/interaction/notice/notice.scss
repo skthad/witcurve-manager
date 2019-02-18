@@ -23,6 +23,12 @@ $lines-to-show: 3;
   .filter-date-body {
     background-color: #ffffff;
     border-radius: 0.5rem;
+    .date-fields {
+      width: 90%;
+      margin-left:5%;
+      margin-top: 10px;
+      max-width: 300px;
+    }
     .filter-date-inner-div:first-child {
       border-bottom: 1px solid #171923;
     }

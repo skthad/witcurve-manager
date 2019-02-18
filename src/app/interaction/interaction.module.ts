@@ -6,6 +6,7 @@ import {INTERACTION_ROUTES} from './interaction.route';
 import {SchoolAppComponent} from './school-app/school-app.component';
 import {NoticeComponent} from './notice/notice.component';
 import {DiaryComponent} from './diary/diary.component';
+import { ElementTableComponent } from './notice/element-table.component';
 
 @NgModule({
   imports: [
@@ -17,6 +18,7 @@ import {DiaryComponent} from './diary/diary.component';
     SchoolAppComponent,
     NoticeComponent,
     DiaryComponent,
+    ElementTableComponent,
   ],
   providers: [],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]

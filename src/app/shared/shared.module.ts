@@ -14,6 +14,7 @@ import {RouterModule} from '@angular/router';
 import {NoRecordsComponent} from './exceptional/no-records.component';
 import {ClassDropdownComponent} from './class-dropdown/class-dropdown.component';
 import {SectionsDropdownComponent} from './sections-dropdown/sections-dropdown.component';
+import { MultiSelectDropdownWithFilterComponent } from './multi-select-dropdown-with-filter/multi-select-dropdown-with-filter.component';
 
 @NgModule({
     imports: [
@@ -33,6 +34,7 @@ import {SectionsDropdownComponent} from './sections-dropdown/sections-dropdown.c
       NoRecordsComponent,
       ClassDropdownComponent,
       SectionsDropdownComponent,
+      MultiSelectDropdownWithFilterComponent,
     ],
     entryComponents: [SelectClassSectionComponent, SelectCSDialog],
     providers: [
@@ -49,6 +51,7 @@ import {SectionsDropdownComponent} from './sections-dropdown/sections-dropdown.c
       NoRecordsComponent,
       ClassDropdownComponent,
       SectionsDropdownComponent,
+      MultiSelectDropdownWithFilterComponent,
     ],
     schemas: [CUSTOM_ELEMENTS_SCHEMA]
 

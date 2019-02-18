@@ -5,25 +5,35 @@
         <span>Dates</span>
       </div>
       <div class="filter-date-body">
-        <div class="filter-date-inner-div">
-          <span>End Date</span>
-          <span class="date-span">29 June 2018</span>
+        <div>
+          <mat-form-field class="date-fields">
+            <input matInput [(ngModel)]="selectedStartDate" (dateChange)="changeDate('start')"
+                   [max]="maxDate" [matDatepicker]="picker1" placeholder="Start Date">
+            <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
+            <mat-datepicker #picker1></mat-datepicker>
+          </mat-form-field>
         </div>
-        <div class="filter-date-inner-div">
-          <span>Start Date</span>
-          <span class="date-span">21 June 2019</span>
+        <div>
+          <mat-form-field class="date-fields">
+            <input matInput [(ngModel)]="selectedEndDate" (dateChange)="changeDate('end')"
+                   [min]="selectedStartDate" [matDatepicker]="picker2" placeholder="End Date">
+            <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
+            <mat-datepicker #picker2></mat-datepicker>
+          </mat-form-field>
         </div>
-
       </div>
     </div>
     <div class="filter-posted-by-div filter-div  margin-top-40">
       <div class="filter-heading">
-        <span>Posted By</span>
+        <span>Tags</span>
       </div>
       <div class="filter-posted-by-body">
-        <div class="posted-by-name d-inline-block">Dhiraj Kumar <i class="fa fa-times" aria-hidden="true"></i></div>
-        <div class="posted-by-name d-inline-block">Kishore Reddy <i class="fa fa-times" aria-hidden="true"></i></div>
-        <div class="posted-by-name d-inline-block">Mahendra Varma <i class="fa fa-times" aria-hidden="true"></i></div>
+        <app-multi-select-dropdown-with-filter
+          (selectionChanged)="tagsChanged($event)"
+          [data]="tagsData"
+          [label]="tagsLabel"
+          [value]="tagsValueBy"
+        ></app-multi-select-dropdown-with-filter>
       </div>
     </div>
     <div class="filter-subjects-div filter-div  margin-top-40">
