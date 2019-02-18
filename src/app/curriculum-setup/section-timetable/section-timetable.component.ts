@@ -99,6 +99,7 @@ export class SectionTimetableComponent implements OnInit {
             timeTable['details'][scd.dayOfWeek] = {
               'courseId': (courseTeacherObj && courseTeacherObj.course) ? courseTeacherObj.course.id : null,
               'courseCode': (courseTeacherObj && courseTeacherObj.course) ? courseTeacherObj.course.courseCode : null,
+              'masterSubject': (courseTeacherObj && courseTeacherObj.course) ? courseTeacherObj.course.masterSubject : null,
               'teacherId': (courseTeacherObj && courseTeacherObj.teacher) ? courseTeacherObj.teacher.id : null,
               'teacherName': (courseTeacherObj && courseTeacherObj.teacher) ?
                 `${courseTeacherObj.teacher.firstName}  

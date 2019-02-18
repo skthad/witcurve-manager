@@ -42,7 +42,10 @@
                            [ngbTooltip]=htmlContent [placement]="$dayIndex < daysOfWeek.length - 1 ? 'top' : 'left'"
                            (click)="sendDetailsForToolTip(timeTable, day)">
                         <div>
-                          {{ timeTable.details[day].courseCode }}
+                          {{ timeTable.details[day].masterSubject }}
+                        </div>
+                        <div>
+                          ({{ timeTable.details[day].courseCode }})
                         </div>
                         <div>
                           {{ timeTable.details[day].teacherName }}
