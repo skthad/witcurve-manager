@@ -171,4 +171,9 @@ export class StaffService {
     return this.http.delete<any>(`${environment.apiUrl}/api/staff-eligibility/${seid}`);
   }
 
+  getCoursesBySchoolInfoAndGrade(grade) {
+    const scId = this.uc.currentUser.staffDTO.schoolInfo.id;
+    return this.http.get<any>(`${environment.apiUrl}/api/courses/school-info/${scId}/grades/${grade}`);
+  }
+
 }
