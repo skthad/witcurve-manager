@@ -15,7 +15,7 @@
         </mat-form-field>
 
         <mat-form-field class="margin-left-20">
-          <input formControlName="staffId" matInput placeholder="Employee/Staff ID">
+          <input [disableControl]="formType === 'edit'" formControlName="staffId" matInput placeholder="Employee/Staff ID">
           <mat-error *ngIf="employeeFormGroup.get('staffId').errors">{{getErrorMessage('staffId')}}</mat-error>
         </mat-form-field>
 

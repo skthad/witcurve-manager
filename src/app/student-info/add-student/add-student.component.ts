@@ -118,6 +118,7 @@ export class AddStudentComponent implements OnInit {
         this.studentService.createStudent(this.studentInfo).subscribe(data => {
           this.studentInfo = data;
           this.studentDBId = data.id;
+          this.formType = 'edit';
           this.toastr.success('New Student Created', 'Success', { closeButton: true });
         }, error => {
           this.toastr.error(error, 'Error', { closeButton: true });
