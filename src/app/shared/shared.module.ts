@@ -14,6 +14,7 @@ import {RouterModule} from '@angular/router';
 import {NoRecordsComponent} from './exceptional/no-records.component';
 import {ClassDropdownComponent} from './class-dropdown/class-dropdown.component';
 import {SectionsDropdownComponent} from './sections-dropdown/sections-dropdown.component';
+import {DisableControlDirective} from './directives/disable-control.directive';
 
 @NgModule({
     imports: [
@@ -28,6 +29,7 @@ import {SectionsDropdownComponent} from './sections-dropdown/sections-dropdown.c
       SectionsSelectComponent,
       ConfirmPopupComponent,
       SelectClassSectionComponent,
+      DisableControlDirective,
       SelectCSDialog,
       BreadcrumbComponent,
       NoRecordsComponent,
@@ -44,6 +46,7 @@ import {SectionsDropdownComponent} from './sections-dropdown/sections-dropdown.c
       SectionsSelectComponent,
       ConfirmPopupComponent,
       SelectClassSectionComponent,
+      DisableControlDirective,
       SelectCSDialog,
       BreadcrumbComponent,
       NoRecordsComponent,

@@ -125,6 +125,7 @@ export class AddStaffComponent implements OnInit {
         this.staffService.createStaff(this.staffInfo).subscribe(data => {
           this.staffInfo = data;
           this.staffDBId = data.id;
+          this.formType = 'edit';
           this.toastr.success('New Staff Created', 'Success', { closeButton: true });
         }, err => {
           this.toastr.error(err, 'Error', { closeButton: true });
