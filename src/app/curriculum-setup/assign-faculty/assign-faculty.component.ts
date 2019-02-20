@@ -202,6 +202,7 @@ export class AssignFacultyComponent implements OnInit, OnDestroy {
         }
         if (this.checkIfTeacherIsElligibleinCourseTeacherObject(courseObj.teacher.id, courseObj.course.masterSubject)) {
           this.standardCourseTeachersObj.push(this.globalService.copyObj(courseObj));
+          console.log(courseObj.course.masterSubject, courseObj.teacher);
         }
       }
       /***if courseTeacher not present for any course then we just add courses into standardCourseTeachersObj***/
@@ -214,6 +215,7 @@ export class AssignFacultyComponent implements OnInit, OnDestroy {
                 teacher: teacher,
                 course: course,
               });
+              console.log(course.masterSubject, teacher);
             }
           }
         } else {
