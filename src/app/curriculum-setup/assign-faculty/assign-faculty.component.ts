@@ -116,7 +116,6 @@ export class AssignFacultyComponent implements OnInit, OnDestroy {
       const courseTeacherObj = responseList[2].sort((a, b) => {
         return (a.course.masterSubject > b.course.masterSubject) ? 1 : ((b.course.masterSubject > a.course.masterSubject) ? -1 : 0);
       });
-      this.standardCourseTeachersObj = this.globalService.copyObj(courseTeacherObj);
       this.updateCourseTeacher(courseTeacherObj);
       this.selectedClassTeacher = responseList[3].classTeacherId;
       this.updateAllClassTeachers(courseTeacherObj, responseList[4])
@@ -180,16 +179,29 @@ export class AssignFacultyComponent implements OnInit, OnDestroy {
     }
   }
 
+  checkIfTeacherIsElligibleinCourseTeacherObject(teacherId, masterSubject) {
+    if (this.teachersWithMasterSubject[masterSubject]) {
+      for (const teacher of this.teachersWithMasterSubject[masterSubject]) {
+        if (teacher.id === teacherId) {
+          return true;
+        }
+      }
+    }
+    return false;
+  }
+
   updateCourseTeacher(courseTeachersObjData) {
+    this.standardCourseTeachersObj = [];
     if (courseTeachersObjData) {
       for (const courseObj of courseTeachersObjData) {
-        if (courseObj.course.id) {
-          if (!this.allCourseIdsWhichHasCourseTeacherObj.includes(courseObj.course.id)) {
-            this.allCourseIdsWhichHasCourseTeacherObj.push(courseObj.course.id);
-          }
-          if (!this.allTeacherIdsWhichHasCourseTeacherObj.includes(courseObj.teacher.id)) {
-            this.allTeacherIdsWhichHasCourseTeacherObj.push(courseObj.teacher.id);
-          }
+        if (!this.allCourseIdsWhichHasCourseTeacherObj.includes(courseObj.course.id)) {
+          this.allCourseIdsWhichHasCourseTeacherObj.push(courseObj.course.id);
+        }
+        if (!this.allTeacherIdsWhichHasCourseTeacherObj.includes(courseObj.teacher.id)) {
+          this.allTeacherIdsWhichHasCourseTeacherObj.push(courseObj.teacher.id);
+        }
+        if (this.checkIfTeacherIsElligibleinCourseTeacherObject(courseObj.teacher.id, courseObj.course.masterSubject)) {
+          this.standardCourseTeachersObj.push(this.globalService.copyObj(courseObj));
         }
       }
       /***if courseTeacher not present for any course then we just add courses into standardCourseTeachersObj***/
@@ -197,7 +209,6 @@ export class AssignFacultyComponent implements OnInit, OnDestroy {
         if (this.teachersWithMasterSubject[course.masterSubject]) {
           for (const teacher of this.teachersWithMasterSubject[course.masterSubject]) {
             if (!this.allTeacherIdsWhichHasCourseTeacherObj.includes(teacher.id)) {
-              // TODO push this based on master subject position
               this.standardCourseTeachersObj.push({
                 isNew: true,
                 teacher: teacher,
