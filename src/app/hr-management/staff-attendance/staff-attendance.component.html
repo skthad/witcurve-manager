@@ -22,7 +22,7 @@
 
           <tbody>
           <tr *ngFor="let key of keys(rawAttendance)">
-            <td>{{rawAttendance[key][0].staffName}}</td>
+            <td><span class="link" (click)="goToProfile({id: key})">{{rawAttendance[key][0].staffName}}</span></td>
             <td *ngFor="let d of dateHeader" class="date-h text-center">
               <div class="chip-att" *ngIf="findAttForDate(d, key)">{{findAttForDate(d, key)}}</div>
             </td>
@@ -51,7 +51,7 @@
           <tbody>
           <tr *ngFor="let staff of staffList; let i = index">
             <td>{{i + 1}}</td>
-            <td>{{staff.firstName + ' ' + staff.lastName}}</td>
+            <td><span class="link" (click)="goToProfile(staff)">{{staff.firstName + ' ' + staff.lastName}}</span></td>
             <td>{{staff.type.split('_').join(' ')}}</td>
             <td>{{staff.staffId}}</td>
             <td>
