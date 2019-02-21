@@ -20,6 +20,7 @@ export class AddStudentComponent implements OnInit {
   grade;
   section;
   rollNo;
+  currentDate = new Date();
 
   constructor(private studentService: StudentService,
               private route: ActivatedRoute,

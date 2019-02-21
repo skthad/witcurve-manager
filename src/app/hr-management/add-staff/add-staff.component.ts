@@ -17,6 +17,7 @@ export class AddStaffComponent implements OnInit {
   employeeFormGroup: FormGroup;
   empPayrollFG: FormGroup;
   staffEligibilityList = [];
+  currentDate = new Date();
 
   constructor(private staffService: StaffService,
               private route: ActivatedRoute,
