@@ -2,12 +2,12 @@
   <div class="student-info" *ngIf="studentInfo">
     <h3>
       <div mat-card-avatar [ngClass]="studentInfo.gender && studentInfo.gender === 'FEMALE' ? 'she-avatar-image' : 'he-avatar-image'"></div>
-      <div>{{studentInfo.firstName + ' ' + studentInfo.lastName }}&nbsp;<span></span></div>
+      <div>{{studentInfo.firstName + ' ' + studentInfo.lastName }}&nbsp;<span>{{'(' + studentInfo.admissionId + ')'}}</span></div>
       <div class="flex1"></div>
       <a class="pull-right inline-block" [routerLink]="['/student_info/edit_student/' + studentId]"><i class="fa fa-pencil"></i></a>
     </h3>
     <div class="minor-info">
-      <span>{{studentInfo.schoolInfo.board}}</span>
+      <span>{{'Class: ' + standardInfo.grade + '-' +standardInfo.section}}</span>&nbsp;
       <span>
         <i class="fa fa-phone" aria-hidden="true"></i>
               &nbsp;+91-{{studentInfo.registeredMobileNumber}}
