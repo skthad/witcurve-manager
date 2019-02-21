@@ -18,13 +18,13 @@ export class StaffAttendanceComponent implements OnInit {
   staffList;
   attTypes = [
     {
-      name: 'Present',
+      name: 'PRESENT',
       value: 'PRESENT',
     }, {
-      name: 'Absent',
+      name: 'ABSENT',
       value: 'ABSENT',
     }, {
-      name: 'Half Day',
+      name: 'HALF DAY',
       value: 'HALF_DAY',
     }
   ];

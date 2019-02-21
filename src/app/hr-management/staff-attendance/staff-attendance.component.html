@@ -56,7 +56,7 @@
             <td>{{staff.staffId}}</td>
             <td>
               <div *ngIf="staff.isSaved">
-                {{staff.attendance}}
+                {{staff.attendance.split('_').join(' ')}}
                 &nbsp;
                 <a (click)="staff.isSaved = false;"><i class="fa fa-pencil"></i></a>
               </div>

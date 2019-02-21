@@ -75,7 +75,8 @@
             <div class="back-grey">
               <span class="border-right">
                 <span class="grey">{{staff.gender}}&nbsp;&nbsp;</span>
-                <span class="fa fa-male"></span>
+                <span *ngIf="staff.gender === 'MALE'" class="fa fa-male"></span>
+                <span *ngIf="staff.gender !== 'MALE'" class="fa fa-female"></span>
               </span>
 
               <span class="border-right">
