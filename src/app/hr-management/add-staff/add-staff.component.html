@@ -206,7 +206,7 @@
       <button type="submit" mat-raised-button (click)="addPayrollForStaff()">Add/Update Payroll</button>
     </mat-step>
 
-    <mat-step>
+    <mat-step *ngIf="staffInfo && staffInfo.type && staffInfo.type === 'TEACHING'">
       <ng-template matStepLabel>Eligibility</ng-template>
       <div class="elig-container">
         <div class="margin-bottom-25">
