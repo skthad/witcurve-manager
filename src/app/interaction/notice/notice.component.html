@@ -6,7 +6,7 @@
       </div>
       <div class="filter-date-body">
         <div>
-          <mat-form-field class="date-fields">
+          <mat-form-field class="input-fields">
             <input matInput [(ngModel)]="selectedStartDate" (dateChange)="changeDate('start')"
                    [max]="maxDate" [matDatepicker]="picker1" placeholder="Start Date">
             <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
@@ -14,7 +14,7 @@
           </mat-form-field>
         </div>
         <div>
-          <mat-form-field class="date-fields">
+          <mat-form-field class="input-fields">
             <input matInput [(ngModel)]="selectedEndDate" (dateChange)="changeDate('end')"
                    [min]="selectedStartDate" [matDatepicker]="picker2" placeholder="End Date">
             <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
@@ -23,12 +23,13 @@
         </div>
       </div>
     </div>
-    <div class="filter-posted-by-div filter-div  margin-top-40">
+    <div class="filter-tags-div filter-div  margin-top-40">
       <div class="filter-heading">
         <span>Tags</span>
       </div>
-      <div class="filter-posted-by-body">
+      <div class="filter-tags-body">
         <app-multi-select-dropdown-with-filter
+          class="input-fields"
           (selectionChanged)="tagsChanged($event)"
           [options]="tagsData"
           [placeholder]="'Select Tags'"
