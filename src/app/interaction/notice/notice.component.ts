@@ -13,15 +13,15 @@ export class NoticeComponent {
   maxDate = new Date();
 
   tagsData: any[] = [
-    {name: 'Tag1', id: 1},
-    {name: 'Tag2', id: 2},
-    {name: 'Tag3', id: 3},
-    {name: 'Tag4', id: 4},
-    {name: 'Tag5', id: 5},
-    {name: 'Tag6', id: 6},
-    {name: 'Tag7', id: 7},
-    {name: 'Tag8', id: 8},
-    {name: 'Tag9', id: 9},
+    {label: 'Tag1', id: '1'},
+    {label: 'Tag2', id: '2'},
+    {label: 'Tag3', id: '3'},
+    {label: 'Tag4', id: '4'},
+    {label: 'Tag5', id: '5'},
+    {label: 'Tag6', id: '6'},
+    {label: 'Tag7', id: '7'},
+    {label: 'Tag8', id: '8'},
+    {label: 'Tag9', id: '9'},
   ];
   tagsLabel='name';
   tagsValueBy='id';

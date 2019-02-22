@@ -16,12 +16,14 @@ import {ClassDropdownComponent} from './class-dropdown/class-dropdown.component'
 import {SectionsDropdownComponent} from './sections-dropdown/sections-dropdown.component';
 import { MultiSelectDropdownWithFilterComponent } from './multi-select-dropdown-with-filter/multi-select-dropdown-with-filter.component';
 import {DisableControlDirective} from './directives/disable-control.directive';
+import { NgxMatSelectSearchModule } from 'ngx-mat-select-search';
 
 @NgModule({
     imports: [
       WitcurveManagerSharedLibsModule,
       WitcurveManagerSharedCommonModule,
       MaterialModule,
+      NgxMatSelectSearchModule,
       RouterModule,
       ToastrModule.forRoot(),
     ],
