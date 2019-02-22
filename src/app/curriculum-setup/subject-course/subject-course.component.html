@@ -8,6 +8,39 @@
       </p>
     </div>
     <div *ngIf="grade">
+      <div class="courses-table-section d-inline-block">
+        <p>Courses and course code list for class {{grade}} </p>
+        <table mat-table [dataSource]="dataSource" matSort>
+          <!-- Name Column -->
+          <ng-container matColumnDef="masterSubject">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Master Subject </th>
+            <td mat-cell *matCellDef="let row"> {{row.masterSubject}} </td>
+          </ng-container>
+
+          <ng-container matColumnDef="courseCode">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Course Code </th>
+            <td mat-cell *matCellDef="let row"> {{row.courseCode}} </td>
+          </ng-container>
+
+          <ng-container matColumnDef="description">
+            <th mat-header-cell *matHeaderCellDef> Description </th>
+            <td mat-cell *matCellDef="let row"> {{row.description}} </td>
+          </ng-container>
+
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef> Actions </th>
+            <td mat-cell *matCellDef="let row">
+              <i class="fa fa-pencil pointer margin-right-10" [title]="'Edit'" aria-hidden="true" (click)="editCourse(row)"></i>
+              <i class="fa fa-trash pointer margin-right-10" [title]="'History'" aria-hidden="true" (click)="deleteCourse(row)"></i>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+        <mat-paginator [pageSizeOptions]="[10, 25, 50, 100]"></mat-paginator>
+      </div>
+
       <div class="edit-section d-inline-block" >
         <div class="edit-section-inputs master-subject-div">
           <p *ngIf="newMasterSubject" class="font-12 add-master-subject witcurve-blue pointer" (click)="addNewMasterSubject()">Add New Master Subject</p>
@@ -45,38 +78,6 @@
         <!--<div class="edit-section-inputs">-->
         <!--<app-sections-select [sections]="course?.sections" (sectionChanged)="changeSection($event)"></app-sections-select>-->
         <!--</div>-->
-      </div>
-      <div class="courses-table-section d-inline-block">
-        <p>Courses and course code list for class {{grade}} </p>
-        <table mat-table [dataSource]="dataSource" matSort>
-          <!-- Name Column -->
-          <ng-container matColumnDef="masterSubject">
-            <th mat-header-cell *matHeaderCellDef mat-sort-header> Master Subject </th>
-            <td mat-cell *matCellDef="let row"> {{row.masterSubject}} </td>
-          </ng-container>
-
-          <ng-container matColumnDef="courseCode">
-            <th mat-header-cell *matHeaderCellDef mat-sort-header> Course Code </th>
-            <td mat-cell *matCellDef="let row"> {{row.courseCode}} </td>
-          </ng-container>
-
-          <ng-container matColumnDef="description">
-            <th mat-header-cell *matHeaderCellDef> Description </th>
-            <td mat-cell *matCellDef="let row"> {{row.description}} </td>
-          </ng-container>
-
-          <ng-container matColumnDef="actions">
-            <th mat-header-cell *matHeaderCellDef> Actions </th>
-            <td mat-cell *matCellDef="let row">
-              <i class="fa fa-pencil pointer margin-right-10" [title]="'Edit'" aria-hidden="true" (click)="editCourse(row)"></i>
-              <i class="fa fa-trash pointer margin-right-10" [title]="'History'" aria-hidden="true" (click)="deleteCourse(row)"></i>
-            </td>
-          </ng-container>
-
-          <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
-          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
-        </table>
-        <mat-paginator [pageSizeOptions]="[10, 25, 50, 100]"></mat-paginator>
       </div>
     </div>
 </div>

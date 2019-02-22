@@ -30,8 +30,8 @@ export class AssignFacultyComponent implements OnInit, OnDestroy {
 
   /*contains ids of all courses which has courseTeacherObj*/
   allCourseIdsWhichHasCourseTeacherObj = [];
-  /*contains ids of all teachers which has courseTeacherObj*/
-  allTeacherIdsWhichHasCourseTeacherObj = [];
+  /*contains ids of all teachers which has courseTeacherObj with array of courseIds*/
+  allTeacherIdsWhichHasCourseTeacherObj = {};
 
   standardCourseTeachersObj = [];
   /*contains masterSubject as key and array of teachers as value*/
@@ -69,7 +69,7 @@ export class AssignFacultyComponent implements OnInit, OnDestroy {
     this.dataSource = null;
     this.standardCourseTeachersObj = [];
     this.allCourseIdsWhichHasCourseTeacherObj = [];
-    this.allTeacherIdsWhichHasCourseTeacherObj = [];
+    this.allTeacherIdsWhichHasCourseTeacherObj = {};
     this.teachersWithMasterSubject = {};
     this.spans = [];
     this.selectedClassTeacher = null;
@@ -192,14 +192,15 @@ export class AssignFacultyComponent implements OnInit, OnDestroy {
 
   updateCourseTeacher(courseTeachersObjData) {
     this.standardCourseTeachersObj = [];
-    console.log(this.teachersWithMasterSubject);
     if (courseTeachersObjData) {
       for (const courseObj of courseTeachersObjData) {
         if (!this.allCourseIdsWhichHasCourseTeacherObj.includes(courseObj.course.id)) {
           this.allCourseIdsWhichHasCourseTeacherObj.push(courseObj.course.id);
         }
-        if (!this.allTeacherIdsWhichHasCourseTeacherObj.includes(courseObj.teacher.id)) {
-          this.allTeacherIdsWhichHasCourseTeacherObj.push(courseObj.teacher.id);
+        if (!this.allTeacherIdsWhichHasCourseTeacherObj[courseObj.teacher.id]) {
+          this.allTeacherIdsWhichHasCourseTeacherObj[courseObj.teacher.id] = [courseObj.course.id];
+        } else if (!this.allTeacherIdsWhichHasCourseTeacherObj[courseObj.teacher.id].includes(courseObj.course.id)) {
+          this.allTeacherIdsWhichHasCourseTeacherObj[courseObj.teacher.id].push(courseObj.course.id);
         }
         /***if a courseTeacherObj is created and then the teacher masterSubject changed, then we shouldn't show this courseTeacherObj in our view*/
         if (this.checkIfTeacherIsElligibleinCourseTeacherObject(courseObj.teacher.id, courseObj.course.masterSubject)) {
@@ -210,13 +211,13 @@ export class AssignFacultyComponent implements OnInit, OnDestroy {
       for (const course of this.courses) {
         if (this.teachersWithMasterSubject[course.masterSubject]) {
           for (const teacher of this.teachersWithMasterSubject[course.masterSubject]) {
-            if (!this.allTeacherIdsWhichHasCourseTeacherObj.includes(teacher.id)) {
+            if (!this.allTeacherIdsWhichHasCourseTeacherObj[teacher.id] ||
+              !this.allTeacherIdsWhichHasCourseTeacherObj[teacher.id].includes(course.id)) {
               this.standardCourseTeachersObj.push({
                 isNew: true,
                 teacher: teacher,
                 course: course,
               });
-              console.log(course.masterSubject, teacher);
             }
           }
         } else {
@@ -227,7 +228,6 @@ export class AssignFacultyComponent implements OnInit, OnDestroy {
           });
         }
       }
-      // console.log(this.standardCourseTeachersObj);
       this.cacheSpanAll();
       this.dataSource = new MatTableDataSource(this.standardCourseTeachersObj);
       this.dataSource.paginator = this.paginator;
@@ -278,7 +278,6 @@ export class AssignFacultyComponent implements OnInit, OnDestroy {
 
   confirmChangeActiveStatusOrcreateNewCourseTeacher(e, row) {
     e.preventDefault();
-    console.log(row);
     let message = '';
     let popUpHeader = '';
     const teacherName = `${row.teacher.firstName} ${row.teacher.middleName ? row.teacher.middleName : '' }
