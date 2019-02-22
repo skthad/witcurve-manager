@@ -1,96 +1,102 @@
-import { Component, ViewChild, ElementRef, EventEmitter, Output, Input } from '@angular/core';
+import { AfterViewInit, Component, EventEmitter, OnDestroy, OnInit, Output, ViewChild, Input } from '@angular/core';
 import { FormControl } from '@angular/forms';
-import { Observable } from 'rxjs';
-import { map, startWith } from 'rxjs/operators';
+import { ReplaySubject, Subject } from 'rxjs';
+import { take, takeUntil } from 'rxjs/operators';
+import { MatSelect } from '@angular/material';
+
+interface Option {
+  value: string;
+  label: string;
+};
 
 @Component({
   selector: 'app-multi-select-dropdown-with-filter',
   templateUrl: './multi-select-dropdown-with-filter.component.html',
   styleUrls: ['./multi-select-dropdown-with-filter.component.scss']
 })
-export class MultiSelectDropdownWithFilterComponent {
-
-  @ViewChild('search') searchTextBox: ElementRef;
-
-  selectFormControl = new FormControl();
-  searchTextboxControl = new FormControl();
-  selectedValues = [];
-  @Input() label;
-  @Input() filterBy;
-  @Input() value;
-  @Input() data: any[] = [];
-
+export class MultiSelectDropdownWithFilterComponent implements OnInit, AfterViewInit, OnDestroy {
+  @Input() placeholder = 'select';
+  @Input() searchPlaceHolder = 'Find ...';
   @Output() selectionChanged = new EventEmitter();
-  filteredOptions: Observable<any[]>;
+
+  /** list of options */
+  @Input() protected options = [];
+
+  /** control for the selected option for multi-selection */
+  public optionMultiCtrl: FormControl = new FormControl();
+
+  /** control for the MatSelect filter keyword multi-selection */
+  public optionMultiFilterCtrl: FormControl = new FormControl();
+
+  /** list of options filtered by search keyword */
+  public filteredBanksMulti: ReplaySubject<Option[]> = new ReplaySubject<Option[]>(1);
+
+  @ViewChild('multiSelect') multiSelect: MatSelect;
+
+  /** Subject that emits when the component has been destroyed. */
+  protected _onDestroy = new Subject<void>();
+
+
+  constructor() { }
 
   ngOnInit() {
-    if (!this.filterBy) {
-      this.filterBy = this.label;
-    }
-    /**
-     * Set filter event based on value changes
-     */
-    this.filteredOptions = this.searchTextboxControl.valueChanges
-      .pipe(
-        startWith<string>(''),
-        map(name => this._filter(name))
-      );
+    // load the initial option list
+    this.filteredBanksMulti.next(this.options.slice());
+
+    // listen for search field value changes
+    this.optionMultiFilterCtrl.valueChanges
+      .pipe(takeUntil(this._onDestroy))
+      .subscribe(() => {
+        this.filterBanksMulti();
+      });
+  }
+
+  ngAfterViewInit() {
+    this.setInitialValue();
+  }
+
+  ngOnDestroy() {
+    this._onDestroy.next();
+    this._onDestroy.complete();
   }
 
   /**
-   * Used to filter data based on search input
+   * Sets the initial value after the filteredBanks are loaded initially
    */
-  private _filter(name: string): String[] {
-    const filterValue = name.toLowerCase();
-    // Set selected values to retain the selected checkbox state
-    this.setSelectedValues();
-    this.selectFormControl.patchValue(this.selectedValues);
-    let filteredList = this.data.filter(option => option[this.filterBy].toLowerCase().indexOf(filterValue) === 0);
-    return filteredList;
+  protected setInitialValue() {
+    this.filteredBanksMulti
+      .pipe(take(1), takeUntil(this._onDestroy))
+      .subscribe(() => {
+        // setting the compareWith property to a comparison function
+        // triggers initializing the selection according to the initial value of
+        // the form control (i.e. _initializeSelection())
+        // this needs to be done after the filteredBanks are loaded initially
+        // and after the mat-option elements are available
+        this.multiSelect.compareWith = (a: Option, b: Option) => a && b && a.value === b.value;
+      });
   }
 
-  /**
-   * Remove from selected values based on uncheck
-   */
-  selectionChange(event) {
-    if (event.isUserInput && event.source.selected == false) {
-      let index = this.selectedValues.indexOf(event.source.value);
-      this.selectedValues.splice(index, 1);
+  protected filterBanksMulti() {
+    if (!this.options) {
+      return;
     }
-  }
-
-  openedChange(e) {
-    // Set search textbox value as empty while opening selectbox
-    this.searchTextboxControl.patchValue('');
-    // Focus to search textbox while clicking on selectbox
-    if (e == true) {
-      this.searchTextBox.nativeElement.focus();
+    // get the search keyword
+    let search = this.optionMultiFilterCtrl.value;
+    if (!search) {
+      this.filteredBanksMulti.next(this.options.slice());
+      return;
+    } else {
+      search = search.toLowerCase();
     }
+    // filter the options
+    this.filteredBanksMulti.next(
+      this.options.filter(option => option.label.toLowerCase().indexOf(search) > -1)
+    );
   }
 
-  changeSelection($event) {
+  changed($event) {
     const {value} = $event;
     this.selectionChanged.emit(value);
   }
 
-  /**
-   * Clearing search textbox value
-   */
-  clearSearch(event) {
-    event.stopPropagation();
-    this.searchTextboxControl.patchValue('');
-  }
-
-  /**
-   * Set selected values to retain the state
-   */
-  setSelectedValues() {
-    if (this.selectFormControl.value && this.selectFormControl.value.length > 0) {
-      this.selectFormControl.value.forEach((e) => {
-        if (this.selectedValues.indexOf(e) == -1) {
-          this.selectedValues.push(e);
-        }
-      });
-    }
-  }
 }

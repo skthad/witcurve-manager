@@ -30,9 +30,8 @@
       <div class="filter-posted-by-body">
         <app-multi-select-dropdown-with-filter
           (selectionChanged)="tagsChanged($event)"
-          [data]="tagsData"
-          [label]="tagsLabel"
-          [value]="tagsValueBy"
+          [options]="tagsData"
+          [placeholder]="'Select Tags'"
         ></app-multi-select-dropdown-with-filter>
       </div>
     </div>
