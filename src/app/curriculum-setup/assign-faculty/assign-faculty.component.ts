@@ -226,10 +226,7 @@ export class AssignFacultyComponent implements OnInit, OnDestroy {
           });
         }
       }
-      this.standardCourseTeachersObj.sort((a, b) => {
-        return (a.course.masterSubject > b.course.masterSubject) || (a.course.courseCode > b.course.courseCode) ? 1 :
-          ((b.course.masterSubject > a.course.masterSubject) || (b.course.courseCode > a.course.courseCode) ? -1 : 0);
-      });
+      this.sortStandardCourseTeachersObj();
       this.cacheSpanAll();
       this.dataSource = new MatTableDataSource(this.standardCourseTeachersObj);
       this.dataSource.paginator = this.paginator;
@@ -237,11 +234,29 @@ export class AssignFacultyComponent implements OnInit, OnDestroy {
     }
   }
 
+  sortStandardCourseTeachersObj() {
+    this.standardCourseTeachersObj.sort((a, b) => {
+      const ms1 = a.course.masterSubject;
+      const ms2 = b.course.masterSubject;
+      if (ms1 === ms2) {
+        const cc1 = a.course.courseCode;
+        const cc2 = b.course.courseCode;
+        if (cc1 === cc2) {
+          const d1 = a.course.description;
+          const d2 = b.course.description;
+          return d1 < d2 ? -1 : d1 > d2 ? 1 : 0;
+        }
+        return cc1 < cc2 ? -1 : cc1 > cc2 ? 1 : 0;
+      }
+      return ms1 < ms2 ? -1 : ms1 > ms2 ? 1 : 0;
+    });
+  }
+
   cacheSpanAll() {
     this.spans =[];
     this.cacheSpan('masterSubject', d => d.course.masterSubject);
     this.cacheSpan('courseCode', d => d.course.masterSubject + d.course.courseCode);
-    // this.cacheSpan('description', d => d.course.masterSubject + d.course.description);
+    this.cacheSpan('description', d => d.course.masterSubject + d.course.courseCode + d.course.description);
   }
 
   /**
