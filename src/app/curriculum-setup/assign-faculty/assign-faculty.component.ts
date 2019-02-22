@@ -192,6 +192,7 @@ export class AssignFacultyComponent implements OnInit, OnDestroy {
 
   updateCourseTeacher(courseTeachersObjData) {
     this.standardCourseTeachersObj = [];
+    console.log(this.teachersWithMasterSubject);
     if (courseTeachersObjData) {
       for (const courseObj of courseTeachersObjData) {
         if (!this.allCourseIdsWhichHasCourseTeacherObj.includes(courseObj.course.id)) {
@@ -202,7 +203,6 @@ export class AssignFacultyComponent implements OnInit, OnDestroy {
         }
         if (this.checkIfTeacherIsElligibleinCourseTeacherObject(courseObj.teacher.id, courseObj.course.masterSubject)) {
           this.standardCourseTeachersObj.push(this.globalService.copyObj(courseObj));
-          console.log(courseObj.course.masterSubject, courseObj.teacher);
         }
       }
       /***if courseTeacher not present for any course then we just add courses into standardCourseTeachersObj***/
