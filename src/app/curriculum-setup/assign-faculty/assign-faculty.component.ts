@@ -276,6 +276,10 @@ export class AssignFacultyComponent implements OnInit, OnDestroy {
     return this.spans[index] && this.spans[index][col];
   }
 
+  pageChanged($event) {
+    console.log($event);
+  }
+
   confirmChangeActiveStatusOrcreateNewCourseTeacher(e, row) {
     e.preventDefault();
     let message = '';

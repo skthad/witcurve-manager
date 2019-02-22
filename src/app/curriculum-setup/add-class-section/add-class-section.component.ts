@@ -150,6 +150,7 @@ export class AddClassSectionComponent implements OnInit, OnDestroy {
         this.toastr.success('Section ' + section.section + ' Added for class ' + section.grade, 'Success', {closeButton: true});
       }, error => {
         console.log(error);
+        this.removeNewSection(section);
         this.toastr.error(error, 'Error', { closeButton: true });
       });
     } else {
@@ -171,7 +172,7 @@ export class AddClassSectionComponent implements OnInit, OnDestroy {
         this.toastr.success('Section Name changed for class ' + section.grade, 'Success', { closeButton: true });
       }, error => {
         console.log(error);
-        section.edit = false;
+        this.removeNewSection(section);
         this.toastr.error(error, 'Error', { closeButton: true });
       });
     } else {
