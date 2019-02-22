@@ -113,9 +113,7 @@ export class AssignFacultyComponent implements OnInit, OnDestroy {
         this.showAddStaffMsg = false;
       }
       this.updateTeachers(responseList[1]);
-      const courseTeacherObj = responseList[2].sort((a, b) => {
-        return (a.course.masterSubject > b.course.masterSubject) ? 1 : ((b.course.masterSubject > a.course.masterSubject) ? -1 : 0);
-      });
+      const courseTeacherObj = responseList[2];
       this.updateCourseTeacher(courseTeacherObj);
       this.selectedClassTeacher = responseList[3].classTeacherId;
       this.updateAllClassTeachers(courseTeacherObj, responseList[4])
@@ -228,6 +226,7 @@ export class AssignFacultyComponent implements OnInit, OnDestroy {
           });
         }
       }
+      this.sortStandardCourseTeachersObj();
       this.cacheSpanAll();
       this.dataSource = new MatTableDataSource(this.standardCourseTeachersObj);
       this.dataSource.paginator = this.paginator;
@@ -235,10 +234,29 @@ export class AssignFacultyComponent implements OnInit, OnDestroy {
     }
   }
 
+  sortStandardCourseTeachersObj() {
+    this.standardCourseTeachersObj.sort((a, b) => {
+      const ms1 = a.course.masterSubject;
+      const ms2 = b.course.masterSubject;
+      if (ms1 === ms2) {
+        const cc1 = a.course.courseCode;
+        const cc2 = b.course.courseCode;
+        if (cc1 === cc2) {
+          const d1 = a.course.description;
+          const d2 = b.course.description;
+          return d1 < d2 ? -1 : d1 > d2 ? 1 : 0;
+        }
+        return cc1 < cc2 ? -1 : cc1 > cc2 ? 1 : 0;
+      }
+      return ms1 < ms2 ? -1 : ms1 > ms2 ? 1 : 0;
+    });
+  }
+
   cacheSpanAll() {
+    this.spans =[];
     this.cacheSpan('masterSubject', d => d.course.masterSubject);
     this.cacheSpan('courseCode', d => d.course.masterSubject + d.course.courseCode);
-    this.cacheSpan('description', d => d.course.masterSubject + d.course.description);
+    this.cacheSpan('description', d => d.course.masterSubject + d.course.courseCode + d.course.description);
   }
 
   /**
@@ -268,16 +286,18 @@ export class AssignFacultyComponent implements OnInit, OnDestroy {
       // Store the number of similar values that were found (the span)
       // and skip i to the next unique row.
       this.spans[i][key] = count;
+      this.spans[i]["value"] = currentValue;
       i += count;
     }
   }
 
   getRowSpan(col, index) {
-    return this.spans[index] && this.spans[index][col];
+    const i = index + this.paginator.pageIndex * this.paginator.pageSize;
+    return this.spans[i] && this.spans[i][col];
   }
 
   pageChanged($event) {
-    console.log($event);
+    this.cacheSpanAll();
   }
 
   confirmChangeActiveStatusOrcreateNewCourseTeacher(e, row) {

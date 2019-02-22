@@ -29,28 +29,28 @@
       </mat-form-field>
     </div>
     <div class="all-courses-div table-wrapper">
-      <table mat-table [dataSource]="dataSource" matSort class="assign-faculty-table">
+      <table mat-table [dataSource]="dataSource" matSort class="assign-faculty-table table-bordered">
         <ng-container matColumnDef="masterSubject">
           <th mat-header-cell *matHeaderCellDef mat-sort-header> Master Subject </th>
-          <td mat-cell *matCellDef="let row"> {{row.course.masterSubject}} </td>
-          <!--<td mat-cell *matCellDef="let row; let i = index"-->
-              <!--[attr.rowspan]="getRowSpan('masterSubject', i)"-->
-              <!--[style.display]="getRowSpan('masterSubject', i) ? '' : 'none'"> {{row.course.masterSubject}} </td>-->
+          <!--<td mat-cell *matCellDef="let row"> {{row.course.masterSubject}} </td>-->
+          <td mat-cell *matCellDef="let row; let i = index"
+              [attr.rowspan]="getRowSpan('masterSubject', i)"
+              [style.display]="getRowSpan('masterSubject', i) ? '' : 'none'"> {{row.course.masterSubject}} </td>
         </ng-container>
         <ng-container matColumnDef="courseCode">
           <th mat-header-cell *matHeaderCellDef mat-sort-header> Course Code </th>
-          <td mat-cell *matCellDef="let row"> {{row.course.courseCode}} </td>
-          <!--<td mat-cell *matCellDef="let row; let i = index"-->
-              <!--[attr.rowspan]="getRowSpan('courseCode', i)"-->
-              <!--[style.display]="getRowSpan('courseCode', i) ? '' : 'none'"> {{row.course.courseCode}} </td>-->
+          <!--<td mat-cell *matCellDef="let row"> {{row.course.courseCode}} </td>-->
+          <td mat-cell *matCellDef="let row; let i = index"
+              [attr.rowspan]="getRowSpan('courseCode', i)"
+              [style.display]="getRowSpan('courseCode', i) ? '' : 'none'"> {{row.course.courseCode}} </td>
         </ng-container>
 
         <ng-container matColumnDef="description">
           <th mat-header-cell *matHeaderCellDef> Description </th>
-          <td mat-cell *matCellDef="let row"> {{row.course.description}} </td>
-          <!--<td mat-cell *matCellDef="let row; let i = index"-->
-              <!--[attr.rowspan]="getRowSpan('description', i)"-->
-              <!--[style.display]="getRowSpan('description', i) ? '' : 'none'"> {{row.course.description}} </td>-->
+          <!--<td mat-cell *matCellDef="let row"> {{row.course.description}} </td>-->
+          <td mat-cell *matCellDef="let row; let i = index"
+              [attr.rowspan]="getRowSpan('description', i)"
+              [style.display]="getRowSpan('description', i) ? '' : 'none'"> {{row.course.description}} </td>
         </ng-container>
 
         <ng-container matColumnDef="faculty">
