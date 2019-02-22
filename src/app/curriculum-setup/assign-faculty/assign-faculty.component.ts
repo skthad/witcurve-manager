@@ -113,9 +113,7 @@ export class AssignFacultyComponent implements OnInit, OnDestroy {
         this.showAddStaffMsg = false;
       }
       this.updateTeachers(responseList[1]);
-      const courseTeacherObj = responseList[2].sort((a, b) => {
-        return (a.course.masterSubject > b.course.masterSubject) ? 1 : ((b.course.masterSubject > a.course.masterSubject) ? -1 : 0);
-      });
+      const courseTeacherObj = responseList[2];
       this.updateCourseTeacher(courseTeacherObj);
       this.selectedClassTeacher = responseList[3].classTeacherId;
       this.updateAllClassTeachers(courseTeacherObj, responseList[4])
@@ -228,6 +226,10 @@ export class AssignFacultyComponent implements OnInit, OnDestroy {
           });
         }
       }
+      this.standardCourseTeachersObj.sort((a, b) => {
+        return (a.course.masterSubject > b.course.masterSubject) || (a.course.courseCode > b.course.courseCode) ? 1 :
+          ((b.course.masterSubject > a.course.masterSubject) || (b.course.courseCode > a.course.courseCode) ? -1 : 0);
+      });
       this.cacheSpanAll();
       this.dataSource = new MatTableDataSource(this.standardCourseTeachersObj);
       this.dataSource.paginator = this.paginator;
@@ -236,9 +238,10 @@ export class AssignFacultyComponent implements OnInit, OnDestroy {
   }
 
   cacheSpanAll() {
+    this.spans =[];
     this.cacheSpan('masterSubject', d => d.course.masterSubject);
     this.cacheSpan('courseCode', d => d.course.masterSubject + d.course.courseCode);
-    this.cacheSpan('description', d => d.course.masterSubject + d.course.description);
+    // this.cacheSpan('description', d => d.course.masterSubject + d.course.description);
   }
 
   /**
@@ -268,16 +271,18 @@ export class AssignFacultyComponent implements OnInit, OnDestroy {
       // Store the number of similar values that were found (the span)
       // and skip i to the next unique row.
       this.spans[i][key] = count;
+      this.spans[i]["value"] = currentValue;
       i += count;
     }
   }
 
   getRowSpan(col, index) {
-    return this.spans[index] && this.spans[index][col];
+    const i = index + this.paginator.pageIndex * this.paginator.pageSize;
+    return this.spans[i] && this.spans[i][col];
   }
 
   pageChanged($event) {
-    console.log($event);
+    this.cacheSpanAll();
   }
 
   confirmChangeActiveStatusOrcreateNewCourseTeacher(e, row) {
