@@ -5,25 +5,35 @@
         <span>Dates</span>
       </div>
       <div class="filter-date-body">
-        <div class="filter-date-inner-div">
-          <span>End Date</span>
-          <span class="date-span">29 June 2018</span>
+        <div>
+          <mat-form-field class="input-fields">
+            <input matInput [(ngModel)]="selectedStartDate" (dateChange)="changeDate('start')"
+                   [max]="maxDate" [matDatepicker]="picker1" placeholder="Start Date">
+            <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
+            <mat-datepicker #picker1></mat-datepicker>
+          </mat-form-field>
         </div>
-        <div class="filter-date-inner-div">
-          <span>Start Date</span>
-          <span class="date-span">21 June 2019</span>
+        <div>
+          <mat-form-field class="input-fields">
+            <input matInput [(ngModel)]="selectedEndDate" (dateChange)="changeDate('end')"
+                   [min]="selectedStartDate" [matDatepicker]="picker2" placeholder="End Date">
+            <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
+            <mat-datepicker #picker2></mat-datepicker>
+          </mat-form-field>
         </div>
-
       </div>
     </div>
-    <div class="filter-posted-by-div filter-div  margin-top-40">
+    <div class="filter-tags-div filter-div  margin-top-40">
       <div class="filter-heading">
-        <span>Posted By</span>
+        <span>Tags</span>
       </div>
-      <div class="filter-posted-by-body">
-        <div class="posted-by-name d-inline-block">Dhiraj Kumar <i class="fa fa-times" aria-hidden="true"></i></div>
-        <div class="posted-by-name d-inline-block">Kishore Reddy <i class="fa fa-times" aria-hidden="true"></i></div>
-        <div class="posted-by-name d-inline-block">Mahendra Varma <i class="fa fa-times" aria-hidden="true"></i></div>
+      <div class="filter-tags-body">
+        <app-multi-select-dropdown-with-filter
+          class="input-fields"
+          (selectionChanged)="tagsChanged($event)"
+          [options]="tagsData"
+          [placeholder]="'Select Tags'"
+        ></app-multi-select-dropdown-with-filter>
       </div>
     </div>
     <div class="filter-subjects-div filter-div  margin-top-40">
@@ -36,22 +46,45 @@
     </div>
   </div>
   <div class="notice-details-div d-inline-block">
-    <div class="notice-div" *ngFor="let notice of noticeData">
-      <h3 class="notice-title">{{ notice.title }}</h3>
-      <div class="notice-desc">
-        {{ notice.desc }}
-      </div>
-      <div class="notice-footer">
-        <div class="notice-footer-date-div d-inline-block">
-          <i class="fa fa-clock-o" aria-hidden="true"></i> {{ notice.postedDate }}
+    <mat-card class="notice-card notice-div" *ngFor="let notice of noticeData">
+      <mat-card-header>
+        <mat-card-title>{{ notice.title }}</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <p>
+          {{ notice.desc }}
+        </p>
+      </mat-card-content>
+      <mat-card-actions>
+        <div class="notice-footer">
+          <div class="notice-footer-date-div d-inline-block">
+            <i class="fa fa-clock-o" aria-hidden="true"></i> {{ notice.postedDate }}
+          </div>
+          <div class="notice-footer-teacher-div d-inline-block">
+            <i class="fa fa-pencil" aria-hidden="true"></i> {{ notice.postedBy }} - {{ notice.subject }}
+          </div>
+          <div class="notice-footer-relatedTo-div d-inline-block">
+            <i class="fa fa-eye" aria-hidden="true"></i> {{ notice.relatedTo }}
+          </div>
         </div>
-        <div class="notice-footer-teacher-div d-inline-block">
-          <i class="fa fa-pencil" aria-hidden="true"></i> {{ notice.postedBy }} - {{ notice.subject }}
-        </div>
-        <div class="notice-footer-relatedTo-div d-inline-block">
-          <i class="fa fa-eye" aria-hidden="true"></i> {{ notice.relatedTo }}
-        </div>
-      </div>
-    </div>
+      </mat-card-actions>
+    </mat-card>
+    <!--<div class="notice-div" *ngFor="let notice of noticeData">-->
+      <!--<h3 class="notice-title">{{ notice.title }}</h3>-->
+      <!--<div class="notice-desc">-->
+        <!--{{ notice.desc }}-->
+      <!--</div>-->
+      <!--<div class="notice-footer">-->
+        <!--<div class="notice-footer-date-div d-inline-block">-->
+          <!--<i class="fa fa-clock-o" aria-hidden="true"></i> {{ notice.postedDate }}-->
+        <!--</div>-->
+        <!--<div class="notice-footer-teacher-div d-inline-block">-->
+          <!--<i class="fa fa-pencil" aria-hidden="true"></i> {{ notice.postedBy }} - {{ notice.subject }}-->
+        <!--</div>-->
+        <!--<div class="notice-footer-relatedTo-div d-inline-block">-->
+          <!--<i class="fa fa-eye" aria-hidden="true"></i> {{ notice.relatedTo }}-->
+        <!--</div>-->
+      <!--</div>-->
+    <!--</div>-->
   </div>
 </div>

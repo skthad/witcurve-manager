@@ -1,0 +1,14 @@
+
+<mat-form-field>
+  <mat-select [formControl]="optionMultiCtrl" [placeholder]="placeholder" [multiple]="true" #multiSelect
+              (selectionChange)="changed($event)">
+    <ngx-mat-select-search
+      [formControl]="optionMultiFilterCtrl"
+      [placeholderLabel]="searchPlaceHolder"
+      [noEntriesFoundLabel]="'no matching found'"
+    ></ngx-mat-select-search>
+    <mat-option *ngFor="let option of filteredBanksMulti | async" [value]="option">
+      {{option.label}}
+    </mat-option>
+  </mat-select>
+</mat-form-field>

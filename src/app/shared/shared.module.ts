@@ -14,13 +14,16 @@ import {RouterModule} from '@angular/router';
 import {NoRecordsComponent} from './exceptional/no-records.component';
 import {ClassDropdownComponent} from './class-dropdown/class-dropdown.component';
 import {SectionsDropdownComponent} from './sections-dropdown/sections-dropdown.component';
+import { MultiSelectDropdownWithFilterComponent } from './multi-select-dropdown-with-filter/multi-select-dropdown-with-filter.component';
 import {DisableControlDirective} from './directives/disable-control.directive';
+import { NgxMatSelectSearchModule } from 'ngx-mat-select-search';
 
 @NgModule({
     imports: [
       WitcurveManagerSharedLibsModule,
       WitcurveManagerSharedCommonModule,
       MaterialModule,
+      NgxMatSelectSearchModule,
       RouterModule,
       ToastrModule.forRoot(),
     ],
@@ -35,6 +38,7 @@ import {DisableControlDirective} from './directives/disable-control.directive';
       NoRecordsComponent,
       ClassDropdownComponent,
       SectionsDropdownComponent,
+      MultiSelectDropdownWithFilterComponent,
     ],
     entryComponents: [SelectClassSectionComponent, SelectCSDialog],
     providers: [
@@ -52,6 +56,7 @@ import {DisableControlDirective} from './directives/disable-control.directive';
       NoRecordsComponent,
       ClassDropdownComponent,
       SectionsDropdownComponent,
+      MultiSelectDropdownWithFilterComponent,
     ],
     schemas: [CUSTOM_ELEMENTS_SCHEMA]
 
