@@ -7,6 +7,7 @@ import * as moment from 'moment';
 import {AuthenticationService} from '../../_service/auth.service';
 import {ToastrService} from 'ngx-toastr';
 import {ExcelService} from '../../_service/excel.service';
+import {SelectionModel} from '@angular/cdk/collections';
 
 @Component({
   selector: 'app-student-directory',
@@ -19,10 +20,11 @@ export class StudentDirectoryComponent implements OnInit {
   unassignedStudentsList = [];
   uc;
   roles = [];
-  displayedColumns: string[] = ['admissionId', 'name', 'grade', 'dateOfBirth', 'mob'];
+  displayedColumns: string[] = ['select', 'admissionId', 'name', 'grade', 'dateOfBirth', 'mob'];
   displayedCol: string[] = ['admissionId', 'name', 'dateOfBirth', 'mob', 'action'];
   dataSource: MatTableDataSource<any>;
   datasrc: MatTableDataSource<any>;
+  selection = new SelectionModel<any>(true, []);
 
   @ViewChild(MatPaginator) paginatorU: MatPaginator;
   @ViewChild(MatSort) sortU: MatSort;
@@ -42,6 +44,20 @@ export class StudentDirectoryComponent implements OnInit {
     } else {
       this.getStudentStandardList();
     }
+  }
+
+  /** Whether the number of selected elements matches the total number of rows. */
+  isAllSelected() {
+    const numSelected = this.selection.selected.length;
+    const numRows = this.dataSource.data.length;
+    return numSelected === numRows;
+  }
+
+  /** Selects all rows if they are not all selected; otherwise clear selection. */
+  masterToggle() {
+    this.isAllSelected() ?
+      this.selection.clear() :
+      this.dataSource.data.forEach(row => this.selection.select(row));
   }
 
   getStudentStandardList() {
