@@ -17,6 +17,7 @@ import {SectionsDropdownComponent} from './sections-dropdown/sections-dropdown.c
 import { MultiSelectDropdownWithFilterComponent } from './multi-select-dropdown-with-filter/multi-select-dropdown-with-filter.component';
 import {DisableControlDirective} from './directives/disable-control.directive';
 import { NgxMatSelectSearchModule } from 'ngx-mat-select-search';
+import {BulkActionsComponent} from './bulk-actions/bulk-actions.component';
 
 @NgModule({
     imports: [
@@ -31,6 +32,7 @@ import { NgxMatSelectSearchModule } from 'ngx-mat-select-search';
       WitcurveInputComponent,
       SectionsSelectComponent,
       ConfirmPopupComponent,
+      BulkActionsComponent,
       SelectClassSectionComponent,
       DisableControlDirective,
       SelectCSDialog,
@@ -49,6 +51,7 @@ import { NgxMatSelectSearchModule } from 'ngx-mat-select-search';
       WitcurveInputComponent,
       SectionsSelectComponent,
       ConfirmPopupComponent,
+      BulkActionsComponent,
       SelectClassSectionComponent,
       DisableControlDirective,
       SelectCSDialog,

@@ -52,6 +52,12 @@ export class StaffDirectoryComponent implements OnInit {
     }
   }
 
+  bulkAction($event) {
+    if ($event === 'EXCEl') {
+      this.exportAsExcel();
+    }
+  }
+
   exportAsExcel() {
     const exportJson = [];
     for (const staff of this.staffList) {

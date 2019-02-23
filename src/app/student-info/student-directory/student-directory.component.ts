@@ -60,6 +60,12 @@ export class StudentDirectoryComponent implements OnInit {
       this.dataSource.data.forEach(row => this.selection.select(row));
   }
 
+  bulkAction($event) {
+    if ($event === 'EXCEl') {
+      this.exportAsExcel();
+    }
+  }
+
   getStudentStandardList() {
     this.roles = this.uc.currentUser.authorities;
 
