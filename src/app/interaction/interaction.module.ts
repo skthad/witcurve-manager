@@ -7,6 +7,8 @@ import {SchoolAppComponent} from './school-app/school-app.component';
 import {NoticeComponent} from './notice/notice.component';
 import {DiaryComponent} from './diary/diary.component';
 import { ElementTableComponent } from './notice/element-table.component';
+import { SmsComponent } from './sms/sms.component';
+import { EmailComponent } from './email/email.component';
 
 @NgModule({
   imports: [
@@ -19,6 +21,8 @@ import { ElementTableComponent } from './notice/element-table.component';
     NoticeComponent,
     DiaryComponent,
     ElementTableComponent,
+    SmsComponent,
+    EmailComponent,
   ],
   providers: [],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
