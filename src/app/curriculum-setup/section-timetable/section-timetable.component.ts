@@ -21,6 +21,7 @@ export class SectionTimetableComponent implements OnInit {
     standardId;
     daysOfWeek = ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY'];
     activatedPeriodCourseTeacherOptions = [];
+    showNoDataMsg = false;
 
     constructor(private toastr: ToastrService,
                 private standardService: StandardService,
@@ -31,6 +32,7 @@ export class SectionTimetableComponent implements OnInit {
     setInitialValues() {
       this.standardCourseTeachersObj = [];
       this.courseTeacher = {};
+      this.showNoDataMsg = false;
     }
 
     changeClass($event) {
@@ -86,6 +88,7 @@ export class SectionTimetableComponent implements OnInit {
         }
         this.timeTableList.push(timeTable);
       }
+      this.showNoDataMsg = true;
       // console.log(this.timeTableList);
     }
 
@@ -259,7 +262,7 @@ export class SectionTimetableComponent implements OnInit {
             this.toastr.success('Added course and teacher for this slot', 'Success', { closeButton: true });
           }, error => {
             console.log(error);
-            this.toastr.error('Error while adding course and teacher for this slot', 'Error', { closeButton: true });
+            this.toastr.error(error, 'Error', { closeButton: true });
           });
         } else {
           const scd = {
@@ -279,7 +282,7 @@ export class SectionTimetableComponent implements OnInit {
             this.toastr.success('Added Course, Teacher', 'Success', { closeButton: true });
           }, error => {
             console.log(error);
-            this.toastr.error('Error while adding Course, Teacher', 'Error', { closeButton: true });
+            this.toastr.error(error, 'Error', { closeButton: true });
           });
         }
         document.getElementById('timetable-th-0').click();
