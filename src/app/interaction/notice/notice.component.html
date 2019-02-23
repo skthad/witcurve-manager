@@ -46,22 +46,45 @@
     </div>
   </div>
   <div class="notice-details-div d-inline-block">
-    <div class="notice-div" *ngFor="let notice of noticeData">
-      <h3 class="notice-title">{{ notice.title }}</h3>
-      <div class="notice-desc">
-        {{ notice.desc }}
-      </div>
-      <div class="notice-footer">
-        <div class="notice-footer-date-div d-inline-block">
-          <i class="fa fa-clock-o" aria-hidden="true"></i> {{ notice.postedDate }}
+    <mat-card class="notice-card notice-div" *ngFor="let notice of noticeData">
+      <mat-card-header>
+        <mat-card-title>{{ notice.title }}</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <p>
+          {{ notice.desc }}
+        </p>
+      </mat-card-content>
+      <mat-card-actions>
+        <div class="notice-footer">
+          <div class="notice-footer-date-div d-inline-block">
+            <i class="fa fa-clock-o" aria-hidden="true"></i> {{ notice.postedDate }}
+          </div>
+          <div class="notice-footer-teacher-div d-inline-block">
+            <i class="fa fa-pencil" aria-hidden="true"></i> {{ notice.postedBy }} - {{ notice.subject }}
+          </div>
+          <div class="notice-footer-relatedTo-div d-inline-block">
+            <i class="fa fa-eye" aria-hidden="true"></i> {{ notice.relatedTo }}
+          </div>
         </div>
-        <div class="notice-footer-teacher-div d-inline-block">
-          <i class="fa fa-pencil" aria-hidden="true"></i> {{ notice.postedBy }} - {{ notice.subject }}
-        </div>
-        <div class="notice-footer-relatedTo-div d-inline-block">
-          <i class="fa fa-eye" aria-hidden="true"></i> {{ notice.relatedTo }}
-        </div>
-      </div>
-    </div>
+      </mat-card-actions>
+    </mat-card>
+    <!--<div class="notice-div" *ngFor="let notice of noticeData">-->
+      <!--<h3 class="notice-title">{{ notice.title }}</h3>-->
+      <!--<div class="notice-desc">-->
+        <!--{{ notice.desc }}-->
+      <!--</div>-->
+      <!--<div class="notice-footer">-->
+        <!--<div class="notice-footer-date-div d-inline-block">-->
+          <!--<i class="fa fa-clock-o" aria-hidden="true"></i> {{ notice.postedDate }}-->
+        <!--</div>-->
+        <!--<div class="notice-footer-teacher-div d-inline-block">-->
+          <!--<i class="fa fa-pencil" aria-hidden="true"></i> {{ notice.postedBy }} - {{ notice.subject }}-->
+        <!--</div>-->
+        <!--<div class="notice-footer-relatedTo-div d-inline-block">-->
+          <!--<i class="fa fa-eye" aria-hidden="true"></i> {{ notice.relatedTo }}-->
+        <!--</div>-->
+      <!--</div>-->
+    <!--</div>-->
   </div>
 </div>
