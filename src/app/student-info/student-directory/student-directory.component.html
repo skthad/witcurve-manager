@@ -10,18 +10,18 @@
           <input matInput (keyup)="applyFilter($event.target.value)" placeholder="Filter">
         </mat-form-field>
 
-        <div class="class-section-dropdown-divs" *ngIf="isAdmin">
-          <div class="class-dropdown-div">
-            <class-dropdown (classChanged)="changeClass($event)"></class-dropdown>
-          </div>
-          <div class="section-dropdown-div">
-            <sections-dropdown *ngIf="grade" [selectedSection]="standardId"
-                               [selectedGrade]="grade" (sectionChanged)="sectionChanged($event)"></sections-dropdown>
-          </div>
-        </div>
-
         <div class="pull-right padding-10 background-w margin-top-5">
           <app-bulk-actions (actionCalled)="bulkAction($event)"></app-bulk-actions>
+        </div>
+      </div>
+
+      <div class="class-section-dropdown-divs" *ngIf="isAdmin">
+        <div class="class-dropdown-div">
+          <class-dropdown (classChanged)="changeClass($event)"></class-dropdown>
+        </div>
+        <div class="section-dropdown-div">
+          <sections-dropdown *ngIf="grade" [selectedSection]="standardId"
+                             [selectedGrade]="grade" (sectionChanged)="sectionChanged($event)"></sections-dropdown>
         </div>
       </div>
 
