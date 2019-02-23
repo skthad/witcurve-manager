@@ -363,7 +363,7 @@ export class AssignFacultyComponent implements OnInit, OnDestroy {
       if (row.active) {
         message = `Error while Unassigning ${teacherName} for course ${row.course.courseCode}`;
       }
-      this.toastr.error(message, 'Error', { closeButton: true });
+      this.toastr.error(error, 'Error', { closeButton: true });
     });
   }
 
