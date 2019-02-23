@@ -113,4 +113,14 @@ export class StudentService {
   createUpdateStudentStandard(ss) {
     return this.http.post(`${environment.apiUrl}/api/student-standard`, ss);
   }
+
+  getStudentStandardByGrade(grade) {
+    const schoolInfoId = this.uc.currentUser.staffDTO.schoolInfo.id;
+    return this.http.get(`${environment.apiUrl}/api/student-standard/school-info/${schoolInfoId}?grade=${grade}`);
+  }
+
+  getStudentStandardByStandard(standardId) {
+    const schoolInfoId = this.uc.currentUser.staffDTO.schoolInfo.id;
+    return this.http.get(`${environment.apiUrl}/api/student-standard/school-info/${schoolInfoId}?standardId=${standardId}`);
+  }
 }

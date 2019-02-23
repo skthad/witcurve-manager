@@ -1,4 +1,4 @@
-import {Component, Inject, OnInit, ViewEncapsulation} from '@angular/core';
+import {Component, EventEmitter, Inject, OnInit, Output, ViewEncapsulation} from '@angular/core';
 import {MAT_DIALOG_DATA, MatDialog, MatDialogRef} from '@angular/material';
 import {GlobalService} from '../../_service/global.service';
 
@@ -41,6 +41,7 @@ export class SelectClassSectionComponent implements OnInit {
   gradeList;
   csFormatted;
   selectedCS;
+  @Output() selectedClass = new EventEmitter();
 
   constructor(public dialog: MatDialog,
               private globalService: GlobalService) {}
@@ -65,6 +66,7 @@ export class SelectClassSectionComponent implements OnInit {
 
     dialogRef.afterClosed().subscribe(result => {
       console.log('The dialog was closed');
+      this.selectedClass.emit(result);
       this.selectedCS = result;
     });
   }
@@ -112,7 +114,11 @@ export class SelectCSDialog {
   }
 
   onNoClick(): void {
-    this.dialogRef.close();
+    this.dialogRef.close(this.selectedClass);
+  }
+
+  classSelectionDone() {
+    this.dialogRef.close(this.data.csFormatted);
   }
 
   selectClass(cs) {

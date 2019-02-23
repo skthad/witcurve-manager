@@ -1,6 +1,6 @@
 <div class="main-cs">
-  <div (click)="openDialog()" class="link">Select Class/Section:&nbsp;&nbsp;</div>
-  <div class="cs-container">
+  <div (click)="openDialog()" class="link">section-wise selection</div>
+  <!--<div style="min-width: 100px;" class="cs-container" *ngIf="selectedCS">
     <div class="inline-block" *ngFor="let std of csFormatted">
       <ng-container *ngFor="let s of std.sections">
         <div class="unit-c-s" *ngIf="s.isSelected">
@@ -10,5 +10,5 @@
         </div>
       </ng-container>
     </div>
-  </div>
+  </div>-->
 </div>
