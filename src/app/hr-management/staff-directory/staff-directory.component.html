@@ -66,6 +66,47 @@
 
         <mat-paginator [pageSizeOptions]="[10, 25, 50, 100]"></mat-paginator>
       </div>
+      <div *ngIf="showSlidePane" class="slide-in-out" [@slideInOut]>
+        <div><i class="fa fa-close pull-right link" (click)="showSlidePane = false"></i></div>
+        <div class="clear"></div>
+
+        <div class="content" *ngIf="sendMessage">
+          <h3>Send SMS </h3>
+          <div>Recipients : {{selection['_selected'].length}} Selected.</div>
+          <div class="message">
+            <mat-form-field class="sms-text">
+              <textarea class="message" matInput #message maxlength="160" placeholder="Message"></textarea>
+              <mat-hint align="end">{{message.value.length}} / 160</mat-hint>
+            </mat-form-field>
+
+            <br>
+
+            <button mat-raised-button>Post Message</button>
+          </div>
+
+        </div>
+
+        <div class="content" *ngIf="sendMail">
+          <h3>Send Mail </h3>
+          <div>Recipients : {{selection['_selected'].length}} Selected.</div>
+          <br/>
+          <div class="message">
+            <mat-form-field class="sms-text">
+              <input class="message" matInput placeholder="Subject">
+            </mat-form-field>
+            <br>
+          </div>
+          <div class="message">
+            <mat-form-field class="sms-text">
+              <textarea class="message" matInput placeholder="Message"></textarea>
+            </mat-form-field>
+            <br>
+
+            <button mat-raised-button>Send</button>
+          </div>
+
+        </div>
+      </div>
     </mat-tab>
 
     <mat-tab>

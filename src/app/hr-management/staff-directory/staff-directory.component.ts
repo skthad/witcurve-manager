@@ -4,21 +4,39 @@ import {StaffService} from '../../_service/staff.service';
 import {Router} from '@angular/router';
 import {ExcelService} from '../../_service/excel.service';
 import {SelectionModel} from '@angular/cdk/collections';
+import {ToastrService} from 'ngx-toastr';
+import {animate, style, transition, trigger} from '@angular/animations';
 
 @Component({
   selector: 'app-staff-directory',
   templateUrl: './staff-directory.component.html',
   styleUrls: ['./staff-directory.component.scss'],
+  animations: [
+    trigger('slideInOut', [
+      transition(':enter', [
+        style({transform: 'translateX(100%)'}),
+        animate('250ms ease-in', style({transform: 'translateX(0%)'}))
+      ]),
+      transition(':leave', [
+        animate('250ms ease-in', style({transform: 'translateX(100%)'}))
+      ])
+    ])
+  ]
 })
 export class StaffDirectoryComponent implements OnInit {
   staffList = [];
+  showSlidePane = false;
+  sendMessage = false;
+  sendMail = false;
   displayedColumns: string[] = ['select', 'staffId', 'name', 'mob', 'board'];
   dataSource: MatTableDataSource<any>;
   @ViewChild(MatPaginator) paginator: MatPaginator;
   @ViewChild(MatSort) sort: MatSort;
   selection = new SelectionModel<any>(true, []);
 
-  constructor(private staffService: StaffService, private router: Router, private excelService: ExcelService) {}
+  constructor(private staffService: StaffService, private router: Router,
+              private excelService: ExcelService,
+              private toastr: ToastrService) {}
 
   ngOnInit() {
     this.staffService.getStaffListBySchoolInfoId()
@@ -53,33 +71,57 @@ export class StaffDirectoryComponent implements OnInit {
   }
 
   bulkAction($event) {
+    if (!this.selection['_selected']) {
+      this.toastr.error('Select Staff to Proceed', 'Error', { closeButton: true });
+      return;
+    }
     if ($event === 'EXCEl') {
       this.exportAsExcel();
+    } else if ($event === 'MESSAGE') {
+      this.sendMail = false;
+      this.sendMessage = true;
+      this.showSlidePane = true;
+    } else if ($event === 'MAIL') {
+      this.sendMessage = false;
+      this.sendMail = true;
+      this.showSlidePane = true;
     }
+  }
+
+  isSelected(staff) {
+    for (const s of this.selection['_selected']) {
+      if (staff.id === s.id) {
+        return true;
+      }
+    }
+
+    return false;
   }
 
   exportAsExcel() {
     const exportJson = [];
     for (const staff of this.staffList) {
-      exportJson.push({
-        'Employee Id': staff.staffId,
-        'User Name': staff.userName,
-        'First Name': staff.firstName,
-        'Middle Name': staff.middleName,
-        'Last Name': staff.lastName,
-        'DOB': staff.dateOfBirth,
-        'Gender': staff.gender,
-        'Primary Phone': staff.primaryPhone,
-        'Joining Date': staff.joiningDate,
-        'Secondary Phone': staff.secondaryPhone,
-        'Address line1': staff.address1,
-        'Address line2': staff.address2,
-        'City': staff.city,
-        'District': staff.district,
-        'Pincode': staff.pincode,
-        'State': staff.state,
-        'Country': staff.country,
-      });
+      if (this.isSelected(staff)) {
+        exportJson.push({
+          'Employee Id': staff.staffId,
+          'User Name': staff.userName,
+          'First Name': staff.firstName,
+          'Middle Name': staff.middleName,
+          'Last Name': staff.lastName,
+          'DOB': staff.dateOfBirth,
+          'Gender': staff.gender,
+          'Primary Phone': staff.primaryPhone,
+          'Joining Date': staff.joiningDate,
+          'Secondary Phone': staff.secondaryPhone,
+          'Address line1': staff.address1,
+          'Address line2': staff.address2,
+          'City': staff.city,
+          'District': staff.district,
+          'Pincode': staff.pincode,
+          'State': staff.state,
+          'Country': staff.country,
+        });
+      }
     }
 
     this.excelService.exportAsExcelFile(exportJson, 'Employee');
