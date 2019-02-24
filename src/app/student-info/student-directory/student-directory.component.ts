@@ -8,11 +8,23 @@ import {AuthenticationService} from '../../_service/auth.service';
 import {ToastrService} from 'ngx-toastr';
 import {ExcelService} from '../../_service/excel.service';
 import {SelectionModel} from '@angular/cdk/collections';
+import {animate, style, transition, trigger} from '@angular/animations';
 
 @Component({
   selector: 'app-student-directory',
   templateUrl: './student-directory.component.html',
-  styleUrls: ['./student-directory.component.scss']
+  styleUrls: ['./student-directory.component.scss'],
+  animations: [
+    trigger('slideInOut', [
+      transition(':enter', [
+        style({transform: 'translateX(100%)'}),
+        animate('250ms ease-in', style({transform: 'translateX(0%)'}))
+      ]),
+      transition(':leave', [
+        animate('250ms ease-in', style({transform: 'translateX(100%)'}))
+      ])
+    ])
+  ]
 })
 export class StudentDirectoryComponent implements OnInit {
   studentListRaw;
@@ -25,6 +37,9 @@ export class StudentDirectoryComponent implements OnInit {
   dataSource: MatTableDataSource<any>;
   datasrc: MatTableDataSource<any>;
   selection = new SelectionModel<any>(true, []);
+  showSlidePane = false;
+  sendMessage = false;
+  sendMail = false;
   grade;
   standardId;
   schoolInfoId;
@@ -76,6 +91,14 @@ export class StudentDirectoryComponent implements OnInit {
     }
     if ($event === 'EXCEl') {
       this.exportAsExcel();
+    } else if ($event === 'MESSAGE') {
+      this.sendMail = false;
+      this.sendMessage = true;
+      this.showSlidePane = true;
+    } else if ($event === 'MAIL') {
+      this.sendMessage = false;
+      this.sendMail = true;
+      this.showSlidePane = true;
     }
   }
 
