@@ -58,6 +58,11 @@
                   <td [colSpan]=daysOfWeek.length class="text-center font-weight-bold"> Break </td>
                 </ng-container>
             </tr>
+            <tr *ngIf="(!timeTableList || timeTableList.length === 0) && showNoDataMsg">
+              <td [colSpan]="daysOfWeek.length + 1">
+                <b>Please setup time table for this standard</b>
+              </td>
+            </tr>
             </tbody>
         </table>
     </div>

@@ -115,7 +115,7 @@ export class SetupTimeTableComponent implements OnInit, OnDestroy {
         }
         console.log(this.slotUnAssignedStandards);
       }, (err) => {
-        this.toastr.error('Error while Fetching Timetable', 'Error', { closeButton: true });
+        this.toastr.error(err, 'Error', { closeButton: true });
       });
     }
   }
@@ -145,7 +145,7 @@ export class SetupTimeTableComponent implements OnInit, OnDestroy {
       this.updateSlotAssignedGradesAndStandards();
       this.gsdAlreadyExist = false;
     }, (err) => {
-      this.toastr.error( 'Error while Deactivating Timetable', 'Error', { closeButton: true });
+      this.toastr.error( err, 'Error', { closeButton: true });
     })
   }
 
@@ -207,7 +207,7 @@ export class SetupTimeTableComponent implements OnInit, OnDestroy {
     }, error => {
       console.log(error);
       this.gsdAlreadyExist = false;
-      this.toastr.error('Error while creating setup timetabe', 'Error', { closeButton: true });
+      this.toastr.error(error, 'Error', { closeButton: true });
     });
   }
 

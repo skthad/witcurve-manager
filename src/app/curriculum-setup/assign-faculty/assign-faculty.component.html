@@ -17,7 +17,8 @@
   <div *ngIf="grade && standardId && !showAddStaffMsg">
     <div class="class-teacher-div">
       <mat-form-field>
-        <mat-select placeholder="Assign Class Teacher" [(value)]="selectedClassTeacher" (selectionChange)="changeClassTeacher($event)">
+        <mat-select placeholder="Assign Class Teacher" [(value)]="standard.classTeacherId"
+                    (selectionChange)="changeClassTeacher($event)">
           <mat-option [value]=null>-- None --</mat-option>
           <mat-optgroup *ngFor="let teacherObj of allClassTeachers" [label]="teacherObj.name"
                         [disabled]="teacherObj.disabled">
