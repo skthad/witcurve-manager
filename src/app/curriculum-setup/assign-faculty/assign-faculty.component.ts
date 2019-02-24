@@ -24,9 +24,10 @@ export class AssignFacultyComponent implements OnInit, OnDestroy {
   userContext;
   schoolInfoId;
   standardId;
+  standard = {};
   allClassTeachers = [];
-  existingClassTeachers = [];
   selectedClassTeacher;
+  courseTeacherObj = {};
 
   /*contains ids of all courses which has courseTeacherObj*/
   allCourseIdsWhichHasCourseTeacherObj = [];
@@ -46,6 +47,7 @@ export class AssignFacultyComponent implements OnInit, OnDestroy {
   subscriptionList: Subscription[] = [];
 
   showAddStaffMsg = false;
+  classTeacherUpdateCalled = false;
 
   constructor(private authenticationService: AuthenticationService,
               private subjectService: SubjectService,
@@ -72,9 +74,9 @@ export class AssignFacultyComponent implements OnInit, OnDestroy {
     this.allTeacherIdsWhichHasCourseTeacherObj = {};
     this.teachersWithMasterSubject = {};
     this.spans = [];
-    this.selectedClassTeacher = null;
+    this.standard = {};
     this.allClassTeachers = [];
-    this.existingClassTeachers = [];
+    this.courseTeacherObj = {};
   }
 
   changeClass($event) {
@@ -95,12 +97,18 @@ export class AssignFacultyComponent implements OnInit, OnDestroy {
   }
 
   changeClassTeacher($event) {
-    this.staffService.addClassTeacher(this.standardId, this.selectedClassTeacher).subscribe((data) => {
-      this.dataUpdated();
-      this.toastr.success('Class Teacher Changed', 'Success', { closeButton: true });
-    }, err => {
-      this.toastr.error(err, 'Error', { closeButton: true });
-    });
+    if (!this.classTeacherUpdateCalled) {
+      this.classTeacherUpdateCalled = true;
+      this.standardService.updateStandard(this.standard).subscribe((data) => {
+        this.classTeacherUpdateCalled = false;
+        this.classTeacherDataUpdated();
+        this.toastr.success('Class Teacher Changed', 'Success', { closeButton: true });
+      }, err => {
+        this.classTeacherUpdateCalled = false;
+        this.toastr.error(err, 'Error', { closeButton: true });
+      });
+    }
+
   }
 
   dataUpdated() {
@@ -113,10 +121,10 @@ export class AssignFacultyComponent implements OnInit, OnDestroy {
         this.showAddStaffMsg = false;
       }
       this.updateTeachers(responseList[1]);
-      const courseTeacherObj = responseList[2];
-      this.updateCourseTeacher(courseTeacherObj);
-      this.selectedClassTeacher = responseList[3].classTeacherId;
-      this.updateAllClassTeachers(courseTeacherObj, responseList[4])
+      this.courseTeacherObj = responseList[2];
+      this.updateCourseTeacher(this.courseTeacherObj);
+      this.standard = responseList[3];
+      this.updateAllClassTeachers(this.courseTeacherObj, responseList[4])
     }, (err) => {
       this.toastr.error(err, 'Error', { closeButton: true });
     });
@@ -129,6 +137,24 @@ export class AssignFacultyComponent implements OnInit, OnDestroy {
     const response4 = this.standardService.getStandardById(this.standardId);
     const response5 = this.staffService.getClassTeachersBySchoolInfoId(this.schoolInfoId);
     return forkJoin([response1, response2, response3, response4, response5]);
+  }
+
+
+  requestDataForClassTeacherFromMultipleSources(): Observable<any[]> {
+    const response1 = this.standardService.getStandardById(this.standardId);
+    const response2 = this.staffService.getClassTeachersBySchoolInfoId(this.schoolInfoId);
+    return forkJoin([response1, response2]);
+  }
+
+  classTeacherDataUpdated() {
+    this.standard = {};
+    this.allClassTeachers = [];
+    this.requestDataForClassTeacherFromMultipleSources().subscribe(responseList => {
+      this.standard = responseList[0];
+      this.updateAllClassTeachers(this.courseTeacherObj, responseList[1])
+    }, (err) => {
+      this.toastr.error(err, 'Error', { closeButton: true });
+    });
   }
 
   updateAllClassTeachers(courseTeacherObj, classTeachersData) {
@@ -272,7 +298,7 @@ export class AssignFacultyComponent implements OnInit, OnDestroy {
       // Iterate through the remaining rows to see how many match
       // the current value as retrieved through the accessor.
       for (let j = i + 1; j < this.standardCourseTeachersObj.length; j++) {
-        if (currentValue != accessor(this.standardCourseTeachersObj[j])) {
+        if (j % this.paginator.pageSize === 0 || currentValue != accessor(this.standardCourseTeachersObj[j])) {
           break;
         }
 

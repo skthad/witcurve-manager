@@ -87,7 +87,12 @@ export class SubjectCourseComponent implements OnInit, OnDestroy {
 
     autoPopulateMasterCode() {
       this.subjectCourseForm = this.fb.group({
-        'masterSubject': [this.course && this.course['masterSubject'] ? this.course['masterSubject'] : '', Validators.required],
+        'masterSubject': [
+          {
+            value: this.course && this.course['masterSubject'] ? this.course['masterSubject'] : '',
+            disabled: this.course['masterSubjectDiasbled']
+          },
+          Validators.required],
         'courseCode': [this.course && this.course['courseCode'] ? this.course['courseCode'] : '', Validators.required],
         'description': [this.course && this.course['description'] ? this.course['description'] : ''],
       });
@@ -127,8 +132,10 @@ export class SubjectCourseComponent implements OnInit, OnDestroy {
     confirmAddNewMasterSubject(masterSubject) {
       this.subjectService.createMasterSubject({name: masterSubject}).subscribe((data) => {
         this.toastr.success('Master Subject Added', 'Success', { closeButton: true });
+        this.newMasterSubject = false;
       }, (error) => {
         console.log(error);
+        this.newMasterSubject = true;
         this.toastr.error(error, 'Error', { closeButton: true });
       });
     }
@@ -162,6 +169,10 @@ export class SubjectCourseComponent implements OnInit, OnDestroy {
     }
 
     saveSectionDetails() {
+      if (this.newMasterSubject) {
+        this.toastr.error('Master Subject should be added before adding course', 'Error', { closeButton: true });
+        return;
+      }
       if (!this.subjectCourseForm.valid) {
         this.markFormGroupTouched(this.subjectCourseForm);
         return
@@ -201,6 +212,7 @@ export class SubjectCourseComponent implements OnInit, OnDestroy {
 
     editCourse(course) {
       this.course = Object.assign({}, course);
+      this.course['masterSubjectDiasbled'] = true;
       this.autoPopulateMasterCode();
     }
 

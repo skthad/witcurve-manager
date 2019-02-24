@@ -96,7 +96,9 @@ export class AddClassSectionComponent implements OnInit, OnDestroy {
 
   deleteSection(section) {
     /*** send the object that you want to get in return after confirming delete in confirmPopupService here as data***/
-    this.confirmPopupService.showPopup.emit({data: section, deleteMessage: 'section'});
+    this.confirmPopupService.showPopup.emit({data: section,
+      popUpHeader: 'Delete',
+      completeMessage: 'Are you Sure? It will detach all that is related to this standard(students and time slots)'});
   }
 
   removeSection(section) {
