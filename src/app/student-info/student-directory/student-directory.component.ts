@@ -39,7 +39,7 @@ export class StudentDirectoryComponent implements OnInit {
   moment = moment;
 
   constructor(private studentService: StudentService, private router: Router, private authService: AuthenticationService,
-              public dialog: MatDialog, private excelService: ExcelService) {
+              public dialog: MatDialog, private excelService: ExcelService, private toastr: ToastrService) {
     this.uc = this.authService.getUserContext();
   }
 
@@ -70,6 +70,10 @@ export class StudentDirectoryComponent implements OnInit {
   }
 
   bulkAction($event) {
+    if (!this.selection['_selected']) {
+      this.toastr.error('Select Student to Proceed', 'Error', { closeButton: true });
+      return;
+    }
     if ($event === 'EXCEl') {
       this.exportAsExcel();
     }
@@ -138,28 +142,40 @@ export class StudentDirectoryComponent implements OnInit {
     }
   }
 
+  isSelected(ss) {
+    for (const s of this.selection['_selected']) {
+      if (ss.student.id === s.id) {
+        return true;
+      }
+    }
+
+    return false;
+  }
+
   exportAsExcel() {
     const exportJson = [];
     for (const ss of this.studentListRaw) {
-      exportJson.push({
-        'Admission Id': ss.student.admissionId,
-        'User Name': ss.student.userName,
-        'First Name': ss.student.firstName,
-        'Middle Name': ss.student.middleName,
-        'Last Name': ss.student.lastName,
-        'DOB': ss.student.dateOfBirth,
-        'Gender': ss.student.gender,
-        'Class': ss.standard.grade + '-' + ss.standard.section,
-        'Roll No': ss.rollNo,
-        'Phone': ss.student.registeredMobileNumber,
-        'Address line1': ss.student.address1,
-        'Address line2': ss.student.address2,
-        'City': ss.student.city,
-        'District': ss.student.district,
-        'Pincode': ss.student.pincode,
-        'State': ss.student.state,
-        'Country': ss.student.country,
-      });
+      if (this.isSelected(ss)) {
+        exportJson.push({
+          'Admission Id': ss.student.admissionId,
+          'User Name': ss.student.userName,
+          'First Name': ss.student.firstName,
+          'Middle Name': ss.student.middleName,
+          'Last Name': ss.student.lastName,
+          'DOB': ss.student.dateOfBirth,
+          'Gender': ss.student.gender,
+          'Class': ss.standard.grade + '-' + ss.standard.section,
+          'Roll No': ss.rollNo,
+          'Phone': ss.student.registeredMobileNumber,
+          'Address line1': ss.student.address1,
+          'Address line2': ss.student.address2,
+          'City': ss.student.city,
+          'District': ss.student.district,
+          'Pincode': ss.student.pincode,
+          'State': ss.student.state,
+          'Country': ss.student.country,
+        });
+      }
     }
 
     this.excelService.exportAsExcelFile(exportJson, 'Student');
