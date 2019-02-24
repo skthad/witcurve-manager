@@ -5,14 +5,29 @@ import {Router} from '@angular/router';
 import {ExcelService} from '../../_service/excel.service';
 import {SelectionModel} from '@angular/cdk/collections';
 import {ToastrService} from 'ngx-toastr';
+import {animate, style, transition, trigger} from '@angular/animations';
 
 @Component({
   selector: 'app-staff-directory',
   templateUrl: './staff-directory.component.html',
   styleUrls: ['./staff-directory.component.scss'],
+  animations: [
+    trigger('slideInOut', [
+      transition(':enter', [
+        style({transform: 'translateX(100%)'}),
+        animate('250ms ease-in', style({transform: 'translateX(0%)'}))
+      ]),
+      transition(':leave', [
+        animate('250ms ease-in', style({transform: 'translateX(100%)'}))
+      ])
+    ])
+  ]
 })
 export class StaffDirectoryComponent implements OnInit {
   staffList = [];
+  showSlidePane = false;
+  sendMessage = false;
+  sendMail = false;
   displayedColumns: string[] = ['select', 'staffId', 'name', 'mob', 'board'];
   dataSource: MatTableDataSource<any>;
   @ViewChild(MatPaginator) paginator: MatPaginator;
@@ -62,6 +77,14 @@ export class StaffDirectoryComponent implements OnInit {
     }
     if ($event === 'EXCEl') {
       this.exportAsExcel();
+    } else if ($event === 'MESSAGE') {
+      this.sendMail = false;
+      this.sendMessage = true;
+      this.showSlidePane = true;
+    } else if ($event === 'MAIL') {
+      this.sendMessage = false;
+      this.sendMail = true;
+      this.showSlidePane = true;
     }
   }
 
