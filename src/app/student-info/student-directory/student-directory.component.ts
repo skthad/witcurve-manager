@@ -7,11 +7,24 @@ import * as moment from 'moment';
 import {AuthenticationService} from '../../_service/auth.service';
 import {ToastrService} from 'ngx-toastr';
 import {ExcelService} from '../../_service/excel.service';
+import {SelectionModel} from '@angular/cdk/collections';
+import {animate, style, transition, trigger} from '@angular/animations';
 
 @Component({
   selector: 'app-student-directory',
   templateUrl: './student-directory.component.html',
-  styleUrls: ['./student-directory.component.scss']
+  styleUrls: ['./student-directory.component.scss'],
+  animations: [
+    trigger('slideInOut', [
+      transition(':enter', [
+        style({transform: 'translateX(100%)'}),
+        animate('250ms ease-in', style({transform: 'translateX(0%)'}))
+      ]),
+      transition(':leave', [
+        animate('250ms ease-in', style({transform: 'translateX(100%)'}))
+      ])
+    ])
+  ]
 })
 export class StudentDirectoryComponent implements OnInit {
   studentListRaw;
@@ -19,10 +32,18 @@ export class StudentDirectoryComponent implements OnInit {
   unassignedStudentsList = [];
   uc;
   roles = [];
-  displayedColumns: string[] = ['admissionId', 'name', 'grade', 'dateOfBirth', 'mob'];
+  displayedColumns: string[] = ['select', 'admissionId', 'name', 'grade', 'dateOfBirth', 'mob'];
   displayedCol: string[] = ['admissionId', 'name', 'dateOfBirth', 'mob', 'action'];
   dataSource: MatTableDataSource<any>;
   datasrc: MatTableDataSource<any>;
+  selection = new SelectionModel<any>(true, []);
+  showSlidePane = false;
+  sendMessage = false;
+  sendMail = false;
+  grade;
+  standardId;
+  schoolInfoId;
+  isAdmin;
 
   @ViewChild(MatPaginator) paginatorU: MatPaginator;
   @ViewChild(MatSort) sortU: MatSort;
@@ -33,14 +54,51 @@ export class StudentDirectoryComponent implements OnInit {
   moment = moment;
 
   constructor(private studentService: StudentService, private router: Router, private authService: AuthenticationService,
-              public dialog: MatDialog, private excelService: ExcelService) {}
+              public dialog: MatDialog, private excelService: ExcelService, private toastr: ToastrService) {
+    this.uc = this.authService.getUserContext();
+  }
 
   ngOnInit() {
-    this.uc = this.authService.getUserContext();
     if (!this.uc) {
       this.router.navigate(['/']);
     } else {
+      this.uc = this.authService.getUserContext();
+      this.schoolInfoId = this.uc.currentUser.staffDTO.schoolInfo.id;
+      this.roles = this.uc.currentUser.authorities;
+      this.isAdmin = this.roles.indexOf('ROLE_ADMIN') !== -1;
       this.getStudentStandardList();
+    }
+  }
+
+  /** Whether the number of selected elements matches the total number of rows. */
+  isAllSelected() {
+    const numSelected = this.selection.selected.length;
+    const numRows = this.dataSource.data.length;
+    return numSelected === numRows;
+  }
+
+  /** Selects all rows if they are not all selected; otherwise clear selection. */
+  masterToggle() {
+    this.isAllSelected() ?
+      this.selection.clear() :
+      this.dataSource.data.forEach(row => this.selection.select(row));
+  }
+
+  bulkAction($event) {
+    if (!this.selection['_selected']) {
+      this.toastr.error('Select Student to Proceed', 'Error', { closeButton: true });
+      return;
+    }
+    if ($event === 'EXCEl') {
+      this.exportAsExcel();
+    } else if ($event === 'MESSAGE') {
+      this.sendMail = false;
+      this.sendMessage = true;
+      this.showSlidePane = true;
+    } else if ($event === 'MAIL') {
+      this.sendMessage = false;
+      this.sendMail = true;
+      this.showSlidePane = true;
     }
   }
 
@@ -107,31 +165,97 @@ export class StudentDirectoryComponent implements OnInit {
     }
   }
 
+  isSelected(ss) {
+    for (const s of this.selection['_selected']) {
+      if (ss.student.id === s.id) {
+        return true;
+      }
+    }
+
+    return false;
+  }
+
   exportAsExcel() {
     const exportJson = [];
     for (const ss of this.studentListRaw) {
-      exportJson.push({
-        'Admission Id': ss.student.admissionId,
-        'User Name': ss.student.userName,
-        'First Name': ss.student.firstName,
-        'Middle Name': ss.student.middleName,
-        'Last Name': ss.student.lastName,
-        'DOB': ss.student.dateOfBirth,
-        'Gender': ss.student.gender,
-        'Class': ss.standard.grade + '-' + ss.standard.section,
-        'Roll No': ss.rollNo,
-        'Phone': ss.student.registeredMobileNumber,
-        'Address line1': ss.student.address1,
-        'Address line2': ss.student.address2,
-        'City': ss.student.city,
-        'District': ss.student.district,
-        'Pincode': ss.student.pincode,
-        'State': ss.student.state,
-        'Country': ss.student.country,
-      });
+      if (this.isSelected(ss)) {
+        exportJson.push({
+          'Admission Id': ss.student.admissionId,
+          'User Name': ss.student.userName,
+          'First Name': ss.student.firstName,
+          'Middle Name': ss.student.middleName,
+          'Last Name': ss.student.lastName,
+          'DOB': ss.student.dateOfBirth,
+          'Gender': ss.student.gender,
+          'Class': ss.standard.grade + '-' + ss.standard.section,
+          'Roll No': ss.rollNo,
+          'Phone': ss.student.registeredMobileNumber,
+          'Address line1': ss.student.address1,
+          'Address line2': ss.student.address2,
+          'City': ss.student.city,
+          'District': ss.student.district,
+          'Pincode': ss.student.pincode,
+          'State': ss.student.state,
+          'Country': ss.student.country,
+        });
+      }
     }
 
     this.excelService.exportAsExcelFile(exportJson, 'Student');
+  }
+
+  changeClass($event) {
+    this.grade = $event;
+    this.standardId = null;
+    if (this.grade) {
+      this.studentList = [];
+      this.studentService.getStudentStandardByGrade(this.grade).subscribe(studList => {
+        this.studentListRaw = studList;
+        for (const stud of this.studentListRaw) {
+          this.studentList.push({
+            id: stud.student.id,
+            name: stud.student.firstName + ' ' + stud.student.lastName,
+            admissionId: stud.student.admissionId,
+            dateOfBirth: this.moment(stud.student.dateOfBirth).format('DD/MM/YYYY'),
+            sortDate: this.moment(stud.student.dateOfBirth).format('YYYY/MM/DD'),
+            phone: stud.student.registeredMobileNumber,
+            grade: stud.standard.grade + '-' + stud.standard.section,
+          });
+        }
+        this.dataSource = new MatTableDataSource(this.studentList);
+        this.dataSource.paginator = this.paginator;
+        this.dataSource.sort = this.sort;
+      });
+    } else {
+      this.getStudentStandardList();
+    }
+  }
+
+  sectionChanged($event) {
+    this.standardId = null;
+    this.standardId = $event;
+    if (this.standardId) {
+      this.studentList = [];
+      this.studentService.getStudentStandardByStandard(this.standardId).subscribe(studList => {
+        this.studentListRaw = studList;
+        for (const stud of this.studentListRaw) {
+          this.studentList.push({
+            id: stud.student.id,
+            name: stud.student.firstName + ' ' + stud.student.lastName,
+            admissionId: stud.student.admissionId,
+            dateOfBirth: this.moment(stud.student.dateOfBirth).format('DD/MM/YYYY'),
+            sortDate: this.moment(stud.student.dateOfBirth).format('YYYY/MM/DD'),
+            phone: stud.student.registeredMobileNumber,
+            grade: stud.standard.grade + '-' + stud.standard.section,
+          });
+        }
+        this.dataSource = new MatTableDataSource(this.studentList);
+        this.dataSource.paginator = this.paginator;
+        this.dataSource.sort = this.sort;
+      });
+    } else {
+      this.changeClass(this.grade);
+    }
   }
 
   applyFilterU(filterValue: string) {

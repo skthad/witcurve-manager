@@ -15,7 +15,7 @@
         </mat-form-field>
 
         <mat-form-field class="margin-left-20">
-          <input formControlName="staffId" matInput placeholder="Employee/Staff ID">
+          <input [disableControl]="formType === 'edit'" formControlName="staffId" matInput placeholder="Employee/Staff ID">
           <mat-error *ngIf="employeeFormGroup.get('staffId').errors">{{getErrorMessage('staffId')}}</mat-error>
         </mat-form-field>
 
@@ -95,7 +95,7 @@
           </mat-form-field>
 
           <mat-form-field class="addex">
-            <input matInput formControlName="dateOfBirth" [matDatepicker]="picker1" placeholder="DOB">
+            <input matInput formControlName="dateOfBirth" [matDatepicker]="picker1" [max]="currentDate" placeholder="DOB">
             <mat-error *ngIf="employeeFormGroup.get('dateOfBirth').errors">{{getErrorMessage('dateOfBirth')}}</mat-error>
             <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
             <mat-datepicker #picker1 startView="year" [startAt]="startDate"></mat-datepicker>
@@ -206,7 +206,7 @@
       <button type="submit" mat-raised-button (click)="addPayrollForStaff()">Add/Update Payroll</button>
     </mat-step>
 
-    <mat-step>
+    <mat-step *ngIf="staffInfo && staffInfo.type && staffInfo.type === 'TEACHING'">
       <ng-template matStepLabel>Eligibility</ng-template>
       <div class="elig-container">
         <div class="margin-bottom-25">
@@ -215,21 +215,24 @@
 
         <div *ngFor="let e of staffEligibilityList; let i = index" class="elig-unit">
           <div class="inline-block margin-right-25">
-            <class-dropdown [selectedClass]="e.grade" (classChanged)="classChanged($event, e)"></class-dropdown>
+            <class-dropdown *ngIf="e.edit" [selectedClass]="e.grade" (classChanged)="classChanged($event, e)"></class-dropdown>
+            <span *ngIf="!e.edit">{{e.grade}}</span>
           </div>
 
           <div class="inline-block margin-right-25">
-            <mat-form-field>
+            <mat-form-field *ngIf="e.edit">
               <input type="text" (change)="subChangedInput($event, e)" [value]="e.masterSubject" placeholder="Select Course" matInput [matAutocomplete]="auto">
               <mat-autocomplete #auto="matAutocomplete" >
-                <mat-option (onSelectionChange)="subChanged($event, e)" *ngFor="let option of masterCourses" [value]="option.name">
-                  {{option.name}}
+                <mat-option (onSelectionChange)="subChanged($event, e)" *ngFor="let option of e.masterCourses" [value]="option.masterSubject">
+                  {{option.masterSubject}}
                 </mat-option>
               </mat-autocomplete>
             </mat-form-field>
+            <span *ngIf="!e.edit">{{e.masterSubject}}</span>
           </div>
 
-          <span *ngIf="e.id" class="link margin-right-25" title="Update Eligibility" (click)="updateCourse(e, i)"><i title="Update Eligibility" class="fa fa-save"></i></span>
+          <span *ngIf="e.id && e.edit" class="link margin-right-25" title="Update Eligibility" (click)="updateCourse(e, i)"><i title="Update Eligibility" class="fa fa-save"></i></span>
+          <span *ngIf="e.id && !e.edit" class="link margin-right-25" title="Update Eligibility" (click)="e.edit = true;"><i title="Update Eligibility" class="fa fa-pencil"></i></span>
           <span class="link margin-right-25" title="Delete Eligibility" (click)="deleteCourse(e, i)"><i title="Delete Eligibility" class="fa fa-trash"></i></span>
           <button mat-raised-button *ngIf="!e.id" class="link margin-right-25" title="Add Eligibility" (click)="addCourse(e, i)"><i class="fa fa-plus"></i>&nbsp; Add</button>
         </div>

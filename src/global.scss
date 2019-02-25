@@ -224,3 +224,26 @@
 .inline-block {
   display: inline-block !important;
 }
+
+.background-w {
+  background-color: #ffffff !important;
+}
+
+.wrapper {
+  position: relative;
+}
+
+.slide-in-out {
+  height: 100%;
+  width: 400px;
+  position: absolute;
+  right: 0;
+  top: 0;
+  z-index: 9999;
+  background-color: #ffffff;
+  padding: 20px;
+}
+
+.mat-tab-body-wrapper {
+  position: relative;
+}

@@ -94,26 +94,11 @@ export class AddClassSectionComponent implements OnInit, OnDestroy {
     this.editedSectionCopy = section.section;
   }
 
-  updateSection(section) {
-    if (section.section) {
-      this.standardService.updateStandard(section).subscribe((data) => {
-        // this.gradesList[grade].sections[sectionIndex] = data;
-        // section.edit = false;
-        this.getGradeList(true, section.grade);
-        this.toastr.success('Section Name changed for class ' + section.grade, 'Success', { closeButton: true });
-      }, error => {
-        console.log(error);
-        section.edit = false;
-        this.toastr.error(error, 'Error', { closeButton: true });
-      });
-    } else {
-      this.toastr.error('Provide Section name', 'Error', { closeButton: true });
-    }
-  }
-
   deleteSection(section) {
     /*** send the object that you want to get in return after confirming delete in confirmPopupService here as data***/
-    this.confirmPopupService.showPopup.emit({data: section, deleteMessage: 'section'});
+    this.confirmPopupService.showPopup.emit({data: section,
+      popUpHeader: 'Delete',
+      completeMessage: 'Are you Sure? It will detach all that is related to this standard(students and time slots)'});
   }
 
   removeSection(section) {
@@ -143,8 +128,22 @@ export class AddClassSectionComponent implements OnInit, OnDestroy {
     this.activeGrade.sections.push(newSection);
   }
 
+  checkSectionAlreadyExists(section) {
+    console.log(this.activeGrade);
+    for (const sc of this.activeGrade.sections) {
+      if (!sc.add && sc.section === section.section) {
+        return true;
+      }
+    }
+    return false;
+  }
+
   saveNewSection(section) {
     if (section.section) {
+      if (this.checkSectionAlreadyExists(section)) {
+        this.toastr.error('Section already exists', 'Error', { closeButton: true });
+        return;
+      }
       this.editedSectionCopy = null;
       this.standardService.addNewStandard(section).subscribe((data) => {
         // this.gradesList[grade].sections[sectionIndex] = data;
@@ -153,6 +152,29 @@ export class AddClassSectionComponent implements OnInit, OnDestroy {
         this.toastr.success('Section ' + section.section + ' Added for class ' + section.grade, 'Success', {closeButton: true});
       }, error => {
         console.log(error);
+        this.removeNewSection(section);
+        this.toastr.error(error, 'Error', { closeButton: true });
+      });
+    } else {
+      this.toastr.error('Provide Section name', 'Error', { closeButton: true });
+    }
+  }
+
+  updateSection(section) {
+    if (section.section) {
+      if (this.checkSectionAlreadyExists(section)) {
+        this.toastr.error('Section already exists', 'Error', { closeButton: true });
+        return;
+      }
+      this.editedSectionCopy = null;
+      this.standardService.updateStandard(section).subscribe((data) => {
+        // this.gradesList[grade].sections[sectionIndex] = data;
+        // section.edit = false;
+        this.getGradeList(true, section.grade);
+        this.toastr.success('Section Name changed for class ' + section.grade, 'Success', { closeButton: true });
+      }, error => {
+        console.log(error);
+        this.removeNewSection(section);
         this.toastr.error(error, 'Error', { closeButton: true });
       });
     } else {

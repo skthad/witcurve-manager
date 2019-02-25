@@ -1,7 +1,7 @@
 <div class="add-student padding-15" *ngIf="formType !== 'edit' || this.studentInfo">
   <form (submit)="addUpdateStudent()" [formGroup]="studentFormGroup" class="add-student-form">
     <mat-form-field>
-      <input formControlName="admissionId" matInput placeholder="Admission ID">
+      <input [disableControl]="formType === 'edit'" formControlName="admissionId" matInput placeholder="Admission ID">
       <mat-error *ngIf="studentFormGroup.get('admissionId').errors">{{getErrorMessage('admissionId')}}</mat-error>
     </mat-form-field>
 
@@ -66,7 +66,7 @@
       </mat-form-field>
 
       <mat-form-field class="field">
-        <input matInput formControlName="dateOfBirth" [matDatepicker]="picker1" placeholder="DOB">
+        <input matInput formControlName="dateOfBirth" [matDatepicker]="picker1" [max]="currentDate" placeholder="DOB">
         <mat-error *ngIf="studentFormGroup.get('dateOfBirth').errors">{{getErrorMessage('dateOfBirth')}}</mat-error>
         <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
         <mat-datepicker #picker1 startView="year" [startAt]="startDate"></mat-datepicker>

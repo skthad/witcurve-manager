@@ -18,4 +18,7 @@
       <div class="unit-section" [ngClass]="c.isSelected ? 'selected' : ''" *ngFor="let c of selectedClass.sections" (click)="selectSection(c)"> {{'Section ' + c.section}}</div>
     </div>
   </div>
+  <br>
+
+  <button class="margin-left-15 margin-top-10 margin-bottom-20" mat-raised-button (click)="classSelectionDone()">Done</button>
 </div>

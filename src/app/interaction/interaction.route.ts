@@ -2,6 +2,9 @@ import {Routes} from '@angular/router';
 import {SchoolAppComponent} from './school-app/school-app.component';
 import {NoticeComponent} from './notice/notice.component';
 import {DiaryComponent} from './diary/diary.component';
+import {RoleAuthGuard} from '../_guards/role-auth.guard';
+import {SmsComponent} from './sms/sms.component';
+import {EmailComponent} from './email/email.component';
 
 const CHILD_ROUTES: Routes = [
   {
@@ -32,12 +35,29 @@ const CHILD_ROUTES: Routes = [
       pageTitle: 'add_class_section.title',
       breadcrumb: 'Diary'
     },
+  }, {
+    path: 'sms',
+    component: SmsComponent,
+    data: {
+      authorities: [],
+      pageTitle: 'sma.title',
+      breadcrumb: 'SMS'
+    }
+  }, {
+    path: 'email',
+    component: EmailComponent,
+    data: {
+      authorities: [],
+      pageTitle: 'email.title',
+      breadcrumb: 'Email'
+    }
   }
 ];
 
 export const INTERACTION_ROUTES: Routes = [
   {
     path: 'interaction',
+    canActivate: [RoleAuthGuard],
     data: {
       authorities: [],
       pageTitle: 'interaction.title',

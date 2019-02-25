@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import {StaffService} from '../../_service/staff.service';
 import * as moment from 'moment';
 import {forkJoin} from 'rxjs';
+import {Router} from '@angular/router';
 
 @Component({
   selector: 'app-staff-attendance',
@@ -18,18 +19,18 @@ export class StaffAttendanceComponent implements OnInit {
   staffList;
   attTypes = [
     {
-      name: 'Present',
+      name: 'PRESENT',
       value: 'PRESENT',
     }, {
-      name: 'Absent',
+      name: 'ABSENT',
       value: 'ABSENT',
     }, {
-      name: 'Half Day',
+      name: 'HALF DAY',
       value: 'HALF_DAY',
     }
   ];
 
-  constructor(private staffService: StaffService) {}
+  constructor(private staffService: StaffService, private router: Router) {}
 
   setUpTakeAttendance() {
     forkJoin(
@@ -92,6 +93,10 @@ export class StaffAttendanceComponent implements OnInit {
     }
 
     return '';
+  }
+
+  goToProfile(staff) {
+    this.router.navigate([`/hr_management/staff_directory/${staff.id}`]);
   }
 
   saveAtt(staff) {

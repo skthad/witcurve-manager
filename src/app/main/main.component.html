@@ -188,10 +188,10 @@
                   <a class="side-nav-details" [routerLink]="['/interaction/school_app']" routerLinkActive="active">
                     &nbsp;School App
                   </a>
-                  <a class="side-nav-details">
+                  <a class="side-nav-details" [routerLink]="['/interaction/email']" routerLinkActive="active">
                     &nbsp;Email
                   </a>
-                  <a class="side-nav-details">
+                  <a class="side-nav-details" [routerLink]="['/interaction/sms']" routerLinkActive="active">
                     &nbsp;SMS
                   </a>
                 </mat-expansion-panel>
@@ -226,7 +226,7 @@
 
     </mat-sidenav>
 
-    <mat-sidenav-content style="margin-top:64px; padding: 0 20px;">
+    <mat-sidenav-content style="margin-top:64px; padding: 0 0 0 20px;">
       <div style="margin: 10px;">
         <div>
           <app-breadcrumb></app-breadcrumb>

@@ -13,6 +13,7 @@ export class StudentProfileComponent implements OnInit {
   studentId;
   userId;
   studentInfo;
+  standardInfo;
   fullAttendance;
   leaveRequests;
   courses;
@@ -76,9 +77,10 @@ export class StudentProfileComponent implements OnInit {
   }
 
   setStudentDetails() {
-    this.studentService.getStudentInfoById(this.studentId).subscribe((si) => {
-      this.studentInfo = si;
-      this.userId = si.userId;
+    this.studentService.getStudentStandardById(this.studentId).subscribe((si) => {
+      this.studentInfo = si.student;
+      this.standardInfo = si.standard;
+      this.userId = si.student.userId;
     });
 
     this.studentService.getStudentAttendanceForfullYearById(this.studentId).subscribe((attendanceData) => {

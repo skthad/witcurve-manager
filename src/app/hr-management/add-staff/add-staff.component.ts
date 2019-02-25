@@ -4,7 +4,6 @@ import * as moment from 'moment';
 import {ActivatedRoute} from '@angular/router';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {ToastrService} from 'ngx-toastr';
-import {el} from '@angular/platform-browser/testing/src/browser_util';
 
 @Component({
   selector: 'app-add-staff',
@@ -18,7 +17,7 @@ export class AddStaffComponent implements OnInit {
   employeeFormGroup: FormGroup;
   empPayrollFG: FormGroup;
   staffEligibilityList = [];
-  masterCourses = [];
+  currentDate = new Date();
 
   constructor(private staffService: StaffService,
               private route: ActivatedRoute,
@@ -36,6 +35,12 @@ export class AddStaffComponent implements OnInit {
 
         this.staffService.getStaffEligibilityListByStaffId(this.staffDBId).subscribe(eligList => {
           this.staffEligibilityList = eligList;
+          for (const e of this.staffEligibilityList) {
+            e.edit = false;
+            this.staffService.getCoursesBySchoolInfoAndGrade(e.grade).subscribe(courseList => {
+              e.masterCourses = courseList;
+            });
+          }
         });
       } else {
         this.initializeForm();
@@ -45,9 +50,6 @@ export class AddStaffComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.staffService.getAllMasterCourses().subscribe(mc => {
-      this.masterCourses = mc;
-    });
   }
 
   initializeForm() {
@@ -125,6 +127,7 @@ export class AddStaffComponent implements OnInit {
         this.staffService.createStaff(this.staffInfo).subscribe(data => {
           this.staffInfo = data;
           this.staffDBId = data.id;
+          this.formType = 'edit';
           this.toastr.success('New Staff Created', 'Success', { closeButton: true });
         }, err => {
           this.toastr.error(err, 'Error', { closeButton: true });
@@ -141,18 +144,18 @@ export class AddStaffComponent implements OnInit {
         id: this.staffDBId
       },
       grade: '',
-      masterSubject: ''
+      masterSubject: '',
+      edit: true
     });
-  }
-
-  private _filter(value: string): string[] {
-    const filterValue = value.toLowerCase();
-
-    return this.masterCourses.filter(option => option.toLowerCase().includes(filterValue));
   }
 
   classChanged($event, e) {
     e.grade = $event;
+    e.masterSubject = '';
+    e.masterCourses = [];
+    this.staffService.getCoursesBySchoolInfoAndGrade(e.grade).subscribe(courseList => {
+      e.masterCourses = courseList;
+    });
   }
 
   subChanged($event, e) {
@@ -166,6 +169,7 @@ export class AddStaffComponent implements OnInit {
   updateCourse(e, i) {
     this.staffService.updateStaffElig(e).subscribe(data => {
       this.toastr.success('Done', 'Success', { closeButton: true });
+      e.edit = false;
     }, err => {
       this.toastr.error(err, 'Error', { closeButton: true });
     });
@@ -174,6 +178,7 @@ export class AddStaffComponent implements OnInit {
   addCourse(e, i) {
     this.staffService.createStaffElig(e).subscribe(data => {
       e.id = data.id;
+      e.edit = false;
       this.toastr.success('Done', 'Success', { closeButton: true });
     }, err => {
       this.toastr.error(err, 'Error', { closeButton: true });

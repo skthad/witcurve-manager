@@ -16,13 +16,13 @@
           <thead>
           <tr>
             <th>NAME</th>
-            <th *ngFor="let d of dateHeader" class="date-h">{{d.display}}</th>
+            <th *ngFor="let d of dateHeader" class="date-h text-center">{{d.display}}</th>
           </tr>
           </thead>
 
           <tbody>
           <tr *ngFor="let key of keys(rawAttendance)">
-            <td>{{rawAttendance[key][0].staffName}}</td>
+            <td><span class="link" (click)="goToProfile({id: key})">{{rawAttendance[key][0].staffName}}</span></td>
             <td *ngFor="let d of dateHeader" class="date-h text-center">
               <div class="chip-att" *ngIf="findAttForDate(d, key)">{{findAttForDate(d, key)}}</div>
             </td>
@@ -51,22 +51,22 @@
           <tbody>
           <tr *ngFor="let staff of staffList; let i = index">
             <td>{{i + 1}}</td>
-            <td>{{staff.firstName + ' ' + staff.lastName}}</td>
-            <td>{{staff.type}}</td>
+            <td><span class="link" (click)="goToProfile(staff)">{{staff.firstName + ' ' + staff.lastName}}</span></td>
+            <td>{{staff.type.split('_').join(' ')}}</td>
             <td>{{staff.staffId}}</td>
             <td>
-              <div *ngIf="staff.isSaved">
-                {{staff.attendance}}
+              <div *ngIf="staff.isSaved" class="width-150">
+                {{staff.attendance.split('_').join(' ')}}
                 &nbsp;
-                <a (click)="staff.isSaved = false;"><i class="fa fa-pencil"></i></a>
+                <a (click)="staff.isSaved = false;" class="pull-right"><i class="fa fa-pencil"></i></a>
               </div>
 
-              <div *ngIf="!staff.isSaved">
+              <div *ngIf="!staff.isSaved" class="width-150">
                 <select [(ngModel)]="staff.attendance">
                   <option [value]="type.value" *ngFor="let type of attTypes">{{type.name}}</option>
                 </select>
                 &nbsp;
-                <a (click)="saveAtt(staff)"><i class="fa fa-save"></i></a>
+                <a (click)="saveAtt(staff)" class="pull-right"><i class="fa fa-save"></i></a>
               </div>
             </td>
           </tr>

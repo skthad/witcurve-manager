@@ -14,12 +14,17 @@ import {RouterModule} from '@angular/router';
 import {NoRecordsComponent} from './exceptional/no-records.component';
 import {ClassDropdownComponent} from './class-dropdown/class-dropdown.component';
 import {SectionsDropdownComponent} from './sections-dropdown/sections-dropdown.component';
+import { MultiSelectDropdownWithFilterComponent } from './multi-select-dropdown-with-filter/multi-select-dropdown-with-filter.component';
+import {DisableControlDirective} from './directives/disable-control.directive';
+import { NgxMatSelectSearchModule } from 'ngx-mat-select-search';
+import {BulkActionsComponent} from './bulk-actions/bulk-actions.component';
 
 @NgModule({
     imports: [
       WitcurveManagerSharedLibsModule,
       WitcurveManagerSharedCommonModule,
       MaterialModule,
+      NgxMatSelectSearchModule,
       RouterModule,
       ToastrModule.forRoot(),
     ],
@@ -27,12 +32,15 @@ import {SectionsDropdownComponent} from './sections-dropdown/sections-dropdown.c
       WitcurveInputComponent,
       SectionsSelectComponent,
       ConfirmPopupComponent,
+      BulkActionsComponent,
       SelectClassSectionComponent,
+      DisableControlDirective,
       SelectCSDialog,
       BreadcrumbComponent,
       NoRecordsComponent,
       ClassDropdownComponent,
       SectionsDropdownComponent,
+      MultiSelectDropdownWithFilterComponent,
     ],
     entryComponents: [SelectClassSectionComponent, SelectCSDialog],
     providers: [
@@ -43,12 +51,15 @@ import {SectionsDropdownComponent} from './sections-dropdown/sections-dropdown.c
       WitcurveInputComponent,
       SectionsSelectComponent,
       ConfirmPopupComponent,
+      BulkActionsComponent,
       SelectClassSectionComponent,
+      DisableControlDirective,
       SelectCSDialog,
       BreadcrumbComponent,
       NoRecordsComponent,
       ClassDropdownComponent,
       SectionsDropdownComponent,
+      MultiSelectDropdownWithFilterComponent,
     ],
     schemas: [CUSTOM_ELEMENTS_SCHEMA]
 

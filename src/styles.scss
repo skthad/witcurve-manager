@@ -407,10 +407,10 @@ input[type="checkbox"].switch-checkbox{
   -webkit-appearance: none;
   -moz-appearance: none;
   appearance: none;
-  width: 3.5em;
-  height: 1.5em;
+  width: 3.5rem;
+  height: 1.5rem;
   background: #ddd;
-  border-radius: 3em;
+  border-radius: 3rem;
   position: relative;
   cursor: pointer;
   outline: none;
@@ -425,8 +425,8 @@ input[type="checkbox"].switch-checkbox:checked{
 input[type="checkbox"].switch-checkbox:after{
   position: absolute;
   content: "";
-  width: 1.5em;
-  height: 1.5em;
+  width: 1.5rem;
+  height: 1.5rem;
   border-radius: 50%;
   background: #fff;
   -webkit-box-shadow: 0 0 .25em rgba(0,0,0,.3);
@@ -439,7 +439,7 @@ input[type="checkbox"].switch-checkbox:after{
 }
 
 input[type="checkbox"].switch-checkbox:checked:after{
-  left: calc(100% - 1.5em);
+  left: calc(100% - 1.5rem);
 }
 /*========================================================
 ACCORDIAN STYLINGS
@@ -551,5 +551,14 @@ app-section-timetable {
   .section-dropdown-div {
     display: inline-block;
     margin-left: 30px;
+  }
+}
+
+.filter-tags-body {
+  .mat-form-field {
+    width: 90%;
+    margin-left:5%;
+    margin-top: 10px;
+    max-width: 300px;
   }
 }
