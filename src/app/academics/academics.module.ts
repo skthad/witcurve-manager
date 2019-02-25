@@ -20,6 +20,8 @@ import { ExamComponent } from './exam/exam.component';
 import { MarksEntryComponent } from './exam/marks-entry/marks-entry.component';
 import { SyllabusComponent } from './syllabus/syllabus.component';
 import {SyllabusService} from '../_service/syllabus.service';
+import { StatusDialogComponent } from './exam/status-dialog/status-dialog.component';
+import { MatDialogModule } from '@angular/material';
 
 
 @NgModule({
@@ -37,6 +39,7 @@ import {SyllabusService} from '../_service/syllabus.service';
       MatTableModule,
       MatButtonToggleModule,
       MatSelectModule,
+      MatDialogModule,
       MatButtonModule,
       RouterModule.forChild([ ...ACADEMICS_ROUTE ])
     ],
@@ -46,8 +49,10 @@ import {SyllabusService} from '../_service/syllabus.service';
       AcademicsComponent,
       ExamsComponent,
       ExamComponent,
-      SyllabusComponent
+      SyllabusComponent,
+      StatusDialogComponent
     ],
+    entryComponents: [StatusDialogComponent],
     exports: [FormsModule, ReactiveFormsModule],
     schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })

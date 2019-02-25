@@ -80,7 +80,7 @@ export class ExamsComponent implements OnInit {
      }
 
   ngOnInit() {
-    this.editMode = Boolean(this.route.snapshot.queryParamMap.get('edit'));
+    this.editMode = (this.route.snapshot.queryParamMap.get('edit') == 'true');
     if (this.editMode) {
       this.selectedClass = this.route.snapshot.queryParamMap.get('grade');
       this.examId = this.route.snapshot.queryParamMap.get('examId');
@@ -157,6 +157,10 @@ export class ExamsComponent implements OnInit {
           name: 'Slot 2'
         });
       }
+    } else {
+      this.initialSlotsApiBody = [];
+      this.createSecondFormGroup([]);
+      this.displayTwo = true;
     }
   }
   createFirstFormGroup() {
@@ -286,7 +290,7 @@ export class ExamsComponent implements OnInit {
         grade: this.selectedGrade,
         status: 'ACTIVE',
         examId: this.examId,
-        id: this.initialSlotsApiBody[0].id ? this.initialSlotsApiBody[0].id : 0
+        id: this.initialSlotsApiBody[0] ? this.initialSlotsApiBody[0].id : 0
       });
       let slotTwoStart = null;
       let durationSlotTwo = null;
