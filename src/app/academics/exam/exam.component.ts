@@ -1,3 +1,4 @@
+import { MatDialog } from '@angular/material/dialog';
 import { AuthenticationService } from 'src/app/_service/auth.service';
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
@@ -5,6 +6,7 @@ import { ExamService } from "../../_service/exam.service";
 import * as moment from 'moment';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { StandardService } from './../../_service/standard.service';
+import { StatusDialogComponent } from './status-dialog/status-dialog.component';
 
 @Component({
   selector: 'app-exam',
@@ -20,8 +22,10 @@ export class ExamComponent implements OnInit {
   showcard: boolean;
   uc: any;
   schoolInfoId: any;
+  examStatuses = ['DRAFT', 'PUBLISHED', 'CLOSED'];
 
-  constructor(private router: Router, private examService: ExamService, private _formBuilder: FormBuilder, private standardService: StandardService, private authService: AuthenticationService) {
+  constructor(private router: Router, public dialog: MatDialog,
+    private examService: ExamService, private _formBuilder: FormBuilder, private standardService: StandardService, private authService: AuthenticationService) {
     this.uc = authService.getUserContext();
     this.schoolInfoId = this.uc.currentUser.staffDTO.schoolInfo.id;
   }
@@ -89,6 +93,27 @@ export class ExamComponent implements OnInit {
         this.getExams();
       }
     );
+  }
+
+  changeStatus(examId , status, name) {
+    console.log('examId', examId);
+    const dialogRef = this.dialog.open(StatusDialogComponent, {
+      width: '350px',
+      data: {examId: examId, status: status , examName: name}
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      console.log('The dialog was closed', result);
+      if (result !== status) {
+        this.updateExamStatus(examId, result);
+      }
+    });
+  }
+
+  updateExamStatus(examId: any, status: any) {
+    this.examService.updateExamStatus(examId, status).subscribe(res => {
+      this.getExams();
+    });
   }
 
   editExam(grade, examId) {

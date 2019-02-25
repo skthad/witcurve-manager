@@ -1,5 +1,71 @@
 <div class="container">
-  <div class="exam-form">
-    works
+  <div class="exam-form" *ngIf="examSubjects && sectionsList">
+    <div class="selction-wrapper"> 
+      <div class="subject-select">
+        <mat-form-field>
+          <mat-select matInput placeholder="Select Subject" [(ngModel)]="selectedSubject">
+            <mat-option>None</mat-option>
+            <div class="multiple-options" *ngFor="let subject of examSubjects; let i = index" >
+              <mat-option [value]="i">{{subject}}</mat-option>
+            </div>
+          </mat-select>
+        </mat-form-field>
+      </div>
+  
+      <div class="section-select">
+        <mat-form-field>
+          <mat-select matInput placeholder="Select Section" (selectionChange)="selectedStandard($event)" required>
+            <mat-option>None</mat-option>
+            <div class="multiple-options" *ngFor="let section of sectionsList">
+              <mat-option [value]="section.id">{{section.section}}</mat-option>
+            </div>
+          </mat-select>
+        </mat-form-field>
+      </div>
+  
+      <div class="fullMarks">
+        <mat-form-field>
+          <input name="fullmarks" matInput placeholder="Total Marks" type="number" maxlength="3" [value]="examCourseDetailsRes[selectedSubject]?.fullMarks"
+            readonly="true">
+        </mat-form-field>
+      </div>
+
+      <div class="button-wrapper" *ngIf="examCourseDetailsRes[selectedSubject] && selctedStandardId" >
+          <button mat-raised-button color="primary" (click)="populateStudentList()">
+            Get Student List
+          </button>
+        </div>
+    </div>
+
+    <div class="student-list">
+      <div class="student-wrapper" *ngFor="let studentFormGroup of studentsFormArray?.controls">
+
+        <form [formGroup]="studentFormGroup">
+          <div class="form-wrapper">
+            <div class="student-roll">
+              <mat-form-field>
+                <input matInput placeholder="Student Roll Number" formControlName="studentRollNumber" required readonly="true">
+              </mat-form-field>
+            </div>
+            <div class="student-name">
+              <mat-form-field>
+                <input matInput placeholder="Student Name" formControlName="studentName" required readonly="true">
+              </mat-form-field>
+            </div>
+            <div class="student-marks">
+              <mat-form-field>
+                <input matInput placeholder="Marks Scored" formControlName="marks" required>
+              </mat-form-field>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="button-wrapper" *ngIf="studentsFormArray" >
+      <button mat-raised-button color="primary" (click)="submitMarks()" [disabled]="!studentsFormArray?.valid">
+        Submit
+      </button>
+    </div>
   </div>
 </div>
