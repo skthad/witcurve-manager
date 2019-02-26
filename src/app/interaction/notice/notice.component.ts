@@ -11,7 +11,8 @@ export class NoticeComponent {
   selectedStartDate = new Date();
   selectedEndDate = new Date();
   maxDate = new Date();
-
+  selectedClasses = [];
+  selectedSections = [];
   tagsData: any[] = [
     {label: 'Tag1', id: '1'},
     {label: 'Tag2', id: '2'},
@@ -33,5 +34,9 @@ export class NoticeComponent {
 
   tagsChanged($event) {
     console.log($event);
+  }
+
+  filterChanged(type, $event) {
+    this[type] = $event;
   }
 }

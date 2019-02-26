@@ -8,7 +8,7 @@ import {AuthenticationService} from 'src/app/_service/auth.service';
 })
 export class ClassDropdownComponent implements OnInit {
   @Input() selectedClass;
-  selectedClasses = [];
+  @Input() selectedClasses = [];
   @Input() multiple;
   @Output() classChanged = new EventEmitter();
   @Output() classesChanged = new EventEmitter();
