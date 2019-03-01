@@ -109,7 +109,7 @@ export class ResultsComponent implements OnInit {
       });
       if (resultsObjArray.length > 0) {
         let coloumnNames = Object.keys(resultsObjArray[0]);
-        this.displayedColumns = coloumnNames;
+        this.displayedColumns = coloumnNames.slice(1);
         this.dataSource = new MatTableDataSource(resultsObjArray);
         this.tableData = resultsObjArray;
       }
