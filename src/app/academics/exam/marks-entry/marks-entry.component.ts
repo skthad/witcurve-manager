@@ -49,8 +49,15 @@ export class MarksEntryComponent implements OnInit {
       }
     });
   }
+
+  selectedSubjects(event) {
+    this.selectedSubject = event.value;
+    this.studentsFormArray = [];
+  }
+
   selectedStandard(event) {
     this.selctedStandardId = event.value;
+    this.studentsFormArray = [];
   }
 
   populateStudentList() {
@@ -62,6 +69,7 @@ export class MarksEntryComponent implements OnInit {
       }
     });
   }
+  
   generateStudentListForm() {
     this.existingMarksArray = [];
     this.studentsFormArray = this._formBuilder.array([]);
@@ -69,7 +77,6 @@ export class MarksEntryComponent implements OnInit {
       res => {
         if (res.length > 0) {
           this.existingMarksArray = res;
-
           this.studentList.forEach(student => {
             const index = this.existingMarksArray ? this.existingMarksArray.findIndex(element => element.studentId === student.id) : null;
             const formGroup = this._formBuilder.group({
@@ -113,8 +120,9 @@ export class MarksEntryComponent implements OnInit {
           }
           apiBody.push(marksObj);
         });
-        this.examService.updateStudentMarksForExam(apiBody).subscribe((res) => {
-
+        this.examService.createStudentMarksForExam(apiBody).subscribe((res) => {
+          console.log(res);
+          this.generateStudentListForm();
         });
       } else {
         this.studentsFormArray.controls.forEach(control => {
@@ -128,7 +136,8 @@ export class MarksEntryComponent implements OnInit {
           apiBody.push(marksObj);
         });
         this.examService.createStudentMarksForExam(apiBody).subscribe((res) => {
-
+          console.log(res);
+          this.generateStudentListForm();
         });
       }
 

@@ -3,7 +3,7 @@
     <div class="selction-wrapper"> 
       <div class="subject-select">
         <mat-form-field>
-          <mat-select matInput placeholder="Select Subject" [(ngModel)]="selectedSubject">
+          <mat-select matInput placeholder="Select Subject" (selectionChange)="selectedSubjects($event)" required>
             <mat-option>None</mat-option>
             <div class="multiple-options" *ngFor="let subject of examSubjects; let i = index" >
               <mat-option [value]="i">{{subject}}</mat-option>
@@ -44,12 +44,12 @@
           <div class="form-wrapper">
             <div class="student-roll">
               <mat-form-field>
-                <input matInput placeholder="Student Roll Number" formControlName="studentRollNumber" required readonly="true">
+                <input matInput formControlName="studentRollNumber" readonly="true">
               </mat-form-field>
             </div>
             <div class="student-name">
               <mat-form-field>
-                <input matInput placeholder="Student Name" formControlName="studentName" required readonly="true">
+                <input matInput formControlName="studentName" readonly="true">
               </mat-form-field>
             </div>
             <div class="student-marks">
@@ -60,12 +60,11 @@
           </div>
         </form>
       </div>
-    </div>
-
-    <div class="button-wrapper" *ngIf="studentsFormArray" >
-      <button mat-raised-button color="primary" (click)="submitMarks()" [disabled]="!studentsFormArray?.valid">
-        Submit
-      </button>
+      <div class="button-wrapper" *ngIf="studentsFormArray?.length" >
+        <button mat-raised-button color="primary" (click)="submitMarks()" [disabled]="!studentsFormArray?.valid">
+          Submit
+        </button>
+      </div>
     </div>
   </div>
 </div>

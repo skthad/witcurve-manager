@@ -4,6 +4,7 @@ import { ExamsComponent } from './exams/exams.component';
 import { MarksEntryComponent } from './exam/marks-entry/marks-entry.component';
 import {ExamComponent} from './exam/exam.component';
 import {SyllabusComponent} from './syllabus/syllabus.component';
+import { ResultsComponent } from './results/results.component';
 
 
 const CHILD_ROUTES: Routes = [{
@@ -17,6 +18,13 @@ const CHILD_ROUTES: Routes = [{
       authorities: [],
       pageTitle: 'syllabus.title',
       breadcrumb: 'Syllabus'
+    }
+},{
+    path: 'results',
+    component: ResultsComponent,
+    data: {
+      authorities: [],
+      breadcrumb: 'Results'
     }
 },
 {

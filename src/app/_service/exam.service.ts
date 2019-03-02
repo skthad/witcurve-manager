@@ -32,6 +32,9 @@ export class ExamService {
     getStudentMarksByExamIdAndEcdId(examId, ecdId) {
         return this.http.get<any>(`${environment.apiUrl}/api/student-marks/exams/${examId}?ecdId=${ecdId}`);
     }
+    getStudentMarksByExamIdAndStandardId(examId, stdId) {
+        return this.http.get<any>(`${environment.apiUrl}/api/student-marks/exams/${examId}?standardId=${stdId}`);
+    }
 
     createExamSlots(body) {
         return this.http.post<any>(`${environment.apiUrl}/api/general-slot-details?exam=true`, body);

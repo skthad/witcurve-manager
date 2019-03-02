@@ -22,6 +22,7 @@ import { SyllabusComponent } from './syllabus/syllabus.component';
 import {SyllabusService} from '../_service/syllabus.service';
 import { StatusDialogComponent } from './exam/status-dialog/status-dialog.component';
 import { MatDialogModule } from '@angular/material';
+import { ResultsComponent } from './results/results.component';
 
 
 @NgModule({
@@ -50,7 +51,8 @@ import { MatDialogModule } from '@angular/material';
       ExamsComponent,
       ExamComponent,
       SyllabusComponent,
-      StatusDialogComponent
+      StatusDialogComponent,
+      ResultsComponent
     ],
     entryComponents: [StatusDialogComponent],
     exports: [FormsModule, ReactiveFormsModule],
