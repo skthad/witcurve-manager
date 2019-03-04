@@ -17,7 +17,6 @@
       <ng-container *ngFor="let s of std.sections">
         <div class="unit-c-s" *ngIf="s.isSelected">
           {{std.grade + ' ' +s.section}}
-          &nbsp;&nbsp;
           <span class="fa fa-close tag-d" (click)="s.isSelected = false;"></span>
         </div>
       </ng-container>
@@ -26,13 +25,13 @@
 
   <div class="message">
     <mat-form-field class="sms-text">
-      <textarea class="message" matInput #message maxlength="160" placeholder="Message"></textarea>
+      <textarea [(ngModel)]="messageBody" class="message" matInput #message maxlength="160" placeholder="Message"></textarea>
       <mat-hint align="end">{{message.value.length}} / 160</mat-hint>
     </mat-form-field>
 
     <br>
 
-    <button mat-raised-button>Post Message</button>
+    <button (click)="postBulkMessage()" mat-raised-button>Post Message</button>
   </div>
 
 </div>

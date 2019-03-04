@@ -65,7 +65,6 @@ export class SelectClassSectionComponent implements OnInit {
     });
 
     dialogRef.afterClosed().subscribe(result => {
-      console.log('The dialog was closed');
       this.selectedClass.emit(result);
       this.selectedCS = result;
     });
@@ -84,7 +83,7 @@ export class SelectClassSectionComponent implements OnInit {
       const sectionList = [];
       for (const cs of this.csRaw) {
         if (cs.grade === gr) {
-          sectionList.push({section: cs.section, isSelected: false});
+          sectionList.push({section: cs.section, stdId: cs.id, isSelected: false});
         }
       }
       csFormatted.push({grade: gr, sections: sectionList});
@@ -110,7 +109,6 @@ export class SelectCSDialog {
     public dialogRef: MatDialogRef<SelectCSDialog>,
     @Inject(MAT_DIALOG_DATA) public data: any) {
     const {csFormatted} = data;
-    console.log(csFormatted);
   }
 
   onNoClick(): void {
