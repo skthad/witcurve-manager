@@ -290,7 +290,7 @@ export class ExamsComponent implements OnInit {
         grade: this.selectedGrade,
         status: 'ACTIVE',
         examId: this.examId,
-        id: this.initialSlotsApiBody[0] ? this.initialSlotsApiBody[0].id : 0
+        id: this.initialSlotsApiBody && this.initialSlotsApiBody[0] ? this.initialSlotsApiBody[0].id : 0
       });
       let slotTwoStart = null;
       let durationSlotTwo = null;
@@ -306,7 +306,7 @@ export class ExamsComponent implements OnInit {
           grade: this.selectedGrade,
           status: 'ACTIVE',
           examId: this.examId,
-          id: this.initialSlotsApiBody[1] ? this.initialSlotsApiBody[1].id : 0
+          id: this.initialSlotsApiBody && this.initialSlotsApiBody[1] ? this.initialSlotsApiBody[1].id : 0
         });
       }
       if (this.initialSlotsApiBody.length > 0) {
@@ -417,7 +417,6 @@ export class ExamsComponent implements OnInit {
   }
 
   finalSubmit(stepper: MatStepper) {
-    const apibodyNew = [];
     const apibodyUpdated = [];
     this.examCreationArray.forEach(element => {
       if (element.date && element.gsdId && element.fullMarks && element.courseId) {
