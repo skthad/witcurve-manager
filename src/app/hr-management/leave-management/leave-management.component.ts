@@ -57,8 +57,6 @@ export class LeaveManagementComponent implements OnInit {
           this.declinedLR.push(dl);
         }
       }
-
-      console.log(this.approvedLR);
     });
   }
 
