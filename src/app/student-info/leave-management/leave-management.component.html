@@ -20,31 +20,115 @@
     </mat-form-field>
   </div>
 
-  <div class="leave-management" *ngIf="standardId && leaveRequests">
-    <div class="leave-req" *ngFor="let ll of keys(leaveRequests)">
-      <div class="rep" *ngFor="let leave of leaveRequests[ll]">
-        <div class="action-req" *ngIf="leave.status === 'PENDING'">
-          <div class="item">
-            <div class="label">Name of Applicant:</div>
-            <div class="value">{{leave.studentName}}</div>
-          </div>
+  <div class="leave-management" *ngIf="standardId">
+    <mat-tab-group (selectedTabChange)="tabChanged($event)" [selectedIndex]="selectedTab">
+      <mat-tab>
+        <ng-template mat-tab-label>
+          <i class="fa fa-pencil-square-o"></i>
+          &nbsp;Pending
+        </ng-template>
+        <div *ngIf="leaveRequests">
+          <div class="leave-req text-center margin-top-15" *ngFor="let ll of keys(leaveRequests)">
+            <div class="rep" *ngFor="let leave of leaveRequests[ll]">
+              <div class="action-req" *ngIf="leave.status === 'PENDING'">
+                <div class="item">
+                  <div class="label">Name of Applicant:</div>
+                  <div class="value">{{leave.studentName}}</div>
+                </div>
 
-          <div class="item">
-            <div class="label">Dates Applied For:</div>
-            <div class="value">{{leave.fromLeaveDate + ' to ' + leave.toLeaveDate}}</div>
-          </div>
+                <div class="item">
+                  <div class="label">Dates Applied For:</div>
+                  <div class="value">{{leave.fromLeaveDate + ' to ' + leave.toLeaveDate}}</div>
+                </div>
 
-          <div class="item">
-            <div class="label">Reason:</div>
-            <div class="value">{{leave.reason}}</div>
-          </div>
-          <div class="status padding-10">
-            <button mat-flat-button color="primary" (click)="approveRequest(leave)">Approve</button>
-            <button class="margin-left-10" mat-flat-button color="warn" (click)="declineRequest(leave)">Decline</button>
+                <div class="item">
+                  <div class="label">Reason:</div>
+                  <div class="value">{{leave.reason}}</div>
+                </div>
+                <div class="status padding-10">
+                  <button mat-flat-button color="primary" (click)="approveRequest(leave)">Approve</button>
+                  <button class="margin-left-10" mat-flat-button color="warn" (click)="declineRequest(leave)">Decline</button>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-    </div>
+      </mat-tab>
+
+      <mat-tab>
+        <ng-template mat-tab-label>
+          <i class="fa fa-history"></i>
+          &nbsp;Previous
+        </ng-template>
+
+        <div class="margin-top-15">
+          <ul class="nav nav-tabs justify-content-end" id="myTab" role="tablist">
+            <li class="nav-item">
+              <a class="nav-link active" id="home-tab" data-toggle="tab" href="#approved" role="tab" aria-controls="home" aria-selected="true">
+                Approved
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" id="profile-tab" data-toggle="tab" href="#declined" role="tab" aria-controls="profile" aria-selected="false">
+                Declined
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="tab-content" id="myTabContent">
+          <div class="tab-pane fade show active" id="approved" role="tabpanel" aria-labelledby="home-tab">
+            <div class="leave-req text-center margin-top-15" *ngFor="let leave of approvedLR">
+              <div class="action-taken">
+                <div class="item">
+                  <div class="label">Name of Applicant:</div>
+                  <div class="value">{{leave.studentName}}</div>
+                </div>
+
+                <div class="item">
+                  <div class="label">Dates Applied For:</div>
+                  <div class="value">{{leave.fromLeaveDate + ' to ' + leave.toLeaveDate}}</div>
+                </div>
+
+                <div class="item">
+                  <div class="label">Reason:</div>
+                  <div class="value">{{leave.reason}}</div>
+                </div>
+
+                <div class="status text-center padding-10">
+                  <span [ngClass]="leave.status === 'APPROVED' ? 'appr' : 'reje'">{{leave.status}}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-pane fade" id="declined" role="tabpanel" aria-labelledby="profile-tab">
+            <div class="leave-req text-center margin-top-15" *ngFor="let leave of declinedLR">
+              <div class="action-taken">
+                <div class="item">
+                  <div class="label">Name of Applicant:</div>
+                  <div class="value">{{leave.studentName}}</div>
+                </div>
+
+                <div class="item">
+                  <div class="label">Dates Applied For:</div>
+                  <div class="value">{{leave.fromLeaveDate + ' to ' + leave.toLeaveDate}}</div>
+                </div>
+
+                <div class="item">
+                  <div class="label">Reason:</div>
+                  <div class="value">{{leave.reason}}</div>
+                </div>
+
+                <div class="status text-center padding-10">
+                  <span [ngClass]="leave.status === 'APPROVED' ? 'appr' : 'reje'">{{leave.status}}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </mat-tab>
+    </mat-tab-group>
   </div>
 
   <div class="no-pending" *ngIf="!standardId">

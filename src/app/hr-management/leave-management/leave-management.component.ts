@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import {StaffService} from '../../_service/staff.service';
 import {ToastrService} from 'ngx-toastr';
+import {forkJoin} from 'rxjs';
 
 @Component({
   selector: 'app-leave-management',
@@ -9,6 +10,8 @@ import {ToastrService} from 'ngx-toastr';
 })
 export class LeaveManagementComponent implements OnInit {
   leaveRequests: any;
+  approvedLR = [];
+  declinedLR = [];
   keys = Object.keys;
 
   constructor(private staffService: StaffService, private toastr: ToastrService) { }
@@ -37,6 +40,30 @@ export class LeaveManagementComponent implements OnInit {
       this.toastr.error(err, 'Error', { closeButton: true });
       leave.status = 'PENDING';
     });
+  }
+
+  getADll() {
+    forkJoin(
+      this.staffService.getAllApprovedStaffLeaveLetters(),
+      this.staffService.getAllDeclinedStaffLeaveLetters(),
+    ).subscribe(([r1, r2]) => {
+      for (const key in r1) {
+        for (const al of r1[key]) {
+          this.approvedLR.push(al);
+        }
+      }
+      for (const key in r2) {
+        for (const dl of r2[key]) {
+          this.declinedLR.push(dl);
+        }
+      }
+    });
+  }
+
+  tabChanged(ev) {
+    if (ev.index === 1) {
+      this.getADll();
+    }
   }
 
 }

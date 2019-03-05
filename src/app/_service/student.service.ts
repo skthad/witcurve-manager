@@ -106,6 +106,28 @@ export class StudentService {
     (`${environment.apiUrl}/api/leave-application?fromDate=${fromDate}&toDate=${toDate}&status=PENDING&standardId=${standardId}`);
   }
 
+  getAllApprovedStudentLeaveLettersforStandard(standardId) {
+    const uc = this.authService.getUserContext();
+    const scId = uc.currentUser.staffDTO.schoolInfo.id;
+    const toDate = moment(this.uc.currentSessionEndDate).format('YYYY-MM-DD');
+    const fromDate = moment(this.uc.currentSessionStartDate).format('YYYY-MM-DD');
+
+    // @ts-ignore
+    return this.http.get
+    (`${environment.apiUrl}/api/leave-application?fromDate=${fromDate}&toDate=${toDate}&status=APPROVED&standardId=${standardId}`);
+  }
+
+  getAllDeclinedStudentLeaveLettersforStandard(standardId) {
+    const uc = this.authService.getUserContext();
+    const scId = uc.currentUser.staffDTO.schoolInfo.id;
+    const toDate = moment(this.uc.currentSessionEndDate).format('YYYY-MM-DD');
+    const fromDate = moment(this.uc.currentSessionStartDate).format('YYYY-MM-DD');
+
+    // @ts-ignore
+    return this.http.get
+    (`${environment.apiUrl}/api/leave-application?fromDate=${fromDate}&toDate=${toDate}&status=DECLINED&standardId=${standardId}`);
+  }
+
   approveDeclineLeaveRequest(leaveReq) {
     return this.http.put(`${environment.apiUrl}/api/leave-application`, leaveReq);
   }
