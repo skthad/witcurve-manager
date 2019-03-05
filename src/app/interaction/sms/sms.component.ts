@@ -36,7 +36,7 @@ export class SmsComponent implements OnInit {
 
   postBulkMessage() {
     const sg = this.getSelectedGrades();
-    let messObj = {};
+    const messObj = {};
     if (!this.students && !this.staffs && sg.length === 0) {
       this.toastr.error('Select Recipients', 'Error', { closeButton: true });
       return;
