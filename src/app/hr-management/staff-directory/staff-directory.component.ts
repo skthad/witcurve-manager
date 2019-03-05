@@ -6,6 +6,7 @@ import {ExcelService} from '../../_service/excel.service';
 import {SelectionModel} from '@angular/cdk/collections';
 import {ToastrService} from 'ngx-toastr';
 import {animate, style, transition, trigger} from '@angular/animations';
+import {MessageService} from '../../_service/message.service';
 
 @Component({
   selector: 'app-staff-directory',
@@ -28,6 +29,7 @@ export class StaffDirectoryComponent implements OnInit {
   showSlidePane = false;
   sendMessage = false;
   sendMail = false;
+  messageBody = '';
   displayedColumns: string[] = ['select', 'staffId', 'name', 'mob', 'board'];
   dataSource: MatTableDataSource<any>;
   @ViewChild(MatPaginator) paginator: MatPaginator;
@@ -36,7 +38,7 @@ export class StaffDirectoryComponent implements OnInit {
 
   constructor(private staffService: StaffService, private router: Router,
               private excelService: ExcelService,
-              private toastr: ToastrService) {}
+              private toastr: ToastrService, private messService: MessageService) {}
 
   ngOnInit() {
     this.staffService.getStaffListBySchoolInfoId()
@@ -85,6 +87,28 @@ export class StaffDirectoryComponent implements OnInit {
       this.sendMessage = false;
       this.sendMail = true;
       this.showSlidePane = true;
+    }
+  }
+
+  postBulkMessage() {
+    if (this.messageBody.trim() === '') {
+      this.toastr.error('Message Body is Empty', 'Error', { closeButton: true });
+      return;
+    } else {
+      const messObj = {body: this.messageBody};
+      const staffList = [];
+      for (const selS of this.selection['_selected']) {
+        staffList.push(selS.id);
+      }
+      messObj['staffList'] = staffList.join(',');
+
+      this.messService.postBulkMessage(messObj).subscribe(data => {
+        this.toastr.success('Message Sent', 'Success', { closeButton: true });
+        this.showSlidePane = false;
+        this.sendMessage = false;
+      }, err => {
+        this.toastr.error(err, 'Error', { closeButton: true });
+      });
     }
   }
 

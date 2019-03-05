@@ -9,6 +9,7 @@ import {ToastrService} from 'ngx-toastr';
 import {ExcelService} from '../../_service/excel.service';
 import {SelectionModel} from '@angular/cdk/collections';
 import {animate, style, transition, trigger} from '@angular/animations';
+import {MessageService} from '../../_service/message.service';
 
 @Component({
   selector: 'app-student-directory',
@@ -30,6 +31,7 @@ export class StudentDirectoryComponent implements OnInit {
   studentListRaw;
   studentList = [];
   unassignedStudentsList = [];
+  messageBody = '';
   uc;
   roles = [];
   displayedColumns: string[] = ['select', 'admissionId', 'name', 'grade', 'dateOfBirth', 'mob'];
@@ -54,7 +56,8 @@ export class StudentDirectoryComponent implements OnInit {
   moment = moment;
 
   constructor(private studentService: StudentService, private router: Router, private authService: AuthenticationService,
-              public dialog: MatDialog, private excelService: ExcelService, private toastr: ToastrService) {
+              public dialog: MatDialog, private excelService: ExcelService, private toastr: ToastrService,
+              private messService: MessageService) {
     this.uc = this.authService.getUserContext();
   }
 
@@ -99,6 +102,28 @@ export class StudentDirectoryComponent implements OnInit {
       this.sendMessage = false;
       this.sendMail = true;
       this.showSlidePane = true;
+    }
+  }
+
+  postBulkMessage() {
+    if (this.messageBody.trim() === '') {
+      this.toastr.error('Message Body is Empty', 'Error', { closeButton: true });
+      return;
+    } else {
+      const messObj = {body: this.messageBody};
+      const studentList = [];
+      for (const selS of this.selection['_selected']) {
+        studentList.push(selS.id);
+      }
+      messObj['studentList'] = studentList.join(',');
+
+      this.messService.postBulkMessage(messObj).subscribe(data => {
+        this.toastr.success('Message Sent', 'Success', { closeButton: true });
+        this.showSlidePane = false;
+        this.sendMessage = false;
+      }, err => {
+        this.toastr.error(err, 'Error', { closeButton: true });
+      });
     }
   }
 

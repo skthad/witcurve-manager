@@ -23,6 +23,7 @@ import {ExamService} from './_service/exam.service';
 import {WitcurveSettingsModule} from './settings/settings.module';
 import {HTTPListener, HTTPStatus} from './_interceptors/loader.interceptor';
 import {ExcelService} from './_service/excel.service';
+import {MessageService} from './_service/message.service';
 
 const LoaderServices = [HTTPListener, HTTPStatus];
 
@@ -52,6 +53,7 @@ const LoaderServices = [HTTPListener, HTTPStatus];
     ExcelService,
     ExamService,
     SubjectService,
+    MessageService,
     ...LoaderServices,
     { provide: HTTP_INTERCEPTORS, useClass: HTTPListener, multi: true },
     { provide: HTTP_INTERCEPTORS, useClass: JwtInterceptor, multi: true },

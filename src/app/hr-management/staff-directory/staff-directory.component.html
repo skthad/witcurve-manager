@@ -75,13 +75,13 @@
           <div>Recipients : {{selection['_selected'].length}} Selected.</div>
           <div class="message">
             <mat-form-field class="sms-text">
-              <textarea class="message" matInput #message maxlength="160" placeholder="Message"></textarea>
+              <textarea [(ngModel)]="messageBody" class="message" matInput #message maxlength="160" placeholder="Message"></textarea>
               <mat-hint align="end">{{message.value.length}} / 160</mat-hint>
             </mat-form-field>
 
             <br>
 
-            <button mat-raised-button>Post Message</button>
+            <button (click)="postBulkMessage()" mat-raised-button>Post Message</button>
           </div>
 
         </div>
