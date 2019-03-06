@@ -38,10 +38,24 @@
     </div>
     <div class="filter-subjects-div filter-div  margin-top-40">
       <div class="filter-heading">
-        <span>Subjects</span>
+        <span>Class/Section</span>
       </div>
       <div class="filter-subjects-body">
-
+        <div>
+          <class-dropdown
+            (classesChanged)="filterChanged('selectedClasses', $event)"
+            [multiple]="true"
+            [selectedClasses]="selectedClasses"
+          ></class-dropdown>
+        </div>
+        <div>
+          <sections-dropdown [multipleGrades]="true"
+                             [selectedGrades]="selectedClasses"
+                             [selectedSections]="selectedSections"
+                             (sectionsChanged)="filterChanged('selectedSections', $event)"
+          >
+          </sections-dropdown>
+        </div>
       </div>
     </div>
   </div>
