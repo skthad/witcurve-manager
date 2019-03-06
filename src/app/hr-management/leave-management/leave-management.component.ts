@@ -61,7 +61,7 @@ export class LeaveManagementComponent implements OnInit {
   }
 
   tabChanged(ev) {
-    if (ev.index === 1) {
+    if (ev.index > 0) {
       this.getADll();
     }
   }
