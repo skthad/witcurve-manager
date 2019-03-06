@@ -93,6 +93,8 @@ export class LeaveManagementComponent implements OnInit {
   }
 
   getADll() {
+    this.approvedLR = [];
+    this.declinedLR = [];
     forkJoin(
       this.studentService.getAllApprovedStudentLeaveLettersforStandard(this.standardId),
       this.studentService.getAllDeclinedStudentLeaveLettersforStandard(this.standardId),
@@ -107,13 +109,11 @@ export class LeaveManagementComponent implements OnInit {
           this.declinedLR.push(dl);
         }
       }
-
-      console.log(this.approvedLR);
     });
   }
 
   tabChanged(ev) {
-    if (ev.index === 1) {
+    if (ev.index > 0) {
       this.getADll();
     }
   }
