@@ -3,6 +3,7 @@ import {StaffService} from '../../_service/staff.service';
 
 import * as moment from 'moment';
 import {ToastrService} from 'ngx-toastr';
+import {forkJoin} from 'rxjs';
 
 @Component({
   selector: 'app-sub-allocation',
@@ -36,37 +37,53 @@ export class SubAllocationComponent implements OnInit {
       // @ts-ignore
       for (const period of scd) {
         if (period.dayOfWeek === this.day) {
-          this.slotCourseDetails.push({period: period, isEdit: true});
+          this.slotCourseDetails.push({period: period, edit: false, subsel: 0});
         }
       }
       for (const scd1 of this.slotCourseDetails) {
-        this.staffService.getSubstituteTeacher(scd1.period.gsd.id, ab.staffId).subscribe((subs) => {
-          scd1.substitutes = subs;
+        this.staffService.getSubstituteTeacher(scd1.period.gsd.id, ab.staffId).subscribe(sub => {
+          scd1.selectedSub = sub;
         });
       }
     });
   }
 
-  staffSelected(ev, scd) {
-    console.log(scd);
-    const subObj = {
-      'scd': {
-        'id': scd.period.id
-      },
-      'teacher': {
-        'id': parseInt(ev.value, 10)
-      },
-      'date': this.moment().format('YYYY-MM-DD')
-    };
-
-    this.staffService.setSubstituteTeacher(subObj).subscribe((teacher) => {
-      console.log(teacher);
-      this.toastr.success('Substitute Allocated', 'Success', { closeButton: true });
-      return;
-    }, err => {
-      this.toastr.error(err, 'Error', { closeButton: true });
-      return;
+  getSubOptions(scd) {
+    console.log(scd, this.selectedAbsentee);
+    this.staffService.getSubstituteSuggestions(scd.period.gsd.id, this.selectedAbsentee.staffId).subscribe(subs => {
+      scd.substitutes = subs;
+      scd.edit = true;
     });
+  }
+
+  staffSelected(scd) {
+    console.log(scd);
+    if (scd.subsel) {
+      const subObj = {
+        'scd': {
+          'id': scd.period.id
+        },
+        'teacher': {
+          'id': parseInt(scd.subsel, 10)
+        },
+        'date': this.moment().format('YYYY-MM-DD')
+      };
+      if (scd.selectedSub && scd.selectedSub[0] && scd.selectedSub[0].id) {
+        subObj['id'] = scd.selectedSub[0].id;
+      }
+
+      this.staffService.setSubstituteTeacher(subObj).subscribe((teacher) => {
+        scd.edit = false;
+        scd.selectedSub[0] = teacher;
+        this.toastr.success('Substitute Allocated', 'Success', { closeButton: true });
+        return;
+      }, err => {
+        this.toastr.error(err, 'Error', { closeButton: true });
+        return;
+      });
+    } else {
+      scd.edit = false;
+    }
   }
 
 }
