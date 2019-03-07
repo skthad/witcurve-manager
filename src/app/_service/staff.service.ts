@@ -135,6 +135,11 @@ export class StaffService {
     return this.http.get(`${environment.apiUrl}/api/substitutions?teacherId=${teacherId}&gsdId=${gsdId}&date=${currDate}`);
   }
 
+  getSubstituteSuggestions(gsdId, teacherId) {
+    const currDate = moment().format('YYYY-MM-DD');
+    return this.http.get(`${environment.apiUrl}/api/substitutions/suggestions?teacherId=${teacherId}&gsdId=${gsdId}&date=${currDate}`);
+  }
+
   setSubstituteTeacher(sub) {
     return this.http.post(`${environment.apiUrl}/api/substitutions`, sub);
   }
