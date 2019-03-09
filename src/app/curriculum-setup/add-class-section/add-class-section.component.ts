@@ -13,6 +13,7 @@ import {Subscription} from 'rxjs';
 })
 export class AddClassSectionComponent implements OnInit, OnDestroy {
   /*gradesList = {LKG:{grade: 'LKG',sections: [of sections]}*/
+  allGrades = ['LKG', 'UKG', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
   gradesList = {};
   activeGrade;
   userContext;
@@ -53,27 +54,42 @@ export class AddClassSectionComponent implements OnInit, OnDestroy {
 
   updateGradesList(data) {
     for (const standard of data) {
-      if (!this.gradesList[standard.grade]) {
-        this.gradesList[standard.grade] = {
+      if (standard.active) {
+        if (!this.gradesList[standard.grade]) {
+          this.gradesList[standard.grade] = {
+            grade: standard.grade,
+            sections: [],
+            termId: this.currentTerm.id,
+            classTeacherId: standard.classTeacherId,
+            schoolInfo: {
+              id: standard.schoolInfo.id
+            },
+          };
+        }
+        this.gradesList[standard.grade].sections.push({
+          section: standard.section,
           grade: standard.grade,
-          sections: [],
+          id: standard.id,
           termId: this.currentTerm.id,
           classTeacherId: standard.classTeacherId,
           schoolInfo: {
             id: standard.schoolInfo.id
           },
-        };
+        });
       }
-      this.gradesList[standard.grade].sections.push({
-        section: standard.section,
-        grade: standard.grade,
-        id: standard.id,
-        termId: this.currentTerm.id,
-        classTeacherId: standard.classTeacherId,
-        schoolInfo: {
-          id: standard.schoolInfo.id
-        },
-      });
+
+    }
+    for (const grade of this.allGrades) {
+      if (!this.gradesList[grade]) {
+        this.gradesList[grade] = {
+          grade: grade,
+          sections: [],
+          termId: this.currentTerm.id,
+          schoolInfo: {
+            id: this.schoolInfoId
+          },
+        }
+      }
     }
   }
 

@@ -9,7 +9,7 @@
       </tr>
       </thead>
       <tbody>
-      <tr *ngFor="let gradeName of getGradeNames();">
+      <tr *ngFor="let gradeName of allGrades;">
         <td>{{ gradeName }}</td>
         <td>
         <span *ngFor="let section of gradesList[gradeName]?.sections;let $i = index">

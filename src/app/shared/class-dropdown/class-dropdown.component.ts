@@ -19,6 +19,7 @@ export class ClassDropdownComponent implements OnInit {
               private authenticationService: AuthenticationService) {}
 
   ngOnInit() {
+    console.log("in class");
     if (!this.isCustomGradesList) {
       this.authenticationService.getUserContextObservable().subscribe((data) => {
         this.getGradeList();
