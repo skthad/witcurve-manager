@@ -24,6 +24,12 @@
                 <div class="label">Reason:</div>
                 <div class="value">{{leave.reason}}</div>
               </div>
+
+              <div class="item">
+                <div class="label">Description:</div>
+                <div class="value">{{leave.description ? leave.description : 'N/A'}}</div>
+              </div>
+
               <div class="status padding-10">
                 <button mat-flat-button color="primary" (click)="approveRequest(leave)">Approve</button>
                 <button class="margin-left-10" mat-flat-button color="warn" (click)="declineRequest(leave)">Decline</button>
@@ -60,6 +66,11 @@
               <div class="value">{{leave.reason}}</div>
             </div>
 
+            <div class="item">
+              <div class="label">Description:</div>
+              <div class="value">{{leave.description ? leave.description : 'N/A'}}</div>
+            </div>
+
             <div class="status text-center padding-10">
               <span [ngClass]="leave.status === 'APPROVED' ? 'appr' : 'reje'">{{leave.status}}</span>
             </div>
@@ -89,6 +100,11 @@
             <div class="item">
               <div class="label">Reason:</div>
               <div class="value">{{leave.reason}}</div>
+            </div>
+
+            <div class="item">
+              <div class="label">Description:</div>
+              <div class="value">{{leave.description ? leave.description : 'N/A'}}</div>
             </div>
 
             <div class="status text-center padding-10">
