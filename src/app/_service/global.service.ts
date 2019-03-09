@@ -14,9 +14,12 @@ export class GlobalService {
               private standardService: StandardService) { }
 
   getStandardListForSchool(updated = false): Observable<any> {
-    if (!this.standardList || updated) {
+    if (this.standardList === null || this.standardList === undefined || updated) {
       const userContext = this.authenticationService.getUserContext();
       const schoolInfoId = userContext.currentAcademicSession.schoolInfo.id;
+      this.http.get(`${environment.apiUrl}/api/standards/school-info/${schoolInfoId}`).subscribe((data) => {
+        this.standardList = data;
+      })
       return this.http.get(`${environment.apiUrl}/api/standards/school-info/${schoolInfoId}`);
     } else {
       return of(this.standardList);

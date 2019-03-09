@@ -1,8 +1,8 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
-import {notices} from './notice-data';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { StaffService } from '../../_service/staff.service';
 import { Subscription } from 'rxjs';
 import { AuthenticationService } from '../../_service/auth.service';
+import { MatPaginator, MatTableDataSource, MatSort } from '@angular/material';
 
 @Component({
   selector: 'app-notice',
@@ -11,7 +11,13 @@ import { AuthenticationService } from '../../_service/auth.service';
 })
 export class NoticeComponent implements OnInit, OnDestroy {
   userContext;
-  noticeData = notices;
+
+  showDateFilter = false;
+  showTagsFilter = false;
+  showClassFilter = false;
+
+  gradesList = [];
+
   selectedStartDate = new Date();
   selectedEndDate = new Date();
   minDate = new Date();
@@ -32,6 +38,11 @@ export class NoticeComponent implements OnInit, OnDestroy {
   tagsLabel='name';
   tagsValueBy='id';
 
+  displayedColumns: string[] = ['title', 'description', 'date', 'postedBy', 'noticeTo'];
+  dataSource: MatTableDataSource<any>;
+  @ViewChild(MatPaginator) paginator: MatPaginator;
+  @ViewChild(MatSort) sort: MatSort;
+
   subscriptionList: Subscription[] = [];
 
   constructor(private authenticationService: AuthenticationService,
@@ -42,15 +53,22 @@ export class NoticeComponent implements OnInit, OnDestroy {
       this.userContext = data;
       this.selectedStartDate = this.minDate = new Date(this.userContext.currentSessionStartDate);
       this.selectedEndDate = this.maxDate = new Date(this.userContext.currentSessionEndDate);
-      console.log(this.userContext);
       this.staffService.getStaffNotices(this.userContext.currentUser.id, this.userContext.currentSessionStartDate, this.userContext.currentSessionEndDate)
         .subscribe((data) => {
-          console.log(data);
+          this.dataSource = new MatTableDataSource(data.content);
+          this.dataSource.paginator = this.paginator;
+          this.dataSource.sort = this.sort;
       });
     }));
-
+    this.paginator.length = 100;
   }
 
+  changeFilterView(filterType, value) {
+    this.showClassFilter = false;
+    this.showDateFilter = false;
+    this.showTagsFilter = false;
+    this[filterType] = value;
+  }
 
   changeDate(dateType) {
     console.log(dateType);
