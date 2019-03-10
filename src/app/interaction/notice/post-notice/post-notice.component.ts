@@ -126,13 +126,7 @@ export class PostNoticeComponent implements OnInit, OnDestroy {
       noticeObj['description'] = this.noticeBody;
       noticeObj['signature'] = this.signature;
       noticeObj['name'] = this.title;
-      const tags = [];
-      for (const t of this.tags) {
-        tags.push({
-          name: t
-        })
-      }
-      noticeObj['keywords'] = tags;
+      noticeObj['keywords'] = this.tags;
       noticeObj['schoolInfoId'] = this.schoolInfoId;
       noticeObj['date'] = date;
 
