@@ -1,38 +1,47 @@
 <div class="post-notice-container">
   <app-recipent (filterChanged)="recipentChanged($event)"></app-recipent>
-  <div class="notice-div">
+  <div class="notice-body">
     <mat-form-field>
       <input matInput type="text"
              placeholder="Title" [(ngModel)]="title">
     </mat-form-field>
-    <br>
-    <mat-form-field class="notice-text">
-      <textarea [(ngModel)]="noticeBody" class="notice" matInput #notice maxlength="300" placeholder="Notice"></textarea>
-      <mat-hint align="end">{{notice.value.length}} / 300</mat-hint>
-    </mat-form-field>
-    <br>
-    <div class="tags-div">
-      <mat-form-field>
-        <input matInput type="text"
-               placeholder="Enter Tag" [(ngModel)]="tag" (keyup)="addTagOnEnter($event.key)">
+    <div class="notice-div">
+      <mat-form-field class="notice-text">
+        <textarea [(ngModel)]="noticeBody" class="notice" matInput #notice maxlength="300" placeholder="Notice"></textarea>
+        <mat-hint align="end">{{notice.value.length}} / 300</mat-hint>
       </mat-form-field>
-      <span class="fa fa-plus" (click)="addTag()"> Add</span>
-      <div class="add-tag-text">(*also press 'Enter' after typing to add tag)</div>
     </div>
-    <div class="cs-container margin-bottom-5" *ngIf="tags && tags.length > 0">
-      <b>Tags : </b>
-      <div class="inline-block" *ngFor="let tag of tags">
-        <div class="unit-tag">
-        {{tag}}
-        <span class="fa fa-close tag-d" (click)="removeTag(tag)"></span>
+    <div class="row">
+      <div class="col-sm-12 col-md-6">
+        <mat-form-field>
+          <input matInput type="text"
+                 placeholder="Signature" [(ngModel)]="signature">
+        </mat-form-field>
       </div>
+      <div class="col-sm-12 col-md-6">
+        <div class="tags-div">
+          <mat-form-field>
+            <input matInput type="text"
+                   placeholder="Enter Tag" [(ngModel)]="tag" (keyup)="addTagOnEnter($event.key)">
+          </mat-form-field>
+          <span class="fa fa-plus" (click)="addTag()"> Add</span>
+          <div class="add-tag-text">(*also press 'Enter' after typing to add tag)</div>
+        </div>
+        <div class="" *ngIf="tags && tags.length > 0">
+          <b>Tags : </b>
+          <div class="inline-block" *ngFor="let tag of tags">
+            <div class="unit-tag">
+              {{tag}}
+              <span class="fa fa-close tag-d" (click)="removeTag(tag)"></span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
-    <mat-form-field>
-      <input matInput type="text"
-             placeholder="Signature" [(ngModel)]="signature">
-    </mat-form-field>
+
+
     <br>
     <button (click)="postNotice()" mat-raised-button>Post Notice</button>
   </div>
+
 </div>

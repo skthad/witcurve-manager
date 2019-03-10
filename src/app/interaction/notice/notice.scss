@@ -149,9 +149,14 @@ $lines-to-show: 3;
 }
 
 .post-notice-container {
-  .notice-div {
+  .notice-body {
     width: 60%;
+    padding: 10px;
     margin: 10px auto;
+    background-color: #ffffff;
+  }
+  .notice-div {
+    width: 100%;
     text-align: left;
     background-color: #ffffff;
   }

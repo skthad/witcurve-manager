@@ -117,10 +117,10 @@ export class PostNoticeComponent implements OnInit, OnDestroy {
       this.toastr.error('Please Add Notice', 'Error', { closeButton: true });
       return;
     } else if (!this.signature) {
-      this.toastr.error('Please add Signature', 'Error', { closeButton: true });
+      this.toastr.error('Please Add Signature', 'Error', { closeButton: true });
       return;
     } else if (!this.tags || this.tags.length === 0) {
-      this.toastr.error('Please add Tag', 'Error', { closeButton: true });
+      this.toastr.error('Please Add Tag', 'Error', { closeButton: true });
       return;
     } else {
       noticeObj['description'] = this.noticeBody;
@@ -145,7 +145,7 @@ export class PostNoticeComponent implements OnInit, OnDestroy {
         const obj = {...noticeObj};
         obj['type'] = 'NOTICE';
         notices.push(obj);
-      } else {
+      } else if (this.selectStudents) {
         for (const standard of sg) {
           const obj = {...noticeObj};
           obj['type'] = 'NOTICE';
