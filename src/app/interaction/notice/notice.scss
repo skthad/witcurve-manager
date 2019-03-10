@@ -147,3 +147,51 @@ $lines-to-show: 3;
     padding: 0.5rem 1rem;
   }
 }
+
+.post-notice-container {
+  .notice-body {
+    width: 60%;
+    padding: 10px;
+    margin: 10px auto;
+    background-color: #ffffff;
+  }
+  .notice-div {
+    width: 100%;
+    text-align: left;
+    background-color: #ffffff;
+  }
+  .notice-text {
+    width: 100%;
+  }
+  .notice {
+    width: 100%;
+    height: 100px !important;
+    background-color: #ffffff;
+    text-align: left;
+  }
+  .unit-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: bold;
+    border: 1px solid #999999;
+    margin-right: 10px;
+    margin-bottom: 5px;
+    border-radius: 5px;
+    padding: 5px 10px;
+  }
+  .tags-div {
+    position: relative;
+  }
+  .fa-plus {
+    margin-left: 10px;
+    font-size: 18px;
+    cursor: pointer;
+  }
+  .add-tag-text {
+    position: absolute;
+    top: 48px;
+    left: 0px;
+    font-size: 10px;
+    opacity: 0.8;
+  }
+}

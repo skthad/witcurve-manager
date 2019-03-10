@@ -9,6 +9,7 @@ import {DiaryComponent} from './diary/diary.component';
 import { ElementTableComponent } from './notice/element-table.component';
 import { SmsComponent } from './sms/sms.component';
 import { EmailComponent } from './email/email.component';
+import { PostNoticeComponent } from './notice/post-notice/post-notice.component';
 
 @NgModule({
   imports: [
@@ -23,6 +24,7 @@ import { EmailComponent } from './email/email.component';
     ElementTableComponent,
     SmsComponent,
     EmailComponent,
+    PostNoticeComponent,
   ],
   providers: [],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import {ToastrService} from 'ngx-toastr';
 import {MessageService} from '../../_service/message.service';
 
@@ -9,17 +9,17 @@ import {MessageService} from '../../_service/message.service';
 })
 export class SmsComponent implements OnInit {
   staffs = false;
-  students = false;
+  allStudents = false;
+  selectStudents = false;
   messageBody = '';
   csFormatted = [];
-
   constructor(private toastr: ToastrService, private messService: MessageService) { }
 
   ngOnInit() {
   }
 
-  classesSelected(ev) {
-    this.csFormatted = ev;
+  recipentChanged(data) {
+    this[data.type] = data.value;
   }
 
   getSelectedGrades() {
@@ -37,7 +37,7 @@ export class SmsComponent implements OnInit {
   postBulkMessage() {
     const sg = this.getSelectedGrades();
     const messObj = {};
-    if (!this.students && !this.staffs && sg.length === 0) {
+    if (this.selectStudents && !this.staffs && sg.length === 0) {
       this.toastr.error('Select Recipients', 'Error', { closeButton: true });
       return;
     } else if (this.messageBody.trim() === '') {
@@ -45,7 +45,7 @@ export class SmsComponent implements OnInit {
       return;
     } else {
       messObj['body'] = this.messageBody;
-      if (this.students) {
+      if (this.allStudents) {
         messObj['studentList'] = '-1';
       } else if (sg.length !== 0) {
         messObj['standardList'] = sg.join(',');

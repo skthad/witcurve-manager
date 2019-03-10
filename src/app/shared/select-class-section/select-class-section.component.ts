@@ -41,6 +41,7 @@ export class SelectClassSectionComponent implements OnInit {
   gradeList;
   csFormatted;
   selectedCS;
+  dialogRef;
   @Output() selectedClass = new EventEmitter();
 
   constructor(public dialog: MatDialog,
@@ -59,15 +60,31 @@ export class SelectClassSectionComponent implements OnInit {
   }
 
   openDialog(): void {
-    const dialogRef = this.dialog.open(SelectCSDialog, {
+    if (this.dialogRef) return;
+    this.dialogRef = this.dialog.open(SelectCSDialog, {
       width: '400px',
       data: {csFormatted: this.csFormatted}
     });
 
-    dialogRef.afterClosed().subscribe(result => {
+    this.dialogRef.afterClosed().subscribe(result => {
+      this.dialogRef = undefined;
       this.selectedClass.emit(result);
       this.selectedCS = result;
     });
+  }
+
+  closeDialog() {
+    if (this.dialogRef) {
+      this.dialogRef.close();
+    }
+  }
+
+  setAllUnselected() {
+    for (const std of this.csFormatted) {
+      for (const sec of std.sections) {
+        sec.isSelected = false;
+      }
+    }
   }
 
   formatCSRaw() {
