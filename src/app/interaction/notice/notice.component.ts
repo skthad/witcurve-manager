@@ -24,6 +24,7 @@ export class NoticeComponent implements OnInit, OnDestroy {
   maxDate = new Date();
   selectedClasses = [];
   selectedSections = [];
+  postNotice = true;
   tagsData: any[] = [
     {label: 'Tag1', id: '1'},
     {label: 'Tag2', id: '2'},
@@ -60,7 +61,6 @@ export class NoticeComponent implements OnInit, OnDestroy {
           this.dataSource.sort = this.sort;
       });
     }));
-    this.paginator.length = 100;
   }
 
   changeFilterView(filterType, value) {

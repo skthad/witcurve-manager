@@ -16,4 +16,8 @@ export class MessageService {
     const schoolInfoId = this.uc.currentUser.staffDTO.schoolInfo.id;
     return this.http.post<any>(`${environment.apiUrl}/api/send-sms/school-info/${schoolInfoId}`, obj);
   }
+
+  createNotice(obj) {
+    return this.http.post<any>(`${environment.apiUrl}/api/events`, obj);
+  }
 }
