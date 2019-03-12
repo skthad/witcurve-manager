@@ -42,7 +42,10 @@ export class SubAllocationComponent implements OnInit {
       }
       for (const scd1 of this.slotCourseDetails) {
         this.staffService.getSubstituteTeacher(scd1.period.gsd.id, ab.staffId).subscribe(sub => {
-          scd1.selectedSub = sub;
+          // @ts-ignore
+          if (sub.length > 0) {
+            scd1.selectedSub = sub[0];
+          }
         });
       }
     });
@@ -68,13 +71,13 @@ export class SubAllocationComponent implements OnInit {
         },
         'date': this.moment().format('YYYY-MM-DD')
       };
-      if (scd.selectedSub && scd.selectedSub[0] && scd.selectedSub[0].id) {
-        subObj['id'] = scd.selectedSub[0].id;
+      if (scd.selectedSub && scd.selectedSub.id) {
+        subObj['id'] = scd.selectedSub.id;
       }
 
       this.staffService.setSubstituteTeacher(subObj).subscribe((teacher) => {
         scd.edit = false;
-        scd.selectedSub[0] = teacher;
+        scd.selectedSub = teacher;
         this.toastr.success('Substitute Allocated', 'Success', { closeButton: true });
         return;
       }, err => {
