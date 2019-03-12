@@ -226,30 +226,34 @@ export class AssignFacultyComponent implements OnInit, OnDestroy {
         } else if (!this.allTeacherIdsWhichHasCourseTeacherObj[courseObj.teacher.id].includes(courseObj.course.id)) {
           this.allTeacherIdsWhichHasCourseTeacherObj[courseObj.teacher.id].push(courseObj.course.id);
         }
-        /***if a courseTeacherObj is created and then the teacher masterSubject changed, then we shouldn't show this courseTeacherObj in our view*/
-        if (this.checkIfTeacherIsElligibleinCourseTeacherObject(courseObj.teacher.id, courseObj.course.masterSubject)) {
-          this.standardCourseTeachersObj.push(this.globalService.copyObj(courseObj));
+        if (courseObj.course.active) {
+          /***if a courseTeacherObj is created and then the teacher masterSubject changed, then we shouldn't show this courseTeacherObj in our view*/
+          if (this.checkIfTeacherIsElligibleinCourseTeacherObject(courseObj.teacher.id, courseObj.course.masterSubject)) {
+            this.standardCourseTeachersObj.push(this.globalService.copyObj(courseObj));
+          }
         }
       }
       /***if courseTeacher not present for any course then we just add courses into standardCourseTeachersObj***/
       for (const course of this.courses) {
-        if (this.teachersWithMasterSubject[course.masterSubject]) {
-          for (const teacher of this.teachersWithMasterSubject[course.masterSubject]) {
-            if (!this.allTeacherIdsWhichHasCourseTeacherObj[teacher.id] ||
-              !this.allTeacherIdsWhichHasCourseTeacherObj[teacher.id].includes(course.id)) {
-              this.standardCourseTeachersObj.push({
-                isNew: true,
-                teacher: teacher,
-                course: course,
-              });
+        if (course.active) {
+          if (this.teachersWithMasterSubject[course.masterSubject]) {
+            for (const teacher of this.teachersWithMasterSubject[course.masterSubject]) {
+              if (!this.allTeacherIdsWhichHasCourseTeacherObj[teacher.id] ||
+                !this.allTeacherIdsWhichHasCourseTeacherObj[teacher.id].includes(course.id)) {
+                this.standardCourseTeachersObj.push({
+                  isNew: true,
+                  teacher: teacher,
+                  course: course,
+                });
+              }
             }
+          } else {
+            this.standardCourseTeachersObj.push({
+              isNew: true,
+              teacher: null,
+              course: course,
+            });
           }
-        } else {
-          this.standardCourseTeachersObj.push({
-            isNew: true,
-            teacher: null,
-            course: course,
-          });
         }
       }
       this.sortStandardCourseTeachersObj();

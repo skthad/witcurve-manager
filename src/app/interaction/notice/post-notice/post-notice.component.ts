@@ -72,7 +72,7 @@ export class PostNoticeComponent implements OnInit, OnDestroy {
     }
   }
 
-  addTag(keyVal) {
+  addTag() {
     if (this.tag) {
       if (!this.tags.includes(this.tag)) {
         this.tags.push(this.tag);
