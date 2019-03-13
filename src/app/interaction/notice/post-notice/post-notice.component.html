@@ -20,12 +20,24 @@
       </div>
       <div class="col-sm-12 col-md-6">
         <div class="tags-div">
-          <mat-form-field>
-            <input matInput type="text"
-                   placeholder="Enter Tag" [(ngModel)]="tag" (keyup)="addTagOnEnter($event.key)">
-          </mat-form-field>
-          <span class="fa fa-plus" (click)="addTag()"> Add</span>
-          <div class="add-tag-text">(*also press 'Enter' after typing to add tag)</div>
+          <form class="master-subject-form" [formGroup]='tagForm'>
+            <mat-form-field>
+              <input matInput placeholder="Tags"
+                     [matAutocomplete]="auto" formControlName='keyword'>
+            </mat-form-field>
+            <mat-autocomplete #auto="matAutocomplete" [displayWith]="displayFn" (optionSelected)="onTagSelectionChanged($event)">
+              <mat-option *ngFor="let tg of existingTags" [value]="tg">
+                <span>{{ tg.name }}</span>
+              </mat-option>
+            </mat-autocomplete>
+          </form>
+          <!--<mat-form-field>-->
+            <!--<input matInput type="text"-->
+                   <!--placeholder="Enter Tag" [(ngModel)]="tag">-->
+          <!--</mat-form-field>-->
+          <span class="fa fa-plus" *ngIf="isNewTag" (click)="clickAddTag()"> Add</span>
+
+          <!--<div class="add-tag-text">(*also press 'Enter' after typing to add tag)</div>-->
         </div>
         <div class="" *ngIf="tags && tags.length > 0">
           <b>Tags : </b>

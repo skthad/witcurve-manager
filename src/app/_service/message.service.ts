@@ -20,4 +20,8 @@ export class MessageService {
   createNotice(obj) {
     return this.http.post<any>(`${environment.apiUrl}/api/events`, obj);
   }
+
+  searchKeywords(tag) {
+    return this.http.get<any>(`${environment.apiUrl}/api/keywords?search=${tag}`);
+  }
 }

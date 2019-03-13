@@ -186,6 +186,9 @@ $lines-to-show: 3;
     margin-left: 10px;
     font-size: 18px;
     cursor: pointer;
+    position: absolute;
+    left: 180px;
+    top: 25px;
   }
   .add-tag-text {
     position: absolute;
