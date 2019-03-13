@@ -83,6 +83,12 @@ $lines-to-show: 3;
 
   table {
     width: 100%;
+    .min-notice-table-th {
+      min-width: 110px;
+    }
+    .description-th {
+      padding-right: 20px;
+    }
   }
 }
 .notice-div {

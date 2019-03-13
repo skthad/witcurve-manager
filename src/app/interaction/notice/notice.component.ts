@@ -16,15 +16,13 @@ export class NoticeComponent implements OnInit, OnDestroy {
   showTagsFilter = false;
   showClassFilter = false;
 
-  gradesList = [];
-
   selectedStartDate = new Date();
   selectedEndDate = new Date();
   minDate = new Date();
   maxDate = new Date();
   selectedClasses = [];
   selectedSections = [];
-  postNotice = true;
+  postNotice = false;
   tagsData: any[] = [
     {label: 'Tag1', id: '1'},
     {label: 'Tag2', id: '2'},
@@ -63,6 +61,16 @@ export class NoticeComponent implements OnInit, OnDestroy {
     }));
   }
 
+  initialSetup() {
+    this.selectedClasses = [];
+    this.selectedSections = [];
+    this.showClassFilter = false;
+    this.showDateFilter = false;
+    this.showTagsFilter = false;
+    this.selectedStartDate = this.minDate;
+    this.selectedEndDate = this.maxDate;
+  }
+
   changeFilterView(filterType, value) {
     this.showClassFilter = false;
     this.showDateFilter = false;
@@ -80,6 +88,11 @@ export class NoticeComponent implements OnInit, OnDestroy {
 
   filterChanged(type, $event) {
     this[type] = $event;
+  }
+
+  changePostNotice(val) {
+    this.initialSetup();
+    this.postNotice = val;
   }
 
   ngOnDestroy() {
