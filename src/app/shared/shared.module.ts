@@ -18,6 +18,8 @@ import { MultiSelectDropdownWithFilterComponent } from './multi-select-dropdown-
 import {DisableControlDirective} from './directives/disable-control.directive';
 import { NgxMatSelectSearchModule } from 'ngx-mat-select-search';
 import {BulkActionsComponent} from './bulk-actions/bulk-actions.component';
+import { RecipentsComponent } from './recipents/recipents.component';
+import { RecipentService } from './recipents/recipent.service';
 
 @NgModule({
     imports: [
@@ -41,10 +43,12 @@ import {BulkActionsComponent} from './bulk-actions/bulk-actions.component';
       ClassDropdownComponent,
       SectionsDropdownComponent,
       MultiSelectDropdownWithFilterComponent,
+      RecipentsComponent,
     ],
     entryComponents: [SelectClassSectionComponent, SelectCSDialog],
     providers: [
-      ConfirmPopupService
+      ConfirmPopupService,
+      RecipentService
     ],
     exports: [
       WitcurveManagerSharedCommonModule,
@@ -60,6 +64,7 @@ import {BulkActionsComponent} from './bulk-actions/bulk-actions.component';
       ClassDropdownComponent,
       SectionsDropdownComponent,
       MultiSelectDropdownWithFilterComponent,
+      RecipentsComponent,
     ],
     schemas: [CUSTOM_ELEMENTS_SCHEMA]
 

@@ -31,13 +31,19 @@
                 </div>
                 <div class="flex1 margin-left-25">
                   <div>
-                    <mat-form-field>
-                      <mat-select placeholder="Substitute Teacher" (selectionChange)="staffSelected($event, scd)">
-                        <mat-option value="{{t.userId}}" *ngFor="let t of scd.substitutes">
+                    <mat-form-field *ngIf="scd.edit">
+                      <mat-select [(ngModel)]="scd.subsel" placeholder="Substitute Teacher">
+                        <mat-option value="{{t.id}}" *ngFor="let t of scd.substitutes">
                           {{t.firstName + ' ' + t.lastName}}
                         </mat-option>
                       </mat-select>
                     </mat-form-field>
+
+                    <span *ngIf="scd.selectedSub && !scd.edit">{{scd.selectedSub.teacher.firstName + ' ' + scd.selectedSub.teacher.lastName}}</span>
+                    <button mat-flat-button *ngIf="!scd.selectedSub && !scd.edit" (click)="getSubOptions(scd)">Assign Substitute</button>
+                    &nbsp;&nbsp;
+                    <i *ngIf="scd.selectedSub && !scd.edit" (click)="getSubOptions(scd)" class="fa fa-pencil link"></i>
+                    <i *ngIf="scd.edit" (click)="staffSelected(scd)" class="fa fa-save link"></i>
                   </div>
                 </div>
               </div>

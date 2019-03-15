@@ -3,6 +3,7 @@ import {StudentService} from '../../_service/student.service';
 import {ToastrService} from 'ngx-toastr';
 import {AuthenticationService} from '../../_service/auth.service';
 import {Router} from '@angular/router';
+import {forkJoin} from 'rxjs';
 
 @Component({
   selector: 'app-leave-management',
@@ -17,6 +18,9 @@ export class LeaveManagementComponent implements OnInit {
   uc;
   schoolInfoId;
   standardId;
+  selectedTab = 0;
+  approvedLR = [];
+  declinedLR = [];
   roles = [];
   isAdmin;
   staffStandards = [];
@@ -40,11 +44,13 @@ export class LeaveManagementComponent implements OnInit {
 
   changeClass($event) {
     this.grade = $event;
+    this.selectedTab = 0;
     this.standardId = null;
   }
 
   gradeChanged(val) {
     this.standardId = null;
+    this.selectedTab = 0;
     this.standardId = val;
     if (this.standardId) {
       this.fetchLL();
@@ -53,6 +59,7 @@ export class LeaveManagementComponent implements OnInit {
 
   sectionChanged($event) {
     this.standardId = null;
+    this.selectedTab = 0;
     this.standardId = $event;
     if (this.standardId) {
       this.fetchLL();
@@ -83,6 +90,32 @@ export class LeaveManagementComponent implements OnInit {
       this.toastr.error(err, 'Error', { closeButton: true });
       leave.status = 'PENDING';
     });
+  }
+
+  getADll() {
+    this.approvedLR = [];
+    this.declinedLR = [];
+    forkJoin(
+      this.studentService.getAllApprovedStudentLeaveLettersforStandard(this.standardId),
+      this.studentService.getAllDeclinedStudentLeaveLettersforStandard(this.standardId),
+    ).subscribe(([r1, r2]) => {
+      for (const key in r1) {
+        for (const al of r1[key]) {
+          this.approvedLR.push(al);
+        }
+      }
+      for (const key in r2) {
+        for (const dl of r2[key]) {
+          this.declinedLR.push(dl);
+        }
+      }
+    });
+  }
+
+  tabChanged(ev) {
+    if (ev.index > 0) {
+      this.getADll();
+    }
   }
 
 }

@@ -102,6 +102,26 @@ export class StaffService {
       .get(`${environment.apiUrl}/api/leave-application?fromDate=${fromDate}&toDate=${toDate}&schoolInfoId=${scId}&status=PENDING`);
   }
 
+  getAllApprovedStaffLeaveLetters() {
+    const uc = this.authService.getUserContext();
+    const scId = uc.currentUser.staffDTO.schoolInfo.id;
+    const toDate = moment(this.uc.currentSessionEndDate).format('YYYY-MM-DD');
+    const fromDate = moment(this.uc.currentSessionStartDate).format('YYYY-MM-DD');
+
+    return this.http
+      .get(`${environment.apiUrl}/api/leave-application?fromDate=${fromDate}&toDate=${toDate}&schoolInfoId=${scId}&status=APPROVED`);
+  }
+
+  getAllDeclinedStaffLeaveLetters() {
+    const uc = this.authService.getUserContext();
+    const scId = uc.currentUser.staffDTO.schoolInfo.id;
+    const toDate = moment(this.uc.currentSessionEndDate).format('YYYY-MM-DD');
+    const fromDate = moment(this.uc.currentSessionStartDate).format('YYYY-MM-DD');
+
+    return this.http
+      .get(`${environment.apiUrl}/api/leave-application?fromDate=${fromDate}&toDate=${toDate}&schoolInfoId=${scId}&status=DECLINED`);
+  }
+
   approveDeclineLeaveRequest(leaveReq) {
     return this.http.put(`${environment.apiUrl}/api/leave-application`, leaveReq);
   }
@@ -112,11 +132,16 @@ export class StaffService {
 
   getSubstituteTeacher(gsdId, teacherId) {
     const currDate = moment().format('YYYY-MM-DD');
-    return this.http.get(`${environment.apiUrl}/api/substitution?teacherId=${teacherId}&gsdId=${gsdId}&date=${currDate}`);
+    return this.http.get(`${environment.apiUrl}/api/substitutions?teacherId=${teacherId}&gsdId=${gsdId}&date=${currDate}`);
+  }
+
+  getSubstituteSuggestions(gsdId, teacherId) {
+    const currDate = moment().format('YYYY-MM-DD');
+    return this.http.get(`${environment.apiUrl}/api/substitutions/suggestions?teacherId=${teacherId}&gsdId=${gsdId}&date=${currDate}`);
   }
 
   setSubstituteTeacher(sub) {
-    return this.http.post(`${environment.apiUrl}/api/substitution`, sub);
+    return this.http.post(`${environment.apiUrl}/api/substitutions`, sub);
   }
 
   createExam(body) {
@@ -174,6 +199,10 @@ export class StaffService {
   getCoursesBySchoolInfoAndGrade(grade) {
     const scId = this.uc.currentUser.staffDTO.schoolInfo.id;
     return this.http.get<any>(`${environment.apiUrl}/api/courses/school-info/${scId}/grades/${grade}`);
+  }
+
+  getStaffNotices(staffId, startDate, endDate) {
+    return this.http.get<any>(`${environment.apiUrl}/api/events/notices?staffId=${staffId}&startDate=${startDate}&endDate=${endDate}`);
   }
 
 }

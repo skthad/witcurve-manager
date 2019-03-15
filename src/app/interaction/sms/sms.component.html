@@ -1,38 +1,14 @@
 <div class="sms-container">
-  <div class="background-w">
-    <div class="inline-block">Recipients:</div>
-    <div class="inline-block check">
-      <mat-checkbox class="example-margin" [(ngModel)]="staffs">All Staff</mat-checkbox>
-    </div>
-    <div class="inline-block check">
-      <mat-checkbox class="example-margin" [(ngModel)]="students">All Student</mat-checkbox>
-    </div>
-    <div class="inline-block margin-left-15">
-      <select-class-section *ngIf="!students" (selectedClass)="classesSelected($event)"></select-class-section>
-    </div>
-  </div>
-
-  <div class="cs-container" *ngIf="csFormatted && !students">
-    <div class="inline-block" *ngFor="let std of csFormatted">
-      <ng-container *ngFor="let s of std.sections">
-        <div class="unit-c-s" *ngIf="s.isSelected">
-          {{std.grade + ' ' +s.section}}
-          &nbsp;&nbsp;
-          <span class="fa fa-close tag-d" (click)="s.isSelected = false;"></span>
-        </div>
-      </ng-container>
-    </div>
-  </div>
-
+  <app-recipent (filterChanged)="recipentChanged($event)"></app-recipent>
   <div class="message">
     <mat-form-field class="sms-text">
-      <textarea class="message" matInput #message maxlength="160" placeholder="Message"></textarea>
+      <textarea [(ngModel)]="messageBody" class="message" matInput #message maxlength="160" placeholder="Message"></textarea>
       <mat-hint align="end">{{message.value.length}} / 160</mat-hint>
     </mat-form-field>
 
     <br>
 
-    <button mat-raised-button>Post Message</button>
+    <button (click)="postBulkMessage()" mat-raised-button>Post Message</button>
   </div>
 
 </div>

@@ -3,13 +3,25 @@ $line-height: 1.6;
 $lines-to-show: 3;
 
 .filter-notice-div {
-  width: 300px;
-  margin-right: 3rem;
+  display: flex;
+  align-items: flex-start;
+  flex-direction: row;
+  //margin-right: 3rem;
   margin-top: 2rem;
 
   .filter-div {
     border: 0.1rem solid #171923;
     border-radius: 0.5rem;
+    flex-basis: 300px;
+    margin-right: 20px;
+    min-width: 40px;
+  }
+  .filter-div-body {
+    height:calc(100% - 40px);
+  }
+  .hide-filter-div {
+    visibility: hidden;
+    height: 0;
   }
   .filter-heading {
     height: 40px;
@@ -18,6 +30,12 @@ $lines-to-show: 3;
     padding-left: 1rem;
     padding-top: 0.8rem;
     border-radius: 0.5rem;
+    padding-right: 5%;
+    .fa-chevron-circle-down, .fa-chevron-circle-up {
+      font-size: 20px;
+      margin-top: 3px;
+      cursor: pointer;
+    }
   }
 
   .filter-date-body {
@@ -46,7 +64,6 @@ $lines-to-show: 3;
   }
 
   .filter-tags-body {
-    min-height: 90px;
     padding: 0.5rem 1rem;
 
     .mat-form-field {
@@ -56,17 +73,17 @@ $lines-to-show: 3;
       max-width: 300px;
     }
   }
-
-  .filter-subjects-body {
-    min-height: 90px;
-  }
 }
 .notice-details-div {
   vertical-align: top;
-  width:calc(100% - 335px);
+  //width:calc(100% - 335px);
   min-width: 585px;
   margin-top: 2rem;
   border-radius: 0.5rem;
+
+  table {
+    width: 100%;
+  }
 }
 .notice-div {
   //max-width: 800px;
@@ -128,5 +145,53 @@ $lines-to-show: 3;
     background-color: #f0f0f0;
     float: right;
     padding: 0.5rem 1rem;
+  }
+}
+
+.post-notice-container {
+  .notice-body {
+    width: 60%;
+    padding: 10px;
+    margin: 10px auto;
+    background-color: #ffffff;
+  }
+  .notice-div {
+    width: 100%;
+    text-align: left;
+    background-color: #ffffff;
+  }
+  .notice-text {
+    width: 100%;
+  }
+  .notice {
+    width: 100%;
+    height: 100px !important;
+    background-color: #ffffff;
+    text-align: left;
+  }
+  .unit-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: bold;
+    border: 1px solid #999999;
+    margin-right: 10px;
+    margin-bottom: 5px;
+    border-radius: 5px;
+    padding: 5px 10px;
+  }
+  .tags-div {
+    position: relative;
+  }
+  .fa-plus {
+    margin-left: 10px;
+    font-size: 18px;
+    cursor: pointer;
+  }
+  .add-tag-text {
+    position: absolute;
+    top: 48px;
+    left: 0px;
+    font-size: 10px;
+    opacity: 0.8;
   }
 }

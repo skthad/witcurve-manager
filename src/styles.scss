@@ -554,11 +554,17 @@ app-section-timetable {
   }
 }
 
-.filter-tags-body {
+.filter-notice-div {
   .mat-form-field {
     width: 90%;
     margin-left:5%;
     margin-top: 10px;
     max-width: 300px;
+  }
+}
+
+.section-wise-button {
+  .link {
+    padding-top: 8px;
   }
 }

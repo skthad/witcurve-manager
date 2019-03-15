@@ -32,6 +32,7 @@ export class SectionsDropdownComponent implements OnInit, OnChanges {
               private authenticationService: AuthenticationService) {}
 
   ngOnInit() {
+    console.log("dasjdaks");
     if (!this.isCustomSections) {
       this.authenticationService.getUserContextObservable().subscribe((data) => {
         this.getGradeList();
@@ -61,25 +62,27 @@ export class SectionsDropdownComponent implements OnInit, OnChanges {
   updateGradesList(data) {
     if (data) {
       for (const standard of data) {
-        if (!this.gradesList[standard.grade]) {
-          this.gradesList[standard.grade] = {
+        if (standard.active) {
+          if (!this.gradesList[standard.grade]) {
+            this.gradesList[standard.grade] = {
+              grade: standard.grade,
+              sections: [],
+              classTeacherId: standard.classTeacherId,
+              school: {
+                id: standard.schoolInfo.id
+              },
+            };
+          }
+          this.gradesList[standard.grade].sections.push({
+            section: standard.section,
             grade: standard.grade,
-            sections: [],
+            id: standard.id,
             classTeacherId: standard.classTeacherId,
             school: {
               id: standard.schoolInfo.id
             },
-          };
+          });
         }
-        this.gradesList[standard.grade].sections.push({
-          section: standard.section,
-          grade: standard.grade,
-          id: standard.id,
-          classTeacherId: standard.classTeacherId,
-          school: {
-            id: standard.schoolInfo.id
-          },
-        });
       }
       if (this.multipleGrades && !this.isCustomSections) {
         this.updateAllGradeSections();
