@@ -32,7 +32,7 @@ export class SectionsDropdownComponent implements OnInit, OnChanges {
               private authenticationService: AuthenticationService) {}
 
   ngOnInit() {
-    console.log("dasjdaks");
+    console.log("in section");
     if (!this.isCustomSections) {
       this.authenticationService.getUserContextObservable().subscribe((data) => {
         this.getGradeList();
