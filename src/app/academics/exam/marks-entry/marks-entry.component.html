@@ -1,17 +1,10 @@
+<div class="page-title">
+  <h3>Editing marks for grade {{grade}}</h3>
+</div>
 <div class="container">
   <div class="exam-form" *ngIf="examSubjects && sectionsList">
     <div class="selction-wrapper"> 
-      <div class="subject-select">
-        <mat-form-field>
-          <mat-select matInput placeholder="Select Subject" (selectionChange)="selectedSubjects($event)" required>
-            <mat-option>None</mat-option>
-            <div class="multiple-options" *ngFor="let subject of examSubjects; let i = index" >
-              <mat-option [value]="i">{{subject}}</mat-option>
-            </div>
-          </mat-select>
-        </mat-form-field>
-      </div>
-  
+      
       <div class="section-select">
         <mat-form-field>
           <mat-select matInput placeholder="Select Section" (selectionChange)="selectedStandard($event)" required>
@@ -22,7 +15,17 @@
           </mat-select>
         </mat-form-field>
       </div>
-  
+      <div class="subject-select">
+        <mat-form-field>
+          <mat-select matInput placeholder="Select Subject" (selectionChange)="selectedSubjects($event)" required>
+            <mat-option>None</mat-option>
+            <div class="multiple-options" *ngFor="let subject of examSubjects; let i = index" >
+              <mat-option [value]="i">{{subject}}</mat-option>
+            </div>
+          </mat-select>
+        </mat-form-field>
+      </div>
+      
       <div class="fullMarks">
         <mat-form-field>
           <input name="fullmarks" matInput placeholder="Total Marks" type="number" maxlength="3" [value]="examCourseDetailsRes[selectedSubject]?.fullMarks"

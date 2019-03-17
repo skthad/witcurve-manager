@@ -6,6 +6,7 @@ import * as moment from 'moment';
 import { ExamService } from 'src/app/_service/exam.service';
 import { MatTableDataSource, MatSort } from '@angular/material';
 import { AuthenticationService } from '../../_service/auth.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-results',
@@ -30,11 +31,14 @@ export class ResultsComponent implements OnInit {
   displayedColumns: any;
   uc: any;
   schoolInfoId: any;
+  selectedExamId: any;
+  selectedSectionId: any;
 
   constructor(private standardService: StandardService,
     private _formBuilder: FormBuilder,
     private examService: ExamService,
     private studentService: StudentService,
+    private router: Router,
     private authService: AuthenticationService) {
       this.uc = authService.getUserContext();
       this.startDate = this.uc.currentSessionStartDate;
@@ -94,6 +98,8 @@ export class ResultsComponent implements OnInit {
   }
 
   showResults(examId, sectionId) {
+    this.selectedExamId = examId;
+    this.selectedSectionId = sectionId;
     this.tableData = null;
     this.examService.getStudentMarksByExamIdAndStandardId(examId, sectionId).subscribe((res)=> {
       this.marksResultData = res;
@@ -125,5 +131,14 @@ export class ResultsComponent implements OnInit {
       });
     });
     
+  }
+
+  editScores() {
+    console.log('selectedExamId', this.selectedExamId);
+    console.log('selectedSectionId', this.selectedSectionId);
+    console.log('selectedGrade', this.selectedGrade);
+    if (this.selectedExamId && this.selectedGrade) {
+      this.router.navigate(['/academics/marks'], {queryParams: {examId: this.selectedExamId, grade: this.selectedGrade, section: this.selectedSectionId}});
+    }
   }
 }
