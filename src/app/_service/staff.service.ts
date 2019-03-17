@@ -201,7 +201,7 @@ export class StaffService {
     return this.http.get<any>(`${environment.apiUrl}/api/courses/school-info/${scId}/grades/${grade}`);
   }
 
-  getStaffNotices(staffId, startDate, endDate) {
+  getNotices(staffId, startDate, endDate) {
     return this.http.get<any>(`${environment.apiUrl}/api/events/notices?staffId=${staffId}&startDate=${startDate}&endDate=${endDate}`);
   }
 

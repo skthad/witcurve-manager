@@ -4,6 +4,8 @@ import { MessageService } from '../../../_service/message.service';
 import { Subscription } from 'rxjs';
 import { AuthenticationService } from '../../../_service/auth.service';
 import { RecipentService } from '../../../shared/recipents/recipent.service';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { switchMap } from 'rxjs/operators';
 
 @Component({
   selector: 'app-post-notice',
@@ -21,16 +23,22 @@ export class PostNoticeComponent implements OnInit, OnDestroy {
   signature;
   tag;
   tags = [];
+  existingTags = [];
+  tagForm: FormGroup;
+  isNewTag = false;
+
   subscriptionList: Subscription[] = [];
   constructor(private toastr: ToastrService,
               private messService: MessageService,
               private authenticationService: AuthenticationService,
-              private recipentService: RecipentService) { }
+              private recipentService: RecipentService,
+              private fb: FormBuilder) { }
 
   ngOnInit() {
     this.subscriptionList.push(this.authenticationService.getUserContextObservable().subscribe((data) => {
       this.schoolInfoId = data.currentAcademicSession.schoolInfo.id;
     }));
+    this.autoPopulateTags();
   }
 
   initialData() {
@@ -43,6 +51,52 @@ export class PostNoticeComponent implements OnInit, OnDestroy {
     this.signature = null;
     this.tag = null;
     this.tags = [];
+    this.isNewTag = false;
+  }
+
+  autoPopulateTags() {
+    this.tagForm = this.fb.group({
+      'keyword': [
+        {value: ''}],
+    });
+    this.tagForm
+      .get('keyword')
+      .valueChanges
+      .pipe(
+        switchMap(value => {
+            if (value.length > 2) {
+              return this.messService.searchKeywords(value);
+            }
+            this.isNewTag = false;
+            return [];
+          }
+        )
+      )
+      .subscribe(tags => {
+        this.existingTags = tags;
+        this.isNewTag = this.checkForNewTag(tags);
+      });
+  }
+
+  displayFn(tag): string | undefined {
+    return tag.name ? tag.name : (typeof tag.value !== undefined ? tag.value : tag);
+  }
+
+  onTagSelectionChanged($event) {
+    this.isNewTag = false;
+    if ($event.option.value && $event.option.value.name) {
+      this.addTag($event.option.value.name);
+      this.autoPopulateTags();
+    }
+  }
+
+  checkForNewTag(tags) {
+    for (const tag of tags) {
+      if (tag.name === this.tagForm.get('keyword').value) {
+        return false;
+      }
+    }
+    return true;
   }
 
   recipentChanged(data) {
@@ -72,13 +126,18 @@ export class PostNoticeComponent implements OnInit, OnDestroy {
     }
   }
 
-  addTag() {
-    if (this.tag) {
-      if (!this.tags.includes(this.tag)) {
-        this.tags.push(this.tag);
+  addTag(tag) {
+    if (tag) {
+      if (!this.tags.includes(tag)) {
+        this.tags.push(tag);
         this.tag = null;
       }
     }
+  }
+
+  clickAddTag() {
+    this.addTag(this.tagForm.get('keyword').value);
+    this.autoPopulateTags();
   }
 
   removeTag(tag) {
