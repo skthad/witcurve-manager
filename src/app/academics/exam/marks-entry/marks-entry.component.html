@@ -43,18 +43,14 @@
         <form [formGroup]="studentFormGroup">
           <div class="form-wrapper">
             <div class="student-roll">
-              <mat-form-field>
-                <input matInput formControlName="studentRollNumber" readonly="true">
-              </mat-form-field>
+                <p>{{ studentFormGroup?.controls?.studentRollNumber?.value }}</p>
             </div>
             <div class="student-name">
-              <mat-form-field>
-                <input matInput formControlName="studentName" readonly="true">
-              </mat-form-field>
+              <p>{{ studentFormGroup?.controls?.studentName?.value }}</p>
             </div>
             <div class="student-marks">
               <mat-form-field>
-                <input matInput placeholder="Marks Scored" formControlName="marks" required>
+                <input matInput placeholder="Marks Scored" type="number" formControlName="marks" required>
               </mat-form-field>
             </div>
           </div>

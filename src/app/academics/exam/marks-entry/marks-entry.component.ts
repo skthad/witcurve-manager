@@ -121,7 +121,6 @@ export class MarksEntryComponent implements OnInit {
           apiBody.push(marksObj);
         });
         this.examService.createStudentMarksForExam(apiBody).subscribe((res) => {
-          console.log(res);
           this.generateStudentListForm();
         });
       } else {
@@ -136,7 +135,6 @@ export class MarksEntryComponent implements OnInit {
           apiBody.push(marksObj);
         });
         this.examService.createStudentMarksForExam(apiBody).subscribe((res) => {
-          console.log(res);
           this.generateStudentListForm();
         });
       }

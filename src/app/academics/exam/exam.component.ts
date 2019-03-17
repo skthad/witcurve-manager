@@ -32,14 +32,16 @@ export class ExamComponent implements OnInit {
 
   examsData: Array<any> = [{}];
   ngOnInit() {
+    this.startDate = this.uc.currentSessionStartDate;
+    this.endDate = this.uc.currentSessionEndDate;
     this.showcard = false;
     this.getStandardList();
     this.startDate = new Date(new Date().getFullYear(), 0, 1);
     this.endDate = new Date(new Date().getFullYear() + 1, 0, 1);
     this.firstFormGroup = this._formBuilder.group({
       examName: ['', Validators.required],
-      startDate: [this.startDate, Validators.required],
-      endDate: [this.endDate, Validators.required],
+      // startDate: [this.startDate, Validators.required],
+      // endDate: [this.endDate, Validators.required],
       selectedGrade: ['', Validators.required]
     });
   }
@@ -64,11 +66,11 @@ export class ExamComponent implements OnInit {
   }
 
   getExams() {
-    if (this.firstFormGroup.value.startDate != null && this.firstFormGroup.value.endDate && this.firstFormGroup.value.selectedGrade) {
+    if (this.firstFormGroup.value.selectedGrade) {
       const schoolInfo = {
-        startDate: moment(this.firstFormGroup.value.startDate).format('YYYY-MM-DD'),
-        endDate: moment(this.firstFormGroup.value.endDate).format('YYYY-MM-DD'),
-        schoolInfo: 1,
+        startDate: moment(this.startDate).format('YYYY-MM-DD'),
+        endDate: moment(this.endDate).format('YYYY-MM-DD'),
+        schoolInfo: this.schoolInfoId,
         grade: this.firstFormGroup.value.selectedGrade
       };
       this.examService.getExamsBySchoolInfoAndGrade(schoolInfo).subscribe((data) => {
@@ -96,14 +98,12 @@ export class ExamComponent implements OnInit {
   }
 
   changeStatus(examId , status, name) {
-    console.log('examId', examId);
     const dialogRef = this.dialog.open(StatusDialogComponent, {
       width: '350px',
       data: {examId: examId, status: status , examName: name}
     });
 
     dialogRef.afterClosed().subscribe(result => {
-      console.log('The dialog was closed', result);
       if (result !== status) {
         this.updateExamStatus(examId, result);
       }

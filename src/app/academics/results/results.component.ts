@@ -5,6 +5,7 @@ import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 import * as moment from 'moment';
 import { ExamService } from 'src/app/_service/exam.service';
 import { MatTableDataSource, MatSort } from '@angular/material';
+import { AuthenticationService } from '../../_service/auth.service';
 
 @Component({
   selector: 'app-results',
@@ -24,21 +25,29 @@ export class ResultsComponent implements OnInit {
   selectedGrade: any;
   marksData: any;
   marksResultData: any;
-  tableData: any;
+  tableData: any = 1;
   dataSource: MatTableDataSource<any>;
   displayedColumns: any;
+  uc: any;
+  schoolInfoId: any;
 
   constructor(private standardService: StandardService,
     private _formBuilder: FormBuilder,
     private examService: ExamService,
-    private studentService: StudentService) { }
+    private studentService: StudentService,
+    private authService: AuthenticationService) {
+      this.uc = authService.getUserContext();
+      this.startDate = this.uc.currentSessionStartDate;
+    this.endDate = this.uc.currentSessionEndDate;
+    this.schoolInfoId = this.uc.currentUser.staffDTO.schoolInfo.id;
+     }
     @ViewChild(MatSort) sort: MatSort;
   ngOnInit() {
     this.getStandardList();
     this.firstFormGroup = this._formBuilder.group({
       examName: ['', Validators.required],
-      startDate: [this.startDate, Validators.required],
-      endDate: [this.endDate, Validators.required],
+      // startDate: [this.startDate, Validators.required],
+      // endDate: [this.endDate, Validators.required],
       selectedGrade: ['', Validators.required]
     });
   }
@@ -65,11 +74,11 @@ export class ResultsComponent implements OnInit {
   }
 
   getExams() {
-    if (this.firstFormGroup.value.startDate != null && this.firstFormGroup.value.endDate && this.firstFormGroup.value.selectedGrade) {
+    if (this.firstFormGroup.value.selectedGrade) {
       const schoolInfo = {
-        startDate: moment(this.firstFormGroup.value.startDate).format('YYYY-MM-DD'),
-        endDate: moment(this.firstFormGroup.value.endDate).format('YYYY-MM-DD'),
-        schoolInfo: 1,
+        startDate: moment(this.startDate).format('YYYY-MM-DD'),
+        endDate: moment(this.endDate).format('YYYY-MM-DD'),
+        schoolInfo:   this.schoolInfoId,
         grade: this.firstFormGroup.value.selectedGrade
       };
       this.examService.getExamsBySchoolInfoAndGrade(schoolInfo).subscribe((data) => {
@@ -114,6 +123,7 @@ export class ResultsComponent implements OnInit {
         this.tableData = resultsObjArray;
       }
       });
-    })
+    });
+    
   }
 }
