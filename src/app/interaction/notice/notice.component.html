@@ -99,7 +99,7 @@
             All Staff
           </span>
           <span *ngIf="row.type === 'NOTICE'">
-              {{row.standard ? row.standard : (row.grade ? row.grade : "All Students")}}
+              {{row.standardName ? row.standardName : "All Students"}}
           </span>
         </td>
       </ng-container>
