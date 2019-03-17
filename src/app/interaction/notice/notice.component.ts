@@ -67,7 +67,6 @@ export class NoticeComponent implements OnInit, OnDestroy {
   getAllTags() {
     this.tagsData = [];
     this.messService.searchKeywords('').subscribe((data) => {
-      console.log(data);
       data.forEach((t, index) => {
         const tagObj = {
           label: t.name,
@@ -96,8 +95,6 @@ export class NoticeComponent implements OnInit, OnDestroy {
   }
 
   changeDate(dateType) {
-    console.log(this.selectedStartDate);
-    console.log(this.selectedEndDate);
     this.getNotices();
   }
 

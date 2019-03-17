@@ -64,7 +64,7 @@ export class PostNoticeComponent implements OnInit, OnDestroy {
       .valueChanges
       .pipe(
         switchMap(value => {
-            if (value.length > 1) {
+            if (value.length > 2) {
               return this.messService.searchKeywords(value);
             }
             this.isNewTag = false;
