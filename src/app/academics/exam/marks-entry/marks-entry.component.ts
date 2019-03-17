@@ -26,6 +26,7 @@ export class MarksEntryComponent implements OnInit {
   grade: string;
   existingMarksArray: any;
   selctedStandardId: any;
+  section: string;
   constructor(private route: ActivatedRoute,
     private router: Router,
     private examService: ExamService,
@@ -36,6 +37,7 @@ export class MarksEntryComponent implements OnInit {
   ngOnInit() {
     this.examId = this.route.snapshot.queryParamMap.get('examId');
     this.grade = this.route.snapshot.queryParamMap.get('grade');
+    // this.section = this.route.snapshot.queryParamMap.get('section');
     this.examService.getExamCourseDetailsByGradeAndExamId(this.grade, this.examId).subscribe(res => {
 
       this.examCourseDetailsRes = res;
@@ -121,7 +123,6 @@ export class MarksEntryComponent implements OnInit {
           apiBody.push(marksObj);
         });
         this.examService.createStudentMarksForExam(apiBody).subscribe((res) => {
-          console.log(res);
           this.generateStudentListForm();
         });
       } else {
@@ -136,7 +137,6 @@ export class MarksEntryComponent implements OnInit {
           apiBody.push(marksObj);
         });
         this.examService.createStudentMarksForExam(apiBody).subscribe((res) => {
-          console.log(res);
           this.generateStudentListForm();
         });
       }

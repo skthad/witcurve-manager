@@ -1,17 +1,10 @@
+<div class="page-title">
+  <h3>Editing marks for grade {{grade}}</h3>
+</div>
 <div class="container">
   <div class="exam-form" *ngIf="examSubjects && sectionsList">
     <div class="selction-wrapper"> 
-      <div class="subject-select">
-        <mat-form-field>
-          <mat-select matInput placeholder="Select Subject" (selectionChange)="selectedSubjects($event)" required>
-            <mat-option>None</mat-option>
-            <div class="multiple-options" *ngFor="let subject of examSubjects; let i = index" >
-              <mat-option [value]="i">{{subject}}</mat-option>
-            </div>
-          </mat-select>
-        </mat-form-field>
-      </div>
-  
+      
       <div class="section-select">
         <mat-form-field>
           <mat-select matInput placeholder="Select Section" (selectionChange)="selectedStandard($event)" required>
@@ -22,7 +15,17 @@
           </mat-select>
         </mat-form-field>
       </div>
-  
+      <div class="subject-select">
+        <mat-form-field>
+          <mat-select matInput placeholder="Select Subject" (selectionChange)="selectedSubjects($event)" required>
+            <mat-option>None</mat-option>
+            <div class="multiple-options" *ngFor="let subject of examSubjects; let i = index" >
+              <mat-option [value]="i">{{subject}}</mat-option>
+            </div>
+          </mat-select>
+        </mat-form-field>
+      </div>
+      
       <div class="fullMarks">
         <mat-form-field>
           <input name="fullmarks" matInput placeholder="Total Marks" type="number" maxlength="3" [value]="examCourseDetailsRes[selectedSubject]?.fullMarks"
@@ -43,18 +46,14 @@
         <form [formGroup]="studentFormGroup">
           <div class="form-wrapper">
             <div class="student-roll">
-              <mat-form-field>
-                <input matInput formControlName="studentRollNumber" readonly="true">
-              </mat-form-field>
+                <p>{{ studentFormGroup?.controls?.studentRollNumber?.value }}</p>
             </div>
             <div class="student-name">
-              <mat-form-field>
-                <input matInput formControlName="studentName" readonly="true">
-              </mat-form-field>
+              <p>{{ studentFormGroup?.controls?.studentName?.value }}</p>
             </div>
             <div class="student-marks">
               <mat-form-field>
-                <input matInput placeholder="Marks Scored" formControlName="marks" required>
+                <input matInput placeholder="Marks Scored" type="number" formControlName="marks" required>
               </mat-form-field>
             </div>
           </div>
