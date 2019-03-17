@@ -3,6 +3,9 @@ import { StaffService } from '../../_service/staff.service';
 import { Subscription } from 'rxjs';
 import { AuthenticationService } from '../../_service/auth.service';
 import { MatPaginator, MatTableDataSource, MatSort } from '@angular/material';
+import * as moment from 'moment';
+import { ToastrService } from 'ngx-toastr';
+import { MessageService } from '../../_service/message.service';
 
 @Component({
   selector: 'app-notice',
@@ -16,25 +19,15 @@ export class NoticeComponent implements OnInit, OnDestroy {
   showTagsFilter = false;
   showClassFilter = false;
 
-  gradesList = [];
-
   selectedStartDate = new Date();
   selectedEndDate = new Date();
   minDate = new Date();
   maxDate = new Date();
   selectedClasses = [];
   selectedSections = [];
-  postNotice = true;
+  postNotice = false;
   tagsData: any[] = [
-    {label: 'Tag1', id: '1'},
-    {label: 'Tag2', id: '2'},
-    {label: 'Tag3', id: '3'},
-    {label: 'Tag4', id: '4'},
-    {label: 'Tag5', id: '5'},
-    {label: 'Tag6', id: '6'},
-    {label: 'Tag7', id: '7'},
-    {label: 'Tag8', id: '8'},
-    {label: 'Tag9', id: '9'},
+    {label: 'Tag1', id: '1'}, //this is to show as example
   ];
   tagsLabel='name';
   tagsValueBy='id';
@@ -47,20 +40,51 @@ export class NoticeComponent implements OnInit, OnDestroy {
   subscriptionList: Subscription[] = [];
 
   constructor(private authenticationService: AuthenticationService,
-              private staffService: StaffService) {}
+              private staffService: StaffService,
+              private messService: MessageService) {}
 
   ngOnInit() {
     this.subscriptionList.push(this.authenticationService.getUserContextObservable().subscribe((data) => {
       this.userContext = data;
       this.selectedStartDate = this.minDate = new Date(this.userContext.currentSessionStartDate);
       this.selectedEndDate = this.maxDate = new Date(this.userContext.currentSessionEndDate);
-      this.staffService.getStaffNotices(this.userContext.currentUser.id, this.userContext.currentSessionStartDate, this.userContext.currentSessionEndDate)
-        .subscribe((data) => {
-          this.dataSource = new MatTableDataSource(data.content);
-          this.dataSource.paginator = this.paginator;
-          this.dataSource.sort = this.sort;
-      });
+      this.getNotices();
     }));
+    this.getAllTags();
+  }
+
+  getNotices() {
+    const startDate = moment(this.selectedStartDate).format('YYYY-MM-DD');
+    const endDate = moment(this.selectedEndDate).format('YYYY-MM-DD');
+    this.staffService.getNotices(this.userContext.currentUser.id, startDate, endDate)
+      .subscribe((data) => {
+        this.dataSource = new MatTableDataSource(data.content);
+        this.dataSource.paginator = this.paginator;
+        this.dataSource.sort = this.sort;
+      });
+  }
+
+  getAllTags() {
+    this.tagsData = [];
+    this.messService.searchKeywords('').subscribe((data) => {
+      data.forEach((t, index) => {
+        const tagObj = {
+          label: t.name,
+          id: index
+        }
+        this.tagsData.push(tagObj);
+      })
+    });
+  }
+
+  initialSetup() {
+    this.selectedClasses = [];
+    this.selectedSections = [];
+    this.showClassFilter = false;
+    this.showDateFilter = false;
+    this.showTagsFilter = false;
+    this.selectedStartDate = this.minDate;
+    this.selectedEndDate = this.maxDate;
   }
 
   changeFilterView(filterType, value) {
@@ -71,7 +95,7 @@ export class NoticeComponent implements OnInit, OnDestroy {
   }
 
   changeDate(dateType) {
-    console.log(dateType);
+    this.getNotices();
   }
 
   tagsChanged($event) {
@@ -80,6 +104,15 @@ export class NoticeComponent implements OnInit, OnDestroy {
 
   filterChanged(type, $event) {
     this[type] = $event;
+  }
+
+  changePostNotice(val) {
+    if (!val) {
+      this.getNotices();
+      this.getAllTags();
+    }
+    this.initialSetup();
+    this.postNotice = val;
   }
 
   ngOnDestroy() {
