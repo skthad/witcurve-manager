@@ -1,16 +1,16 @@
-<div *ngIf="!postNotice">
+<div *ngIf="!postNotice" class="all-notices-container">
   <p class="pointer" (click)="changePostNotice(true)">Add Notice</p>
   <div class="filter-notice-div">
     <div class="filter-date-div filter-div">
       <div class="filter-heading">
         <span>Dates</span>
-        <i *ngIf="!showDateFilter" class="fa fa-chevron-circle-down float-right" aria-hidden="true" (click)="changeFilterView('showDateFilter', true)"></i>
-        <i *ngIf="showDateFilter" class="fa fa-chevron-circle-up float-right" aria-hidden="true" (click)="changeFilterView('showDateFilter', false)"></i>
+        <!--<i *ngIf="!showDateFilter" class="fa fa-chevron-circle-down float-right" aria-hidden="true" (click)="changeFilterView('showDateFilter', true)"></i>-->
+        <!--<i *ngIf="showDateFilter" class="fa fa-chevron-circle-up float-right" aria-hidden="true" (click)="changeFilterView('showDateFilter', false)"></i>-->
       </div>
-      <div *ngIf="showDateFilter" class="filter-date-body filter-div-body">
+      <div class="filter-date-body filter-div-body">
         <div>
           <mat-form-field class="input-fields">
-            <input matInput [(ngModel)]="selectedStartDate" (dateChange)="changeDate('start')"
+            <input matInput [(ngModel)]="selectedStartDate" (dateChange)="changeDate('StartDate')"
                    [min]="minDate" [max]="selectedEndDate" [matDatepicker]="picker1" placeholder="Start Date">
             <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
             <mat-datepicker #picker1></mat-datepicker>
@@ -18,7 +18,7 @@
         </div>
         <div>
           <mat-form-field class="input-fields">
-            <input matInput [(ngModel)]="selectedEndDate" (dateChange)="changeDate('end')"
+            <input matInput [(ngModel)]="selectedEndDate" (dateChange)="changeDate('EndDate')"
                    [min]="selectedStartDate" [max]="maxDate" [matDatepicker]="picker2" placeholder="End Date">
             <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
             <mat-datepicker #picker2></mat-datepicker>
@@ -29,10 +29,10 @@
     <div class="filter-tags-div filter-div">
       <div class="filter-heading">
         <span>Tags</span>
-        <i *ngIf="!showTagsFilter" class="fa fa-chevron-circle-down float-right" aria-hidden="true" (click)="changeFilterView('showTagsFilter', true)"></i>
-        <i *ngIf="showTagsFilter" class="fa fa-chevron-circle-up float-right" aria-hidden="true" (click)="changeFilterView('showTagsFilter', false)"></i>
+        <!--<i *ngIf="!showTagsFilter" class="fa fa-chevron-circle-down float-right" aria-hidden="true" (click)="changeFilterView('showTagsFilter', true)"></i>-->
+        <!--<i *ngIf="showTagsFilter" class="fa fa-chevron-circle-up float-right" aria-hidden="true" (click)="changeFilterView('showTagsFilter', false)"></i>-->
       </div>
-      <div *ngIf="showTagsFilter" class="filter-tags-body filter-div-body">
+      <div class="filter-tags-body filter-div-body">
         <app-multi-select-dropdown-with-filter
           class="input-fields"
           (selectionChanged)="tagsChanged($event)"
@@ -44,10 +44,10 @@
     <div class="filter-subjects-div filter-div">
       <div class="filter-heading">
         <span>Class/Section</span>
-        <i *ngIf="!showClassFilter" class="fa fa-chevron-circle-down float-right" aria-hidden="true" (click)="changeFilterView('showClassFilter', true)"></i>
-        <i *ngIf="showClassFilter" class="fa fa-chevron-circle-up float-right" aria-hidden="true" (click)="changeFilterView('showClassFilter', false)"></i>
+        <!--<i *ngIf="!showClassFilter" class="fa fa-chevron-circle-down float-right" aria-hidden="true" (click)="changeFilterView('showClassFilter', true)"></i>-->
+        <!--<i *ngIf="showClassFilter" class="fa fa-chevron-circle-up float-right" aria-hidden="true" (click)="changeFilterView('showClassFilter', false)"></i>-->
       </div>
-      <div [ngClass]="{'hide-filter-div' : !showClassFilter}" class="filter-subjects-body filter-div-body">
+      <div class="filter-subjects-body filter-div-body">
         <div>
           <class-dropdown
             (classesChanged)="filterChanged('selectedClasses', $event)"
@@ -67,87 +67,99 @@
       </div>
     </div>
   </div>
+  <div class="selected-filters-container">
+    <ng-container *ngFor="let filterType of getSelectedFiltersKeys()">
+      <ng-container *ngIf="!isArray(selectedFilters[filterType])">
+        <div class="single-filter-tag">
+          {{ filterTagNames[filterType] }} : {{ getFilterValueText(selectedFilters[filterType], 'date') }}
+          <span class="fa fa-close tag-d"></span>
+        </div>
+      </ng-container>
+      <ng-container *ngIf="isArray(selectedFilters[filterType])">
+        <div class="d-inline-block">
+          {{ filterTagNames[filterType] }} :
+          <ng-container *ngFor="let filter of selectedFilters[filterType]">
+
+              <div class="single-filter-tag">
+                {{ getFilterValueText(filter, 'tag') }}
+                <span class="fa fa-close tag-d"></span>
+              </div>
+          </ng-container>
+        </div>
+      </ng-container>
+    </ng-container>
+  </div>
   <div class="notice-details-div">
-    <table mat-table [dataSource]="dataSource" matSort>
-      <!-- Name Column -->
-      <ng-container matColumnDef="title">
-        <th mat-header-cell class="min-notice-table-th" *matHeaderCellDef mat-sort-header> Title </th>
-        <td mat-cell *matCellDef="let row"> {{row.name}} </td>
-      </ng-container>
+    <div class="pagination-div">
+      <ngb-pagination [collectionSize]="totalElements" [(page)]="page" [maxSize]="5" [boundaryLinks]="true"></ngb-pagination>
+    </div>
+    <!--<table mat-table [dataSource]="dataSource" matSort>-->
+      <!--&lt;!&ndash; Name Column &ndash;&gt;-->
+      <!--<ng-container matColumnDef="title">-->
+        <!--<th mat-header-cell class="min-notice-table-th" *matHeaderCellDef mat-sort-header> Title </th>-->
+        <!--<td mat-cell *matCellDef="let row"> {{row.name}} </td>-->
+      <!--</ng-container>-->
 
-      <ng-container matColumnDef="description">
-        <th mat-header-cell class="description-th" *matHeaderCellDef mat-sort-header> Description </th>
-        <td mat-cell *matCellDef="let row"> {{row.description}} </td>
-      </ng-container>
+      <!--<ng-container matColumnDef="description">-->
+        <!--<th mat-header-cell class="description-th" *matHeaderCellDef mat-sort-header> Description </th>-->
+        <!--<td mat-cell *matCellDef="let row"> {{row.description}} </td>-->
+      <!--</ng-container>-->
 
-      <ng-container matColumnDef="date">
-        <th mat-header-cell class="min-notice-table-th" *matHeaderCellDef> Date </th>
-        <td mat-cell *matCellDef="let row"> {{row.date}} </td>
-      </ng-container>
+      <!--<ng-container matColumnDef="date">-->
+        <!--<th mat-header-cell class="min-notice-table-th" *matHeaderCellDef> Date </th>-->
+        <!--<td mat-cell *matCellDef="let row"> {{row.date}} </td>-->
+      <!--</ng-container>-->
 
-      <ng-container matColumnDef="postedBy">
-        <th mat-header-cell class="min-notice-table-th" *matHeaderCellDef> Posted By </th>
-        <td mat-cell *matCellDef="let row">
-          {{row.signature}}
-        </td>
-      </ng-container>
+      <!--<ng-container matColumnDef="postedBy">-->
+        <!--<th mat-header-cell class="min-notice-table-th" *matHeaderCellDef> Posted By </th>-->
+        <!--<td mat-cell *matCellDef="let row">-->
+          <!--{{row.signature}}-->
+        <!--</td>-->
+      <!--</ng-container>-->
 
-      <ng-container matColumnDef="noticeTo">
-        <th mat-header-cell class="min-notice-table-th" *matHeaderCellDef> Notice To </th>
-        <td mat-cell *matCellDef="let row">
-          <span *ngIf="row.type === 'STAFF_NOTICE'">
-            All Staff
-          </span>
-          <span *ngIf="row.type === 'NOTICE'">
-              {{row.standardName ? row.standardName : "All Students"}}
-          </span>
-        </td>
-      </ng-container>
+      <!--<ng-container matColumnDef="noticeTo">-->
+        <!--<th mat-header-cell class="min-notice-table-th" *matHeaderCellDef> Notice To </th>-->
+        <!--<td mat-cell *matCellDef="let row">-->
+          <!--<span *ngIf="row.type === 'STAFF_NOTICE'">-->
+            <!--All Staff-->
+          <!--</span>-->
+          <!--<span *ngIf="row.type === 'NOTICE'">-->
+              <!--{{row.standardName ? row.standardName : "All Students"}}-->
+          <!--</span>-->
+        <!--</td>-->
+      <!--</ng-container>-->
 
-      <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
-      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
-    </table>
-    <mat-paginator [pageSizeOptions]="[10, 25, 50, 100]"></mat-paginator>
-    <!--<mat-card class="notice-card notice-div" *ngFor="let notice of noticeData">-->
-    <!--<mat-card-header>-->
-    <!--<mat-card-title>{{ notice.title }}</mat-card-title>-->
-    <!--</mat-card-header>-->
-    <!--<mat-card-content>-->
-    <!--<p>-->
-    <!--{{ notice.desc }}-->
-    <!--</p>-->
-    <!--</mat-card-content>-->
-    <!--<mat-card-actions>-->
-    <!--<div class="notice-footer">-->
-    <!--<div class="notice-footer-date-div d-inline-block">-->
-    <!--<i class="fa fa-clock-o" aria-hidden="true"></i> {{ notice.postedDate }}-->
-    <!--</div>-->
-    <!--<div class="notice-footer-teacher-div d-inline-block">-->
-    <!--<i class="fa fa-pencil" aria-hidden="true"></i> {{ notice.postedBy }} - {{ notice.subject }}-->
-    <!--</div>-->
-    <!--<div class="notice-footer-relatedTo-div d-inline-block">-->
-    <!--<i class="fa fa-eye" aria-hidden="true"></i> {{ notice.relatedTo }}-->
-    <!--</div>-->
-    <!--</div>-->
-    <!--</mat-card-actions>-->
-    <!--</mat-card>-->
-    <!--<div class="notice-div" *ngFor="let notice of noticeData">-->
-      <!--<h3 class="notice-title">{{ notice.title }}</h3>-->
-      <!--<div class="notice-desc">-->
-        <!--{{ notice.desc }}-->
-      <!--</div>-->
-      <!--<div class="notice-footer">-->
-        <!--<div class="notice-footer-date-div d-inline-block">-->
-          <!--<i class="fa fa-clock-o" aria-hidden="true"></i> {{ notice.postedDate }}-->
-        <!--</div>-->
-        <!--<div class="notice-footer-teacher-div d-inline-block">-->
-          <!--<i class="fa fa-pencil" aria-hidden="true"></i> {{ notice.postedBy }} - {{ notice.subject }}-->
-        <!--</div>-->
-        <!--<div class="notice-footer-relatedTo-div d-inline-block">-->
-          <!--<i class="fa fa-eye" aria-hidden="true"></i> {{ notice.relatedTo }}-->
-        <!--</div>-->
-      <!--</div>-->
-    <!--</div>-->
+      <!--<tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>-->
+      <!--<tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>-->
+    <!--</table>-->
+    <!--<mat-paginator [pageSizeOptions]="[10, 25, 50, 100]"></mat-paginator>-->
+    <mat-card class="notice-card notice-div" *ngFor="let notice of noticeData">
+      <mat-card-header>
+        <mat-card-title>{{ notice.name }}</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <p>
+          {{ notice.description }}
+        </p>
+      </mat-card-content>
+      <mat-card-actions>
+        <div class="notice-footer">
+          <div class="d-inline-block">
+            Posted On : {{ notice.date }}
+          </div>
+          <span class="footer-pipe"> | </span>
+          <div class="d-inline-block">
+            {{ notice.signature }} to
+            <span *ngIf="notice.type === 'STAFF_NOTICE'">
+              All Staff
+            </span>
+            <span *ngIf="notice.type === 'NOTICE'">
+              {{notice.standardName ? notice.standardName : "All Students"}}
+            </span>
+          </div>
+        </div>
+      </mat-card-actions>
+    </mat-card>
   </div>
 </div>
 <div *ngIf="postNotice">
