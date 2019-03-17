@@ -309,7 +309,7 @@ export class ExamsComponent implements OnInit {
           id: this.initialSlotsApiBody && this.initialSlotsApiBody[1] ? this.initialSlotsApiBody[1].id : 0
         });
       }
-      if (this.initialSlotsApiBody.length > 0) {
+      if (this.initialSlotsApiBody && this.initialSlotsApiBody.length > 0) {
         if (!this.areEqual(this.initialSlotsApiBody[0], apiBody[0]) || !this.areEqual(this.initialSlotsApiBody[1], apiBody[1])) {
           this.examService.updateExamSlots(apiBody).subscribe(res => {
             if (res) {
