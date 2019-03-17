@@ -134,9 +134,6 @@ export class ResultsComponent implements OnInit {
   }
 
   editScores() {
-    console.log('selectedExamId', this.selectedExamId);
-    console.log('selectedSectionId', this.selectedSectionId);
-    console.log('selectedGrade', this.selectedGrade);
     if (this.selectedExamId && this.selectedGrade) {
       this.router.navigate(['/academics/marks'], {queryParams: {examId: this.selectedExamId, grade: this.selectedGrade, section: this.selectedSectionId}});
     }
