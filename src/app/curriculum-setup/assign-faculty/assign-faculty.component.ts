@@ -139,7 +139,6 @@ export class AssignFacultyComponent implements OnInit, OnDestroy {
     return forkJoin([response1, response2, response3, response4, response5]);
   }
 
-
   requestDataForClassTeacherFromMultipleSources(): Observable<any[]> {
     const response1 = this.standardService.getStandardById(this.standardId);
     const response2 = this.staffService.getClassTeachersBySchoolInfoId(this.schoolInfoId);
