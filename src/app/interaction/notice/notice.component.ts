@@ -32,6 +32,19 @@ export class NoticeComponent implements OnInit, OnDestroy {
   tagsLabel='name';
   tagsValueBy='id';
 
+  totalElements = 0;
+  page = 1;
+
+  noticeData = [];
+
+  selectedFilters = {};
+
+  filterTagNames = {
+    filterStartDate: 'Start Date',
+    filterEndDate: 'End Date',
+    tags: 'Tags',
+  }
+
   displayedColumns: string[] = ['title', 'description', 'date', 'postedBy', 'noticeTo'];
   dataSource: MatTableDataSource<any>;
   @ViewChild(MatPaginator) paginator: MatPaginator;
@@ -44,6 +57,7 @@ export class NoticeComponent implements OnInit, OnDestroy {
               private messService: MessageService) {}
 
   ngOnInit() {
+    this.initialSetup();
     this.subscriptionList.push(this.authenticationService.getUserContextObservable().subscribe((data) => {
       this.userContext = data;
       this.selectedStartDate = this.minDate = new Date(this.userContext.currentSessionStartDate);
@@ -58,6 +72,8 @@ export class NoticeComponent implements OnInit, OnDestroy {
     const endDate = moment(this.selectedEndDate).format('YYYY-MM-DD');
     this.staffService.getNotices(this.userContext.currentUser.id, startDate, endDate)
       .subscribe((data) => {
+        this.totalElements = data.totalElements;
+        this.noticeData = data.content;
         this.dataSource = new MatTableDataSource(data.content);
         this.dataSource.paginator = this.paginator;
         this.dataSource.sort = this.sort;
@@ -66,14 +82,16 @@ export class NoticeComponent implements OnInit, OnDestroy {
 
   getAllTags() {
     this.tagsData = [];
+    const tags = [];
     this.messService.searchKeywords('').subscribe((data) => {
       data.forEach((t, index) => {
         const tagObj = {
           label: t.name,
           id: index
         }
-        this.tagsData.push(tagObj);
+        tags.push(tagObj);
       })
+      this.tagsData = tags;
     });
   }
 
@@ -85,6 +103,10 @@ export class NoticeComponent implements OnInit, OnDestroy {
     this.showTagsFilter = false;
     this.selectedStartDate = this.minDate;
     this.selectedEndDate = this.maxDate;
+    this.selectedFilters = {
+      filterStartDate: this.selectedStartDate,
+      filterEndDate: this.selectedEndDate,
+    }
   }
 
   changeFilterView(filterType, value) {
@@ -94,16 +116,42 @@ export class NoticeComponent implements OnInit, OnDestroy {
     this[filterType] = value;
   }
 
+  getSelectedFiltersKeys() {
+    return Object.keys(this.selectedFilters);
+  }
+
+  isArray(val) {
+    return Array.isArray(val);
+  }
+
   changeDate(dateType) {
     this.getNotices();
+    this.selectedFilters[`filter${dateType}`] = this[`selected${dateType}`];
+  }
+
+  getFilterValueText(val, type) {
+    if (type) {
+      if (type === 'date') {
+        return moment(val).format('YYYY-MM-DD');
+      }
+      if (type === 'tag') {
+        return val.label;
+      }
+    }
+    return val;
   }
 
   tagsChanged($event) {
-    console.log($event);
+    // console.log($event);
+    this.selectedFilters['tags'] = $event;
   }
 
   filterChanged(type, $event) {
     this[type] = $event;
+    console.log($event);
+    // if (type === 'selectedSections') {
+    //   this.selectedFilters['classSection'] = $event;
+    // }
   }
 
   changePostNotice(val) {

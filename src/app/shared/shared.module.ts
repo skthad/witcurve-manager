@@ -20,6 +20,7 @@ import { NgxMatSelectSearchModule } from 'ngx-mat-select-search';
 import {BulkActionsComponent} from './bulk-actions/bulk-actions.component';
 import { RecipentsComponent } from './recipents/recipents.component';
 import { RecipentService } from './recipents/recipent.service';
+import { FiltersComponent } from './filters/filters.component';
 
 @NgModule({
     imports: [
@@ -44,6 +45,7 @@ import { RecipentService } from './recipents/recipent.service';
       SectionsDropdownComponent,
       MultiSelectDropdownWithFilterComponent,
       RecipentsComponent,
+      FiltersComponent,
     ],
     entryComponents: [SelectClassSectionComponent, SelectCSDialog],
     providers: [
@@ -65,6 +67,7 @@ import { RecipentService } from './recipents/recipent.service';
       SectionsDropdownComponent,
       MultiSelectDropdownWithFilterComponent,
       RecipentsComponent,
+      FiltersComponent,
     ],
     schemas: [CUSTOM_ELEMENTS_SCHEMA]
 

@@ -150,9 +150,13 @@ export class AddClassSectionComponent implements OnInit, OnDestroy {
   }
 
   checkSectionAlreadyExists(section) {
-    console.log(this.activeGrade);
     for (const sc of this.activeGrade.sections) {
       if (!sc.add && sc.section === section.section) {
+        if (sc.edit && sc.section === this.editedSectionCopy) {
+          return true;
+        } else if (sc.edit) {
+          return false;
+        }
         return true;
       }
     }

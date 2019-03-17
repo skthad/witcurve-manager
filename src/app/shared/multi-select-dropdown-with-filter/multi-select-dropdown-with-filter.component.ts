@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, EventEmitter, OnDestroy, OnInit, Output, ViewChild, Input } from '@angular/core';
+import { AfterViewInit, Component, EventEmitter, OnDestroy, OnInit, Output, ViewChild, Input, OnChanges } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { ReplaySubject, Subject } from 'rxjs';
 import { take, takeUntil } from 'rxjs/operators';
@@ -14,7 +14,7 @@ interface Option {
   templateUrl: './multi-select-dropdown-with-filter.component.html',
   styleUrls: ['./multi-select-dropdown-with-filter.component.scss']
 })
-export class MultiSelectDropdownWithFilterComponent implements OnInit, AfterViewInit, OnDestroy {
+export class MultiSelectDropdownWithFilterComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy {
   @Input() placeholder = 'select';
   @Input() searchPlaceHolder = 'Find ...';
   @Output() selectionChanged = new EventEmitter();
@@ -55,6 +55,13 @@ export class MultiSelectDropdownWithFilterComponent implements OnInit, AfterView
     this.setInitialValue();
   }
 
+  ngOnChanges(changes: any) {
+    if (changes.options && changes.options.currentValue) {
+      this.filteredBanksMulti.next(changes.options.currentValue.slice());
+      this.setInitialValue();
+    }
+  }
+
   ngOnDestroy() {
     this._onDestroy.next();
     this._onDestroy.complete();
@@ -72,7 +79,7 @@ export class MultiSelectDropdownWithFilterComponent implements OnInit, AfterView
         // the form control (i.e. _initializeSelection())
         // this needs to be done after the filteredBanks are loaded initially
         // and after the mat-option elements are available
-        this.multiSelect.compareWith = (a: Option, b: Option) => a && b && a.value === b.value;
+        this.multiSelect.compareWith = (a, b) => a && b && a.id === b.id;
       });
   }
 
