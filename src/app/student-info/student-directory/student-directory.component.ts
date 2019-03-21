@@ -175,10 +175,22 @@ export class StudentDirectoryComponent implements OnInit {
   getUnassignedStudents() {
     this.unassignedStudentsList = [];
     this.studentService.getUnallocatedStudentsBySchoolInfoId().subscribe(usl => {
-      this.unassignedStudentsList = usl;
+      this.unassignedStudentsList = [];
+      for (const stud of usl) {
+        this.unassignedStudentsList.push({
+          id: stud.id,
+          name: stud.firstName + ' ' + stud.lastName,
+          admissionId: stud.admissionId,
+          dateOfBirth: this.moment(stud.dateOfBirth).format('DD/MM/YYYY'),
+          sortDate: this.moment(stud.dateOfBirth).format('YYYY/MM/DD'),
+          phone: stud.registeredMobileNumber,
+        });
+      }
       this.datasrc = new MatTableDataSource(this.unassignedStudentsList);
-      this.datasrc.paginator = this.paginatorU;
-      this.datasrc.sort = this.sortU;
+      /*!this.datasrc.paginator ? this.datasrc.paginator = this.paginatorU : null;
+      !this.datasrc.sort ? this.datasrc.sort = this.sortU : null;*/
+      /*this.datasrc.paginator = this.paginatorU;
+      this.datasrc.sort = this.sortU;*/
     });
   }
 
