@@ -27,7 +27,7 @@ export class ExamComponent implements OnInit {
   constructor(private router: Router, public dialog: MatDialog,
     private examService: ExamService, private _formBuilder: FormBuilder, private standardService: StandardService, private authService: AuthenticationService) {
     this.uc = authService.getUserContext();
-    this.schoolInfoId = this.uc.currentUser.staffDTO.schoolInfo.id;
+    this.schoolInfoId = this.uc.currentAcademicSession.schoolInfo.id;
   }
 
   examsData: Array<any> = [{}];

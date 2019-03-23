@@ -47,7 +47,7 @@ export class SyllabusComponent implements OnInit {
     if (!this.uc) {
       this.router.navigate(['/']);
     } else {
-      this.schoolInfoId = this.uc.currentUser.staffDTO.schoolInfo.id;
+      this.schoolInfoId = this.uc.currentAcademicSession.schoolInfo.id;
       this.roles = this.uc.currentUser.authorities;
       this.isAdmin = this.roles.indexOf('ROLE_ADMIN') !== -1;
       this.staffStandards = this.uc.staffStandards;

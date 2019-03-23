@@ -5,6 +5,7 @@ import {AddStudentComponent} from './add-student/add-student.component';
 import {StudentProfileComponent} from './student-profile/student-profile.component';
 import {RoleAuthGuard} from '../_guards/role-auth.guard';
 import {LeaveManagementComponent} from './leave-management/leave-management.component';
+import { StudentInfoGuard } from '../_guards/student-info.guard';
 
 const CHILD_ROUTES: Routes = [
   {
@@ -68,6 +69,7 @@ const CHILD_ROUTES: Routes = [
 export const STUDENT_INFO: Routes = [
   {
     path: 'student_info',
+    canActivate: [StudentInfoGuard],
     data: {
       authorities: [],
       pageTitle: 'student_info.title',

@@ -66,7 +66,7 @@ export class StudentDirectoryComponent implements OnInit {
       this.router.navigate(['/']);
     } else {
       this.uc = this.authService.getUserContext();
-      this.schoolInfoId = this.uc.currentUser.staffDTO.schoolInfo.id;
+      this.schoolInfoId = this.uc.currentAcademicSession.schoolInfo.id;
       this.roles = this.uc.currentUser.authorities;
       this.isAdmin = this.roles.indexOf('ROLE_ADMIN') !== -1;
       this.getStudentStandardList();

@@ -24,6 +24,10 @@ import {WitcurveSettingsModule} from './settings/settings.module';
 import {HTTPListener, HTTPStatus} from './_interceptors/loader.interceptor';
 import {ExcelService} from './_service/excel.service';
 import {MessageService} from './_service/message.service';
+import { GlobalConstantsService } from './_service/global-constants.service';
+import { HrManagementGuard } from './_guards/hr-management.guard';
+import { CurriculumSetupGuard } from './_guards/curriculum-setup.guard';
+import { StudentInfoGuard } from './_guards/student-info.guard';
 
 const LoaderServices = [HTTPListener, HTTPStatus];
 
@@ -50,11 +54,15 @@ const LoaderServices = [HTTPListener, HTTPStatus];
   providers: [
     AuthenticationService,
     GlobalService,
+    GlobalConstantsService,
     ExcelService,
     ExamService,
     SubjectService,
     MessageService,
     ...LoaderServices,
+    HrManagementGuard,
+    CurriculumSetupGuard,
+    StudentInfoGuard,
     { provide: HTTP_INTERCEPTORS, useClass: HTTPListener, multi: true },
     { provide: HTTP_INTERCEPTORS, useClass: JwtInterceptor, multi: true },
     { provide: HTTP_INTERCEPTORS, useClass: ErrorInterceptor, multi: true },

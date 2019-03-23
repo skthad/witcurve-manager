@@ -92,4 +92,16 @@ export class GlobalService {
     }
     return obj;
   }
+
+  returnCommonElementsFromArrays(array1, array2) {
+    return array2.filter(function(obj) { return array1.indexOf(obj) == -1; });
+  }
+
+  haveCommonElements(array1, array2) {
+    if (array1 && array2) {
+      const array3 = array2.filter(function(obj) { return array1.indexOf(obj) == -1; });
+      return array3 && array3.length > 0;
+    }
+    return false;
+  }
 }

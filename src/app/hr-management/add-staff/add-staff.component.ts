@@ -121,7 +121,7 @@ export class AddStaffComponent implements OnInit {
       });
     } else {
       this.staffInfo['schoolInfo'] = {};
-      this.staffInfo['schoolInfo']['id'] = uc.currentUser.staffDTO.schoolInfo.id;
+      this.staffInfo['schoolInfo']['id'] = uc.currentAcademicSession.schoolInfo.id;
 
       if (this.employeeFormGroup.valid) {
         this.staffService.createStaff(this.staffInfo).subscribe(data => {

@@ -4,6 +4,7 @@ import {SetupTimeTableComponent} from './setup-time-table/setup-time-table.compo
 import {AddClassSectionComponent} from './add-class-section/add-class-section.component';
 import {SubjectCourseComponent} from './subject-course/subject-course.component';
 import {SectionTimetableComponent} from './section-timetable/section-timetable.component';
+import { HrManagementGuard } from '../_guards/hr-management.guard';
 
 const CHILD_ROUTES: Routes = [
     {
@@ -56,7 +57,8 @@ const CHILD_ROUTES: Routes = [
 export const CURRICULUM_SETUP_ROUTES: Routes = [
     {
         path: 'curriculum_setup',
-        data: {
+      canActivate: [HrManagementGuard],
+      data: {
             authorities: [],
             pageTitle: 'curriculum_setup.title',
           breadcrumb: 'Curriculum Setup'
