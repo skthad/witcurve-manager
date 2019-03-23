@@ -30,12 +30,12 @@ export class StudentService {
   }
 
   getStudentStandardListBySchoolInfoId() {
-    const schoolInfoId = this.uc.currentUser.staffDTO.schoolInfo.id;
+    const schoolInfoId = this.uc.currentAcademicSession.schoolInfo.id;
     return this.http.get<any>(`${environment.apiUrl}/api/student-standard/school-info/${schoolInfoId}`);
   }
   
   getUnallocatedStudentsBySchoolInfoId() {
-    const schoolInfoId = this.uc.currentUser.staffDTO.schoolInfo.id;
+    const schoolInfoId = this.uc.currentAcademicSession.schoolInfo.id;
     return this.http.get<any>(`${environment.apiUrl}/api/students/school-info/${schoolInfoId}`);
   }
 
@@ -68,7 +68,7 @@ export class StudentService {
 
   getAttendanceByClassId(date, stdId) {
     const uc = this.authService.getUserContext();
-    const scId = uc.currentUser.staffDTO.schoolInfo.id;
+    const scId = uc.currentAcademicSession.schoolInfo.id;
     const toDate = moment(date).format('YYYY-MM-DD');
     const fromDate = moment(date).subtract(14, 'days').format('YYYY-MM-DD');
     return this.http.get<any>(`${environment.apiUrl}/api/events/attendance?fromDate=${fromDate}&toDate=${toDate}&standardId=${stdId}`);
@@ -76,7 +76,7 @@ export class StudentService {
 
   getTodaysAttendanceByClassId(stdId) {
     const uc = this.authService.getUserContext();
-    const scId = uc.currentUser.staffDTO.schoolInfo.id;
+    const scId = uc.currentAcademicSession.schoolInfo.id;
     const toDate = moment().format('YYYY-MM-DD');
     const fromDate = moment().format('YYYY-MM-DD');
 
@@ -97,7 +97,7 @@ export class StudentService {
 
   getAllPendingStudentLeaveLettersforStandard(standardId) {
     const uc = this.authService.getUserContext();
-    const scId = uc.currentUser.staffDTO.schoolInfo.id;
+    const scId = uc.currentAcademicSession.schoolInfo.id;
     const toDate = moment(this.uc.currentSessionEndDate).format('YYYY-MM-DD');
     const fromDate = moment(this.uc.currentSessionStartDate).format('YYYY-MM-DD');
 
@@ -108,7 +108,7 @@ export class StudentService {
 
   getAllApprovedStudentLeaveLettersforStandard(standardId) {
     const uc = this.authService.getUserContext();
-    const scId = uc.currentUser.staffDTO.schoolInfo.id;
+    const scId = uc.currentAcademicSession.schoolInfo.id;
     const toDate = moment(this.uc.currentSessionEndDate).format('YYYY-MM-DD');
     const fromDate = moment(this.uc.currentSessionStartDate).format('YYYY-MM-DD');
 
@@ -119,7 +119,7 @@ export class StudentService {
 
   getAllDeclinedStudentLeaveLettersforStandard(standardId) {
     const uc = this.authService.getUserContext();
-    const scId = uc.currentUser.staffDTO.schoolInfo.id;
+    const scId = uc.currentAcademicSession.schoolInfo.id;
     const toDate = moment(this.uc.currentSessionEndDate).format('YYYY-MM-DD');
     const fromDate = moment(this.uc.currentSessionStartDate).format('YYYY-MM-DD');
 
@@ -137,12 +137,12 @@ export class StudentService {
   }
 
   getStudentStandardByGrade(grade) {
-    const schoolInfoId = this.uc.currentUser.staffDTO.schoolInfo.id;
+    const schoolInfoId = this.uc.currentAcademicSession.schoolInfo.id;
     return this.http.get(`${environment.apiUrl}/api/student-standard/school-info/${schoolInfoId}?grade=${grade}`);
   }
 
   getStudentStandardByStandard(standardId) {
-    const schoolInfoId = this.uc.currentUser.staffDTO.schoolInfo.id;
+    const schoolInfoId = this.uc.currentAcademicSession.schoolInfo.id;
     return this.http.get(`${environment.apiUrl}/api/student-standard/school-info/${schoolInfoId}?standardId=${standardId}`);
   }
 }

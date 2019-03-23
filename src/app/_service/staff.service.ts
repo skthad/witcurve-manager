@@ -14,7 +14,7 @@ export class StaffService {
   }
 
   getStaffListBySchoolInfoId() {
-    const schoolInfoId = this.uc.currentUser.staffDTO.schoolInfo.id;
+    const schoolInfoId = this.uc.currentAcademicSession.schoolInfo.id;
     return this.http.get<any>(`${environment.apiUrl}/api/staff/schools/${schoolInfoId}`);
   }
 
@@ -69,7 +69,7 @@ export class StaffService {
 
   getAttendanceForSchoolInfo(date) {
     const uc = this.authService.getUserContext();
-    const scId = uc.currentUser.staffDTO.schoolInfo.id;
+    const scId = uc.currentAcademicSession.schoolInfo.id;
     const toDate = moment(date).format('YYYY-MM-DD');
     const fromDate = moment(date).subtract(14, 'days').format('YYYY-MM-DD');
     return this.http.get<any>(`${environment.apiUrl}/api/events/attendance?fromDate=${fromDate}&toDate=${toDate}&schoolInfoId=${scId}`);
@@ -77,7 +77,7 @@ export class StaffService {
 
   getTodaysAttendance() {
     const uc = this.authService.getUserContext();
-    const scId = uc.currentUser.staffDTO.schoolInfo.id;
+    const scId = uc.currentAcademicSession.schoolInfo.id;
     const toDate = moment().format('YYYY-MM-DD');
     const fromDate = moment().format('YYYY-MM-DD');
 
@@ -94,7 +94,7 @@ export class StaffService {
 
   getAllPendingStaffLeaveLetters() {
     const uc = this.authService.getUserContext();
-    const scId = uc.currentUser.staffDTO.schoolInfo.id;
+    const scId = uc.currentAcademicSession.schoolInfo.id;
     const toDate = moment(this.uc.currentSessionEndDate).format('YYYY-MM-DD');
     const fromDate = moment(this.uc.currentSessionStartDate).format('YYYY-MM-DD');
 
@@ -104,7 +104,7 @@ export class StaffService {
 
   getAllApprovedStaffLeaveLetters() {
     const uc = this.authService.getUserContext();
-    const scId = uc.currentUser.staffDTO.schoolInfo.id;
+    const scId = uc.currentAcademicSession.schoolInfo.id;
     const toDate = moment(this.uc.currentSessionEndDate).format('YYYY-MM-DD');
     const fromDate = moment(this.uc.currentSessionStartDate).format('YYYY-MM-DD');
 
@@ -114,7 +114,7 @@ export class StaffService {
 
   getAllDeclinedStaffLeaveLetters() {
     const uc = this.authService.getUserContext();
-    const scId = uc.currentUser.staffDTO.schoolInfo.id;
+    const scId = uc.currentAcademicSession.schoolInfo.id;
     const toDate = moment(this.uc.currentSessionEndDate).format('YYYY-MM-DD');
     const fromDate = moment(this.uc.currentSessionStartDate).format('YYYY-MM-DD');
 
@@ -197,7 +197,7 @@ export class StaffService {
   }
 
   getCoursesBySchoolInfoAndGrade(grade) {
-    const scId = this.uc.currentUser.staffDTO.schoolInfo.id;
+    const scId = this.uc.currentAcademicSession.schoolInfo.id;
     return this.http.get<any>(`${environment.apiUrl}/api/courses/school-info/${scId}/grades/${grade}`);
   }
 

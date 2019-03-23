@@ -76,7 +76,7 @@ export class ExamsComponent implements OnInit {
     private examService: ExamService,
     private standardService: StandardService, private router: Router, private route: ActivatedRoute, private authService: AuthenticationService) {
       this.uc = authService.getUserContext();
-      this.schoolInfoId = this.uc.currentUser.staffDTO.schoolInfo.id;
+      this.schoolInfoId = this.uc.currentAcademicSession.schoolInfo.id;
      }
 
   ngOnInit() {

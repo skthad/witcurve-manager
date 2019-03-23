@@ -113,7 +113,7 @@ export class AddStudentComponent implements OnInit {
       });
     } else {
       this.studentInfo['schoolInfo'] = {};
-      this.studentInfo['schoolInfo']['id'] = uc.currentUser.staffDTO.schoolInfo.id;
+      this.studentInfo['schoolInfo']['id'] = uc.currentAcademicSession.schoolInfo.id;
 
       if (this.studentFormGroup.valid) {
         this.studentService.createStudent(this.studentInfo).subscribe(data => {

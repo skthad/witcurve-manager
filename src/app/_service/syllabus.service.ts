@@ -13,7 +13,7 @@ export class SyllabusService {
     private authService: AuthenticationService
   ) {
     this.uc = authService.getUserContext();
-    this.schoolInfoId = this.uc.currentUser.staffDTO.schoolInfo.id;
+    this.schoolInfoId = this.uc.currentAcademicSession.schoolInfo.id;
   }
 
   getCoursesBySchoolInfoIdandGrade(grade) {

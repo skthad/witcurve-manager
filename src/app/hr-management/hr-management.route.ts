@@ -6,7 +6,7 @@ import {SubAllocationComponent} from './sub-allocation/sub-allocation.component'
 import {StaffPayrollComponent} from './staff-payroll/staff-payroll.component';
 import {ProfileComponent} from './profile/profile.component';
 import {AddStaffComponent} from './add-staff/add-staff.component';
-import {RoleAuthGuard} from '../_guards/role-auth.guard';
+import { CurriculumSetupGuard } from '../_guards/curriculum-setup.guard';
 
 const CHILD_ROUTES: Routes = [
     {
@@ -83,7 +83,7 @@ const CHILD_ROUTES: Routes = [
 export const HR_MANAGEMENT: Routes = [
     {
         path: 'hr_management',
-        canActivate: [RoleAuthGuard],
+        canActivate: [CurriculumSetupGuard],
         data: {
             authorities: [],
             pageTitle: 'hr_management.title',
