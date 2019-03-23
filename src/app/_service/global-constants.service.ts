@@ -29,4 +29,10 @@ export class GlobalConstantsService {
       'ROLE_ADMIN',
     ];
   }
+
+  getCurriculumSetupWritePermissions() {
+    return [
+      'CURRICULUM_FULL_ACCESS'
+    ]
+  }
 }

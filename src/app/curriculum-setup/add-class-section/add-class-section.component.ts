@@ -5,6 +5,7 @@ import {StandardService} from '../../_service/standard.service';
 import {GlobalService} from '../../_service/global.service';
 import {AuthenticationService} from '../../_service/auth.service';
 import {Subscription} from 'rxjs';
+import { GlobalConstantsService } from '../../_service/global-constants.service';
 
 @Component({
     selector: 'app-add-class-section',
@@ -21,17 +22,21 @@ export class AddClassSectionComponent implements OnInit, OnDestroy {
   currentTerm;
   subscriptionList: Subscription[] = [];
   editedSectionCopy;
+  userAccessHasWrite;
 
   constructor(private toastr: ToastrService,
               private confirmPopupService: ConfirmPopupService,
               private standardService: StandardService,
               private globalService: GlobalService,
+              private globalConstantsService: GlobalConstantsService,
               private authenticationService: AuthenticationService) {}
 
   ngOnInit() {
     this.subscriptionList.push(this.authenticationService.getUserContextObservable().subscribe((data) => {
       this.userContext = data;
       this.schoolInfoId = this.userContext.currentAcademicSession.schoolInfo.id;
+      this.userAccessHasWrite = this.globalService.haveCommonElements(this.userContext.currentUser.permissions,
+        this.globalConstantsService.getCurriculumSetupWritePermissions());
       this.currentTerm = this.userContext.currentTerm;
       this.getGradeList();
     }));

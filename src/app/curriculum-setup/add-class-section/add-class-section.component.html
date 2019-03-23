@@ -5,7 +5,7 @@
       <tr>
         <th>CLASS</th>
         <th>SECTIONS</th>
-        <th>ACTIONS</th>
+        <th *ngIf="userAccessHasWrite">ACTIONS</th>
       </tr>
       </thead>
       <tbody>
@@ -16,7 +16,7 @@
           {{ section?.section }}{{($i < gradesList[gradeName]?.sections.length - 1) ? ',' : ''}}&nbsp;
         </span>
         </td>
-        <td>
+        <td *ngIf="userAccessHasWrite">
           <i class="fa fa-pencil pointer" (click)="setActiveGrade(gradesList[gradeName])"></i>
           &nbsp;&nbsp;
         </td>
