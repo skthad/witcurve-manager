@@ -24,6 +24,7 @@ export class GlobalConstantsService {
   getStaffDirectoryFullAccessRoles() {
     return [
       'StaffDirectoryFullAccess',
+      'SuperAccess',
     ];
   }
 
@@ -37,6 +38,7 @@ export class GlobalConstantsService {
   getStaffAttendanceFullAccessRoles() {
     return [
       'StaffAttendanceFullAccess',
+      'SuperAccess',
     ];
   }
 
@@ -50,12 +52,14 @@ export class GlobalConstantsService {
   getStaffAllocationRoles() {
     return [
       'StaffAllocationFullAccess',
+      'SuperAccess',
     ];
   }
 
   getStaffPayrollAccessRoles() {
     return [
       'StaffPayrollFullAccess',
+      'SuperAccess',
     ];
   }
 
@@ -63,6 +67,7 @@ export class GlobalConstantsService {
   getCurriculumSetupFullAccessRoles() {
     return [
       'CurriculumFullAccess',
+      'SuperAccess',
     ];
   }
 
