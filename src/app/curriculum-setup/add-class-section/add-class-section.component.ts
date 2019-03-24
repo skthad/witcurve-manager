@@ -5,6 +5,8 @@ import {StandardService} from '../../_service/standard.service';
 import {GlobalService} from '../../_service/global.service';
 import {AuthenticationService} from '../../_service/auth.service';
 import {Subscription} from 'rxjs';
+import { GlobalConstantsService } from '../../_service/global-constants.service';
+import { AuthoritiesService } from '../../_service/authorities.service';
 
 @Component({
     selector: 'app-add-class-section',
@@ -21,17 +23,21 @@ export class AddClassSectionComponent implements OnInit, OnDestroy {
   currentTerm;
   subscriptionList: Subscription[] = [];
   editedSectionCopy;
+  userAccessHasWrite;
 
   constructor(private toastr: ToastrService,
               private confirmPopupService: ConfirmPopupService,
               private standardService: StandardService,
               private globalService: GlobalService,
-              private authenticationService: AuthenticationService) {}
+              private globalConstantsService: GlobalConstantsService,
+              private authenticationService: AuthenticationService,
+              private authoritiesService: AuthoritiesService) {}
 
   ngOnInit() {
     this.subscriptionList.push(this.authenticationService.getUserContextObservable().subscribe((data) => {
       this.userContext = data;
       this.schoolInfoId = this.userContext.currentAcademicSession.schoolInfo.id;
+      this.userAccessHasWrite = this.authoritiesService.hasCurriculumSetupFullAccess();
       this.currentTerm = this.userContext.currentTerm;
       this.getGradeList();
     }));
@@ -145,9 +151,13 @@ export class AddClassSectionComponent implements OnInit, OnDestroy {
   }
 
   checkSectionAlreadyExists(section) {
-    console.log(this.activeGrade);
     for (const sc of this.activeGrade.sections) {
       if (!sc.add && sc.section === section.section) {
+        if (sc.edit && sc.section === this.editedSectionCopy) {
+          return true;
+        } else if (sc.edit) {
+          return false;
+        }
         return true;
       }
     }

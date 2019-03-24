@@ -4,6 +4,7 @@ import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {AuthenticationService} from '../_service/auth.service';
 import { first } from 'rxjs/operators';
 import {ToastrService} from 'ngx-toastr';
+import { AuthoritiesService } from '../_service/authorities.service';
 
 @Component({
     selector: 'app-main',
@@ -27,7 +28,8 @@ export class MainComponent implements OnInit {
                 private formBuilder: FormBuilder,
                 private router: Router,
                 private toastr: ToastrService,
-                private authenticationService: AuthenticationService) {
+                private authenticationService: AuthenticationService,
+                private authoritiesService: AuthoritiesService) {
         this.changeMode();
         window.onresize = (e) => {
             ngZone.run(() => {

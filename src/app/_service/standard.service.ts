@@ -12,7 +12,9 @@ export class StandardService {
   schoolInfoId: any;
   constructor(private http: HttpClient, private authService: AuthenticationService) { 
     this.uc = authService.getUserContext();
-    this.schoolInfoId = this.uc.currentAcademicSession.schoolInfo.id;
+    if (this.uc) {
+      this.schoolInfoId = this.uc.currentAcademicSession.schoolInfo.id;
+    }
   }
 
   updateStandard(standard) {

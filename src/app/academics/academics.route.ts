@@ -5,6 +5,7 @@ import { MarksEntryComponent } from './exam/marks-entry/marks-entry.component';
 import {ExamComponent} from './exam/exam.component';
 import {SyllabusComponent} from './syllabus/syllabus.component';
 import { ResultsComponent } from './results/results.component';
+import { AcademicsGuard } from '../_guards/academics.guard';
 
 
 const CHILD_ROUTES: Routes = [{
@@ -59,6 +60,7 @@ const CHILD_ROUTES: Routes = [{
 export const ACADEMICS_ROUTE: Routes = [{
     path: 'academics',
     component: AcademicsComponent,
+    canActivate: [AcademicsGuard],
     data: {
       authorities: [],
       pageTitle: 'academics.title',

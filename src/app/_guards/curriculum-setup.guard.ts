@@ -4,6 +4,7 @@ import { AuthenticationService } from '../_service/auth.service';
 import { ToastrService } from 'ngx-toastr';
 import { GlobalService } from '../_service/global.service';
 import { GlobalConstantsService } from '../_service/global-constants.service';
+import { AuthoritiesService } from '../_service/authorities.service';
 
 @Injectable()
 export class CurriculumSetupGuard implements CanActivate {
@@ -13,6 +14,7 @@ export class CurriculumSetupGuard implements CanActivate {
     private toastr: ToastrService,
     private globalService: GlobalService,
     private globalConstantsService: GlobalConstantsService,
+    private authoritiesService: AuthoritiesService,
   ) {
   }
 
@@ -21,7 +23,7 @@ export class CurriculumSetupGuard implements CanActivate {
     if (currentUser) {
       // check if route is restricted by role
       if (!currentUser.currentUser ||
-        !this.globalService.haveCommonElements(currentUser.currentUser.authorities, this.globalConstantsService.getCurriculumSetupAdminRoles())) {
+        !this.authoritiesService.isCurriculumSetupManager()) {
         this.toastr.error('No Access for Curriculum Setup', 'Error', {closeButton: true});
         // role not authorised so redirect to home page
         this.router.navigate(['/']);

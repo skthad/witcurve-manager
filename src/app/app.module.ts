@@ -29,6 +29,8 @@ import { HrManagementGuard } from './_guards/hr-management.guard';
 import { CurriculumSetupGuard } from './_guards/curriculum-setup.guard';
 import { StudentInfoGuard } from './_guards/student-info.guard';
 import {AuthoritiesService} from './_service/authorities.service';
+import { InteractionGuard } from './_guards/interaction.guard';
+import { AcademicsGuard } from './_guards/academics.guard';
 
 const LoaderServices = [HTTPListener, HTTPStatus];
 
@@ -65,6 +67,8 @@ const LoaderServices = [HTTPListener, HTTPStatus];
     HrManagementGuard,
     CurriculumSetupGuard,
     StudentInfoGuard,
+    InteractionGuard,
+    AcademicsGuard,
     { provide: HTTP_INTERCEPTORS, useClass: HTTPListener, multi: true },
     { provide: HTTP_INTERCEPTORS, useClass: JwtInterceptor, multi: true },
     { provide: HTTP_INTERCEPTORS, useClass: ErrorInterceptor, multi: true },

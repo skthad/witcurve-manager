@@ -17,7 +17,7 @@
         </span>
         </td>
         <td>
-          <i class="fa fa-pencil pointer" (click)="setActiveGrade(gradesList[gradeName])"></i>
+          <i *ngIf="userAccessHasWrite" class="fa fa-pencil pointer" (click)="setActiveGrade(gradesList[gradeName])"></i>
           &nbsp;&nbsp;
         </td>
       </tr>

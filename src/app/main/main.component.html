@@ -64,8 +64,7 @@
                 </a>
               </div>
             </li>
-            <!--<li *ngIf="uc?.currentUser && uc?.currentUser.authorities.indexOf('ROLE_ADMIN') !== -1">-->
-            <li>
+            <li *ngIf="authoritiesService.isHrManagementManager()">
               <mat-accordion>
                 <mat-expansion-panel [expanded]="true">
                   <mat-expansion-panel-header>
@@ -96,7 +95,7 @@
                 </mat-expansion-panel>
               </mat-accordion>
             </li>
-            <li>
+            <li *ngIf="authoritiesService.isStudentManager()">
               <mat-accordion>
                 <mat-expansion-panel>
                   <mat-expansion-panel-header>
@@ -121,7 +120,7 @@
                 </mat-expansion-panel>
               </mat-accordion>
             </li>
-            <li>
+            <li *ngIf="authoritiesService.isAcademicManager()">
               <mat-accordion>
                 <mat-expansion-panel>
                   <mat-expansion-panel-header>
@@ -143,7 +142,7 @@
                 </mat-expansion-panel>
               </mat-accordion>
             </li>
-            <li>
+            <li *ngIf="authoritiesService.isCurriculumSetupManager()">
               <mat-accordion>
                 <mat-expansion-panel>
                   <mat-expansion-panel-header>
@@ -172,7 +171,7 @@
                 </mat-expansion-panel>
               </mat-accordion>
             </li>
-            <li>
+            <li *ngIf="authoritiesService.isInteractionManager()">
               <mat-accordion>
                 <mat-expansion-panel>
                   <mat-expansion-panel-header>

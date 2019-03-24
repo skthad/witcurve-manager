@@ -2,6 +2,10 @@ $font-size: 14px;
 $line-height: 1.6;
 $lines-to-show: 3;
 
+.all-notices-container {
+  max-width: 1250px;
+  margin: auto;
+}
 .filter-notice-div {
   display: flex;
   align-items: flex-start;
@@ -15,6 +19,7 @@ $lines-to-show: 3;
     flex-basis: 300px;
     margin-right: 20px;
     min-width: 40px;
+    height: 190px;
   }
   .filter-div-body {
     height:calc(100% - 40px);
@@ -22,6 +27,11 @@ $lines-to-show: 3;
   .hide-filter-div {
     visibility: hidden;
     height: 0;
+  }
+  .hide-tags-div {
+    visibility: hidden;
+    height: 0;
+    padding: 0 !important;
   }
   .filter-heading {
     height: 40px;
@@ -81,6 +91,14 @@ $lines-to-show: 3;
   margin-top: 2rem;
   border-radius: 0.5rem;
 
+  .pagination-div {
+    height: 55px;
+    ngb-pagination {
+      //position: absolute;
+      //right: 14px;
+    }
+  }
+
   table {
     width: 100%;
     .min-notice-table-th {
@@ -93,11 +111,11 @@ $lines-to-show: 3;
 }
 .notice-div {
   //max-width: 800px;
-  padding: 1.5rem 2rem 0.5rem 1.5rem;
+  padding: 1.5rem 2rem 0.5rem 0;
   margin-bottom: 2.5rem;
   background-color: #ffffff;
   border-radius: 0.5rem;
-  border: 1px solid #171923;
+  //border: 1px solid #171923;
 
   .notice-desc {
     display: block;
@@ -128,29 +146,28 @@ $lines-to-show: 3;
     background: white;
   }
 
+  .mat-card-title {
+    font-size: 16px;
+    font-weight: bold;
+  }
+
   .notice-footer {
-    padding: 1.5rem 0 1rem;
+    padding: 1.5rem 1.8rem 1rem;
+    font-size: 12px;
+    border-top: 1px solid #d1caca;
+    co1or: #171923;
+
+    .footer-pipe {
+      padding: 0 1.5rem;
+    }
   }
 
-  .notice-footer-date-div, .notice-footer-teacher-div {
-    width: 220px;
-    border-radius: 0.2rem;
-    background-color: #f0f0f0;
-    padding: 0.5rem 1rem;
-    margin-right: 2.5rem;
-    height: 35px;
+  .mat-card-content {
+    margin: 0 16px;
   }
 
-  .notice-footer-teacher-div {
-    width: 290px;
-  }
-
-  .notice-footer-relatedTo-div {
-    width: 140px;
-    border-radius: 0.2rem;
-    background-color: #f0f0f0;
-    float: right;
-    padding: 0.5rem 1rem;
+  .mat-card-actions {
+    margin-left: 0;
   }
 }
 
@@ -203,4 +220,28 @@ $lines-to-show: 3;
     font-size: 10px;
     opacity: 0.8;
   }
+}
+.selected-filters-container {
+  padding: 1rem;
+  margin-bottom: 2.5rem;
+  background-color: #ffffff;
+  border-radius: 0.5rem;
+  margin-top: 20px;
+
+  .single-filter-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: bold;
+    border: 1px solid #999999;
+    margin-right: 10px;
+    margin-bottom: 5px;
+    border-radius: 5px;
+    padding: 5px 10px;
+
+    span {
+      padding-left: 5px;
+      cursor: pointer;
+    }
+  }
+
 }

@@ -2,9 +2,9 @@ import {Routes} from '@angular/router';
 import {SchoolAppComponent} from './school-app/school-app.component';
 import {NoticeComponent} from './notice/notice.component';
 import {DiaryComponent} from './diary/diary.component';
-import {RoleAuthGuard} from '../_guards/role-auth.guard';
 import {SmsComponent} from './sms/sms.component';
 import {EmailComponent} from './email/email.component';
+import { InteractionGuard } from '../_guards/interaction.guard';
 
 const CHILD_ROUTES: Routes = [
   {
@@ -57,7 +57,7 @@ const CHILD_ROUTES: Routes = [
 export const INTERACTION_ROUTES: Routes = [
   {
     path: 'interaction',
-    canActivate: [RoleAuthGuard],
+    canActivate: [InteractionGuard],
     data: {
       authorities: [],
       pageTitle: 'interaction.title',

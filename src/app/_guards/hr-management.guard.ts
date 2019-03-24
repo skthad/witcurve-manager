@@ -4,6 +4,7 @@ import {AuthenticationService} from '../_service/auth.service';
 import {ToastrService} from 'ngx-toastr';
 import { GlobalService } from '../_service/global.service';
 import { GlobalConstantsService } from '../_service/global-constants.service';
+import { AuthoritiesService } from '../_service/authorities.service';
 
 @Injectable()
 export class HrManagementGuard implements CanActivate {
@@ -13,6 +14,7 @@ export class HrManagementGuard implements CanActivate {
     private toastr: ToastrService,
     private globalService: GlobalService,
     private globalConstantsService: GlobalConstantsService,
+    private authoritiesService: AuthoritiesService,
   ) {}
 
   canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot) {
@@ -20,7 +22,7 @@ export class HrManagementGuard implements CanActivate {
     if (currentUser) {
       // check if route is restricted by role
       if (!currentUser.currentUser ||
-        !this.globalService.haveCommonElements(currentUser.currentUser.authorities, this.globalConstantsService.getHRManagementAdminRoles())) {
+        !this.authoritiesService.isHrManagementManager()) {
         this.toastr.error('No Access for HR Management', 'Error', { closeButton: true });
 
         // role not authorised so redirect to home page
