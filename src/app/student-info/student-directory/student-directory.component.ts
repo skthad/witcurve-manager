@@ -10,6 +10,7 @@ import {ExcelService} from '../../_service/excel.service';
 import {SelectionModel} from '@angular/cdk/collections';
 import {animate, style, transition, trigger} from '@angular/animations';
 import {MessageService} from '../../_service/message.service';
+import {AuthoritiesService} from '../../_service/authorities.service';
 
 @Component({
   selector: 'app-student-directory',
@@ -45,7 +46,7 @@ export class StudentDirectoryComponent implements OnInit {
   grade;
   standardId;
   schoolInfoId;
-  isAdmin;
+  isStudentManager;
 
   @ViewChild(MatPaginator) paginatorU: MatPaginator;
   @ViewChild(MatSort) sortU: MatSort;
@@ -57,7 +58,7 @@ export class StudentDirectoryComponent implements OnInit {
 
   constructor(private studentService: StudentService, private router: Router, private authService: AuthenticationService,
               public dialog: MatDialog, private excelService: ExcelService, private toastr: ToastrService,
-              private messService: MessageService) {
+              private messService: MessageService, private authoritesService: AuthoritiesService) {
     this.uc = this.authService.getUserContext();
   }
 
@@ -65,10 +66,9 @@ export class StudentDirectoryComponent implements OnInit {
     if (!this.uc) {
       this.router.navigate(['/']);
     } else {
-      this.uc = this.authService.getUserContext();
+      this.isStudentManager = this.authoritesService.isStudentManager();
       this.schoolInfoId = this.uc.currentAcademicSession.schoolInfo.id;
       this.roles = this.uc.currentUser.authorities;
-      this.isAdmin = this.roles.indexOf('ROLE_ADMIN') !== -1;
       this.getStudentStandardList();
     }
   }
@@ -130,7 +130,7 @@ export class StudentDirectoryComponent implements OnInit {
   getStudentStandardList() {
     this.roles = this.uc.currentUser.authorities;
 
-    if (this.roles.indexOf('ROLE_ADMIN') !== -1) {
+    if (this.isStudentManager) {
       this.studentList = [];
       this.studentService.getStudentStandardListBySchoolInfoId()
         .subscribe((studList) => {
@@ -187,10 +187,6 @@ export class StudentDirectoryComponent implements OnInit {
         });
       }
       this.datasrc = new MatTableDataSource(this.unassignedStudentsList);
-      /*!this.datasrc.paginator ? this.datasrc.paginator = this.paginatorU : null;
-      !this.datasrc.sort ? this.datasrc.sort = this.sortU : null;*/
-      /*this.datasrc.paginator = this.paginatorU;
-      this.datasrc.sort = this.sortU;*/
     });
   }
 

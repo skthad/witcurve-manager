@@ -125,7 +125,7 @@
       </div>
     </mat-tab>
 
-    <mat-tab class="margin-top-10" [disabled]="roles.indexOf('ROLE_ADMIN') === -1">
+    <mat-tab class="margin-top-10" [disabled]="!isStudentManager">
       <ng-template mat-tab-label>
         &nbsp;Unassigned Students
       </ng-template>
