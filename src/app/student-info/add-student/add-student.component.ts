@@ -63,6 +63,7 @@ export class AddStudentComponent implements OnInit {
       'middleName': [this.studentInfo ? this.studentInfo.middleName : ''],
       'lastName': [this.studentInfo ? this.studentInfo.lastName : '', Validators.required],
       'admissionId': [this.studentInfo ? this.studentInfo.admissionId : '', Validators.required],
+      'admissionDate': [this.studentInfo ? new Date(this.studentInfo.admissionDate) : '', Validators.required],
       'bloodGroup': [this.studentInfo ? this.studentInfo.bloodGroup : null],
       'address1': [this.studentInfo ? this.studentInfo.address1 : '', Validators.required],
       'address2': [this.studentInfo ? this.studentInfo.address2 : ''],
@@ -106,6 +107,7 @@ export class AddStudentComponent implements OnInit {
     this.studentInfo = this.studentInfo || {};
     this.studentInfo = Object.assign(this.studentInfo, this.studentFormGroup.value);
     this.studentInfo['dateOfBirth'] = moment(this.studentInfo['dateOfBirth']).format('YYYY-MM-DD');
+    this.studentInfo['admissionDate'] = moment(this.studentInfo['admissionDate']).format('YYYY-MM-DD');
 
     if (this.studentDBId && this.studentFormGroup.valid) {
       this.studentService.updateStudent(this.studentInfo).subscribe(data => {

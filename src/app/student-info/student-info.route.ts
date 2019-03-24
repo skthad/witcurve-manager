@@ -39,6 +39,7 @@ const CHILD_ROUTES: Routes = [
   }, {
     path: 'add_student',
     component: AddStudentComponent,
+    canActivate: [StudentInfoGuard],
     data: {
       autorities: [],
       pageTitle: 'Add Student',
@@ -47,6 +48,7 @@ const CHILD_ROUTES: Routes = [
   }, {
     path: 'edit_student/:id',
     component: AddStudentComponent,
+    canActivate: [StudentInfoGuard],
     data: {
       autorities: [],
       pageTitle: 'Edit Student',
@@ -55,6 +57,7 @@ const CHILD_ROUTES: Routes = [
   }, {
     path: 'leave_management',
     component: LeaveManagementComponent,
+    canActivate: [StudentInfoGuard],
     data: {
       autorities: [],
       pageTitle: 'Leave Management',
