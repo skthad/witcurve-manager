@@ -38,4 +38,10 @@ export class GlobalConstantsService {
       'HR_MANAGER',
     ];
   }
+
+  getCurriculumSetupWritePermissions() {
+    return [
+      'CURRICULUM_FULL_ACCESS'
+    ]
+  }
 }
