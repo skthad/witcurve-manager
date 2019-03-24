@@ -12,7 +12,9 @@ export class AuthoritiesService {
               private authenticationService: AuthenticationService,
               private globalService: GlobalService) {
     this.uc = authenticationService.getUserContext();
-    this.currentUser = this.uc.currentUser;
+    if (this.uc) {
+      this.currentUser = this.uc.currentUser;
+    }
   }
 
   isHrManagementManager() {
@@ -43,13 +45,14 @@ export class AuthoritiesService {
   }
 
   isCurriculumSetupManager() {
-    return this.globalService.haveCommonElements(this.currentUser.authorities, this.globalConstantsService
-      .getCurriculumSetupAdminRoles());
+    return this.globalService.haveCommonElements(this.currentUser.permissions, this.globalConstantsService
+      .getCurriculumSetupFullAccessRoles() || this.globalService.haveCommonElements(this.currentUser.authorities, this.globalConstantsService
+      .getCurriculumSetupReadOnlyAccessRoles()));
   }
 
-  hasCurriculumSetupWriteAccess() {
+  hasCurriculumSetupFullAccess() {
     return this.globalService.haveCommonElements(this.currentUser.permissions,
-      this.globalConstantsService.getCurriculumSetupWritePermissions());
+      this.globalConstantsService.getCurriculumSetupFullAccessRoles());
   }
 
   isInteractionManager() {

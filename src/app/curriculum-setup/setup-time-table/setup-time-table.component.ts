@@ -54,7 +54,7 @@ export class SetupTimeTableComponent implements OnInit, OnDestroy {
   ngOnInit() {
     this.subscriptionList.push(this.authenticationService.getUserContextObservable().subscribe((data) => {
       this.schoolInfoId = data.currentAcademicSession.schoolInfo.id;
-      this.userAccessHasWrite = this.authoritiesService.hasCurriculumSetupWriteAccess();
+      this.userAccessHasWrite = this.authoritiesService.hasCurriculumSetupFullAccess();
       this.updateSlotAssignedGradesAndStandards();
     }));
   }

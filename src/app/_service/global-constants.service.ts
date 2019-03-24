@@ -20,16 +20,17 @@ export class GlobalConstantsService {
     ];
   }
 
-  getCurriculumSetupAdminRoles() {
+  getCurriculumSetupFullAccessRoles() {
     return [
-      'CURRICULUM_MANAGER',
+      'CurriculumFullAccess',
     ];
   }
 
-  getCurriculumSetupWritePermissions() {
+  getCurriculumSetupReadOnlyAccessRoles() {
     return [
-      'CURRICULUM_FULL_ACCESS'
-    ]
+      'CurriculumReadOnlyAccess',
+      'InstituteFullAccess',
+    ];
   }
 
   getInteractionAdminRoles() {

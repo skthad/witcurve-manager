@@ -37,7 +37,7 @@ export class AddClassSectionComponent implements OnInit, OnDestroy {
     this.subscriptionList.push(this.authenticationService.getUserContextObservable().subscribe((data) => {
       this.userContext = data;
       this.schoolInfoId = this.userContext.currentAcademicSession.schoolInfo.id;
-      this.userAccessHasWrite = this.authoritiesService.hasCurriculumSetupWriteAccess();
+      this.userAccessHasWrite = this.authoritiesService.hasCurriculumSetupFullAccess();
       this.currentTerm = this.userContext.currentTerm;
       this.getGradeList();
     }));

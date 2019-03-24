@@ -10,6 +10,7 @@ import {AuthenticationService} from '../../_service/auth.service';
 import {MatPaginator, MatSort, MatTableDataSource} from '@angular/material';
 import { GlobalService } from '../../_service/global.service';
 import { GlobalConstantsService } from '../../_service/global-constants.service';
+import { AuthoritiesService } from '../../_service/authorities.service';
 
 @Component({
     selector: 'app-add-subject-course',
@@ -41,14 +42,14 @@ export class SubjectCourseComponent implements OnInit, OnDestroy {
                 private toastr: ToastrService,
                 private globalService: GlobalService,
                 private globalConstantsService: GlobalConstantsService,
-                private fb: FormBuilder) {}
+                private fb: FormBuilder,
+                private authoritiesService: AuthoritiesService) {}
 
     ngOnInit() {
       this.subscriptionList.push(this.authenticationService.getUserContextObservable().subscribe((data) => {
         this.userContext = data;
         this.schoolInfoId = this.userContext.currentAcademicSession.schoolInfo.id;
-        this.userAccessHasWrite = this.globalService.haveCommonElements(this.userContext.currentUser.permissions,
-          this.globalConstantsService.getCurriculumSetupWritePermissions());
+        this.userAccessHasWrite = this.authoritiesService.hasCurriculumSetupFullAccess();
       }));
       this.subscriptionList.push(
         this.confirmPopupService.confirmDelete.subscribe((data) => {
