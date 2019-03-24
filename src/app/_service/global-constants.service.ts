@@ -20,9 +20,54 @@ export class GlobalConstantsService {
     ];
   }
 
+  /***HR Management roles***/
+  getStaffDirectoryFullAccessRoles() {
+    return [
+      'StaffDirectoryFullAccess',
+      'SuperAccess',
+    ];
+  }
+
+  getStaffDirectoryReadOnlyAccess() {
+    return [
+      'StaffDirectoryReadOnlyAccess',
+      'InstituteFullAccess',
+    ];
+  }
+
+  getStaffAttendanceFullAccessRoles() {
+    return [
+      'StaffAttendanceFullAccess',
+      'SuperAccess',
+    ];
+  }
+
+  getStaffAttendanceReadOnlyAccess() {
+    return [
+      'StaffAttendanceReadOnlyAccess',
+      'InstituteFullAccess',
+    ];
+  }
+
+  getStaffAllocationRoles() {
+    return [
+      'StaffAllocationFullAccess',
+      'SuperAccess',
+    ];
+  }
+
+  getStaffPayrollAccessRoles() {
+    return [
+      'StaffPayrollFullAccess',
+      'SuperAccess',
+    ];
+  }
+
+  /***Curriculum setup roles***/
   getCurriculumSetupFullAccessRoles() {
     return [
       'CurriculumFullAccess',
+      'SuperAccess',
     ];
   }
 
@@ -33,10 +78,18 @@ export class GlobalConstantsService {
     ];
   }
 
-  getInteractionAdminRoles() {
+  /***Interaction Module***/
+  getStaffNotificationRoles() {
     return [
-      'STUDENT_MANAGER',
+      'StaffNotificationFullAccess',
       'HR_MANAGER',
-    ];
+    ]
+  }
+
+  getStudentNotificationRoles() {
+    return [
+      'StudentNotificationFullAccess',
+      'HR_MANAGER',
+    ]
   }
 }

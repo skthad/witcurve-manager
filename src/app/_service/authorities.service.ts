@@ -18,12 +18,14 @@ export class AuthoritiesService {
   }
 
   isHrManagementManager() {
-    if (this.globalService.haveCommonElements(this.currentUser.authorities, this.globalConstantsService
-      .getHRManagementAdminRoles())) {
-      return true;
-    }
-
-    return false;
+    return (
+      this.globalService.haveCommonElements(this.currentUser.permissions, this.globalConstantsService.getStaffDirectoryFullAccessRoles()) ||
+      this.globalService.haveCommonElements(this.currentUser.permissions, this.globalConstantsService.getStaffDirectoryReadOnlyAccess()) ||
+      this.globalService.haveCommonElements(this.currentUser.permissions, this.globalConstantsService.getStaffAttendanceFullAccessRoles()) ||
+      this.globalService.haveCommonElements(this.currentUser.permissions, this.globalConstantsService.getStaffAttendanceReadOnlyAccess()) ||
+      this.globalService.haveCommonElements(this.currentUser.permissions, this.globalConstantsService.getStaffAllocationRoles()) ||
+      this.globalService.haveCommonElements(this.currentUser.permissions, this.globalConstantsService.getStaffPayrollAccessRoles())
+    );
   }
 
   isStudentManager() {
@@ -45,9 +47,10 @@ export class AuthoritiesService {
   }
 
   isCurriculumSetupManager() {
-    return this.globalService.haveCommonElements(this.currentUser.permissions, this.globalConstantsService
-      .getCurriculumSetupFullAccessRoles() || this.globalService.haveCommonElements(this.currentUser.authorities, this.globalConstantsService
-      .getCurriculumSetupReadOnlyAccessRoles()));
+    return (
+      this.globalService.haveCommonElements(this.currentUser.permissions, this.globalConstantsService.getCurriculumSetupFullAccessRoles() ||
+      this.globalService.haveCommonElements(this.currentUser.permissions, this.globalConstantsService.getCurriculumSetupReadOnlyAccessRoles()))
+    );
   }
 
   hasCurriculumSetupFullAccess() {
@@ -56,11 +59,9 @@ export class AuthoritiesService {
   }
 
   isInteractionManager() {
-    if (this.globalService.haveCommonElements(this.currentUser.authorities, this.globalConstantsService
-      .getInteractionAdminRoles())) {
-      return true;
-    }
-
-    return false;
+    return (
+        this.globalService.haveCommonElements(this.currentUser.permissions, this.globalConstantsService.getStaffNotificationRoles() ||
+        this.globalService.haveCommonElements(this.currentUser.permissions, this.globalConstantsService.getStudentNotificationRoles()))
+    );
   }
 }
