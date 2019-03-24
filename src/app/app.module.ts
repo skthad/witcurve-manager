@@ -28,6 +28,7 @@ import { GlobalConstantsService } from './_service/global-constants.service';
 import { HrManagementGuard } from './_guards/hr-management.guard';
 import { CurriculumSetupGuard } from './_guards/curriculum-setup.guard';
 import { StudentInfoGuard } from './_guards/student-info.guard';
+import {AuthoritiesService} from './_service/authorities.service';
 
 const LoaderServices = [HTTPListener, HTTPStatus];
 
@@ -53,6 +54,7 @@ const LoaderServices = [HTTPListener, HTTPStatus];
   ],
   providers: [
     AuthenticationService,
+    AuthoritiesService,
     GlobalService,
     GlobalConstantsService,
     ExcelService,

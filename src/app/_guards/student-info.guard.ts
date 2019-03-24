@@ -21,7 +21,8 @@ export class StudentInfoGuard implements CanActivate {
     if (currentUser) {
       // check if route is restricted by role
       if (!currentUser.currentUser ||
-        !this.globalService.haveCommonElements(currentUser.currentUser.authorities, this.globalConstantsService.getStudentInfoAdminRoles())) {
+        !this.globalService.haveCommonElements(currentUser.currentUser.authorities, this.globalConstantsService
+          .getStudentInfoAdminRoles())) {
         this.toastr.error('No Access for Student Information', 'Error', {closeButton: true});
         // role not authorised so redirect to home page
         this.router.navigate(['/']);
