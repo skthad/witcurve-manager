@@ -57,7 +57,7 @@ export class AddStaffComponent implements OnInit {
       'firstName': [this.staffInfo ? this.staffInfo.firstName : '', Validators.required],
       'middleName': [this.staffInfo ? this.staffInfo.middleName : ''],
       'lastName': [this.staffInfo ? this.staffInfo.lastName : '', Validators.required],
-      'staffId': [this.staffInfo ? this.staffInfo.staffId : '', Validators.required],
+      'employeeId': [this.staffInfo ? this.staffInfo.employeeId : '', Validators.required],
       'bloodGroup': [this.staffInfo ? this.staffInfo.bloodGroup : null],
       'type': [this.staffInfo ? this.staffInfo.type : '', Validators.required],
       'address1': [this.staffInfo ? this.staffInfo.address1 : '', Validators.required],
