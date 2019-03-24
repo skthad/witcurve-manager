@@ -78,10 +78,18 @@ export class GlobalConstantsService {
     ];
   }
 
-  getInteractionAdminRoles() {
+  /***Interaction Module***/
+  getStaffNotificationRoles() {
     return [
-      'STUDENT_MANAGER',
+      'StaffNotificationFullAccess',
       'HR_MANAGER',
-    ];
+    ]
+  }
+
+  getStudentNotificationRoles() {
+    return [
+      'StudentNotificationFullAccess',
+      'HR_MANAGER',
+    ]
   }
 }

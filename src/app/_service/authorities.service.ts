@@ -59,11 +59,9 @@ export class AuthoritiesService {
   }
 
   isInteractionManager() {
-    if (this.globalService.haveCommonElements(this.currentUser.authorities, this.globalConstantsService
-      .getInteractionAdminRoles())) {
-      return true;
-    }
-
-    return false;
+    return (
+        this.globalService.haveCommonElements(this.currentUser.permissions, this.globalConstantsService.getStaffNotificationRoles() ||
+        this.globalService.haveCommonElements(this.currentUser.permissions, this.globalConstantsService.getStudentNotificationRoles()))
+    );
   }
 }
