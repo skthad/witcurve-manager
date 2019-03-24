@@ -2,8 +2,7 @@ import { Injectable } from '@angular/core';
 import { Router, CanActivate, ActivatedRouteSnapshot, RouterStateSnapshot } from '@angular/router';
 import { AuthenticationService } from '../_service/auth.service';
 import { ToastrService } from 'ngx-toastr';
-import { GlobalService } from '../_service/global.service';
-import { GlobalConstantsService } from '../_service/global-constants.service';
+import { AuthoritiesService } from '../_service/authorities.service';
 
 @Injectable()
 export class StudentInfoGuard implements CanActivate {
@@ -11,8 +10,7 @@ export class StudentInfoGuard implements CanActivate {
     private router: Router,
     private authenticationService: AuthenticationService,
     private toastr: ToastrService,
-    private globalService: GlobalService,
-    private globalConstantsService: GlobalConstantsService,
+    private authoritiesService: AuthoritiesService,
   ) {
   }
 
@@ -21,14 +19,12 @@ export class StudentInfoGuard implements CanActivate {
     if (currentUser) {
       // check if route is restricted by role
       if (!currentUser.currentUser ||
-        !this.globalService.haveCommonElements(currentUser.currentUser.authorities, this.globalConstantsService
-          .getStudentInfoAdminRoles())) {
-        this.toastr.error('No Access for Student Information', 'Error', {closeButton: true});
+        !this.authoritiesService.isStudentManager()) {
+        this.toastr.error('No Access for Student Directory', 'Error', {closeButton: true});
         // role not authorised so redirect to home page
         this.router.navigate(['/']);
         return false;
       }
-
       // authorised so return true
       return true;
     }

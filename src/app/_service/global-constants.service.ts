@@ -92,4 +92,47 @@ export class GlobalConstantsService {
       'HR_MANAGER',
     ]
   }
+
+  getStudentDirectoryFullAccess() {
+    return [
+      'StudentNotificationFullAccess',
+      'SuperAccess',
+    ]
+  }
+
+  getStudentDirectoryReadOnlyAccess() {
+    return [
+      'StudentDirectoryReadOnlyAccess',
+      'InstituteFullAccess',
+    ]
+  }
+
+  getStudentNotificationFullAccess() {
+    return [
+      'StudentNotificationFullAccess',
+      'SuperAccess',
+    ]
+  }
+
+  getStudentAttendanceFullAccess() {
+    return [
+      'StudentAttendanceFullAccess',
+      'SuperAccess',
+    ]
+  }
+
+  getStudentAttendanceReadOnlyAccess() {
+    return [
+      'StudentAttendanceReadOnlyAccess',
+      'InstituteFullAccess',
+    ]
+  }
+
+  getStudentAllocationFullAccess() {
+    return [
+      'StudentAllocationFullAccess',
+      'SuperAccess',
+    ]
+  }
+
 }

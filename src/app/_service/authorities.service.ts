@@ -1,16 +1,16 @@
 import { Injectable } from '@angular/core';
-import {GlobalConstantsService} from './global-constants.service';
-import {AuthenticationService} from './auth.service';
-import {GlobalService} from './global.service';
+import { GlobalConstantsService } from './global-constants.service';
+import { AuthenticationService } from './auth.service';
+import { GlobalService } from './global.service';
 
 @Injectable()
 export class AuthoritiesService {
   uc;
   currentUser;
-  
+
   constructor(private globalConstantsService: GlobalConstantsService,
-              private authenticationService: AuthenticationService,
-              private globalService: GlobalService) {
+    private authenticationService: AuthenticationService,
+    private globalService: GlobalService) {
     this.uc = authenticationService.getUserContext();
     if (this.uc) {
       this.currentUser = this.uc.currentUser;
@@ -29,14 +29,19 @@ export class AuthoritiesService {
   }
 
   isStudentManager() {
-    if (this.globalService.haveCommonElements(this.currentUser.authorities, this.globalConstantsService
-      .getStudentInfoAdminRoles())) {
-      return true;
-    }
-
-    return false;
+    const currentUserPermissions = this.currentUser.permissions;
+    return (
+      this.globalService.haveCommonElements(currentUserPermissions, this.globalConstantsService.getStudentDirectoryReadOnlyAccess()) ||
+      this.globalService.haveCommonElements(currentUserPermissions, this.globalConstantsService.getStudentDirectoryFullAccess())
+    )
   }
 
+  isStudentDirectoryFullAccess() {
+    const currentUserPermissions = this.currentUser.permissions;
+    return (
+      this.globalService.haveCommonElements(currentUserPermissions, this.globalConstantsService.getStudentDirectoryFullAccess())
+    )
+  }
   isAcademicManager() {
     if (this.globalService.haveCommonElements(this.currentUser.authorities, this.globalConstantsService
       .getAcademicsAdminRoles())) {
@@ -49,7 +54,7 @@ export class AuthoritiesService {
   isCurriculumSetupManager() {
     return (
       this.globalService.haveCommonElements(this.currentUser.permissions, this.globalConstantsService.getCurriculumSetupFullAccessRoles() ||
-      this.globalService.haveCommonElements(this.currentUser.permissions, this.globalConstantsService.getCurriculumSetupReadOnlyAccessRoles()))
+        this.globalService.haveCommonElements(this.currentUser.permissions, this.globalConstantsService.getCurriculumSetupReadOnlyAccessRoles()))
     );
   }
 
