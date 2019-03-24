@@ -20,6 +20,46 @@ export class GlobalConstantsService {
     ];
   }
 
+  /***HR Management roles***/
+  getStaffDirectoryFullAccessRoles() {
+    return [
+      'StaffDirectoryFullAccess',
+    ];
+  }
+
+  getStaffDirectoryReadOnlyAccess() {
+    return [
+      'StaffDirectoryReadOnlyAccess',
+      'InstituteFullAccess',
+    ];
+  }
+
+  getStaffAttendanceFullAccessRoles() {
+    return [
+      'StaffAttendanceFullAccess',
+    ];
+  }
+
+  getStaffAttendanceReadOnlyAccess() {
+    return [
+      'StaffAttendanceReadOnlyAccess',
+      'InstituteFullAccess',
+    ];
+  }
+
+  getStaffAllocationRoles() {
+    return [
+      'StaffAllocationFullAccess',
+    ];
+  }
+
+  getStaffPayrollAccessRoles() {
+    return [
+      'StaffPayrollFullAccess',
+    ];
+  }
+
+  /***Curriculum setup roles***/
   getCurriculumSetupFullAccessRoles() {
     return [
       'CurriculumFullAccess',
