@@ -43,8 +43,8 @@
 
           <!-- Staff Id Column -->
           <ng-container matColumnDef="staffId">
-            <th mat-header-cell *matHeaderCellDef mat-sort-header> Staff Id </th>
-            <td class="link" mat-cell *matCellDef="let row" (click)="redirectToProfile(row)"> {{row.staffId}} </td>
+            <th mat-header-cell *matHeaderCellDef mat-sort-header="employeeId"> Employee Id </th>
+            <td class="link" mat-cell *matCellDef="let row" (click)="redirectToProfile(row)"> {{row.employeeId}} </td>
           </ng-container>
 
           <!-- Mobile Column -->
