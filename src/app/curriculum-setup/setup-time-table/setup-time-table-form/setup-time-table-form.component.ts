@@ -13,6 +13,7 @@ import {Subscription} from 'rxjs';
 export class SetupTimeTableFormComponent implements OnInit, OnChanges, OnDestroy {
   @Input() standardId;
   @Input() gsdAlreadyExist = false;
+  @Input() userAccessHasWrite = false;
   @Input() data = [];
 
   breaks = [];

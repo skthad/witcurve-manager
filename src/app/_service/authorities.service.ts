@@ -15,9 +15,46 @@ export class AuthoritiesService {
     this.currentUser = this.uc.currentUser;
   }
 
+  isHrManagementManager() {
+    if (this.globalService.haveCommonElements(this.currentUser.authorities, this.globalConstantsService
+      .getHRManagementAdminRoles())) {
+      return true;
+    }
+
+    return false;
+  }
+
   isStudentManager() {
     if (this.globalService.haveCommonElements(this.currentUser.authorities, this.globalConstantsService
       .getStudentInfoAdminRoles())) {
+      return true;
+    }
+
+    return false;
+  }
+
+  isAcademicManager() {
+    if (this.globalService.haveCommonElements(this.currentUser.authorities, this.globalConstantsService
+      .getAcademicsAdminRoles())) {
+      return true;
+    }
+
+    return false;
+  }
+
+  isCurriculumSetupManager() {
+    return this.globalService.haveCommonElements(this.currentUser.authorities, this.globalConstantsService
+      .getCurriculumSetupAdminRoles());
+  }
+
+  hasCurriculumSetupWriteAccess() {
+    return this.globalService.haveCommonElements(this.currentUser.permissions,
+      this.globalConstantsService.getCurriculumSetupWritePermissions());
+  }
+
+  isInteractionManager() {
+    if (this.globalService.haveCommonElements(this.currentUser.authorities, this.globalConstantsService
+      .getInteractionAdminRoles())) {
       return true;
     }
 

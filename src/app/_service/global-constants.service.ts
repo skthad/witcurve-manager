@@ -5,28 +5,24 @@ export class GlobalConstantsService {
   getStudentInfoAdminRoles() {
     return [
       'STUDENT_MANAGER',
-      'ROLE_ADMIN',
-    ];
-  }
-
-  getCurriculumSetupAdminRoles() {
-    return [
-      'CURRICULUM_MANAGER',
-      'ROLE_ADMIN',
     ];
   }
 
   getAcademicsAdminRoles() {
     return [
       'ACADEMICS_MANAGER',
-      'ROLE_ADMIN',
     ];
   }
 
   getHRManagementAdminRoles() {
     return [
       'HR_MANAGER',
-      'ROLE_ADMIN',
+    ];
+  }
+
+  getCurriculumSetupAdminRoles() {
+    return [
+      'CURRICULUM_MANAGER',
     ];
   }
 
@@ -34,5 +30,12 @@ export class GlobalConstantsService {
     return [
       'CURRICULUM_FULL_ACCESS'
     ]
+  }
+
+  getInteractionAdminRoles() {
+    return [
+      'STUDENT_MANAGER',
+      'HR_MANAGER',
+    ];
   }
 }

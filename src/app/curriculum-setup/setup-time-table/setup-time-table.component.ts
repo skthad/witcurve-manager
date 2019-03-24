@@ -7,6 +7,7 @@ import {NgbModal} from '@ng-bootstrap/ng-bootstrap';
 import {MAT_DIALOG_DATA, MatDialog, MatDialogRef} from '@angular/material/dialog';
 import {forkJoin, Observable, Subscription} from 'rxjs';
 import {AuthenticationService} from '../../_service/auth.service';
+import { AuthoritiesService } from '../../_service/authorities.service';
 
 @Component({
   selector: 'app-setup-timetable',
@@ -39,6 +40,7 @@ export class SetupTimeTableComponent implements OnInit, OnDestroy {
 
   slotUnAssignedStandards = [];
   slotUnAssignedGrades = [];
+  userAccessHasWrite;
 
   subscriptionList: Subscription[] = [];
   constructor(private toastr: ToastrService,
@@ -46,11 +48,13 @@ export class SetupTimeTableComponent implements OnInit, OnDestroy {
               private globalService: GlobalService,
               public modalService: NgbModal,
               public dialog: MatDialog,
-              private authenticationService: AuthenticationService) {}
+              private authenticationService: AuthenticationService,
+              private authoritiesService: AuthoritiesService) {}
 
   ngOnInit() {
     this.subscriptionList.push(this.authenticationService.getUserContextObservable().subscribe((data) => {
       this.schoolInfoId = data.currentAcademicSession.schoolInfo.id;
+      this.userAccessHasWrite = this.authoritiesService.hasCurriculumSetupWriteAccess();
       this.updateSlotAssignedGradesAndStandards();
     }));
   }

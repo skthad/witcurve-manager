@@ -94,12 +94,12 @@ export class GlobalService {
   }
 
   returnCommonElementsFromArrays(array1, array2) {
-    return array2.filter(function(obj) { return array1.indexOf(obj) == -1; });
+    return array2.filter((obj) => { return array1.includes(obj); });
   }
 
   haveCommonElements(array1, array2) {
     if (array1 && array2) {
-      const array3 = array2.filter(function(obj) { return array1.indexOf(obj) == -1; });
+      const array3 = array2.filter((obj) => { return array1.includes(obj); });
       return array3 && array3.length > 0;
     }
     return false;

@@ -19,7 +19,7 @@
     </p>
   </div>
   <div class="setup-tt-form" *ngIf="grade && standardId">
-    <div *ngIf="!gsdAlreadyExist">
+    <div *ngIf="!gsdAlreadyExist && userAccessHasWrite">
       <div class="margin-bottom-20">
         <mat-radio-group [(ngModel)]="neworCloneTimeTable">
           <mat-radio-button value="clone" style="margin-right: 20px;">Clone Time Table</mat-radio-button>
@@ -67,11 +67,15 @@
         </app-setup-time-table-form>
       </div>
     </div>
+    <div *ngIf="!gsdAlreadyExist && !userAccessHasWrite">
+      Timetable is not set for this standard
+    </div>
     <div *ngIf="gsdAlreadyExist">
       <app-setup-time-table-form
         [gsdAlreadyExist]="true"
         [standardId]="standardId"
         [data]="gsdData"
+        [userAccessHasWrite]="userAccessHasWrite"
         (deactivatePreviewEmitter)="deactivatePreview()"
       >
       </app-setup-time-table-form>
