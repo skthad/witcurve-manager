@@ -15,7 +15,7 @@ export class AuthoritiesService {
     this.uc = authenticationService.getUserContext();
     if (this.uc) {
       this.currentUser = this.uc.currentUser;
-      this.currentUserPermissions = this.currentUserPermissions;
+      this.currentUserPermissions = this.currentUser.permissions;
     }
   }
 
