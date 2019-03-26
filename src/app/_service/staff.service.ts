@@ -15,7 +15,7 @@ export class StaffService {
 
   getStaffListBySchoolInfoId() {
     const schoolInfoId = this.uc.currentAcademicSession.schoolInfo.id;
-    return this.http.get<any>(`${environment.apiUrl}/api/staff/schools/${schoolInfoId}`);
+    return this.http.get<any>(`${environment.apiUrl}/api/staff/school-info/${schoolInfoId}`);
   }
 
   getStaffListBySchoolInfoAndGrade(schoolInfoId, grade) {

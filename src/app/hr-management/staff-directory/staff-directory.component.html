@@ -54,9 +54,9 @@
           </ng-container>
 
           <!-- Course Column -->
-          <ng-container matColumnDef="board">
-            <th mat-header-cell *matHeaderCellDef mat-sort-header="schoolInfo.board"> Board </th>
-            <td mat-cell class="cursor-pointer" *matCellDef="let row"> {{row.schoolInfo.board}} </td>
+          <ng-container matColumnDef="subjects">
+            <th mat-header-cell *matHeaderCellDef> Subjects </th>
+            <td mat-cell class="cursor-pointer" *matCellDef="let row"> {{row.subjects?.join(', ')}} </td>
           </ng-container>
 
           <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>

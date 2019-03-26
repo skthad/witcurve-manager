@@ -30,7 +30,7 @@ export class StaffDirectoryComponent implements OnInit {
   sendMessage = false;
   sendMail = false;
   messageBody = '';
-  displayedColumns: string[] = ['select', 'staffId', 'name', 'mob', 'board'];
+  displayedColumns: string[] = ['select', 'staffId', 'name', 'mob', 'subjects'];
   dataSource: MatTableDataSource<any>;
   @ViewChild(MatPaginator) paginator: MatPaginator;
   @ViewChild(MatSort) sort: MatSort;
@@ -127,7 +127,7 @@ export class StaffDirectoryComponent implements OnInit {
     for (const staff of this.staffList) {
       if (this.isSelected(staff)) {
         exportJson.push({
-          'Employee Id': staff.staffId,
+          'Employee Id': staff.employeeId,
           'User Name': staff.userName,
           'First Name': staff.firstName,
           'Middle Name': staff.middleName,
