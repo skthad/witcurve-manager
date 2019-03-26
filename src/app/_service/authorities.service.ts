@@ -47,12 +47,17 @@ export class AuthoritiesService {
     )
   }
   isAcademicManager() {
-    if (this.globalService.haveCommonElements(this.currentUser.authorities, this.globalConstantsService
-      .getAcademicsAdminRoles())) {
-      return true;
-    }
-
-    return false;
+    const currentUserPermissions = this.currentUserPermissions;
+    return (
+      this.globalService.haveCommonElements(currentUserPermissions, this.globalConstantsService.getExamReadOnlyAccess()) ||
+      this.globalService.haveCommonElements(currentUserPermissions, this.globalConstantsService.getExamFullAccess())
+    )
+  }
+  isExamFullAccess() {
+    const currentUserPermissions = this.currentUserPermissions;
+    return (
+      this.globalService.haveCommonElements(currentUserPermissions, this.globalConstantsService.getExamFullAccess())
+    )
   }
 
   isCurriculumSetupManager() {

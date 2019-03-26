@@ -129,4 +129,19 @@ export class GlobalConstantsService {
     ]
   }
 
+  getExamReadOnlyAccess() {
+    return [
+      'ExamReadOnlyAccess',
+      'InstituteFullAccess',
+    ]
+  }
+
+  getExamFullAccess() {
+    return [
+      'ResultEntryAccess',
+      'ExamFullAccess',
+      'SuperAccess',
+    ]
+  }
+
 }
