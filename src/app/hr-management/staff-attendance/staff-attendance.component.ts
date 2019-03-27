@@ -109,7 +109,7 @@ export class StaffAttendanceComponent implements OnInit {
         'date': moment().format('YYYY-MM-DD'),
         'eventStartTime': null,
         'eventEndTime': null,
-        'employeeId': staff.id,
+        'staffId': staff.id,
         'grade': null,
         'attendanceType': staff.attendance,
         'schoolInfoId': null
@@ -128,7 +128,7 @@ export class StaffAttendanceComponent implements OnInit {
         'date': moment().format('YYYY-MM-DD'),
         'eventStartTime': null,
         'eventEndTime': null,
-        'employeeId': staff.id,
+        'staffId': staff.id,
         'grade': null,
         'attendanceType': staff.attendance,
         'schoolInfoId': null
