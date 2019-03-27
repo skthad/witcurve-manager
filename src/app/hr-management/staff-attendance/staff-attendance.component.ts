@@ -118,6 +118,8 @@ export class StaffAttendanceComponent implements OnInit {
       this.staffService.takeAttendance(attObj).subscribe(data => {
         staff.eventId = data[0].id;
         staff.isSaved = true;
+      }, err => {
+        this.toastr.error(err, 'Error', { closeButton: true });
       });
     } else if (staff.attendance) {
       const attObj = [{
@@ -136,6 +138,8 @@ export class StaffAttendanceComponent implements OnInit {
 
       this.staffService.updateAttendance(attObj).subscribe(data => {
         staff.isSaved = true;
+      }, err => {
+        this.toastr.error(err, 'Error', { closeButton: true });
       });
     } else {
       this.toastr.error(`Select Attendance value`, 'Error', { closeButton: true });
