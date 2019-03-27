@@ -3,6 +3,7 @@ import {StaffService} from '../../_service/staff.service';
 import * as moment from 'moment';
 import {forkJoin} from 'rxjs';
 import {Router} from '@angular/router';
+import {ToastrService} from 'ngx-toastr';
 
 @Component({
   selector: 'app-staff-attendance',
@@ -30,7 +31,7 @@ export class StaffAttendanceComponent implements OnInit {
     }
   ];
 
-  constructor(private staffService: StaffService, private router: Router) {}
+  constructor(private staffService: StaffService, private router: Router, private toastr: ToastrService) {}
 
   setUpTakeAttendance() {
     forkJoin(
@@ -108,7 +109,7 @@ export class StaffAttendanceComponent implements OnInit {
         'date': moment().format('YYYY-MM-DD'),
         'eventStartTime': null,
         'eventEndTime': null,
-        'staffId': staff.id,
+        'employeeId': staff.id,
         'grade': null,
         'attendanceType': staff.attendance,
         'schoolInfoId': null
@@ -118,7 +119,7 @@ export class StaffAttendanceComponent implements OnInit {
         staff.eventId = data[0].id;
         staff.isSaved = true;
       });
-    } else {
+    } else if (staff.attendance) {
       const attObj = [{
         'id': staff.eventId,
         'name': 'Attendance',
@@ -127,7 +128,7 @@ export class StaffAttendanceComponent implements OnInit {
         'date': moment().format('YYYY-MM-DD'),
         'eventStartTime': null,
         'eventEndTime': null,
-        'staffId': staff.id,
+        'employeeId': staff.id,
         'grade': null,
         'attendanceType': staff.attendance,
         'schoolInfoId': null
@@ -136,6 +137,8 @@ export class StaffAttendanceComponent implements OnInit {
       this.staffService.updateAttendance(attObj).subscribe(data => {
         staff.isSaved = true;
       });
+    } else {
+      this.toastr.error(`Select Attendance value`, 'Error', { closeButton: true });
     }
   }
 

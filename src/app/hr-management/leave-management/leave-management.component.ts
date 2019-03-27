@@ -43,6 +43,8 @@ export class LeaveManagementComponent implements OnInit {
   }
 
   getADll() {
+    this.approvedLR = [];
+    this.declinedLR = [];
     forkJoin(
       this.staffService.getAllApprovedStaffLeaveLetters(),
       this.staffService.getAllDeclinedStaffLeaveLetters(),
