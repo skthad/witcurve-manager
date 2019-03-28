@@ -3,145 +3,91 @@ import { Injectable } from '@angular/core';
 @Injectable()
 export class GlobalConstantsService {
   getStudentInfoAdminRoles() {
-    return [
-      'STUDENT_MANAGER',
-    ];
+    return ['STUDENT_MANAGER'];
   }
 
   getAcademicsAdminRoles() {
-    return [
-      'ACADEMICS_MANAGER',
-    ];
+    return ['ACADEMICS_MANAGER'];
   }
 
   getHRManagementAdminRoles() {
-    return [
-      'HR_MANAGER',
-    ];
+    return ['HR_MANAGER'];
   }
 
   /***HR Management roles***/
   getStaffDirectoryFullAccessRoles() {
-    return [
-      'StaffDirectoryFullAccess',
-      'SuperAccess',
-    ];
+    return ['StaffDirectoryFullAccess', 'SuperAccess'];
   }
 
   getStaffDirectoryReadOnlyAccess() {
-    return [
-      'StaffDirectoryReadOnlyAccess',
-      'InstituteFullAccess',
-    ];
+    return ['StaffDirectoryReadOnlyAccess', 'InstituteFullAccess'];
   }
 
   getStaffAttendanceFullAccessRoles() {
-    return [
-      'StaffAttendanceFullAccess',
-      'SuperAccess',
-    ];
+    return ['StaffAttendanceFullAccess', 'SuperAccess'];
   }
 
   getStaffAttendanceReadOnlyAccess() {
-    return [
-      'StaffAttendanceReadOnlyAccess',
-      'InstituteFullAccess',
-    ];
+    return ['StaffAttendanceReadOnlyAccess', 'InstituteFullAccess'];
   }
 
   getStaffAllocationRoles() {
-    return [
-      'StaffAllocationFullAccess',
-      'SuperAccess',
-    ];
+    return ['StaffAllocationFullAccess', 'SuperAccess'];
   }
 
   getStaffPayrollAccessRoles() {
-    return [
-      'StaffPayrollFullAccess',
-      'SuperAccess',
-    ];
+    return ['StaffPayrollFullAccess', 'SuperAccess'];
   }
 
   /***Curriculum setup roles***/
   getCurriculumSetupFullAccessRoles() {
-    return [
-      'CurriculumFullAccess',
-      'SuperAccess',
-    ];
+    return ['CurriculumFullAccess', 'SuperAccess'];
   }
 
   getCurriculumSetupReadOnlyAccessRoles() {
-    return [
-      'CurriculumReadOnlyAccess',
-      'InstituteFullAccess',
-    ];
+    return ['CurriculumReadOnlyAccess', 'InstituteFullAccess'];
   }
 
   /***Interaction Module***/
   getStaffNotificationRoles() {
-    return [
-      'StaffNotificationFullAccess',
-      'HR_MANAGER',
-    ]
+    return ['StaffNotificationFullAccess', 'HR_MANAGER'];
   }
 
   getStudentNotificationRoles() {
-    return [
-      'StudentNotificationFullAccess',
-      'HR_MANAGER',
-    ]
+    return ['StudentNotificationFullAccess', 'HR_MANAGER'];
   }
 
   /***Student Module***/
   getStudentDirectoryFullAccess() {
-    return [
-      'StudentNotificationFullAccess',
-      'SuperAccess',
-    ]
+    return ['StudentNotificationFullAccess', 'SuperAccess'];
   }
 
   getStudentDirectoryReadOnlyAccess() {
-    return [
-      'StudentDirectoryReadOnlyAccess',
-      'InstituteFullAccess',
-    ]
+    return ['StudentDirectoryReadOnlyAccess', 'InstituteFullAccess'];
   }
 
   getStudentAttendanceFullAccess() {
-    return [
-      'StudentAttendanceFullAccess',
-      'SuperAccess',
-    ]
+    return ['StudentAttendanceFullAccess', 'SuperAccess'];
   }
 
   getStudentAttendanceReadOnlyAccess() {
-    return [
-      'StudentAttendanceReadOnlyAccess',
-      'InstituteFullAccess',
-    ]
+    return ['StudentAttendanceReadOnlyAccess', 'InstituteFullAccess'];
   }
 
   getStudentAllocationFullAccess() {
-    return [
-      'StudentAllocationFullAccess',
-      'SuperAccess',
-    ]
+    return ['StudentAllocationFullAccess', 'SuperAccess'];
   }
 
   getExamReadOnlyAccess() {
     return [
-      'ExamReadOnlyAccess',
-      'InstituteFullAccess',
-    ]
+      'CourseReadOnlyAccess',
+      'CurriculumReadOnlyAccess',
+      'ResultEntryAccess',
+      'InstituteFullAccess'
+    ];
   }
 
   getExamFullAccess() {
-    return [
-      'ResultEntryAccess',
-      'ExamFullAccess',
-      'SuperAccess',
-    ]
+    return ['CurriculumFullAccess', 'CourseFullAccess', 'ResultEntryAccess', 'SuperAccess'];
   }
-
 }

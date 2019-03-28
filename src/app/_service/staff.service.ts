@@ -148,8 +148,9 @@ export class StaffService {
     return this.http.post<any>(`${environment.apiUrl}/api/exams`, body);
   }
 
-  getCourseBySchoolInfoAndGrade(grade, schoolInfoId = 1) {
-    return this.http.get<any>(`${environment.apiUrl}/api/courses/school-info/${schoolInfoId}/grades/${grade}`);
+  getCourseBySchoolInfoAndGrade(grade: string, schoolInfoId = 1) {
+    const scId = this.uc.currentAcademicSession.schoolInfo.id;
+    return this.http.get<any>(`${environment.apiUrl}/api/courses/school-info/${scId}/grades/${grade}`);
   }
 
   createExamSlots(body) {
@@ -196,7 +197,7 @@ export class StaffService {
     return this.http.delete<any>(`${environment.apiUrl}/api/staff-eligibility/${seid}`);
   }
 
-  getCoursesBySchoolInfoAndGrade(grade) {
+  getCoursesBySchoolInfoAndGrade(grade: string) {
     const scId = this.uc.currentAcademicSession.schoolInfo.id;
     return this.http.get<any>(`${environment.apiUrl}/api/courses/school-info/${scId}/grades/${grade}`);
   }
