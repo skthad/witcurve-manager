@@ -132,7 +132,7 @@
       <!--<tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>-->
       <!--<tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>-->
     <!--</table>-->
-    <!--<mat-paginator [pageSizeOptions]="[10, 25, 50, 100]"></mat-paginator>-->
+    <!--<mat-paginator #paginator [pageSizeOptions]="[10, 25, 50, 100]"></mat-paginator>-->
     <mat-card class="notice-card notice-div" *ngFor="let notice of noticeData">
       <mat-card-header>
         <mat-card-title>{{ notice.name }}</mat-card-title>

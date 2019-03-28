@@ -84,7 +84,6 @@
         <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
         <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
       </table>
-      <mat-paginator [pageSizeOptions]="[10, 25, 50, 100]" (page)="pageChanged($event)"  showFirstLastButtons></mat-paginator>
     </div>
   </div>
 </div>
@@ -92,3 +91,13 @@
   <h2 class="text-center margin-top-15">Please assign staff eligibilty to this standard</h2>
 </div>
 <app-confirm-popup></app-confirm-popup>
+<div [ngClass]="!showAddStaffMsg && standardCourseTeachersObj && standardCourseTeachersObj.length > 0 ? '' : 'visibility-hidden'">
+  <mat-paginator
+    #paginator
+    [pageSizeOptions]="[10, 25, 50, 100]"
+    (page)="pageChanged($event)"
+    showFirstLastButtons
+  ></mat-paginator>
+</div>
+
+
