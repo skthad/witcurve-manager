@@ -1,7 +1,7 @@
 import {Routes} from '@angular/router';
 import {SchoolAppComponent} from './school-app/school-app.component';
 import {NoticeComponent} from './notice/notice.component';
-import {DiaryComponent} from './diary/diary.component';
+import {DiaryComponent} from '../proxy/diary/diary.component';
 import {SmsComponent} from './sms/sms.component';
 import {EmailComponent} from './email/email.component';
 import { InteractionGuard } from '../_guards/interaction.guard';

@@ -31,6 +31,7 @@ import { StudentInfoGuard } from './_guards/student-info.guard';
 import {AuthoritiesService} from './_service/authorities.service';
 import { InteractionGuard } from './_guards/interaction.guard';
 import { AcademicsGuard } from './_guards/academics.guard';
+import { WitcurveManagerProxyModule } from './proxy/proxy.module';
 
 const LoaderServices = [HTTPListener, HTTPStatus];
 
@@ -52,6 +53,7 @@ const LoaderServices = [HTTPListener, HTTPStatus];
     WitcurveHrManagementModule,
     WitcurveStudentInfoModule,
     WitcurveManagerInteractionModule,
+    WitcurveManagerProxyModule,
     WitcurveSettingsModule,
   ],
   providers: [
