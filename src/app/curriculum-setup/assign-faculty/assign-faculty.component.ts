@@ -256,9 +256,9 @@ export class AssignFacultyComponent implements OnInit, OnDestroy {
         }
       }
       this.sortStandardCourseTeachersObj();
-      this.cacheSpanAll();
       this.dataSource = new MatTableDataSource(this.standardCourseTeachersObj);
       this.dataSource.paginator = this.paginator;
+      this.cacheSpanAll();
       this.dataSource.sort = this.sort;
     }
   }
@@ -301,7 +301,7 @@ export class AssignFacultyComponent implements OnInit, OnDestroy {
       // Iterate through the remaining rows to see how many match
       // the current value as retrieved through the accessor.
       for (let j = i + 1; j < this.standardCourseTeachersObj.length; j++) {
-        if (j % this.paginator.pageSize === 0 || currentValue != accessor(this.standardCourseTeachersObj[j])) {
+        if (j % this.dataSource.paginator.pageSize === 0 || currentValue != accessor(this.standardCourseTeachersObj[j])) {
           break;
         }
 
@@ -321,7 +321,7 @@ export class AssignFacultyComponent implements OnInit, OnDestroy {
   }
 
   getRowSpan(col, index) {
-    const i = index + this.paginator.pageIndex * this.paginator.pageSize;
+    const i = index + this.dataSource.paginator.pageIndex * this.dataSource.paginator.pageSize;
     return this.spans[i] && this.spans[i][col];
   }
 
