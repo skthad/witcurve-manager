@@ -4,6 +4,7 @@ import {AuthenticationService} from '../../_service/auth.service';
 import {Router} from '@angular/router';
 import {SyllabusService} from '../../_service/syllabus.service';
 import {animate, style, transition, trigger} from '@angular/animations';
+import {AuthoritiesService} from '../../_service/authorities.service';
 
 @Component({
   selector: 'app-syllabus',
@@ -30,7 +31,7 @@ export class SyllabusComponent implements OnInit {
   schoolInfoId;
   standardId;
   roles = [];
-  isAdmin;
+  isCurriculumSetupManager;
   staffStandards = [];
   courseList = [];
   selectedCourse;
@@ -40,7 +41,7 @@ export class SyllabusComponent implements OnInit {
   constructor(private syllabusService: SyllabusService,
               private toastr: ToastrService,
               private authService: AuthenticationService,
-              private router: Router) {}
+              private router: Router, private authoritiesService: AuthoritiesService) {}
 
   ngOnInit() {
     this.uc = this.authService.getUserContext();
@@ -49,7 +50,7 @@ export class SyllabusComponent implements OnInit {
     } else {
       this.schoolInfoId = this.uc.currentAcademicSession.schoolInfo.id;
       this.roles = this.uc.currentUser.authorities;
-      this.isAdmin = this.roles.indexOf('ROLE_ADMIN') !== -1;
+      this.isCurriculumSetupManager = this.authoritiesService.isCurriculumSetupManager();
       this.staffStandards = this.uc.staffStandards;
     }
   }
