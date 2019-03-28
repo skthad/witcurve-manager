@@ -1,5 +1,5 @@
 <div class="syllabus">
-  <div class="class-section-dropdown-divs" *ngIf="isAdmin">
+  <div class="class-section-dropdown-divs" *ngIf="isCurriculumSetupManager">
     <div class="class-dropdown-div">
       <class-dropdown (classChanged)="changeClass($event)"></class-dropdown>
     </div>
