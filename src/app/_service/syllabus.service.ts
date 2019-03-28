@@ -16,7 +16,7 @@ export class SyllabusService {
     this.schoolInfoId = this.uc.currentAcademicSession.schoolInfo.id;
   }
 
-  getCoursesBySchoolInfoIdandGrade(grade) {
+  getCoursesBySchoolInfoIdandGrade(grade: string) {
     return this.http.get<any>(`${environment.apiUrl}/api/courses/school-info/${this.schoolInfoId}/grades/${grade}`);
   }
 

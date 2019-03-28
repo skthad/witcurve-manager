@@ -331,7 +331,7 @@ export class ExamsComponent implements OnInit {
     }
   }
 
-  getCourseList(grade) {
+  getCourseList(grade: string) {
     this.staffService.getCourseBySchoolInfoAndGrade(grade).subscribe((res) => {
       if (res) {
         this.selectedGradeCourses = res;

@@ -11,7 +11,7 @@ export class SubjectService {
     return this.http.get<any>(`${environment.apiUrl}/api/master-subject?like=${masterSubject}`);
   }
 
-  getCoursesBySchoolInfoAndGrade(schoolInfo, grade) {
+  getCoursesBySchoolInfoAndGrade(schoolInfo: number, grade: string) {
     return this.http.get<any>(`${environment.apiUrl}/api/courses/school-info/${schoolInfo}/grades/${grade}`);
   }
 
