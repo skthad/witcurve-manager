@@ -14,6 +14,10 @@ export class GlobalConstantsService {
     return ['HR_MANAGER'];
   }
 
+  getSchoolBoardManagerRoles() {
+    return ['SCHOOL_BOARD_MANAGER', 'SCHOOL_MANAGER', 'SUPER_USER'];
+  }
+
   /***HR Management roles***/
   getStaffDirectoryFullAccessRoles() {
     return ['StaffDirectoryFullAccess', 'SuperAccess'];
@@ -50,11 +54,11 @@ export class GlobalConstantsService {
 
   /***Interaction Module***/
   getStaffNotificationRoles() {
-    return ['StaffNotificationFullAccess', 'HR_MANAGER'];
+    return ['StaffNotificationFullAccess'];
   }
 
   getStudentNotificationRoles() {
-    return ['StudentNotificationFullAccess', 'HR_MANAGER'];
+    return ['StudentNotificationFullAccess'];
   }
 
   /***Student Module***/

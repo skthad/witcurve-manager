@@ -8,6 +8,7 @@ export class AuthoritiesService {
   uc;
   currentUser;
   currentUserPermissions;
+  userType;
 
   constructor(private globalConstantsService: GlobalConstantsService,
     private authenticationService: AuthenticationService,
@@ -16,6 +17,7 @@ export class AuthoritiesService {
     if (this.uc) {
       this.currentUser = this.uc.currentUser;
       this.currentUserPermissions = this.currentUser.permissions;
+      this.userType = this.currentUser.type;
     }
   }
 
@@ -62,8 +64,8 @@ export class AuthoritiesService {
 
   isCurriculumSetupManager() {
     return (
-      this.globalService.haveCommonElements(this.currentUserPermissions, this.globalConstantsService.getCurriculumSetupFullAccessRoles() ||
-        this.globalService.haveCommonElements(this.currentUserPermissions, this.globalConstantsService.getCurriculumSetupReadOnlyAccessRoles()))
+      this.globalService.haveCommonElements(this.currentUserPermissions, this.globalConstantsService.getCurriculumSetupFullAccessRoles()) ||
+        this.globalService.haveCommonElements(this.currentUserPermissions, this.globalConstantsService.getCurriculumSetupReadOnlyAccessRoles())
     );
   }
 
@@ -72,10 +74,29 @@ export class AuthoritiesService {
       this.globalConstantsService.getCurriculumSetupFullAccessRoles());
   }
 
+  hasStaffNoticeFullAccess() {
+    return (
+      this.globalService.haveCommonElements(this.currentUserPermissions, this.globalConstantsService.getStaffNotificationRoles())
+    );
+  }
+
+  hasStudentNoticeFullAccess() {
+    return (
+      this.globalService.haveCommonElements(this.currentUserPermissions, this.globalConstantsService.getStaffNotificationRoles())
+    );
+  }
+
+  hasAllStudentNoticeFullAccess() {
+    return (
+      this.globalService.haveCommonElements(this.currentUserPermissions, this.globalConstantsService.getStaffNotificationRoles()) &&
+        this.globalConstantsService.getSchoolBoardManagerRoles().includes(this.userType)
+    );
+  }
+
   isInteractionManager() {
     return (
-        this.globalService.haveCommonElements(this.currentUserPermissions, this.globalConstantsService.getStaffNotificationRoles() ||
-        this.globalService.haveCommonElements(this.currentUserPermissions, this.globalConstantsService.getStudentNotificationRoles()))
+        this.globalService.haveCommonElements(this.currentUserPermissions, this.globalConstantsService.getStaffNotificationRoles()) ||
+        this.globalService.haveCommonElements(this.currentUserPermissions, this.globalConstantsService.getStudentNotificationRoles())
     );
   }
 }
