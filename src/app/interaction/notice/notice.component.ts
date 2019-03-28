@@ -52,6 +52,10 @@ export class NoticeComponent implements OnInit, OnDestroy {
 
   subscriptionList: Subscription[] = [];
 
+  hasStaffNoticeFullAccess = false;
+  hasStudentNoticeFullAccess = false;
+  isClassTeacher = false;
+
   constructor(private authenticationService: AuthenticationService,
               private staffService: StaffService,
               private messService: MessageService) {}
