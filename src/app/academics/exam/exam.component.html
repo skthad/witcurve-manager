@@ -57,7 +57,7 @@
           </div>
           <div class="exam-view">
             <mat-card-actions align="end">
-              <!-- <button mat-stroked-button (click)="goToExam(exam.grade, exam.id)" *ngIf="exam.status === 'PUBLISHED'" >View / Add Scores</button> -->
+              <button mat-stroked-button (click)="goToExam(exam.grade, exam.id)" *ngIf="exam.status === 'PUBLISHED'" >View / Add Scores</button>
               <button mat-stroked-button (click)="editExam(exam.grade, exam.id)" *ngIf="exam.status === 'DRAFT'">Edit Exam</button>
               <button mat-stroked-button (click)="deleteExam(exam.id)" *ngIf="exam.status === 'DRAFT'">Delete Exam</button>
               <button mat-stroked-button (click)="changeStatus(exam.id, exam.status, exam.name)">Exam Status</button>
