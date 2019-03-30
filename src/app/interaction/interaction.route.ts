@@ -1,6 +1,5 @@
 import {Routes} from '@angular/router';
 import {SchoolAppComponent} from './school-app/school-app.component';
-import {NoticeComponent} from './notice/notice.component';
 import {DiaryComponent} from '../proxy/diary/diary.component';
 import {SmsComponent} from './sms/sms.component';
 import {EmailComponent} from './email/email.component';
@@ -19,14 +18,6 @@ const CHILD_ROUTES: Routes = [
       pageTitle: 'school_app.title',
       breadcrumb: 'School App'
     }
-  }, {
-    path: 'notice',
-    component: NoticeComponent,
-    data: {
-      authorities: [],
-      pageTitle: 'add_class_section.title',
-      breadcrumb: 'Notice'
-    },
   }, {
     path: 'diary',
     component: DiaryComponent,

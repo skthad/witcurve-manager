@@ -3,12 +3,21 @@ import {DiaryComponent} from '../proxy/diary/diary.component';
 import { TestsComponent } from './tests/tests.component';
 import { AttendanceComponent } from './attendance/attendance.component';
 import { AssignmentComponent } from './assignment/assignment.component';
+import { NoticeComponent } from './notice/notice.component';
 
 const CHILD_ROUTES: Routes = [
   {
     path: '',
     redirectTo: 'tests',
     pathMatch: 'full'
+  }, {
+    path: 'notice',
+    component: NoticeComponent,
+    data: {
+      authorities: [],
+      pageTitle: 'add_class_section.title',
+      breadcrumb: 'Notice'
+    },
   }, {
     path: 'tests',
     component: TestsComponent,
