@@ -22,6 +22,8 @@ export class SectionTimetableComponent implements OnInit {
     daysOfWeek = ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY'];
     activatedPeriodCourseTeacherOptions = [];
     showNoDataMsg = false;
+    /***This is to show the course teacher popup***/
+    selectedCourseTeacherIndex;
 
     constructor(private toastr: ToastrService,
                 private standardService: StandardService,
@@ -33,6 +35,7 @@ export class SectionTimetableComponent implements OnInit {
       this.standardCourseTeachersObj = [];
       this.courseTeacher = {};
       this.showNoDataMsg = false;
+      this.selectedCourseTeacherIndex = null;
     }
 
     changeClass($event) {
@@ -89,7 +92,6 @@ export class SectionTimetableComponent implements OnInit {
         this.timeTableList.push(timeTable);
       }
       this.showNoDataMsg = true;
-      // console.log(this.timeTableList);
     }
 
     updateCourseTeacherDetailsInTimetableList(scdData) {
@@ -147,8 +149,8 @@ export class SectionTimetableComponent implements OnInit {
       }
     }
 
-    @HostListener('document:click', ['$event'])
-    clickedOutside() {
+    @HostListener('document:click', ['$event.target'])
+    clickedOutside(targetElem) {
         if (this.activatedPeriod) {
             const period = this.activatedPeriod.period;
             const day = this.activatedPeriod.day;
@@ -162,14 +164,31 @@ export class SectionTimetableComponent implements OnInit {
         }
     }
 
-    sendDetailsForToolTip(timeTable, day) {
+    sendDetailsForToolTip(timeTable, day, timeTableIndex) {
         this.activatedPeriod = {};
         this.activatedPeriod = Object.assign({}, timeTable.details[day]);
         this.activatedPeriod.period = timeTable.startTime;
         this.activatedPeriod.day = day;
-        console.log(this.activatedPeriod);
-        this.getTeacherOptions();
+        if (!this.selectedCourseTeacherIndex) {
+          this.selectedCourseTeacherIndex = day + '-' + timeTableIndex;
+        } else {
+          const existingDay = this.selectedCourseTeacherIndex.split('-')[0];
+          const existingTimeTableIndex = this.selectedCourseTeacherIndex.split('-')[1];
+          if (existingDay === day && +existingTimeTableIndex === timeTableIndex) {
+            this.selectedCourseTeacherIndex = null;
+          } else {
+            this.selectedCourseTeacherIndex = day + '-' + timeTableIndex;
+          }
+        }
+        if (this.selectedCourseTeacherIndex) {
+          this.getTeacherOptions();
+        }
         this.activatedPeriodCopy = Object.assign({}, this.activatedPeriod);
+    }
+
+    cancelSaveCourseTeacher(e) {
+      e.stopPropagation();
+      this.selectedCourseTeacherIndex = null;
     }
 
     getTeacherOptions() {
@@ -235,7 +254,7 @@ export class SectionTimetableComponent implements OnInit {
     saveSectionDetails($event) {
         $event.preventDefault();
         $event.stopPropagation();
-        console.log(this.activatedPeriod);
+        this.selectedCourseTeacherIndex = null;
         if (!this.activatedPeriod.courseId) {
           this.toastr.error('Please select course', 'Error', { closeButton: true });
           return;
@@ -255,9 +274,7 @@ export class SectionTimetableComponent implements OnInit {
               id: this.getCourseTeacherIdFromActivatedPeriod()
             }
           };
-          console.log(scd);
           this.standardService.createSCD(scd).subscribe((data) => {
-            console.log(data);
             this.updateCourseTeacherDetails();
             this.toastr.success('Added course and teacher for this slot', 'Success', { closeButton: true });
           }, error => {
@@ -275,9 +292,7 @@ export class SectionTimetableComponent implements OnInit {
             },
             id: this.activatedPeriod.scdId,
           };
-          console.log(scd);
           this.standardService.updateSCD(scd).subscribe((data) => {
-            console.log(data);
             this.updateCourseTeacherDetails();
             this.toastr.success('Added Course, Teacher', 'Success', { closeButton: true });
           }, error => {
