@@ -53,12 +53,16 @@ export class GlobalConstantsService {
   }
 
   /***Interaction Module***/
-  getStaffNotificationRoles() {
+  getStaffNotificationFullAccess() {
     return ['StaffNotificationFullAccess'];
   }
 
-  getStudentNotificationRoles() {
+  getStudentNotificationFullAccess() {
     return ['StudentNotificationFullAccess'];
+  }
+
+  getInteractionReadAccess() {
+    return ['InstituteFullAccess'];
   }
 
   /***Student Module***/

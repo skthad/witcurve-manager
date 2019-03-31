@@ -1,5 +1,5 @@
 <div *ngIf="!postNotice" class="all-notices-container">
-  <p class="pointer" (click)="changePostNotice(true)">Add Notice</p>
+  <p class="pointer" *ngIf="hasStaffNoticeFullAccess || hasStudentNoticeFullAccess" (click)="changePostNotice(true)">Add Notice</p>
   <div class="filter-notice-div">
     <div class="filter-date-div filter-div">
       <div class="filter-heading">
@@ -164,5 +164,10 @@
 </div>
 <div *ngIf="postNotice">
   <p class="pointer" (click)="changePostNotice(false)">All Notices</p>
-  <app-post-notice></app-post-notice>
+  <app-post-notice
+    [hasStaffNoticeFullAccess]="hasStaffNoticeFullAccess"
+    [hasStudentNoticeFullAccess]="hasStudentNoticeFullAccess"
+    [hasAllStudentNoticeFullAccess]="hasAllStudentNoticeFullAccess"
+    [isClassTeacher]="isClassTeacher"
+  ></app-post-notice>
 </div>
