@@ -1,5 +1,14 @@
 <div class="post-notice-container" *ngIf="hasStaffNoticeFullAccess || hasStudentNoticeFullAccess || hasAllStudentNoticeFullAccess">
-  <app-recipent (filterChanged)="recipentChanged($event)"></app-recipent>
+  <app-recipent
+    [hasStaffNoticeFullAccess]="hasStaffNoticeFullAccess"
+    [hasStudentNoticeFullAccess]="hasStudentNoticeFullAccess"
+    [hasAllStudentNoticeFullAccess]="hasAllStudentNoticeFullAccess"
+    [isClassTeacher]="isClassTeacher"
+    [classTeacherStandardId]="classTeacherStandardId"
+    [classTeacherStandardName]="classTeacherStandardName"
+    [isNoticePage]="true"
+    (filterChanged)="recipentChanged($event)"
+  ></app-recipent>
   <div class="notice-body">
     <mat-form-field>
       <input matInput type="text"

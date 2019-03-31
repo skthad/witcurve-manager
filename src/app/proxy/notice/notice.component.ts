@@ -57,6 +57,8 @@ export class NoticeComponent implements OnInit, OnDestroy {
   hasStudentNoticeFullAccess = false;
   hasAllStudentNoticeFullAccess = false;
   isClassTeacher = false;
+  classTeacherStandardId;
+  classTeacherStandardName;
 
   constructor(private authenticationService: AuthenticationService,
               private staffService: StaffService,
@@ -72,9 +74,24 @@ export class NoticeComponent implements OnInit, OnDestroy {
       this.hasAllStudentNoticeFullAccess = this.authoritiesService.hasAllStudentNoticeFullAccess();
       this.selectedStartDate = this.minDate = new Date(this.userContext.currentSessionStartDate);
       this.selectedEndDate = this.maxDate = new Date(this.userContext.currentSessionEndDate);
+      if (data && data.staffStandards && data.staffDTO) {
+        this.checkIsClassTeacher(data.staffStandards, data.staffDTO.id);
+      } else {
+        this.isClassTeacher = false;
+      }
       this.getNotices();
     }));
     this.getAllTags();
+  }
+
+  checkIsClassTeacher(staffStandards, teacherId) {
+    staffStandards.forEach((staffStandard) => {
+      if (staffStandard.classTeacherId === teacherId) {
+        this.isClassTeacher = true;
+        this.classTeacherStandardId = staffStandard.id;
+        this.classTeacherStandardName = staffStandard.grade + " " + staffStandard.section;
+      }
+    });
   }
 
   getNotices() {

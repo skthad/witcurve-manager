@@ -31,6 +31,8 @@ export class PostNoticeComponent implements OnInit, OnDestroy {
   @Input() hasAllStudentNoticeFullAccess = false;
   @Input() hasStudentNoticeFullAccess = false;
   @Input() isClassTeacher = false;
+  @Input() classTeacherStandardId;
+  @Input() classTeacherStandardName;
 
   subscriptionList: Subscription[] = [];
   constructor(private toastr: ToastrService,

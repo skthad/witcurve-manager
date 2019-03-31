@@ -42,7 +42,9 @@ export class RecipentsComponent implements OnInit, OnDestroy {
   @Input() hasAllStudentNoticeFullAccess = true;
   @Input() hasStudentNoticeFullAccess = true;
   @Input() isClassTeacher = false;
-  classTeacherId = null;
+  @Input() isNoticePage = false;
+  @Input() classTeacherStandardId;
+  @Input() classTeacherStandardName;
 
   constructor(private recipentService: RecipentService) {}
   ngOnInit() {
@@ -80,10 +82,10 @@ export class RecipentsComponent implements OnInit, OnDestroy {
     }
   }
 
-  classTeacherSelected() {
+  standardSelectedByClassTeacher() {
     this.filterChanged.emit({
       type: 'selectStudents',
-      value: [this.classTeacherId]
+      value: [this.classTeacherStandardId]
     })
   }
 
