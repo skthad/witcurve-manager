@@ -33,7 +33,7 @@ export class RecipentsComponent implements OnInit, OnDestroy {
   allStudents = false;
   selectStudents = false;
   csFormatted = [];
-  classTeacherOptionChecked = false;
+  classTeacherStandardOptionChecked = false;
   @ViewChild(SelectClassSectionComponent) selectClassSectionComponent: SelectClassSectionComponent;
   @Output() filterChanged = new EventEmitter();
   subscriptionList: Subscription[] = [];
@@ -83,10 +83,21 @@ export class RecipentsComponent implements OnInit, OnDestroy {
   }
 
   standardSelectedByClassTeacher() {
+    const csFormatted = [{
+      sections: [{
+        stdId: this.classTeacherStandardId,
+        isSelected: this.classTeacherStandardOptionChecked
+      }],
+    }];
+    this.filterChanged.emit({
+      type: 'csFormatted',
+      value: csFormatted
+    })
     this.filterChanged.emit({
       type: 'selectStudents',
-      value: [this.classTeacherStandardId]
+      value: this.classTeacherStandardOptionChecked
     })
+    this.classTeacherStandardOptionChecked = false;
   }
 
   unitCsUnChecked(s) {

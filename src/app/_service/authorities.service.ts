@@ -93,6 +93,12 @@ export class AuthoritiesService {
     );
   }
 
+  hasSMSAccess() {
+    return (
+      !this.globalService.haveCommonElements(this.userType, this.globalConstantsService.getTeacherStaffRoles())
+    );
+  }
+
   isInteractionManager() {
     return (
         this.globalService.haveCommonElements(this.currentUserPermissions, this.globalConstantsService.getInteractionReadAccess()) ||

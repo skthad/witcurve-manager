@@ -1,5 +1,6 @@
 <div *ngIf="!postNotice" class="all-notices-container">
-  <p class="pointer" *ngIf="hasStaffNoticeFullAccess || hasStudentNoticeFullAccess" (click)="changePostNotice(true)">Add Notice</p>
+  <p class="pointer" *ngIf="hasStaffNoticeFullAccess || (hasStudentNoticeFullAccess && isClassTeacher) || hasAllStudentNoticeFullAccess"
+     (click)="changePostNotice(true)">Add Notice</p>
   <div class="filter-notice-div">
     <div class="filter-date-div filter-div">
       <div class="filter-heading">

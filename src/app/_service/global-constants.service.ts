@@ -14,6 +14,10 @@ export class GlobalConstantsService {
     return ['HR_MANAGER'];
   }
 
+  getTeacherStaffRoles() {
+    return ['TEACHING_STAFF'];
+  }
+
   getSchoolBoardManagerRoles() {
     return ['SCHOOL_BOARD_MANAGER', 'SCHOOL_MANAGER', 'SUPER_USER'];
   }

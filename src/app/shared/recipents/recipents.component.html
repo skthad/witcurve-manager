@@ -14,7 +14,7 @@
     </mat-checkbox>
   </div>
   <div class="inline-block margin-left-15" *ngIf="isClassTeacher && hasStudentNoticeFullAccess && isNoticePage">
-    <mat-checkbox class="example-margin" [(ngModel)]="classTeacherOptionChecked" (change)="standardSelectedByClassTeacher()">
+    <mat-checkbox class="example-margin" [(ngModel)]="classTeacherStandardOptionChecked" (change)="standardSelectedByClassTeacher()">
       {{classTeacherStandardName}}
     </mat-checkbox>
   </div>

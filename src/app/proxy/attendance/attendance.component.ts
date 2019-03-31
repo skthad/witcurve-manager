@@ -1,5 +1,8 @@
 import {Component, OnInit} from '@angular/core';
-import { forkJoin, Observable } from 'rxjs';
+import { forkJoin, Observable, Subscription } from 'rxjs';
+import * as moment from 'moment';
+import { StudentService } from '../../_service/student.service';
+import { AuthenticationService } from '../../_service/auth.service';
 
 @Component({
   selector: 'app-attendance',
@@ -7,7 +10,108 @@ import { forkJoin, Observable } from 'rxjs';
   styleUrls: ['./attendance.scss'],
 })
 export class AttendanceComponent implements OnInit {
-  constructor() {}
+  studentList;
+  attTypes = [
+    {
+      name: 'Present',
+      value: 'PRESENT',
+    }, {
+      name: 'Absent',
+      value: 'ABSENT',
+    }, {
+      name: 'Half Day',
+      value: 'HALF_DAY',
+    }
+  ];
+  standardId;
+  grade;
+  staffStandards = [];
+  schoolInfoId;
+  subscriptionList: Subscription[] = [];
 
-  ngOnInit(): void {}
+  constructor(private authenticationService: AuthenticationService,
+              private studentService: StudentService) {}
+
+  ngOnInit() {
+    this.subscriptionList.push(this.authenticationService.getUserContextObservable().subscribe((data) => {
+      this.schoolInfoId = data.currentAcademicSession.schoolInfo.id;
+    }));
+  }
+
+  changeClass($event) {
+    this.grade = $event;
+    this.standardId = null;
+  }
+
+  sectionChanged($event) {
+    this.standardId = $event;
+    if (this.standardId) {
+      this.setUpTakeAttendance();
+    }
+  }
+
+  setUpTakeAttendance() {
+    forkJoin(
+      this.studentService.getStudentByStandardId(this.standardId),
+      this.studentService.getTodaysAttendanceByClassId(this.standardId)
+    ).subscribe(([r1, r2]) => {
+      this.studentList = r1;
+      for (const st of this.studentList) {
+        for (const key in r2) {
+          if (key === '' + st.id) {
+            st.attendance = r2[key][0].attendanceType;
+            st.eventId = r2[key][0].id;
+            st.isSaved = true;
+          }
+        }
+        if (!st.isSaved) {
+          st.attendance = null;
+          st.eventId = null;
+          st.isSaved = false;
+        }
+      }
+    });
+  }
+
+  saveAtt(stud) {
+    if (stud.attendance && !stud.eventId) {
+      const attObj = [{
+        'name': 'Attendance',
+        'description': null,
+        'type': 'ATTENDANCE',
+        'date': moment().format('YYYY-MM-DD'),
+        'eventStartTime': null,
+        'eventEndTime': null,
+        'studentId': stud.id,
+        'standardId': this.standardId,
+        'grade': null,
+        'attendanceType': stud.attendance,
+        'schoolInfoId': null
+      }];
+
+      this.studentService.takeAttendance(attObj).subscribe(data => {
+        stud.eventId = data[0].id;
+        stud.isSaved = true;
+      });
+    } else {
+      const attObj = [{
+        'id': stud.eventId,
+        'name': 'Attendance',
+        'description': null,
+        'type': 'ATTENDANCE',
+        'date': moment().format('YYYY-MM-DD'),
+        'eventStartTime': null,
+        'eventEndTime': null,
+        'studentId': stud.id,
+        'standardId': this.standardId,
+        'grade': null,
+        'attendanceType': stud.attendance,
+        'schoolInfoId': null
+      }];
+
+      this.studentService.updateAttendance(attObj).subscribe(data => {
+        stud.isSaved = true;
+      });
+    }
+  }
 }

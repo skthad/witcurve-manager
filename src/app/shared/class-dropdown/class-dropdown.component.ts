@@ -22,7 +22,11 @@ export class ClassDropdownComponent implements OnInit {
     console.log("in class");
     if (!this.isCustomGradesList) {
       this.authenticationService.getUserContextObservable().subscribe((data) => {
-        this.getGradeList();
+        if (data.currentUser.type === 'TEACHING_STAFF') {
+          this.updateGradesList(data.staffStandards);
+        } else {
+          this.getGradeList();
+        }
       });
     }
   }

@@ -74,8 +74,8 @@ export class NoticeComponent implements OnInit, OnDestroy {
       this.hasAllStudentNoticeFullAccess = this.authoritiesService.hasAllStudentNoticeFullAccess();
       this.selectedStartDate = this.minDate = new Date(this.userContext.currentSessionStartDate);
       this.selectedEndDate = this.maxDate = new Date(this.userContext.currentSessionEndDate);
-      if (data && data.staffStandards && data.staffDTO) {
-        this.checkIsClassTeacher(data.staffStandards, data.staffDTO.id);
+      if (data && data.staffStandards && data.currentUser.staffDTO) {
+        this.checkIsClassTeacher(data.staffStandards, data.currentUser.staffDTO.id);
       } else {
         this.isClassTeacher = false;
       }
@@ -90,6 +90,7 @@ export class NoticeComponent implements OnInit, OnDestroy {
         this.isClassTeacher = true;
         this.classTeacherStandardId = staffStandard.id;
         this.classTeacherStandardName = staffStandard.grade + " " + staffStandard.section;
+        return;
       }
     });
   }
