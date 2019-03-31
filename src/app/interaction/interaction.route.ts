@@ -29,10 +29,14 @@ const CHILD_ROUTES: Routes = [
   }, {
     path: 'sms',
     component: SmsComponent,
+    canActivate: [InteractionGuard],
     data: {
-      authorities: [],
+      authorities: [{
+        userType: 'TEACHING_STAFF',
+        canLoad: false,
+      }],
       pageTitle: 'sma.title',
-      breadcrumb: 'SMS'
+      breadcrumb: 'SMS',
     }
   }, {
     path: 'email',

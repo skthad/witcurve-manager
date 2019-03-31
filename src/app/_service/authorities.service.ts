@@ -76,27 +76,34 @@ export class AuthoritiesService {
 
   hasStaffNoticeFullAccess() {
     return (
-      this.globalService.haveCommonElements(this.currentUserPermissions, this.globalConstantsService.getStaffNotificationRoles())
+      this.globalService.haveCommonElements(this.currentUserPermissions, this.globalConstantsService.getStaffNotificationFullAccess())
     );
   }
 
   hasStudentNoticeFullAccess() {
     return (
-      this.globalService.haveCommonElements(this.currentUserPermissions, this.globalConstantsService.getStaffNotificationRoles())
+      this.globalService.haveCommonElements(this.currentUserPermissions, this.globalConstantsService.getStudentNotificationFullAccess())
     );
   }
 
   hasAllStudentNoticeFullAccess() {
     return (
-      this.globalService.haveCommonElements(this.currentUserPermissions, this.globalConstantsService.getStaffNotificationRoles()) &&
-        this.globalConstantsService.getSchoolBoardManagerRoles().includes(this.userType)
+      this.globalService.haveCommonElements(this.currentUserPermissions, this.globalConstantsService.getStudentNotificationFullAccess()) &&
+      this.globalConstantsService.getSchoolBoardManagerRoles().includes(this.userType)
+    );
+  }
+
+  hasSMSAccess() {
+    return (
+      !this.globalService.haveCommonElements(this.userType, this.globalConstantsService.getTeacherStaffRoles())
     );
   }
 
   isInteractionManager() {
     return (
-        this.globalService.haveCommonElements(this.currentUserPermissions, this.globalConstantsService.getStaffNotificationRoles()) ||
-        this.globalService.haveCommonElements(this.currentUserPermissions, this.globalConstantsService.getStudentNotificationRoles())
+        this.globalService.haveCommonElements(this.currentUserPermissions, this.globalConstantsService.getInteractionReadAccess()) ||
+        this.globalService.haveCommonElements(this.currentUserPermissions, this.globalConstantsService.getStaffNotificationFullAccess()) ||
+        this.globalService.haveCommonElements(this.currentUserPermissions, this.globalConstantsService.getStudentNotificationFullAccess())
     );
   }
 }
