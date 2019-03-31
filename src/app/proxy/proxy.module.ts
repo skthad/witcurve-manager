@@ -8,7 +8,6 @@ import { TestsComponent } from './tests/tests.component';
 import { AttendanceComponent } from './attendance/attendance.component';
 import { AssignmentComponent } from './assignment/assignment.component';
 import { NoticeComponent } from './notice/notice.component';
-import { ElementTableComponent } from './notice/element-table.component';
 import { PostNoticeComponent } from './notice/post-notice/post-notice.component';
 
 @NgModule({
@@ -21,7 +20,6 @@ import { PostNoticeComponent } from './notice/post-notice/post-notice.component'
     DiaryComponent,
     TestsComponent,
     NoticeComponent,
-    ElementTableComponent,
     PostNoticeComponent,
     AttendanceComponent,
     AssignmentComponent,

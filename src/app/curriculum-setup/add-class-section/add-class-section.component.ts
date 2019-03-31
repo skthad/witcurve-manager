@@ -29,7 +29,6 @@ export class AddClassSectionComponent implements OnInit, OnDestroy {
               private confirmPopupService: ConfirmPopupService,
               private standardService: StandardService,
               private globalService: GlobalService,
-              private globalConstantsService: GlobalConstantsService,
               private authenticationService: AuthenticationService,
               private authoritiesService: AuthoritiesService) {}
 
