@@ -14,6 +14,9 @@ h3 {
 .content-details {
 
 }
+.add-topic{
+  margin-left: 25px;
+}
 
 .content-unit {
   padding: 3rem;
@@ -31,8 +34,9 @@ h3 {
     margin-right: 3rem;
   }
   .desc{
-    width:25rem;
+    width: 100%;
     margin-right: 3rem;
+    display: block;
   }
   .title-row {
     display: flex;

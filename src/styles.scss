@@ -444,7 +444,7 @@ input[type="checkbox"].switch-checkbox:checked:after{
 /*========================================================
 ACCORDIAN STYLINGS
 =========================================================*/
-.mat-accordion {
+.nav-list{  .mat-accordion {
   .mat-expansion-panel-body {
     padding: 0;
 
@@ -454,6 +454,7 @@ ACCORDIAN STYLINGS
       margin-bottom: 0 !important;
     }
   }
+}
 }
 
 /*==========================================================
