@@ -20,78 +20,33 @@
     </mat-form-field>
   </div>
 
-  <mat-tab-group (selectedTabChange)="tabChanged($event)" *ngIf="standardId">
-    <mat-tab>
-      <ng-template mat-tab-label>
-        Attendance Report
-      </ng-template>
-      <div class="att-report margin-top-10">
-        <div>
-          <mat-form-field class="example-full-width">
-            <input matInput [(ngModel)]="selectedDate" (dateChange)="fetchFresh()" [min]="minDate" [max]="maxDate" [matDatepicker]="picker" placeholder="Choose a date">
-            <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
-            <mat-datepicker #picker></mat-datepicker>
-          </mat-form-field>
-        </div>
-        <table class="table table-hover" *ngIf="rawAttendance">
-          <thead>
-          <tr>
-            <th>NAME</th>
-            <th *ngFor="let d of dateHeader" class="date-h">{{d.display}}</th>
-          </tr>
-          </thead>
+  <div>
+    Attendance Report
+  </div>
+  <div class="att-report margin-top-10" *ngIf="standardId">
+    <div>
+      <mat-form-field class="example-full-width">
+        <input matInput [(ngModel)]="selectedDate" (dateChange)="fetchFresh()" [min]="minDate" [max]="maxDate" [matDatepicker]="picker" placeholder="Choose a date">
+        <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+      </mat-form-field>
+    </div>
+    <table class="table table-hover" *ngIf="rawAttendance">
+      <thead>
+      <tr>
+        <th>NAME</th>
+        <th *ngFor="let d of dateHeader" class="date-h">{{d.display}}</th>
+      </tr>
+      </thead>
 
-          <tbody>
-          <tr *ngFor="let key of keys(rawAttendance)">
-            <td>{{rawAttendance[key][0].studentName}}</td>
-            <td *ngFor="let d of dateHeader" class="date-h text-center">
-              <div class="chip-att" *ngIf="findAttForDate(d, key)">{{findAttForDate(d, key)}}</div>
-            </td>
-          </tr>
-          </tbody>
-        </table>
-      </div>
-    </mat-tab>
-
-    <mat-tab>
-      <ng-template mat-tab-label>
-        Take Attendance
-      </ng-template>
-      <div class="att-take margin-top-10">
-        <table class="table table-striped">
-          <thead>
-          <tr>
-            <th>#</th>
-            <th>NAME</th>
-            <th>Admission ID</th>
-            <th>MARK ATTENDANCE</th>
-          </tr>
-          </thead>
-
-          <tbody>
-          <tr *ngFor="let st of studentList; let i = index">
-            <td>{{i + 1}}</td>
-            <td>{{st.firstName + ' ' + st.lastName}}</td>
-            <td>{{st.admissionId}}</td>
-            <td>
-              <div *ngIf="st.isSaved">
-                {{st.attendance}}
-                &nbsp;
-                <a (click)="st.isSaved = false;"><i class="fa fa-pencil"></i></a>
-              </div>
-
-              <div *ngIf="!st.isSaved">
-                <select [(ngModel)]="st.attendance">
-                  <option [value]="type.value" *ngFor="let type of attTypes">{{type.name}}</option>
-                </select>
-                &nbsp;
-                <a (click)="saveAtt(st)"><i class="fa fa-save"></i></a>
-              </div>
-            </td>
-          </tr>
-          </tbody>
-        </table>
-      </div>
-    </mat-tab>
-  </mat-tab-group>
+      <tbody>
+      <tr *ngFor="let key of keys(rawAttendance)">
+        <td>{{rawAttendance[key][0].studentName}}</td>
+        <td *ngFor="let d of dateHeader" class="date-h text-center">
+          <div class="chip-att" *ngIf="findAttForDate(d, key)">{{findAttForDate(d, key)}}</div>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
 </div>

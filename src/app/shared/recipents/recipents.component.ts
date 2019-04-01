@@ -1,4 +1,4 @@
-import { Component, EventEmitter, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
 import { SelectClassSectionComponent } from '../select-class-section/select-class-section.component';
 import { MatTableDataSource } from '@angular/material';
 import { Subscription } from 'rxjs';
@@ -33,9 +33,18 @@ export class RecipentsComponent implements OnInit, OnDestroy {
   allStudents = false;
   selectStudents = false;
   csFormatted = [];
+  classTeacherStandardOptionChecked = false;
   @ViewChild(SelectClassSectionComponent) selectClassSectionComponent: SelectClassSectionComponent;
   @Output() filterChanged = new EventEmitter();
   subscriptionList: Subscription[] = [];
+
+  @Input() hasStaffNoticeFullAccess = true;
+  @Input() hasAllStudentNoticeFullAccess = true;
+  @Input() hasStudentNoticeFullAccess = true;
+  @Input() isClassTeacher = false;
+  @Input() isNoticePage = false;
+  @Input() classTeacherStandardId;
+  @Input() classTeacherStandardName;
 
   constructor(private recipentService: RecipentService) {}
   ngOnInit() {
@@ -71,6 +80,24 @@ export class RecipentsComponent implements OnInit, OnDestroy {
         value: this.selectStudents
       })
     }
+  }
+
+  standardSelectedByClassTeacher() {
+    const csFormatted = [{
+      sections: [{
+        stdId: this.classTeacherStandardId,
+        isSelected: this.classTeacherStandardOptionChecked
+      }],
+    }];
+    this.filterChanged.emit({
+      type: 'csFormatted',
+      value: csFormatted
+    })
+    this.filterChanged.emit({
+      type: 'selectStudents',
+      value: this.classTeacherStandardOptionChecked
+    })
+    this.classTeacherStandardOptionChecked = false;
   }
 
   unitCsUnChecked(s) {

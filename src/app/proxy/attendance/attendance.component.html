@@ -1,0 +1,44 @@
+<div class="class-section-dropdown-divs">
+  <div class="class-dropdown-div">
+    <class-dropdown (classChanged)="changeClass($event)"></class-dropdown>
+  </div>
+  <div class="section-dropdown-div">
+    <sections-dropdown *ngIf="grade" [selectedSection]="standardId"
+                       [selectedGrade]="grade" (sectionChanged)="sectionChanged($event)"></sections-dropdown>
+  </div>
+</div>
+<div class="att-take margin-top-10" *ngIf="standardId">
+  <table class="table table-striped">
+    <thead>
+    <tr>
+      <th>#</th>
+      <th>NAME</th>
+      <th>Admission ID</th>
+      <th>MARK ATTENDANCE</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr *ngFor="let st of studentList; let i = index">
+      <td>{{i + 1}}</td>
+      <td>{{st.firstName + ' ' + st.lastName}}</td>
+      <td>{{st.admissionId}}</td>
+      <td>
+        <div *ngIf="st.isSaved">
+          {{st.attendance}}
+          &nbsp;
+          <a (click)="st.isSaved = false;"><i class="fa fa-pencil"></i></a>
+        </div>
+
+        <div *ngIf="!st.isSaved">
+          <select [(ngModel)]="st.attendance">
+            <option [value]="type.value" *ngFor="let type of attTypes">{{type.name}}</option>
+          </select>
+          &nbsp;
+          <a (click)="saveAtt(st)"><i class="fa fa-save"></i></a>
+        </div>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+</div>

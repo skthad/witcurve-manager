@@ -20,6 +20,7 @@ export class InteractionGuard implements CanActivate {
 
   canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot) {
     const currentUser = this.authenticationService.getUserContext();
+    const { data: {authorities} } = route;
     if (currentUser) {
       // check if route is restricted by role
       if (!currentUser.currentUser ||
@@ -29,7 +30,20 @@ export class InteractionGuard implements CanActivate {
         this.router.navigate(['/']);
         return false;
       }
+      if (authorities) {
+        authorities.forEach((authority) => {
+          const { userType, canLoad } = authority;
+          if (userType && userType === currentUser.currentUser.type) {
+            if (canLoad !== undefined && !canLoad) {
+              this.toastr.error('No Access for Integration', 'Error', {closeButton: true});
+              // role not authorised so redirect to home page
+              this.router.navigate(['/']);
+              return false;
+            }
+          }
+        })
 
+      }
       // authorised so return true
       return true;
     }

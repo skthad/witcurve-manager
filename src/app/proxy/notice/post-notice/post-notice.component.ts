@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, Input, OnDestroy, OnInit } from '@angular/core';
 import { ToastrService } from 'ngx-toastr';
 import { MessageService } from '../../../_service/message.service';
 import { Subscription } from 'rxjs';
@@ -26,6 +26,13 @@ export class PostNoticeComponent implements OnInit, OnDestroy {
   existingTags = [];
   tagForm: FormGroup;
   isNewTag = false;
+
+  @Input() hasStaffNoticeFullAccess = false;
+  @Input() hasAllStudentNoticeFullAccess = false;
+  @Input() hasStudentNoticeFullAccess = false;
+  @Input() isClassTeacher = false;
+  @Input() classTeacherStandardId;
+  @Input() classTeacherStandardName;
 
   subscriptionList: Subscription[] = [];
   constructor(private toastr: ToastrService,
