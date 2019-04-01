@@ -177,6 +177,7 @@ export class SyllabusComponent implements OnInit {
   }
 
   toggleChildren(cont) {
+    cont.parent.showChildren = !cont.parent.showChildren;
     cont.showChildren = !cont.showChildren;
   }
 

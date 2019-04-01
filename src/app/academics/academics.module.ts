@@ -23,6 +23,7 @@ import {SyllabusService} from '../_service/syllabus.service';
 import { StatusDialogComponent } from './exam/status-dialog/status-dialog.component';
 import { MatDialogModule } from '@angular/material';
 import { ResultsComponent } from './results/results.component';
+import {MatExpansionModule} from '@angular/material/expansion';
 
 
 @NgModule({
@@ -37,6 +38,7 @@ import { ResultsComponent } from './results/results.component';
       MatCardModule,
       MatDatepickerModule,
       MatSlideToggleModule,
+      MatExpansionModule,
       MatTableModule,
       MatButtonToggleModule,
       MatSelectModule,
