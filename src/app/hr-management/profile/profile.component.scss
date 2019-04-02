@@ -94,3 +94,28 @@
     border: 1px solid darkred;
   }
 }
+/*-----PDF Style start-----*/
+#print-pdf {
+  width: 100%;
+  overflow-x: hidden;
+  background: #ffffff !important;
+  margin: 15px auto;
+}
+.pdf-heading {
+  margin-bottom: 10px;
+  padding: 20px 20px 10px;
+  border-bottom: 3px solid #171923;
+  img {
+    margin: 20px;
+    width: 250px;
+  }
+  h4{
+    font-size: 22px;
+  }
+  p {
+    margin-bottom: 0;
+    font-size: 12px;
+    font-weight: bold;
+  }
+}
+/*-----PDF Style end-----*/
