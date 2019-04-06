@@ -8,6 +8,9 @@ import { ToastrService } from 'ngx-toastr';
 import { MessageService } from '../../_service/message.service';
 import { AuthoritiesService } from '../../_service/authorities.service';
 import { GlobalService } from 'src/app/_service/global.service';
+import { switchMap } from 'rxjs/operators';
+import { FormBuilder, FormGroup } from '@angular/forms';
+import { RecipentService } from '../../shared/recipents/recipent.service';
 
 @Component({
   selector: 'app-notice',
@@ -63,12 +66,16 @@ export class NoticeComponent implements OnInit, OnDestroy {
   classTeacherStandardId;
   classTeacherStandardName;
 
+  tagForm: FormGroup;
+  existingTags = [];
+
   constructor(private authenticationService: AuthenticationService,
               private globalService: GlobalService,
               private staffService: StaffService,
               private messService: MessageService,
               private authoritiesService: AuthoritiesService,
-              private cdRef: ChangeDetectorRef) {}
+              private cdRef: ChangeDetectorRef,
+              private fb: FormBuilder) {}
 
   ngOnInit() {
     this.initialSetup();
@@ -86,7 +93,8 @@ export class NoticeComponent implements OnInit, OnDestroy {
       }
       this.getNotices();
     }));
-    this.getAllTags();
+    // this.getAllTags();
+    this.autoPopulateTags();
   }
 
   checkIsClassTeacher(staffStandards, teacherId) {
@@ -98,6 +106,32 @@ export class NoticeComponent implements OnInit, OnDestroy {
         return;
       }
     });
+  }
+
+  autoPopulateTags() {
+    this.tagForm = this.fb.group({
+      'keyword': [
+        {value: ''}],
+    });
+    this.tagForm
+      .get('keyword')
+      .valueChanges
+      .pipe(
+        switchMap(value => {
+            if (value.length > 2) {
+              return this.messService.searchKeywords(value);
+            }
+            return [];
+          }
+        )
+      )
+      .subscribe(tags => {
+        this.existingTags = tags;
+      });
+  }
+
+  displayFn(tag): string | undefined {
+    return tag.name ? tag.name : (typeof tag.value !== undefined ? tag.value : tag);
   }
 
   getNotices() {
@@ -151,7 +185,6 @@ export class NoticeComponent implements OnInit, OnDestroy {
   }
 
   getSelectedFiltersKeys() {
-    console.log(Object.keys(this.selectedFilters));
     return Object.keys(this.selectedFilters);
   }
 
@@ -169,9 +202,6 @@ export class NoticeComponent implements OnInit, OnDestroy {
       if (type === 'date') {
         return moment(val).format('YYYY-MM-DD');
       }
-      if (type === this.filterTagNames.tags) {
-        return val.label;
-      }
       if (type === this.filterTagNames.section || type === this.filterTagNames.section ) {
         return val;
       }
@@ -181,11 +211,16 @@ export class NoticeComponent implements OnInit, OnDestroy {
 
   tagsChanged($event) {
     // console.log($event);
-    if ($event && $event.length > 0) {
-      this.selectedFilters['tags'] = $event;
+
+    if ($event.option.value && $event.option.value.name) {
+      if (!this.selectedFilters['tags']) {
+        this.selectedFilters['tags'] = [];
+      }
+      this.selectedFilters['tags'].push($event.option.value.name);
     } else {
       delete this.selectedFilters['tags'];
     }
+    this.autoPopulateTags();
     this.getNotices();
   }
 
@@ -210,23 +245,29 @@ export class NoticeComponent implements OnInit, OnDestroy {
   changePostNotice(val) {
     if (!val) {
       this.getNotices();
-      this.getAllTags();
+      // this.getAllTags();
+      this.autoPopulateTags();
     }
     this.initialSetup();
     this.postNotice = val;
   }
 
-  removeTag(filter, type) {
+  removeTag(value, type) {
     if (type === 'section') {
       const slSections = Object.assign([], this.selectedSections);
       this.selectedSections = [];
-      this.selectedSections = this.globalService.removeFromArray(slSections, filter);
+      this.selectedSections = this.globalService.removeFromArray(slSections, value);
       this.filterChanged('selectedSections', this.selectedSections);
     } else if (type === 'class') {
       const slClasses = Object.assign([], this.selectedClasses);
       this.selectedClasses = [];
-      this.selectedClasses = this.globalService.removeFromArray(slClasses, filter);
+      this.selectedClasses = this.globalService.removeFromArray(slClasses, value);
       this.filterChanged('selectedClasses', this.selectedClasses);
+    } else if (type === 'tags') {
+      this.selectedFilters['tags'] = this.globalService.removeFromArray(this.selectedFilters['tags'], value);
+      if (!this.selectedFilters['tags'] || this.selectedFilters['tags'].length === 0) {
+        delete this.selectedFilters['tags'];
+      }
     }
     this.getNotices();
   }

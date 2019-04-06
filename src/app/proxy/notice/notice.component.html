@@ -5,8 +5,6 @@
     <div class="filter-date-div filter-div">
       <div class="filter-heading">
         <span>Dates</span>
-        <!--<i *ngIf="!showDateFilter" class="fa fa-chevron-circle-down float-right" aria-hidden="true" (click)="changeFilterView('showDateFilter', true)"></i>-->
-        <!--<i *ngIf="showDateFilter" class="fa fa-chevron-circle-up float-right" aria-hidden="true" (click)="changeFilterView('showDateFilter', false)"></i>-->
       </div>
       <div class="filter-date-body filter-div-body">
         <div>
@@ -30,23 +28,30 @@
     <div class="filter-tags-div filter-div">
       <div class="filter-heading">
         <span>Tags</span>
-        <!--<i *ngIf="!showTagsFilter" class="fa fa-chevron-circle-down float-right" aria-hidden="true" (click)="changeFilterView('showTagsFilter', true)"></i>-->
-        <!--<i *ngIf="showTagsFilter" class="fa fa-chevron-circle-up float-right" aria-hidden="true" (click)="changeFilterView('showTagsFilter', false)"></i>-->
       </div>
       <div class="filter-tags-body filter-div-body">
-        <app-multi-select-dropdown-with-filter
-          class="input-fields"
-          (selectionChanged)="tagsChanged($event)"
-          [options]="tagsData"
-          [placeholder]="'Select Tags'"
-        ></app-multi-select-dropdown-with-filter>
+        <!--<app-multi-select-dropdown-with-filter-->
+          <!--class="input-fields"-->
+          <!--(selectionChanged)="tagsChanged($event)"-->
+          <!--[options]="tagsData"-->
+          <!--[placeholder]="'Select Tags'"-->
+        <!--&gt;</app-multi-select-dropdown-with-filter>-->
+        <form class="master-subject-form" [formGroup]='tagForm'>
+          <mat-form-field>
+            <input matInput placeholder="Tags"
+                   [matAutocomplete]="auto" formControlName='keyword'>
+          </mat-form-field>
+          <mat-autocomplete #auto="matAutocomplete" [displayWith]="displayFn" (optionSelected)="tagsChanged($event)">
+            <mat-option *ngFor="let tg of existingTags" [value]="tg">
+              <span>{{ tg.name }}</span>
+            </mat-option>
+          </mat-autocomplete>
+        </form>
       </div>
     </div>
     <div class="filter-subjects-div filter-div">
       <div class="filter-heading">
         <span>Class/Section</span>
-        <!--<i *ngIf="!showClassFilter" class="fa fa-chevron-circle-down float-right" aria-hidden="true" (click)="changeFilterView('showClassFilter', true)"></i>-->
-        <!--<i *ngIf="showClassFilter" class="fa fa-chevron-circle-up float-right" aria-hidden="true" (click)="changeFilterView('showClassFilter', false)"></i>-->
       </div>
       <div class="filter-subjects-body filter-div-body">
         <div>
