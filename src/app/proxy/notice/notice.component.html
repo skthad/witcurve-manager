@@ -62,28 +62,28 @@
             [selectedGrades]="selectedClasses"
             [selectedSections]="selectedSections"
             (sectionsChanged)="filterChanged('selectedSections', $event)"
+            [isAllSectionsSelectedBasedOnClass]="true"
           >
           </sections-dropdown>
         </div>
       </div>
     </div>
   </div>
-  <div class="selected-filters-container">
+  <div class="selected-filters-container" *ngIf="getSelectedFiltersKeys().length > 0">
     <ng-container *ngFor="let filterType of getSelectedFiltersKeys()">
       <ng-container *ngIf="!isArray(selectedFilters[filterType])">
         <div class="single-filter-tag">
-          {{ filterTagNames[filterType] }} : {{ getFilterValueText(selectedFilters[filterType], 'date') }}
-          <span class="fa fa-close tag-d"></span>
+          {{ filterTagNames[filterType] }}: {{ getFilterValueText(selectedFilters[filterType], 'date') }}
+          <span class="fa fa-close tag-d pointer"></span>
         </div>
       </ng-container>
       <ng-container *ngIf="isArray(selectedFilters[filterType])">
-        <div class="d-inline-block">
+        <div class="d-inline-block" *ngIf="selectedFilters[filterType].length > 0">
           {{ filterTagNames[filterType] }} :
           <ng-container *ngFor="let filter of selectedFilters[filterType]">
-
               <div class="single-filter-tag">
-                {{ getFilterValueText(filter, 'tag') }}
-                <span class="fa fa-close tag-d"></span>
+                {{ getFilterValueText(filter, filterTagNames[filterType]) }}
+                <span class="fa fa-close tag-d pointer" (click)="removeTag(filter, filterType)"></span>
               </div>
           </ng-container>
         </div>
@@ -94,46 +94,6 @@
     <div class="pagination-div">
       <ngb-pagination [collectionSize]="totalElements" [(page)]="page" [maxSize]="5" [boundaryLinks]="true"></ngb-pagination>
     </div>
-    <!--<table mat-table [dataSource]="dataSource" matSort>-->
-      <!--&lt;!&ndash; Name Column &ndash;&gt;-->
-      <!--<ng-container matColumnDef="title">-->
-        <!--<th mat-header-cell class="min-notice-table-th" *matHeaderCellDef mat-sort-header> Title </th>-->
-        <!--<td mat-cell *matCellDef="let row"> {{row.name}} </td>-->
-      <!--</ng-container>-->
-
-      <!--<ng-container matColumnDef="description">-->
-        <!--<th mat-header-cell class="description-th" *matHeaderCellDef mat-sort-header> Description </th>-->
-        <!--<td mat-cell *matCellDef="let row"> {{row.description}} </td>-->
-      <!--</ng-container>-->
-
-      <!--<ng-container matColumnDef="date">-->
-        <!--<th mat-header-cell class="min-notice-table-th" *matHeaderCellDef> Date </th>-->
-        <!--<td mat-cell *matCellDef="let row"> {{row.date}} </td>-->
-      <!--</ng-container>-->
-
-      <!--<ng-container matColumnDef="postedBy">-->
-        <!--<th mat-header-cell class="min-notice-table-th" *matHeaderCellDef> Posted By </th>-->
-        <!--<td mat-cell *matCellDef="let row">-->
-          <!--{{row.signature}}-->
-        <!--</td>-->
-      <!--</ng-container>-->
-
-      <!--<ng-container matColumnDef="noticeTo">-->
-        <!--<th mat-header-cell class="min-notice-table-th" *matHeaderCellDef> Notice To </th>-->
-        <!--<td mat-cell *matCellDef="let row">-->
-          <!--<span *ngIf="row.type === 'STAFF_NOTICE'">-->
-            <!--All Staff-->
-          <!--</span>-->
-          <!--<span *ngIf="row.type === 'NOTICE'">-->
-              <!--{{row.standardName ? row.standardName : "All Students"}}-->
-          <!--</span>-->
-        <!--</td>-->
-      <!--</ng-container>-->
-
-      <!--<tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>-->
-      <!--<tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>-->
-    <!--</table>-->
-    <!--<mat-paginator #paginator [pageSizeOptions]="[10, 25, 50, 100]"></mat-paginator>-->
     <mat-card class="notice-card notice-div" *ngFor="let notice of noticeData">
       <mat-card-header>
         <mat-card-title>{{ notice.name }}</mat-card-title>

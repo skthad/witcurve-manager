@@ -13,9 +13,9 @@ export class SectionsDropdownComponent implements OnInit, OnChanges {
   /***when multiple grades are selected*/
   @Input() selectedGrades = [];
   @Input() multiple = false;
-  /***if multiple use sectionsChanged***/
+  /***if multiple select dropdown, use sectionsChanged***/
   @Output() sectionsChanged = new EventEmitter();
-  /***if not multiple use sectionChanged***/
+  /***if not multiple select dropdown, use sectionChanged***/
   @Output() sectionChanged = new EventEmitter();
   @Input() selectedSections = [];
   @Input() selectedSection;
@@ -24,8 +24,9 @@ export class SectionsDropdownComponent implements OnInit, OnChanges {
   /***contains sections for all the grades selected***/
   allGradeSections = [];
 
-  /***true when you want selected section to be show in dropdown*/
+  /***true when you want custom sections to be show in dropdown*/
   @Input() isCustomSections = false;
+  @Input() isAllSectionsSelectedBasedOnClass = false;
   @Input() sectionsData = [];
   customMultipleSections = [];
   constructor(private globalService: GlobalService,
@@ -94,19 +95,37 @@ export class SectionsDropdownComponent implements OnInit, OnChanges {
 
   updateAllGradeSections() {
     this.allGradeSections = [];
+    if (this.isAllSectionsSelectedBasedOnClass) {
+      this.selectedSections = [];
+    }
     for (const grade of this.selectedGrades) {
       for (const section of this.gradesList[grade].sections) {
-        this.allGradeSections.push({...section})
+        this.allGradeSections.push({...section});
+        if (this.isAllSectionsSelectedBasedOnClass && !this.selectedSections.includes(section.id)) {
+          this.selectedSections.push(section.id);
+        }
       }
+    }
+    if (this.isAllSectionsSelectedBasedOnClass && this.selectedSections) {
+      this.sectionsChanged.emit(this.selectedSections);
     }
   }
 
   updateCustomeGradeSections() {
     this.customMultipleSections = [];
+    if (this.isAllSectionsSelectedBasedOnClass) {
+      this.selectedSections = [];
+    }
     for (const grade of this.selectedGrades) {
       for (const section of this.gradesList[grade].sections) {
-        this.customMultipleSections.push({...section})
+        this.customMultipleSections.push({...section});
+        if (this.isAllSectionsSelectedBasedOnClass && !this.selectedSections.includes(section.id)) {
+          this.selectedSections.push(section.id);
+        }
       }
+    }
+    if (this.isAllSectionsSelectedBasedOnClass && this.selectedSections) {
+      this.sectionsChanged.emit(this.selectedSections);
     }
   }
 

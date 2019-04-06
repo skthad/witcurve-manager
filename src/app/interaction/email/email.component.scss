@@ -1,0 +1,31 @@
+.email-container {
+
+}
+.email-text, .email-title {
+  width: 100%;
+  textarea.message {
+    width: 100%;
+    height: 100px !important;
+    background-color: #ffffff;
+    text-align: left;
+  }
+}
+
+.background-w, .cs-container, .message, .title {
+  width: 60%;
+  margin: 10px auto;
+  text-align: left;
+  background-color: #ffffff;
+}
+
+.background-w {
+  padding: 10px 20px;
+}
+
+.example-margin {
+  margin-right: 10px;
+}
+
+.message {
+  padding: 20px;
+}

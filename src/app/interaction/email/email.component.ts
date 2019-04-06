@@ -1,4 +1,6 @@
 import { Component, OnInit } from '@angular/core';
+import { ToastrService } from 'ngx-toastr';
+import { MessageService } from '../../_service/message.service';
 
 @Component({
   selector: 'app-email',
@@ -6,10 +8,56 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./email.component.scss']
 })
 export class EmailComponent implements OnInit {
-
-  constructor() { }
+  staffs = false;
+  allStudents = false;
+  selectStudents = false;
+  messageBody = '';
+  csFormatted = [];
+  title = '';
+  constructor(private toastr: ToastrService, private messService: MessageService) { }
 
   ngOnInit() {
   }
 
+  recipentChanged(data) {
+    this[data.type] = data.value;
+  }
+
+  getSelectedGrades() {
+    const sg = [];
+    for (const std of this.csFormatted) {
+      for (const sec of std.sections) {
+        if (sec.isSelected) {
+          sg.push(sec.stdId);
+        }
+      }
+    }
+    return sg;
+  }
+
+  postBulkEmail() {
+    const sg = this.getSelectedGrades();
+    const messObj = {};
+    if (this.selectStudents && !this.staffs && sg.length === 0) {
+      this.toastr.error('Select Recipients', 'Error', { closeButton: true });
+      return;
+    } else if (!this.title || this.title.trim() === '') {
+      this.toastr.error('Please add title', 'Error', { closeButton: true });
+      return;
+    }else if (this.messageBody.trim() === '') {
+      this.toastr.error('Message Body is Empty', 'Error', { closeButton: true });
+      return;
+    } else {
+      messObj['title'] = this.title;
+      messObj['body'] = this.messageBody;
+      if (this.allStudents) {
+        messObj['studentList'] = '-1';
+      } else if (sg.length !== 0) {
+        messObj['standardList'] = sg.join(',');
+      }
+      if (this.staffs) {
+        messObj['staffList'] = '-1';
+      }
+    }
+  }
 }
