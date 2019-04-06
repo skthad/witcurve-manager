@@ -35,6 +35,10 @@ export class PostNoticeComponent implements OnInit, OnDestroy {
   @Input() classTeacherStandardName;
 
   subscriptionList: Subscription[] = [];
+
+  sendAsSMS = false;
+  sendAsEmail = false;
+
   constructor(private toastr: ToastrService,
               private messService: MessageService,
               private authenticationService: AuthenticationService,
