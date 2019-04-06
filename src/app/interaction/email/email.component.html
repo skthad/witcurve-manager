@@ -1,3 +1,16 @@
-<p>
-  email works!
-</p>
+<div class="email-container">
+  <app-recipent (filterChanged)="recipentChanged($event)"></app-recipent>
+  <div class="title">
+    <mat-form-field class="email-title">
+      <input matInput placeholder="Title" [(ngModel)]="title">
+    </mat-form-field>
+  </div>
+
+  <div class="message">
+    <mat-form-field class="email-text">
+      <textarea [(ngModel)]="messageBody" class="message" matInput #message placeholder="Message"></textarea>
+    </mat-form-field>
+    <br>
+    <button (click)="postBulkEmail()" mat-raised-button>Post Message</button>
+  </div>
+</div>

@@ -104,4 +104,12 @@ export class GlobalService {
     }
     return false;
   }
+
+  removeFromArray(array, elem) {
+    if (array.includes(elem)) {
+      const index = array.indexOf(elem);
+      array.splice(index, 1);
+    }
+    return array;
+  }
 }

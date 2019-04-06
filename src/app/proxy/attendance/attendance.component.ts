@@ -51,6 +51,7 @@ export class AttendanceComponent implements OnInit {
   }
 
   setUpTakeAttendance() {
+    this.studentList = [];
     forkJoin(
       this.studentService.getStudentByStandardId(this.standardId),
       this.studentService.getTodaysAttendanceByClassId(this.standardId)
