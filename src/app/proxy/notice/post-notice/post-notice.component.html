@@ -36,7 +36,7 @@
             </mat-form-field>
             <mat-autocomplete #auto="matAutocomplete" [displayWith]="displayFn" (optionSelected)="onTagSelectionChanged($event)">
               <mat-option *ngFor="let tg of existingTags" [value]="tg">
-                <span>{{ tg.name }}</span>
+                <span>{{ tg }}</span>
               </mat-option>
             </mat-autocomplete>
           </form>

@@ -1,7 +1,7 @@
 import { Component, Input, OnDestroy, OnInit } from '@angular/core';
 import { ToastrService } from 'ngx-toastr';
 import { MessageService } from '../../../_service/message.service';
-import { Subscription } from 'rxjs';
+import { Subscription, forkJoin } from 'rxjs';
 import { AuthenticationService } from '../../../_service/auth.service';
 import { RecipentService } from '../../../shared/recipents/recipent.service';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
@@ -67,8 +67,7 @@ export class PostNoticeComponent implements OnInit, OnDestroy {
 
   autoPopulateTags() {
     this.tagForm = this.fb.group({
-      'keyword': [
-        {value: ''}],
+      'keyword': [''],
     });
     this.tagForm
       .get('keyword')
@@ -76,7 +75,7 @@ export class PostNoticeComponent implements OnInit, OnDestroy {
       .pipe(
         switchMap(value => {
             if (value.length > 2) {
-              return this.messService.searchKeywords(value);
+              return this.messService.searchKeywords(value, this.schoolInfoId);
             }
             this.isNewTag = false;
             return [];
@@ -90,13 +89,14 @@ export class PostNoticeComponent implements OnInit, OnDestroy {
   }
 
   displayFn(tag): string | undefined {
-    return tag.name ? tag.name : (typeof tag.value !== undefined ? tag.value : tag);
+    // return tag.name ? tag.name : (typeof tag.value !== undefined ? tag.value : tag);
+    return tag;
   }
 
   onTagSelectionChanged($event) {
     this.isNewTag = false;
-    if ($event.option.value && $event.option.value.name) {
-      this.addTag($event.option.value.name);
+    if ($event.option.value) {
+      this.addTag($event.option.value);
       this.autoPopulateTags();
     }
   }
@@ -217,14 +217,31 @@ export class PostNoticeComponent implements OnInit, OnDestroy {
           notices.push(obj);
         }
       }
-      this.messService.createNotice(notices).subscribe(data => {
-        this.toastr.success('Notices Added', 'Success', { closeButton: true });
-        this.initialData();
-        this.recipentService.emitRecipentUpdate();
-      }, err => {
-        this.toastr.error(err, 'Error', { closeButton: true });
-      });
+
+      const requests = [];
+
+      requests.push(this.messService.createNotice(notices));
+
+      if (this.sendAsSMS) {
+        //TODO change it based on msgObj
+        requests.push(this.messService.postBulkMessage(notices));
+      }
+      if (this.sendAsEmail) {
+        //TODO change it based on emailObj
+        requests.push(this.messService.postBulkMessage(notices));
+      }
+      this.postNotices(requests);
     }
+  }
+
+  postNotices(requests) {
+    forkJoin(requests).subscribe(([r1, r2]) => {
+      this.toastr.success('Notices Added', 'Success', { closeButton: true });
+      this.initialData();
+      this.recipentService.emitRecipentUpdate();
+    }, (err) => {
+      this.toastr.error(err, 'Error', { closeButton: true });
+    });
   }
 
   ngOnDestroy() {
