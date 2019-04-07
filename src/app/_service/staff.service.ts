@@ -169,6 +169,10 @@ export class StaffService {
     return this.http.get<any>(`${environment.apiUrl}/api/staff-eligibility/staff/${id}`);
   }
 
+  getStaffBySchoolInfo(schoolInfoId) {
+    return this.http.get<any>(`${environment.apiUrl}/api/staff-eligibility/school-info/${schoolInfoId}`);
+  }
+
   getStaffBySchoolInfoAndSubjectAndGrade(schoolInfoId, masterSubject, grade) {
     return this.http.get<any>(`${environment.apiUrl}/api/staff-eligibility/school-info/${schoolInfoId}?subject=${masterSubject}&grade=${grade}`);
   }
