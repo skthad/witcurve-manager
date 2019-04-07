@@ -72,6 +72,13 @@ export class AddStaffComponent implements OnInit {
       'dateOfBirth': [this.staffInfo ? new Date(this.staffInfo.dateOfBirth) : '', Validators.required],
       'primaryPhone': [this.staffInfo ? this.staffInfo.primaryPhone : '', [Validators.required, Validators.pattern('(6|7|8|9)\\d{9}')]],
       'secondaryPhone': [this.staffInfo ? this.staffInfo.secondaryPhone : null, [Validators.pattern('(6|7|8|9)\\d{9}')]],
+      'highestEducationalQualification': [this.staffInfo ? this.staffInfo.highestEducationalQualification : ''],
+      'aadhaarNo': [this.staffInfo ? this.staffInfo.aadhaarNo : ''],
+      'panNo': [this.staffInfo ? this.staffInfo.panNo : ''],
+      'bankName': [this.staffInfo ? this.staffInfo.bankName : ''],
+      'accountName': [this.staffInfo ? this.staffInfo.accountName : ''],
+      'accountNumber': [this.staffInfo ? this.staffInfo.accountNumber : ''],
+      'ifscCode': [this.staffInfo ? this.staffInfo.ifscCode : ''],
     });
   }
 
