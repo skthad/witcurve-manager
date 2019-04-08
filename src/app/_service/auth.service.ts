@@ -4,10 +4,12 @@ import { map } from 'rxjs/operators';
 
 import { environment } from '../../environments/environment';
 import {Observable, of} from 'rxjs';
+import {AuthoritiesService} from './authorities.service';
 
 @Injectable()
 export class AuthenticationService {
   isLoading = false;
+  isLoggedIn = false;
   constructor(private http: HttpClient) { }
 
   login(username: string, password: string) {
@@ -17,6 +19,7 @@ export class AuthenticationService {
         if (token && token.id_token) {
           // store user details and jwt token in local storage to keep user logged in between page refreshes
           localStorage.setItem('token_jwt', JSON.stringify(token));
+          this.isLoggedIn = true;
         }
         return token;
       }));
@@ -26,6 +29,7 @@ export class AuthenticationService {
     // remove user from local storage to log user out
     localStorage.removeItem('user_context');
     localStorage.removeItem('token_jwt');
+    this.isLoggedIn = true;
   }
 
   setUserContext() {

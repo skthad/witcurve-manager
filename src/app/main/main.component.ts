@@ -94,6 +94,7 @@ export class MainComponent implements OnInit {
   logout() {
       this.authenticationService.logout();
       this.checkLogin();
+      this.authoritiesService.checkUserContext();
   }
 
   changeMode() {
