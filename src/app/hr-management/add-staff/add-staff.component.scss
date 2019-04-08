@@ -7,30 +7,6 @@
 .mat-stepper-horizontal {
   background: transparent !important;
 }
-.col-num-3, .col-num-2, .col-num-5 {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 1rem;
-  .name {
-    width: 30%;
-  }
-  .address {
-    width: 48%;
-  }
-
-  .addex {
-    width: 18%;
-  }
-}
-
-.col-num-4 {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 1rem;
-  .name {
-    width: 24%;
-  }
-}
 
 .personal-info {
   border:1px dotted grey;
