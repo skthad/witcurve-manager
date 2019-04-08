@@ -29,7 +29,6 @@ export class AuthoritiesService {
 
   checkUserContext() {
     const interval = setInterval(() => {
-      console.log('hi');
       // logic resulting in exitCondition
       if (this.authenticationService.getUserContext()) {
         this.uc = this.authenticationService.getUserContext();
