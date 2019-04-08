@@ -6,7 +6,7 @@
         <div class="col-md-6">
           <mat-form-field appearance="outline" class="width-98">
             <mat-label>Admission ID</mat-label>
-            <input [disableControl]="formType === 'edit'" formControlName="admissionId" matInput placeholder="Admission ID">
+            <input required [disableControl]="formType === 'edit'" formControlName="admissionId" matInput placeholder="Admission ID">
             <mat-error *ngIf="studentFormGroup.get('admissionId').errors">{{getErrorMessage('admissionId')}}</mat-error>
           </mat-form-field>
         </div>
@@ -14,7 +14,7 @@
         <div class="col-md-6">
           <mat-form-field appearance="outline" class="width-98 pull-right">
             <mat-label>Date of Admission</mat-label>
-            <input [disableControl]="formType === 'edit'" matInput formControlName="admissionDate" [matDatepicker]="picker2" [max]="currentDate" placeholder="Date of Admission">
+            <input required [disableControl]="formType === 'edit'" matInput formControlName="admissionDate" [matDatepicker]="picker2" [max]="currentDate" placeholder="Date of Admission">
             <mat-error *ngIf="studentFormGroup.get('admissionDate').errors">{{getErrorMessage('admissionDate')}}</mat-error>
             <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
             <mat-datepicker #picker2></mat-datepicker>
@@ -25,7 +25,7 @@
       <div class="row">
         <div class="col-md-4">
           <mat-form-field class="width-98">
-            <input formControlName="firstName" matInput placeholder="First Name">
+            <input required formControlName="firstName" matInput placeholder="First Name">
             <mat-error *ngIf="studentFormGroup.get('firstName').errors">{{getErrorMessage('firstName')}}</mat-error>
           </mat-form-field>
         </div>
@@ -39,7 +39,7 @@
 
         <div class="col-md-4">
           <mat-form-field class="field" class="width-98 pull-right">
-            <input formControlName="lastName" matInput placeholder="Last Name">
+            <input required formControlName="lastName" matInput placeholder="Last Name">
             <mat-error *ngIf="studentFormGroup.get('lastName').errors">{{getErrorMessage('lastName')}}</mat-error>
           </mat-form-field>
         </div>
@@ -48,7 +48,7 @@
       <div class="row">
         <div class="col-md-6">
           <mat-form-field class="width-98">
-            <mat-select formControlName="gender" placeholder="Gender">
+            <mat-select required formControlName="gender" placeholder="Gender">
               <mat-option value="MALE">
                 Male
               </mat-option>
@@ -62,7 +62,7 @@
 
         <div class="col-md-6">
           <mat-form-field class="width-98 pull-right">
-            <input matInput formControlName="dateOfBirth" [matDatepicker]="picker1" [max]="currentDate" placeholder="DOB">
+            <input required matInput formControlName="dateOfBirth" [matDatepicker]="picker1" [max]="currentDate" placeholder="DOB">
             <mat-error *ngIf="studentFormGroup.get('dateOfBirth').errors">{{getErrorMessage('dateOfBirth')}}</mat-error>
             <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
             <mat-datepicker #picker1></mat-datepicker>
@@ -121,7 +121,7 @@
       <div class="row">
         <div class="col-md-6">
           <mat-form-field class="width-98">
-            <mat-select formControlName="category" placeholder="Category">
+            <mat-select required formControlName="category" placeholder="Category">
               <mat-option value="GENERAL">
                 General
               </mat-option>
@@ -184,7 +184,7 @@
       <div>
         <mat-form-field class="width-49">
           <span matPrefix>+91 &nbsp;</span>
-          <input formControlName="registeredMobileNumber" matInput placeholder="Registered Mobile Number" >
+          <input required formControlName="registeredMobileNumber" matInput placeholder="Registered Mobile Number" >
           <mat-error *ngIf="studentFormGroup.get('registeredMobileNumber').errors">{{getErrorMessage('registeredMobileNumber')}}</mat-error>
         </mat-form-field>
       </div>

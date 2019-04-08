@@ -81,7 +81,7 @@ export class AddStudentComponent implements OnInit {
       'motherTongue': [this.studentInfo ? this.studentInfo.motherTongue : ''],
       'caste': [this.studentInfo ? this.studentInfo.caste : ''],
       'subCaste': [this.studentInfo ? this.studentInfo.subCaste : ''],
-      'category': [this.studentInfo ? this.studentInfo.category : ''],
+      'category': [this.studentInfo ? this.studentInfo.category : '', [Validators.required]],
       'subCategory': [this.studentInfo ? this.studentInfo.subCategory : ''],
       'birthPlace': [this.studentInfo ? this.studentInfo.birthPlace : ''],
       'adhaarNo': [this.studentInfo ? this.studentInfo.adhaarNo : ''],
