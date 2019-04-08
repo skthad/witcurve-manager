@@ -29,7 +29,7 @@
               <mat-expansion-panel>
                 <mat-expansion-panel-header>
                   <mat-panel-title *ngIf="cont.parent.contentName" >
-                    {{cont.parent.index}}) {{cont.parent.contentName}}
+                    <span *ngIf="cont.parent.index" class="m-r-5">{{cont.parent.index}})  </span> <span>{{cont.parent.contentName}}</span>
                   </mat-panel-title>
                   <mat-panel-title *ngIf="!cont.parent.contentName" >
                     Click to add content
@@ -50,8 +50,7 @@
                   <input matInput placeholder="Description" [(ngModel)]="cont.parent.description">
                 </mat-form-field>
                 <button mat-flat-button color="primary" (click)="toggleChildren(cont)">
-                  <span *ngIf="!cont.parent.showChildren">Show</span> <span *ngIf="cont.parent.showChildren">Hide</span>
-                  <span>sub topics</span>
+                  <span *ngIf="!cont.parent.showChildren">Show </span> <span *ngIf="cont.parent.showChildren">Hide </span> <span>sub topics</span>
                 </button>
                 <button mat-flat-button color="primary" class="add-topic" (click)="newSubTopic(cont)" *ngIf="cont.parent.id" >
                   <span>Add Subtopic</span>
