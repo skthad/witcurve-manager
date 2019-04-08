@@ -239,7 +239,25 @@
           &nbsp;Payroll
         </ng-template>
         <div class="padding-15">
-          Payroll
+          <div class="padding-10"><i title="Print as PDF" class="link fa fa-file-pdf-o pull-right" (click)="printPayrolAsPDF()"></i></div>
+
+          <div id="print-pdf">
+            <div class="pdf-heading row">
+              <div class="col-sm-8">
+                <img src="../../../assets/images/WC_Logo.svg" alt="">
+              </div>
+              <div class="col-sm-4 text-right">
+                <h4>
+                  WitCurve Demo School
+                </h4>
+                <p>Opposite WitCurve Office</p>
+                <p>Address</p>
+                <p>City</p>
+                <br>
+                <p>Payslip for the month of February 2019</p>
+              </div>
+            </div>
+          </div>
         </div>
       </mat-tab>
     </mat-tab-group>

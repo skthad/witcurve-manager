@@ -3,148 +3,261 @@
     <mat-step [stepControl]="employeeFormGroup">
       <ng-template matStepLabel>Staff Detail</ng-template>
       <form autocomplete="false" (ngSubmit)="addUpdateStaff()" [formGroup]="employeeFormGroup" class="add-staff-form margin-top-15">
-        <mat-form-field>
-          <mat-select required formControlName="type" placeholder="Staff Role">
-            <mat-option value="TEACHING">
-              Teaching
-            </mat-option>
-            <mat-option value="NON_TEACHING">
-              Non Teaching
-            </mat-option>
-          </mat-select>
-        </mat-form-field>
+        <h5>Personal Details</h5>
+        <div class="form-section">
+          <div class="row">
+            <div class="col-md-6">
+              <mat-form-field appearance="outline" class="width-98">
+                <mat-label>Employee/Staff ID</mat-label>
+                <input required [disableControl]="formType === 'edit'" formControlName="employeeId" matInput placeholder="Employee/Staff ID" autocomplete="doNotAutoComplete">
+                <mat-error *ngIf="employeeFormGroup.get('employeeId').errors">{{getErrorMessage('employeeId')}}</mat-error>
+              </mat-form-field>
+            </div>
 
-        <mat-form-field class="margin-left-20">
-          <input required [disableControl]="formType === 'edit'" formControlName="employeeId" matInput placeholder="Employee/Staff ID" autocomplete="doNotAutoComplete">
-          <mat-error *ngIf="employeeFormGroup.get('employeeId').errors">{{getErrorMessage('employeeId')}}</mat-error>
-        </mat-form-field>
+            <div class="col-md-6">
+              <mat-form-field appearance="outline" class="width-98 pull-right">
+                <mat-label>Joining Date</mat-label>
+                <input required matInput formControlName="joiningDate" [matDatepicker]="picker" placeholder="Joining Date" autocomplete="new-password">
+                <mat-error *ngIf="employeeFormGroup.get('joiningDate').errors">{{getErrorMessage('joiningDate')}}</mat-error>
+                <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                <mat-datepicker #picker></mat-datepicker>
+              </mat-form-field>
+            </div>
+          </div>
 
-        <div class="col-num-4">
-          <mat-form-field class="name">
-            <input required formControlName="firstName" matInput placeholder="First Name" autocomplete="new-password">
-            <mat-error *ngIf="employeeFormGroup.get('firstName').errors">{{getErrorMessage('firstName')}}</mat-error>
-          </mat-form-field>
+          <div class="row">
+            <div class="col-md-6">
+              <mat-form-field appearance="outline" class="width-98">
+                <mat-label>Staff Type</mat-label>
+                <mat-select required formControlName="type" placeholder="Staff Type">
+                  <mat-option value="TEACHING">
+                    Teaching
+                  </mat-option>
+                  <mat-option value="NON_TEACHING">
+                    Non Teaching
+                  </mat-option>
+                </mat-select>
+                <mat-error *ngIf="employeeFormGroup.get('type').errors">{{getErrorMessage('type')}}</mat-error>
+              </mat-form-field>
+            </div>
 
-          <mat-form-field class="name">
-            <input formControlName="middleName" matInput placeholder="Middle Name" autocomplete="new-password">
-          </mat-form-field>
+            <div class="col-md-6">
+              <mat-form-field appearance="outline" class="width-98 pull-right">
+                <mat-label>Highest Qualification</mat-label>
+                <input formControlName="highestEducationalQualification" matInput placeholder="Highest Qualification" autocomplete="doNotAutoComplete">
+              </mat-form-field>
+            </div>
+          </div>
 
-          <mat-form-field class="name">
-            <input required formControlName="lastName" matInput placeholder="Last Name" autocomplete="new-password">
-            <mat-error *ngIf="employeeFormGroup.get('lastName').errors">{{getErrorMessage('lastName')}}</mat-error>
-          </mat-form-field>
+          <div class="row">
+            <div class="col-md-4">
+              <mat-form-field class="width-98">
+                <input required formControlName="firstName" matInput placeholder="First Name" autocomplete="new-password">
+                <mat-error *ngIf="employeeFormGroup.get('firstName').errors">{{getErrorMessage('firstName')}}</mat-error>
+              </mat-form-field>
+            </div>
 
-          <mat-form-field class="name">
-            <mat-select required formControlName="gender" placeholder="Gender">
-              <mat-option value="MALE">
-                Male
-              </mat-option>
-              <mat-option value="FEMALE">
-                Female
-              </mat-option>
-            </mat-select>
-            <mat-error *ngIf="employeeFormGroup.get('gender').errors">{{getErrorMessage('gender')}}</mat-error>
-          </mat-form-field>
+            <div class="col-md-4">
+              <mat-form-field class="width-98">
+                <input formControlName="middleName" matInput placeholder="Middle Name" autocomplete="new-password">
+              </mat-form-field>
+            </div>
+
+            <div class="col-md-4">
+              <mat-form-field class="width-98">
+                <input required formControlName="lastName" matInput placeholder="Last Name" autocomplete="new-password">
+                <mat-error *ngIf="employeeFormGroup.get('lastName').errors">{{getErrorMessage('lastName')}}</mat-error>
+              </mat-form-field>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6">
+              <mat-form-field class="width-98">
+                <mat-select required formControlName="gender" placeholder="Gender">
+                  <mat-option value="MALE">
+                    Male
+                  </mat-option>
+                  <mat-option value="FEMALE">
+                    Female
+                  </mat-option>
+                </mat-select>
+                <mat-error *ngIf="employeeFormGroup.get('gender').errors">{{getErrorMessage('gender')}}</mat-error>
+              </mat-form-field>
+            </div>
+
+            <div class="col-md-6">
+              <mat-form-field class="width-98 pull-right">
+                <input required matInput formControlName="dateOfBirth" [matDatepicker]="picker1" [max]="currentDate" placeholder="DOB" autocomplete="new-password">
+                <mat-error *ngIf="employeeFormGroup.get('dateOfBirth').errors">{{getErrorMessage('dateOfBirth')}}</mat-error>
+                <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
+                <mat-datepicker #picker1></mat-datepicker>
+              </mat-form-field>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6">
+              <mat-form-field class="width-98">
+                <span matPrefix>+91 &nbsp;</span>
+                <input required formControlName="primaryPhone" matInput placeholder="Primary Phone" autocomplete="new-password">
+                <mat-error *ngIf="employeeFormGroup.get('primaryPhone').errors">{{getErrorMessage('primaryPhone')}}</mat-error>
+              </mat-form-field>
+            </div>
+
+            <div class="col-md-6">
+              <mat-form-field class="width-98 pull-right">
+                <span matPrefix>+91 &nbsp;</span>
+                <input formControlName="secondaryPhone" matInput placeholder="Secondary Phone" autocomplete="new-password">
+                <mat-error *ngIf="employeeFormGroup.get('secondaryPhone').errors">{{getErrorMessage('secondaryPhone')}}</mat-error>
+              </mat-form-field>
+            </div>
+          </div>
+
+          <div>
+            <mat-form-field class="width-49">
+              <mat-select formControlName="bloodGroup" placeholder="Blood Group">
+                <mat-option value="A_POSITIVE">
+                  A+
+                </mat-option>
+                <mat-option value="A_NEGATIVE">
+                  A-
+                </mat-option>
+                <mat-option value="B_POSITIVE">
+                  B+
+                </mat-option>
+                <mat-option value="B_NEGATIVE">
+                  B-
+                </mat-option>
+                <mat-option value="AB_POSITIVE">
+                  AB+
+                </mat-option>
+                <mat-option value="AB_NEGATIVE">
+                  AB-
+                </mat-option>
+                <mat-option value="O_POSITIVE">
+                  O+
+                </mat-option>
+                <mat-option value="O_NEGATIVE">
+                  O-
+                </mat-option>
+              </mat-select>
+              <mat-error *ngIf="employeeFormGroup.get('bloodGroup').errors">{{getErrorMessage('bloodGroup')}}</mat-error>
+            </mat-form-field>
+          </div>
         </div>
 
-        <div class="col-num-2">
-          <mat-form-field class="address">
-            <input required formControlName="address1" matInput placeholder="House/Flat No." autocomplete="new-password">
-            <mat-error *ngIf="employeeFormGroup.get('address1').errors">{{getErrorMessage('address1')}}</mat-error>
-          </mat-form-field>
+        <h5>Address</h5>
+        <div class="form-section">
+          <div>
+            <mat-form-field appearance="outline" class="width-100">
+              <mat-label>House/Flat No.</mat-label>
+              <input required formControlName="address1" matInput placeholder="House/Flat No." autocomplete="new-password">
+              <mat-error *ngIf="employeeFormGroup.get('address1').errors">{{getErrorMessage('address1')}}</mat-error>
+            </mat-form-field>
+          </div>
 
-          <mat-form-field class="address">
-            <input formControlName="address2" matInput placeholder="Location" autocomplete="new-password">
-            <mat-error *ngIf="employeeFormGroup.get('address2').errors">{{getErrorMessage('address2')}}</mat-error>
-          </mat-form-field>
+          <div>
+            <mat-form-field appearance="outline" class="width-100">
+              <mat-label>Location</mat-label>
+              <input formControlName="address2" matInput placeholder="Location" autocomplete="new-password">
+              <mat-error *ngIf="employeeFormGroup.get('address2').errors">{{getErrorMessage('address2')}}</mat-error>
+            </mat-form-field>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6">
+              <mat-form-field appearance="outline" class="width-98">
+                <mat-label>City</mat-label>
+                <input required formControlName="city" matInput placeholder="City" autocomplete="new-password">
+                <mat-error *ngIf="employeeFormGroup.get('city').errors">{{getErrorMessage('city')}}</mat-error>
+              </mat-form-field>
+            </div>
+
+            <div class="col-md-6">
+              <mat-form-field appearance="outline" class="width-98 pull-right">
+                <mat-label>District</mat-label>
+                <input required formControlName="district" matInput placeholder="District" autocomplete="new-password">
+                <mat-error *ngIf="employeeFormGroup.get('district').errors">{{getErrorMessage('district')}}</mat-error>
+              </mat-form-field>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6">
+              <mat-form-field appearance="outline" class="width-98">
+                <mat-label>State</mat-label>
+                <input required formControlName="state" matInput placeholder="State" autocomplete="new-password">
+                <mat-error *ngIf="employeeFormGroup.get('state').errors">{{getErrorMessage('state')}}</mat-error>
+              </mat-form-field>
+            </div>
+
+            <div class="col-md-6">
+              <mat-form-field appearance="outline" class="width-98 pull-right">
+                <mat-label>Country</mat-label>
+                <input required formControlName="country" matInput placeholder="Country" autocomplete="new-password">
+                <mat-error *ngIf="employeeFormGroup.get('country').errors">{{getErrorMessage('country')}}</mat-error>
+              </mat-form-field>
+            </div>
+          </div>
+
+          <div>
+            <mat-form-field appearance="outline" class="width-49">
+              <mat-label>ZIP</mat-label>
+              <input required formControlName="pincode" type="number" matInput placeholder="ZIP" autocomplete="new-password">
+              <mat-error *ngIf="employeeFormGroup.get('pincode').errors">{{getErrorMessage('pincode')}}</mat-error>
+            </mat-form-field>
+          </div>
         </div>
 
-        <div class="col-num-5">
-          <mat-form-field class="addex">
-            <input required formControlName="city" matInput placeholder="City" autocomplete="new-password">
-            <mat-error *ngIf="employeeFormGroup.get('city').errors">{{getErrorMessage('city')}}</mat-error>
-          </mat-form-field>
+        <h5>Identification</h5>
+        <div class="form-section">
+          <div>
+            <mat-form-field appearance="outline" class="width-49">
+              <mat-label>Aadhar Number</mat-label>
+              <input formControlName="aadhaarNo" matInput placeholder="Aadhar Number" autocomplete="new-password">
+            </mat-form-field>
+          </div>
 
-          <mat-form-field class="addex">
-            <input required formControlName="district" matInput placeholder="District" autocomplete="new-password">
-            <mat-error *ngIf="employeeFormGroup.get('district').errors">{{getErrorMessage('district')}}</mat-error>
-          </mat-form-field>
-
-          <mat-form-field class="addex">
-            <input required formControlName="state" matInput placeholder="State" autocomplete="new-password">
-            <mat-error *ngIf="employeeFormGroup.get('state').errors">{{getErrorMessage('state')}}</mat-error>
-          </mat-form-field>
-
-          <mat-form-field class="addex">
-            <input required formControlName="country" matInput placeholder="Country" autocomplete="new-password">
-            <mat-error *ngIf="employeeFormGroup.get('country').errors">{{getErrorMessage('country')}}</mat-error>
-          </mat-form-field>
-
-          <mat-form-field class="addex">
-            <input required formControlName="pincode" type="number" matInput placeholder="ZIP" autocomplete="new-password">
-            <mat-error *ngIf="employeeFormGroup.get('pincode').errors">{{getErrorMessage('pincode')}}</mat-error>
-          </mat-form-field>
+          <div>
+            <mat-form-field appearance="outline" class="width-49">
+              <mat-label>Pan Number</mat-label>
+              <input formControlName="panNo" matInput placeholder="Pan Number" autocomplete="new-password">
+            </mat-form-field>
+          </div>
         </div>
 
-        <div class="col-num-5">
-          <mat-form-field class="addex">
-            <input required matInput formControlName="joiningDate" [matDatepicker]="picker" placeholder="Joining Date" autocomplete="new-password">
-            <mat-error *ngIf="employeeFormGroup.get('joiningDate').errors">{{getErrorMessage('joiningDate')}}</mat-error>
-            <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
-            <mat-datepicker #picker startView="year" [startAt]="startDate"></mat-datepicker>
-          </mat-form-field>
+        <h5>Bank Details</h5>
+        <div class="form-section">
+          <div>
+            <mat-form-field appearance="outline" class="width-49">
+              <mat-label>Bank Name</mat-label>
+              <input formControlName="bankName" matInput placeholder="Bank Name" autocomplete="new-password">
+            </mat-form-field>
+          </div>
 
-          <mat-form-field class="addex">
-            <input required matInput formControlName="dateOfBirth" [matDatepicker]="picker1" [max]="currentDate" placeholder="DOB" autocomplete="new-password">
-            <mat-error *ngIf="employeeFormGroup.get('dateOfBirth').errors">{{getErrorMessage('dateOfBirth')}}</mat-error>
-            <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
-            <mat-datepicker #picker1 startView="year" [startAt]="startDate"></mat-datepicker>
-          </mat-form-field>
+          <div>
+            <mat-form-field appearance="outline" class="width-49">
+              <mat-label>Account Name</mat-label>
+              <input formControlName="accountName" matInput placeholder="Account Name" autocomplete="new-password">
+            </mat-form-field>
+          </div>
 
-          <mat-form-field class="addex">
-            <input required formControlName="primaryPhone" matInput placeholder="Primary Phone" autocomplete="new-password">
-            <mat-error *ngIf="employeeFormGroup.get('primaryPhone').errors">{{getErrorMessage('primaryPhone')}}</mat-error>
-          </mat-form-field>
+          <div>
+            <mat-form-field appearance="outline" class="width-49">
+              <mat-label>Account Number</mat-label>
+              <input type="number" formControlName="accountNumber" matInput placeholder="Account Number" autocomplete="new-password">
+            </mat-form-field>
+          </div>
 
-          <mat-form-field class="addex">
-            <input formControlName="secondaryPhone" matInput placeholder="Secondary Phone" autocomplete="new-password">
-            <mat-error *ngIf="employeeFormGroup.get('secondaryPhone').errors">{{getErrorMessage('secondaryPhone')}}</mat-error>
-          </mat-form-field>
-
-          <mat-form-field class="addex">
-            <mat-select formControlName="bloodGroup" placeholder="Blood Group">
-              <mat-option value="A_POSITIVE">
-                A+
-              </mat-option>
-              <mat-option value="A_NEGATIVE">
-                A-
-              </mat-option>
-              <mat-option value="B_POSITIVE">
-                B+
-              </mat-option>
-              <mat-option value="B_NEGATIVE">
-                B-
-              </mat-option>
-              <mat-option value="AB_POSITIVE">
-                AB+
-              </mat-option>
-              <mat-option value="AB_NEGATIVE">
-                AB-
-              </mat-option>
-              <mat-option value="O_POSITIVE">
-                O+
-              </mat-option>
-              <mat-option value="O_NEGATIVE">
-                O-
-              </mat-option>
-            </mat-select>
-            <mat-error *ngIf="employeeFormGroup.get('bloodGroup').errors">{{getErrorMessage('bloodGroup')}}</mat-error>
-          </mat-form-field>
+          <div>
+            <mat-form-field appearance="outline" class="width-49">
+              <mat-label>IFSC Code</mat-label>
+              <input formControlName="ifscCode" matInput placeholder="IFSC Code" autocomplete="new-password">
+            </mat-form-field>
+          </div>
         </div>
 
-        <div class="col-num-3">
-
-        </div>
         <button type="submit" class="margin-top-15 inline-block" mat-raised-button>Add/Update Staff</button>
       </form>
     </mat-step>

@@ -29,7 +29,7 @@ export class MultiSelectDropdownWithFilterComponent implements OnInit, AfterView
   public optionMultiFilterCtrl: FormControl = new FormControl();
 
   /** list of options filtered by search keyword */
-  public filteredBanksMulti: ReplaySubject<Option[]> = new ReplaySubject<Option[]>(1);
+  public filteredOptionsMulti: ReplaySubject<Option[]> = new ReplaySubject<Option[]>(1);
 
   @ViewChild('multiSelect') multiSelect: MatSelect;
 
@@ -41,13 +41,13 @@ export class MultiSelectDropdownWithFilterComponent implements OnInit, AfterView
 
   ngOnInit() {
     // load the initial option list
-    this.filteredBanksMulti.next(this.options.slice());
+    this.filteredOptionsMulti.next(this.options.slice());
 
     // listen for search field value changes
     this.optionMultiFilterCtrl.valueChanges
       .pipe(takeUntil(this._onDestroy))
       .subscribe(() => {
-        this.filterBanksMulti();
+        this.filterOptionsMulti();
       });
   }
 
@@ -57,7 +57,7 @@ export class MultiSelectDropdownWithFilterComponent implements OnInit, AfterView
 
   ngOnChanges(changes: any) {
     if (changes.options && changes.options.currentValue) {
-      this.filteredBanksMulti.next(changes.options.currentValue.slice());
+      this.filteredOptionsMulti.next(changes.options.currentValue.slice());
       this.setInitialValue();
     }
   }
@@ -71,7 +71,7 @@ export class MultiSelectDropdownWithFilterComponent implements OnInit, AfterView
    * Sets the initial value after the filteredBanks are loaded initially
    */
   protected setInitialValue() {
-    this.filteredBanksMulti
+    this.filteredOptionsMulti
       .pipe(take(1), takeUntil(this._onDestroy))
       .subscribe(() => {
         // setting the compareWith property to a comparison function
@@ -83,20 +83,20 @@ export class MultiSelectDropdownWithFilterComponent implements OnInit, AfterView
       });
   }
 
-  protected filterBanksMulti() {
+  protected filterOptionsMulti() {
     if (!this.options) {
       return;
     }
     // get the search keyword
     let search = this.optionMultiFilterCtrl.value;
     if (!search) {
-      this.filteredBanksMulti.next(this.options.slice());
+      this.filteredOptionsMulti.next(this.options.slice());
       return;
     } else {
       search = search.toLowerCase();
     }
     // filter the options
-    this.filteredBanksMulti.next(
+    this.filteredOptionsMulti.next(
       this.options.filter(option => option.label.toLowerCase().indexOf(search) > -1)
     );
   }

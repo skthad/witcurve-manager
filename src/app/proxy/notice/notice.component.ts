@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, ChangeDetectorRef } from '@angular/core';
 import { StaffService } from '../../_service/staff.service';
 import { Subscription } from 'rxjs';
 import { AuthenticationService } from '../../_service/auth.service';
@@ -7,6 +7,10 @@ import * as moment from 'moment';
 import { ToastrService } from 'ngx-toastr';
 import { MessageService } from '../../_service/message.service';
 import { AuthoritiesService } from '../../_service/authorities.service';
+import { GlobalService } from 'src/app/_service/global.service';
+import { switchMap } from 'rxjs/operators';
+import { FormBuilder, FormGroup } from '@angular/forms';
+import { RecipentService } from '../../shared/recipents/recipent.service';
 
 @Component({
   selector: 'app-notice',
@@ -44,7 +48,9 @@ export class NoticeComponent implements OnInit, OnDestroy {
     filterStartDate: 'Start Date',
     filterEndDate: 'End Date',
     tags: 'Tags',
-  }
+    class: 'Class',
+    section: 'Section',
+  };
 
   displayedColumns: string[] = ['title', 'description', 'date', 'postedBy', 'noticeTo'];
   dataSource: MatTableDataSource<any>;
@@ -60,10 +66,16 @@ export class NoticeComponent implements OnInit, OnDestroy {
   classTeacherStandardId;
   classTeacherStandardName;
 
+  tagForm: FormGroup;
+  existingTags = [];
+
   constructor(private authenticationService: AuthenticationService,
+              private globalService: GlobalService,
               private staffService: StaffService,
               private messService: MessageService,
-              private authoritiesService: AuthoritiesService) {}
+              private authoritiesService: AuthoritiesService,
+              private cdRef: ChangeDetectorRef,
+              private fb: FormBuilder) {}
 
   ngOnInit() {
     this.initialSetup();
@@ -81,7 +93,8 @@ export class NoticeComponent implements OnInit, OnDestroy {
       }
       this.getNotices();
     }));
-    this.getAllTags();
+    // this.getAllTags();
+    this.autoPopulateTags();
   }
 
   checkIsClassTeacher(staffStandards, teacherId) {
@@ -89,10 +102,36 @@ export class NoticeComponent implements OnInit, OnDestroy {
       if (staffStandard.classTeacherId === teacherId) {
         this.isClassTeacher = true;
         this.classTeacherStandardId = staffStandard.id;
-        this.classTeacherStandardName = staffStandard.grade + " " + staffStandard.section;
+        this.classTeacherStandardName = staffStandard.grade + ' ' + staffStandard.section;
         return;
       }
     });
+  }
+
+  autoPopulateTags() {
+    this.tagForm = this.fb.group({
+      'keyword': [
+        {value: ''}],
+    });
+    this.tagForm
+      .get('keyword')
+      .valueChanges
+      .pipe(
+        switchMap(value => {
+            if (value.length > 2) {
+              return this.messService.searchKeywords(value);
+            }
+            return [];
+          }
+        )
+      )
+      .subscribe(tags => {
+        this.existingTags = tags;
+      });
+  }
+
+  displayFn(tag): string | undefined {
+    return tag.name ? tag.name : (typeof tag.value !== undefined ? tag.value : tag);
   }
 
   getNotices() {
@@ -116,9 +155,9 @@ export class NoticeComponent implements OnInit, OnDestroy {
         const tagObj = {
           label: t.name,
           id: index
-        }
+        };
         tags.push(tagObj);
-      })
+      });
       this.tagsData = tags;
     });
   }
@@ -131,10 +170,11 @@ export class NoticeComponent implements OnInit, OnDestroy {
     this.showTagsFilter = false;
     this.selectedStartDate = this.minDate;
     this.selectedEndDate = this.maxDate;
-    this.selectedFilters = {
-      filterStartDate: this.selectedStartDate,
-      filterEndDate: this.selectedEndDate,
-    }
+    /***Uncomment when you want to include dates in filter tags***/
+    // this.selectedFilters = {
+    //   filterStartDate: this.selectedStartDate,
+    //   filterEndDate: this.selectedEndDate,
+    // }
   }
 
   changeFilterView(filterType, value) {
@@ -154,7 +194,7 @@ export class NoticeComponent implements OnInit, OnDestroy {
 
   changeDate(dateType) {
     this.getNotices();
-    this.selectedFilters[`filter${dateType}`] = this[`selected${dateType}`];
+    // this.selectedFilters[`filter${dateType}`] = this[`selected${dateType}`];
   }
 
   getFilterValueText(val, type) {
@@ -162,8 +202,8 @@ export class NoticeComponent implements OnInit, OnDestroy {
       if (type === 'date') {
         return moment(val).format('YYYY-MM-DD');
       }
-      if (type === 'tag') {
-        return val.label;
+      if (type === this.filterTagNames.section || type === this.filterTagNames.section ) {
+        return val;
       }
     }
     return val;
@@ -171,24 +211,70 @@ export class NoticeComponent implements OnInit, OnDestroy {
 
   tagsChanged($event) {
     // console.log($event);
-    this.selectedFilters['tags'] = $event;
+
+    if ($event.option.value && $event.option.value.name) {
+      if (!this.selectedFilters['tags']) {
+        this.selectedFilters['tags'] = [];
+      }
+      this.selectedFilters['tags'].push($event.option.value.name);
+    } else {
+      delete this.selectedFilters['tags'];
+    }
+    this.autoPopulateTags();
+    this.getNotices();
   }
 
   filterChanged(type, $event) {
     this[type] = $event;
-    console.log($event);
-    // if (type === 'selectedSections') {
-    //   this.selectedFilters['classSection'] = $event;
-    // }
+    if (type === 'selectedSections') {
+      if ($event && $event.length > 0) {
+        this.selectedFilters['section'] = $event;
+      } else {
+        delete this.selectedFilters['section'];
+      }
+    } else if (type === 'selectedClasses') {
+      if ($event && $event.length > 0) {
+        this.selectedFilters['class'] = $event;
+      } else {
+        delete this.selectedFilters['class'];
+      }
+    }
+    this.getNotices();
   }
 
   changePostNotice(val) {
     if (!val) {
       this.getNotices();
-      this.getAllTags();
+      // this.getAllTags();
+      this.autoPopulateTags();
     }
     this.initialSetup();
     this.postNotice = val;
+  }
+
+  removeTag(value, type) {
+    if (type === 'section') {
+      const slSections = Object.assign([], this.selectedSections);
+      this.selectedSections = [];
+      this.selectedSections = this.globalService.removeFromArray(slSections, value);
+      this.filterChanged('selectedSections', this.selectedSections);
+    } else if (type === 'class') {
+      const slClasses = Object.assign([], this.selectedClasses);
+      this.selectedClasses = [];
+      this.selectedClasses = this.globalService.removeFromArray(slClasses, value);
+      this.filterChanged('selectedClasses', this.selectedClasses);
+    } else if (type === 'tags') {
+      this.selectedFilters['tags'] = this.globalService.removeFromArray(this.selectedFilters['tags'], value);
+      if (!this.selectedFilters['tags'] || this.selectedFilters['tags'].length === 0) {
+        delete this.selectedFilters['tags'];
+      }
+    }
+    this.getNotices();
+  }
+
+  ngAfterViewChecked()
+  {
+    this.cdRef.detectChanges();
   }
 
   ngOnDestroy() {

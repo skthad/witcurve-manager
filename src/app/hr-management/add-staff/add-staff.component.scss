@@ -7,30 +7,6 @@
 .mat-stepper-horizontal {
   background: transparent !important;
 }
-.col-num-3, .col-num-2, .col-num-5 {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 1rem;
-  .name {
-    width: 30%;
-  }
-  .address {
-    width: 48%;
-  }
-
-  .addex {
-    width: 18%;
-  }
-}
-
-.col-num-4 {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 1rem;
-  .name {
-    width: 24%;
-  }
-}
 
 .personal-info {
   border:1px dotted grey;
@@ -69,4 +45,26 @@
   .margin-right-25{
     margin-right: 25px;
   }
+}
+h5{
+  font-size: 20px;
+}
+.form-section{
+  padding: 20px 40px;
+  background: white;
+  margin: 10px 0 30px;
+  border-radius: 10px;
+  .mat-form-field-infix {
+    padding: 10px 0;
+  }
+}
+
+.width-60 {
+  width: 80%;
+}
+.width-98 {
+  width: 98%;
+}
+.width-49 {
+  width: 47.5%;
 }
