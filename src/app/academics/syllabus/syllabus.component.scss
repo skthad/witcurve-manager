@@ -10,7 +10,14 @@ h3 {
   border-bottom: 1px solid #dddddd;
   margin-bottom: 1rem;
 }
-
+.m-r-5 {
+  margin-right: 5px;
+}
+.syllabus {
+  .mat-expansion-panel-header-title {
+    width: 250px;
+  }
+}
 .content-details {
 
 }
