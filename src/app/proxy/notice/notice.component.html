@@ -1,6 +1,10 @@
 <div *ngIf="!postNotice" class="all-notices-container">
-  <p class="pointer" *ngIf="hasStaffNoticeFullAccess || (hasStudentNoticeFullAccess && isClassTeacher) || hasAllStudentNoticeFullAccess"
-     (click)="changePostNotice(true)">Add Notice</p>
+  <button class="btn btn-primary" style="font-size: 18px"
+          *ngIf="hasStaffNoticeFullAccess || (hasStudentNoticeFullAccess && isClassTeacher) || hasAllStudentNoticeFullAccess"
+          (click)="changePostNotice(true)">
+    Post Notice
+  </button>
+
   <div class="filter-notice-div">
     <div class="filter-date-div filter-div">
       <div class="filter-heading">
@@ -43,13 +47,13 @@
           </mat-form-field>
           <mat-autocomplete #auto="matAutocomplete" [displayWith]="displayFn" (optionSelected)="tagsChanged($event)">
             <mat-option *ngFor="let tg of existingTags" [value]="tg">
-              <span>{{ tg.name }}</span>
+              <span>{{ tg }}</span>
             </mat-option>
           </mat-autocomplete>
         </form>
       </div>
     </div>
-    <div class="filter-subjects-div filter-div">
+    <div class="filter-subjects-div filter-div" *ngIf="!isTeachingStaff">
       <div class="filter-heading">
         <span>Class/Section</span>
       </div>
@@ -95,7 +99,7 @@
       </ng-container>
     </ng-container>
   </div>
-  <div class="notice-details-div">
+  <div class="notice-details-div" *ngIf="totalElements > 0">
     <div class="pagination-div">
       <ngb-pagination [collectionSize]="totalElements" [(page)]="page" [maxSize]="5" [boundaryLinks]="true"></ngb-pagination>
     </div>
@@ -129,7 +133,10 @@
   </div>
 </div>
 <div *ngIf="postNotice">
-  <p class="pointer" (click)="changePostNotice(false)">All Notices</p>
+  <button class="btn btn-primary" style="font-size: 18px"
+          (click)="changePostNotice(false)">
+    All Notices
+  </button>
   <app-post-notice
     [hasStaffNoticeFullAccess]="hasStaffNoticeFullAccess"
     [hasStudentNoticeFullAccess]="hasStudentNoticeFullAccess"
