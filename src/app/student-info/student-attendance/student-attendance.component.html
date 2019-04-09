@@ -1,5 +1,5 @@
 <div class="student-attendance">
-  <div class="class-section-dropdown-divs" *ngIf="isAdmin">
+  <div class="class-section-dropdown-divs">
     <div class="class-dropdown-div">
       <class-dropdown (classChanged)="changeClass($event)"></class-dropdown>
     </div>
@@ -7,17 +7,6 @@
       <sections-dropdown *ngIf="grade" [selectedSection]="standardId"
                          [selectedGrade]="grade" (sectionChanged)="sectionChanged($event)"></sections-dropdown>
     </div>
-  </div>
-
-  <div class="class-sec-dd" *ngIf="!isAdmin">
-    <mat-form-field class="field">
-      <mat-select placeholder="Select Standard" (selectionChange)="gradeChanged($event.value)">
-        <mat-option [value]="null"></mat-option>
-        <mat-option [value]="std.id" *ngFor="let std of staffStandards">
-          {{std.grade + '-' + std.section}}
-        </mat-option>
-      </mat-select>
-    </mat-form-field>
   </div>
 
   <div>
