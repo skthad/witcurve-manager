@@ -49,6 +49,23 @@ export class AuthoritiesService {
     );
   }
 
+  canViewStaffAttendance() {
+    return (this.globalService.haveCommonElements(this.currentUserPermissions,
+      this.globalConstantsService.getStaffAttendanceFullAccessRoles()) ||
+      this.globalService.haveCommonElements(this.currentUserPermissions,
+        this.globalConstantsService.getStaffAttendanceReadOnlyAccess()));
+  }
+
+  canTakeStaffAttendance() {
+    return this.globalService.haveCommonElements(this.currentUserPermissions,
+      this.globalConstantsService.getStaffAttendanceFullAccessRoles());
+  }
+
+  canAddEditStaff() {
+    return (this.globalService.haveCommonElements(this.currentUserPermissions,
+      this.globalConstantsService.getStaffDirectoryFullAccessRoles()));
+  }
+
   isConfigManager() {
     return this.globalService.haveCommonElements(this.currentUserPermissions, this.globalConstantsService.getConfigFullAccess());
   }
@@ -62,6 +79,23 @@ export class AuthoritiesService {
         this.globalConstantsService.getStudentAttendanceReadOnlyAccess()) ||
       this.globalService.haveCommonElements(this.currentUserPermissions, this.globalConstantsService.getStudentAllocationFullAccess())
     );
+  }
+
+  canViewStudentAttendance() {
+    return (this.globalService.haveCommonElements(this.currentUserPermissions,
+      this.globalConstantsService.getStudentAttendanceFullAccess()) ||
+      this.globalService.haveCommonElements(this.currentUserPermissions,
+        this.globalConstantsService.getStudentAttendanceReadOnlyAccess()));
+  }
+
+  canTakeStudentAttendance() {
+    return this.globalService.haveCommonElements(this.currentUserPermissions,
+      this.globalConstantsService.getStudentAttendanceFullAccess());
+  }
+
+  canAddEditStudent() {
+    return (this.globalService.haveCommonElements(this.currentUserPermissions,
+      this.globalConstantsService.getStudentDirectoryFullAccess()));
   }
 
   isStudentDirectoryFullAccess() {

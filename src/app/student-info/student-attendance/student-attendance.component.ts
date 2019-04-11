@@ -4,6 +4,8 @@ import {AuthenticationService} from '../../_service/auth.service';
 import * as moment from 'moment';
 import {forkJoin} from 'rxjs';
 import {Router} from '@angular/router';
+import {AuthoritiesService} from '../../_service/authorities.service';
+import {ToastrService} from 'ngx-toastr';
 
 @Component({
   selector: 'app-student-attendance',
@@ -20,21 +22,25 @@ export class StudentAttendanceComponent implements OnInit {
   rawAttendance;
   dateHeader = [];
   roles = [];
-  isAdmin;
   keys = Object.keys;
   studentList;
   staffStandards = [];
 
-  constructor(private studentService: StudentService, private authService: AuthenticationService, private router: Router) {}
+  constructor(private studentService: StudentService, private authService: AuthenticationService,
+              private router: Router,
+              private toastr: ToastrService,
+              private authoritiesService: AuthoritiesService) {}
 
   ngOnInit() {
     this.uc = this.authService.getUserContext();
     if (!this.uc) {
       this.router.navigate(['/']);
+    } else if (!this.authoritiesService.canViewStudentAttendance()) {
+      this.toastr.error('No Access to view Student Attendance', 'Error', { closeButton: true });
+      this.router.navigate(['/']);
     } else {
       this.schoolInfoId = this.uc.currentAcademicSession.schoolInfo.id;
       this.roles = this.uc.currentUser.authorities;
-      this.isAdmin = this.roles.indexOf('ROLE_ADMIN') !== -1;
       this.staffStandards = this.uc.staffStandards;
     }
   }
