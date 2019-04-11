@@ -93,6 +93,10 @@ export class StaffAttendanceComponent implements OnInit {
     }
   }
 
+  canTakeStaffAttendance() {
+    return this.authoritiesService.canTakeStaffAttendance();
+  }
+  
   findAttForDate(d, i) {
     for (const dp of this.rawAttendance[i]) {
       if (d.match === dp.date) {
