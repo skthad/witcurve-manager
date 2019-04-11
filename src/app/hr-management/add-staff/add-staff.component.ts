@@ -73,8 +73,8 @@ export class AddStaffComponent implements OnInit {
       'primaryPhone': [this.staffInfo ? this.staffInfo.primaryPhone : '', [Validators.required, Validators.pattern('(6|7|8|9)\\d{9}')]],
       'secondaryPhone': [this.staffInfo ? this.staffInfo.secondaryPhone : null, [Validators.pattern('(6|7|8|9)\\d{9}')]],
       'highestEducationalQualification': [this.staffInfo ? this.staffInfo.highestEducationalQualification : ''],
-      'aadhaarNo': [this.staffInfo ? this.staffInfo.aadhaarNo : ''],
-      'panNo': [this.staffInfo ? this.staffInfo.panNo : ''],
+      'aadhaarNo': [this.staffInfo ? this.staffInfo.aadhaarNo : '', [Validators.pattern('^\\d{16}$')]],
+      'panNo': [this.staffInfo ? this.staffInfo.panNo : '', [Validators.pattern('^([A-Z]){5}([0-9]){4}([A-Z]){1}?$')]],
       'bankName': [this.staffInfo ? this.staffInfo.bankName : ''],
       'accountName': [this.staffInfo ? this.staffInfo.accountName : ''],
       'accountNumber': [this.staffInfo ? this.staffInfo.accountNumber : ''],
@@ -121,6 +121,8 @@ export class AddStaffComponent implements OnInit {
     this.staffInfo['joiningDate'] = moment(this.staffInfo['joiningDate']).format('YYYY-MM-DD');
     this.staffInfo['dateOfBirth'] = moment(this.staffInfo['dateOfBirth']).format('YYYY-MM-DD');
     this.staffInfo['secondaryPhone'] = this.staffInfo['secondaryPhone'] === '' ? null : this.staffInfo['secondaryPhone'];
+    this.staffInfo['aadhaarNo'] = this.staffInfo['aadhaarNo'] === '' ? null : this.staffInfo['aadhaarNo'];
+    this.staffInfo['panNo'] = this.staffInfo['panNo'] === '' ? null : this.staffInfo['panNo'];
 
     if (this.staffDBId && this.employeeFormGroup.valid) {
       this.staffService.updateStaff(this.staffInfo).subscribe(data => {
