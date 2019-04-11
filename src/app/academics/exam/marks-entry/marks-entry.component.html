@@ -15,7 +15,7 @@
           </mat-select>
         </mat-form-field>
       </div>
-      <div class="subject-select">
+      <div class="subject-select" *ngIf="examSubjects" >
         <mat-form-field>
           <mat-select matInput placeholder="Select Subject" (selectionChange)="selectedSubjects($event)" required>
             <mat-option>None</mat-option>
@@ -26,7 +26,7 @@
         </mat-form-field>
       </div>
       
-      <div class="fullMarks">
+      <div class="fullMarks" *ngIf="selectedSubject || selectedSubject == 0" >
         <mat-form-field>
           <input name="fullmarks" matInput placeholder="Total Marks" type="number" maxlength="3" [value]="examCourseDetailsRes[selectedSubject]?.fullMarks"
             readonly="true">
@@ -65,5 +65,8 @@
         </button>
       </div>
     </div>
+  </div>
+  <div class="no-kids" *ngIf="noStudentsB" >
+    No Students found in the selected standard and grade
   </div>
 </div>

@@ -27,6 +27,7 @@ export class MarksEntryComponent implements OnInit {
   existingMarksArray: any;
   selctedStandardId: any;
   section: string;
+  noStudentsB: boolean;
   constructor(private route: ActivatedRoute,
     private router: Router,
     private examService: ExamService,
@@ -65,10 +66,13 @@ export class MarksEntryComponent implements OnInit {
   populateStudentList() {
     this.studentService.getStudentByStandardId(this.selctedStandardId).subscribe(res => {
       if (res) {
+        this.noStudentsB = res.length == 0 ? true : false;
         this.studentList = res;
-
         this.generateStudentListForm();
       }
+    },
+    err => {
+      console.log(err);
     });
   }
   
