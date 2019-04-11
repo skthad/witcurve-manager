@@ -1,9 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import {StaffService} from '../../_service/staff.service';
 import * as moment from 'moment';
-import {ActivatedRoute} from '@angular/router';
+import {ActivatedRoute, Router} from '@angular/router';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {ToastrService} from 'ngx-toastr';
+import {AuthoritiesService} from '../../_service/authorities.service';
 
 @Component({
   selector: 'app-add-staff',
@@ -21,32 +22,39 @@ export class AddStaffComponent implements OnInit {
 
   constructor(private staffService: StaffService,
               private route: ActivatedRoute,
+              private router: Router,
               private toastr: ToastrService,
-              private fbuilder: FormBuilder) {
-    this.route.params.subscribe(params => {
-      if (params && params.id) {
-        this.formType = 'edit';
-        this.staffDBId = params.id;
-        this.staffService.getStaffDetailById(this.staffDBId).subscribe(info => {
-          this.staffInfo = info;
+              private fbuilder: FormBuilder,
+              private authoritiesService: AuthoritiesService) {
+    if (!this.authoritiesService.canAddEditStaff()) {
+      this.toastr.error('No Access to edit Staff Info', 'Error', { closeButton: true });
+      this.router.navigate([`/`]);
+    } else {
+      this.route.params.subscribe(params => {
+        if (params && params.id) {
+          this.formType = 'edit';
+          this.staffDBId = params.id;
+          this.staffService.getStaffDetailById(this.staffDBId).subscribe(info => {
+            this.staffInfo = info;
+            this.initializeForm();
+            this.initializePayroll();
+          });
+
+          this.staffService.getStaffEligibilityListByStaffId(this.staffDBId).subscribe(eligList => {
+            this.staffEligibilityList = eligList;
+            for (const e of this.staffEligibilityList) {
+              e.edit = false;
+              this.staffService.getCoursesBySchoolInfoAndGrade(e.grade).subscribe(courseList => {
+                e.masterCourses = courseList;
+              });
+            }
+          });
+        } else {
           this.initializeForm();
           this.initializePayroll();
-        });
-
-        this.staffService.getStaffEligibilityListByStaffId(this.staffDBId).subscribe(eligList => {
-          this.staffEligibilityList = eligList;
-          for (const e of this.staffEligibilityList) {
-            e.edit = false;
-            this.staffService.getCoursesBySchoolInfoAndGrade(e.grade).subscribe(courseList => {
-              e.masterCourses = courseList;
-            });
-          }
-        });
-      } else {
-        this.initializeForm();
-        this.initializePayroll();
-      }
-    });
+        }
+      });
+    }
   }
 
   ngOnInit() {
@@ -73,8 +81,8 @@ export class AddStaffComponent implements OnInit {
       'primaryPhone': [this.staffInfo ? this.staffInfo.primaryPhone : '', [Validators.required, Validators.pattern('(6|7|8|9)\\d{9}')]],
       'secondaryPhone': [this.staffInfo ? this.staffInfo.secondaryPhone : null, [Validators.pattern('(6|7|8|9)\\d{9}')]],
       'highestEducationalQualification': [this.staffInfo ? this.staffInfo.highestEducationalQualification : ''],
-      'aadhaarNo': [this.staffInfo ? this.staffInfo.aadhaarNo : ''],
-      'panNo': [this.staffInfo ? this.staffInfo.panNo : ''],
+      'aadhaarNo': [this.staffInfo ? this.staffInfo.aadhaarNo : '', [Validators.pattern('^\\d{16}$')]],
+      'panNo': [this.staffInfo ? this.staffInfo.panNo : '', [Validators.pattern('^([A-Z]){5}([0-9]){4}([A-Z]){1}?$')]],
       'bankName': [this.staffInfo ? this.staffInfo.bankName : ''],
       'accountName': [this.staffInfo ? this.staffInfo.accountName : ''],
       'accountNumber': [this.staffInfo ? this.staffInfo.accountNumber : ''],
@@ -121,6 +129,8 @@ export class AddStaffComponent implements OnInit {
     this.staffInfo['joiningDate'] = moment(this.staffInfo['joiningDate']).format('YYYY-MM-DD');
     this.staffInfo['dateOfBirth'] = moment(this.staffInfo['dateOfBirth']).format('YYYY-MM-DD');
     this.staffInfo['secondaryPhone'] = this.staffInfo['secondaryPhone'] === '' ? null : this.staffInfo['secondaryPhone'];
+    this.staffInfo['aadhaarNo'] = this.staffInfo['aadhaarNo'] === '' ? null : this.staffInfo['aadhaarNo'];
+    this.staffInfo['panNo'] = this.staffInfo['panNo'] === '' ? null : this.staffInfo['panNo'];
 
     if (this.staffDBId && this.employeeFormGroup.valid) {
       this.staffService.updateStaff(this.staffInfo).subscribe(data => {

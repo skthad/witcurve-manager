@@ -15,10 +15,27 @@ export class AuthoritiesService {
     private globalService: GlobalService) {
     this.uc = authenticationService.getUserContext();
     if (this.uc) {
-      this.currentUser = this.uc.currentUser;
-      this.currentUserPermissions = this.currentUser.permissions;
-      this.userType = this.currentUser.type;
+      this.setUserProp();
+    } else {
+      this.checkUserContext();
     }
+  }
+
+  setUserProp() {
+    this.currentUser = this.uc.currentUser;
+    this.currentUserPermissions = this.currentUser.permissions;
+    this.userType = this.currentUser.type;
+  }
+
+  checkUserContext() {
+    const interval = setInterval(() => {
+      // logic resulting in exitCondition
+      if (this.authenticationService.getUserContext()) {
+        this.uc = this.authenticationService.getUserContext();
+        this.setUserProp();
+        clearInterval(interval);
+      }
+    }, 200);
   }
 
   isHrManagementManager() {
@@ -32,40 +49,80 @@ export class AuthoritiesService {
     );
   }
 
+  canViewStaffAttendance() {
+    return (this.globalService.haveCommonElements(this.currentUserPermissions,
+      this.globalConstantsService.getStaffAttendanceFullAccessRoles()) ||
+      this.globalService.haveCommonElements(this.currentUserPermissions,
+        this.globalConstantsService.getStaffAttendanceReadOnlyAccess()));
+  }
+
+  canTakeStaffAttendance() {
+    return this.globalService.haveCommonElements(this.currentUserPermissions,
+      this.globalConstantsService.getStaffAttendanceFullAccessRoles());
+  }
+
+  canAddEditStaff() {
+    return (this.globalService.haveCommonElements(this.currentUserPermissions,
+      this.globalConstantsService.getStaffDirectoryFullAccessRoles()));
+  }
+
+  isConfigManager() {
+    return this.globalService.haveCommonElements(this.currentUserPermissions, this.globalConstantsService.getConfigFullAccess());
+  }
+
   isStudentManager() {
     return (
       this.globalService.haveCommonElements(this.currentUserPermissions, this.globalConstantsService.getStudentDirectoryReadOnlyAccess()) ||
       this.globalService.haveCommonElements(this.currentUserPermissions, this.globalConstantsService.getStudentDirectoryFullAccess()) ||
       this.globalService.haveCommonElements(this.currentUserPermissions, this.globalConstantsService.getStudentAttendanceFullAccess()) ||
-      this.globalService.haveCommonElements(this.currentUserPermissions, this.globalConstantsService.getStudentAttendanceReadOnlyAccess()) ||
+      this.globalService.haveCommonElements(this.currentUserPermissions,
+        this.globalConstantsService.getStudentAttendanceReadOnlyAccess()) ||
       this.globalService.haveCommonElements(this.currentUserPermissions, this.globalConstantsService.getStudentAllocationFullAccess())
-    )
+    );
+  }
+
+  canViewStudentAttendance() {
+    return (this.globalService.haveCommonElements(this.currentUserPermissions,
+      this.globalConstantsService.getStudentAttendanceFullAccess()) ||
+      this.globalService.haveCommonElements(this.currentUserPermissions,
+        this.globalConstantsService.getStudentAttendanceReadOnlyAccess()));
+  }
+
+  canTakeStudentAttendance() {
+    return this.globalService.haveCommonElements(this.currentUserPermissions,
+      this.globalConstantsService.getStudentAttendanceFullAccess());
+  }
+
+  canAddEditStudent() {
+    return (this.globalService.haveCommonElements(this.currentUserPermissions,
+      this.globalConstantsService.getStudentDirectoryFullAccess()));
   }
 
   isStudentDirectoryFullAccess() {
     const currentUserPermissions = this.currentUserPermissions;
     return (
       this.globalService.haveCommonElements(currentUserPermissions, this.globalConstantsService.getStudentDirectoryFullAccess())
-    )
+    );
   }
   isAcademicManager() {
     const currentUserPermissions = this.currentUserPermissions;
     return (
       this.globalService.haveCommonElements(currentUserPermissions, this.globalConstantsService.getExamReadOnlyAccess()) ||
       this.globalService.haveCommonElements(currentUserPermissions, this.globalConstantsService.getExamFullAccess())
-    )
+    );
   }
   isExamFullAccess() {
     const currentUserPermissions = this.currentUserPermissions;
     return (
       this.globalService.haveCommonElements(currentUserPermissions, this.globalConstantsService.getExamFullAccess())
-    )
+    );
   }
 
   isCurriculumSetupManager() {
     return (
       this.globalService.haveCommonElements(this.currentUserPermissions, this.globalConstantsService.getCurriculumSetupFullAccessRoles()) ||
-        this.globalService.haveCommonElements(this.currentUserPermissions, this.globalConstantsService.getCurriculumSetupReadOnlyAccessRoles())
+        this.globalService.haveCommonElements(this.currentUserPermissions,
+          this.globalConstantsService.getCurriculumSetupReadOnlyAccessRoles())
     );
   }
 

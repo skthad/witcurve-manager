@@ -32,6 +32,7 @@ import {AuthoritiesService} from './_service/authorities.service';
 import { InteractionGuard } from './_guards/interaction.guard';
 import { AcademicsGuard } from './_guards/academics.guard';
 import { WitcurveManagerProxyModule } from './proxy/proxy.module';
+import {SettingsGuard} from './_guards/settings.guard';
 
 const LoaderServices = [HTTPListener, HTTPStatus];
 
@@ -71,6 +72,7 @@ const LoaderServices = [HTTPListener, HTTPStatus];
     StudentInfoGuard,
     InteractionGuard,
     AcademicsGuard,
+    SettingsGuard,
     { provide: HTTP_INTERCEPTORS, useClass: HTTPListener, multi: true },
     { provide: HTTP_INTERCEPTORS, useClass: JwtInterceptor, multi: true },
     { provide: HTTP_INTERCEPTORS, useClass: ErrorInterceptor, multi: true },

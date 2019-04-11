@@ -4,6 +4,7 @@ import * as moment from 'moment';
 import {forkJoin} from 'rxjs';
 import {Router} from '@angular/router';
 import {ToastrService} from 'ngx-toastr';
+import {AuthoritiesService} from '../../_service/authorities.service';
 
 @Component({
   selector: 'app-staff-attendance',
@@ -31,7 +32,8 @@ export class StaffAttendanceComponent implements OnInit {
     }
   ];
 
-  constructor(private staffService: StaffService, private router: Router, private toastr: ToastrService) {}
+  constructor(private staffService: StaffService, private router: Router, private toastr: ToastrService,
+              private authoritiesService: AuthoritiesService) {}
 
   setUpTakeAttendance() {
     forkJoin(
@@ -65,7 +67,12 @@ export class StaffAttendanceComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.fetchFresh();
+    if (this.authoritiesService.canViewStaffAttendance()) {
+      this.fetchFresh();
+    } else {
+      this.toastr.error('No Access to view Staff Attendance', 'Error', { closeButton: true });
+      this.router.navigate([`/`]);
+    }
   }
 
   fetchFresh() {

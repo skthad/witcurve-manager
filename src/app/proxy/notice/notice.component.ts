@@ -19,6 +19,9 @@ import { RecipentService } from '../../shared/recipents/recipent.service';
 })
 export class NoticeComponent implements OnInit, OnDestroy {
   userContext;
+  userId;
+  schoolInfoId;
+  isTeachingStaff = false;
 
   showDateFilter = false;
   showTagsFilter = false;
@@ -81,6 +84,9 @@ export class NoticeComponent implements OnInit, OnDestroy {
     this.initialSetup();
     this.subscriptionList.push(this.authenticationService.getUserContextObservable().subscribe((data) => {
       this.userContext = data;
+      this.userId = data.currentUser.id;
+      this.schoolInfoId = data.currentAcademicSession.schoolInfo.id;
+      this.isTeachingStaff = data.currentUser.type === 'TEACHING_STAFF';
       this.hasStaffNoticeFullAccess = this.authoritiesService.hasStaffNoticeFullAccess();
       this.hasStudentNoticeFullAccess = this.authoritiesService.hasStudentNoticeFullAccess();
       this.hasAllStudentNoticeFullAccess = this.authoritiesService.hasAllStudentNoticeFullAccess();
@@ -110,8 +116,7 @@ export class NoticeComponent implements OnInit, OnDestroy {
 
   autoPopulateTags() {
     this.tagForm = this.fb.group({
-      'keyword': [
-        {value: ''}],
+      'keyword': [''],
     });
     this.tagForm
       .get('keyword')
@@ -119,7 +124,7 @@ export class NoticeComponent implements OnInit, OnDestroy {
       .pipe(
         switchMap(value => {
             if (value.length > 2) {
-              return this.messService.searchKeywords(value);
+              return this.messService.searchKeywords(value, this.schoolInfoId);
             }
             return [];
           }
@@ -131,13 +136,15 @@ export class NoticeComponent implements OnInit, OnDestroy {
   }
 
   displayFn(tag): string | undefined {
-    return tag.name ? tag.name : (typeof tag.value !== undefined ? tag.value : tag);
+    return tag;
   }
 
   getNotices() {
     const startDate = moment(this.selectedStartDate).format('YYYY-MM-DD');
     const endDate = moment(this.selectedEndDate).format('YYYY-MM-DD');
-    this.staffService.getNotices(this.userContext.currentUser.id, startDate, endDate)
+    const keywords = this.selectedFilters['tags'] ? this.selectedFilters['tags'].join() : '';
+    const standardIds = this.selectedSections.join();
+    this.staffService.getNotices(this.userId, this.schoolInfoId, startDate, endDate, keywords, standardIds)
       .subscribe((data) => {
         this.totalElements = data.totalElements;
         this.noticeData = data.content;
@@ -150,7 +157,7 @@ export class NoticeComponent implements OnInit, OnDestroy {
   getAllTags() {
     this.tagsData = [];
     const tags = [];
-    this.messService.searchKeywords('').subscribe((data) => {
+    this.messService.searchKeywords('', this.schoolInfoId).subscribe((data) => {
       data.forEach((t, index) => {
         const tagObj = {
           label: t.name,
@@ -212,11 +219,11 @@ export class NoticeComponent implements OnInit, OnDestroy {
   tagsChanged($event) {
     // console.log($event);
 
-    if ($event.option.value && $event.option.value.name) {
+    if ($event.option.value) {
       if (!this.selectedFilters['tags']) {
         this.selectedFilters['tags'] = [];
       }
-      this.selectedFilters['tags'].push($event.option.value.name);
+      this.selectedFilters['tags'].push($event.option.value);
     } else {
       delete this.selectedFilters['tags'];
     }

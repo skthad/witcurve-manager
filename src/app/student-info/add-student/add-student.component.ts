@@ -1,9 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
-import {ActivatedRoute} from '@angular/router';
+import {ActivatedRoute, Router} from '@angular/router';
 import {ToastrService} from 'ngx-toastr';
 import {StudentService} from '../../_service/student.service';
 import * as moment from 'moment';
+import {AuthoritiesService} from '../../_service/authorities.service';
 
 @Component({
   selector: 'app-add-student',
@@ -25,21 +26,28 @@ export class AddStudentComponent implements OnInit {
   constructor(private studentService: StudentService,
               private route: ActivatedRoute,
               private toastr: ToastrService,
-              private fbuilder: FormBuilder) {
-    this.route.params.subscribe(params => {
-      if (params && params.id) {
-        this.formType = 'edit';
-        this.studentDBId = params.id;
-        this.studentService.getStudentStandardById(this.studentDBId).subscribe(info => {
-          this.studentInfo = info.student;
-          this.standardInfo = info.standard;
-          this.standardId = this.standardInfo.id;
-          this.grade = this.standardInfo.grade;
-          this.rollNo = info.rollNo;
-          this.initializeForm();
-        });
-      }
-    });
+              private router: Router,
+              private fbuilder: FormBuilder,
+              private authoritiesService: AuthoritiesService) {
+    if (authoritiesService.canAddEditStudent()) {
+      this.route.params.subscribe(params => {
+        if (params && params.id) {
+          this.formType = 'edit';
+          this.studentDBId = params.id;
+          this.studentService.getStudentStandardById(this.studentDBId).subscribe(info => {
+            this.studentInfo = info.student;
+            this.standardInfo = info.standard;
+            this.standardId = this.standardInfo.id;
+            this.grade = this.standardInfo.grade;
+            this.rollNo = info.rollNo;
+            this.initializeForm();
+          });
+        }
+      });
+    } else {
+      this.toastr.error('No Access to edit Student Info', 'Error', { closeButton: true });
+      this.router.navigate([`/`]);
+    }
   }
 
   ngOnInit() {
@@ -84,7 +92,7 @@ export class AddStudentComponent implements OnInit {
       'category': [this.studentInfo ? this.studentInfo.category : '', [Validators.required]],
       'subCategory': [this.studentInfo ? this.studentInfo.subCategory : ''],
       'birthPlace': [this.studentInfo ? this.studentInfo.birthPlace : ''],
-      'adhaarNo': [this.studentInfo ? this.studentInfo.adhaarNo : ''],
+      'adhaarNo': [this.studentInfo ? this.studentInfo.adhaarNo : '', [Validators.pattern('^\\d{16}$')]],
       'identificationMark1': [this.studentInfo ? this.studentInfo.identificationMark1 : ''],
       'identificationMark2': [this.studentInfo ? this.studentInfo.identificationMark2 : ''],
       'previousSchoolName': [this.studentInfo ? this.studentInfo.previousSchoolName : ''],
@@ -110,6 +118,7 @@ export class AddStudentComponent implements OnInit {
     this.studentInfo = Object.assign(this.studentInfo, this.studentFormGroup.value);
     this.studentInfo['dateOfBirth'] = moment(this.studentInfo['dateOfBirth']).format('YYYY-MM-DD');
     this.studentInfo['admissionDate'] = moment(this.studentInfo['admissionDate']).format('YYYY-MM-DD');
+    this.studentInfo['aadhaarNo'] = this.studentInfo['aadhaarNo'] === '' ? null : this.studentInfo['aadhaarNo'];
 
     if (this.studentDBId && this.studentFormGroup.valid) {
       this.studentService.updateStudent(this.studentInfo).subscribe(data => {
