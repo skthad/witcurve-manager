@@ -32,7 +32,7 @@
       </div>
     </mat-tab>
 
-    <mat-tab [disabled]="!authoritiesService.canTakeStaffAttendance()">
+    <mat-tab [disabled]="!canTakeStaffAttendance()">
       <ng-template mat-tab-label>
         Take Attendance
       </ng-template>
