@@ -35,7 +35,7 @@ export class AuthoritiesService {
         this.setUserProp();
         clearInterval(interval);
       }
-    }, 500);
+    }, 200);
   }
 
   isHrManagementManager() {
@@ -47,6 +47,10 @@ export class AuthoritiesService {
       this.globalService.haveCommonElements(this.currentUserPermissions, this.globalConstantsService.getStaffAllocationRoles()) ||
       this.globalService.haveCommonElements(this.currentUserPermissions, this.globalConstantsService.getStaffPayrollAccessRoles())
     );
+  }
+
+  isConfigManager() {
+    return this.globalService.haveCommonElements(this.currentUserPermissions, this.globalConstantsService.getConfigFullAccess());
   }
 
   isStudentManager() {

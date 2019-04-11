@@ -3,6 +3,7 @@ import {RoleAuthGuard} from '../_guards/role-auth.guard';
 import {MarkHolidaysComponent} from './mark-holidays/mark-holidays.component';
 import {DefineGradesComponent} from './define-grades/define-grades.component';
 import {PayrollCycleComponent} from './payroll-cycle/payroll-cycle.component';
+import {SettingsGuard} from '../_guards/settings.guard';
 
 const CHILD_ROUTES: Routes = [
     {
@@ -39,7 +40,7 @@ const CHILD_ROUTES: Routes = [
 export const SETTINGS: Routes = [
     {
         path: 'settings',
-        canActivate: [RoleAuthGuard],
+        canActivate: [SettingsGuard],
         data: {
             authorities: [],
             pageTitle: 'settings.title',

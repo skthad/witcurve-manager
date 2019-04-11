@@ -102,4 +102,8 @@ export class GlobalConstantsService {
   getExamFullAccess() {
     return ['CurriculumFullAccess', 'CourseFullAccess', 'ResultEntryAccess', 'SuperAccess'];
   }
+
+  getConfigFullAccess() {
+    return ['ConfigFullAccess'];
+  }
 }
