@@ -1,9 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
-import {ActivatedRoute} from '@angular/router';
+import {ActivatedRoute, Router} from '@angular/router';
 import {ToastrService} from 'ngx-toastr';
 import {StudentService} from '../../_service/student.service';
 import * as moment from 'moment';
+import {AuthoritiesService} from '../../_service/authorities.service';
 
 @Component({
   selector: 'app-add-student',
@@ -25,21 +26,28 @@ export class AddStudentComponent implements OnInit {
   constructor(private studentService: StudentService,
               private route: ActivatedRoute,
               private toastr: ToastrService,
-              private fbuilder: FormBuilder) {
-    this.route.params.subscribe(params => {
-      if (params && params.id) {
-        this.formType = 'edit';
-        this.studentDBId = params.id;
-        this.studentService.getStudentStandardById(this.studentDBId).subscribe(info => {
-          this.studentInfo = info.student;
-          this.standardInfo = info.standard;
-          this.standardId = this.standardInfo.id;
-          this.grade = this.standardInfo.grade;
-          this.rollNo = info.rollNo;
-          this.initializeForm();
-        });
-      }
-    });
+              private router: Router,
+              private fbuilder: FormBuilder,
+              private authoritiesService: AuthoritiesService) {
+    if (authoritiesService.canAddEditStudent()) {
+      this.route.params.subscribe(params => {
+        if (params && params.id) {
+          this.formType = 'edit';
+          this.studentDBId = params.id;
+          this.studentService.getStudentStandardById(this.studentDBId).subscribe(info => {
+            this.studentInfo = info.student;
+            this.standardInfo = info.standard;
+            this.standardId = this.standardInfo.id;
+            this.grade = this.standardInfo.grade;
+            this.rollNo = info.rollNo;
+            this.initializeForm();
+          });
+        }
+      });
+    } else {
+      this.toastr.error('No Access to edit Student Info', 'Error', { closeButton: true });
+      this.router.navigate([`/`]);
+    }
   }
 
   ngOnInit() {

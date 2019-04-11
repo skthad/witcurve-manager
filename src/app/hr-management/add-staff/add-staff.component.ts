@@ -1,9 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import {StaffService} from '../../_service/staff.service';
 import * as moment from 'moment';
-import {ActivatedRoute} from '@angular/router';
+import {ActivatedRoute, Router} from '@angular/router';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {ToastrService} from 'ngx-toastr';
+import {AuthoritiesService} from '../../_service/authorities.service';
 
 @Component({
   selector: 'app-add-staff',
@@ -21,32 +22,39 @@ export class AddStaffComponent implements OnInit {
 
   constructor(private staffService: StaffService,
               private route: ActivatedRoute,
+              private router: Router,
               private toastr: ToastrService,
-              private fbuilder: FormBuilder) {
-    this.route.params.subscribe(params => {
-      if (params && params.id) {
-        this.formType = 'edit';
-        this.staffDBId = params.id;
-        this.staffService.getStaffDetailById(this.staffDBId).subscribe(info => {
-          this.staffInfo = info;
+              private fbuilder: FormBuilder,
+              private authoritiesService: AuthoritiesService) {
+    if (!this.authoritiesService.canAddEditStaff()) {
+      this.toastr.error('No Access to edit Staff Info', 'Error', { closeButton: true });
+      this.router.navigate([`/`]);
+    } else {
+      this.route.params.subscribe(params => {
+        if (params && params.id) {
+          this.formType = 'edit';
+          this.staffDBId = params.id;
+          this.staffService.getStaffDetailById(this.staffDBId).subscribe(info => {
+            this.staffInfo = info;
+            this.initializeForm();
+            this.initializePayroll();
+          });
+
+          this.staffService.getStaffEligibilityListByStaffId(this.staffDBId).subscribe(eligList => {
+            this.staffEligibilityList = eligList;
+            for (const e of this.staffEligibilityList) {
+              e.edit = false;
+              this.staffService.getCoursesBySchoolInfoAndGrade(e.grade).subscribe(courseList => {
+                e.masterCourses = courseList;
+              });
+            }
+          });
+        } else {
           this.initializeForm();
           this.initializePayroll();
-        });
-
-        this.staffService.getStaffEligibilityListByStaffId(this.staffDBId).subscribe(eligList => {
-          this.staffEligibilityList = eligList;
-          for (const e of this.staffEligibilityList) {
-            e.edit = false;
-            this.staffService.getCoursesBySchoolInfoAndGrade(e.grade).subscribe(courseList => {
-              e.masterCourses = courseList;
-            });
-          }
-        });
-      } else {
-        this.initializeForm();
-        this.initializePayroll();
-      }
-    });
+        }
+      });
+    }
   }
 
   ngOnInit() {
