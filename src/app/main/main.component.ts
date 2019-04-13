@@ -6,6 +6,7 @@ import { first } from 'rxjs/operators';
 import {ToastrService} from 'ngx-toastr';
 import { AuthoritiesService } from '../_service/authorities.service';
 import {extractStyleParams} from '@angular/animations/browser/src/util';
+import {GlobalService} from '../_service/global.service';
 
 @Component({
     selector: 'app-main',
@@ -26,6 +27,9 @@ export class MainComponent implements OnInit {
     resetPasswordForm: FormGroup;
     loading = false;
     submitted = false;
+    schoolList;
+    canViewDD = false;
+    schoolInfoId;
     uc;
 
     constructor(public ngZone: NgZone,
@@ -34,27 +38,74 @@ export class MainComponent implements OnInit {
                 private toastr: ToastrService,
                 private authenticationService: AuthenticationService,
                 private authoritiesService: AuthoritiesService,
-                private route: ActivatedRoute) {
+                private globalService: GlobalService) {
         this.changeMode();
         window.onresize = (e) => {
             ngZone.run(() => {
                 this.changeMode();
             });
         };
-        const uc = this.authenticationService.getUserContext();
-        if (uc) {
-          this.uc = uc;
+        this.checkUC();
+  }
+
+  checkUC() {
+    const uc = this.authenticationService.getUserContext();
+    if (uc) {
+      this.uc = uc;
+      this.schoolInfoId = localStorage.getItem('schoolInfoId');
+      this.setUpSchoolDD();
+    } else {
+      const interval = setInterval(() => {
+        // logic resulting in exitCondition
+        if (this.authenticationService.getUserContext()) {
+          this.uc = this.authenticationService.getUserContext();
+          this.schoolInfoId = localStorage.getItem('schoolInfoId');
+          this.setUpSchoolDD();
+          clearInterval(interval);
         }
+      }, 200);
     }
+  }
+
+  setUpSchoolDD() {
+      const instiMap = this.uc.instituteMap;
+      const schoolList = [];
+      for (const i in instiMap) {
+        for (const j in instiMap[i].schoolMap) {
+          for (const schInfo of instiMap[i].schoolMap[j].schoolInfos) {
+            schoolList.push({
+              branchName: instiMap[i].schoolMap[j].name,
+              schoolInfoid: schInfo.id,
+              board: schInfo.board,
+              medium: schInfo.medium
+            });
+          }
+        }
+      }
+
+      this.schoolList = schoolList;
+      const bool = this.globalService.haveCommonElements(this.uc.currentUser.authorities,
+        ['INSTITUTE_ADMIN', 'INSTITUTE_MANAGER', 'SCHOOL_MANAGER']);
+      if (bool && this.schoolList.length > 1) {
+        this.canViewDD = true;
+      }
+  }
 
     checkLogin() {
       const jwtToken = localStorage.getItem('token_jwt');
       if (jwtToken) {
         this.isLoggedIn = true;
+        this.checkUC();
       } else {
         this.isLoggedIn = false;
+        this.checkUC();
       }
     }
+
+  changeSchoolInfo(ev) {
+      localStorage.setItem('schoolInfoId', this.schoolInfoId);
+      this.router.navigate(['/']);
+  }
 
     ngOnInit() {
       this.checkLogin();
@@ -108,10 +159,10 @@ export class MainComponent implements OnInit {
           this.isLoggedIn = true;
           this.loading = false;
           this.authenticationService.setUserContext().subscribe(user => {
+            localStorage.setItem('schoolInfoId', user.currentAcademicSession.schoolInfo.id);
             localStorage.setItem('user_context', JSON.stringify(user));
             this.authenticationService.isLoading = false;
             this.uc = user;
-            console.log(this.uc);
           });
         },
         error => {

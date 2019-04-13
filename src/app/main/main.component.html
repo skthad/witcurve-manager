@@ -86,6 +86,15 @@
       <img src="../../assets/images/WC_Logo.svg" alt="Witcurve: Admin App">
     </div>
 
+    <span *ngIf="canViewDD" class="inline-block" style="margin-left: 20px; margin-top: 16px">
+      <div class="form-group">
+        <label for="sel1">School Info:</label>
+        <select (change)="changeSchoolInfo($event)" class="form-control" id="sel1" [(ngModel)]="schoolInfoId">
+          <option *ngFor="let si of schoolList" [value]="si.schoolInfoid">{{si.branchName + ' (' + si.board + ' | ' +si.medium + ')'}}</option>
+        </select>
+      </div>
+    </span>
+
     <!-- This fills the remaining space of the current row -->
     <span class="fill-remaining-space"></span>
 

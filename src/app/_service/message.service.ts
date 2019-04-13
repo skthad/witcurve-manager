@@ -13,7 +13,7 @@ export class MessageService {
   }
 
   postBulkMessage(obj) {
-    const schoolInfoId = this.uc.currentAcademicSession.schoolInfo.id;
+    const schoolInfoId = localStorage.getItem('schoolInfoId');
     return this.http.post<any>(`${environment.apiUrl}/api/send-sms/school-info/${schoolInfoId}`, obj);
   }
 

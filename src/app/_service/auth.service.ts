@@ -1,10 +1,9 @@
-import {EventEmitter, Injectable, Output} from '@angular/core';
+import {Injectable} from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { map } from 'rxjs/operators';
 
 import { environment } from '../../environments/environment';
 import {Observable, of} from 'rxjs';
-import {AuthoritiesService} from './authorities.service';
 
 @Injectable()
 export class AuthenticationService {
@@ -29,6 +28,7 @@ export class AuthenticationService {
     // remove user from local storage to log user out
     localStorage.removeItem('user_context');
     localStorage.removeItem('token_jwt');
+    localStorage.removeItem('schoolInfoId');
     this.isLoggedIn = true;
   }
 

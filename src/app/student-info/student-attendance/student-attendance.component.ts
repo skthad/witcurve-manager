@@ -39,7 +39,7 @@ export class StudentAttendanceComponent implements OnInit {
       this.toastr.error('No Access to view Student Attendance', 'Error', { closeButton: true });
       this.router.navigate(['/']);
     } else {
-      this.schoolInfoId = this.uc.currentAcademicSession.schoolInfo.id;
+      this.schoolInfoId = localStorage.getItem('schoolInfoId');
       this.roles = this.uc.currentUser.authorities;
       this.staffStandards = this.uc.staffStandards;
     }

@@ -13,7 +13,7 @@ export class StandardService {
   constructor(private http: HttpClient, private authService: AuthenticationService) { 
     this.uc = authService.getUserContext();
     if (this.uc) {
-      this.schoolInfoId = this.uc.currentAcademicSession.schoolInfo.id;
+      this.schoolInfoId = localStorage.getItem('schoolInfoId');
     }
   }
 
