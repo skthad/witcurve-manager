@@ -102,7 +102,6 @@ export class MainComponent implements OnInit {
     }
 
   changeSchoolInfo(ev) {
-      console.log(this.schoolInfoId);
       localStorage.setItem('schoolInfoId', this.schoolInfoId);
       this.router.navigate(['/']);
   }
@@ -163,7 +162,6 @@ export class MainComponent implements OnInit {
             localStorage.setItem('user_context', JSON.stringify(user));
             this.authenticationService.isLoading = false;
             this.uc = user;
-            console.log(this.uc);
           });
         },
         error => {

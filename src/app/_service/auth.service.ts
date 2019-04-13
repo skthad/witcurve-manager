@@ -1,10 +1,9 @@
-import {EventEmitter, Injectable, Output} from '@angular/core';
+import {Injectable} from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { map } from 'rxjs/operators';
 
 import { environment } from '../../environments/environment';
 import {Observable, of} from 'rxjs';
-import {AuthoritiesService} from './authorities.service';
 
 @Injectable()
 export class AuthenticationService {
