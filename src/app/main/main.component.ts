@@ -1,10 +1,11 @@
 import {Component, NgZone, OnInit} from '@angular/core';
-import {Router} from '@angular/router';
+import {ActivatedRoute, NavigationEnd, Router} from '@angular/router';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {AuthenticationService} from '../_service/auth.service';
 import { first } from 'rxjs/operators';
 import {ToastrService} from 'ngx-toastr';
 import { AuthoritiesService } from '../_service/authorities.service';
+import {extractStyleParams} from '@angular/animations/browser/src/util';
 
 @Component({
     selector: 'app-main',
@@ -19,7 +20,10 @@ export class MainComponent implements OnInit {
     open = 'true';
     title = 'Witcurve: Admin App';
     isLoggedIn = false;
+    isForgotPassword = false;
+    isPasswordSent = false;
     loginForm: FormGroup;
+    resetPasswordForm: FormGroup;
     loading = false;
     submitted = false;
     uc;
@@ -29,7 +33,8 @@ export class MainComponent implements OnInit {
                 private router: Router,
                 private toastr: ToastrService,
                 private authenticationService: AuthenticationService,
-                private authoritiesService: AuthoritiesService) {
+                private authoritiesService: AuthoritiesService,
+                private route: ActivatedRoute) {
         this.changeMode();
         window.onresize = (e) => {
             ngZone.run(() => {
@@ -57,9 +62,34 @@ export class MainComponent implements OnInit {
         username: ['', Validators.required],
         password: ['', Validators.required]
       });
+      this.resetPasswordForm = this.formBuilder.group({
+        username: ['', Validators.required],
+      });
+
+      this.router.events.subscribe(event => {
+        if (event instanceof NavigationEnd) {
+          const routeUrl = event['url'];
+          if (routeUrl) {
+            if (routeUrl.indexOf('reset-password-sent') > -1) {
+              this.isPasswordSent = true;
+              this.isForgotPassword = true;
+            } else if (routeUrl.indexOf('reset-password') > -1) {
+              this.isPasswordSent = false;
+              this.isForgotPassword = true;
+            } else {
+              this.isForgotPassword = false;
+              this.isPasswordSent = false;
+            }
+          }
+        }
+      });
     }
 
   get f() { return this.loginForm.controls; }
+
+  get resetPasswordF() {
+      return this.resetPasswordForm.controls;
+  }
 
   onSubmit() {
     this.submitted = true;
@@ -91,6 +121,15 @@ export class MainComponent implements OnInit {
         });
   }
 
+  onResetPasswordSubmit() {
+    // stop here if form is invalid
+    if (this.resetPasswordForm.invalid) {
+      return;
+    }
+
+    this.navigateResetPasswordSent();
+  }
+
   logout() {
       this.authenticationService.logout();
       this.checkLogin();
@@ -108,6 +147,16 @@ export class MainComponent implements OnInit {
           this.mode = 'side';
           this.open = 'true';
       }
+  }
+
+  navigateResetPassword() {
+      this.router.navigate(['/'], {queryParams : {context : 'reset-password'}});
+      // this.isForgotPassword = !this.isForgotPassword;
+  }
+
+  navigateResetPasswordSent() {
+    this.router.navigate(['/'], {queryParams : {context : 'reset-password-sent'}});
+    // this.isPasswordSent = !this.isPasswordSent;
   }
 
 }
