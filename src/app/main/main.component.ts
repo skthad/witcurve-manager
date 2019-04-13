@@ -95,6 +95,7 @@ export class MainComponent implements OnInit {
       const jwtToken = localStorage.getItem('token_jwt');
       if (jwtToken) {
         this.isLoggedIn = true;
+        this.checkUC();
       } else {
         this.isLoggedIn = false;
         this.checkUC();
