@@ -33,6 +33,7 @@ import { InteractionGuard } from './_guards/interaction.guard';
 import { AcademicsGuard } from './_guards/academics.guard';
 import { WitcurveManagerProxyModule } from './proxy/proxy.module';
 import {SettingsGuard} from './_guards/settings.guard';
+import {WitcurveAnalyticsModule} from './analytics/analytics.module';
 
 const LoaderServices = [HTTPListener, HTTPStatus];
 
@@ -56,6 +57,7 @@ const LoaderServices = [HTTPListener, HTTPStatus];
     WitcurveManagerInteractionModule,
     WitcurveManagerProxyModule,
     WitcurveSettingsModule,
+    WitcurveAnalyticsModule,
   ],
   providers: [
     AuthenticationService,

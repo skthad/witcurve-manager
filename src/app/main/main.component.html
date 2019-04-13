@@ -125,6 +125,31 @@
                 </a>
               </div>
             </li>
+            <li *ngIf="true">
+              <mat-accordion>
+                <mat-expansion-panel [expanded]="false">
+                  <mat-expansion-panel-header>
+                    <mat-panel-title>
+                      <div>
+                        <i class="fa fa-users witcurve-blue" aria-hidden="true"></i>
+                        <span class="expanded-nav-titles witcurve-blue">Analytics</span></div>
+                    </mat-panel-title>
+                  </mat-expansion-panel-header>
+                  <a class="side-nav-details" [routerLink]="['/analytics/staff_attendance']" routerLinkActive="active">
+                    &nbsp;Staff Attendance
+                  </a>
+                  <a class="side-nav-details" [routerLink]="['/analytics/staff_directory']" routerLinkActive="active">
+                    &nbsp;Student Attendance
+                  </a>
+                  <a class="side-nav-details" [routerLink]="['/analytics/staff_directory']" routerLinkActive="active">
+                    &nbsp;Staff Performance
+                  </a>
+                  <a class="side-nav-details" [routerLink]="['/analytics/staff_directory']" routerLinkActive="active">
+                    &nbsp;Student Performance
+                  </a>
+                </mat-expansion-panel>
+              </mat-accordion>
+            </li>
             <li *ngIf="authoritiesService.isHrManagementManager()">
               <mat-accordion>
                 <mat-expansion-panel [expanded]="true">
