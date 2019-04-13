@@ -43,7 +43,7 @@ export class ResultsComponent implements OnInit {
       this.uc = authService.getUserContext();
       this.startDate = this.uc.currentSessionStartDate;
     this.endDate = this.uc.currentSessionEndDate;
-    this.schoolInfoId = this.uc.currentAcademicSession.schoolInfo.id;
+    this.schoolInfoId = localStorage.getItem('schoolInfoId');
      }
     @ViewChild(MatSort) sort: MatSort;
   ngOnInit() {

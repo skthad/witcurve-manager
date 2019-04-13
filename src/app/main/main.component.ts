@@ -6,6 +6,7 @@ import { first } from 'rxjs/operators';
 import {ToastrService} from 'ngx-toastr';
 import { AuthoritiesService } from '../_service/authorities.service';
 import {extractStyleParams} from '@angular/animations/browser/src/util';
+import {GlobalService} from '../_service/global.service';
 
 @Component({
     selector: 'app-main',
@@ -27,7 +28,8 @@ export class MainComponent implements OnInit {
     loading = false;
     submitted = false;
     schoolList;
-    selectedSchool;
+    canViewDD = false;
+    schoolInfoId;
     uc;
 
     constructor(public ngZone: NgZone,
@@ -36,7 +38,7 @@ export class MainComponent implements OnInit {
                 private toastr: ToastrService,
                 private authenticationService: AuthenticationService,
                 private authoritiesService: AuthoritiesService,
-                private route: ActivatedRoute) {
+                private globalService: GlobalService) {
         this.changeMode();
         window.onresize = (e) => {
             ngZone.run(() => {
@@ -50,12 +52,14 @@ export class MainComponent implements OnInit {
     const uc = this.authenticationService.getUserContext();
     if (uc) {
       this.uc = uc;
+      this.schoolInfoId = localStorage.getItem('schoolInfoId');
       this.setUpSchoolDD();
     } else {
       const interval = setInterval(() => {
         // logic resulting in exitCondition
         if (this.authenticationService.getUserContext()) {
           this.uc = this.authenticationService.getUserContext();
+          this.schoolInfoId = localStorage.getItem('schoolInfoId');
           this.setUpSchoolDD();
           clearInterval(interval);
         }
@@ -80,6 +84,11 @@ export class MainComponent implements OnInit {
       }
 
       this.schoolList = schoolList;
+      const bool = this.globalService.haveCommonElements(this.uc.currentUser.authorities,
+        ['INSTITUTE_ADMIN', 'INSTITUTE_MANAGER', 'SCHOOL_MANAGER']);
+      if (bool && this.schoolList.length > 1) {
+        this.canViewDD = true;
+      }
   }
 
     checkLogin() {
@@ -91,6 +100,12 @@ export class MainComponent implements OnInit {
         this.checkUC();
       }
     }
+
+  changeSchoolInfo(ev) {
+      console.log(this.schoolInfoId);
+      localStorage.setItem('schoolInfoId', this.schoolInfoId);
+      this.router.navigate(['/']);
+  }
 
     ngOnInit() {
       this.checkLogin();
@@ -144,6 +159,7 @@ export class MainComponent implements OnInit {
           this.isLoggedIn = true;
           this.loading = false;
           this.authenticationService.setUserContext().subscribe(user => {
+            localStorage.setItem('schoolInfoId', user.currentAcademicSession.schoolInfo.id);
             localStorage.setItem('user_context', JSON.stringify(user));
             this.authenticationService.isLoading = false;
             this.uc = user;

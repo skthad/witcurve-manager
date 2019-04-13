@@ -35,7 +35,7 @@ export class LeaveManagementComponent implements OnInit {
     if (!this.uc) {
       this.router.navigate(['/']);
     } else {
-      this.schoolInfoId = this.uc.currentAcademicSession.schoolInfo.id;
+      this.schoolInfoId = localStorage.getItem('schoolInfoId');;
       this.roles = this.uc.currentUser.authorities;
       this.isAdmin = this.roles.indexOf('ROLE_ADMIN') !== -1;
       this.staffStandards = this.uc.staffStandards;

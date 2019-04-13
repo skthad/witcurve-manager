@@ -12,7 +12,7 @@ export class SettingsService {
 
   constructor(private http: HttpClient, private authService: AuthenticationService) {
     this.uc = authService.getUserContext();
-    this.schoolInfoId = this.uc.currentAcademicSession.schoolInfo.id;
+    this.schoolInfoId = localStorage.getItem('schoolInfoId');
   }
 
   createHoliday(holidayObj) {

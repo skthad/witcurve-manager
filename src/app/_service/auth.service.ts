@@ -29,6 +29,7 @@ export class AuthenticationService {
     // remove user from local storage to log user out
     localStorage.removeItem('user_context');
     localStorage.removeItem('token_jwt');
+    localStorage.removeItem('schoolInfoId');
     this.isLoggedIn = true;
   }
 

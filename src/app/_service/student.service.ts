@@ -30,12 +30,12 @@ export class StudentService {
   }
 
   getStudentStandardListBySchoolInfoId() {
-    const schoolInfoId = this.uc.currentAcademicSession.schoolInfo.id;
+    const schoolInfoId = localStorage.getItem('schoolInfoId');
     return this.http.get<any>(`${environment.apiUrl}/api/student-standard/school-info/${schoolInfoId}`);
   }
   
   getUnallocatedStudentsBySchoolInfoId() {
-    const schoolInfoId = this.uc.currentAcademicSession.schoolInfo.id;
+    const schoolInfoId = localStorage.getItem('schoolInfoId');
     return this.http.get<any>(`${environment.apiUrl}/api/students/school-info/${schoolInfoId}`);
   }
 
@@ -137,12 +137,12 @@ export class StudentService {
   }
 
   getStudentStandardByGrade(grade) {
-    const schoolInfoId = this.uc.currentAcademicSession.schoolInfo.id;
+    const schoolInfoId = localStorage.getItem('schoolInfoId');
     return this.http.get(`${environment.apiUrl}/api/student-standard/school-info/${schoolInfoId}?grade=${grade}`);
   }
 
   getStudentStandardByStandard(standardId) {
-    const schoolInfoId = this.uc.currentAcademicSession.schoolInfo.id;
+    const schoolInfoId = localStorage.getItem('schoolInfoId');
     return this.http.get(`${environment.apiUrl}/api/student-standard/school-info/${schoolInfoId}?standardId=${standardId}`);
   }
 }

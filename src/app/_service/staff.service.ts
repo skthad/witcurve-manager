@@ -14,7 +14,7 @@ export class StaffService {
   }
 
   getStaffListBySchoolInfoId() {
-    const schoolInfoId = this.uc.currentAcademicSession.schoolInfo.id;
+    const schoolInfoId = localStorage.getItem('schoolInfoId');
     return this.http.get<any>(`${environment.apiUrl}/api/staff/school-info/${schoolInfoId}`);
   }
 
@@ -149,7 +149,7 @@ export class StaffService {
   }
 
   getCourseBySchoolInfoAndGrade(grade: string, schoolInfoId = 1) {
-    const scId = this.uc.currentAcademicSession.schoolInfo.id;
+    const scId = localStorage.getItem('schoolInfoId');
     return this.http.get<any>(`${environment.apiUrl}/api/courses/school-info/${scId}/grades/${grade}`);
   }
 
@@ -202,7 +202,7 @@ export class StaffService {
   }
 
   getCoursesBySchoolInfoAndGrade(grade: string) {
-    const scId = this.uc.currentAcademicSession.schoolInfo.id;
+    const scId = localStorage.getItem('schoolInfoId');
     return this.http.get<any>(`${environment.apiUrl}/api/courses/school-info/${scId}/grades/${grade}`);
   }
 
