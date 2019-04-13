@@ -26,6 +26,8 @@ export class MainComponent implements OnInit {
     resetPasswordForm: FormGroup;
     loading = false;
     submitted = false;
+    schoolList;
+    selectedSchool;
     uc;
 
     constructor(public ngZone: NgZone,
@@ -41,11 +43,44 @@ export class MainComponent implements OnInit {
                 this.changeMode();
             });
         };
-        const uc = this.authenticationService.getUserContext();
-        if (uc) {
-          this.uc = uc;
+        this.checkUC();
+  }
+
+  checkUC() {
+    const uc = this.authenticationService.getUserContext();
+    if (uc) {
+      this.uc = uc;
+      this.setUpSchoolDD();
+    } else {
+      const interval = setInterval(() => {
+        // logic resulting in exitCondition
+        if (this.authenticationService.getUserContext()) {
+          this.uc = this.authenticationService.getUserContext();
+          this.setUpSchoolDD();
+          clearInterval(interval);
         }
+      }, 200);
     }
+  }
+
+  setUpSchoolDD() {
+      const instiMap = this.uc.instituteMap;
+      const schoolList = [];
+      for (const i in instiMap) {
+        for (const j in instiMap[i].schoolMap) {
+          for (const schInfo of instiMap[i].schoolMap[j].schoolInfos) {
+            schoolList.push({
+              branchName: instiMap[i].schoolMap[j].name,
+              schoolInfoid: schInfo.id,
+              board: schInfo.board,
+              medium: schInfo.medium
+            });
+          }
+        }
+      }
+
+      this.schoolList = schoolList;
+  }
 
     checkLogin() {
       const jwtToken = localStorage.getItem('token_jwt');
@@ -53,6 +88,7 @@ export class MainComponent implements OnInit {
         this.isLoggedIn = true;
       } else {
         this.isLoggedIn = false;
+        this.checkUC();
       }
     }
 
