@@ -1,11 +1,10 @@
 import {Component, NgZone, OnInit} from '@angular/core';
-import {ActivatedRoute, NavigationEnd, Router} from '@angular/router';
+import {NavigationEnd, Router} from '@angular/router';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {AuthenticationService} from '../_service/auth.service';
 import { first } from 'rxjs/operators';
 import {ToastrService} from 'ngx-toastr';
 import { AuthoritiesService } from '../_service/authorities.service';
-import {extractStyleParams} from '@angular/animations/browser/src/util';
 import {GlobalService} from '../_service/global.service';
 
 @Component({
@@ -21,15 +20,17 @@ export class MainComponent implements OnInit {
     open = 'true';
     title = 'Witcurve: Admin App';
     isLoggedIn = false;
-    isForgotPassword = false;
-    isPasswordSent = false;
+    context = '';
     loginForm: FormGroup;
+    requestPasswordForm: FormGroup;
     resetPasswordForm: FormGroup;
     loading = false;
     submitted = false;
     schoolList;
     canViewDD = false;
     schoolInfoId;
+    requestPasswordSubmitted = false;
+    resetPasswordSubmitted = false;
     uc;
 
     constructor(public ngZone: NgZone,
@@ -113,24 +114,22 @@ export class MainComponent implements OnInit {
         username: ['', Validators.required],
         password: ['', Validators.required]
       });
-      this.resetPasswordForm = this.formBuilder.group({
+      this.requestPasswordForm = this.formBuilder.group({
         username: ['', Validators.required],
+      });
+      this.resetPasswordForm = this.formBuilder.group({
+        password: ['', Validators.required],
+        confirmPassword: ['', Validators.required],
       });
 
       this.router.events.subscribe(event => {
         if (event instanceof NavigationEnd) {
           const routeUrl = event['url'];
-          if (routeUrl) {
-            if (routeUrl.indexOf('reset-password-sent') > -1) {
-              this.isPasswordSent = true;
-              this.isForgotPassword = true;
-            } else if (routeUrl.indexOf('reset-password') > -1) {
-              this.isPasswordSent = false;
-              this.isForgotPassword = true;
-            } else {
-              this.isForgotPassword = false;
-              this.isPasswordSent = false;
-            }
+          const contextIndex = routeUrl.indexOf('context=');
+          if (contextIndex !== -1) {
+            this.context = routeUrl.substr(contextIndex + 8);
+          } else {
+            this.context = '';
           }
         }
       });
@@ -138,8 +137,12 @@ export class MainComponent implements OnInit {
 
   get f() { return this.loginForm.controls; }
 
+  get requestPasswordF() {
+      return this.requestPasswordForm.controls;
+  }
+
   get resetPasswordF() {
-      return this.resetPasswordForm.controls;
+    return this.resetPasswordForm.controls;
   }
 
   onSubmit() {
@@ -172,13 +175,26 @@ export class MainComponent implements OnInit {
         });
   }
 
+  onRequestPasswordSubmit() {
+    this.requestPasswordSubmitted = true;
+
+    // stop here if form is invalid
+    if (this.requestPasswordForm.invalid) {
+      return;
+    }
+
+    this.navigateToResetPasswordSent();
+  }
+
   onResetPasswordSubmit() {
+    this.resetPasswordSubmitted = true;
+
     // stop here if form is invalid
     if (this.resetPasswordForm.invalid) {
       return;
     }
 
-    this.navigateResetPasswordSent();
+    // this.navigateToResetPasswordSent();
   }
 
   logout() {
@@ -200,14 +216,17 @@ export class MainComponent implements OnInit {
       }
   }
 
-  navigateResetPassword() {
-      this.router.navigate(['/'], {queryParams : {context : 'reset-password'}});
-      // this.isForgotPassword = !this.isForgotPassword;
+
+  navigateToLogin() {
+    this.router.navigate(['/']);
   }
 
-  navigateResetPasswordSent() {
-    this.router.navigate(['/'], {queryParams : {context : 'reset-password-sent'}});
-    // this.isPasswordSent = !this.isPasswordSent;
+  navigateToResetPassword() {
+      this.router.navigate(['/'], {queryParams : {context : 'request-password'}});
+  }
+
+  navigateToResetPasswordSent() {
+    this.router.navigate(['/'], {queryParams : {context : 'request-password-sent'}});
   }
 
 }
