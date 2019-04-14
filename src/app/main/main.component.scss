@@ -351,9 +351,14 @@ mat-toolbar {
   }
 }
 
+.invalid-feedback {
+  display: block;
+}
+
 .form-control {
   display: inline-block;
 }
+
 label{
   font-size: 14px;
   color: #333333;
