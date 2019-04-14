@@ -11,9 +11,9 @@ export const chart1 = {
     ['Social Studies', 30, 67, 40]
   ],
   columnNames: ['Subject Name', 'Self', 'Section Average', 'Class Average'],
-  options: {colors : colors},
-  width: 800,
-  height: 400
+  options: {colors : colors, backgroundColor : '#fafafa'},
+  width: 1000,
+  height: 600
 };
 
 
