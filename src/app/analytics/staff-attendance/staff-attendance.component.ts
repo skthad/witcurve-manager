@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import {chart1} from './dummy-chart-data';
 
 @Component({
   selector: 'app-staff-attendance',
@@ -8,6 +9,8 @@ import { Component, OnInit } from '@angular/core';
 export class StaffAttendanceComponent implements OnInit {
 
   constructor() { }
+
+  chart1 = chart1;
 
   ngOnInit() {
   }
