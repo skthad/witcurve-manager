@@ -1,19 +1,28 @@
 const colors = ['#A3A1FB', '#56D9FE', '#FF8373', '#FFDA83' , '#5FE3A1' , '#FF6565'];
+const title = '';
+const type = 'ColumnChart';
+const options = {colors : colors, backgroundColor : '#fafafa'};
+const width = 1000;
+const height = 500;
 
-export const chart1 = {
-  title: 'Exam 1',
-  type: 'ColumnChart',
+export const chart = {
+  title: title,
+  type: type,
   data: [
-    ['English', 90, 53, 39],
-    ['Mathematics', 56, 52, 40],
-    ['Science', 89, 67, 44],
-    ['Computer', 50, 54, 48],
-    ['Social Studies', 30, 67, 40]
+    ['10/14/19', 7],
+    ['11/14/19', 4],
+    ['12/14/19', 1],
+    ['13/14/19', 5],
+    ['14/14/19', 2],
+    ['15/14/19', 11],
+    ['16/14/19', 4],
+    ['17/14/19', 8],
+    ['18/14/19', 3],
   ],
-  columnNames: ['Subject Name', 'Self', 'Section Average', 'Class Average'],
-  options: {colors : colors, backgroundColor : '#fafafa'},
-  width: 1000,
-  height: 600
+  columnNames: ['Date', 'Number of Teachers Absent'],
+  options: options,
+  width: width,
+  height: height
 };
 
 
