@@ -4,7 +4,7 @@
     <img class="school-logo">
   </div>
   <div class="login-widget-container">
-    <div *ngIf="!isForgotPassword">
+    <div *ngIf="context === ''">
       <h1 class="login-header" >Witcurve International School</h1>
       <div class="login-widget">
         <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
@@ -31,7 +31,7 @@
               <mat-checkbox >Remember me</mat-checkbox>
             </div>
             <div class="float-right">
-              <span style="text-decoration: underline;cursor: pointer;" (click)="navigateResetPassword()">Forgot Password</span>
+              <span style="text-decoration: underline;cursor: pointer;" (click)="navigateToResetPassword()">Forgot Password</span>
             </div>
           </div>
           <div class="form-group text-center">
@@ -42,29 +42,61 @@
       </div>
     </div>
 
-    <div *ngIf="isForgotPassword">
+    <div *ngIf="context !== ''">
       <h1 class="login-header" >Reset Password</h1>
       <div class="login-widget">
-        <div *ngIf="!isPasswordSent">
-        <form [formGroup]="resetPasswordForm" (ngSubmit)="onResetPasswordSubmit()">
-          <div class="form-group">
-            <mat-form-field class="login-input">
-              <input matInput type="text" placeholder="Username" formControlName="username"
-                     class="form-control" [ngClass]="{ 'is-invalid': submitted && f.username.errors }">
-            </mat-form-field>
-            <div *ngIf="submitted && resetPasswordF.username.errors" class="invalid-feedback">
-              <div *ngIf="resetPasswordF.username.errors.required">Username is required</div>
+        <div *ngIf="context === 'request-password'">
+          <form [formGroup]="requestPasswordForm" (ngSubmit)="onRequestPasswordSubmit()">
+            <div class="form-group">
+              <mat-form-field class="login-input">
+                <input matInput type="text" placeholder="Username" formControlName="username"
+                       class="form-control" [ngClass]="{ 'is-invalid': requestPasswordSubmitted && requestPasswordF.username.errors }">
+              </mat-form-field>
+              <div *ngIf="requestPasswordSubmitted && requestPasswordF.username.errors" class="invalid-feedback">
+                <div *ngIf="requestPasswordF.username.errors.required">Username is required</div>
+              </div>
             </div>
-          </div>
-          <div class="form-group text-center">
-            <button [disabled]="loading" class="btn btn-primary login-button">Reset Password</button>
-            <img *ngIf="loading" src="data:image/gif;base64,R0lGODlhEAAQAPIAAP///wAAAMLCwkJCQgAAAGJiYoKCgpKSkiH/C05FVFNDQVBFMi4wAwEAAAAh/hpDcmVhdGVkIHdpdGggYWpheGxvYWQuaW5mbwAh+QQJCgAAACwAAAAAEAAQAAADMwi63P4wyklrE2MIOggZnAdOmGYJRbExwroUmcG2LmDEwnHQLVsYOd2mBzkYDAdKa+dIAAAh+QQJCgAAACwAAAAAEAAQAAADNAi63P5OjCEgG4QMu7DmikRxQlFUYDEZIGBMRVsaqHwctXXf7WEYB4Ag1xjihkMZsiUkKhIAIfkECQoAAAAsAAAAABAAEAAAAzYIujIjK8pByJDMlFYvBoVjHA70GU7xSUJhmKtwHPAKzLO9HMaoKwJZ7Rf8AYPDDzKpZBqfvwQAIfkECQoAAAAsAAAAABAAEAAAAzMIumIlK8oyhpHsnFZfhYumCYUhDAQxRIdhHBGqRoKw0R8DYlJd8z0fMDgsGo/IpHI5TAAAIfkECQoAAAAsAAAAABAAEAAAAzIIunInK0rnZBTwGPNMgQwmdsNgXGJUlIWEuR5oWUIpz8pAEAMe6TwfwyYsGo/IpFKSAAAh+QQJCgAAACwAAAAAEAAQAAADMwi6IMKQORfjdOe82p4wGccc4CEuQradylesojEMBgsUc2G7sDX3lQGBMLAJibufbSlKAAAh+QQJCgAAACwAAAAAEAAQAAADMgi63P7wCRHZnFVdmgHu2nFwlWCI3WGc3TSWhUFGxTAUkGCbtgENBMJAEJsxgMLWzpEAACH5BAkKAAAALAAAAAAQABAAAAMyCLrc/jDKSatlQtScKdceCAjDII7HcQ4EMTCpyrCuUBjCYRgHVtqlAiB1YhiCnlsRkAAAOwAAAAAAAAAAAA==" />
-          </div>
-        </form>
+            <div class="form-group text-center">
+              <button [disabled]="loading" class="btn btn-primary login-button">Reset Password</button>
+              <img *ngIf="loading" src="data:image/gif;base64,R0lGODlhEAAQAPIAAP///wAAAMLCwkJCQgAAAGJiYoKCgpKSkiH/C05FVFNDQVBFMi4wAwEAAAAh/hpDcmVhdGVkIHdpdGggYWpheGxvYWQuaW5mbwAh+QQJCgAAACwAAAAAEAAQAAADMwi63P4wyklrE2MIOggZnAdOmGYJRbExwroUmcG2LmDEwnHQLVsYOd2mBzkYDAdKa+dIAAAh+QQJCgAAACwAAAAAEAAQAAADNAi63P5OjCEgG4QMu7DmikRxQlFUYDEZIGBMRVsaqHwctXXf7WEYB4Ag1xjihkMZsiUkKhIAIfkECQoAAAAsAAAAABAAEAAAAzYIujIjK8pByJDMlFYvBoVjHA70GU7xSUJhmKtwHPAKzLO9HMaoKwJZ7Rf8AYPDDzKpZBqfvwQAIfkECQoAAAAsAAAAABAAEAAAAzMIumIlK8oyhpHsnFZfhYumCYUhDAQxRIdhHBGqRoKw0R8DYlJd8z0fMDgsGo/IpHI5TAAAIfkECQoAAAAsAAAAABAAEAAAAzIIunInK0rnZBTwGPNMgQwmdsNgXGJUlIWEuR5oWUIpz8pAEAMe6TwfwyYsGo/IpFKSAAAh+QQJCgAAACwAAAAAEAAQAAADMwi6IMKQORfjdOe82p4wGccc4CEuQradylesojEMBgsUc2G7sDX3lQGBMLAJibufbSlKAAAh+QQJCgAAACwAAAAAEAAQAAADMgi63P7wCRHZnFVdmgHu2nFwlWCI3WGc3TSWhUFGxTAUkGCbtgENBMJAEJsxgMLWzpEAACH5BAkKAAAALAAAAAAQABAAAAMyCLrc/jDKSatlQtScKdceCAjDII7HcQ4EMTCpyrCuUBjCYRgHVtqlAiB1YhiCnlsRkAAAOwAAAAAAAAAAAA==" />
+            </div>
+          </form>
         </div>
-        <div *ngIf="isPasswordSent">
+        <div *ngIf="context === 'request-password-sent'">
           <span>We have sent a password reset link to <span style="text-decoration: underline">[email-placeholder]</span>,
             please check your inbox.</span>
+        </div>
+        <div *ngIf="context === 'request-password' || context === 'request-password-sent'"
+             style="cursor: pointer;margin-top: 20px">
+          <span (click)="navigateToLogin()">
+            <i class="fa fa-caret-left"></i> back to login
+          </span>
+        </div>
+        <div *ngIf="context === 'reset-password'">
+          <form [formGroup]="resetPasswordForm" (ngSubmit)="onResetPasswordSubmit()">
+            <div class="form-group">
+              <mat-form-field class="login-input">
+                <input matInput type="password" placeholder="New Password" formControlName="password"
+                       class="form-control" [ngClass]="{ 'is-invalid': resetPasswordSubmitted && resetPasswordF.password.errors }">
+              </mat-form-field>
+              <div *ngIf="resetPasswordSubmitted && resetPasswordF.password.errors" class="invalid-feedback">
+                <div *ngIf="resetPasswordF.password.errors.required">Password is required</div>
+              </div>
+            </div>
+            <div class="form-group">
+              <mat-form-field class="login-input">
+                <input matInput type="password" placeholder="Re-enter Password" formControlName="confirmPassword"
+                       class="form-control" [ngClass]="{ 'is-invalid': resetPasswordSubmitted && resetPasswordF.confirmPassword.errors }">
+              </mat-form-field>
+              <div *ngIf="resetPasswordSubmitted && resetPasswordF.confirmPassword.errors" class="invalid-feedback">
+                <div *ngIf="resetPasswordF.confirmPassword.errors.required">Confirm Password is required</div>
+              </div>
+            </div>
+            <div class="form-group text-center">
+              <button [disabled]="loading" class="btn btn-primary login-button">Submit</button>
+              <img *ngIf="loading" src="data:image/gif;base64,R0lGODlhEAAQAPIAAP///wAAAMLCwkJCQgAAAGJiYoKCgpKSkiH/C05FVFNDQVBFMi4wAwEAAAAh/hpDcmVhdGVkIHdpdGggYWpheGxvYWQuaW5mbwAh+QQJCgAAACwAAAAAEAAQAAADMwi63P4wyklrE2MIOggZnAdOmGYJRbExwroUmcG2LmDEwnHQLVsYOd2mBzkYDAdKa+dIAAAh+QQJCgAAACwAAAAAEAAQAAADNAi63P5OjCEgG4QMu7DmikRxQlFUYDEZIGBMRVsaqHwctXXf7WEYB4Ag1xjihkMZsiUkKhIAIfkECQoAAAAsAAAAABAAEAAAAzYIujIjK8pByJDMlFYvBoVjHA70GU7xSUJhmKtwHPAKzLO9HMaoKwJZ7Rf8AYPDDzKpZBqfvwQAIfkECQoAAAAsAAAAABAAEAAAAzMIumIlK8oyhpHsnFZfhYumCYUhDAQxRIdhHBGqRoKw0R8DYlJd8z0fMDgsGo/IpHI5TAAAIfkECQoAAAAsAAAAABAAEAAAAzIIunInK0rnZBTwGPNMgQwmdsNgXGJUlIWEuR5oWUIpz8pAEAMe6TwfwyYsGo/IpFKSAAAh+QQJCgAAACwAAAAAEAAQAAADMwi6IMKQORfjdOe82p4wGccc4CEuQradylesojEMBgsUc2G7sDX3lQGBMLAJibufbSlKAAAh+QQJCgAAACwAAAAAEAAQAAADMgi63P7wCRHZnFVdmgHu2nFwlWCI3WGc3TSWhUFGxTAUkGCbtgENBMJAEJsxgMLWzpEAACH5BAkKAAAALAAAAAAQABAAAAMyCLrc/jDKSatlQtScKdceCAjDII7HcQ4EMTCpyrCuUBjCYRgHVtqlAiB1YhiCnlsRkAAAOwAAAAAAAAAAAA==" />
+            </div>
+          </form>
         </div>
       </div>
     </div>
@@ -124,6 +156,31 @@
                   <span class="expanded-nav-titles witcurve-blue">Home</span>
                 </a>
               </div>
+            </li>
+            <li *ngIf="true">
+              <mat-accordion>
+                <mat-expansion-panel [expanded]="false">
+                  <mat-expansion-panel-header>
+                    <mat-panel-title>
+                      <div>
+                        <i class="fa fa-users witcurve-blue" aria-hidden="true"></i>
+                        <span class="expanded-nav-titles witcurve-blue">Analytics</span></div>
+                    </mat-panel-title>
+                  </mat-expansion-panel-header>
+                  <a class="side-nav-details" [routerLink]="['/analytics/staff_attendance']" routerLinkActive="active">
+                    &nbsp;Staff Attendance
+                  </a>
+                  <a class="side-nav-details" [routerLink]="['/analytics/student_attendance']" routerLinkActive="active">
+                    &nbsp;Student Attendance
+                  </a>
+                  <a class="side-nav-details" [routerLink]="['/analytics/staff_performance']" routerLinkActive="active">
+                    &nbsp;Staff Performance
+                  </a>
+                  <a class="side-nav-details" [routerLink]="['/analytics/student_performance']" routerLinkActive="active">
+                    &nbsp;Student Performance
+                  </a>
+                </mat-expansion-panel>
+              </mat-accordion>
             </li>
             <li *ngIf="authoritiesService.isHrManagementManager()">
               <mat-accordion>
