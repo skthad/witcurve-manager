@@ -256,11 +256,11 @@ export class SectionTimetableComponent implements OnInit {
         $event.stopPropagation();
         this.selectedCourseTeacherIndex = null;
         if (!this.activatedPeriod.courseId) {
-          this.toastr.error('Please selectPie course', 'Error', { closeButton: true });
+          this.toastr.error('Please select course', 'Error', { closeButton: true });
           return;
         }
         if (!this.activatedPeriod.teacherId) {
-          this.toastr.error('Please selectPie teacher', 'Error', { closeButton: true });
+          this.toastr.error('Please select teacher', 'Error', { closeButton: true });
           return;
         }
         this.activatedPeriodCopy = Object.assign({}, this.activatedPeriod);

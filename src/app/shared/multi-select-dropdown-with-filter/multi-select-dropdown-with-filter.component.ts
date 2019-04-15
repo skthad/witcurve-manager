@@ -15,7 +15,7 @@ interface Option {
   styleUrls: ['./multi-select-dropdown-with-filter.component.scss']
 })
 export class MultiSelectDropdownWithFilterComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy {
-  @Input() placeholder = 'selectPie';
+  @Input() placeholder = 'select';
   @Input() searchPlaceHolder = 'Find ...';
   @Output() selectionChanged = new EventEmitter();
 
