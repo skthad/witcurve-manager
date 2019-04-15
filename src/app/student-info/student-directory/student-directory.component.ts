@@ -35,7 +35,7 @@ export class StudentDirectoryComponent implements OnInit {
   messageBody = '';
   uc;
   roles = [];
-  displayedColumns: string[] = ['select', 'admissionId', 'name', 'grade', 'dateOfBirth', 'mob'];
+  displayedColumns: string[] = ['selectPie', 'admissionId', 'name', 'grade', 'dateOfBirth', 'mob'];
   displayedCol: string[] = ['admissionId', 'name', 'dateOfBirth', 'mob', 'action'];
   dataSource: MatTableDataSource<any>;
   datasrc: MatTableDataSource<any>;

@@ -13,9 +13,9 @@ export class SectionsDropdownComponent implements OnInit, OnChanges {
   /***when multiple grades are selected*/
   @Input() selectedGrades = [];
   @Input() multiple = false;
-  /***if multiple select dropdown, use sectionsChanged***/
+  /***if multiple selectPie dropdown, use sectionsChanged***/
   @Output() sectionsChanged = new EventEmitter();
-  /***if not multiple select dropdown, use sectionChanged***/
+  /***if not multiple selectPie dropdown, use sectionChanged***/
   @Output() sectionChanged = new EventEmitter();
   @Input() selectedSections = [];
   @Input() selectedSection;

@@ -9,8 +9,6 @@ const pieType = 'PieChart';
 const pieWidth = 500;
 const pieHeight = 300;
 const pieOptions = {colors : colors, backgroundColor : '#fafafa', tooltip : {isHtml : true}};
-
-
 export const pieCharts = [
   {
     title: 'Jan',
@@ -62,13 +60,70 @@ export const pieCharts = [
     columnNames: ['Field', 'Value', {type : 'string', role : 'tooltip', p : {html : true}}],
     options: pieOptions,
     width: pieWidth,
-    height: pieHeight
+    height: pieHeight,
+    month: 'april'
   }
 ];
 
-
-
-
+const lineType = 'LineChart';
+export const lineCharts = [
+  {
+    title: 'April Attendance Summary',
+    type: lineType,
+    data: [
+      ['1/4/19', 7, 4, 3],
+      ['', 11, 1, 2],
+      ['', 10, 2, 2],
+      ['', 9, 2, 3],
+      ['', 7, 1, 6],
+      ['', 12, 1, 1],
+      ['', 11, 1, 2],
+      ['', 10, 2, 2],
+      ['', 9, 2, 3],
+      ['', 7, 1, 6],
+      ['', 12, 1, 1],
+      ['', 11, 1, 2],
+      ['', 10, 2, 2],
+      ['', 9, 2, 3],
+      ['', 7, 1, 6],
+      ['', 12, 1, 1],
+      ['30/4/19', 8, 2, 4],
+    ],
+    columnNames: ['Date', 'Present', 'Absent', 'Late'],
+    options: options,
+    width: width,
+    height: height,
+    elementId: 'april'
+  },
+  {
+    title: 'April Attendance Summary',
+    type: 'SteppedAreaChart',
+    data: [
+      ['1/4/19', 7, 4, 3],
+      ['', 11, 1, 2],
+      ['', 10, 2, 2],
+      ['', 9, 2, 3],
+      ['', 7, 1, 6],
+      ['', 12, 1, 1],
+      ['', 11, 1, 2],
+      ['', 10, 2, 2],
+      ['', 9, 2, 3],
+      ['', 7, 1, 6],
+      ['', 12, 1, 1],
+      ['', 11, 1, 2],
+      ['', 10, 2, 2],
+      ['', 9, 2, 3],
+      ['', 7, 1, 6],
+      ['', 12, 1, 1],
+      ['30/4/19', 8, 2, 4],
+    ],
+    columnNames: ['Date', 'Present', 'Absent', 'Late'],
+    options: { ...options, isStacked: true },
+    width: width,
+    height: height,
+    elementId: 'april'
+  }
+];
 
 export const chart = {
   title: title,

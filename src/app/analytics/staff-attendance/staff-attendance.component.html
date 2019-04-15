@@ -1,27 +1,40 @@
 <!--pie chart-->
 <div class="text-center">
   <h1 class="bold">Average Attendance Summary</h1>
-  <google-chart *ngFor="let chart of monthlyPieChart" [title]="chart.title" class="inline-block"
+  <google-chart *ngFor="let chart of pieCharts" [title]="chart.title" class="inline-block"
                 [type]="chart.type"
                 [data]="chart.data"
                 [columnNames]="chart.columnNames"
                 [options]="chart.options"
                 [width]="chart.width"
                 [height]="chart.height"
-                (select)="select($event)">
-
+                (select)="selectPie(chart.month, $event)">
   </google-chart>
+</div>
 
+<!--line charts-->
+<div class="text-center">
+<!--  <h1 class="bold display-none">Average Attendance Summary</h1>-->
+  <google-chart *ngFor="let chart of lineCharts" [title]="chart.title" class="inline-block" [id]="chart.elementId"
+                [type]="chart.type"
+                [data]="chart.data"
+                [columnNames]="chart.columnNames"
+                [options]="chart.options"
+                [width]="chart.width"
+                [height]="chart.height">
+  </google-chart>
 </div>
 
 
-<!--bar chart-->
-<google-chart [title]="chart.title"
+<!--
+
+&lt;!&ndash;bar chart&ndash;&gt;
+<google-chart [title]="chart.title" class="display-none"
               [type]="chart.type"
               [data]="chart.data"
               [columnNames]="chart.columnNames"
               [options]="chart.options"
               [width]="chart.width"
               [height]="chart.height"
-              (select)="select($event)"
 ></google-chart>
+-->

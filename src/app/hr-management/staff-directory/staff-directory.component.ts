@@ -30,7 +30,7 @@ export class StaffDirectoryComponent implements OnInit {
   sendMessage = false;
   sendMail = false;
   messageBody = '';
-  displayedColumns: string[] = ['select', 'staffId', 'name', 'mob', 'subjects'];
+  displayedColumns: string[] = ['selectPie', 'staffId', 'name', 'mob', 'subjects'];
   dataSource: MatTableDataSource<any>;
   @ViewChild(MatPaginator) paginator: MatPaginator;
   @ViewChild(MatSort) sort: MatSort;

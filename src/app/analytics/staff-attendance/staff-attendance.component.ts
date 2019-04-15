@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import {chart, pieCharts} from './dummy-chart-data';
+import {chart, lineCharts, pieCharts} from './dummy-chart-data';
 
 @Component({
   selector: 'app-staff-attendance',
@@ -8,17 +8,20 @@ import {chart, pieCharts} from './dummy-chart-data';
 })
 export class StaffAttendanceComponent implements OnInit {
 
-  constructor() { }
+  constructor() {
+  }
 
   chart = chart;
 
-  monthlyPieChart = pieCharts.reverse();
+  pieCharts = pieCharts.reverse();
+  lineCharts = lineCharts;
 
   ngOnInit() {
   }
 
-  select(event) {
-    console.log(event);
+  selectPie(month, event) {
+/*    const scrollTo = document.getElementById(month).offsetTop - 64;
+    window.scrollTo({ top: scrollTo, behavior: 'smooth' });*/
   }
 
 }
