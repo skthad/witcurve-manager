@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import {chart} from './dummy-chart-data';
+import {chart, pieCharts} from './dummy-chart-data';
 
 @Component({
   selector: 'app-staff-attendance',
@@ -12,7 +12,13 @@ export class StaffAttendanceComponent implements OnInit {
 
   chart = chart;
 
+  monthlyPieChart = pieCharts.reverse();
+
   ngOnInit() {
+  }
+
+  select(event) {
+    console.log(event);
   }
 
 }
