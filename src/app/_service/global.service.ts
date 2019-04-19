@@ -15,8 +15,7 @@ export class GlobalService {
 
   getStandardListForSchool(updated = false): Observable<any> {
     if (this.standardList === null || this.standardList === undefined || updated) {
-      const userContext = this.authenticationService.getUserContext();
-      const schoolInfoId = userContext.currentAcademicSession.schoolInfo.id;
+      const schoolInfoId = localStorage.getItem('schoolInfoId');
       this.http.get(`${environment.apiUrl}/api/standards/school-info/${schoolInfoId}`).subscribe((data) => {
         this.standardList = data;
       })
@@ -24,6 +23,20 @@ export class GlobalService {
     } else {
       return of(this.standardList);
     }
+  }
+
+  /*Will return grade + section name from standardId*/
+  getStandardNameFromStandardId(standardId) {
+    let standardName = "";
+    if (standardId && this.standardList) {
+      this.standardList.forEach((standard) => {
+        if (standard.id === standardId) {
+          standardName = standard.grade + ' ' + standard.section;
+          return standardName;
+        }
+      })
+    }
+    return standardName;
   }
 
   /*Convert 1200 to 12:00*/
@@ -51,7 +64,7 @@ export class GlobalService {
       const hrCurr = hr + x;
       const minCurr = y;
 
-      return (hrCurr < 10 ? '0' + hrCurr : hrCurr) + ':' + (minCurr < 10 ? '0' + minCurr : minCurr);
+      return (hrCurr < 10 ? '0' + hrCurr : hrCurr) + ' :' + (minCurr < 10 ? '0' + minCurr : minCurr);
     }
   }
 
@@ -64,8 +77,8 @@ export class GlobalService {
       const hr = parseInt(time.split(':')[0], 10);
       const min = parseInt(time.split(':')[1], 10);
 
-      return ((hr > 12 ? '0' + (hr - 12) : hr < 10 ? '0' + hr : hr) + ':' +
-        (min < 10 ? '0' + min : min) + (hr < 12 ? 'AM' : 'PM'));
+      return ((hr > 12 ? '0' + (hr - 12) : hr < 10 ? '0' + hr : hr) + ' :' +
+        (min < 10 ? '0' + min : min) + (hr < 12 ? ' AM' : ' PM'));
     }
   }
 

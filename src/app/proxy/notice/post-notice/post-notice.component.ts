@@ -47,7 +47,8 @@ export class PostNoticeComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
     this.subscriptionList.push(this.authenticationService.getUserContextObservable().subscribe((data) => {
-      this.schoolInfoId = data.currentAcademicSession.schoolInfo.id;
+      // this.schoolInfoId = data.currentAcademicSession.schoolInfo.id;
+      this.schoolInfoId = localStorage.getItem('schoolInfoId');
     }));
     this.autoPopulateTags();
   }

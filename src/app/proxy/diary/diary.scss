@@ -1,11 +1,16 @@
 .diary-div {
-  max-width: 940px;
+  max-width: 1050px;
   margin: auto;
 
   .teachers-div {
-    max-width: 200px;
+    max-width: 250px;
     margin-right: 70px;
     margin-top: 20px;
+
+    .teachers-names-div {
+      max-height: 500px;
+      overflow-y: auto;
+    }
 
     .teacher-div {
       border: 1px solid #171923;
@@ -27,11 +32,13 @@
     }
     .standard-details {
       background-color: #f0f0f0;
-      width: 150px;
+      width: 100px;
       padding: 5px 10px 5px 15px;
       border: 1px solid #171923;
       height: 60px;
       vertical-align:top;
+      text-align: center;
+      padding-top: 15px;
     }
     .period-time {
       background-color: #f0f0f0;

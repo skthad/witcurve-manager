@@ -7,7 +7,6 @@ import { AuthenticationService } from '../../_service/auth.service';
 @Component({
   selector: 'app-attendance',
   templateUrl: './attendance.component.html',
-  styleUrls: ['./attendance.scss'],
 })
 export class AttendanceComponent implements OnInit {
   studentList;
@@ -34,7 +33,8 @@ export class AttendanceComponent implements OnInit {
 
   ngOnInit() {
     this.subscriptionList.push(this.authenticationService.getUserContextObservable().subscribe((data) => {
-      this.schoolInfoId = data.currentAcademicSession.schoolInfo.id;
+      // this.schoolInfoId = data.currentAcademicSession.schoolInfo.id;
+      this.schoolInfoId = localStorage.getItem('schoolInfoId');
     }));
   }
 

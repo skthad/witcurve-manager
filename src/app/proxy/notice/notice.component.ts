@@ -85,7 +85,8 @@ export class NoticeComponent implements OnInit, OnDestroy {
     this.subscriptionList.push(this.authenticationService.getUserContextObservable().subscribe((data) => {
       this.userContext = data;
       this.userId = data.currentUser.id;
-      this.schoolInfoId = data.currentAcademicSession.schoolInfo.id;
+      // this.schoolInfoId = data.currentAcademicSession.schoolInfo.id;
+      this.schoolInfoId = localStorage.getItem('schoolInfoId');
       this.isTeachingStaff = data.currentUser.type === 'TEACHING_STAFF';
       this.hasStaffNoticeFullAccess = this.authoritiesService.hasStaffNoticeFullAccess();
       this.hasStudentNoticeFullAccess = this.authoritiesService.hasStudentNoticeFullAccess();

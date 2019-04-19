@@ -5,6 +5,7 @@ import { StaffService } from '../../_service/staff.service';
 import { ToastrService } from 'ngx-toastr';
 import { AuthenticationService } from '../../_service/auth.service';
 import * as moment from 'moment';
+import { GlobalService } from '../../_service/global.service';
 
 @Component({
   selector: 'app-dairy',
@@ -20,23 +21,26 @@ export class DiaryComponent implements OnInit {
   isStaff = false;
   diaryData = [];
   existingScdsForDailyUpdate = [];
+  isClassesAvailableForToday = false;
 
   subscriptionList: Subscription[] = [];
 
-  days = ['SUNDAY', 'MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY', 'SUNDAY'];
+  days = ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY', 'SUNDAY'];
 
   constructor(private staffServece: StaffService,
               private authenticationService: AuthenticationService,
               private staffService: StaffService,
-              private toastr: ToastrService) {}
+              private toastr: ToastrService,
+              private globalSerive: GlobalService) {}
 
   ngOnInit(): void {
     this.subscriptionList.push(this.authenticationService.getUserContextObservable().subscribe((data) => {
       this.userContext = data;
-      this.schoolInfoId = this.userContext.currentAcademicSession.schoolInfo.id;
+      // this.schoolInfoId = this.userContext.currentAcademicSession.schoolInfo.id;
+      this.schoolInfoId = localStorage.getItem('schoolInfoId');
       if (data.currentUser.type !== 'TEACHING_STAFF') {
-        this.isStaff = true;
-        this.staffService.getStaffBySchoolInfo(this.schoolInfoId).subscribe((data) => {
+        this.isStaff = false;
+        this.staffService.getStaffListBySchoolInfoId().subscribe((data) => {
           this.staffData = data;
         });
       } else {
@@ -51,28 +55,91 @@ export class DiaryComponent implements OnInit {
     return forkJoin([response1, response2]);
   }
 
-  changeSelectedStaff(staff) {
-    this.selectedStaff = staff;
+  updatedDiaryData() {
+    this.diaryData = [];
     this.requestDataFromMultipleSources().subscribe(responseList => {
+      this.isClassesAvailableForToday = false;
       console.log(responseList[0]);
-      console.log(responseList[1]);
-      responseList[0].forEach((scd) => {
-        let isDairyExist = false;
-        responseList[1].forEach((diaryUpdate) => {
-          if (scd.id === diaryUpdate.scd.id) {
-            isDairyExist = true;
-            this.diaryData.push(this.diaryData);
+      responseList[1].forEach((scd) => {
+        if (scd.dayOfWeek === this.days[moment().isoWeekday() - 1]) {
+          this.isClassesAvailableForToday = true;
+          let isDairyExist = false;
+          const endTime = this.globalSerive.addDurationToTime(scd.gsd.start, scd.gsd.duration);
+          const diaryObj = {
+            scd: scd,
+            standardId: scd.gsd.standard.id,
+            standardName: this.globalSerive.getStandardNameFromStandardId(scd.gsd.standard.id),
+            standard: scd.gsd.standard.id,
+            periodStartTime: this.globalSerive.addAMorPMtoTime(scd.gsd.start),
+            periodEndTime: this.globalSerive.addAMorPMtoTime(endTime),
           }
-        });
-        if (!isDairyExist) {
-          this.diaryData.push({
-            isNew: true,
-            scd: scd
-          })
+          responseList[0].forEach((diaryUpdate) => {
+            if (scd.id === diaryUpdate.scd.id) {
+              isDairyExist = true;
+              this.diaryData.push({
+                isNew: false,
+                description: diaryUpdate.description,
+                id: diaryUpdate.id,
+                isEditable: this.userContext.currentUser.login === diaryUpdate.createdBy,
+                ...diaryObj,
+              });
+            }
+          });
+          if (!isDairyExist && scd.gsd.status === 'ACTIVE') {
+            this.diaryData.push({
+              isNew: true,
+              scd: scd,
+              description: "",
+              ...diaryObj,
+            })
+          }
         }
       })
     }, (err) => {
       this.toastr.error(err, 'Error', { closeButton: true });
     });
+  }
+
+  changeSelectedStaff(staff) {
+    this.diaryData = [];
+    if (!this.selectedStaff || this.selectedStaff.id !== staff.id) {
+      this.selectedStaff = staff;
+      this.isClassesAvailableForToday = true;
+      this.updatedDiaryData();
+    }
+  }
+
+  submitDiary(diaryData) {
+    if (!diaryData.description || diaryData.description === '') {
+      this.toastr.error('Please add a message', 'Error', { closeButton: true });
+      return;
+    }
+    const event = {
+      name: 'Diary Event',
+      description: diaryData.description,
+      scd: {
+        id: diaryData.scd.id
+      },
+      type: 'DAILY_UPDATE',
+      date: moment().format('YYYY-MM-DD'),
+      standardId: diaryData.standardId,
+      schoolInfoId: parseInt(this.schoolInfoId, 10),
+    }
+    if (diaryData.isNew) {
+      this.staffService.createEvents([event]).subscribe((data) => {
+        this.toastr.success('Diary Added', 'Success', { closeButton: true });
+        this.updatedDiaryData();
+      }, (err) => {
+        this.toastr.error(err, 'Error', { closeButton: true });
+      })
+    } else {
+      event['id'] = diaryData.id;
+      this.staffService.updateEvents([event]).subscribe((data) => {
+        this.toastr.success('Diary Updated', 'Success', { closeButton: true });
+        this.updatedDiaryData();
+      }, (err) => {
+        this.toastr.error(err, 'Error', { closeButton: true });
+      })
+    }
   }
 }
