@@ -101,7 +101,7 @@
   </div>
   <div class="notice-details-div" *ngIf="totalElements > 0">
     <div class="pagination-div">
-      <ngb-pagination [collectionSize]="totalElements" [(page)]="page" [maxSize]="5" [boundaryLinks]="true"></ngb-pagination>
+      <ngb-pagination [collectionSize]="totalElements" [(page)]="page" [(pageSize)]="size" [maxSize]="5" [boundaryLinks]="true" (pageChange)="pageChanged()"></ngb-pagination>
     </div>
     <mat-card class="notice-card notice-div" *ngFor="let notice of noticeData">
       <mat-card-header>
@@ -130,6 +130,9 @@
         </div>
       </mat-card-actions>
     </mat-card>
+    <div class="pagination-div">
+      <ngb-pagination [collectionSize]="totalElements" [(page)]="page" [(pageSize)]="size" [maxSize]="5" [boundaryLinks]="true" (pageChange)="pageChanged()"></ngb-pagination>
+    </div>
   </div>
 </div>
 <div *ngIf="postNotice">

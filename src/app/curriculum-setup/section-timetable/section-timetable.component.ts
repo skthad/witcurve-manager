@@ -7,6 +7,7 @@ import {GlobalService} from '../../_service/global.service';
 import { ConfirmPopupService } from '../../shared/confirm-popup/confirm-popup.service';
 import { AuthoritiesService } from '../../_service/authorities.service';
 import { AuthenticationService } from '../../_service/auth.service';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'app-section-timetable',
@@ -35,13 +36,17 @@ export class SectionTimetableComponent implements OnInit {
                 private standardService: StandardService,
                 private globalService: GlobalService,
                 private authoritiesService: AuthoritiesService,
-                private authenticationService: AuthenticationService) {}
+                private authenticationService: AuthenticationService,
+                private router: Router) {
+      this.userContext = this.authenticationService.getUserContext();
+    }
 
     ngOnInit() {
-      this.subscriptionList.push(this.authenticationService.getUserContextObservable().subscribe((data) => {
-        this.userContext = data;
+      if (!this.userContext) {
+        this.router.navigate(['/']);
+      } else {
         this.userAccessHasWrite = this.authoritiesService.hasCurriculumSetupFullAccess();
-      }));
+      }
     }
 
     setInitialValues() {

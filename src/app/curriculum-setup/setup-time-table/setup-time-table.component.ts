@@ -8,6 +8,7 @@ import {MAT_DIALOG_DATA, MatDialog, MatDialogRef} from '@angular/material/dialog
 import {forkJoin, Observable, Subscription} from 'rxjs';
 import {AuthenticationService} from '../../_service/auth.service';
 import { AuthoritiesService } from '../../_service/authorities.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-setup-timetable',
@@ -19,6 +20,7 @@ export class SetupTimeTableComponent implements OnInit, OnDestroy {
   header = [];
   grade;
   standardId;
+  userContext;
 
   gsdAlreadyExist = true;
 
@@ -49,15 +51,19 @@ export class SetupTimeTableComponent implements OnInit, OnDestroy {
               public modalService: NgbModal,
               public dialog: MatDialog,
               private authenticationService: AuthenticationService,
-              private authoritiesService: AuthoritiesService) {}
+              private authoritiesService: AuthoritiesService,
+              private router: Router) {
+    this.userContext = this.authenticationService.getUserContext();
+  }
 
   ngOnInit() {
-    this.subscriptionList.push(this.authenticationService.getUserContextObservable().subscribe((data) => {
-      // this.schoolInfoId = data.currentAcademicSession.schoolInfo.id;
+    if (!this.userContext) {
+      this.router.navigate(['/']);
+    } else {
       this.schoolInfoId = localStorage.getItem('schoolInfoId');
       this.userAccessHasWrite = this.authoritiesService.hasCurriculumSetupFullAccess();
       this.updateSlotAssignedGradesAndStandards();
-    }));
+    }
   }
 
   updateSlotAssignedGradesAndStandards() {

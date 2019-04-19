@@ -11,6 +11,8 @@ import { GlobalService } from 'src/app/_service/global.service';
 import { switchMap } from 'rxjs/operators';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { RecipentService } from '../../shared/recipents/recipent.service';
+import { StudentService } from '../../_service/student.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-notice',
@@ -42,6 +44,7 @@ export class NoticeComponent implements OnInit, OnDestroy {
 
   totalElements = 0;
   page = 1;
+  size = 5;
 
   noticeData = [];
 
@@ -78,29 +81,31 @@ export class NoticeComponent implements OnInit, OnDestroy {
               private messService: MessageService,
               private authoritiesService: AuthoritiesService,
               private cdRef: ChangeDetectorRef,
-              private fb: FormBuilder) {}
+              private fb: FormBuilder,
+              private router: Router) {
+    this.userContext = this.authenticationService.getUserContext();
+  }
 
   ngOnInit() {
-    this.initialSetup();
-    this.subscriptionList.push(this.authenticationService.getUserContextObservable().subscribe((data) => {
-      this.userContext = data;
-      this.userId = data.currentUser.id;
-      // this.schoolInfoId = data.currentAcademicSession.schoolInfo.id;
+    if (!this.userContext) {
+      this.router.navigate(['/']);
+    } else {
+      this.initialSetup();
+      this.userId = this.userContext.currentUser.id;
       this.schoolInfoId = localStorage.getItem('schoolInfoId');
-      this.isTeachingStaff = data.currentUser.type === 'TEACHING_STAFF';
+      this.isTeachingStaff = this.userContext.currentUser.type === 'TEACHING_STAFF';
       this.hasStaffNoticeFullAccess = this.authoritiesService.hasStaffNoticeFullAccess();
       this.hasStudentNoticeFullAccess = this.authoritiesService.hasStudentNoticeFullAccess();
       this.hasAllStudentNoticeFullAccess = this.authoritiesService.hasAllStudentNoticeFullAccess();
       this.selectedStartDate = this.minDate = new Date(this.userContext.currentSessionStartDate);
       this.selectedEndDate = this.maxDate = new Date(this.userContext.currentSessionEndDate);
-      if (data && data.staffStandards && data.currentUser.staffDTO) {
-        this.checkIsClassTeacher(data.staffStandards, data.currentUser.staffDTO.id);
+      if (this.userContext && this.userContext.staffStandards && this.userContext.currentUser.staffDTO) {
+        this.checkIsClassTeacher(this.userContext.staffStandards, this.userContext.currentUser.staffDTO.id);
       } else {
         this.isClassTeacher = false;
       }
-      this.getNotices();
-    }));
-    // this.getAllTags();
+      // this.getAllTags();
+    }
     this.autoPopulateTags();
   }
 
@@ -145,7 +150,7 @@ export class NoticeComponent implements OnInit, OnDestroy {
     const endDate = moment(this.selectedEndDate).format('YYYY-MM-DD');
     const keywords = this.selectedFilters['tags'] ? this.selectedFilters['tags'].join() : '';
     const standardIds = this.selectedSections.join();
-    this.staffService.getNotices(this.userId, this.schoolInfoId, startDate, endDate, keywords, standardIds)
+    this.staffService.getNotices(this.userId, this.schoolInfoId, startDate, endDate, keywords, standardIds, this.page - 1, this.size)
       .subscribe((data) => {
         this.totalElements = data.totalElements;
         this.noticeData = data.content;
@@ -153,6 +158,11 @@ export class NoticeComponent implements OnInit, OnDestroy {
         this.dataSource.paginator = this.paginator;
         this.dataSource.sort = this.sort;
       });
+  }
+
+  pageChanged() {
+    console.log(this.page);
+    this.getNotices();
   }
 
   getAllTags() {

@@ -3,6 +3,8 @@ import { forkJoin, Observable, Subscription } from 'rxjs';
 import * as moment from 'moment';
 import { StudentService } from '../../_service/student.service';
 import { AuthenticationService } from '../../_service/auth.service';
+import { AuthoritiesService } from '../../_service/authorities.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-attendance',
@@ -10,6 +12,7 @@ import { AuthenticationService } from '../../_service/auth.service';
 })
 export class AttendanceComponent implements OnInit {
   studentList;
+  userContext;
   attTypes = [
     {
       name: 'Present',
@@ -29,13 +32,17 @@ export class AttendanceComponent implements OnInit {
   subscriptionList: Subscription[] = [];
 
   constructor(private authenticationService: AuthenticationService,
-              private studentService: StudentService) {}
+              private studentService: StudentService,
+              private router: Router) {
+    this.userContext = this.authenticationService.getUserContext();
+  }
 
   ngOnInit() {
-    this.subscriptionList.push(this.authenticationService.getUserContextObservable().subscribe((data) => {
-      // this.schoolInfoId = data.currentAcademicSession.schoolInfo.id;
+    if (!this.userContext) {
+      this.router.navigate(['/']);
+    } else {
       this.schoolInfoId = localStorage.getItem('schoolInfoId');
-    }));
+    }
   }
 
   changeClass($event) {

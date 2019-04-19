@@ -7,6 +7,8 @@ import {AuthenticationService} from '../../_service/auth.service';
 import {Subscription} from 'rxjs';
 import { GlobalConstantsService } from '../../_service/global-constants.service';
 import { AuthoritiesService } from '../../_service/authorities.service';
+import { FormBuilder } from '@angular/forms';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'app-add-class-section',
@@ -30,20 +32,23 @@ export class AddClassSectionComponent implements OnInit, OnDestroy {
               private standardService: StandardService,
               private globalService: GlobalService,
               private authenticationService: AuthenticationService,
-              private authoritiesService: AuthoritiesService) {}
+              private authoritiesService: AuthoritiesService,
+              private router: Router) {
+    this.userContext = this.authenticationService.getUserContext();
+  }
 
   ngOnInit() {
-    this.subscriptionList.push(this.authenticationService.getUserContextObservable().subscribe((data) => {
-      this.userContext = data;
-      // this.schoolInfoId = this.userContext.currentAcademicSession.schoolInfo.id;
+    if (!this.userContext) {
+      this.router.navigate(['/']);
+    } else {
       this.schoolInfoId = localStorage.getItem('schoolInfoId');
       this.userAccessHasWrite = this.authoritiesService.hasCurriculumSetupFullAccess();
       this.currentTerm = this.userContext.currentTerm;
       this.getGradeList();
-    }));
-    this.subscriptionList.push(this.confirmPopupService.confirmDelete.subscribe((section) => {
-      this.removeSection(section);
-    }));
+      this.subscriptionList.push(this.confirmPopupService.confirmDelete.subscribe((section) => {
+        this.removeSection(section);
+      }));
+    }
   }
 
   getGradeList(updated = false, activeGradeName = null) {

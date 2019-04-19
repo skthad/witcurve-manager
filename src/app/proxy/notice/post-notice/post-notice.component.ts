@@ -103,12 +103,15 @@ export class PostNoticeComponent implements OnInit, OnDestroy {
   }
 
   checkForNewTag(tags) {
-    for (const tag of tags) {
-      if (tag.name === this.tagForm.get('keyword').value) {
-        return false;
+    if (tags && this.tagForm.get('keyword') && this.tagForm.get('keyword').value) {
+      for (const tag of tags) {
+        if (tag === this.tagForm.get('keyword').value) {
+          return false;
+        }
       }
+      return true;
     }
-    return true;
+    return false;
   }
 
   recipentChanged(data) {

@@ -6,6 +6,8 @@ import { ToastrService } from 'ngx-toastr';
 import { AuthenticationService } from '../../_service/auth.service';
 import * as moment from 'moment';
 import { GlobalService } from '../../_service/global.service';
+import { StudentService } from '../../_service/student.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-dairy',
@@ -31,14 +33,17 @@ export class DiaryComponent implements OnInit {
               private authenticationService: AuthenticationService,
               private staffService: StaffService,
               private toastr: ToastrService,
-              private globalSerive: GlobalService) {}
+              private globalSerive: GlobalService,
+              private router: Router) {
+    this.userContext = this.authenticationService.getUserContext();
+  }
 
   ngOnInit(): void {
-    this.subscriptionList.push(this.authenticationService.getUserContextObservable().subscribe((data) => {
-      this.userContext = data;
-      // this.schoolInfoId = this.userContext.currentAcademicSession.schoolInfo.id;
+    if (!this.userContext) {
+      this.router.navigate(['/']);
+    } else {
       this.schoolInfoId = localStorage.getItem('schoolInfoId');
-      if (data.currentUser.type !== 'TEACHING_STAFF') {
+      if (this.userContext.currentUser.type !== 'TEACHING_STAFF') {
         this.isStaff = false;
         this.staffService.getStaffListBySchoolInfoId().subscribe((data) => {
           this.staffData = data;
@@ -46,7 +51,7 @@ export class DiaryComponent implements OnInit {
       } else {
         this.isStaff = true;
       }
-    }));
+    }
   }
 
   requestDataFromMultipleSources(): Observable<any[]> {
