@@ -228,8 +228,6 @@ export class NoticeComponent implements OnInit, OnDestroy {
   }
 
   tagsChanged($event) {
-    // console.log($event);
-
     if ($event.option.value) {
       if (!this.selectedFilters['tags']) {
         this.selectedFilters['tags'] = [];
