@@ -1,4 +1,4 @@
-const colors = ['#A3A1FB', '#56D9FE', '#FF8373', '#FFDA83' , '#5FE3A1' , '#FF6565'];
+const colors = ['#A3A1FB', '#FF8373', '#56D9FE', '#FFDA83' , '#5FE3A1' , '#FF6565'];
 const title = 'Final Exam';
 const type = 'ColumnChart';
 const options = {colors : colors, backgroundColor : '#fafafa'};
@@ -69,4 +69,27 @@ export const chart = {
   height: height
 };
 
+export const chartWithAverageLine = {
+  title: 'Math Performance',
+  type: 'ComboChart',
+  data: [
+    ['A', 90, 71],
+    ['B', 56, 71],
+    ['C', 89, 71],
+    ['D', 50, 71],
+  ],
+  columnNames: ['Subject', 'Section Average', 'Class Average'],
+  options: {...options,
+    vAxis: {title: 'Score'},
+    hAxis: {title: 'Subjects'},
+    seriesType: 'bars',
+    series: {1: {type: 'line'}},
+    animation: {
+        duration: 500,
+        easing: 'out',
+      }
+    },
+    width: width,
+    height: height
+};
 

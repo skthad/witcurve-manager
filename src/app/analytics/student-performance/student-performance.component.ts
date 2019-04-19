@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import {sectionAndClassChart, sectionChart, classChart, chart} from './dummy-chart-data';
+import {sectionAndClassChart, sectionChart, classChart, chart, chartWithAverageLine} from './dummy-chart-data';
 
 @Component({
   selector: 'app-student-performance',
@@ -10,7 +10,7 @@ export class StudentPerformanceComponent implements OnInit {
 
   constructor() { }
 
-  chart = sectionAndClassChart;
+  charts = [sectionAndClassChart, chartWithAverageLine];
   studentName = 'Vishal Gidwani';
   section = true;
   class = true;
@@ -20,13 +20,13 @@ export class StudentPerformanceComponent implements OnInit {
 
   updateChart() {
     if (this.section && this.class) {
-      this.chart = sectionAndClassChart;
+      this.charts[0] = sectionAndClassChart;
     } else if (this.section) {
-      this.chart = sectionChart;
+      this.charts[0] = sectionChart;
     } else if (this.class) {
-      this.chart = classChart;
+      this.charts[0] = classChart;
     } else {
-      this.chart = chart;
+      this.charts[0] = chart;
     }
   }
 
