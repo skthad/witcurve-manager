@@ -1,45 +1,53 @@
 <div class="diary-div">
-  <div class="teachers-div d-inline-block" *ngIf="isStaff">
+  <div class="teachers-div d-inline-block" *ngIf="!isStaff">
     <h3>Teachers</h3>
-    <ng-container *ngFor="let staff of staffData">
-      <div class="teacher-div" [ngClass]="selectedStaff && selectedStaff.id == staff.staff.id ? 'active-teacher' : ''" (click)="changeSelectedStaff(staff.staff)">
-        {{staff.staff.firstName}} {{staff.staff.middleName ? staff.staff.middleName : '' }}
-        {{staff.staff.lastName}}
-      </div>
-    </ng-container>
+    <div class="teachers-names-div">
+      <ng-container *ngFor="let staff of staffData">
+        <div class="teacher-div" [ngClass]="selectedStaff && selectedStaff.id == staff.id ? 'active-teacher' : ''"
+             (click)="changeSelectedStaff(staff)">
+          {{staff.firstName}} {{staff.middleName ? staff.middleName : '' }}
+          {{staff.lastName}}
+        </div>
+      </ng-container>
+    </div>
   </div>
-  <div *ngIf="selectedStaff" class="diary-details-div d-inline-block">
-    <h3>{{selectedStaff.firstName}} {{selectedStaff.middleName ? selectedStaff.middleName : '' }}
+  <div class="diary-details-div d-inline-block">
+    <h3 *ngIf="selectedStaff">{{selectedStaff.firstName}} {{selectedStaff.middleName ? selectedStaff.middleName : '' }}
       {{selectedStaff.lastName}}
     </h3>
-    <div class="dairy-detail-div" *ngFor="let diary of diaryData">
-      <div class="standard-details d-inline-block">
-        <div>
-          {{ diary.standard }} &nbsp; {{ diary.section }}
+    <p *ngIf="!selectedStaff">
+      Please select a teacher
+    </p>
+    <ng-container *ngIf="isClassesAvailableForToday && selectedStaff">
+      <div class="diary-detail-div" *ngFor="let diary of diaryData">
+        <div class="standard-details d-inline-block">
+          {{ diary.standardName }}
         </div>
-        <div>
-          {{ diary.board }}
+        <div class="period-time d-inline-block">
+          <div class="text-center">
+            {{ diary.periodStartTime }}
+          </div>
+          <div class="text-center" style="line-height: 5px;">
+            -
+          </div>
+          <div class="text-center">
+            {{ diary.periodEndTime }}
+          </div>
+        </div>
+        <div class="diary-input d-inline-block">
+          <mat-form-field style="width: 400px;">
+            <input matInput maxlength="255" [(ngModel)]="diary.description">
+          </mat-form-field>
+        </div>
+        <div class="diary-submit d-inline-block">
+          <button class="witcurve-btn font-12" *ngIf="diary.isNew" (click)="submitDiary(diary)">SUBMIT</button>
+          <button class="witcurve-btn font-12" *ngIf="!diary.isNew" [ngClass]="!diary.isEditable ? 'visibility-hidden' : ''"
+                  (click)="submitDiary(diary)">UPDATE</button>
         </div>
       </div>
-      <div class="period-time d-inline-block">
-        <div class="text-center">
-          {{ diary.periodFrom }}
-        </div>
-        <div class="text-center" style="line-height: 5px;">
-           -
-        </div>
-        <div class="text-center">
-          {{ diary.periodTo }}
-        </div>
-      </div>
-      <div class="diary-input d-inline-block">
-        <mat-form-field style="width: 350px;">
-          <input matInput placeholder="">
-        </mat-form-field>
-      </div>
-      <div class="diary-submit d-inline-block">
-        <button class="witcurve-btn font-12">SUBMIT</button>
-      </div>
-    </div>
+    </ng-container>
+    <ng-container *ngIf="!isClassesAvailableForToday && selectedStaff">
+      <p class="margin-top-15">No classes available for today</p>
+    </ng-container>
   </div>
 </div>

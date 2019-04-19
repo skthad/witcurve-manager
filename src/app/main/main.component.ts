@@ -92,48 +92,50 @@ export class MainComponent implements OnInit {
       }
   }
 
-    checkLogin() {
-      const jwtToken = localStorage.getItem('token_jwt');
-      if (jwtToken) {
-        this.isLoggedIn = true;
-        this.checkUC();
-      } else {
-        this.isLoggedIn = false;
-        this.checkUC();
-      }
+  checkLogin() {
+    const jwtToken = localStorage.getItem('token_jwt');
+    if (jwtToken) {
+      this.isLoggedIn = true;
+      this.checkUC();
+    } else {
+      this.isLoggedIn = false;
+      this.checkUC();
     }
+  }
 
   changeSchoolInfo(ev) {
       localStorage.setItem('schoolInfoId', this.schoolInfoId);
+      this.globalService.getStandardListForSchool(true);
       this.router.navigate(['/']);
   }
 
-    ngOnInit() {
-      this.checkLogin();
-      this.loginForm = this.formBuilder.group({
-        username: ['', Validators.required],
-        password: ['', Validators.required]
-      });
-      this.requestPasswordForm = this.formBuilder.group({
-        username: ['', Validators.required],
-      });
-      this.resetPasswordForm = this.formBuilder.group({
-        password: ['', Validators.required],
-        confirmPassword: ['', Validators.required],
-      });
+  ngOnInit() {
+    this.checkLogin();
+    this.loginForm = this.formBuilder.group({
+      username: ['', Validators.required],
+      password: ['', Validators.required]
+    });
+    this.requestPasswordForm = this.formBuilder.group({
+      username: ['', Validators.required],
+    });
+    this.resetPasswordForm = this.formBuilder.group({
+      password: ['', Validators.required],
+      confirmPassword: ['', Validators.required],
+    });
 
-      this.router.events.subscribe(event => {
-        if (event instanceof NavigationEnd) {
-          const routeUrl = event['url'];
-          const contextIndex = routeUrl.indexOf('context=');
-          if (contextIndex !== -1) {
-            this.context = routeUrl.substr(contextIndex + 8);
-          } else {
-            this.context = '';
-          }
+    this.router.events.subscribe(event => {
+      if (event instanceof NavigationEnd) {
+        const routeUrl = event['url'];
+        const contextIndex = routeUrl.indexOf('context=');
+        if (contextIndex !== -1) {
+          this.context = routeUrl.substr(contextIndex + 8);
+        } else {
+          this.context = '';
         }
-      });
-    }
+      }
+    });
+    this.globalService.getStandardListForSchool(true);
+  }
 
   get f() { return this.loginForm.controls; }
 
@@ -164,6 +166,7 @@ export class MainComponent implements OnInit {
           this.authenticationService.setUserContext().subscribe(user => {
             localStorage.setItem('schoolInfoId', user.currentAcademicSession.schoolInfo.id);
             localStorage.setItem('user_context', JSON.stringify(user));
+            this.globalService.getStandardListForSchool(true);
             this.authenticationService.isLoading = false;
             this.uc = user;
           });

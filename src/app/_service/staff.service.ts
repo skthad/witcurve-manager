@@ -206,12 +206,20 @@ export class StaffService {
     return this.http.get<any>(`${environment.apiUrl}/api/courses/school-info/${scId}/grades/${grade}`);
   }
 
-  getNotices(userId, schoolInfoId, startDate, endDate, keywords = null, standardIds = null) {
-    return this.http.get<any>(`${environment.apiUrl}/api/events/notices?userId=${userId}&schoolInfoId=${schoolInfoId}&startDate=${startDate}&endDate=${endDate}&keywords=${keywords}&standardIds=${standardIds}`);
+  getNotices(userId, schoolInfoId, startDate, endDate, keywords = null, standardIds = null, page = null, size = null) {
+    return this.http.get<any>(`${environment.apiUrl}/api/events/notices?userId=${userId}&schoolInfoId=${schoolInfoId}&startDate=${startDate}&endDate=${endDate}&keywords=${keywords}&standardIds=${standardIds}&page=${page}&size=${size}`);
   }
 
   getNoticesWithKeywords(userId, startDate, endDate) {
     return this.http.get<any>(`${environment.apiUrl}/api/events/notices?userId=${userId}&startDate=${startDate}&endDate=${endDate}`);
+  }
+
+  createEvents(events) {
+    return this.http.post<any>(`${environment.apiUrl}/api/events`, events);
+  }
+
+  updateEvents(events) {
+    return this.http.put<any>(`${environment.apiUrl}/api/events`, events);
   }
 
   getAllEventsOnGivenDateForSaff(staffId, date) {

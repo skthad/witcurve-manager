@@ -119,12 +119,13 @@ export class RecipentsComponent implements OnInit, OnDestroy {
 
   selectClassClick(e) {
     e.preventDefault();
-    if (!this.selectStudents) {
-      console.log("dasjhdasd");
-    }
+    this.allStudents = false;
   }
 
   staffChanged() {
+    if (this.isNoticePage) {
+      this.allStudents = false;
+    }
     this.filterChanged.emit({
       type: 'staffs',
       value: this.staffs
@@ -132,8 +133,9 @@ export class RecipentsComponent implements OnInit, OnDestroy {
   }
 
   allStudentsChecked() {
-    if (this.allStudents) {
-      this.selectStudents = false;
+    this.selectStudents = false;
+    if (this.isNoticePage) {
+      this.staffs = false;
     }
     this.filterChanged.emit({
       type: 'allStudents',

@@ -5,9 +5,12 @@ import { StaffService } from '../../_service/staff.service';
 import { ToastrService } from 'ngx-toastr';
 import { AuthenticationService } from '../../_service/auth.service';
 import * as moment from 'moment';
+import { GlobalService } from '../../_service/global.service';
+import { StudentService } from '../../_service/student.service';
+import { Router } from '@angular/router';
 
 @Component({
-  selector: 'app-dairy',
+  selector: 'app-diary',
   templateUrl: './diary.component.html',
   styleUrls: ['./diary.scss'],
 })
@@ -20,29 +23,35 @@ export class DiaryComponent implements OnInit {
   isStaff = false;
   diaryData = [];
   existingScdsForDailyUpdate = [];
+  isClassesAvailableForToday = false;
 
   subscriptionList: Subscription[] = [];
 
-  days = ['SUNDAY', 'MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY', 'SUNDAY'];
+  days = ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY', 'SUNDAY'];
 
   constructor(private staffServece: StaffService,
               private authenticationService: AuthenticationService,
               private staffService: StaffService,
-              private toastr: ToastrService) {}
+              private toastr: ToastrService,
+              private globalSerive: GlobalService,
+              private router: Router) {
+    this.userContext = this.authenticationService.getUserContext();
+  }
 
   ngOnInit(): void {
-    this.subscriptionList.push(this.authenticationService.getUserContextObservable().subscribe((data) => {
-      this.userContext = data;
-      this.schoolInfoId = this.userContext.currentAcademicSession.schoolInfo.id;
-      if (data.currentUser.type !== 'TEACHING_STAFF') {
-        this.isStaff = true;
-        this.staffService.getStaffBySchoolInfo(this.schoolInfoId).subscribe((data) => {
+    if (!this.userContext) {
+      this.router.navigate(['/']);
+    } else {
+      this.schoolInfoId = localStorage.getItem('schoolInfoId');
+      if (this.userContext.currentUser.type !== 'TEACHING_STAFF') {
+        this.isStaff = false;
+        this.staffService.getStaffListBySchoolInfoId().subscribe((data) => {
           this.staffData = data;
         });
       } else {
         this.isStaff = true;
       }
-    }));
+    }
   }
 
   requestDataFromMultipleSources(): Observable<any[]> {
@@ -51,28 +60,90 @@ export class DiaryComponent implements OnInit {
     return forkJoin([response1, response2]);
   }
 
-  changeSelectedStaff(staff) {
-    this.selectedStaff = staff;
+  updatedDiaryData() {
+    this.diaryData = [];
     this.requestDataFromMultipleSources().subscribe(responseList => {
-      console.log(responseList[0]);
-      console.log(responseList[1]);
-      responseList[0].forEach((scd) => {
-        let isDairyExist = false;
-        responseList[1].forEach((diaryUpdate) => {
-          if (scd.id === diaryUpdate.scd.id) {
-            isDairyExist = true;
-            this.diaryData.push(this.diaryData);
+      this.isClassesAvailableForToday = false;
+      responseList[1].forEach((scd) => {
+        if (scd.dayOfWeek === this.days[moment().isoWeekday() - 1]) {
+          this.isClassesAvailableForToday = true;
+          let isDiaryExist = false;
+          const endTime = this.globalSerive.addDurationToTime(scd.gsd.start, scd.gsd.duration);
+          const diaryObj = {
+            scd: scd,
+            standardId: scd.gsd.standard.id,
+            standardName: this.globalSerive.getStandardNameFromStandardId(scd.gsd.standard.id),
+            standard: scd.gsd.standard.id,
+            periodStartTime: this.globalSerive.addAMorPMtoTime(scd.gsd.start),
+            periodEndTime: this.globalSerive.addAMorPMtoTime(endTime),
           }
-        });
-        if (!isDairyExist) {
-          this.diaryData.push({
-            isNew: true,
-            scd: scd
-          })
+          responseList[0].forEach((diaryUpdate) => {
+            if (diaryUpdate.type === 'DAIRY_UPDATE' && scd.id === diaryUpdate.scd.id) {
+              isDiaryExist = true;
+              this.diaryData.push({
+                isNew: false,
+                description: diaryUpdate.description,
+                id: diaryUpdate.id,
+                isEditable: this.userContext.currentUser.login === diaryUpdate.createdBy,
+                ...diaryObj,
+              });
+            }
+          });
+          if (!isDiaryExist && scd.gsd.status === 'ACTIVE') {
+            this.diaryData.push({
+              isNew: true,
+              scd: scd,
+              description: "",
+              ...diaryObj,
+            })
+          }
         }
       })
     }, (err) => {
       this.toastr.error(err, 'Error', { closeButton: true });
     });
+  }
+
+  changeSelectedStaff(staff) {
+    this.diaryData = [];
+    if (!this.selectedStaff || this.selectedStaff.id !== staff.id) {
+      this.selectedStaff = staff;
+      this.isClassesAvailableForToday = true;
+      this.updatedDiaryData();
+    }
+  }
+
+  submitDiary(diaryData) {
+    if (!diaryData.description || diaryData.description === '') {
+      this.toastr.error('Please add a message', 'Error', { closeButton: true });
+      return;
+    }
+    const event = {
+      name: 'Diary Event',
+      description: diaryData.description,
+      scd: {
+        id: diaryData.scd.id
+      },
+      type: 'DAILY_UPDATE',
+      date: moment().format('YYYY-MM-DD'),
+      standardId: diaryData.standardId,
+      schoolInfoId: parseInt(this.schoolInfoId, 10),
+    }
+    if (diaryData.isNew) {
+      this.staffService.createEvents([event]).subscribe((data) => {
+        this.toastr.success('Diary Added', 'Success', { closeButton: true });
+        this.updatedDiaryData();
+      }, (err) => {
+        this.toastr.error(err, 'Error', { closeButton: true });
+      })
+    } else {
+      event['id'] = diaryData.id;
+      this.staffService.updateEvents([event]).subscribe((data) => {
+        this.toastr.success('Diary Updated', 'Success', { closeButton: true });
+        this.updatedDiaryData();
+      }, (err) => {
+        this.toastr.error(err, 'Error', { closeButton: true });
+      })
+    }
   }
 }

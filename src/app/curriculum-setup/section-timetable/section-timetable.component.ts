@@ -1,9 +1,13 @@
 import {Component, HostListener, OnInit} from '@angular/core';
 import {StandardService} from '../../_service/standard.service';
 import {Observable} from 'rxjs/Observable';
-import {forkJoin} from 'rxjs';
+import { forkJoin, Subscription } from 'rxjs';
 import {ToastrService} from 'ngx-toastr';
 import {GlobalService} from '../../_service/global.service';
+import { ConfirmPopupService } from '../../shared/confirm-popup/confirm-popup.service';
+import { AuthoritiesService } from '../../_service/authorities.service';
+import { AuthenticationService } from '../../_service/auth.service';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'app-section-timetable',
@@ -13,6 +17,7 @@ import {GlobalService} from '../../_service/global.service';
 export class SectionTimetableComponent implements OnInit {
     timeTableList = [];
     activatedPeriod;
+    userContext;
     activatedPeriodCopy;
     /*{courseId: {teacherObj: {courseTeacherId: id, teacherdetails}, courseCode: sdas, etc}*/
     courseTeacher = {};
@@ -24,12 +29,25 @@ export class SectionTimetableComponent implements OnInit {
     showNoDataMsg = false;
     /***This is to show the course teacher popup***/
     selectedCourseTeacherIndex;
+    userAccessHasWrite;
+    subscriptionList: Subscription[] = [];
 
     constructor(private toastr: ToastrService,
                 private standardService: StandardService,
-                private globalService: GlobalService) {}
+                private globalService: GlobalService,
+                private authoritiesService: AuthoritiesService,
+                private authenticationService: AuthenticationService,
+                private router: Router) {
+      this.userContext = this.authenticationService.getUserContext();
+    }
 
-    ngOnInit() {}
+    ngOnInit() {
+      if (!this.userContext) {
+        this.router.navigate(['/']);
+      } else {
+        this.userAccessHasWrite = this.authoritiesService.hasCurriculumSetupFullAccess();
+      }
+    }
 
     setInitialValues() {
       this.standardCourseTeachersObj = [];
@@ -151,20 +169,21 @@ export class SectionTimetableComponent implements OnInit {
 
     @HostListener('document:click', ['$event.target'])
     clickedOutside(targetElem) {
-        if (this.activatedPeriod) {
-            const period = this.activatedPeriod.period;
-            const day = this.activatedPeriod.day;
+      if (this.activatedPeriod) {
+          const period = this.activatedPeriod.period;
+          const day = this.activatedPeriod.day;
 
-            /*course*/
-            // this.timeTableList[activePeriodIndex].details[day].courseId = this.activatedPeriodCopy.courseId;
-            // this.timeTableList[activePeriodIndex].details[day].courseEdit = false;
-            // /*teacher*/
-            // this.timeTableList[activePeriodIndex].details[day].teacherId = this.activatedPeriodCopy.teacherId;
-            // this.timeTableList[activePeriodIndex].details[day].teacherEdit = false;
-        }
+          /*course*/
+          // this.timeTableList[activePeriodIndex].details[day].courseId = this.activatedPeriodCopy.courseId;
+          // this.timeTableList[activePeriodIndex].details[day].courseEdit = false;
+          // /*teacher*/
+          // this.timeTableList[activePeriodIndex].details[day].teacherId = this.activatedPeriodCopy.teacherId;
+          // this.timeTableList[activePeriodIndex].details[day].teacherEdit = false;
+      }
     }
 
     sendDetailsForToolTip(timeTable, day, timeTableIndex) {
+      if (this.userAccessHasWrite) {
         this.activatedPeriod = {};
         this.activatedPeriod = Object.assign({}, timeTable.details[day]);
         this.activatedPeriod.period = timeTable.startTime;
@@ -184,6 +203,7 @@ export class SectionTimetableComponent implements OnInit {
           this.getTeacherOptions();
         }
         this.activatedPeriodCopy = Object.assign({}, this.activatedPeriod);
+      }
     }
 
     cancelSaveCourseTeacher(e) {

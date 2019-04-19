@@ -8,6 +8,8 @@ import {StandardService} from 'src/app/_service/standard.service';
 import {ToastrService} from 'ngx-toastr';
 import { GlobalService } from '../../_service/global.service';
 import { ConfirmPopupService } from 'src/app/shared/confirm-popup/confirm-popup.service';
+import { AuthoritiesService } from '../../_service/authorities.service';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'app-time-table',
@@ -48,6 +50,7 @@ export class AssignFacultyComponent implements OnInit, OnDestroy {
 
   showAddStaffMsg = false;
   classTeacherUpdateCalled = false;
+  userAccessHasWrite;
 
   constructor(private authenticationService: AuthenticationService,
               private subjectService: SubjectService,
@@ -55,16 +58,22 @@ export class AssignFacultyComponent implements OnInit, OnDestroy {
               private staffService: StaffService,
               private toastr: ToastrService,
               private globalService: GlobalService,
-              private confirmPopupService: ConfirmPopupService) {}
+              private confirmPopupService: ConfirmPopupService,
+              private authoritiesService: AuthoritiesService,
+              private router: Router) {
+    this.userContext = this.authenticationService.getUserContext();
+  }
 
   ngOnInit() {
-    this.subscriptionList.push(this.authenticationService.getUserContextObservable().subscribe((data) => {
-      this.userContext = data;
-      this.schoolInfoId = this.userContext.currentAcademicSession.schoolInfo.id;
-    }));
-    this.subscriptionList.push(this.confirmPopupService.confirmDelete.subscribe((data) => {
-      this.changeActiveStatusOrcreateNewCourseTeacher(data);
-    }));
+    if (!this.userContext) {
+      this.router.navigate(['/']);
+    } else {
+        this.schoolInfoId = localStorage.getItem('schoolInfoId');
+        this.userAccessHasWrite = this.authoritiesService.hasCurriculumSetupFullAccess();
+      this.subscriptionList.push(this.confirmPopupService.confirmDelete.subscribe((data) => {
+        this.changeActiveStatusOrcreateNewCourseTeacher(data);
+      }));
+    }
   }
 
   setInitialValues() {
