@@ -1,8 +1,9 @@
 const colors = ['#A3A1FB', '#56D9FE', '#FF8373', '#FFDA83' , '#5FE3A1' , '#FF6565'];
 const title = '';
 const type = 'ColumnChart';
-const options = {colors : colors, backgroundColor : '#fafafa', tooltip : {isHtml : true}};
-const width = 1200;
+const options = {colors : colors, backgroundColor : '#fafafa', tooltip : {isHtml : true},
+  chartArea: {width: '85%', height: '70%', left: 10}};
+const width = 1250;
 const height = 500;
 
 const pieType = 'PieChart';
