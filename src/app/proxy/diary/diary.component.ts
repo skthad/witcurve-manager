@@ -64,7 +64,6 @@ export class DiaryComponent implements OnInit {
     this.diaryData = [];
     this.requestDataFromMultipleSources().subscribe(responseList => {
       this.isClassesAvailableForToday = false;
-      console.log(responseList[0]);
       responseList[1].forEach((scd) => {
         if (scd.dayOfWeek === this.days[moment().isoWeekday() - 1]) {
           this.isClassesAvailableForToday = true;
@@ -79,7 +78,7 @@ export class DiaryComponent implements OnInit {
             periodEndTime: this.globalSerive.addAMorPMtoTime(endTime),
           }
           responseList[0].forEach((diaryUpdate) => {
-            if (scd.id === diaryUpdate.scd.id) {
+            if (diaryUpdate.type === 'DAIRY_UPDATE' && scd.id === diaryUpdate.scd.id) {
               isDiaryExist = true;
               this.diaryData.push({
                 isNew: false,
