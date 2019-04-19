@@ -14,7 +14,6 @@
 
 <!--line charts-->
 <div class="text-center">
-<!--  <h1 class="bold display-none">Average Attendance Summary</h1>-->
   <google-chart *ngFor="let chart of lineCharts" [title]="chart.title" class="inline-block" [id]="chart.elementId"
                 [type]="chart.type"
                 [data]="chart.data"
@@ -24,17 +23,3 @@
                 [height]="chart.height">
   </google-chart>
 </div>
-
-
-<!--
-
-&lt;!&ndash;bar chart&ndash;&gt;
-<google-chart [title]="chart.title" class="display-none"
-              [type]="chart.type"
-              [data]="chart.data"
-              [columnNames]="chart.columnNames"
-              [options]="chart.options"
-              [width]="chart.width"
-              [height]="chart.height"
-></google-chart>
--->

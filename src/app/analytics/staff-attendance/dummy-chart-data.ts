@@ -1,8 +1,9 @@
 const colors = ['#A3A1FB', '#56D9FE', '#FF8373', '#FFDA83' , '#5FE3A1' , '#FF6565'];
 const title = '';
 const type = 'ColumnChart';
-const options = {colors : colors, backgroundColor : '#fafafa'};
-const width = 1000;
+const options = {colors : colors, backgroundColor : '#fafafa', tooltip : {isHtml : true},
+  chartArea: {width: '85%', height: '70%', left: 10}};
+const width = 1250;
 const height = 500;
 
 const pieType = 'PieChart';
@@ -70,26 +71,10 @@ export const lineCharts = [
   {
     title: 'April Attendance Summary',
     type: lineType,
-    data: [
-      ['1/4/19', 7, 4, 3],
-      ['', 11, 1, 2],
-      ['', 10, 2, 2],
-      ['', 9, 2, 3],
-      ['', 7, 1, 6],
-      ['', 12, 1, 1],
-      ['', 11, 1, 2],
-      ['', 10, 2, 2],
-      ['', 9, 2, 3],
-      ['', 7, 1, 6],
-      ['', 12, 1, 1],
-      ['', 11, 1, 2],
-      ['', 10, 2, 2],
-      ['', 9, 2, 3],
-      ['', 7, 1, 6],
-      ['', 12, 1, 1],
-      ['30/4/19', 8, 2, 4],
-    ],
-    columnNames: ['Date', 'Present', 'Absent', 'Late'],
+    data: [],
+    columnNames: ['Date', 'Absent', {type : 'string', role : 'tooltip', p : {html : true}},
+      'Late', {type : 'string', role : 'tooltip', p : {html : true}},
+      'Present', {type : 'string', role : 'tooltip', p : {html : true}}],
     options: options,
     width: width,
     height: height,
@@ -98,51 +83,14 @@ export const lineCharts = [
   {
     title: 'April Attendance Summary',
     type: 'SteppedAreaChart',
-    data: [
-      ['1/4/19', 7, 4, 3],
-      ['', 11, 1, 2],
-      ['', 10, 2, 2],
-      ['', 9, 2, 3],
-      ['', 7, 1, 6],
-      ['', 12, 1, 1],
-      ['', 11, 1, 2],
-      ['', 10, 2, 2],
-      ['', 9, 2, 3],
-      ['', 7, 1, 6],
-      ['', 12, 1, 1],
-      ['', 11, 1, 2],
-      ['', 10, 2, 2],
-      ['', 9, 2, 3],
-      ['', 7, 1, 6],
-      ['', 12, 1, 1],
-      ['30/4/19', 8, 2, 4],
-    ],
-    columnNames: ['Date', 'Present', 'Absent', 'Late'],
+    data: [],
+    columnNames: ['Date', 'Absent', {type : 'string', role : 'tooltip', p : {html : true}},
+      'Late', {type : 'string', role : 'tooltip', p : {html : true}},
+      'Present', {type : 'string', role : 'tooltip', p : {html : true}}],
     options: { ...options, isStacked: true },
     width: width,
     height: height,
     elementId: 'april'
   }
 ];
-
-export const chart = {
-  title: title,
-  type: type,
-  data: [
-    ['10/14/19', 7],
-    ['11/14/19', 4],
-    ['12/14/19', 1],
-    ['13/14/19', 5],
-    ['14/14/19', 2],
-    ['15/14/19', 11],
-    ['16/14/19', 4],
-    ['17/14/19', 8],
-    ['18/14/19', 3],
-  ],
-  columnNames: ['Date', 'Number of Teachers Absent'],
-  options: options,
-  width: width,
-  height: height
-};
-
 
