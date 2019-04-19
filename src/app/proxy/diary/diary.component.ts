@@ -10,7 +10,7 @@ import { StudentService } from '../../_service/student.service';
 import { Router } from '@angular/router';
 
 @Component({
-  selector: 'app-dairy',
+  selector: 'app-diary',
   templateUrl: './diary.component.html',
   styleUrls: ['./diary.scss'],
 })
@@ -68,7 +68,7 @@ export class DiaryComponent implements OnInit {
       responseList[1].forEach((scd) => {
         if (scd.dayOfWeek === this.days[moment().isoWeekday() - 1]) {
           this.isClassesAvailableForToday = true;
-          let isDairyExist = false;
+          let isDiaryExist = false;
           const endTime = this.globalSerive.addDurationToTime(scd.gsd.start, scd.gsd.duration);
           const diaryObj = {
             scd: scd,
@@ -80,7 +80,7 @@ export class DiaryComponent implements OnInit {
           }
           responseList[0].forEach((diaryUpdate) => {
             if (scd.id === diaryUpdate.scd.id) {
-              isDairyExist = true;
+              isDiaryExist = true;
               this.diaryData.push({
                 isNew: false,
                 description: diaryUpdate.description,
@@ -90,7 +90,7 @@ export class DiaryComponent implements OnInit {
               });
             }
           });
-          if (!isDairyExist && scd.gsd.status === 'ACTIVE') {
+          if (!isDiaryExist && scd.gsd.status === 'ACTIVE') {
             this.diaryData.push({
               isNew: true,
               scd: scd,
