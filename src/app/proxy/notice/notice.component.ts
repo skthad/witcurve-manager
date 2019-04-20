@@ -214,6 +214,7 @@ export class NoticeComponent implements OnInit, OnDestroy {
   }
 
   changeDate(dateType) {
+    this.page = 1;
     this.getNotices();
     // this.selectedFilters[`filter${dateType}`] = this[`selected${dateType}`];
   }
@@ -240,6 +241,7 @@ export class NoticeComponent implements OnInit, OnDestroy {
       delete this.selectedFilters['tags'];
     }
     this.autoPopulateTags();
+    this.page = 1;
     this.getNotices();
   }
 
@@ -258,11 +260,13 @@ export class NoticeComponent implements OnInit, OnDestroy {
         delete this.selectedFilters['class'];
       }
     }
+    this.page = 1;
     this.getNotices();
   }
 
   changePostNotice(val) {
     if (!val) {
+      this.page = 1;
       this.getNotices();
       // this.getAllTags();
       this.autoPopulateTags();
@@ -288,6 +292,7 @@ export class NoticeComponent implements OnInit, OnDestroy {
         delete this.selectedFilters['tags'];
       }
     }
+    this.page = 1;
     this.getNotices();
   }
 
