@@ -54,6 +54,7 @@ export class MainComponent implements OnInit {
     if (uc) {
       this.uc = uc;
       this.schoolInfoId = localStorage.getItem('schoolInfoId');
+      this.globalService.getStandardListForSchool(true);
       this.setUpSchoolDD();
     } else {
       const interval = setInterval(() => {
@@ -61,6 +62,9 @@ export class MainComponent implements OnInit {
         if (this.authenticationService.getUserContext()) {
           this.uc = this.authenticationService.getUserContext();
           this.schoolInfoId = localStorage.getItem('schoolInfoId');
+          if (this.schoolInfoId) {
+            this.globalService.getStandardListForSchool(true);
+          }
           this.setUpSchoolDD();
           clearInterval(interval);
         }
@@ -134,10 +138,6 @@ export class MainComponent implements OnInit {
         }
       }
     });
-
-    if (this.isLoggedIn) {
-      this.globalService.getStandardListForSchool(true);
-    }
   }
 
   get f() { return this.loginForm.controls; }
@@ -172,6 +172,7 @@ export class MainComponent implements OnInit {
             this.globalService.getStandardListForSchool(true);
             this.authenticationService.isLoading = false;
             this.uc = user;
+            // this.router.navigate(['/home']);
           });
         },
         error => {

@@ -37,11 +37,10 @@ export class SectionTimetableComponent implements OnInit {
                 private globalService: GlobalService,
                 private authoritiesService: AuthoritiesService,
                 private authenticationService: AuthenticationService,
-                private router: Router) {
-      this.userContext = this.authenticationService.getUserContext();
-    }
+                private router: Router) {}
 
     ngOnInit() {
+      this.userContext = this.authenticationService.getUserContext();
       if (!this.userContext) {
         this.router.navigate(['/']);
       } else {

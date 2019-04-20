@@ -52,11 +52,10 @@ export class SetupTimeTableComponent implements OnInit, OnDestroy {
               public dialog: MatDialog,
               private authenticationService: AuthenticationService,
               private authoritiesService: AuthoritiesService,
-              private router: Router) {
-    this.userContext = this.authenticationService.getUserContext();
-  }
+              private router: Router) {}
 
   ngOnInit() {
+    this.userContext = this.authenticationService.getUserContext();
     if (!this.userContext) {
       this.router.navigate(['/']);
     } else {

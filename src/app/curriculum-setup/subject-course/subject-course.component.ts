@@ -45,11 +45,10 @@ export class SubjectCourseComponent implements OnInit, OnDestroy {
               private globalConstantsService: GlobalConstantsService,
               private fb: FormBuilder,
               private authoritiesService: AuthoritiesService,
-              private router: Router) {
-    this.userContext = this.authenticationService.getUserContext();
-  }
+              private router: Router) {}
 
   ngOnInit() {
+    this.userContext = this.authenticationService.getUserContext();
     if (!this.userContext) {
       this.router.navigate(['/']);
     } else {
