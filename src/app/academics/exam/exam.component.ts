@@ -2,7 +2,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { AuthenticationService } from 'src/app/_service/auth.service';
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { ExamService } from "../../_service/exam.service";
+import { ExamService } from '../../_service/exam.service';
 import * as moment from 'moment';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { StandardService } from './../../_service/standard.service';
@@ -24,16 +24,18 @@ export class ExamComponent implements OnInit {
   schoolInfoId: any;
   examStatuses = ['DRAFT', 'PUBLISHED', 'CLOSED'];
 
-  constructor(private router: Router, public dialog: MatDialog,
-    private examService: ExamService, private _formBuilder: FormBuilder, private standardService: StandardService, private authService: AuthenticationService) {
+  constructor(private router: Router,
+              public dialog: MatDialog,
+              private examService: ExamService,
+              private _formBuilder: FormBuilder,
+              private standardService: StandardService,
+              private authService: AuthenticationService) {
     this.uc = authService.getUserContext();
     this.schoolInfoId = localStorage.getItem('schoolInfoId');
   }
 
   examsData: Array<any> = [{}];
   ngOnInit() {
-    this.startDate = this.uc.currentSessionStartDate;
-    this.endDate = this.uc.currentSessionEndDate;
     this.showcard = false;
     this.getStandardList();
     this.startDate = new Date(new Date().getFullYear(), 0, 1);

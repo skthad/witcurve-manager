@@ -10,7 +10,7 @@ import { AuthenticationService } from './auth.service';
 export class StandardService {
   uc: any;
   schoolInfoId: any;
-  constructor(private http: HttpClient, private authService: AuthenticationService) { 
+  constructor(private http: HttpClient, private authService: AuthenticationService) {
     this.uc = authService.getUserContext();
     if (this.uc) {
       this.schoolInfoId = localStorage.getItem('schoolInfoId');

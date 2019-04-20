@@ -28,7 +28,7 @@ export class ExamService {
     getExamById(examId) {
         return this.http.get<any>(`${environment.apiUrl}/api/exams/${examId}`);
     }
-   
+
     getStudentMarksByExamIdAndEcdId(examId, ecdId) {
         return this.http.get<any>(`${environment.apiUrl}/api/student-marks/exams/${examId}?ecdId=${ecdId}`);
     }
@@ -42,7 +42,7 @@ export class ExamService {
 
     updateExamSlots(body) {
         return this.http.put<any>(`${environment.apiUrl}/api/general-slot-details?exam=true`, body);
-    
+
     }
     createStudentMarksForExam(body) {
         return this.http.post<any>(`${environment.apiUrl}/api/student-marks`, body);
