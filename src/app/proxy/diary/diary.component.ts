@@ -34,11 +34,10 @@ export class DiaryComponent implements OnInit {
               private staffService: StaffService,
               private toastr: ToastrService,
               private globalSerive: GlobalService,
-              private router: Router) {
-    this.userContext = this.authenticationService.getUserContext();
-  }
+              private router: Router) {}
 
   ngOnInit(): void {
+    this.userContext = this.authenticationService.getUserContext();
     if (!this.userContext) {
       this.router.navigate(['/']);
     } else {
@@ -78,7 +77,7 @@ export class DiaryComponent implements OnInit {
             periodEndTime: this.globalSerive.addAMorPMtoTime(endTime),
           }
           responseList[0].forEach((diaryUpdate) => {
-            if (diaryUpdate.type === 'DAIRY_UPDATE' && scd.id === diaryUpdate.scd.id) {
+            if (diaryUpdate.type === 'DAILY_UPDATE' && scd.id === diaryUpdate.scd.id) {
               isDiaryExist = true;
               this.diaryData.push({
                 isNew: false,

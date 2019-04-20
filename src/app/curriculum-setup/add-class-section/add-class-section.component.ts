@@ -33,11 +33,10 @@ export class AddClassSectionComponent implements OnInit, OnDestroy {
               private globalService: GlobalService,
               private authenticationService: AuthenticationService,
               private authoritiesService: AuthoritiesService,
-              private router: Router) {
-    this.userContext = this.authenticationService.getUserContext();
-  }
+              private router: Router) {}
 
   ngOnInit() {
+    this.userContext = this.authenticationService.getUserContext();
     if (!this.userContext) {
       this.router.navigate(['/']);
     } else {

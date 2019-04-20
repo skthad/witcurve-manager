@@ -60,11 +60,10 @@ export class AssignFacultyComponent implements OnInit, OnDestroy {
               private globalService: GlobalService,
               private confirmPopupService: ConfirmPopupService,
               private authoritiesService: AuthoritiesService,
-              private router: Router) {
-    this.userContext = this.authenticationService.getUserContext();
-  }
+              private router: Router) {}
 
   ngOnInit() {
+    this.userContext = this.authenticationService.getUserContext();
     if (!this.userContext) {
       this.router.navigate(['/']);
     } else {

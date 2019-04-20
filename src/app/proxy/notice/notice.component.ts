@@ -82,12 +82,14 @@ export class NoticeComponent implements OnInit, OnDestroy {
               private authoritiesService: AuthoritiesService,
               private cdRef: ChangeDetectorRef,
               private fb: FormBuilder,
-              private router: Router) {
-    this.userContext = this.authenticationService.getUserContext();
-  }
+              private router: Router) {}
 
   ngOnInit() {
+    this.userContext = this.authenticationService.getUserContext();
     if (!this.userContext) {
+      this.tagForm = this.fb.group({
+        'keyword': [''],
+      });
       this.router.navigate(['/']);
     } else {
       this.initialSetup();
@@ -104,9 +106,9 @@ export class NoticeComponent implements OnInit, OnDestroy {
       } else {
         this.isClassTeacher = false;
       }
-      // this.getAllTags();
+      //
+      this.autoPopulateTags();
     }
-    this.autoPopulateTags();
   }
 
   checkIsClassTeacher(staffStandards, teacherId) {
@@ -146,22 +148,23 @@ export class NoticeComponent implements OnInit, OnDestroy {
   }
 
   getNotices() {
-    const startDate = moment(this.selectedStartDate).format('YYYY-MM-DD');
-    const endDate = moment(this.selectedEndDate).format('YYYY-MM-DD');
-    const keywords = this.selectedFilters['tags'] ? this.selectedFilters['tags'].join() : '';
-    const standardIds = this.selectedSections.join();
-    this.staffService.getNotices(this.userId, this.schoolInfoId, startDate, endDate, keywords, standardIds, this.page - 1, this.size)
-      .subscribe((data) => {
-        this.totalElements = data.totalElements;
-        this.noticeData = data.content;
-        this.dataSource = new MatTableDataSource(data.content);
-        this.dataSource.paginator = this.paginator;
-        this.dataSource.sort = this.sort;
-      });
+    if (this.userContext) {
+      const startDate = moment(this.selectedStartDate).format('YYYY-MM-DD');
+      const endDate = moment(this.selectedEndDate).format('YYYY-MM-DD');
+      const keywords = this.selectedFilters['tags'] ? this.selectedFilters['tags'].join() : '';
+      const standardIds = this.selectedSections.join();
+      this.staffService.getNotices(this.userId, this.schoolInfoId, startDate, endDate, keywords, standardIds, this.page - 1, this.size)
+        .subscribe((data) => {
+          this.totalElements = data.totalElements;
+          this.noticeData = data.content;
+          this.dataSource = new MatTableDataSource(data.content);
+          this.dataSource.paginator = this.paginator;
+          this.dataSource.sort = this.sort;
+        });
+    }
   }
 
   pageChanged() {
-    console.log(this.page);
     this.getNotices();
   }
 
