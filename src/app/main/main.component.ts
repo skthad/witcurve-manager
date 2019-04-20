@@ -134,7 +134,10 @@ export class MainComponent implements OnInit {
         }
       }
     });
-    this.globalService.getStandardListForSchool(true);
+
+    if (this.isLoggedIn) {
+      this.globalService.getStandardListForSchool(true);
+    }
   }
 
   get f() { return this.loginForm.controls; }
