@@ -11,7 +11,7 @@
       <div class="class-select">
         <mat-form-field>
           <mat-select formControlName="selectedGrade" matInput placeholder="Select Grade"
-                      (selectionChange)="onGradeChange($event)" required>
+                      (selectionChange)="onGradeChange()" required>
             <mat-option>None</mat-option>
             <div class="multiple-options" *ngFor="let class of schoolClassList">
               <mat-option [value]="class">{{class}}</mat-option>
@@ -24,7 +24,7 @@
       <div class="class-select">
         <mat-form-field>
           <mat-select formControlName="selectedExam" matInput placeholder="Select Exam"
-                      (selectionChange)="onExamChange($event)" required>
+                      (selectionChange)="onExamChange()" required>
             <mat-option>None</mat-option>
             <div class="multiple-options" *ngFor="let exam of examsData">
               <mat-option [value]="exam.id">{{exam.name}}</mat-option>
@@ -37,7 +37,7 @@
       <div class="class-select">
         <mat-form-field>
           <mat-select formControlName="selectedSubject" matInput placeholder="Select Subject"
-                      (selectionChange)="onSubjectChange($event)">
+                      (selectionChange)="onSubjectChange()">
             <mat-option>None</mat-option>
             <div class="multiple-options" *ngFor="let examSubject of examSubjects">
               <mat-option [value]="examSubject">{{examSubject}}</mat-option>
