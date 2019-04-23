@@ -3,6 +3,7 @@ import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import {FileUploadModule} from 'ng2-file-upload';
 
 @NgModule({
     imports: [
@@ -10,6 +11,7 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
       FontAwesomeModule,
       CommonModule,
       ReactiveFormsModule,
+      FileUploadModule,
     ],
     exports: [
       FormsModule,
@@ -17,6 +19,7 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
       NgbModule,
       FontAwesomeModule,
       ReactiveFormsModule,
+      FileUploadModule,
     ]
 })
 export class WitcurveManagerSharedLibsModule {}

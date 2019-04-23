@@ -1,4 +1,5 @@
 <div class="add-staff" *ngIf="formType !== 'edit' || this.staffInfo">
+  <input type="file" ng2FileSelect [uploader]="uploader" (onFileSelected)="onFileSelected($event)" />
   <mat-horizontal-stepper [linear]="formType === 'add'" #stepper>
     <mat-step [stepControl]="employeeFormGroup">
       <ng-template matStepLabel>Staff Detail</ng-template>
