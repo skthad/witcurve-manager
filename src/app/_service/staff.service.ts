@@ -230,4 +230,7 @@ export class StaffService {
     return this.http.get<any>(`${environment.apiUrl}/api/slot-course-details/teachers/${staffId}`);
   }
 
+  staffBulkImport(formData: FormData, schoolInfoId) {
+    return this.http.post(`${environment.apiUrl}/api/bulk-import/schoolInfo/${schoolInfoId}?type=staff`, formData);
+  }
 }

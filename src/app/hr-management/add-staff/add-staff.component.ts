@@ -7,15 +7,17 @@ import {ToastrService} from 'ngx-toastr';
 import {AuthoritiesService} from '../../_service/authorities.service';
 import {FileUploader, FileUploaderOptions} from 'ng2-file-upload';
 import {environment} from '../../../environments/environment';
+import { Observable } from 'rxjs/Observable';
+import { HttpClient } from '@angular/common/http';
 
 function readBase64(file): Promise<any> {
   var reader  = new FileReader();
   var future = new Promise((resolve, reject) => {
-    reader.addEventListener("load", function () {
+    reader.addEventListener('load', function () {
       resolve(reader.result);
     }, false);
 
-    reader.addEventListener("error", function (event) {
+    reader.addEventListener('error', function (event) {
       reject(event);
     }, false);
 
@@ -41,8 +43,6 @@ export class AddStaffComponent implements OnInit {
   public uploader: FileUploader = new FileUploader({
     url: `${environment.apiUrl}/api/bulk-import/schoolInfo/1000?type=staff`,
   });
-
-
 
   constructor(private staffService: StaffService,
               private route: ActivatedRoute,
@@ -101,6 +101,19 @@ export class AddStaffComponent implements OnInit {
   }
 
   ngOnInit() {
+  }
+
+  fileChange(event) {
+    let fileList: FileList = event.target.files;
+    if(fileList.length > 0) {
+      let file: File = fileList[0];
+      let formData:FormData = new FormData();
+      formData.append('file', file, file.name);
+      this.staffService.staffBulkImport(formData, '1000').subscribe(
+    data => console.log('success'),
+    error => console.log(error)
+      )
+    }
   }
 
   initializeForm() {
