@@ -27,6 +27,9 @@ export class ImportStaffComponent implements OnInit {
       this.staffService.staffBulkImport(formData, '1000').subscribe(
         data => {
           if (data['failedCount']) {
+            const dlnk = document.getElementById('dwnldLnk');
+            dlnk['href'] = 'data:application/octet-stream;base64,' + data['errorFileStream'];
+            dlnk.click();
             this.error = data['rowErrorMessages'];
             console.log(this.error);
             this.showError = true;
