@@ -10,22 +10,6 @@ import {environment} from '../../../environments/environment';
 import { Observable } from 'rxjs/Observable';
 import { HttpClient } from '@angular/common/http';
 
-function readBase64(file): Promise<any> {
-  var reader  = new FileReader();
-  var future = new Promise((resolve, reject) => {
-    reader.addEventListener('load', function () {
-      resolve(reader.result);
-    }, false);
-
-    reader.addEventListener('error', function (event) {
-      reject(event);
-    }, false);
-
-    reader.readAsDataURL(file);
-  });
-  return future;
-}
-
 @Component({
   selector: 'app-add-staff',
   templateUrl: './add-staff.component.html',
@@ -38,11 +22,7 @@ export class AddStaffComponent implements OnInit {
   employeeFormGroup: FormGroup;
   empPayrollFG: FormGroup;
   staffEligibilityList = [];
-  token = JSON.parse(localStorage.getItem('token_jwt')).id_token;
   currentDate = new Date();
-  public uploader: FileUploader = new FileUploader({
-    url: `${environment.apiUrl}/api/bulk-import/schoolInfo/1000?type=staff`,
-  });
 
   constructor(private staffService: StaffService,
               private route: ActivatedRoute,
@@ -79,25 +59,6 @@ export class AddStaffComponent implements OnInit {
         }
       });
     }
-    let uo: FileUploaderOptions = {};
-    uo.headers = [{ 'name': 'Authorization', value: `Bearer ${this.token}`},
-      {name: 'Content-Type', value: 'application/octet-stream'}
-    ];
-    this.uploader.setOptions(uo);
-  }
-
-  public onFileSelected(event: EventEmitter<File[]>) {
-    const file: File = event[0];
-    this.uploader.queue[0].upload();
-
-    /*console.log(file);
-
-    readBase64(file)
-      .then(function(data) {
-        console.log(data);
-
-      });*/
-
   }
 
   ngOnInit() {
@@ -112,7 +73,7 @@ export class AddStaffComponent implements OnInit {
       this.staffService.staffBulkImport(formData, '1000').subscribe(
     data => console.log('success'),
     error => console.log(error)
-      )
+      );
     }
   }
 
