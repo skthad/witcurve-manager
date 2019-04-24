@@ -7,6 +7,7 @@ import {StaffPayrollComponent} from './staff-payroll/staff-payroll.component';
 import {ProfileComponent} from './profile/profile.component';
 import {AddStaffComponent} from './add-staff/add-staff.component';
 import { CurriculumSetupGuard } from '../_guards/curriculum-setup.guard';
+import {ImportStaffComponent} from './import-staff/import-staff.component';
 
 const CHILD_ROUTES: Routes = [
     {
@@ -70,6 +71,14 @@ const CHILD_ROUTES: Routes = [
           breadcrumb: 'Add Staff'
         }
     }, {
+        path: 'import',
+        component: ImportStaffComponent,
+        data: {
+          autorities: [],
+          pageTitle: 'Import',
+          breadcrumb: 'Import'
+        }
+    },{
         path: 'edit_staff/:id',
         component: AddStaffComponent,
         data: {

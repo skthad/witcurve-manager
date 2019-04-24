@@ -64,19 +64,6 @@ export class AddStaffComponent implements OnInit {
   ngOnInit() {
   }
 
-  fileChange(event) {
-    let fileList: FileList = event.target.files;
-    if(fileList.length > 0) {
-      let file: File = fileList[0];
-      let formData:FormData = new FormData();
-      formData.append('file', file, file.name);
-      this.staffService.staffBulkImport(formData, '1000').subscribe(
-    data => console.log('success'),
-    error => console.log(error)
-      );
-    }
-  }
-
   initializeForm() {
     this.employeeFormGroup = this.fbuilder.group({
       'firstName': [this.staffInfo ? this.staffInfo.firstName : '', Validators.required],
