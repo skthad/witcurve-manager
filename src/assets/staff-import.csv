@@ -1,0 +1,5 @@
+* Employee Id,* Joining Date,* First Name,Middle Name,* Last Name,* Gender,* Primary Mobile Number,Secondary Mobile Number,* Date of Birth,Blood Group,* Type,* Address 1,Address 2,* City,* District,* State,* Country,* Pin Code,Aadhaar Number,Pan,Bank Account Number,Bank IFSC Code
+employee1,2016-10-10,Dhiraj,K,Kumar,MALE,9000600050,7878787870,1979-10-10,A +,Teaching,Ayyappa Socieity,address line 2,City,Ranga Reddy district,Telangana,India,500084,,,,
+employee2,2016-10-11,Dhiraj,K,Kumar,MALE,9000600050,7878787870,1979-10-11,A +,Teaching,Ayyappa Socieity,address line 3,City,Ranga Reddy district,Telangana,India,500084,,,,
+employee3,2016-10-12,Dhiraj,K,Kumar,MALE,9000600050,7878787870,1979-10-12,A +,Teaching,Ayyappa Socieity,address line 4,City,Ranga Reddy district,Telangana,India,500084,,,,
+employee3,2016-10-13,Dhiraj,K,Kumar,MALE,9000600050,7878787870,1979-10-13,A +,Teaching,Ayyappa Socieity,address line 5,City,Ranga Reddy district,Telangana,India,500084,,,,

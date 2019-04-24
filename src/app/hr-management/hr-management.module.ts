@@ -11,6 +11,7 @@ import {MaterialModule} from '../material.module';
 import {StaffService} from '../_service/staff.service';
 import {ProfileComponent} from './profile/profile.component';
 import { AddStaffComponent } from './add-staff/add-staff.component';
+import {ImportStaffComponent, KeysPipe} from './import-staff/import-staff.component';
 @NgModule({
   declarations: [
     StaffDirectoryComponent,
@@ -19,7 +20,9 @@ import { AddStaffComponent } from './add-staff/add-staff.component';
     SubAllocationComponent,
     StaffPayrollComponent,
     ProfileComponent,
+    KeysPipe,
     AddStaffComponent,
+    ImportStaffComponent,
   ],
   providers: [StaffService],
   imports: [

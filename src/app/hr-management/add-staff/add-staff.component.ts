@@ -1,10 +1,14 @@
-import { Component, OnInit } from '@angular/core';
+import {Component, EventEmitter, OnInit} from '@angular/core';
 import {StaffService} from '../../_service/staff.service';
 import * as moment from 'moment';
 import {ActivatedRoute, Router} from '@angular/router';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {ToastrService} from 'ngx-toastr';
 import {AuthoritiesService} from '../../_service/authorities.service';
+import {FileUploader, FileUploaderOptions} from 'ng2-file-upload';
+import {environment} from '../../../environments/environment';
+import { Observable } from 'rxjs/Observable';
+import { HttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'app-add-staff',
