@@ -26,8 +26,8 @@ export class ImportStaffComponent implements OnInit {
       formData.append('file', file, file.name);
       this.staffService.staffBulkImport(formData, '1000').subscribe(
         data => {
-          if (data.failedCount) {
-            this.error = data.rowErrorMessages;
+          if (data['failedCount']) {
+            this.error = data['rowErrorMessages'];
             console.log(this.error);
             this.showError = true;
           } else {
@@ -45,7 +45,7 @@ export class ImportStaffComponent implements OnInit {
 
 @Pipe({name: 'keys'})
 export class KeysPipe implements PipeTransform {
-  transform(value, args:string[]): any {
+  transform(value, args: string[]): any {
     const keys = [];
     for (const key in value) {
       keys.push({key: key, value: value[key]});
