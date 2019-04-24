@@ -1,11 +1,61 @@
 <div class="import-staff">
   <div class="instructions">
     <h3>Instructions:</h3>
-    <ol>
-      <li>wait</li>
-      <li>for</li>
-      <li>it</li>
-    </ol>
+    <ul>
+      <li>
+        You can download the staff import template from the link provided in this page.
+      </li>
+
+      <li>All columns that are marked with * are required fields which should be entered, the ones without are optional.</li>
+
+      <li>All the fields cannot have value more than 255 characters.</li>
+
+      <li>
+        All the fields cannot have value more than 255 characters.
+        <ul>
+          <li>
+            <b>* Joining Date</b> -  This field takes date value in the format “dd/MM/yyyy (Ex: 24th 24th May 1992 can be written as 24/05/1992)”
+          </li>
+
+          <li>
+            <b>* Gender</b> - This field takes three values - Male, Female, Other
+          </li>
+
+          <li>
+            <b>* Primary Mobile Number</b> - This field takes numbers of 10 digit number (Ex: 9876543210).
+          </li>
+
+          <li>
+            <b>Secondary Mobile Number</b> - This field takes phone number of 10 digit number (Ex: 9876543210)
+          </li>
+
+          <li>
+            <b>* Date of Birth</b> - This field takes date value in the format “dd/MM/yyyy (Ex: 24th 24th May 1992 can be written as 24/05/1992)”
+          </li>
+
+          <li>
+            <b>Blood Group</b> - This field takes these values as input - A+, A-, B+, B-, AB+, AB-, O+, O-
+          </li>
+
+          <li>
+            <b>* Type</b> - This field takes two values - Teaching, Non Teaching
+          </li>
+
+          <li>
+            <b>* Pin Code</b> - This field takes 5 digit number
+          </li>
+        </ul>
+      </li>
+      <li>
+        After an successful import, you will be shown both success count and error count. If error count is more than 0, an error file will be download, which will contains list of all the records which cannot be read because of some error, you can find the reason for the error in column “Error Message”. After correcting the records you can use the same file for import again.
+      </li>
+      <li>
+        <b>Note:</b> This import function only supports csv files(comma separated). So when you are saving this file from any spreadsheet software, please save it as csv file.
+      </li>
+      <li>
+        If you have more confusion or if you face any problem which you cannot resolve, please feel free to contact us at contact@witcurve.com.
+      </li>
+    </ul>
     <span class="link">
       <a href="../../../assets/staff-import.csv">
         <i class="fa fa-download"></i>&nbsp;
@@ -26,4 +76,6 @@
   <div class="import margin-top-20">
     <input class="btn btn-dark btn-lg" type="file" (change)="fileChange($event)" placeholder="Upload file">
   </div>
+
+  <a id="dwnldLnk" download="response.csv" style="display:none;"></a>
 </div>
