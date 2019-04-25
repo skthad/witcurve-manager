@@ -41,7 +41,7 @@ export class StaffAttendanceComponent implements OnInit {
       const absent = remaining - late;
       const date = i + '/4/19';
       const tooltipHtml = this.createTooltipHtml(date, absent, late, present);
-      const data = [(i === 1 || i === 30) ? date : '',  absent, tooltipHtml, late, tooltipHtml, present, tooltipHtml];
+      const data = [(i === 1 || i === 30) ? date : '',  present, tooltipHtml, late, tooltipHtml, absent, tooltipHtml];
       dataList.push(data);
     }
 

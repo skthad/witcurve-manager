@@ -1,14 +1,12 @@
-const colors = ['#A3A1FB', '#56D9FE', '#FF8373', '#FFDA83' , '#5FE3A1' , '#FF6565'];
-const title = '';
-const type = 'ColumnChart';
+const colors = ['#17b614', '#c23ecf', '#c96353', '#FFDA83' , '#5FE3A1' , '#FF6565'];
 const options = {colors : colors, backgroundColor : '#fafafa', tooltip : {isHtml : true},
   chartArea: {width: '85%', height: '70%', left: 10}};
 const width = 1250;
 const height = 500;
 
 const pieType = 'PieChart';
-const pieWidth = 500;
-const pieHeight = 300;
+const pieWidth = 250;
+const pieHeight = 150;
 const pieOptions = {colors : colors, backgroundColor : '#fafafa', tooltip : {isHtml : true}};
 export const pieCharts = [
   {
@@ -66,27 +64,28 @@ export const pieCharts = [
   }
 ];
 
-const lineType = 'LineChart';
 export const lineCharts = [
-  {
-    title: 'April Attendance Summary',
-    type: lineType,
-    data: [],
-    columnNames: ['Date', 'Absent', {type : 'string', role : 'tooltip', p : {html : true}},
-      'Late', {type : 'string', role : 'tooltip', p : {html : true}},
-      'Present', {type : 'string', role : 'tooltip', p : {html : true}}],
-    options: options,
-    width: width,
-    height: height,
-    elementId: 'april'
-  },
+  // {
+  //   title: 'April Attendance Summary',
+  //   type: 'LineChart',
+  //   data: [],
+  //   columnNames: ['Date', 'Absent', {type : 'string', role : 'tooltip', p : {html : true}},
+  //     'Late', {type : 'string', role : 'tooltip', p : {html : true}},
+  //     'Present', {type : 'string', role : 'tooltip', p : {html : true}}],
+  //   options: options,
+  //   width: width,
+  //   height: height,
+  //   elementId: 'april'
+  // },
   {
     title: 'April Attendance Summary',
     type: 'SteppedAreaChart',
     data: [],
-    columnNames: ['Date', 'Absent', {type : 'string', role : 'tooltip', p : {html : true}},
+    columnNames: [
+      'Date',
+      'Present', {type : 'string', role : 'tooltip', p : {html : true}},
       'Late', {type : 'string', role : 'tooltip', p : {html : true}},
-      'Present', {type : 'string', role : 'tooltip', p : {html : true}}],
+      'Absent', {type : 'string', role : 'tooltip', p : {html : true}}],
     options: { ...options, isStacked: true },
     width: width,
     height: height,
