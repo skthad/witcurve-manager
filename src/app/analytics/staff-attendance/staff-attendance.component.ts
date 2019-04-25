@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import {lineCharts, pieCharts} from './dummy-chart-data';
+import {displayedColumns, ELEMENT_DATA, lineCharts, pieCharts} from './dummy-chart-data';
 
 @Component({
   selector: 'app-staff-attendance',
@@ -13,6 +13,9 @@ export class StaffAttendanceComponent implements OnInit {
 
   pieCharts = pieCharts.reverse();
   lineCharts = [];
+
+  dataSource = ELEMENT_DATA;
+  displayedColumns = displayedColumns;
 
   ngOnInit() {
     this.displayAttendanceChart();

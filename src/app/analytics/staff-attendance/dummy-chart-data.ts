@@ -93,3 +93,20 @@ export const lineCharts = [
   }
 ];
 
+
+export interface PeriodicElement {
+  staff_name: string;
+  on_time: string;
+  grace: string;
+  late: string;
+  planned: string;
+  unplanned: string;
+}
+
+export const ELEMENT_DATA: PeriodicElement[] = [
+  {staff_name: 'Vishal Gidwani', on_time: '81%', grace: '4%', late: '3%', planned: '8%', unplanned: '4%'},
+  {staff_name: 'Pritam Satsangi', on_time: '78%', grace: '5%', late: '6%', planned: '6%', unplanned: '6%'},
+  {staff_name: 'Sai Chand', on_time: '80%', grace: '6%', late: '2%', planned: '5%', unplanned: '7%'},
+];
+
+export const displayedColumns: string[] = ['staff_name', 'on_time', 'grace', 'late', 'planned', 'unplanned'];
