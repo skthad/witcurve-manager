@@ -1,13 +1,12 @@
-const colors = ['#17b614', '#c23ecf', '#c96353', '#FFDA83' , '#5FE3A1' , '#FF6565'];
-const options = {colors : colors, backgroundColor : '#fafafa', tooltip : {isHtml : true},
+const options = {colors : ['#5FE3A1', 'FFDA83', '#FF6565'], backgroundColor : '#fafafa', tooltip : {isHtml : true},
   chartArea: {width: '85%', height: '70%', left: 10}};
 const width = 1250;
 const height = 500;
 
 const pieType = 'PieChart';
-const pieWidth = 250;
-const pieHeight = 150;
-const pieOptions = {colors : colors, backgroundColor : '#fafafa', tooltip : {isHtml : true}};
+const pieWidth = 300;
+const pieHeight = 200;
+const pieOptions = {colors : ['#5FE3A1', '#FF6565', 'FFDA83'], backgroundColor : '#fafafa', tooltip : {isHtml : true}};
 export const pieCharts = [
   {
     title: 'Jan',
