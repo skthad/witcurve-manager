@@ -1,11 +1,11 @@
 import {Component, OnInit} from '@angular/core';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
-import {StandardService} from '../../_service/standard.service';
 import * as moment from 'moment';
 import {AuthenticationService} from '../../_service/auth.service';
 import {ExamService} from '../../_service/exam.service';
 import {chartWithAverageLine} from './chart-data';
 import {AnalyticsService} from '../../_service/analytics.service';
+import {GlobalService} from '../../_service/global.service';
 
 @Component({
   selector: 'app-student-performance',
@@ -15,7 +15,7 @@ import {AnalyticsService} from '../../_service/analytics.service';
 export class StudentPerformanceComponent implements OnInit {
 
   constructor(private authService: AuthenticationService,
-              private standardService: StandardService,
+              private globalService: GlobalService,
               private examService: ExamService,
               private analyticsService: AnalyticsService,
               private formBuilder: FormBuilder) { }
@@ -48,7 +48,7 @@ export class StudentPerformanceComponent implements OnInit {
   }
 
   getStandardList() {
-    this.standardService.getStandardListBySchoolId().subscribe((res) => {
+    this.globalService.getStandardListForSchool().subscribe((res) => {
       let responseBody: any;
       responseBody = res;
       this.schoolClassList = [];
