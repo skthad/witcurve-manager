@@ -18,13 +18,14 @@ export class ImportStaffComponent implements OnInit {
 
   fileChange(event) {
     const fileList: FileList = event.target.files;
+    const schoolInfoId = localStorage.getItem('schoolInfoId');
     this.error = '';
     this.showError = false;
     if (fileList.length > 0) {
       const file: File = fileList[0];
       const formData: FormData = new FormData();
       formData.append('file', file, file.name);
-      this.staffService.staffBulkImport(formData, '1000').subscribe(
+      this.staffService.staffBulkImport(formData, schoolInfoId).subscribe(
         data => {
           if (data['failedCount']) {
             const dlnk = document.getElementById('dwnldLnk');
