@@ -9,7 +9,7 @@ import {STUDENT_INFO} from './student-info.route';
 import {StudentService} from '../_service/student.service';
 import { StudentProfileComponent } from './student-profile/student-profile.component';
 import { LeaveManagementComponent } from './leave-management/leave-management.component';
-import { ImportStudentsComponent } from './import-students/import-students.component';
+import {ImportStudentsComponent, KeysPipe} from './import-students/import-students.component';
 
 @NgModule({
   declarations: [
@@ -19,6 +19,7 @@ import { ImportStudentsComponent } from './import-students/import-students.compo
     StudentAttendanceComponent,
     StudentProfileComponent,
     LeaveManagementComponent,
+    KeysPipe,
     ImportStudentsComponent,
   ],
   entryComponents: [AssignStandardToStudentDialogComponent],
