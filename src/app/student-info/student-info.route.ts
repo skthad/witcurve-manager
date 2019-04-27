@@ -3,9 +3,9 @@ import {StudentDirectoryComponent} from './student-directory/student-directory.c
 import {StudentAttendanceComponent} from './student-attendance/student-attendance.component';
 import {AddStudentComponent} from './add-student/add-student.component';
 import {StudentProfileComponent} from './student-profile/student-profile.component';
-import {RoleAuthGuard} from '../_guards/role-auth.guard';
 import {LeaveManagementComponent} from './leave-management/leave-management.component';
 import { StudentInfoGuard } from '../_guards/student-info.guard';
+import {ImportStudentsComponent} from './import-students/import-students.component';
 
 const CHILD_ROUTES: Routes = [
   {
@@ -53,6 +53,14 @@ const CHILD_ROUTES: Routes = [
       autorities: [],
       pageTitle: 'Edit Student',
       breadcrumb: 'Edit Student'
+    }
+  }, {
+    path: 'import',
+    component: ImportStudentsComponent,
+    data: {
+      autorities: [],
+      pageTitle: 'Import',
+      breadcrumb: 'Import'
     }
   }, {
     path: 'leave_management',

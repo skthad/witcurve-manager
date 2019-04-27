@@ -145,4 +145,8 @@ export class StudentService {
     const schoolInfoId = localStorage.getItem('schoolInfoId');
     return this.http.get(`${environment.apiUrl}/api/student-standard/school-info/${schoolInfoId}?standardId=${standardId}`);
   }
+
+  studentBulkImport(formData: FormData, schoolInfoId) {
+    return this.http.post(`${environment.apiUrl}/api/bulk-import/schoolInfo/${schoolInfoId}?type=student`, formData);
+  }
 }

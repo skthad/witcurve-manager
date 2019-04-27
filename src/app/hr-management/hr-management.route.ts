@@ -78,7 +78,7 @@ const CHILD_ROUTES: Routes = [
           pageTitle: 'Import',
           breadcrumb: 'Import'
         }
-    },{
+    }, {
         path: 'edit_staff/:id',
         component: AddStaffComponent,
         data: {
