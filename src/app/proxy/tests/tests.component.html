@@ -1,3 +1,53 @@
 <div>
-  Tests Works
+  <div class="class-section-dropdown-divs">
+    <div class="class-dropdown-div">
+      <class-dropdown (classChanged)="changeClass($event)"></class-dropdown>
+    </div>
+    <div class="section-dropdown-div">
+      <sections-dropdown *ngIf="grade" [selectedSection]="standardId"
+                         [selectedGrade]="grade" (sectionChanged)="sectionChanged($event)"></sections-dropdown>
+      <div *ngIf="courseList.length > 0 && standardId" class="courses-div">
+        <mat-form-field >
+          <mat-select placeholder="Select Course"
+                      [(ngModel)]="selectedCourse"
+                      (selectionChange)="courseChanged()">
+            <mat-option *ngFor="let course of courseList"
+                        [value]="course">{{course.masterSubject + '(' + course.courseCode + ')'}}</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+    </div>
+    <p *ngIf="!grade">
+      * Select class to proceed further
+    </p>
+    <p *ngIf="!standardId && grade">
+      * Select section to proceed further
+    </p>
+    <p *ngIf="courseList.length > 0 && !selectedCourse && grade && standardId">
+      * Select course to proceed further
+    </p>
+    <p *ngIf="courseList.length === 0 && standardId">
+      No Courses available for this standard, please select another standard
+    </p>
+  </div>
+  <mat-card class="test-card" *ngFor="let test of testsData">
+    <mat-card-content>
+      <div class="test-time-details">
+        <span class="dot upcoming-test-background"></span> {{test.name}}
+      </div>
+      <div class="test-description">
+        {{test.description}}
+      </div>
+      <div class="test-syllabus">
+        <span *ngFor="let syllabus of test.syllabus">{{syllabus.heading}} {{syllabus.desc}}, </span>
+      </div>
+      <div class="test-open-btn-div">
+        <button mat-stroked-button>Open</button>
+      </div>
+      <div class="clearfix"></div>
+    </mat-card-content>
+  </mat-card>
+</div>
+<div>
+  <router-outlet></router-outlet>
 </div>

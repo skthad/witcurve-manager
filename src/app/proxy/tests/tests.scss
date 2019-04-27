@@ -1,0 +1,51 @@
+$upcoming-test: #f75f07 !default;
+$input-draft: #ebf948 !default;
+$input-marks: #00a3ef !default;
+$test-done: #1cbf03 !default;
+
+.courses-div {
+  max-width: 150px;
+  display: inline-block;
+  margin-left: 30px;
+}
+.full-width {
+  width: 300px;
+}
+.test-card {
+  max-width: 1000px;
+  .test-time-details {
+    margin-bottom: 15px;
+  }
+  .test-description {
+    margin-bottom: 10px;
+  }
+  .test-syllabus {
+    margin-bottom: 10px;
+  }
+  .test-open-btn-div {
+    text-align: center;
+  }
+
+  .dot {
+    height: 10px;
+    width: 10px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .upcoming-test-background {
+    background-color: $upcoming-test;
+  }
+
+  .input-draft-background {
+    background-color: $input-draft;
+  }
+
+  .input-marks-background {
+    background-color: $input-marks;
+  }
+
+  .test-done-background {
+    background-color: $test-done;
+  }
+}

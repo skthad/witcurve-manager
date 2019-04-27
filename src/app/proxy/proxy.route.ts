@@ -4,11 +4,12 @@ import { TestsComponent } from './tests/tests.component';
 import { AttendanceComponent } from './attendance/attendance.component';
 import { AssignmentComponent } from './assignment/assignment.component';
 import { NoticeComponent } from './notice/notice.component';
+import { TEST_ROUTE } from './tests/test.route';
 
 const CHILD_ROUTES: Routes = [
   {
     path: '',
-    redirectTo: 'tests',
+    redirectTo: 'notice',
     pathMatch: 'full'
   }, {
     path: 'notice',
@@ -18,13 +19,6 @@ const CHILD_ROUTES: Routes = [
       pageTitle: 'add_class_section.title',
       breadcrumb: 'Notice'
     },
-  }, {
-    path: 'tests',
-    component: TestsComponent,
-    data: {
-      authorities: [],
-      breadcrumb: 'Tests'
-    }
   }, {
     path: 'diary',
     component: DiaryComponent,
@@ -46,6 +40,8 @@ const CHILD_ROUTES: Routes = [
       authorities: [],
       breadcrumb: 'Assignment'
     },
+  }, {
+    ...TEST_ROUTE,
   }
 ];
 
