@@ -41,13 +41,13 @@ export class TestsComponent implements OnInit {
     status: 'upcoming',
     statusLabel: 'Upcoming',
     date: '21 Jan, 2019',
-    description: 'testing sad dasdhasd sadasjd dbsa dasd asdashdkj sakdkjas dgasjdasgdkas dkashdkashdkjhaskdhkas dhkashdkjas dhkjashdkj',
+    description: 'Test description',
     syllabus: [{
       heading: '1.1',
-      desc: 'sydgajs djsadasgdjas gd'
+      desc: 'Syllabus 1'
     }, {
       heading: '1.2',
-      desc: 'gfdgfdg djsadasgdjas gd'
+      desc: 'Syllabus 2'
     }]
   }
 
@@ -68,6 +68,7 @@ export class TestsComponent implements OnInit {
       const endDate = moment(this.userContext.currentSessionEndDate).format('YYYY-MM-DD');
       this.staffService.getAllTestsForStaffOnGivenDateRange(this.staffId, startDate, endDate).subscribe((data) => {
         console.log(data);
+        this.testsData = data;
       })
     }
   }
