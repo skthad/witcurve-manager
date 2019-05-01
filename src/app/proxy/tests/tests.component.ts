@@ -19,7 +19,8 @@ export class TestsComponent implements OnInit {
   grade;
   standardId;
   testsData = [{
-    name: 'happy',
+    status: 'upcoming',
+    statusLabel: 'Upcoming',
     description: 'testing sad dasdhasd sadasjd dbsa dasd asdashdkj sakdkjas dgasjdasgdkas dkashdkashdkjhaskdhkas dhkashdkjas dhkjashdkj',
     syllabus: [{
       heading: '1.1',
@@ -31,9 +32,24 @@ export class TestsComponent implements OnInit {
   }];
   courseList = [];
   selectedCourse;
+  testsType = 'ALL';
+  showAddEditTest = false;
   showMarks = false;
   staffId;
   studentsData = [];
+  selectedTest = {
+    status: 'upcoming',
+    statusLabel: 'Upcoming',
+    date: '21 Jan, 2019',
+    description: 'testing sad dasdhasd sadasjd dbsa dasd asdashdkj sakdkjas dgasjdasgdkas dkashdkashdkjhaskdhkas dhkashdkjas dhkjashdkj',
+    syllabus: [{
+      heading: '1.1',
+      desc: 'sydgajs djsadasgdjas gd'
+    }, {
+      heading: '1.2',
+      desc: 'gfdgfdg djsadasgdjas gd'
+    }]
+  }
 
   constructor(private authenticationService: AuthenticationService,
               private router: Router,
@@ -46,7 +62,6 @@ export class TestsComponent implements OnInit {
     if (!this.userContext) {
       this.router.navigate(['/']);
     } else {
-      console.log(this.userContext);
       this.schoolInfoId = localStorage.getItem('schoolInfoId');
       this.staffId = this.userContext.currentUser.id;
       const startDate = moment(new Date(this.userContext.currentSessionStartDate)).format('YYYY-MM-DD');
@@ -80,8 +95,23 @@ export class TestsComponent implements OnInit {
     this.selectedCourse;
   }
 
+  testsTypeChanged() {
+
+  }
+
+  showSelectedTest() {
+    this.showMarks = false;
+    this.showAddEditTest = true;
+  }
+
+  cancelSaveMarks() {
+    this.showAddEditTest = false;
+    this.showMarks = false;
+  }
+
   showStudents() {
     this.studentsData = [];
+    this.showAddEditTest = false;
     this.showMarks = true;
     this.requestDataFromMultipleSources().subscribe(responseList => {
       this.studentsData = responseList[0];

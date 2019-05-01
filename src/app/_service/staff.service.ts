@@ -227,7 +227,7 @@ export class StaffService {
   }
 
   getAllTestsForStaffOnGivenDateRange(staffId, startDate, endDate) {
-    return this.http.get<any>(`${environment.apiUrl}/api/events/staff/${staffId}?eventStart=${startDate}?eventEnd=${endDate}&type=TEST`);
+    return this.http.get<any>(`${environment.apiUrl}/api/events/staff/${staffId}?eventStart=${startDate}&eventEnd=${endDate}&type=TEST`);
   }
 
   getScdByTeacher(staffId) {
