@@ -1,0 +1,55 @@
+<div class="exam-container">
+
+  <div class="add-exam-btn">
+    <button mat-stroked-button (click)="goToExamCreation()"><i class="fa fa-plus" aria-hidden="true"></i> &nbsp;&nbsp;
+      ADD NEW EXAM</button>
+  </div>
+
+  <hr>
+  <form [formGroup]="firstFormGroup" class="first-form" #form1>
+    <div class="col-num-3">
+      <div class="class-select">
+        <mat-form-field>
+          <mat-select formControlName="selectedGrade" matInput placeholder="Select Grade"
+            (selectionChange)="onChange($event)" required>
+            <mat-option>None</mat-option>
+            <div class="multiple-options" *ngFor="let class of schoolClassList">
+              <mat-option [value]="class">{{class}}</mat-option>
+            </div>
+          </mat-select>
+        </mat-form-field>
+      </div>
+    </div>
+
+    <div class="ex-sub">
+      <button mat-stroked-button align="end" (click)="getExams()">Submit</button>
+    </div>
+  </form>
+  <ng-template matStepLabel>Exams List</ng-template>
+  <div class="exam-cards-main">
+    <div *ngIf="showcard">
+      <mat-card class="example-card exam-list" *ngFor="let exam of examsData">
+        <mat-card-header>
+          <mat-card-title>{{exam.name}}</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="exam-content">
+            <div>Exam Start Date : {{exam.startDate}}</div>
+            <div>Exam End Date : {{exam.endDate}}</div>
+            <div>Grade : {{exam.grade}}</div>
+            <div>Exam Status : {{exam.status}}</div>
+          </div>
+          <div class="exam-view">
+            <mat-card-actions align="end">
+              <button mat-stroked-button (click)="goToExam(exam.grade, exam.id)" *ngIf="exam.status === 'PUBLISHED'" >View / Add Scores</button>
+              <button mat-stroked-button (click)="editExam(exam.grade, exam.id)" *ngIf="exam.status === 'DRAFT'">Edit Exam</button>
+              <button mat-stroked-button (click)="deleteExam(exam.id)" *ngIf="exam.status === 'DRAFT'">Delete Exam</button>
+              <button mat-stroked-button (click)="changeStatus(exam.id, exam.status, exam.name)">Exam Status</button>
+            </mat-card-actions>
+          </div>
+          <div class="clearfix"></div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</div>

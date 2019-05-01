@@ -1,7 +1,5 @@
 import { AuthenticationService } from 'src/app/_service/auth.service';
-import { StandardService } from './../../_service/standard.service';
-import { StaffService } from './../../_service/staff.service';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Input } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, FormArray, FormControl } from '@angular/forms';
 import * as moment from 'moment';
 import { MatStepper } from '@angular/material/stepper';
@@ -9,6 +7,8 @@ import { MatTableDataSource } from '@angular/material/table';
 import { ToastrService } from 'ngx-toastr';
 import { Router, ActivatedRoute } from '@angular/router';
 import { ExamService } from 'src/app/_service/exam.service';
+import { StaffService } from 'src/app/_service/staff.service';
+import { StandardService } from 'src/app/_service/standard.service';
 
 export interface PeriodicElement {
   date: string;
@@ -19,14 +19,11 @@ const ELEMENT_DATA: PeriodicElement[] = [
 
 
 @Component({
-  selector: 'app-exams',
-  templateUrl: './exams.component.html',
-  styleUrls: ['./exams.component.scss']
+  selector: 'app-create-exams',
+  templateUrl: './create-exams.component.html',
+  styleUrls: ['./create-exams.component.scss']
 })
-
-
-
-export class ExamsComponent implements OnInit {
+export class CreateExamsComponent implements OnInit {
   isLinear = false;
   firstFormGroup: FormGroup;
   secondFormGroup: FormGroup;
@@ -36,7 +33,6 @@ export class ExamsComponent implements OnInit {
   forenoonAmPmChange: any;
   displayedColumns: string[] = ['date', 'name', 'weight', 'symbol'];
   thirdFormGroup: FormGroup;
-  selectedClass: any;
   selectedDate: any;
   baseClassList = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VII', 'IX', 'X', 'XI', 'XII', 'LKG', 'UKG'];
   schoolClassList: any[] = [];
@@ -61,55 +57,71 @@ export class ExamsComponent implements OnInit {
   displayTwo: boolean;
   examTable: any[] = [];
   displayThree: boolean;
-  secondSlot: boolean;
   timeHoursSlotOne: number;
+  timeHoursEndSlotOne: number;
   timeHoursSlotTwo: number;
   timeMiutesSlotOne: number;
+  timeHoursEndSlotTwo: number;
+  timeMiutesEndSlotOne: number;
   timeMiutesSlotTwo: number;
+  timeMiutesEndSlotTwo: number;
   durationMiutesSlotOne: any;
   durationMiutesSlotTwo: any;
   initialSlotsApiBody: any;
-  uc: any;
+  userContext: any;
   schoolInfoId: any;
+  timeAmPmSlotOne = 'AM';
+  timeAmPmEndSlotOne = 'AM';
+
   constructor(private _formBuilder: FormBuilder,
-    private staffService: StaffService, private toastr: ToastrService,
-    private examService: ExamService,
-    private standardService: StandardService, private router: Router, private route: ActivatedRoute, private authService: AuthenticationService) {
-      this.uc = authService.getUserContext();
-      this.schoolInfoId = localStorage.getItem('schoolInfoId');
+              private staffService: StaffService,
+              private toastr: ToastrService,
+              private examService: ExamService,
+              private standardService: StandardService,
+              private router: Router,
+              private route: ActivatedRoute,
+              private authenticationService: AuthenticationService) {
      }
 
   ngOnInit() {
-    this.editMode = (this.route.snapshot.queryParamMap.get('edit') == 'true');
-    if (this.editMode) {
-      this.selectedClass = this.route.snapshot.queryParamMap.get('grade');
-      this.examId = this.route.snapshot.queryParamMap.get('examId');
-      this.examService.getExamById(this.examId).subscribe(res => {
-        this.examName = res.name;
-        this.startDate = res.startDate;
-        this.endDate = res.endDate;
-        this.selectedGrade = res.grade;
-        this.createFirstFormGroup();
-        this.getExamCourseDetails();
-        this.getExamBuffferBoard();
+    this.userContext = this.authenticationService.getUserContext();
+    if (!this.userContext) {
+      this.router.navigate(['/']);
+    } else {
+      this.schoolInfoId = localStorage.getItem('schoolInfoId');
+      this.minDate = new Date(this.userContext.currentSessionStartDate);
+      this.maxDate = new Date(this.userContext.currentSessionEndDate);
+      this.editMode = (this.route.snapshot.queryParamMap.get('edit') == 'true');
+      if (this.editMode) {
+        this.selectedGrade = this.route.snapshot.queryParamMap.get('grade');
+        this.examId = this.route.snapshot.queryParamMap.get('examId');
+        this.examService.getExamById(this.examId).subscribe(res => {
+          this.examName = res.name;
+          this.startDate = res.startDate;
+          this.endDate = res.endDate;
+          this.selectedGrade = res.grade;
+          this.createFirstFormGroup();
+          this.getExamCourseDetails();
+          this.getExamBuffferBoard();
+          this.displayOne = true;
+        });
+      } else {
         this.displayOne = true;
-      });
-    } else {
-      this.displayOne = true;
-      this.displayThree = true;
-      this.createFirstFormGroup();
-    }
-    this.getStandardList();
-    if (this.editMode) {
-      this.examService.getExamSlotsByGradeAndExamId(this.selectedClass, this.examId).subscribe(
-        res => {
-          this.setInitialSlotsData(res);
-          this.displayTwo = true;
-        }
-      );
-    } else {
-      this.createSecondFormGroup([]);
-      this.displayTwo = true;
+        this.displayThree = true;
+        this.createFirstFormGroup();
+      }
+      this.getStandardList();
+      if (this.editMode) {
+        this.examService.getExamSlotsByGradeAndExamId(this.selectedGrade, this.examId).subscribe(
+          res => {
+            this.setInitialSlotsData(res);
+            this.displayTwo = true;
+          }
+        );
+      } else {
+        this.createSecondFormGroup([]);
+        this.displayTwo = true;
+      }
     }
   }
 
@@ -130,7 +142,6 @@ export class ExamsComponent implements OnInit {
         id: res[0].id
       });
       if (res.length > 1) {
-        this.secondSlot = true;
         this.slotTwoGsdId = +res[1].id;
         this.timeHoursSlotTwo = +res[1].start.slice(2);
         this.timeMiutesSlotTwo = +res[1].start.slice(-2);
@@ -175,19 +186,33 @@ export class ExamsComponent implements OnInit {
   createSecondFormGroup(res) {
     if (res.length > 1) {
       this.secondFormGroup = this._formBuilder.group({
-        timeHoursSlotOne: [this.timeHoursSlotOne ? this.timeHoursSlotOne : '', [Validators.required, Validators.max(23), Validators.min(0)]],
-        timeHoursSlotTwo: [this.timeHoursSlotTwo ? this.timeHoursSlotTwo : '', [Validators.required, Validators.max(23), Validators.min(0)]],
+        timeHoursSlotOne: [this.timeHoursSlotOne ? this.timeHoursSlotOne : '', [Validators.required, Validators.max(12), Validators.min(0)]],
+        timeHoursEndSlotOne: [this.timeHoursEndSlotOne ? this.timeHoursEndSlotOne : '', [Validators.required, Validators.max(12), Validators.min(0)]],
+        timeHoursSlotTwo: [this.timeHoursSlotTwo ? this.timeHoursSlotTwo : '', [Validators.required, Validators.max(12), Validators.min(0)]],
+        timeHoursEndSlotTwo: [this.timeHoursEndSlotTwo ? this.timeHoursEndSlotTwo : '', [Validators.required, Validators.max(12), Validators.min(0)]],
         timeMiutesSlotOne: [this.timeMiutesSlotOne ? this.timeMiutesSlotOne : '', [Validators.required, Validators.max(59), Validators.min(0)]],
+        timeMiutesEndSlotOne: [this.timeMiutesEndSlotOne ? this.timeMiutesEndSlotOne : '', [Validators.required, Validators.max(59), Validators.min(0)]],
         timeMiutesSlotTwo: [this.timeMiutesSlotTwo ? this.timeMiutesSlotTwo : '', [Validators.required, Validators.max(59), Validators.min(0)]],
+        timeMiutesEndSlotTwo: [this.timeMiutesEndSlotTwo ? this.timeMiutesEndSlotTwo : '', [Validators.required, Validators.max(59), Validators.min(0)]],
         durationMiutesSlotOne: [this.durationMiutesSlotOne ? this.durationMiutesSlotOne : '', Validators.required],
         durationMiutesSlotTwo: [this.durationMiutesSlotTwo ? this.durationMiutesSlotTwo : '', Validators.required]
       });
-      this.secondSlot = true;
     } else {
       this.secondFormGroup = this._formBuilder.group({
-        timeHoursSlotOne: [this.timeHoursSlotOne ? this.timeHoursSlotOne : '', [Validators.required, Validators.max(23), Validators.min(0)]],
+        timeHoursSlotOne: [this.timeHoursSlotOne ? this.timeHoursSlotOne : '', [Validators.required, Validators.max(12), Validators.min(0)]],
+        timeHoursEndSlotOne: [this.timeHoursEndSlotOne ? this.timeHoursEndSlotOne : '', [Validators.required, Validators.max(12), Validators.min(0)]],
+        timeAmPmSlotOne: ['AM', [Validators.required]],
+        timeAmPmEndSlotOne: ['AM', [Validators.required]],
+        timeAmPmSlotTwo: ['PM', [Validators.required]],
+        timeAmPmEndSlotTwo: ['PM', [Validators.required]],
         timeMiutesSlotOne: [this.timeMiutesSlotOne ? this.timeMiutesSlotOne : '', [Validators.required, Validators.max(59), Validators.min(0)]],
-        durationMiutesSlotOne: [this.durationMiutesSlotOne ? this.durationMiutesSlotOne : '', Validators.required]
+        timeMiutesEndSlotOne: [this.timeMiutesEndSlotOne ? this.timeMiutesEndSlotOne : '', [Validators.required, Validators.max(59), Validators.min(0)]],
+        durationMiutesSlotOne: [this.durationMiutesSlotOne ? this.durationMiutesSlotOne : '', Validators.required],
+        timeHoursSlotTwo: [this.timeHoursSlotTwo ? this.timeHoursSlotTwo : '', [Validators.required, Validators.max(12), Validators.min(0)]],
+        timeMiutesSlotTwo: [this.timeMiutesSlotTwo ? this.timeMiutesSlotTwo : '', [Validators.required, Validators.max(59), Validators.min(0)]],
+        timeHoursEndSlotTwo: [this.timeHoursEndSlotTwo ? this.timeHoursEndSlotTwo : '', [Validators.required, Validators.max(12), Validators.min(0)]],
+        timeMiutesEndSlotTwo: [this.timeMiutesEndSlotTwo ? this.timeMiutesEndSlotTwo : '', [Validators.required, Validators.max(59), Validators.min(0)]],
+
       });
     }
   }
@@ -196,18 +221,28 @@ export class ExamsComponent implements OnInit {
     return moment(date).format('YYYY-MM-DD');
   }
 
+  getMaxStartDate() {
+    const date: string | null = this.firstFormGroup.controls.endDate.value;
+    return date ? new Date(date) : this.maxDate;
+  }
+
+  getMinEndDate() {
+    const date: string | null = this.firstFormGroup.controls.startDate.value;
+    return date ? new Date(date) : this.minDate;
+  }
+
   firstStepSubmit(stepper: MatStepper) {
     if (this.firstFormGroup.valid) {
       this.startDate = this.getFormattedDate(this.firstFormGroup.controls.startDate.value);
       this.endDate = this.getFormattedDate(this.firstFormGroup.controls.endDate.value);
-      this.selectedGrade = this.firstFormGroup.controls.selectedGrade.value;
+      // this.selectedGrade = this.firstFormGroup.controls.selectedGrade.value;
       this.getExamBuffferBoard();
       this.getCourseList(this.selectedGrade);
       const apiBody = {
         startDate: this.startDate,
         endDate: this.endDate,
         name: this.firstFormGroup.controls.examName.value,
-        grade: this.selectedGrade,
+        // grade: this.selectedGrade,
         schoolInfoId: this.schoolInfoId
       };
       if (this.editMode || this.examId) {
@@ -251,28 +286,15 @@ export class ExamsComponent implements OnInit {
     );
   }
 
-  addSecondSlot() {
-    if (!this.secondSlot) {
-      this.secondFormGroup.addControl('timeHoursSlotTwo', new FormControl('', [Validators.required, Validators.max(23), Validators.min(0)]));
-      this.secondFormGroup.addControl('timeMiutesSlotTwo', new FormControl('', [Validators.required, Validators.max(59), Validators.min(0)]));
-      this.secondFormGroup.addControl('durationMiutesSlotTwo', new FormControl('', Validators.required));
-      this.secondSlot = true;
-    }
-  }
-
-  removeSecondSlot() {
-    if (this.secondSlot) {
-      this.secondSlot = false;
-      this.secondFormGroup.removeControl('timeHoursSlotTwo');
-      this.secondFormGroup.removeControl('timeMiutesSlotTwo');
-      this.secondFormGroup.removeControl('durationMiutesSlotTwo');
-    }
-    if (this.initialSlotsApiBody.length > 1) {
-      this.examService.deleteExamSlotById(this.initialSlotsApiBody[1].id).subscribe(
-        res => {
-          console.log('deleted');
-        }
-      );
+  getDuration(slotType) {
+    if (slotType === 'first') {
+      if (this.secondFormGroup.controls.timeHoursSlotOne.value &&
+        this.secondFormGroup.controls.timeMiutesSlotOne.value &&
+        this.secondFormGroup.controls.timeHoursEndSlotOne.value &&
+        this.secondFormGroup.controls.timeMiutesEndSlotOne.value) {
+        return ((this.secondFormGroup.controls.timeHoursEndSlotOne.value * 60 + this.secondFormGroup.controls.timeHoursEndSlotOne.value) -
+          (this.secondFormGroup.controls.timeHoursSlotOne.value * 60 + this.secondFormGroup.controls.timeMiutesSlotOne.value));
+      }
     }
   }
 
@@ -292,23 +314,20 @@ export class ExamsComponent implements OnInit {
         examId: this.examId,
         id: this.initialSlotsApiBody && this.initialSlotsApiBody[0] ? this.initialSlotsApiBody[0].id : 0
       });
-      let slotTwoStart = null;
       let durationSlotTwo = null;
-      if (this.secondSlot) {
-        slotTwoStart =
-          ('0' + this.secondFormGroup.controls.timeHoursSlotTwo.value).slice(-2)
-          + ('0' + this.secondFormGroup.controls.timeMiutesSlotTwo.value).slice(-2);
-        durationSlotTwo = this.secondFormGroup.controls.durationMiutesSlotTwo.value;
-        apiBody.push({
-          start: slotTwoStart,
-          duration: durationSlotTwo,
-          recess: false,
-          grade: this.selectedGrade,
-          status: 'ACTIVE',
-          examId: this.examId,
-          id: this.initialSlotsApiBody && this.initialSlotsApiBody[1] ? this.initialSlotsApiBody[1].id : 0
-        });
-      }
+      let slotTwoStart =
+        ('0' + this.secondFormGroup.controls.timeHoursSlotTwo.value).slice(-2)
+        + ('0' + this.secondFormGroup.controls.timeMiutesSlotTwo.value).slice(-2);
+      durationSlotTwo = this.secondFormGroup.controls.durationMiutesSlotTwo.value;
+      apiBody.push({
+        start: slotTwoStart,
+        duration: durationSlotTwo,
+        recess: false,
+        grade: this.selectedGrade,
+        status: 'ACTIVE',
+        examId: this.examId,
+        id: this.initialSlotsApiBody && this.initialSlotsApiBody[1] ? this.initialSlotsApiBody[1].id : 0
+      });
       if (this.initialSlotsApiBody && this.initialSlotsApiBody.length > 0) {
         if (!this.areEqual(this.initialSlotsApiBody[0], apiBody[0]) || !this.areEqual(this.initialSlotsApiBody[1], apiBody[1])) {
           this.examService.updateExamSlots(apiBody).subscribe(res => {

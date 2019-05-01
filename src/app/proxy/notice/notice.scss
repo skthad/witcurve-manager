@@ -12,6 +12,8 @@ $lines-to-show: 3;
   flex-direction: row;
   //margin-right: 3rem;
   margin-top: 2rem;
+  max-width: 920px;
+  margin: auto;
 
   .filter-div {
     border: 0.1rem solid #171923;
@@ -88,6 +90,8 @@ $lines-to-show: 3;
   vertical-align: top;
   //width:calc(100% - 335px);
   min-width: 585px;
+  max-width: 850px;
+  margin: auto;
   margin-top: 2rem;
   border-radius: 0.5rem;
 

@@ -7,11 +7,18 @@ import * as moment from 'moment';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { StandardService } from './../../_service/standard.service';
 import { StatusDialogComponent } from './status-dialog/status-dialog.component';
+import { MessageService } from '../../_service/message.service';
+import { AuthoritiesService } from '../../_service/authorities.service';
 
 @Component({
   selector: 'app-exam',
   templateUrl: './exam.component.html',
-  styleUrls: ['./exam.component.scss']
+  styles: [`
+    .exam-container {
+      max-width: 800px;
+      margin: auto;
+    }
+  `]
 })
 export class ExamComponent implements OnInit {
   firstFormGroup: FormGroup;
@@ -20,7 +27,7 @@ export class ExamComponent implements OnInit {
   startDate: any;
   endDate: any;
   showcard: boolean;
-  uc: any;
+  userContext: any;
   schoolInfoId: any;
   examStatuses = ['DRAFT', 'PUBLISHED', 'CLOSED'];
 
@@ -29,17 +36,21 @@ export class ExamComponent implements OnInit {
               private examService: ExamService,
               private _formBuilder: FormBuilder,
               private standardService: StandardService,
-              private authService: AuthenticationService) {
-    this.uc = authService.getUserContext();
-    this.schoolInfoId = localStorage.getItem('schoolInfoId');
+              private authenticationService: AuthenticationService) {
   }
 
   examsData: Array<any> = [{}];
   ngOnInit() {
-    this.showcard = false;
-    this.getStandardList();
-    this.startDate = new Date(new Date().getFullYear(), 0, 1);
-    this.endDate = new Date(new Date().getFullYear() + 1, 0, 1);
+    this.userContext = this.authenticationService.getUserContext();
+    if (!this.userContext) {
+      this.router.navigate(['/']);
+    } else {
+      this.schoolInfoId = localStorage.getItem('schoolInfoId');
+      this.getStandardList();
+      this.showcard = false;
+      this.startDate = new Date(this.userContext.currentSessionStartDate);
+      this.endDate = new Date(this.userContext.currentSessionEndDate);
+    }
     this.firstFormGroup = this._formBuilder.group({
       examName: ['', Validators.required],
       // startDate: [this.startDate, Validators.required],
@@ -47,6 +58,7 @@ export class ExamComponent implements OnInit {
       selectedGrade: ['', Validators.required]
     });
   }
+
   goToExamCreation() {
     this.router.navigate(['/academics/exams'], {queryParams : {edit: false}});
   }

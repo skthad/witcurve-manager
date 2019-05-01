@@ -25,6 +25,7 @@
 
 <div class="cs-container" *ngIf="selectStudents">
   <ng-container *ngIf="csFormatted">
+    To:
     <div class="inline-block" *ngFor="let std of csFormatted">
       <ng-container *ngFor="let s of std.sections">
         <div class="unit-c-s" *ngIf="s.isSelected">

@@ -3,7 +3,6 @@ import { RouterModule } from '@angular/router';
 import {WitcurveManagerSharedModule} from '../shared';
 import {ACADEMICS_ROUTE} from './academics.route';
 import {AcademicsComponent} from './academics.component';
-import { ExamsComponent } from './exams/exams.component';
 import {MatStepperModule} from '@angular/material/stepper';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import {MatInputModule} from '@angular/material/input';
@@ -24,6 +23,8 @@ import { StatusDialogComponent } from './exam/status-dialog/status-dialog.compon
 import { MatDialogModule } from '@angular/material';
 import { ResultsComponent } from './results/results.component';
 import {MatExpansionModule} from '@angular/material/expansion';
+import { CreateExamsComponent } from './exam/create-exam/create-exams.component';
+import { ListExamComponent } from './exam/list-exam/list-exam.component';
 
 
 @NgModule({
@@ -48,13 +49,14 @@ import {MatExpansionModule} from '@angular/material/expansion';
     ],
     providers: [SyllabusService],
     declarations: [
-        MarksEntryComponent,
+      MarksEntryComponent,
       AcademicsComponent,
-      ExamsComponent,
+      CreateExamsComponent,
       ExamComponent,
       SyllabusComponent,
       StatusDialogComponent,
-      ResultsComponent
+      ResultsComponent,
+      ListExamComponent
     ],
     entryComponents: [StatusDialogComponent],
     exports: [FormsModule, ReactiveFormsModule],
