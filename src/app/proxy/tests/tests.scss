@@ -49,3 +49,28 @@ $test-done: #1cbf03 !default;
     background-color: $test-done;
   }
 }
+.students-marks-div {
+  width: 400px;
+  margin: auto;
+  .students-marks-div-header {
+    background-color: #efefef;
+    border: 1px solid lightgrey;
+    padding: 7px;
+  }
+  .students-mark-div {
+    background-color: #ffffff;
+    padding: 7px;
+  }
+  .roll-number {
+    width: 50px;
+  }
+  .name-of-student {
+    width: 250px;
+  }
+  .student-marks {
+    width: 80px;
+    input {
+      width: 75px;
+    }
+  }
+}

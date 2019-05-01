@@ -1,4 +1,4 @@
-<div>
+<div *ngIf="!showMarks">
   <div class="class-section-dropdown-divs">
     <div class="class-dropdown-div">
       <class-dropdown (classChanged)="changeClass($event)"></class-dropdown>
@@ -31,7 +31,7 @@
     </p>
   </div>
   <mat-card class="test-card" *ngFor="let test of testsData">
-    <mat-card-content>
+    <mat-card-content (click)="showStudents()">
       <div class="test-time-details">
         <span class="dot upcoming-test-background"></span> {{test.name}}
       </div>
@@ -48,6 +48,30 @@
     </mat-card-content>
   </mat-card>
 </div>
-<div>
-  <router-outlet></router-outlet>
+<div *ngIf="showMarks">
+  <div class="students-marks-div">
+    <div class="students-marks-div-header">
+      <div class="roll-number inline-block">
+        Roll
+      </div>
+      <div class="name-of-student inline-block">
+        Name of Student
+      </div>
+      <div class="student-marks inline-block">
+        Marks
+      </div>
+    </div>
+    <div class="students-mark-div" *ngFor="let student of studentsData">
+      <div class="roll-number inline-block">
+        {{student.rollNo}}
+      </div>
+      <div class="name-of-student inline-block">
+        {{student.firstName}} {{student.middleName ? student.middleName : '' }}
+        {{student.lastName}}
+      </div>
+      <div class="student-marks inline-block">
+        <input type="text" [(ngModel)]="student.marks" />
+      </div>
+    </div>
+  </div>
 </div>

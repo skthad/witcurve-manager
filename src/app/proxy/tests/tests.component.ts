@@ -5,6 +5,8 @@ import { ToastrService } from 'ngx-toastr';
 import { AuthenticationService } from '../../_service/auth.service';
 import { Router } from '@angular/router';
 import { SyllabusService } from '../../_service/syllabus.service';
+import { StudentService } from '../../_service/student.service';
+import * as moment from 'moment';
 
 @Component({
   selector: 'app-tests',
@@ -29,9 +31,14 @@ export class TestsComponent implements OnInit {
   }];
   courseList = [];
   selectedCourse;
+  showMarks = false;
+  staffId;
+  studentsData = [];
 
   constructor(private authenticationService: AuthenticationService,
               private router: Router,
+              private studentService: StudentService,
+              private staffService: StaffService,
               private syllabusService: SyllabusService) {}
 
   ngOnInit(): void {
@@ -39,7 +46,14 @@ export class TestsComponent implements OnInit {
     if (!this.userContext) {
       this.router.navigate(['/']);
     } else {
+      console.log(this.userContext);
       this.schoolInfoId = localStorage.getItem('schoolInfoId');
+      this.staffId = this.userContext.currentUser.id;
+      const startDate = moment(new Date(this.userContext.currentSessionStartDate)).format('YYYY-MM-DD');
+      const endDate = moment(this.userContext.currentSessionEndDate).format('YYYY-MM-DD');
+      this.staffService.getAllTestsForStaffOnGivenDateRange(this.staffId, startDate, endDate).subscribe((data) => {
+        console.log(data);
+      })
     }
   }
 
@@ -64,5 +78,18 @@ export class TestsComponent implements OnInit {
 
   courseChanged() {
     this.selectedCourse;
+  }
+
+  showStudents() {
+    this.studentsData = [];
+    this.showMarks = true;
+    this.requestDataFromMultipleSources().subscribe(responseList => {
+      this.studentsData = responseList[0];
+    });
+  }
+
+  requestDataFromMultipleSources(): Observable<any[]> {
+    const response1 = this.studentService.getStudentByStandardId(this.standardId);
+    return forkJoin([response1]);
   }
 }

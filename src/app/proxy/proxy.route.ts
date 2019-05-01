@@ -4,7 +4,6 @@ import { TestsComponent } from './tests/tests.component';
 import { AttendanceComponent } from './attendance/attendance.component';
 import { AssignmentComponent } from './assignment/assignment.component';
 import { NoticeComponent } from './notice/notice.component';
-import { TEST_ROUTE } from './tests/test.route';
 
 const CHILD_ROUTES: Routes = [
   {
@@ -41,7 +40,12 @@ const CHILD_ROUTES: Routes = [
       breadcrumb: 'Assignment'
     },
   }, {
-    ...TEST_ROUTE,
+    path: 'tests',
+    data: {
+      authorities: [],
+      breadcrumb: 'Tests'
+    },
+    component: TestsComponent,
   }
 ];
 
