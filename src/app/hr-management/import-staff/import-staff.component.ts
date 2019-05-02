@@ -2,6 +2,7 @@ import {Component, Inject, OnInit, Pipe, PipeTransform} from '@angular/core';
 import {StaffService} from '../../_service/staff.service';
 import {ToastrService} from 'ngx-toastr';
 import {MAT_DIALOG_DATA, MatDialog, MatDialogRef} from '@angular/material';
+import {DomSanitizer} from '@angular/platform-browser';
 
 @Component({
   selector: 'app-import-staff',
@@ -11,6 +12,7 @@ import {MAT_DIALOG_DATA, MatDialog, MatDialogRef} from '@angular/material';
 export class ImportStaffComponent implements OnInit {
   showError = false;
   error = '';
+  staffImpFile = null;
   constructor(private staffService: StaffService,
               private toastr: ToastrService, public dialog: MatDialog) { }
 
@@ -28,6 +30,13 @@ export class ImportStaffComponent implements OnInit {
     });
   }
 
+  openMessageDialog(data) {
+    const dialogRef = this.dialog.open(CSVUploadMessageDialog, {
+      width: '800',
+      data: data
+    });
+  }
+
   fileChange(event) {
     const fileList: FileList = event.target.files;
     const schoolInfoId = localStorage.getItem('schoolInfoId');
@@ -40,15 +49,14 @@ export class ImportStaffComponent implements OnInit {
       this.staffService.staffBulkImport(formData, schoolInfoId).subscribe(
         data => {
           if (data['failedCount']) {
+            this.openMessageDialog(data);
             const dlnk = document.getElementById('dwnldLnk');
             dlnk['href'] = 'data:application/octet-stream;base64,' + data['errorFileStream'];
             dlnk.click();
-            this.error = data['rowErrorMessages'];
-            console.log(this.error);
-            this.showError = true;
           } else {
             this.toastr.success('Staff Import Success', 'Success', { closeButton: true });
           }
+          this.staffImpFile = null;
         },
         error => {
           this.toastr.error(error, 'Error', { closeButton: true });
@@ -64,14 +72,36 @@ export class ImportStaffComponent implements OnInit {
   template: `
     <h3 mat-dialog-title>Staff Import Status</h3>
     <div mat-dialog-content>
-      
+      <div>
+        <b>Success Count:</b> {{messageData['successCount']}}&nbsp;&nbsp;
+        <b>Failed Count:</b> {{messageData['failedCount']}}
+      </div><br>
+      <div class="error-div" *ngIf="showError">
+        <h3>
+          <i class="fa fa-warning"></i>&nbsp;Issues With Row Numbers:
+        </h3>
+        <div class="margin-top-5" *ngFor="let key of error | keys">
+          {{'Row ' + key.key + ': ' + key.value}}
+        </div>
+        <a download="response.csv" *ngIf="messageData['errorFileStream']" [href]="'data:application/octet-stream;base64,' + messageData['errorFileStream'] | safeHtml" class="btn">Download</a>
+      </div>
     </div>
   `
 })
 export class CSVUploadMessageDialog {
+  showError = false;
+  messageData;
+  error;
   constructor(
     public dialogRef: MatDialogRef<CSVColumnDialog>,
-    @Inject(MAT_DIALOG_DATA) public data) {}
+    @Inject(MAT_DIALOG_DATA) public data) {
+    console.log(data);
+    this.messageData = data;
+    this.error = data['rowErrorMessages'];
+    if (data.failedCount) {
+      this.showError = true;
+    }
+  }
 
   onNoClick(): void {
     this.dialogRef.close();
@@ -136,5 +166,14 @@ export class KeysPipe implements PipeTransform {
       keys.push({key: key, value: value[key]});
     }
     return keys;
+  }
+}
+
+@Pipe({name: 'safeHtml'})
+export class SafeHtml {
+  constructor(private sanitizer:DomSanitizer){}
+
+  transform(html) {
+    return this.sanitizer.bypassSecurityTrustResourceUrl(html);
   }
 }

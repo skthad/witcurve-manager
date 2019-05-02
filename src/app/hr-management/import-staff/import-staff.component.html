@@ -32,17 +32,8 @@
     </span>
   </div>
 
-  <div class="error-div" *ngIf="showError">
-    <h3>
-      <i class="fa fa-warning"></i>&nbsp;Issues With Row Numbers:
-    </h3>
-    <div class="margin-top-5" *ngFor="let key of error | keys">
-      {{'Row ' + key.key + ': ' + key.value}}
-    </div>
-  </div>
-
   <div class="import margin-top-20">
-    <input class="btn btn-dark btn-lg" type="file" (change)="fileChange($event)" placeholder="Upload file">
+    <input [(ngModel)]="staffImpFile" accept=".csv" class="btn btn-dark btn-lg" type="file" (change)="fileChange($event)" placeholder="Upload file">
   </div>
 
   <a id="dwnldLnk" download="response.csv" style="display:none;"></a>
