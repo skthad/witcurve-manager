@@ -9,6 +9,7 @@ import { AttendanceComponent } from './attendance/attendance.component';
 import { AssignmentComponent } from './assignment/assignment.component';
 import { NoticeComponent } from './notice/notice.component';
 import { PostNoticeComponent } from './notice/post-notice/post-notice.component';
+import { CreateTestComponent } from './tests/create-test/create-test.component';
 
 @NgModule({
   imports: [
@@ -23,6 +24,7 @@ import { PostNoticeComponent } from './notice/post-notice/post-notice.component'
     PostNoticeComponent,
     AttendanceComponent,
     AssignmentComponent,
+    CreateTestComponent,
   ],
   providers: [],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]

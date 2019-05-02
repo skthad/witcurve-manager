@@ -1,0 +1,128 @@
+$upcoming-test: #f75f07 !default;
+$input-draft: #ebf948 !default;
+$input-marks: #00a3ef !default;
+$test-done: #1cbf03 !default;
+
+.courses-div {
+  max-width: 150px;
+  display: inline-block;
+  margin-left: 30px;
+}
+.full-width {
+  width: 300px;
+}
+.dot {
+  height: 10px;
+  width: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.upcoming-test-background {
+  background-color: $upcoming-test;
+}
+
+.input-draft-test-background {
+  background-color: $input-draft;
+}
+
+.input-marks-test-background {
+  background-color: $input-marks;
+}
+
+.done-test-background {
+  background-color: $test-done;
+}
+
+.all-tests-header {
+  max-width: 800px;
+  margin: auto;
+  .add-test-btn {
+    width: 100px;
+    color: #ffffff;
+  }
+}
+
+.test-card {
+  max-width: 800px;
+  margin: auto;
+  padding: 10px 25px;
+
+  .test-time-details {
+    margin-bottom: 15px;
+  }
+  .test-description {
+    margin-bottom: 10px;
+  }
+  .test-syllabus {
+    margin-bottom: 10px;
+  }
+  .test-open-btn-div {
+    text-align: center;
+    button {
+      width: 90px;
+      border: 2px solid;
+      font-weight: bold;
+    }
+  }
+}
+
+.add-edit-test-div {
+  width: 750px;
+  margin: auto;
+  .input-marks-btn {
+    cursor: pointer;
+  }
+  .input-marks-test-div, .status-test-div, .date-test-div,
+  .description-test-div, .topics-test-div {
+    padding: 10px 25px;
+    background-color: #ffffff;
+    margin-bottom: 10px;
+  }
+  .delete-test-div, .save-test-div {
+    text-align: center;
+    padding: 10px 25px;
+    margin-bottom: 10px;
+    .delete-btn-background {
+      background-color: #f75f07;
+    }
+    button {
+      color: #ffffff;
+    }
+  }
+  .dot {
+    margin-right: 5px;
+  }
+}
+
+.students-marks-div {
+  width: 500px;
+  margin: auto;
+  .students-marks-div-header {
+    background-color: #efefef;
+    border: 1px solid lightgrey;
+    padding: 7px;
+  }
+  .students-mark-div {
+    background-color: #ffffff;
+    padding: 7px;
+  }
+  .roll-number {
+    width: 80px;
+  }
+  .name-of-student {
+    width: 300px;
+  }
+  .student-marks {
+    width: 80px;
+    input {
+      width: 75px;
+    }
+  }
+  .marks-btns-div {
+    margin-top: 20px;
+    padding: 5px 25px;
+    display: flex;
+    justify-content: space-between;
+  }
+}
