@@ -1,6 +1,7 @@
-import {Component, OnInit, Pipe, PipeTransform} from '@angular/core';
+import {Component, Inject, OnInit, Pipe, PipeTransform} from '@angular/core';
 import {StaffService} from '../../_service/staff.service';
 import {ToastrService} from 'ngx-toastr';
+import {MAT_DIALOG_DATA, MatDialog, MatDialogRef} from '@angular/material';
 
 @Component({
   selector: 'app-import-staff',
@@ -11,9 +12,20 @@ export class ImportStaffComponent implements OnInit {
   showError = false;
   error = '';
   constructor(private staffService: StaffService,
-              private toastr: ToastrService, ) { }
+              private toastr: ToastrService, public dialog: MatDialog) { }
 
   ngOnInit() {
+  }
+
+  goToContact() {
+    window.open('https://www.witcurve.com/', '_blank');
+  }
+
+  openDialog(): void {
+    const dialogRef = this.dialog.open(CSVColumnDialog, {
+      width: '800',
+      data: {}
+    });
   }
 
   fileChange(event) {
@@ -43,6 +55,75 @@ export class ImportStaffComponent implements OnInit {
         }
       );
     }
+  }
+
+}
+
+@Component({
+  selector: 'csv-upload-message-dialog',
+  template: `
+    <h3 mat-dialog-title>Staff Import Status</h3>
+    <div mat-dialog-content>
+      
+    </div>
+  `
+})
+export class CSVUploadMessageDialog {
+  constructor(
+    public dialogRef: MatDialogRef<CSVColumnDialog>,
+    @Inject(MAT_DIALOG_DATA) public data) {}
+
+  onNoClick(): void {
+    this.dialogRef.close();
+  }
+}
+
+@Component({
+  selector: 'dialog-csv-col-dialog',
+  template: `
+    <h3 mat-dialog-title>Staff Import Column Details</h3>
+    <div mat-dialog-content>
+      <table class="table table-striped table-hover">
+        <thead>
+        <tr><td><b>Field Name</b></td><td><b>Required</b></td><td><b>Description</b></td></tr>
+        </thead>
+        
+        <tbody>
+        <tr><td><b>* Employee Id</b></td> <td>YES</td> <td>Alphanumeric Text</td></tr>
+        <tr><td><b>* Joining Date</b></td> <td>YES</td> <td>This field takes date value in the format “dd/MM/yyyy (Ex: 24th 24th May 1992 can be written as 24/05/1992)”</td></tr>
+        <tr><td><b>* First Name</b></td> <td>YES</td> <td>Alphanumeric Text</td></tr>
+        <tr><td><b>Middle Name</b></td> <td>NO</td> <td>Alphanumeric Text</td></tr>
+        <tr><td><b>* Last Name</b></td> <td>YES</td> <td>Alphanumeric Text</td></tr>
+        <tr><td><b>* Gender</b></td> <td>YES</td> <td>This field takes three values - Male, Female, Other</td></tr>
+        <tr><td><b>* Primary Mobile Number</b></td> <td>YES</td> <td>This field takes numbers of 10 digit number (Ex: 9876543210).</td></tr>
+        <tr><td><b>Secondary Mobile Number</b></td> <td>NO</td> <td>This field takes numbers of 10 digit number (Ex: 9876543210).</td></tr>
+        <tr><td><b>* Date of Birth</b></td> <td>YES</td> <td>This field takes date value in the format “dd/MM/yyyy (Ex: 24th 24th May 1992 can be written as 24/05/1992)”</td></tr>
+        <tr><td><b>Blood Group</b></td> <td>NO</td> <td>This field takes these values as input - A+, A-, B+, B-, AB+, AB-, O+, O-</td></tr>
+        <tr><td><b>* Type</b></td> <td>YES</td> <td>This field takes two values - Teaching, Non Teaching.</td></tr>
+        <tr><td><b>* Address 1</b></td> <td>YES</td> <td>Alphanumeric Text</td></tr>
+        <tr><td><b>Address 2</b></td> <td>NO</td> <td>Alphanumeric Text</td></tr>
+        <tr><td><b>* City</b></td> <td>YES</td> <td>Alphanumeric Text</td></tr>
+        <tr><td><b>* District</b></td> <td>YES</td> <td>Alphanumeric Text</td></tr>
+        <tr><td><b>* State</b></td> <td>YES</td> <td>Alphanumeric Text</td></tr>
+        <tr><td><b>* Country</b></td> <td>YES</td> <td>Alphanumeric Text</td></tr>
+        <tr><td><b>* Pin Code</b></td> <td>YES</td> <td>This fields takes 5 digit number as input.</td></tr>
+        <tr><td><b>Aadhaar Number</b></td> <td>NO</td> <td>This field takes 12 digit number as its input.</td></tr>
+        <tr><td><b>Pan</b></td> <td>NO</td> <td>A valid pan number will be recognised</td></tr>
+        <tr><td><b>Bank Account Number</b></td> <td>NO</td> <td>Alphanumeric Text</td></tr>
+        <tr><td><b>Bank IFSC Code</b></td> <td>NO</td> <td>Alphanumeric Text</td></tr>
+        </tbody>
+      </table>
+    </div>
+  `,
+})
+export class CSVColumnDialog {
+
+  constructor(
+    public dialogRef: MatDialogRef<CSVColumnDialog>,
+    @Inject(MAT_DIALOG_DATA) public data) {}
+
+  onNoClick(): void {
+    this.dialogRef.close();
   }
 
 }

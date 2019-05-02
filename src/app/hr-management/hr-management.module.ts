@@ -11,7 +11,8 @@ import {MaterialModule} from '../material.module';
 import {StaffService} from '../_service/staff.service';
 import {ProfileComponent} from './profile/profile.component';
 import { AddStaffComponent } from './add-staff/add-staff.component';
-import {ImportStaffComponent, KeysPipe} from './import-staff/import-staff.component';
+import {CSVColumnDialog, ImportStaffComponent, KeysPipe} from './import-staff/import-staff.component';
+import {SelectClassSectionComponent, SelectCSDialog} from '../shared/select-class-section/select-class-section.component';
 @NgModule({
   declarations: [
     StaffDirectoryComponent,
@@ -21,9 +22,11 @@ import {ImportStaffComponent, KeysPipe} from './import-staff/import-staff.compon
     StaffPayrollComponent,
     ProfileComponent,
     KeysPipe,
+    CSVColumnDialog,
     AddStaffComponent,
     ImportStaffComponent,
   ],
+  entryComponents: [CSVColumnDialog],
   providers: [StaffService],
   imports: [
     WitcurveManagerSharedModule,
