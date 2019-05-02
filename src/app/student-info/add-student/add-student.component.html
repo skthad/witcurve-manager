@@ -285,8 +285,8 @@
       <div>
         <mat-form-field appearance="outline" class="width-49">
           <mat-label>Aadhar Number</mat-label>
-          <input formControlName="adhaarNo" matInput placeholder="Aadhar Number" >
-          <mat-error *ngIf="studentFormGroup.get('adhaarNo').errors">{{getErrorMessage('adhaarNo')}}</mat-error>
+          <input type="number" formControlName="aadhaarNo" matInput placeholder="Aadhar Number" >
+          <mat-error *ngIf="studentFormGroup.get('aadhaarNo').errors">{{getErrorMessage('aadhaarNo')}}</mat-error>
         </mat-form-field>
       </div>
 

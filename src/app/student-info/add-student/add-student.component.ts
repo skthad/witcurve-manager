@@ -92,7 +92,7 @@ export class AddStudentComponent implements OnInit {
       'category': [this.studentInfo ? this.studentInfo.category : '', [Validators.required]],
       'subCategory': [this.studentInfo ? this.studentInfo.subCategory : ''],
       'birthPlace': [this.studentInfo ? this.studentInfo.birthPlace : ''],
-      'adhaarNo': [this.studentInfo ? this.studentInfo.adhaarNo : '', [Validators.pattern('^\\d{16}$')]],
+      'aadhaarNo': [this.studentInfo ? this.studentInfo.adhaarNo : '', [Validators.pattern('^\\d{12}$')]],
       'identificationMark1': [this.studentInfo ? this.studentInfo.identificationMark1 : ''],
       'identificationMark2': [this.studentInfo ? this.studentInfo.identificationMark2 : ''],
       'previousSchoolName': [this.studentInfo ? this.studentInfo.previousSchoolName : ''],
