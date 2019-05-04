@@ -215,7 +215,7 @@
           <div>
             <mat-form-field appearance="outline" class="width-49">
               <mat-label>Aadhar Number</mat-label>
-              <input formControlName="aadhaarNo" matInput placeholder="Aadhar Number" autocomplete="new-password">
+              <input type="number" formControlName="aadhaarNo" matInput placeholder="Aadhar Number" autocomplete="new-password">
               <mat-error *ngIf="employeeFormGroup.get('aadhaarNo').errors">{{getErrorMessage('aadhaarNo')}}</mat-error>
             </mat-form-field>
           </div>

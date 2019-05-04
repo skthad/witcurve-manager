@@ -226,6 +226,10 @@ export class StaffService {
     return this.http.get<any>(`${environment.apiUrl}/api/events/staff/${staffId}?eventDate=${date}&type=DAY`);
   }
 
+  getAllTestsForStaffOnGivenDateRange(staffId, startDate, endDate) {
+    return this.http.get<any>(`${environment.apiUrl}/api/events/staff/${staffId}?eventStart=${startDate}&eventEnd=${endDate}&type=TEST`);
+  }
+
   getScdByTeacher(staffId) {
     return this.http.get<any>(`${environment.apiUrl}/api/slot-course-details/teachers/${staffId}`);
   }
