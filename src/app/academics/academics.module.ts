@@ -25,6 +25,7 @@ import { ResultsComponent } from './results/results.component';
 import {MatExpansionModule} from '@angular/material/expansion';
 import { CreateExamsComponent } from './exam/create-exam/create-exams.component';
 import { ListExamComponent } from './exam/list-exam/list-exam.component';
+import { ExamSlotAdjustmentComponent } from './exam/exam-slot-adjustment/exam-slot-adjustment.component';
 
 
 @NgModule({
@@ -56,7 +57,8 @@ import { ListExamComponent } from './exam/list-exam/list-exam.component';
       SyllabusComponent,
       StatusDialogComponent,
       ResultsComponent,
-      ListExamComponent
+      ListExamComponent,
+      ExamSlotAdjustmentComponent
     ],
     entryComponents: [StatusDialogComponent],
     exports: [FormsModule, ReactiveFormsModule],

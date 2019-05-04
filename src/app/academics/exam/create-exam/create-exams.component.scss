@@ -34,15 +34,23 @@ mat-button-toggle.cdk-mouse-focused {
         display: inline-block;
       }
       .rows-wrapper {
-        width: 260px;
+        width: 170px;
         display: inline-block;
         margin-right: 15px;
+        margin-left: 50px;
+
+        .row-name {
+          font-size: 13px;
+          font-weight: bold;
+          text-decoration: underline;
+        }
       }
+
       .time-wrapper {
         display: flex;
         justify-content: space-between;
         mat-form-field {
-          width: 80px;
+          width: 45px;
         }
       }
     }
@@ -78,3 +86,4 @@ mat-button-toggle.cdk-mouse-focused {
         }
     }
 }
+

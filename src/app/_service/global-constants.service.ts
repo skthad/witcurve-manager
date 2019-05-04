@@ -106,4 +106,50 @@ export class GlobalConstantsService {
   getConfigFullAccess() {
     return ['ConfigFullAccess'];
   }
+
+  getAllClassesWithIds() {
+    return [{
+      label: 'LKG',
+      id: 'LKG',
+    }, {
+      label: 'UKG',
+      id: 'UKG',
+    }, {
+      label: '1st Class',
+      id: 'I',
+    }, {
+      label: '2nd Class',
+      id: 'II',
+    }, {
+      label: '3rd Class',
+      id: 'III',
+    }, {
+      label: '4th Class',
+      id: 'IV',
+    }, {
+      label: '5th Class',
+      id: 'V',
+    }, {
+      label: '6th Class',
+      id: 'VI',
+    }, {
+      label: '7th Class',
+      id: 'VII',
+    }, {
+      label: '8th Class',
+      id: 'VIII',
+    }, {
+      label: '9th Class',
+      id: 'IX',
+    }, {
+      label: '10th Class',
+      id: 'X',
+    }, {
+      label: '11th Class',
+      id: 'XI',
+    }, {
+      label: '12th Class',
+      id: 'XII',
+    }]
+  }
 }

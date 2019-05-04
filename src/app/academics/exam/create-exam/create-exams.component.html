@@ -1,4 +1,4 @@
-<div class="wrapper" *ngIf="displayOne && displayTwo && displayThree" >
+<div class="wrapper create-exam-wrapper" *ngIf="displayOne && displayTwo && displayThree" >
     <mat-horizontal-stepper linear  #stepper>
         <mat-step [stepControl]="firstFormGroup" editable="true">
           <form [formGroup]="firstFormGroup" class="first-form" #form1>
@@ -25,7 +25,7 @@
             </div>
           </form>
         </mat-step>
-        <mat-step [stepControl]="secondFormGroup" editable="true">
+        <mat-step [stepControl]="secondFormGroup" editable="true" class="second-step">
           <form [formGroup]="secondFormGroup">
             <ng-template matStepLabel>Create Slots Timings</ng-template>
             <div class="slots-wrapper">
@@ -39,10 +39,10 @@
                   </div>
                   <div class="time-wrapper">
                     <mat-form-field>
-                      <input matInput placeholder="Hours" [min]="0" [max]="12" type="number" maxlength="2" formControlName="timeHoursSlotOne" required>
+                      <input matInput placeholder="Hrs" [min]="0" [max]="12" type="number" maxlength="2" formControlName="timeHoursSlotOne" required>
                     </mat-form-field>
                     <mat-form-field>
-                      <input matInput placeholder="Minutes" [min]="0" [max]="59" maxlength="2" type="number" formControlName="timeMiutesSlotOne" required>
+                      <input matInput placeholder="Min" [min]="0" [max]="59" maxlength="2" type="number" formControlName="timeMiutesSlotOne" required>
                     </mat-form-field>
                     <mat-form-field>
                       <mat-select formControlName="timeAmPmSlotOne" required>
@@ -60,14 +60,15 @@
                   </div>
                   <div class="time-wrapper">
                     <mat-form-field>
-                      <input matInput placeholder="Hours" [min]="0" [max]="12" type="number" maxlength="2" formControlName="timeHoursEndSlotOne" required>
+                      <input matInput placeholder="Hrs" [min]="0" [max]="12" type="number" maxlength="2" formControlName="timeHoursEndSlotOne" required>
                     </mat-form-field>
                     <mat-form-field>
-                      <input matInput placeholder="Minutes" [min]="0" [max]="59" maxlength="2" type="number" formControlName="timeMiutesEndSlotOne" required>
+                      <input matInput placeholder="Min" [min]="0" [max]="59" maxlength="2" type="number" formControlName="timeMiutesEndSlotOne" required>
                     </mat-form-field>
                     <mat-form-field>
                       <mat-select formControlName="timeAmPmEndSlotOne" required>
                         <div>
+                          <mat-option [value]=""></mat-option>
                           <mat-option [value]="'AM'">AM</mat-option>
                           <mat-option [value]="'PM'">PM</mat-option>
                         </div>
@@ -86,13 +87,13 @@
                   </div>
                   <div class="time-wrapper">
                     <mat-form-field>
-                      <input matInput placeholder="Hours" [min]="0" [max]="12" type="number" formControlName="timeHoursSlotTwo" required>
+                      <input matInput placeholder="Hrs" [min]="0" [max]="12" type="number" formControlName="timeHoursSlotTwo">
                     </mat-form-field>
                     <mat-form-field>
-                      <input matInput placeholder="Minutes" type="number" [min]="0" [max]="59" type="number" formControlName="timeMiutesSlotTwo" required>
+                      <input matInput placeholder="Min" type="number" [min]="0" [max]="59" type="number" formControlName="timeMiutesSlotTwo">
                     </mat-form-field>
                     <mat-form-field>
-                      <mat-select formControlName="timeAmPmSlotTwo" required>
+                      <mat-select formControlName="timeAmPmSlotTwo">
                         <div>
                           <mat-option [value]="'AM'">AM</mat-option>
                           <mat-option [value]="'PM'">PM</mat-option>
@@ -107,13 +108,13 @@
                   </div>
                   <div class="time-wrapper">
                     <mat-form-field>
-                      <input matInput placeholder="Hours" [min]="0" [max]="12" type="number" maxlength="2" formControlName="timeHoursEndSlotTwo" required>
+                      <input matInput placeholder="Hrs" [min]="0" [max]="12" type="number" maxlength="2" formControlName="timeHoursEndSlotTwo">
                     </mat-form-field>
                     <mat-form-field>
-                      <input matInput placeholder="Minutes" [min]="0" [max]="59" maxlength="2" type="number" formControlName="timeMiutesEndSlotTwo" required>
+                      <input matInput placeholder="Min" [min]="0" [max]="59" maxlength="2" type="number" formControlName="timeMiutesEndSlotTwo">
                     </mat-form-field>
                     <mat-form-field>
-                      <mat-select formControlName="timeAmPmEndSlotTwo" required>
+                      <mat-select formControlName="timeAmPmEndSlotTwo">
                         <div>
                           <mat-option [value]="'AM'">AM</mat-option>
                           <mat-option [value]="'PM'">PM</mat-option>
@@ -124,33 +125,21 @@
                 </div>
               </div>
             </div>
-            <!-- <mat-table [dataSource]="dataSource" class="mat-elevation-z8">
-              <ng-container matColumnDef="date">
-                <mat-header-cell *matHeaderCellDef> Date </mat-header-cell>
-                <mat-cell *matCellDef="let element"> {{getDate(element.date)}} </mat-cell>
-              </ng-container>
-      
-              <ng-container matColumnDef="name">
-                <mat-header-cell *matHeaderCellDef> Exam Day/ Holiday </mat-header-cell>
-                <mat-cell *matCellDef="let element"> Exam Day </mat-cell>
-              </ng-container>
-      
-              <ng-container matColumnDef="weight">
-                <mat-header-cell *matHeaderCellDef> Slot One </mat-header-cell>
-                <mat-cell *matCellDef="let element"> Forenoon Slot </mat-cell>
-              </ng-container>
-      
-              <ng-container matColumnDef="symbol">
-                <mat-header-cell *matHeaderCellDef> Slot Two </mat-header-cell>
-                <mat-cell *matCellDef="let element"> Afternoon Slot </mat-cell>
-              </ng-container>
-      
-              <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
-              <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
-            </mat-table> -->
-            <!-- <div class="error-message" *ngIf="secondFormGroup?.valid" >
-              <p>Please fill all the required fields</p>
-            </div> -->
+            <app-exam-slot-adjustment
+              [timeHoursSlotOne]=secondFormGroup.controls.timeHoursSlotOne.value
+              [timeHoursEndSlotOne]=secondFormGroup.controls.timeHoursEndSlotOne.value
+              [timeMiutesSlotOne]=secondFormGroup.controls.timeMiutesSlotOne.value
+              [timeMiutesEndSlotOne]=secondFormGroup.controls.timeMiutesEndSlotOne.value
+              [timeAmPmSlotOne]=secondFormGroup.controls.timeAmPmSlotOne.value
+              [timeAmPmEndSlotOne]=secondFormGroup.controls.timeAmPmEndSlotOne.value
+
+              [timeHoursSlotTwo]=secondFormGroup.controls.timeHoursSlotTwo.value
+              [timeHoursEndSlotTwo]=secondFormGroup.controls.timeHoursEndSlotTwo.value
+              [timeMiutesSlotTwo]=secondFormGroup.controls.timeMiutesSlotTwo.value
+              [timeMiutesEndSlotTwo]=secondFormGroup.controls.timeMiutesEndSlotTwo.value
+              [timeAmPmSlotTwo]=secondFormGroup.controls.timeAmPmSlotTwo.value
+              [timeAmPmEndSlotTwo]=secondFormGroup.controls.timeAmPmEndSlotTwo.value
+            ></app-exam-slot-adjustment>
             <div>
               <button mat-button color="primary" (click)="secondStepSubmit(stepper)">Next</button>
             </div>
