@@ -1,5 +1,5 @@
 <div class="wrapper create-exam-wrapper" *ngIf="displayOne && displayTwo && displayThree" >
-    <mat-horizontal-stepper linear  #stepper>
+    <mat-horizontal-stepper linear #stepper>
         <mat-step [stepControl]="firstFormGroup" editable="true">
           <form [formGroup]="firstFormGroup" class="first-form" #form1>
             <ng-template matStepLabel>Create Exam</ng-template>
@@ -126,6 +126,7 @@
               </div>
             </div>
             <app-exam-slot-adjustment
+              [schoolClassList]="schoolClassList"
               [timeHoursSlotOne]=secondFormGroup.controls.timeHoursSlotOne.value
               [timeHoursEndSlotOne]=secondFormGroup.controls.timeHoursEndSlotOne.value
               [timeMiutesSlotOne]=secondFormGroup.controls.timeMiutesSlotOne.value
@@ -146,8 +147,6 @@
           </form>
         </mat-step>
         <mat-step [stepControl]="" editable="true">
-          
-          
           <div  class="third-form">
             <ng-template matStepLabel>Assign Date and Slots</ng-template>
             <div class="class-select">
@@ -160,40 +159,18 @@
               </mat-form-field>
             </div>
             <div class="time-table-wrapper">
+              <app-course-slot-allocation
+                [selectedGrade]="selectedGrade"
+                [schoolInfoId]="schoolInfoId"
+                [slotsData]="slotsData"
+                [startDate]="startDate"
+                [endDate]="endDate"
+              >
+              </app-course-slot-allocation>
               <div class="form-array">
-                  <mat-card *ngFor="let item of examCreationArray; let i = index">
-                      <div class="card-content-wrapper">
-                        <div class="subject-name">
-                          <p>{{item.courseName}}</p>
-                        </div>
-                        <div class="date-select">
-                            <mat-select [(ngModel)]="item.date" (selectionChange)="changed($event, i)" placeholder="Select Date">
-                              <mat-option>None</mat-option>
-                              <div class="dates" *ngFor="let date of examDays" >
-                                  <mat-option [value]="date.date">{{date.date}}</mat-option>
-                              </div>
-                            </mat-select>
-                        </div>
-                        <div class="slot-select">
-                            <mat-select [(ngModel)]="item.gsdId" (selectionChange)="changed($event, i)" placeholder="Select Slot">
-                                <mat-option>None</mat-option>
-                                <div class="dates" *ngFor="let slot of slotList" >
-                                    <mat-option [value]="slot.id">{{slot.name}}</mat-option>
-                                </div>
-                                <!-- <div class="dates">
-                                    <mat-option [value]="foreNoonGsdId">Forenoon</mat-option>
-                                    <mat-option [value]="afterNoonGsdId">Afternoon</mat-option>
-                                </div> -->
-                              </mat-select>
-                        </div>
-                        <div class="marks">
-                            <input matInput placeholder="Total Marks" type="number" maxlength="3" [(ngModel)]="item.fullMarks" required>
-                        </div>
-                      </div>
-                    </mat-card>
-                    <div class="button">
-                        <button mat-button color="primary" (click)="finalSubmit(stepper)" >Submit</button>
-                    </div>
+                <div class="button">
+                    <button mat-button color="primary" (click)="finalSubmit(stepper)">Save</button>
+                </div>
               </div>
             </div>
           </div>

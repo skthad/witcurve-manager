@@ -3,7 +3,6 @@ import { Component, OnInit, Input, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, FormArray, FormControl } from '@angular/forms';
 import * as moment from 'moment';
 import { MatStepper } from '@angular/material/stepper';
-import { MatTableDataSource } from '@angular/material/table';
 import { ToastrService } from 'ngx-toastr';
 import { Router, ActivatedRoute } from '@angular/router';
 import { ExamService } from 'src/app/_service/exam.service';
@@ -22,7 +21,7 @@ const ELEMENT_DATA: PeriodicElement[] = [
 @Component({
   selector: 'app-create-exams',
   templateUrl: './create-exams.component.html',
-  styleUrls: ['./create-exams.component.scss']
+  styleUrls: ['./create-exams.scss']
 })
 export class CreateExamsComponent implements OnInit {
   isLinear = false;
@@ -40,8 +39,6 @@ export class CreateExamsComponent implements OnInit {
   apiBody1: any;
   startDate: string;
   endDate: string;
-  examDays: PeriodicElement[] = [];
-  dataSource: MatTableDataSource<{}>;
   firstFormResponse: any;
   selectedGrade: any;
   selectedGradeCourses: any;
@@ -74,6 +71,7 @@ export class CreateExamsComponent implements OnInit {
   timeAmPmEndSlotOne = 'AM';
   timeAmPmSlotTwo = 'AM';
   timeAmPmEndSlotTwo = 'AM';
+  slotsData = [];
   @ViewChild(ExamSlotAdjustmentComponent) examSlotAdjustmentComp: ExamSlotAdjustmentComponent ;
 
   constructor(private _formBuilder: FormBuilder,
@@ -105,7 +103,6 @@ export class CreateExamsComponent implements OnInit {
           this.selectedGrade = res.grade;
           this.createFirstFormGroup();
           this.getExamCourseDetails();
-          this.getExamBuffferBoard();
           this.displayOne = true;
         });
       } else {
@@ -229,48 +226,38 @@ export class CreateExamsComponent implements OnInit {
   }
 
   firstStepSubmit(stepper: MatStepper) {
-    // this.selectedGrade = this.firstFormGroup.controls.selectedGrade.value;
-    stepper.next();
-    //@TODO UNCOMMENT ONCES DONE
-    // if (this.firstFormGroup.valid) {
-    //   this.startDate = this.getFormattedDate(this.firstFormGroup.controls.startDate.value);
-    //   this.endDate = this.getFormattedDate(this.firstFormGroup.controls.endDate.value);
-    //   this.getExamBuffferBoard();
-    //   this.getCourseList(this.selectedGrade);
-    //   const apiBody = {
-    //     startDate: this.startDate,
-    //     endDate: this.endDate,
-    //     name: this.firstFormGroup.controls.examName.value,
-    //     schoolInfoId: this.schoolInfoId
-    //   };
-    //   stepper.next();
-      // if (this.editMode || this.examId) {
-      //   apiBody['id'] = this.examId;
-      //   this.examService.updateExam(apiBody).subscribe((res: any) => {
-      //     if (res) {
-      //       this.firstFormResponse = res;
-      //       this.examId = this.firstFormResponse.id;
-      //       stepper.next();
-      //     }
-      //   },
-      //     err => {
-      //       this.toastr.error('Please check the data', 'Error', { closeButton: true });
-      //       console.log(err);
-      //     });
-      // } else {
-      //   this.staffService.createExam(apiBody).subscribe((res: any) => {
-      //     if (res) {
-      //       this.firstFormResponse = res;
-      //       this.examId = this.firstFormResponse.id;
-      //       stepper.next();
-      //     }
-      //   },
-      //     err => {
-      //       this.toastr.error('Please check the data', 'Error', { closeButton: true });
-      //       console.log(err);
-      //     });
-      // }
-    // }
+    if (this.firstFormGroup.valid) {
+      this.startDate = this.getFormattedDate(this.firstFormGroup.controls.startDate.value);
+      this.endDate = this.getFormattedDate(this.firstFormGroup.controls.endDate.value);
+      const apiBody = {
+        startDate: this.startDate,
+        endDate: this.endDate,
+        name: this.firstFormGroup.controls.examName.value,
+        schoolInfoId: this.schoolInfoId
+      };
+      if (this.editMode || this.examId) {
+        apiBody['id'] = this.examId;
+        this.examService.updateExam(apiBody).subscribe((res: any) => {
+          if (res) {
+            this.firstFormResponse = res;
+            this.examId = this.firstFormResponse.id;
+            stepper.next();
+          }
+        }, err => {
+            console.log(err);
+          });
+      } else {
+        this.staffService.createExam(apiBody).subscribe((res: any) => {
+          if (res) {
+            this.firstFormResponse = res;
+            this.examId = this.firstFormResponse.id;
+            stepper.next();
+          }
+        },err => {
+            console.log(err);
+          });
+      }
+    }
   }
 
   getExamCourseDetails() {
@@ -315,57 +302,37 @@ export class CreateExamsComponent implements OnInit {
   }
 
   secondStepSubmit(stepper: MatStepper) {
+    if (!this.examSlotAdjustmentComp || !this.examSlotAdjustmentComp.isSlotOneAdded() || !this.examSlotAdjustmentComp.isValidParentSlotOneDuration()) {
+      this.toastr.error(`Please enter valid dates for in first slot`, 'Error', { closeButton: true });
+      return;
+    }
     if (!this.examSlotAdjustmentComp || !this.examSlotAdjustmentComp.checkSlotDataValidity()) {
       console.log("Second step error");
       return;
     }
-    if (this.secondFormGroup.valid) {
-      const slotOneStart =
-        ('0' + this.secondFormGroup.controls.timeHoursSlotOne.value).slice(-2)
-        + ('0' + this.secondFormGroup.controls.timeMiutesSlotOne.value).slice(-2);
-      const apiBody = [];
-      apiBody.push({
-        start: slotOneStart,
-        recess: false,
-        grade: this.selectedGrade,
-        status: 'ACTIVE',
-        examId: this.examId,
-        id: this.initialSlotsApiBody && this.initialSlotsApiBody[0] ? this.initialSlotsApiBody[0].id : 0
-      });
-      let durationSlotTwo = null;
-      let slotTwoStart =
-        ('0' + this.secondFormGroup.controls.timeHoursSlotTwo.value).slice(-2)
-        + ('0' + this.secondFormGroup.controls.timeMiutesSlotTwo.value).slice(-2);
-      durationSlotTwo = this.secondFormGroup.controls.durationMiutesSlotTwo.value;
-      apiBody.push({
-        start: slotTwoStart,
-        duration: durationSlotTwo,
-        recess: false,
-        grade: this.selectedGrade,
-        status: 'ACTIVE',
-        examId: this.examId,
-        id: this.initialSlotsApiBody && this.initialSlotsApiBody[1] ? this.initialSlotsApiBody[1].id : 0
-      });
-      if (this.initialSlotsApiBody && this.initialSlotsApiBody.length > 0) {
-        if (!this.areEqual(this.initialSlotsApiBody[0], apiBody[0]) || !this.areEqual(this.initialSlotsApiBody[1], apiBody[1])) {
-          this.examService.updateExamSlots(apiBody).subscribe(res => {
-            if (res) {
-              this.setInitialSlotsData(res);
-              stepper.next();
-            }
-          });
-        }
-      } else {
-        this.examService.createExamSlots(apiBody).subscribe((res: any) => {
-          if (res) {
-            this.setInitialSlotsData(res);
-            stepper.next();
-          }
-        });
-      }
-    } else {
-      console.log('invalid form');
-    }
+    this.slotsData = Object.assign([], this.examSlotAdjustmentComp.getSlotsData());
+    console.log(this.slotsData);
+    stepper.next();
+    //@TODO UNCOMMENT ONCES DONE
+    // if (this.secondFormGroup.valid) {
+    //   if (this.initialSlotsApiBody && this.initialSlotsApiBody.length > 0) {
+    //     this.examService.updateExamSlots({}).subscribe(res => {
+    //       if (res) {
+    //         this.setInitialSlotsData(res);
+    //         stepper.next();
+    //       }
+    //     });
+    //   } else {
+    //     this.examService.createExamSlots({}).subscribe((res: any) => {
+    //       if (res) {
+    //         this.setInitialSlotsData(res);
+    //         stepper.next();
+    //       }
+    //     });
+    //   }
+    // } else {
+    //   console.log('invalid form');
+    // }
   }
 
   getCourseList(grade: string) {
@@ -432,20 +399,6 @@ export class CreateExamsComponent implements OnInit {
           this.examCreationArray[index].gsdId = null;
         }, 500);
       }
-    }
-  }
-
-  getExamBuffferBoard() {
-    this.examDays = [];
-    const difference = moment(this.endDate).diff(this.startDate, 'd');
-    let day = this.startDate;
-    for (let i = 0; i <= difference; i++) {
-      if (moment(day).format('ddd') !== 'Sun') {
-        this.examDays.push({
-          date: moment(day).format('YYYY-MM-DD')
-        });
-      }
-      day = moment(this.startDate).add(i + 1, 'd').format('YYYY-MM-DD');
     }
   }
 

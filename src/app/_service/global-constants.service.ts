@@ -152,4 +152,23 @@ export class GlobalConstantsService {
       id: 'XII',
     }]
   }
+
+  getClassWithNames() {
+    return {
+      LKG: 'LKG',
+      UKG: 'UKG',
+      I: '1st Class',
+      II: '2nd Class',
+      III: '3rd Class',
+      IV: '4th Class',
+      V: '5th Class',
+      VI: '6th Class',
+      VII: '7th Class',
+      VIII: '8th Class',
+      IX: '9th Class',
+      X: '10th Class',
+      XI: '11th Class',
+      XII: '12th Class',
+    }
+  }
 }

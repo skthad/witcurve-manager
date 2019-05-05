@@ -26,6 +26,7 @@ import {MatExpansionModule} from '@angular/material/expansion';
 import { CreateExamsComponent } from './exam/create-exam/create-exams.component';
 import { ListExamComponent } from './exam/list-exam/list-exam.component';
 import { ExamSlotAdjustmentComponent } from './exam/exam-slot-adjustment/exam-slot-adjustment.component';
+import { CourseSlotAllocationComponent } from './exam/course-slot-allocation/course-slot-allocation.component';
 
 
 @NgModule({
@@ -58,7 +59,8 @@ import { ExamSlotAdjustmentComponent } from './exam/exam-slot-adjustment/exam-sl
       StatusDialogComponent,
       ResultsComponent,
       ListExamComponent,
-      ExamSlotAdjustmentComponent
+      ExamSlotAdjustmentComponent,
+      CourseSlotAllocationComponent
     ],
     entryComponents: [StatusDialogComponent],
     exports: [FormsModule, ReactiveFormsModule],

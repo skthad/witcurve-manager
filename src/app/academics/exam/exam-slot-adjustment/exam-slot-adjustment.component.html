@@ -27,7 +27,7 @@
             <div class="slot-checkbox">
               <div class="witcurve-checkbox">
                 <input type="checkbox" [(ngModel)]="slotData.slots[0].isActive" id="slot-checkbox-slot-one-{{slotData.id}}"
-                       name="slotCheckboxSlotOne" [checked]="slotData.slots[0].isActive"/>
+                       name="slotCheckboxSlotOne"/>
                 <label for="slot-checkbox-slot-one-{{slotData.id}}"></label>
               </div>
             </div>
@@ -63,9 +63,9 @@
           <div class="slots-wrapper">
             <div class="slot-checkbox">
               <div class="witcurve-checkbox">
-                <input type="checkbox" [(ngModel)]="slotData.slots[1].isActive" id="slot-checkbox-slot-two-{{slotData.className}}"
+                <input type="checkbox" [(ngModel)]="slotData.slots[1].isActive" id="slot-checkbox-slot-two-{{slotData.id}}"
                        name="slotCheckboxSlotTwo"/>
-                <label for="slot-checkbox-slot-two-{{slotData.className}}"></label>
+                <label for="slot-checkbox-slot-two-{{slotData.id}}"></label>
               </div>
             </div>
             <div *ngIf="slotData.slots[1].isActive">
