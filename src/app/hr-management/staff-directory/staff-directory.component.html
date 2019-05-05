@@ -6,7 +6,7 @@
         &nbsp;List View
       </ng-template>
 
-      <div>
+      <div class="filter-div">
         <mat-form-field>
           <input matInput (keyup)="applyFilter($event.target.value)" placeholder="Filter">
         </mat-form-field>
@@ -60,7 +60,7 @@
           </ng-container>
 
           <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
-          <tr mat-row *matRowDef="let row; columns: displayedColumns;">
+          <tr mat-row class="tr-row" *matRowDef="let row; columns: displayedColumns;">
           </tr>
         </table>
 
@@ -121,7 +121,7 @@
             <mat-card-title class="link" (click)="redirectToProfile(staff)" title="{{staff.firstName+' '+staff.lastName}}">{{staff.firstName + ' ' + staff.lastName}}</mat-card-title>
             <mat-card-subtitle>{{staff.staffId}}</mat-card-subtitle>
           </mat-card-header>
-          <mat-card-content>
+          <mat-card-content class="staff-card-content">
             <div>{{staff.schoolInfo.board}}</div>
             <div>
               <i class="fa fa-phone" aria-hidden="true"></i>
