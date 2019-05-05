@@ -27,6 +27,7 @@
               "src/assets"
             ],
             "styles": [
+              {"input": "src/theme.scss"},
               "src/global.scss",
               "src/styles.scss",
               "node_modules/bootstrap/dist/css/bootstrap.min.css",

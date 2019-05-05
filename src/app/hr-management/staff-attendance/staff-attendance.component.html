@@ -21,7 +21,7 @@
           </thead>
 
           <tbody>
-          <tr *ngFor="let key of keys(rawAttendance)">
+          <tr *ngFor="let key of keys(rawAttendance)" class="t-row">
             <td><span class="link" (click)="goToProfile({id: key})">{{rawAttendance[key][0].staffName}}</span></td>
             <td *ngFor="let d of dateHeader" class="date-h text-center">
               <div class="chip-att" *ngIf="findAttForDate(d, key)">{{findAttForDate(d, key)}}</div>
