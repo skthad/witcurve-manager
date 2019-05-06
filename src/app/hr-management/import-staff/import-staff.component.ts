@@ -49,13 +49,15 @@ export class ImportStaffComponent implements OnInit {
       this.staffService.staffBulkImport(formData, schoolInfoId).subscribe(
         data => {
           if (data['failedCount']) {
-            this.openMessageDialog(data);
             const dlnk = document.getElementById('dwnldLnk');
             dlnk['href'] = 'data:application/octet-stream;base64,' + data['errorFileStream'];
+            dlnk['download'] = file.name.split('.csv')[0] + '_errors.csv';
+            data['fileName'] = file.name.split('.csv')[0] + '_errors.csv';
             dlnk.click();
           } else {
             this.toastr.success('Staff Import Success', 'Success', { closeButton: true });
           }
+          this.openMessageDialog(data);
           this.staffImpFile = null;
         },
         error => {
@@ -71,7 +73,7 @@ export class ImportStaffComponent implements OnInit {
   selector: 'csv-upload-message-dialog',
   template: `
     <h3 mat-dialog-title>Staff Import Status</h3>
-    <div mat-dialog-content>
+    <div mat-dialog-content class="margin-bottom-20 padding-10">
       <div>
         <b>Success Count:</b> {{messageData['successCount']}}&nbsp;&nbsp;
         <b>Failed Count:</b> {{messageData['failedCount']}}
@@ -83,7 +85,7 @@ export class ImportStaffComponent implements OnInit {
         <div class="margin-top-5" *ngFor="let key of error | keys">
           {{'Row ' + key.key + ': ' + key.value}}
         </div>
-        <a download="response.csv" *ngIf="messageData['errorFileStream']" [href]="'data:application/octet-stream;base64,' + messageData['errorFileStream'] | safeHtml" class="btn">Download</a>
+        <a [download]="messageData['fileName']" *ngIf="messageData['errorFileStream']" [href]="'data:application/octet-stream;base64,' + messageData['errorFileStream'] | safeHtml" class="btn">Download</a>
       </div>
     </div>
   `
@@ -95,7 +97,6 @@ export class CSVUploadMessageDialog {
   constructor(
     public dialogRef: MatDialogRef<CSVColumnDialog>,
     @Inject(MAT_DIALOG_DATA) public data) {
-    console.log(data);
     this.messageData = data;
     this.error = data['rowErrorMessages'];
     if (data.failedCount) {
