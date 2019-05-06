@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../environments/environment';
 import {AuthenticationService} from './auth.service';
+import {AuthoritiesService} from './authorities.service';
 
 @Injectable()
 export class SyllabusService {
@@ -10,7 +11,8 @@ export class SyllabusService {
 
   constructor(
     private http: HttpClient,
-    private authService: AuthenticationService
+    private authService: AuthenticationService,
+    private authoritiesService: AuthoritiesService
   ) {
     this.uc = authService.getUserContext();
     this.schoolInfoId = localStorage.getItem('schoolInfoId');
@@ -21,7 +23,8 @@ export class SyllabusService {
   }
 
   getCourseContentByCourseId(cid) {
-    return this.http.get<any>(`${environment.apiUrl}/api/course-content/courses/${cid}`);
+    const admin = this.authoritiesService.isCurriculumSetupManager() ? 'true' : 'false';
+    return this.http.get<any>(`${environment.apiUrl}/api/course-content/courses/${cid}`, {params : {admin}});
   }
 
   createOrUpdateTopicsForCourse(topic, cid) {
