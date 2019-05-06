@@ -9,7 +9,13 @@ import {STUDENT_INFO} from './student-info.route';
 import {StudentService} from '../_service/student.service';
 import { StudentProfileComponent } from './student-profile/student-profile.component';
 import { LeaveManagementComponent } from './leave-management/leave-management.component';
-import {ImportStudentsComponent, KeysPipe} from './import-students/import-students.component';
+import {
+  CSVColumnDialog,
+  CSVUploadMessageDialog,
+  ImportStudentsComponent,
+  KeysPipe,
+  SafeHtml
+} from './import-students/import-students.component';
 
 @NgModule({
   declarations: [
@@ -20,9 +26,12 @@ import {ImportStudentsComponent, KeysPipe} from './import-students/import-studen
     StudentProfileComponent,
     LeaveManagementComponent,
     KeysPipe,
+    SafeHtml,
+    CSVColumnDialog,
+    CSVUploadMessageDialog,
     ImportStudentsComponent,
   ],
-  entryComponents: [AssignStandardToStudentDialogComponent],
+  entryComponents: [AssignStandardToStudentDialogComponent, CSVColumnDialog, CSVUploadMessageDialog],
   providers: [StudentService],
   imports: [
     WitcurveManagerSharedModule,

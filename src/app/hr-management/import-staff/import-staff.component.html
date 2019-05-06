@@ -21,13 +21,13 @@
         <b>Note:</b> This import function only supports csv files(comma separated). So when you are saving this file from any spreadsheet software, please save it as csv file.
       </li>
       <li>
-        If you have more confusion or if you face any problem which you cannot resolve, please feel free to contact us at <span class="link linker" (click)="goToContact()">contact@witcurve.com</span>
+        If you have more confusion or if you face any problem which you cannot resolve, please feel free to contact us at <a class="link linker" href="mailto:contact@witcurve.com">contact@witcurve.com</a>
       </li>
     </ul>
     <span class="link">
       <a href="../../../assets/Staff_Import_Template.csv.csv">
         <i class="fa fa-download"></i>&nbsp;
-        Download Staff Import Example CSV
+        Download Staff Import Template CSV
       </a>
     </span>
   </div>
@@ -36,5 +36,5 @@
     <input [(ngModel)]="staffImpFile" accept=".csv" class="btn btn-dark btn-lg" type="file" (change)="fileChange($event)" placeholder="Upload file">
   </div>
 
-  <a id="dwnldLnk" download="response.csv" style="display:none;"></a>
+  <a id="dwnldLnk" style="display:none;"></a>
 </div>
