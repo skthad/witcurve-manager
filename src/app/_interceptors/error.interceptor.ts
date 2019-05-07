@@ -16,7 +16,7 @@ export class ErrorInterceptor implements HttpInterceptor {
                 this.authenticationService.logout();
                 location.reload(true);
             }
-            const error = err.error['Error Message'] || err.error.message || err.statusText;
+            const error = err.error['Error Message'] || err.error.message || err.statusText || 'Something went wrong. Please try again';
             return throwError(error);
         }));
     }

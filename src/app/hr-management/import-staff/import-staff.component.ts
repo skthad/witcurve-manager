@@ -137,7 +137,7 @@ export class CSVUploadMessageDialog {
         <tr><td><b>* District</b></td> <td>YES</td> <td>Alphanumeric Text</td></tr>
         <tr><td><b>* State</b></td> <td>YES</td> <td>Alphanumeric Text</td></tr>
         <tr><td><b>* Country</b></td> <td>YES</td> <td>Alphanumeric Text</td></tr>
-        <tr><td><b>* Pin Code</b></td> <td>YES</td> <td>This fields takes 5 digit number as input.</td></tr>
+        <tr><td><b>* Pin Code</b></td> <td>YES</td> <td>This fields takes 6 digit number as input.</td></tr>
         <tr><td><b>Aadhaar Number</b></td> <td>NO</td> <td>This field takes 12 digit number as its input.</td></tr>
         <tr><td><b>Pan</b></td> <td>NO</td> <td>A valid pan number will be recognised</td></tr>
         <tr><td><b>Bank Account Number</b></td> <td>NO</td> <td>Alphanumeric Text</td></tr>

@@ -131,7 +131,7 @@ export class CSVUploadMessageDialog {
         <tr><td><b>* District</b></td> <td>YES</td> <td>Alphanumeric Text</td></tr>
         <tr><td><b>* State</b></td> <td>YES</td> <td>Alphanumeric Text</td></tr>
         <tr><td><b>* Country</b></td> <td>YES</td> <td>Alphanumeric Text</td></tr>
-        <tr><td><b>* Pin Code</b></td> <td>YES</td> <td>This fields takes 5 digit number as input.</td></tr>
+        <tr><td><b>* Pin Code</b></td> <td>YES</td> <td>This fields takes 6 digit number as input.</td></tr>
         <tr><td><b>* Nationality</b></td> <td>YES</td> <td>Alphanumeric Text</td></tr>
         <tr><td><b>Blood Group</b></td> <td>NO</td> <td>This field takes these values as input - A+, A-, B+, B-, AB+, AB-, O+, O-</td></tr>
         <tr><td><b>Mother Tongue</b></td> <td>NO</td> <td>Alphanumeric Text</td></tr>
