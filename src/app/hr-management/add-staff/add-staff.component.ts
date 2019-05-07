@@ -135,6 +135,8 @@ export class AddStaffComponent implements OnInit {
     if (this.staffDBId && this.employeeFormGroup.valid) {
       this.staffService.updateStaff(this.staffInfo).subscribe(data => {
         this.toastr.success('Staff Info Updated', 'Success', { closeButton: true });
+      }, err => {
+        this.toastr.error(err, 'Error', { closeButton: true });
       });
     } else {
       this.staffInfo['schoolInfo'] = {};

@@ -123,6 +123,8 @@ export class AddStudentComponent implements OnInit {
     if (this.studentDBId && this.studentFormGroup.valid) {
       this.studentService.updateStudent(this.studentInfo).subscribe(data => {
         this.toastr.success('Student Info Updated', 'Success', { closeButton: true });
+      }, err => {
+        this.toastr.error(err, 'Error', { closeButton: true });
       });
     } else {
       this.studentInfo['schoolInfo'] = {};
@@ -134,8 +136,8 @@ export class AddStudentComponent implements OnInit {
           this.studentDBId = data.id;
           this.formType = 'edit';
           this.toastr.success('New Student Created', 'Success', { closeButton: true });
-        }, error => {
-          this.toastr.error(error, 'Error', { closeButton: true });
+        }, err => {
+          this.toastr.error(err, 'Error', { closeButton: true });
         });
       } else {
         this.toastr.error('Form Invalid', 'Error', { closeButton: true });
