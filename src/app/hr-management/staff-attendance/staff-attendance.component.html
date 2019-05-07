@@ -53,7 +53,7 @@
             <td>{{i + 1}}</td>
             <td><span class="link" (click)="goToProfile(staff)">{{staff.firstName + ' ' + staff.lastName}}</span></td>
             <td>{{staff.type.split('_').join(' ')}}</td>
-            <td>{{staff.staffId}}</td>
+            <td>{{staff.id}}</td>
             <td>
               <div *ngIf="staff.isSaved" class="width-150">
                 {{staff.attendance.split('_').join(' ')}}
