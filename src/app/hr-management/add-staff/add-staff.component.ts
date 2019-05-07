@@ -75,7 +75,7 @@ export class AddStaffComponent implements OnInit {
       'gender': [this.staffInfo && this.staffInfo.gender ? this.staffInfo.gender : '', Validators.required],
       'state': [this.staffInfo ? this.staffInfo.state : '', Validators.required],
       'country': [this.staffInfo ? this.staffInfo.country : '', Validators.required],
-      'pincode': [this.staffInfo ? this.staffInfo.pincode : '', Validators.required],
+      'pincode': [this.staffInfo ? this.staffInfo.pincode : '', [Validators.required, Validators.pattern('^\\d{6}$')]],
       'joiningDate': [this.staffInfo ? new Date(this.staffInfo.joiningDate) : '', Validators.required],
       'dateOfBirth': [this.staffInfo ? new Date(this.staffInfo.dateOfBirth) : '', Validators.required],
       'primaryPhone': [this.staffInfo ? this.staffInfo.primaryPhone : '', [Validators.required, Validators.pattern('(6|7|8|9)\\d{9}')]],

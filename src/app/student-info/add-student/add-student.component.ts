@@ -79,7 +79,7 @@ export class AddStudentComponent implements OnInit {
       'district': [this.studentInfo ? this.studentInfo.district : '', Validators.required],
       'state': [this.studentInfo ? this.studentInfo.state : '', Validators.required],
       'country': [this.studentInfo ? this.studentInfo.country : '', Validators.required],
-      'pincode': [this.studentInfo ? this.studentInfo.pincode : '', Validators.required],
+      'pincode': [this.studentInfo ? this.studentInfo.pincode : '', [Validators.required, Validators.pattern('^\\d{6}$')]],
       'dateOfBirth': [this.studentInfo ? new Date(this.studentInfo.dateOfBirth) : '', Validators.required],
       'registeredMobileNumber': [this.studentInfo ? this.studentInfo.registeredMobileNumber : '',
         [Validators.required, Validators.pattern('(6|7|8|9)\\d{9}')]],
