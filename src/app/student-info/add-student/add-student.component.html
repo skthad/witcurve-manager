@@ -23,6 +23,26 @@
       </div>
 
       <div class="row">
+        <div class="col-md-6">
+          <mat-form-field appearance="outline" class="width-98">
+            <mat-label>Student Type</mat-label>
+            <mat-select required formControlName="type" placeholder="Student Type">
+              <mat-option value="DAY_SCHOLAR">
+                Day Scholar
+              </mat-option>
+              <mat-option value="RESIDENTIAL">
+                Residential
+              </mat-option>
+              <mat-option value="SEMI_RESIDENTIAL">
+                Semi-Residential
+              </mat-option>
+            </mat-select>
+            <mat-error *ngIf="studentFormGroup.get('type').errors">{{getErrorMessage('type')}}</mat-error>
+          </mat-form-field>
+        </div>
+      </div>
+
+      <div class="row">
         <div class="col-md-4">
           <mat-form-field class="width-98">
             <input required formControlName="firstName" matInput placeholder="First Name">
