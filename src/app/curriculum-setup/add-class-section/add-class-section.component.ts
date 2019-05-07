@@ -53,7 +53,7 @@ export class AddClassSectionComponent implements OnInit, OnDestroy {
   getGradeList(updated = false, activeGradeName = null) {
     this.gradesList = {};
     this.activeGrade = null;
-    this.globalService.getStandardListForSchool(updated)
+    this.globalService.getStandardListForSchoolInfo(updated)
       .subscribe((data) => {
         this.updateGradesList(data);
         if (activeGradeName) {

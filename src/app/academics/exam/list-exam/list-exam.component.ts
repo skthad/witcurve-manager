@@ -7,6 +7,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ExamService } from 'src/app/_service/exam.service';
 import { StandardService } from 'src/app/_service/standard.service';
 import { StatusDialogComponent } from '../status-dialog/status-dialog.component';
+import { GlobalService } from 'src/app/_service/global.service';
 
 @Component({
   selector: 'app-list-exam',
@@ -29,6 +30,7 @@ export class ListExamComponent implements OnInit {
               private examService: ExamService,
               private _formBuilder: FormBuilder,
               private standardService: StandardService,
+              private globalService: GlobalService,
               private authenticationService: AuthenticationService) {
   }
 
@@ -57,7 +59,7 @@ export class ListExamComponent implements OnInit {
   }
 
   getStandardList() {
-    this.standardService.getStandardListBySchoolId().subscribe((res) => {
+    this.globalService.getStandardListForSchoolInfo().subscribe((res) => {
       let responseBody: any;
       responseBody = res;
       this.schoolClassList = [];

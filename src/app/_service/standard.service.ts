@@ -85,10 +85,6 @@ export class StandardService {
     return this.http.get<any>(`${environment.apiUrl}/api/standards/${standardId}`);
   }
 
-  getStandardListBySchoolId(schoolInfoId = this.schoolInfoId) {
-    return this.http.get<any>(`${environment.apiUrl}/api/standards/school-info/${schoolInfoId}`);
-  }
-
   deleteCourseTeacher(courseTeacherId) {
     return this.http.delete<any>(`${environment.apiUrl}/api/course-teacher/${courseTeacherId}`);
   }

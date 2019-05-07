@@ -9,6 +9,7 @@ import { ExamService } from 'src/app/_service/exam.service';
 import { StaffService } from 'src/app/_service/staff.service';
 import { StandardService } from 'src/app/_service/standard.service';
 import { ExamSlotAdjustmentComponent } from '../exam-slot-adjustment/exam-slot-adjustment.component';
+import { GlobalService } from '../../../_service/global.service';
 
 export interface PeriodicElement {
   date: string;
@@ -81,6 +82,7 @@ export class CreateExamsComponent implements OnInit {
               private standardService: StandardService,
               private router: Router,
               private route: ActivatedRoute,
+              private globalService: GlobalService,
               private authenticationService: AuthenticationService) {
      }
 
@@ -434,7 +436,7 @@ export class CreateExamsComponent implements OnInit {
   }
 
   getStandardList() {
-    this.standardService.getStandardListBySchoolId().subscribe((res) => {
+    this.globalService.getStandardListForSchoolInfo().subscribe((res) => {
       let responseBody: any;
       responseBody = res;
       this.schoolClassList = [];

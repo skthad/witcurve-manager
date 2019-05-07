@@ -9,6 +9,7 @@ import { StandardService } from './../../_service/standard.service';
 import { StatusDialogComponent } from './status-dialog/status-dialog.component';
 import { MessageService } from '../../_service/message.service';
 import { AuthoritiesService } from '../../_service/authorities.service';
+import { GlobalService } from '../../_service/global.service';
 
 @Component({
   selector: 'app-exam',
@@ -36,6 +37,7 @@ export class ExamComponent implements OnInit {
               private examService: ExamService,
               private _formBuilder: FormBuilder,
               private standardService: StandardService,
+              private globalService: GlobalService,
               private authenticationService: AuthenticationService) {
   }
 
@@ -64,7 +66,7 @@ export class ExamComponent implements OnInit {
   }
 
   getStandardList() {
-    this.standardService.getStandardListBySchoolId().subscribe((res) => {
+    this.globalService.getStandardListForSchoolInfo().subscribe((res) => {
       let responseBody: any;
       responseBody = res;
       this.schoolClassList = [];

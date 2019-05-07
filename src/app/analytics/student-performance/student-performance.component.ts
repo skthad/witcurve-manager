@@ -48,7 +48,7 @@ export class StudentPerformanceComponent implements OnInit {
   }
 
   getStandardList() {
-    this.globalService.getStandardListForSchool().subscribe((res) => {
+    this.globalService.getStandardListForSchoolInfo().subscribe((res) => {
       let responseBody: any;
       responseBody = res;
       this.schoolClassList = [];

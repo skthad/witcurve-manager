@@ -13,7 +13,7 @@ export class GlobalService {
               private authenticationService: AuthenticationService,
               private standardService: StandardService) { }
 
-  getStandardListForSchool(updated = false): Observable<any> {
+  getStandardListForSchoolInfo(updated = false): Observable<any> {
     if (this.standardList === null || this.standardList === undefined || updated) {
       const schoolInfoId = localStorage.getItem('schoolInfoId');
       this.http.get(`${environment.apiUrl}/api/standards/school-info/${schoolInfoId}`).subscribe((data) => {

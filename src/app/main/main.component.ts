@@ -54,7 +54,7 @@ export class MainComponent implements OnInit {
     if (uc) {
       this.uc = uc;
       this.schoolInfoId = localStorage.getItem('schoolInfoId');
-      this.globalService.getStandardListForSchool(true);
+      this.globalService.getStandardListForSchoolInfo(true);
       this.setUpSchoolDD();
     } else {
       const interval = setInterval(() => {
@@ -63,7 +63,7 @@ export class MainComponent implements OnInit {
           this.uc = this.authenticationService.getUserContext();
           this.schoolInfoId = localStorage.getItem('schoolInfoId');
           if (this.schoolInfoId) {
-            this.globalService.getStandardListForSchool(true);
+            this.globalService.getStandardListForSchoolInfo(true);
           }
           this.setUpSchoolDD();
           clearInterval(interval);
@@ -109,7 +109,7 @@ export class MainComponent implements OnInit {
 
   changeSchoolInfo(ev) {
       localStorage.setItem('schoolInfoId', this.schoolInfoId);
-      this.globalService.getStandardListForSchool(true);
+      this.globalService.getStandardListForSchoolInfo(true);
       this.router.navigate(['/']);
   }
 
@@ -169,7 +169,7 @@ export class MainComponent implements OnInit {
           this.authenticationService.setUserContext().subscribe(user => {
             localStorage.setItem('schoolInfoId', user.currentAcademicSession.schoolInfo.id);
             localStorage.setItem('user_context', JSON.stringify(user));
-            this.globalService.getStandardListForSchool(true);
+            this.globalService.getStandardListForSchoolInfo(true);
             this.authenticationService.isLoading = false;
             this.uc = user;
             // this.router.navigate(['/home']);
