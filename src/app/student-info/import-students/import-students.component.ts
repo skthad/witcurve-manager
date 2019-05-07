@@ -133,17 +133,17 @@ export class CSVUploadMessageDialog {
         <tr><td><b>* Country</b></td> <td>YES</td> <td>Alphanumeric Text</td></tr>
         <tr><td><b>* Pin Code</b></td> <td>YES</td> <td>This fields takes 6 digit number as input.</td></tr>
         <tr><td><b>* Nationality</b></td> <td>YES</td> <td>Alphanumeric Text</td></tr>
-        <tr><td><b>Blood Group</b></td> <td>NO</td> <td>This field takes these values as input - A+, A-, B+, B-, AB+, AB-, O+, O-</td></tr>
+        <tr><td><b>Blood Group</b></td> <td>NO</td> <td>This field takes one of these values as input - A+, A-, B+, B-, AB+, AB-, O+, O-</td></tr>
         <tr><td><b>Mother Tongue</b></td> <td>NO</td> <td>Alphanumeric Text</td></tr>
         <tr><td><b>Religion</b></td> <td>NO</td> <td>Alphanumeric Text</td></tr>
-        <tr><td><b>Category</b></td> <td>NO</td> <td>This field takes these values as input - General, SC, ST, OBC, N/A, Other</td></tr>
+        <tr><td><b>Category</b></td> <td>NO</td> <td>This field takes one of these values as input - General, SC, ST, OBC, N/A, Other</td></tr>
         <tr><td><b>Sub Category</b></td> <td>NO</td> <td>Sub Category will be read if the category field is entered and is not General, otherwise this field value will be neglected.</td></tr>
         <tr><td><b>Caste</b></td> <td>NO</td> <td>Alphanumeric Text</td></tr>
         <tr><td><b>Sub Caste</b></td> <td>NO</td> <td>Sub Caste value will be read if the caste field is entered, otherwise this field value will neglected.</td></tr>
-        <tr><td><b>Aadhaar Number</b></td> <td>NO</td> <td>This field takes 12 digit number as its input.</td></tr>
+        <tr><td><b>Aadhaar Number</b></td> <td>NO</td> <td>This field takes 12 digit number as its input (Ex: 444433332222).</td></tr>
         <tr><td><b>Identification Marks 1</b></td> <td>NO</td> <td>Alphanumeric Text</td></tr>
         <tr><td><b>Identification Marks 2</b></td> <td>NO</td> <td>Alphanumeric Text</td></tr>
-        <tr><td><b>Type</b></td> <td>NO</td> <td>This field takes two values - Day Scholar, Residential, Semi-Residential. If no value has been entered this field will consider Day Scholar as default.</td></tr>
+        <tr><td><b>Type</b></td> <td>NO</td> <td>This field takes one of these three values - Day Scholar, Residential, Semi-Residential. If no value has been entered this field will consider Day Scholar as default.</td></tr>
         <tr><td><b>Grade</b></td> <td>NO</td> <td>This field takes these values as input - Nursery, Lkg, Ukg, I, II, III, IV, V, VI, VII, VIII, IX, X, XI, XII</td></tr>
         <tr><td><b>Section</b></td> <td>NO</td> <td>This values take input of to name of the section to which student belongs to. If entered name of the section doesn’t exist in our record, error will be thrown for that record.</td></tr>
         <tr><td><b>Roll Number</b></td> <td>NO</td> <td>Alphanumeric Text</td></tr>
