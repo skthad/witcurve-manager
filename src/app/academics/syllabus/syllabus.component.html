@@ -20,7 +20,8 @@
       <div *ngIf="selectedCourse">
         <h3>
           {{selectedCourse.masterSubject + '(' + selectedCourse.courseCode + ')'}}
-          <span (click)="newTopic()" class="link pull-right"><i class="fa fa-plus font-16"></i>&nbsp;New Topic</span>
+          <button *ngIf="!selectedCourse.contentPublished" mat-stroked-button style="margin-left: 20px;" (click)="publishCourse()">Publish</button>
+          <span *ngIf="!selectedCourse.contentPublished" (click)="newTopic()" class="link pull-right"><i class="fa fa-plus font-16"></i>&nbsp;New Topic</span>
         </h3>
         <div class="content-details">
           <mat-accordion>
@@ -37,7 +38,7 @@
                   <mat-panel-description>
                     Number of sub topics : {{cont.children.length}}
                   </mat-panel-description>
-                  <div>&nbsp;
+                  <div *ngIf="!selectedCourse.contentPublished">&nbsp;
                     <i (click)="saveTopic(cont.parent)" class="fa fa-save font-16 link"
                       title="save/update"></i>&nbsp;&nbsp;&nbsp;
                   </div>
@@ -52,7 +53,7 @@
                 <button mat-flat-button color="primary" (click)="toggleChildren(cont)">
                   <span *ngIf="!cont.parent.showChildren">Show </span> <span *ngIf="cont.parent.showChildren">Hide </span> <span>sub topics</span>
                 </button>
-                <button mat-flat-button color="primary" class="add-topic" (click)="newSubTopic(cont)" *ngIf="cont.parent.id" >
+                <button mat-flat-button color="primary" class="add-topic" (click)="newSubTopic(cont)" *ngIf="!selectedCourse.contentPublished && cont.parent.id" >
                   <span>Add Subtopic</span>
                 </button>
                 <div *ngIf="cont.children.length > 0 && cont.showChildren">
@@ -72,7 +73,7 @@
                         <mat-panel-description *ngIf="ch.description">
                           {{ch.description}}
                         </mat-panel-description>
-                        <div>
+                        <div *ngIf="!selectedCourse.contentPublished">
                           <i (click)="saveSubTopic(cont, ch)" class="fa fa-save font-16 link"
                             title="save/update"></i>&nbsp;&nbsp;
                           <i (click)="deleteSubTopic(cont, ch, i)" class="fa fa-trash font-16 link"

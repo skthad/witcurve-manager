@@ -5,6 +5,7 @@ import {Router} from '@angular/router';
 import {SyllabusService} from '../../_service/syllabus.service';
 import {animate, style, transition, trigger} from '@angular/animations';
 import {AuthoritiesService} from '../../_service/authorities.service';
+import {SubjectService} from '../../_service/subject.service';
 
 @Component({
   selector: 'app-syllabus',
@@ -39,6 +40,7 @@ export class SyllabusComponent implements OnInit {
   modifiedCC = [];
 
   constructor(private syllabusService: SyllabusService,
+              private subjectService: SubjectService,
               private toastr: ToastrService,
               private authService: AuthenticationService,
               private router: Router, private authoritiesService: AuthoritiesService) {}
@@ -181,4 +183,14 @@ export class SyllabusComponent implements OnInit {
     cont.showChildren = !cont.showChildren;
   }
 
+  publishCourse() {
+    const selectedCourseId = this.selectedCourse.id;
+    this.syllabusService.getCourse(selectedCourseId).subscribe(course => {
+      course['contentPublished'] = true;
+      this.subjectService.updateCourse(course).subscribe(updatedCourse => {
+        this.toastr.success('Course has been published', 'Success', { closeButton: true });
+        this.selectedCourse = updatedCourse;
+      });
+    });
+  }
 }
