@@ -12,7 +12,7 @@
         <mat-form-field>
           <mat-select formControlName="selectedGrade" matInput placeholder="Select Grade"
             (selectionChange)="onChange($event)" required>
-            <mat-option>None</mat-option>
+            <mat-option></mat-option>
             <div class="multiple-options" *ngFor="let class of schoolClassList">
               <mat-option [value]="class">{{class}}</mat-option>
             </div>

@@ -54,6 +54,14 @@ export class ExamService {
     getExamSlotsByGradeAndExamId(grade, examId) {
         return this.http.get<any>(`${environment.apiUrl}/api/general-slot-details/grades/${grade}/exams/${examId}`);
     }
+
+    getExamSlotsByExamId(examId) {
+        return this.http.get<any>(`${environment.apiUrl}/api/general-slot-details/exams/${examId}`);
+    }
+
+    createExam(body) {
+      return this.http.post<any>(`${environment.apiUrl}/api/exams`, body);
+    }
     updateExam(body) {
         return this.http.put<any>(`${environment.apiUrl}/api/exams`, body);
     }

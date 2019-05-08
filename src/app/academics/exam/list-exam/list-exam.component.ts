@@ -127,6 +127,6 @@ export class ListExamComponent implements OnInit {
   }
 
   editExam(grade, examId) {
-    this.router.navigate(['/academics/exam/create'], {queryParams : {edit: true, grade: grade, examId: examId}});
+    this.router.navigate(['/academics/exam/create'], {queryParams : {edit: true, examId: examId}});
   }
 }

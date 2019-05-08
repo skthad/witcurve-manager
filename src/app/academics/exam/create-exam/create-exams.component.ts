@@ -59,19 +59,19 @@ export class CreateExamsComponent implements OnInit {
   timeHoursSlotOne: number;
   timeHoursEndSlotOne: number;
   timeHoursSlotTwo: number;
-  timeMiutesSlotOne: number;
   timeHoursEndSlotTwo: number;
-  timeMiutesEndSlotOne: number;
-  timeMiutesSlotTwo: number;
-  timeMiutesEndSlotTwo: number;
+  timeMiutesSlotOne;
+  timeMiutesEndSlotOne;
+  timeMiutesSlotTwo;
+  timeMiutesEndSlotTwo;
   isSlotAdjustmentCompleted = false;
   initialSlotsApiBody: any;
   userContext: any;
   schoolInfoId: any;
   timeAmPmSlotOne = 'AM';
   timeAmPmEndSlotOne = 'AM';
-  timeAmPmSlotTwo = 'AM';
-  timeAmPmEndSlotTwo = 'AM';
+  timeAmPmSlotTwo = '';
+  timeAmPmEndSlotTwo = '';
   slotsData = [];
   @ViewChild(ExamSlotAdjustmentComponent) examSlotAdjustmentComp: ExamSlotAdjustmentComponent ;
 
@@ -99,62 +99,75 @@ export class CreateExamsComponent implements OnInit {
         this.selectedGrade = this.route.snapshot.queryParamMap.get('grade');
         this.examId = this.route.snapshot.queryParamMap.get('examId');
         this.examService.getExamById(this.examId).subscribe(res => {
+          this.firstFormResponse = res;
+          this.examId = res.id;
           this.examName = res.name;
           this.startDate = res.startDate;
           this.endDate = res.endDate;
-          this.selectedGrade = res.grade;
           this.createFirstFormGroup();
-          this.getExamCourseDetails();
+          // this.getExamCourseDetails();
           this.displayOne = true;
         });
       } else {
         this.displayOne = true;
         this.displayThree = true;
         this.createFirstFormGroup();
-      }
-      this.getStandardList();
-      if (this.editMode) {
-        this.examService.getExamSlotsByGradeAndExamId(this.selectedGrade, this.examId).subscribe(
-          res => {
-            this.setInitialSlotsData(res);
-            this.displayTwo = true;
-          }
-        );
-      } else {
+
         this.createSecondFormGroup([]);
         this.displayTwo = true;
       }
+      if (this.editMode) {
+        this.examService.getExamSlotsByExamId(this.examId).subscribe(
+          res => {
+            this.setInitialSlotsData(res);
+            this.displayTwo = true;
+            this.displayThree = true;
+          }
+        );
+      }
+      this.getStandardList();
     }
   }
 
   setInitialSlotsData(res) {
+    const existingGrades = {};
+    let isTwoSlotsUpdated = false;
     if (res.length > 0) {
-      this.initialSlotsApiBody = [];
+      res.forEach((gsd) => {
+        if (!existingGrades[gsd.grade]) {
+          existingGrades[gsd.grade] = [];
+        }
+        existingGrades[gsd.grade].push(gsd);
+        if (existingGrades[gsd.grade].length === 2 && !isTwoSlotsUpdated) {
+          isTwoSlotsUpdated = true;
+          const slotOneEndTime = this.globalService.addDurationToTime(existingGrades[gsd.grade][0].start, existingGrades[gsd.grade][0].duration);
+          const slotTwoEndTime = this.globalService.addDurationToTime(existingGrades[gsd.grade][1].start, existingGrades[gsd.grade][1].duration);
+
+          const slotOneStartTimeObj = this.globalService.getHoursAndMinsFromTimeString(existingGrades[gsd.grade][0].start);
+          const slotOneEndTimeObj = this.globalService.getHoursAndMinsFromTimeString(slotOneEndTime);
+          const slotTwoStartTimeObj = this.globalService.getHoursAndMinsFromTimeString(existingGrades[gsd.grade][1].start);
+          const slotTwoEndTimeObj = this.globalService.getHoursAndMinsFromTimeString(slotTwoEndTime);
+
+          this.timeHoursSlotOne = slotOneStartTimeObj.hour <= 12 ? slotOneStartTimeObj.hour : slotOneStartTimeObj.hour - 12;
+          this.timeHoursEndSlotOne = slotOneEndTimeObj.hour <= 12 ? slotOneEndTimeObj.hour : slotOneEndTimeObj.hour - 12;
+          this.timeHoursSlotTwo = slotTwoStartTimeObj.hour <= 12 ? slotTwoStartTimeObj.hour : slotTwoStartTimeObj.hour - 12;
+          this.timeHoursEndSlotTwo = slotTwoEndTimeObj.hour <= 12 ? slotTwoEndTimeObj.hour : slotTwoEndTimeObj.hour - 12;
+
+          this.timeMiutesSlotOne = slotOneStartTimeObj.minute === 0 ? '00' : slotOneStartTimeObj.minute;
+          this.timeMiutesEndSlotOne = slotOneEndTimeObj.minute === 0 ? '00' : slotOneEndTimeObj.minute;
+          this.timeMiutesSlotTwo = slotTwoStartTimeObj.minute === 0 ? '00' : slotTwoStartTimeObj.minute;
+          this.timeMiutesEndSlotTwo = slotTwoEndTimeObj.minute === 0 ? '00' : slotTwoEndTimeObj.minute;
+
+          this.timeAmPmSlotOne = this.globalService.getAMorPMfromTime(existingGrades[gsd.grade][0].start);
+          this.timeAmPmEndSlotOne = this.globalService.getAMorPMfromTime(slotOneEndTime);
+          this.timeAmPmSlotTwo = this.globalService.getAMorPMfromTime(existingGrades[gsd.grade][1].start);
+          this.timeAmPmEndSlotTwo = this.globalService.getAMorPMfromTime(slotTwoEndTime);
+        }
+      })
       this.slotOneGsdId = +res[0].id;
-      this.timeHoursSlotOne = +res[0].start.slice(2);
-      this.timeMiutesSlotOne = +res[0].start.slice(-2);
-      this.initialSlotsApiBody.push({
-        start: res[0].start,
-        duration: res[0].durationSlotOne,
-        recess: res[0].recess,
-        grade: res[0].grade,
-        status: res[0].status,
-        examId: res[0].examId,
-        id: res[0].id
-      });
+
       if (res.length > 1) {
         this.slotTwoGsdId = +res[1].id;
-        this.timeHoursSlotTwo = +res[1].start.slice(2);
-        this.timeMiutesSlotTwo = +res[1].start.slice(-2);
-        this.initialSlotsApiBody.push({
-          start: res[1].start,
-          duration: res[1].durationSlotOne,
-          recess: res[1].recess,
-          grade: res[1].grade,
-          status: res[1].status,
-          examId: res[1].examId,
-          id: res[1].id
-        });
       }
       this.createSecondFormGroup(res);
       this.slotList = [];
@@ -182,33 +195,41 @@ export class CreateExamsComponent implements OnInit {
     });
   }
 
+  isValidValue(val) {
+    return this.timeHoursSlotOne || this.timeHoursSlotOne === 0;
+  }
+
   createSecondFormGroup(res) {
     if (res.length > 1) {
       this.secondFormGroup = this._formBuilder.group({
-        timeHoursSlotOne: [this.timeHoursSlotOne ? this.timeHoursSlotOne : '', [Validators.required, Validators.max(12), Validators.min(0)]],
-        timeHoursEndSlotOne: [this.timeHoursEndSlotOne ? this.timeHoursEndSlotOne : '', [Validators.required, Validators.max(12), Validators.min(0)]],
-        timeHoursSlotTwo: [this.timeHoursSlotTwo ? this.timeHoursSlotTwo : '', [Validators.max(12), Validators.min(0)]],
-        timeHoursEndSlotTwo: [this.timeHoursEndSlotTwo ? this.timeHoursEndSlotTwo : '', [Validators.max(12), Validators.min(0)]],
-        timeMiutesSlotOne: [this.timeMiutesSlotOne ? this.timeMiutesSlotOne : '', [Validators.required, Validators.max(59), Validators.min(0)]],
-        timeMiutesEndSlotOne: [this.timeMiutesEndSlotOne ? this.timeMiutesEndSlotOne : '', [Validators.required, Validators.max(59), Validators.min(0)]],
-        timeMiutesSlotTwo: [this.timeMiutesSlotTwo ? this.timeMiutesSlotTwo : '', [Validators.max(59), Validators.min(0)]],
-        timeMiutesEndSlotTwo: [this.timeMiutesEndSlotTwo ? this.timeMiutesEndSlotTwo : '', [Validators.max(59), Validators.min(0)]],
+        timeHoursSlotOne: [this.isValidValue(this.timeHoursSlotOne) ? this.timeHoursSlotOne : '', [Validators.required, Validators.max(12), Validators.min(0)]],
+        timeHoursEndSlotOne: [this.isValidValue(this.timeHoursEndSlotOne) ? this.timeHoursEndSlotOne : '', [Validators.required, Validators.max(12), Validators.min(0)]],
+        timeHoursSlotTwo: [this.isValidValue(this.timeHoursSlotTwo) ? this.timeHoursSlotTwo : '', [Validators.max(12), Validators.min(0)]],
+        timeHoursEndSlotTwo: [this.isValidValue(this.timeHoursEndSlotTwo) ? this.timeHoursEndSlotTwo : '', [Validators.max(12), Validators.min(0)]],
+        timeMiutesSlotOne: [this.isValidValue(this.timeMiutesSlotOne) ? this.timeMiutesSlotOne : '', [Validators.required, Validators.max(59), Validators.min(0)]],
+        timeMiutesEndSlotOne: [this.isValidValue(this.timeMiutesEndSlotOne) ? this.timeMiutesEndSlotOne : '', [Validators.required, Validators.max(59), Validators.min(0)]],
+        timeMiutesSlotTwo: [this.isValidValue(this.timeMiutesSlotTwo) ? this.timeMiutesSlotTwo : '', [Validators.max(59), Validators.min(0)]],
+        timeMiutesEndSlotTwo: [this.isValidValue(this.timeMiutesEndSlotTwo) ? this.timeMiutesEndSlotTwo : '', [Validators.max(59), Validators.min(0)]],
+        //@TODO change it based on values
+        timeAmPmSlotOne: [this.timeAmPmSlotOne, [Validators.required]],
+        timeAmPmEndSlotOne: [this.timeAmPmEndSlotOne, [Validators.required]],
+        timeAmPmSlotTwo: [this.timeAmPmSlotTwo, []],
+        timeAmPmEndSlotTwo: [this.timeAmPmEndSlotTwo, []],
       });
     } else {
       this.secondFormGroup = this._formBuilder.group({
-        timeHoursSlotOne: [this.timeHoursSlotOne ? this.timeHoursSlotOne : '', [Validators.required, Validators.max(12), Validators.min(0)]],
-        timeHoursEndSlotOne: [this.timeHoursEndSlotOne ? this.timeHoursEndSlotOne : '', [Validators.required, Validators.max(12), Validators.min(0)]],
+        timeHoursSlotOne: ['', [Validators.required, Validators.max(12), Validators.min(0)]],
+        timeHoursEndSlotOne: ['', [Validators.required, Validators.max(12), Validators.min(0)]],
+        timeMiutesSlotOne: ['', [Validators.required, Validators.max(59), Validators.min(0)]],
+        timeMiutesEndSlotOne: ['', [Validators.required, Validators.max(59), Validators.min(0)]],
+        timeHoursSlotTwo: ['', [Validators.max(12), Validators.min(0)]],
+        timeMiutesSlotTwo: ['', [Validators.max(59), Validators.min(0)]],
+        timeHoursEndSlotTwo: ['', [Validators.max(12), Validators.min(0)]],
+        timeMiutesEndSlotTwo: ['', [Validators.max(59), Validators.min(0)]],
         timeAmPmSlotOne: ['AM', [Validators.required]],
         timeAmPmEndSlotOne: ['AM', [Validators.required]],
         timeAmPmSlotTwo: [null, []],
         timeAmPmEndSlotTwo: [null, []],
-        timeMiutesSlotOne: [this.timeMiutesSlotOne ? this.timeMiutesSlotOne : '', [Validators.required, Validators.max(59), Validators.min(0)]],
-        timeMiutesEndSlotOne: [this.timeMiutesEndSlotOne ? this.timeMiutesEndSlotOne : '', [Validators.required, Validators.max(59), Validators.min(0)]],
-        timeHoursSlotTwo: [this.timeHoursSlotTwo ? this.timeHoursSlotTwo : '', [Validators.max(12), Validators.min(0)]],
-        timeMiutesSlotTwo: [this.timeMiutesSlotTwo ? this.timeMiutesSlotTwo : '', [Validators.max(59), Validators.min(0)]],
-        timeHoursEndSlotTwo: [this.timeHoursEndSlotTwo ? this.timeHoursEndSlotTwo : '', [Validators.max(12), Validators.min(0)]],
-        timeMiutesEndSlotTwo: [this.timeMiutesEndSlotTwo ? this.timeMiutesEndSlotTwo : '', [Validators.max(59), Validators.min(0)]],
-
       });
     }
   }
@@ -225,41 +246,6 @@ export class CreateExamsComponent implements OnInit {
   getMinEndDate() {
     const date: string | null = this.firstFormGroup.controls.startDate.value;
     return date ? new Date(date) : this.minDate;
-  }
-
-  firstStepSubmit(stepper: MatStepper) {
-    if (this.firstFormGroup.valid) {
-      this.startDate = this.getFormattedDate(this.firstFormGroup.controls.startDate.value);
-      this.endDate = this.getFormattedDate(this.firstFormGroup.controls.endDate.value);
-      const apiBody = {
-        startDate: this.startDate,
-        endDate: this.endDate,
-        name: this.firstFormGroup.controls.examName.value,
-        schoolInfoId: this.schoolInfoId
-      };
-      if (this.editMode || this.examId) {
-        apiBody['id'] = this.examId;
-        this.examService.updateExam(apiBody).subscribe((res: any) => {
-          if (res) {
-            this.firstFormResponse = res;
-            this.examId = this.firstFormResponse.id;
-            stepper.next();
-          }
-        }, err => {
-            console.log(err);
-          });
-      } else {
-        this.staffService.createExam(apiBody).subscribe((res: any) => {
-          if (res) {
-            this.firstFormResponse = res;
-            this.examId = this.firstFormResponse.id;
-            stepper.next();
-          }
-        },err => {
-            console.log(err);
-          });
-      }
-    }
   }
 
   getExamCourseDetails() {
@@ -301,6 +287,63 @@ export class CreateExamsComponent implements OnInit {
     this.timeAmPmEndSlotOne = this.secondFormGroup.controls.timeAmPmEndSlotOne.value;
     this.timeAmPmSlotTwo = this.secondFormGroup.controls.timeAmPmSlotTwo.value;
     this.timeAmPmEndSlotTwo = this.secondFormGroup.controls.timeAmPmEndSlotTwo.value;
+  }
+
+  isFirstStepFormAndfirstFormResponseDifferent() {
+    if (!this.firstFormResponse ||
+      this.firstFormResponse.name !== this.firstFormGroup.controls.examName.value ||
+    this.isFirstStepFormAndfirstFormResponseDatesDifferent()) {
+      return true;
+    }
+    return false;
+  }
+
+  isFirstStepFormAndfirstFormResponseDatesDifferent() {
+    if (!this.firstFormResponse || this.firstFormResponse.startDate !== this.getFormattedDate(this.firstFormGroup.controls.startDate.value) ||
+      this.firstFormResponse.endDate !== this.getFormattedDate(this.firstFormGroup.controls.endDate.value)) {
+      return true;
+    }
+    return false;
+  }
+
+  firstStepSubmit(stepper: MatStepper) {
+    stepper.next();
+    //@TODO add popup for date changes
+    //@TODO uncomment once done
+    // if (this.firstFormGroup.valid && this.isFirstStepFormAndfirstFormResponseDifferent()) {
+    //   this.startDate = this.getFormattedDate(this.firstFormGroup.controls.startDate.value);
+    //   this.endDate = this.getFormattedDate(this.firstFormGroup.controls.endDate.value);
+    //   const apiBody = {
+    //     startDate: this.startDate,
+    //     endDate: this.endDate,
+    //     name: this.firstFormGroup.controls.examName.value,
+    //     schoolInfoId: this.schoolInfoId
+    //   };
+    //   if (this.editMode || this.examId) {
+    //     apiBody['id'] = this.examId;
+    //     this.examService.updateExam(apiBody).subscribe((res: any) => {
+    //       if (res) {
+    //         this.firstFormResponse = res;
+    //         this.examId = this.firstFormResponse.id;
+    //         stepper.next();
+    //       }
+    //     }, err => {
+    //       console.log(err);
+    //     });
+    //   } else {
+    //     this.examService.createExam(apiBody).subscribe((res: any) => {
+    //       if (res) {
+    //         this.firstFormResponse = res;
+    //         this.examId = this.firstFormResponse.id;
+    //         stepper.next();
+    //       }
+    //     },err => {
+    //       console.log(err);
+    //     });
+    //   }
+    // } else if (this.firstFormGroup.valid && !this.isFirstStepFormAndfirstFormResponseDifferent()) {
+    //   stepper.next();
+    // }
   }
 
   secondStepSubmit(stepper: MatStepper) {
@@ -449,9 +492,5 @@ export class CreateExamsComponent implements OnInit {
       const unique = x(this.schoolClassList);
       this.schoolClassList = unique;
     });
-  }
-
-  areEqual(obj1, obj2) {
-    return JSON.stringify(obj1) === JSON.stringify(obj2);
   }
 }

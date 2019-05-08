@@ -54,7 +54,7 @@ export class ExamSlotAdjustmentComponent implements OnInit, OnChanges {
           })
         }
         this.slotsData.push({
-          className: this.classesNames[cl],
+          className: cl,
           id: cl,
           slots: slots,
           isActive: true,

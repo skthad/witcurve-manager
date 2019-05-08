@@ -66,9 +66,12 @@ export class GlobalService {
 
       return (hrCurr < 10 ? '0' + hrCurr : hrCurr) + ' :' + (minCurr < 10 ? '0' + minCurr : minCurr);
     }
+    return '';
   }
 
-  /*time should be in hh:mm or hhmm, duration in mins*/
+  /*time should be in hh:mm or hhmm, duration in mins
+  * output hh:mm AM / PM
+  * */
   addAMorPMtoTime(time) {
     if (time) {
       if (!time.includes(':')) {
@@ -80,6 +83,23 @@ export class GlobalService {
       return ((hr > 12 ? '0' + (hr - 12) : hr < 10 ? '0' + hr : hr) + ' :' +
         (min < 10 ? '0' + min : min) + (hr < 12 ? ' AM' : ' PM'));
     }
+    return '';
+  }
+
+  /*time should be in hh:mm or hhmm, duration in mins
+  * output AM / PM
+  * */
+  getAMorPMfromTime(time) {
+    if (time) {
+      if (!time.includes(':')) {
+        time = this.convertTimeValuetoTime(time);
+      }
+      const hr = parseInt(time.split(':')[0], 10);
+      const min = parseInt(time.split(':')[1], 10);
+
+      return hr < 12 ? 'AM' : 'PM'
+    }
+    return '';
   }
 
   /*time should be in hhmm or hh:mm*/
@@ -96,6 +116,11 @@ export class GlobalService {
         minute: min,
         second: 0
       };
+    }
+    return {
+      hour: 0,
+      minute: 0,
+      second: 0
     }
   }
 
