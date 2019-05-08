@@ -50,7 +50,7 @@ export class StaffAttendanceComponent implements OnInit {
           }
         }
         if (!st.isSaved) {
-          st.attendance = null;
+          st.attendance = 'PRESENT';
           st.eventId = null;
           st.isSaved = false;
         }
