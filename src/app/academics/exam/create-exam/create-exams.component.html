@@ -140,6 +140,8 @@
               [timeMiutesEndSlotTwo]=secondFormGroup.controls.timeMiutesEndSlotTwo.value
               [timeAmPmSlotTwo]=secondFormGroup.controls.timeAmPmSlotTwo.value
               [timeAmPmEndSlotTwo]=secondFormGroup.controls.timeAmPmEndSlotTwo.value
+
+              [slotsData]="slotsData"
             ></app-exam-slot-adjustment>
             <div>
               <button mat-button color="primary" (click)="secondStepSubmit(stepper)">Next</button>

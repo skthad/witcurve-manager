@@ -44,9 +44,6 @@ export class CreateExamsComponent implements OnInit {
   selectedGrade: any;
   selectedGradeCourses: any;
   examCreationArray: any[] = [];
-  slotOneGsdId: any;
-  slotTwoGsdId: any;
-  slotList: any[] = [];
   examId: any;
   filteredExamCreationArray: any;
   editMode: any;
@@ -146,9 +143,67 @@ export class CreateExamsComponent implements OnInit {
     this[`timeAmPmEndSlot${slotNum}`] = this.globalService.getAMorPMfromTime(slotEndTime);
   }
 
+  updateSlotsData(existingGrades, isTwoSlotsUpdated, slotOneGsd, slotTwoGsd) {
+    const slotsData = [];
+    this.schoolClassList.forEach((grade) => {
+      /***If gsd for a class exists slot for that grade should be added*/
+      if (existingGrades[grade]) {
+        const gsd = existingGrades[grade][0];
+        const endTime = this.globalService.addDurationToTime(gsd.start, gsd.duration);
+        const slots = [{
+          num: 1,
+          startTime: this.globalService.getHoursAndMinsFromTimeString(gsd.start),
+          endTime: this.globalService.getHoursAndMinsFromTimeString(endTime),
+          isActive: true,
+        }];
+        /***If gsd for same class and slot 2 exists slot should be added for that grade*/
+        if (existingGrades[grade].length > 1) {
+          const gsd2 = existingGrades[grade][1];
+          const endTime2 = this.globalService.addDurationToTime(gsd2.start, gsd2.duration);
+          slots.push({
+            num: 2,
+            startTime: this.globalService.getHoursAndMinsFromTimeString(gsd2.start),
+            endTime: this.globalService.getHoursAndMinsFromTimeString(endTime2),
+            isActive: true,
+          })
+        } else {
+          /***If first slot had gsd, checking for adding 2nd slot as active*/
+          if (isTwoSlotsUpdated) {
+            slots.push({
+              num: 2,
+              startTime: slotTwoGsd.startTime,
+              endTime: slotTwoGsd.endTime,
+              isActive: false,
+            })
+          }
+        }
+        slotsData.push({
+          className: grade,
+          id: grade,
+          slots: slots,
+          isActive: true,
+        })
+      } else {
+        const slots = [{...slotOneGsd}];
+        if (isTwoSlotsUpdated) {slots.push({...slotTwoGsd})}
+        slotsData.push({
+          className: grade,
+          id: grade,
+          slots: slots,
+          isActive: false,
+        })
+      }
+    })
+    this.slotsData = Object.assign([], slotsData);
+  }
+
   setInitialSlotsData(res) {
     const existingGrades = {};
     let isTwoSlotsUpdated = false;
+
+    /***If slot two is available for any grade then these below 2 variables will be updated***/
+    let slotOneGsd = null;
+    let slotTwoGsd = null;
     if (res.length > 0) {
       res.forEach((gsd) => {
         if (!existingGrades[gsd.grade]) {
@@ -159,47 +214,44 @@ export class CreateExamsComponent implements OnInit {
           isTwoSlotsUpdated = true;
           this.updateSlot(existingGrades[gsd.grade][0], 'One');
           this.updateSlot(existingGrades[gsd.grade][1], 'Two');
-          // const slotOneEndTime = this.globalService.addDurationToTime(existingGrades[gsd.grade][0].start, existingGrades[gsd.grade][0].duration);
-          // const slotTwoEndTime = this.globalService.addDurationToTime(existingGrades[gsd.grade][1].start, existingGrades[gsd.grade][1].duration);
-          //
-          // const slotOneStartTimeObj = this.globalService.getHoursAndMinsFromTimeString(existingGrades[gsd.grade][0].start);
-          // const slotOneEndTimeObj = this.globalService.getHoursAndMinsFromTimeString(slotOneEndTime);
-          // const slotTwoStartTimeObj = this.globalService.getHoursAndMinsFromTimeString(existingGrades[gsd.grade][1].start);
-          // const slotTwoEndTimeObj = this.globalService.getHoursAndMinsFromTimeString(slotTwoEndTime);
-          //
-          // this.timeHoursSlotOne = slotOneStartTimeObj.hour <= 12 ? slotOneStartTimeObj.hour : slotOneStartTimeObj.hour - 12;
-          // this.timeHoursEndSlotOne = slotOneEndTimeObj.hour <= 12 ? slotOneEndTimeObj.hour : slotOneEndTimeObj.hour - 12;
-          // this.timeHoursSlotTwo = slotTwoStartTimeObj.hour <= 12 ? slotTwoStartTimeObj.hour : slotTwoStartTimeObj.hour - 12;
-          // this.timeHoursEndSlotTwo = slotTwoEndTimeObj.hour <= 12 ? slotTwoEndTimeObj.hour : slotTwoEndTimeObj.hour - 12;
-          //
-          // this.timeMiutesSlotOne = slotOneStartTimeObj.minute === 0 ? '00' : slotOneStartTimeObj.minute;
-          // this.timeMiutesEndSlotOne = slotOneEndTimeObj.minute === 0 ? '00' : slotOneEndTimeObj.minute;
-          // this.timeMiutesSlotTwo = slotTwoStartTimeObj.minute === 0 ? '00' : slotTwoStartTimeObj.minute;
-          // this.timeMiutesEndSlotTwo = slotTwoEndTimeObj.minute === 0 ? '00' : slotTwoEndTimeObj.minute;
-          //
-          // this.timeAmPmSlotOne = this.globalService.getAMorPMfromTime(existingGrades[gsd.grade][0].start);
-          // this.timeAmPmEndSlotOne = this.globalService.getAMorPMfromTime(slotOneEndTime);
-          // this.timeAmPmSlotTwo = this.globalService.getAMorPMfromTime(existingGrades[gsd.grade][1].start);
-          // this.timeAmPmEndSlotTwo = this.globalService.getAMorPMfromTime(slotTwoEndTime);
+
+          const slotOneEnd = this.globalService.addDurationToTime(existingGrades[gsd.grade][0].start, existingGrades[gsd.grade][0].duration);
+          const slotTwoStart = existingGrades[gsd.grade][1].start;
+          const slotTwoEnd = this.globalService.addDurationToTime(slotTwoStart, existingGrades[gsd.grade][1].duration);
+
+          slotOneGsd = {
+            num: 1,
+            startTime: this.globalService.getHoursAndMinsFromTimeString(existingGrades[gsd.grade][0].start),
+            endTime: this.globalService.getHoursAndMinsFromTimeString(slotOneEnd),
+            isActive: true,
+          }
+          slotTwoGsd = {
+            num: 2,
+            startTime: this.globalService.getHoursAndMinsFromTimeString(slotTwoStart),
+            endTime: this.globalService.getHoursAndMinsFromTimeString(slotTwoEnd),
+            isActive: true,
+          }
         }
       })
-      this.slotOneGsdId = +res[0].id;
-
-      if (res.length > 1) {
-        this.slotTwoGsdId = +res[1].id;
-      }
-      this.createSecondFormGroup(res);
-      this.slotList = [];
-      this.slotList.push({
-        id: this.slotOneGsdId,
-        name: 'Slot 1'
-      });
-      if (this.slotTwoGsdId) {
-        this.slotList.push({
-          id: this.slotTwoGsdId,
-          name: 'Slot 2'
+      if (!isTwoSlotsUpdated) {
+        res.forEach((gsd) => {
+          this.updateSlot(existingGrades[gsd.grade][0], 'One');
+          if (!slotOneGsd) {
+            const slotOneEnd = this.globalService.addDurationToTime(existingGrades[gsd.grade][0].start, existingGrades[gsd.grade][0].duration);
+            slotOneGsd = {
+              num: 1,
+              startTime: this.globalService.getHoursAndMinsFromTimeString(existingGrades[gsd.grade][0]),
+              endTime: this.globalService.getHoursAndMinsFromTimeString(slotOneEnd),
+              isActive: true,
+            }
+          }
         });
       }
+
+      this.updateSlotsData(existingGrades, isTwoSlotsUpdated, slotOneGsd, slotTwoGsd);
+
+      this.createSecondFormGroup(res);
+
     } else {
       this.initialSlotsApiBody = [];
       this.createSecondFormGroup([]);
@@ -374,7 +426,6 @@ export class CreateExamsComponent implements OnInit {
       return;
     }
     this.slotsData = Object.assign([], this.examSlotAdjustmentComp.getSlotsData());
-    console.log(this.slotsData);
     stepper.next();
     //@TODO UNCOMMENT ONCES DONE
     // if (this.secondFormGroup.valid) {

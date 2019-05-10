@@ -12,13 +12,13 @@ import {isNumeric} from "rxjs/util/isNumeric";
 export class ExamSlotAdjustmentComponent implements OnInit, OnChanges {
   @Input() timeHoursSlotOne: number;
   @Input() timeHoursEndSlotOne: number;
-  @Input() timeMiutesSlotOne: number;
-  @Input() timeMiutesEndSlotOne: number;
+  @Input() timeMiutesSlotOne;
+  @Input() timeMiutesEndSlotOne;
 
   @Input() timeHoursSlotTwo: number;
   @Input() timeHoursEndSlotTwo: number;
-  @Input() timeMiutesSlotTwo: number;
-  @Input() timeMiutesEndSlotTwo: number;
+  @Input() timeMiutesSlotTwo;
+  @Input() timeMiutesEndSlotTwo;
 
   @Input() timeAmPmSlotOne: string | null;
   @Input() timeAmPmEndSlotOne: string | null;
@@ -26,7 +26,7 @@ export class ExamSlotAdjustmentComponent implements OnInit, OnChanges {
   @Input() timeAmPmEndSlotTwo: string | null;
   @Input() schoolClassList: any[];
   classesNames: any;
-  slotsData = [];
+  @Input() slotsData = [];
   time:any;
   spinners=false;
 
@@ -44,15 +44,15 @@ export class ExamSlotAdjustmentComponent implements OnInit, OnChanges {
       this.schoolClassList.forEach((cl) => {
         const slots = [{
           num: 1,
-          startTime: {hour: this.getHoursBasedOnMedirian(this.timeHoursSlotOne, this.timeAmPmSlotOne), minute: this.timeMiutesSlotOne},
-          endTime: {hour: this.getHoursBasedOnMedirian(this.timeHoursEndSlotOne, this.timeAmPmEndSlotOne), minute: this.timeMiutesEndSlotOne},
+          startTime: {hour: this.getHoursBasedOnMedirian(this.timeHoursSlotOne, this.timeAmPmSlotOne), minute: parseInt(this.timeMiutesSlotOne)},
+          endTime: {hour: this.getHoursBasedOnMedirian(this.timeHoursEndSlotOne, this.timeAmPmEndSlotOne), minute: parseInt(this.timeMiutesEndSlotOne)},
           isActive: true,
         }];
         if (this.isSlotTwoAdded()) {
           slots.push({
             num: 2,
-            startTime: {hour: this.getHoursBasedOnMedirian(this.timeHoursSlotTwo, this.timeAmPmSlotTwo), minute: this.timeMiutesSlotTwo},
-            endTime: {hour: this.getHoursBasedOnMedirian(this.timeHoursEndSlotTwo, this.timeAmPmEndSlotTwo), minute: this.timeMiutesEndSlotTwo},
+            startTime: {hour: this.getHoursBasedOnMedirian(this.timeHoursSlotTwo, this.timeAmPmSlotTwo), minute: parseInt(this.timeMiutesSlotTwo)},
+            endTime: {hour: this.getHoursBasedOnMedirian(this.timeHoursEndSlotTwo, this.timeAmPmEndSlotTwo), minute: parseInt(this.timeMiutesEndSlotTwo)},
             isActive: true,
           })
         }
@@ -64,7 +64,10 @@ export class ExamSlotAdjustmentComponent implements OnInit, OnChanges {
         })
       })
     }
+  }
 
+  setSlotsData(data) {
+    this.slotsData = Object.assign([], data);
   }
 
   ngOnChanges(changes?: any) {
@@ -84,6 +87,9 @@ export class ExamSlotAdjustmentComponent implements OnInit, OnChanges {
       (changes.timeMiutesEndSlotTwo && (changes.timeMiutesEndSlotTwo.currentValue || changes.timeMiutesEndSlotTwo.currentValue === 0)) ||
       (changes.timeAmPmEndSlotTwo && changes.timeAmPmEndSlotTwo.currentValue)) {
       this.updateSlotsData();
+    }
+    if (changes.slotsData && changes.slotsData.currentValue) {
+      this.slotsData = changes.slotsData.currentValue;
     }
   }
 

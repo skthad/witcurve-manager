@@ -49,7 +49,9 @@ export class GlobalService {
     return '';
   }
 
-  /*time should be in hh:mm or hhmm, duration in mins*/
+  /*time should be in hh:mm or hhmm, duration in mins
+  * Output is hr : min
+  * */
   addDurationToTime(time, duration) {
     if (time && duration) {
       if (!time.includes(':')) {
