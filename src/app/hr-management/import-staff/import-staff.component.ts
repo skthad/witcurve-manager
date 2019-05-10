@@ -128,6 +128,7 @@ export class CSVUploadMessageDialog {
         <tr><td><b>* Gender</b></td> <td>YES</td> <td>This field takes three values - Male, Female, Other</td></tr>
         <tr><td><b>* Primary Mobile Number</b></td> <td>YES</td> <td>This field takes numbers of 10 digit number (Ex: 9876543210).</td></tr>
         <tr><td><b>Secondary Mobile Number</b></td> <td>NO</td> <td>This field takes numbers of 10 digit number (Ex: 9876543210).</td></tr>
+        <tr><td><b>* Email Address</b></td> <td>YES</td> <td>This field takes email as input (Ex: youremailid@domain.ext)</td></tr>
         <tr><td><b>* Date of Birth</b></td> <td>YES</td> <td>This field takes date value in the format “dd/MM/yyyy (Ex: 24th 24th May 1992 can be written as 24/05/1992)”</td></tr>
         <tr><td><b>Blood Group</b></td> <td>NO</td> <td>This field takes these values as input - A+, A-, B+, B-, AB+, AB-, O+, O-</td></tr>
         <tr><td><b>* Type</b></td> <td>YES</td> <td>This field takes two values - Teaching, Non Teaching.</td></tr>
