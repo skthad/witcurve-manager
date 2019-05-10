@@ -121,10 +121,14 @@ export class CSVUploadMessageDialog {
         <tr><td><b>* First Name</b></td> <td>YES</td> <td>Alphanumeric Text</td></tr>
         <tr><td><b>Middle Name</b></td> <td>NO</td> <td>Alphanumeric Text</td></tr>
         <tr><td><b>* Last Name</b></td> <td>YES</td> <td>Alphanumeric Text</td></tr>
+        <tr><td><b>Father Name</b></td> <td>NO</td> <td>Alphanumeric Text</td></tr>
+        <tr><td><b>Mother Name</b></td> <td>NO</td> <td>Alphanumeric Text</td></tr>
+        <tr><td><b>Guardian Name</b></td> <td>NO</td> <td>Alphanumeric Text</td></tr>
         <tr><td><b>* Gender</b></td> <td>YES</td> <td>This field takes three values - Male, Female, Other</td></tr>
         <tr><td><b>* Date of Birth</b></td> <td>YES</td> <td>This field takes date value in the format “dd/MM/yyyy (Ex: 24th 24th May 1992 can be written as 24/05/1992)”</td></tr>
         <tr><td><b>* Registered Mobile Number</b></td> <td>YES</td> <td>This field takes numbers of 10 digit number (Ex: 9876543210).</td></tr>
         <tr><td><b>Alternate Mobile Numbers</b></td> <td>NO</td> <td>This field takes numbers of 10 digit number (Ex: 9876543210).</td></tr>
+        <tr><td><b>Email Address</b></td> <td>NO</td> <td>This field takes email as input (Ex: youremailid@domain.ext)</td></tr>
         <tr><td><b>* Address 1</b></td> <td>YES</td> <td>Alphanumeric Text</td></tr>
         <tr><td><b>Address 2</b></td> <td>NO</td> <td>Alphanumeric Text</td></tr>
         <tr><td><b>* City</b></td> <td>YES</td> <td>Alphanumeric Text</td></tr>
