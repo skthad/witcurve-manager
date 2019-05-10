@@ -94,7 +94,7 @@ export class AddStudentComponent implements OnInit {
       'email': [this.studentInfo ? this.studentInfo.email : null,
         Validators.pattern('^\\w+([\\.-]?\\w+)*@\\w+([\\.-]?\\w+)*(\\.\\w{2,3})+$')],
       'gender': [this.studentInfo ? this.studentInfo.gender : null, [Validators.required]],
-      'nationality': [this.studentInfo ? this.studentInfo.nationality : null],
+      'nationality': [this.studentInfo ? this.studentInfo.nationality : null, Validators.required],
       'religion': [this.studentInfo ? this.studentInfo.religion : null],
       'motherTongue': [this.studentInfo ? this.studentInfo.motherTongue : null],
       'caste': [this.studentInfo ? this.studentInfo.caste : null],
