@@ -1,6 +1,8 @@
 import { Component, Input, OnChanges, OnInit } from '@angular/core';
 import { GlobalConstantsService } from '../../../_service/global-constants.service';
 import { ToastrService } from 'ngx-toastr';
+import { GlobalService } from '../../../_service/global.service';
+import {isNumeric} from "rxjs/util/isNumeric";
 
 @Component({
   selector: 'app-exam-slot-adjustment',
@@ -29,7 +31,8 @@ export class ExamSlotAdjustmentComponent implements OnInit, OnChanges {
   spinners=false;
 
   constructor(private globalConstantService: GlobalConstantsService,
-              private toastr: ToastrService) {}
+              private toastr: ToastrService,
+              private globalService: GlobalService) {}
 
   ngOnInit(): void {
     this.classesNames = this.globalConstantService.getClassWithNames();
@@ -111,7 +114,9 @@ export class ExamSlotAdjustmentComponent implements OnInit, OnChanges {
   }
 
   getDuration(startTime, endTime) {
-    return (endTime.hour * 60 + endTime.minute) - (startTime.hour * 60 + startTime.minute);
+    const startMin = isNumeric(startTime.minute) ? parseInt(startTime.minute): 0;
+    const endMin = isNumeric(endTime.minute) ? parseInt(endTime.minute): 0;
+    return (endTime.hour * 60 + endMin) - (startTime.hour * 60 + startMin);
   }
 
   getDurationString(startTime, endTime) {
