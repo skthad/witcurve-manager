@@ -80,6 +80,8 @@ export class AddStaffComponent implements OnInit {
       'dateOfBirth': [this.staffInfo ? new Date(this.staffInfo.dateOfBirth) : '', Validators.required],
       'primaryPhone': [this.staffInfo ? this.staffInfo.primaryPhone : '', [Validators.required, Validators.pattern('(6|7|8|9)\\d{9}')]],
       'secondaryPhone': [this.staffInfo ? this.staffInfo.secondaryPhone : null, [Validators.pattern('(6|7|8|9)\\d{9}')]],
+      'email': [this.staffInfo ? this.staffInfo.email : null,
+        [Validators.required, Validators.pattern('^\\w+([\\.-]?\\w+)*@\\w+([\\.-]?\\w+)*(\\.\\w{2,3})+$')]],
       'highestEducationalQualification': [this.staffInfo ? this.staffInfo.highestEducationalQualification : ''],
       'aadhaarNo': [this.staffInfo ? this.staffInfo.aadhaarNo : '', [Validators.pattern('^\\d{12}$')]],
       'panNo': [this.staffInfo ? this.staffInfo.panNo : '', [Validators.pattern('^([A-Z]){5}([0-9]){4}([A-Z]){1}?$')]],

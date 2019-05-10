@@ -66,6 +66,29 @@
       </div>
 
       <div class="row">
+        <div class="col-md-4">
+          <mat-form-field class="width-98">
+            <input formControlName="fatherName" matInput placeholder="Father Name">
+            <mat-error *ngIf="studentFormGroup.get('fatherName').errors">{{getErrorMessage('fatherName')}}</mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="col-md-4">
+          <mat-form-field class="width-98">
+            <input formControlName="motherName" matInput placeholder="Mother Name">
+            <mat-error *ngIf="studentFormGroup.get('motherName').errors">{{getErrorMessage('motherName')}}</mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="col-md-4">
+          <mat-form-field class="field" class="width-98 pull-right">
+            <input formControlName="guardianName" matInput placeholder="Guardian Name">
+            <mat-error *ngIf="studentFormGroup.get('guardianName').errors">{{getErrorMessage('guardianName')}}</mat-error>
+          </mat-form-field>
+        </div>
+      </div>
+
+      <div class="row">
         <div class="col-md-6">
           <mat-form-field class="width-98">
             <mat-select required formControlName="gender" placeholder="Gender">
@@ -169,44 +192,72 @@
         </div>
       </div>
 
-      <div>
-        <mat-form-field class="width-49">
-          <mat-select formControlName="bloodGroup" placeholder="Blood Group">
-            <mat-option value="A_POSITIVE">
-              A+
-            </mat-option>
-            <mat-option value="A_NEGATIVE">
-              A-
-            </mat-option>
-            <mat-option value="B_POSITIVE">
-              B+
-            </mat-option>
-            <mat-option value="B_NEGATIVE">
-              B-
-            </mat-option>
-            <mat-option value="AB_POSITIVE">
-              AB+
-            </mat-option>
-            <mat-option value="AB_NEGATIVE">
-              AB-
-            </mat-option>
-            <mat-option value="O_POSITIVE">
-              O+
-            </mat-option>
-            <mat-option value="O_NEGATIVE">
-              O-
-            </mat-option>
-          </mat-select>
-          <mat-error *ngIf="studentFormGroup.get('bloodGroup').errors">{{getErrorMessage('bloodGroup')}}</mat-error>
-        </mat-form-field>
+      <div class="row">
+        <div class="col-md-6">
+          <mat-form-field class="width-98">
+            <mat-select formControlName="bloodGroup" placeholder="Blood Group">
+              <mat-option value="A_POSITIVE">
+                A+
+              </mat-option>
+              <mat-option value="A_NEGATIVE">
+                A-
+              </mat-option>
+              <mat-option value="B_POSITIVE">
+                B+
+              </mat-option>
+              <mat-option value="B_NEGATIVE">
+                B-
+              </mat-option>
+              <mat-option value="AB_POSITIVE">
+                AB+
+              </mat-option>
+              <mat-option value="AB_NEGATIVE">
+                AB-
+              </mat-option>
+              <mat-option value="O_POSITIVE">
+                O+
+              </mat-option>
+              <mat-option value="O_NEGATIVE">
+                O-
+              </mat-option>
+            </mat-select>
+            <mat-error *ngIf="studentFormGroup.get('bloodGroup').errors">{{getErrorMessage('bloodGroup')}}</mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="col-md-6">
+          <mat-form-field class="width-98 pull-right">
+            <input type="email" formControlName="email" matInput placeholder="Email" >
+            <mat-error *ngIf="studentFormGroup.get('email').errors">{{getErrorMessage('email')}}</mat-error>
+          </mat-form-field>
+        </div>
+
       </div>
 
-      <div>
-        <mat-form-field class="width-49">
-          <span matPrefix>+91 &nbsp;</span>
-          <input required formControlName="registeredMobileNumber" matInput placeholder="Registered Mobile Number" >
-          <mat-error *ngIf="studentFormGroup.get('registeredMobileNumber').errors">{{getErrorMessage('registeredMobileNumber')}}</mat-error>
-        </mat-form-field>
+      <div class="row">
+        <div class="col-md-4">
+          <mat-form-field class="width-98">
+            <span matPrefix>+91 &nbsp;</span>
+            <input required formControlName="registeredMobileNumber" matInput placeholder="Registered Mobile Number" >
+            <mat-error *ngIf="studentFormGroup.get('registeredMobileNumber').errors">{{getErrorMessage('registeredMobileNumber')}}</mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="col-md-4">
+          <mat-form-field class="width-98">
+            <span matPrefix>+91 &nbsp;</span>
+            <input formControlName="alternateMobile1" matInput placeholder="Alternate Mobile 1" >
+            <mat-error *ngIf="studentFormGroup.get('alternateMobile1').errors">{{getErrorMessage('alternateMobile1')}}</mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="col-md-4">
+          <mat-form-field class="width-98 pull-right">
+            <span matPrefix>+91 &nbsp;</span>
+            <input formControlName="alternateMobile2" matInput placeholder="Alternate Mobile 2" >
+            <mat-error *ngIf="studentFormGroup.get('alternateMobile2').errors">{{getErrorMessage('alternateMobile2')}}</mat-error>
+          </mat-form-field>
+        </div>
       </div>
     </div>
 
