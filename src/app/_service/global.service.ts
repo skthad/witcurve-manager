@@ -5,6 +5,7 @@ import {StandardService} from './standard.service';
 import {Observable, of, throwError} from 'rxjs';
 import { environment } from '../../environments/environment';
 import {map, catchError} from 'rxjs/operators';
+import { isNumeric } from 'rxjs/internal-compatibility';
 
 @Injectable()
 export class GlobalService {
@@ -124,6 +125,29 @@ export class GlobalService {
       minute: 0,
       second: 0
     }
+  }
+
+  /*time should be {hour: , minute: } and hour is in 24 hr time i.e if PM hour should be 13 or 23  etc*/
+  getTimeInHHMM(time) {
+    let t = '';
+    if (time.hour < 10) {
+      t = '0' + time.hour;
+    } else {
+      t = time.hour;
+    }
+    if (parseInt(time.minute) < 10) {
+      t += '0' + parseInt(time.minute);
+    } else if (parseInt(time.minute)) {
+      t += parseInt(time.minute);
+    }
+    return t;
+  }
+
+  /*startTime, endTime should be {hour: , minute: }*/
+  getDuration(startTime, endTime) {
+    const startMin = isNumeric(startTime.minute) ? parseInt(startTime.minute): 0;
+    const endMin = isNumeric(endTime.minute) ? parseInt(endTime.minute): 0;
+    return (endTime.hour * 60 + endMin) - (startTime.hour * 60 + startMin);
   }
 
   copyObj(obj) {

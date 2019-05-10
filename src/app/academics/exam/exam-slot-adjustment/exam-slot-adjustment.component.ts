@@ -120,9 +120,7 @@ export class ExamSlotAdjustmentComponent implements OnInit, OnChanges {
   }
 
   getDuration(startTime, endTime) {
-    const startMin = isNumeric(startTime.minute) ? parseInt(startTime.minute): 0;
-    const endMin = isNumeric(endTime.minute) ? parseInt(endTime.minute): 0;
-    return (endTime.hour * 60 + endMin) - (startTime.hour * 60 + startMin);
+    return this.globalService.getDuration(startTime, endTime);
   }
 
   getDurationString(startTime, endTime) {

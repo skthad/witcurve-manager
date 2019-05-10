@@ -426,20 +426,19 @@ export class CreateExamsComponent implements OnInit {
       return;
     }
     this.slotsData = Object.assign([], this.examSlotAdjustmentComp.getSlotsData());
+    const gsds = this.getGSDsFromSlotsData(this.slotsData);
     stepper.next();
-    //@TODO UNCOMMENT ONCES DONE
+    // @TODO UNCOMMENT ONCES DONE
     // if (this.secondFormGroup.valid) {
     //   if (this.initialSlotsApiBody && this.initialSlotsApiBody.length > 0) {
     //     this.examService.updateExamSlots({}).subscribe(res => {
     //       if (res) {
-    //         this.setInitialSlotsData(res);
     //         stepper.next();
     //       }
     //     });
     //   } else {
-    //     this.examService.createExamSlots({}).subscribe((res: any) => {
+    //     this.examService.createExamSlots(gsds).subscribe((res: any) => {
     //       if (res) {
-    //         this.setInitialSlotsData(res);
     //         stepper.next();
     //       }
     //     });
@@ -447,6 +446,31 @@ export class CreateExamsComponent implements OnInit {
     // } else {
     //   console.log('invalid form');
     // }
+  }
+
+  //@todo Check based on existing gsds also, means check for edit gsd and delete gsd
+  getGSDsFromSlotsData(slotsData) {
+    const gsds = [];
+    slotsData.forEach((slots) => {
+      if (slots.isActive) {
+        if (slots.slots) {
+          slots.slots.forEach((slot) => {
+            if (slot.isActive) {
+              const gsd = {
+                "start" : this.globalService.getTimeInHHMM(slot.startTime),
+                "duration" : this.globalService.getDuration(slot.startTime, slot.endTime),
+                "grade": slots.id,
+                "status" : "ACTIVE",
+                "examId": this.examId,
+                "slotOrder": slot.num
+              }
+              gsds.push(gsd);
+            }
+          })
+        }
+      }
+    })
+    return gsds;
   }
 
   getCourseList(grade: string) {

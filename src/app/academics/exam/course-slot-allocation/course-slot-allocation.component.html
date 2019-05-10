@@ -36,7 +36,7 @@
     <div *ngIf="selectedGrade && !isSlotsAvailable" >
       <p class="text-center bold">Add slots for this grade</p>
     </div>
-    <div *ngIf="selectedGrade && courses.length === 0" >
+    <div *ngIf="selectedGrade && isSlotsAvailable && courses.length === 0" >
       <p class="text-center bold">Add Courses for this grade</p>
     </div>
   </div>
