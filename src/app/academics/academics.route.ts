@@ -1,11 +1,10 @@
 import { Routes } from '@angular/router';
 import { AcademicsComponent } from './academics.component';
-import { ExamsComponent } from './exams/exams.component';
 import { MarksEntryComponent } from './exam/marks-entry/marks-entry.component';
-import {ExamComponent} from './exam/exam.component';
 import {SyllabusComponent} from './syllabus/syllabus.component';
 import { ResultsComponent } from './results/results.component';
 import { AcademicsGuard } from '../_guards/academics.guard';
+import { EXAM_ROUTE } from './exam/exam.route';
 
 
 const CHILD_ROUTES: Routes = [{
@@ -29,22 +28,7 @@ const CHILD_ROUTES: Routes = [{
     }
 },
 {
-    path: 'exams',
-    component: ExamsComponent,
-    data: {
-      authorities: [],
-      pageTitle: 'exams.title',
-      breadcrumb: 'Exams'
-    },
-},
-{
-    path: 'exam',
-    component: ExamComponent,
-    data: {
-      authorities: [],
-      pageTitle: 'exam.title',
-      breadcrumb: 'Exam'
-    },
+    ...EXAM_ROUTE
 },
 {
     path: 'marks',

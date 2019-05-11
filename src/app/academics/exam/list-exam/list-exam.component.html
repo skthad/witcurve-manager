@@ -1,0 +1,48 @@
+<div class="exam-container">
+
+  <div class="add-exam-btn">
+    <button mat-stroked-button (click)="goToExamCreation()"><i class="fa fa-plus" aria-hidden="true"></i> &nbsp;&nbsp;
+      ADD NEW EXAM</button>
+  </div>
+
+  <hr>
+  <ng-template matStepLabel>Exams List</ng-template>
+  <div class="exam-cards-main">
+    <div *ngIf="showcard">
+      <mat-card class="example-card exam-list" *ngFor="let exam of examsData">
+        <mat-card-header class="exam-header">
+          <mat-card-title>
+            {{exam.name}}
+          </mat-card-title>
+          <div class="status-div">
+              <span class="dot {{exam.status.toLowerCase()}}-background"></span>
+            {{exam.status}}
+          </div>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="exam-content">
+            <div>Start Date : {{exam.startDate}} &nbsp;-&nbsp; End Date : {{exam.endDate}}</div>
+            <hr>
+            <div>Classes applicable:
+              <ng-container *ngIf="exam.grades">
+                <span *ngFor="let grade of exam.grades; let $i = index;">{{grade}}
+                  <span *ngIf="$i !== exam.grades.length - 1">, </span>
+                </span>
+              </ng-container>
+            </div>
+          </div>
+          <div class="clearfix"></div>
+        </mat-card-content>
+        <div class="exam-footer-view" *ngIf="exam.status !== 'RESULTS_DECLARED'">
+          <button mat-stroked-button (click)="goToExam(exam.grade, exam.id)" *ngIf="exam.status === 'PUBLISHED'" >View / Add Marks</button>
+          <button mat-stroked-button (click)="editExam(exam.grade, exam.id)" *ngIf="exam.status === 'DRAFT'">Edit Exam</button>
+          <button mat-stroked-button (click)="showDeleteExamPopup(exam.id)" *ngIf="exam.status === 'DRAFT'">Delete Exam</button>
+          <button mat-stroked-button (click)="publishExam(exam.id, exam.name)"
+                  *ngIf="showPublishButton(exam)">
+            Publish Exam</button>
+        </div>
+      </mat-card>
+    </div>
+  </div>
+</div>
+<app-confirm-popup></app-confirm-popup>

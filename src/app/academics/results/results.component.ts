@@ -7,6 +7,7 @@ import { ExamService } from 'src/app/_service/exam.service';
 import { MatTableDataSource, MatSort } from '@angular/material';
 import { AuthenticationService } from '../../_service/auth.service';
 import { Router } from '@angular/router';
+import { GlobalService } from '../../_service/global.service';
 
 @Component({
   selector: 'app-results',
@@ -35,11 +36,12 @@ export class ResultsComponent implements OnInit {
   selectedSectionId: any;
 
   constructor(private standardService: StandardService,
-    private _formBuilder: FormBuilder,
-    private examService: ExamService,
-    private studentService: StudentService,
-    private router: Router,
-    private authService: AuthenticationService) {
+              private _formBuilder: FormBuilder,
+              private examService: ExamService,
+              private studentService: StudentService,
+              private router: Router,
+              private globalService: GlobalService,
+              private authService: AuthenticationService) {
       this.uc = authService.getUserContext();
       this.startDate = this.uc.currentSessionStartDate;
     this.endDate = this.uc.currentSessionEndDate;
@@ -57,7 +59,7 @@ export class ResultsComponent implements OnInit {
   }
 
   getStandardList() {
-    this.standardService.getStandardListBySchoolId().subscribe((res) => {
+    this.globalService.getStandardListForSchoolInfo().subscribe((res) => {
       this.stdListResponseBody = res;     
       this.schoolClassList = [];
       this.stdListResponseBody.forEach(element => {
@@ -90,7 +92,7 @@ export class ResultsComponent implements OnInit {
         this.showcard = true;
       });
     }
-    this.standardService.getStandardListBySchoolId().subscribe((res) => {
+    this.globalService.getStandardListForSchoolInfo().subscribe((res) => {
       if (res) {
         this.sectionsList = res.filter(standard => standard.grade === this.selectedGrade);
       }

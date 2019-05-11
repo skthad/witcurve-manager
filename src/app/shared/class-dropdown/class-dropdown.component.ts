@@ -32,7 +32,7 @@ export class ClassDropdownComponent implements OnInit {
   }
 
   getGradeList() {
-    this.globalService.getStandardListForSchool()
+    this.globalService.getStandardListForSchoolInfo()
       .subscribe((data) => {
         this.updateGradesList(data);
       });

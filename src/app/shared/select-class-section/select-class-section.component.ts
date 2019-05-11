@@ -52,7 +52,7 @@ export class SelectClassSectionComponent implements OnInit {
   }
 
   updateGradeList() {
-    this.globalService.getStandardListForSchool()
+    this.globalService.getStandardListForSchoolInfo()
       .subscribe((data) => {
         this.csRaw = data;
         this.formatCSRaw();

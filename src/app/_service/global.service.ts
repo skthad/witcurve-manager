@@ -5,6 +5,7 @@ import {StandardService} from './standard.service';
 import {Observable, of, throwError} from 'rxjs';
 import { environment } from '../../environments/environment';
 import {map, catchError} from 'rxjs/operators';
+import { isNumeric } from 'rxjs/internal-compatibility';
 
 @Injectable()
 export class GlobalService {
@@ -13,7 +14,7 @@ export class GlobalService {
               private authenticationService: AuthenticationService,
               private standardService: StandardService) { }
 
-  getStandardListForSchool(updated = false): Observable<any> {
+  getStandardListForSchoolInfo(updated = false): Observable<any> {
     if (this.standardList === null || this.standardList === undefined || updated) {
       const schoolInfoId = localStorage.getItem('schoolInfoId');
       this.http.get(`${environment.apiUrl}/api/standards/school-info/${schoolInfoId}`).subscribe((data) => {
@@ -49,7 +50,9 @@ export class GlobalService {
     return '';
   }
 
-  /*time should be in hh:mm or hhmm, duration in mins*/
+  /*time should be in hh:mm or hhmm, duration in mins
+  * Output is hr : min
+  * */
   addDurationToTime(time, duration) {
     if (time && duration) {
       if (!time.includes(':')) {
@@ -66,9 +69,12 @@ export class GlobalService {
 
       return (hrCurr < 10 ? '0' + hrCurr : hrCurr) + ' :' + (minCurr < 10 ? '0' + minCurr : minCurr);
     }
+    return '';
   }
 
-  /*time should be in hh:mm or hhmm, duration in mins*/
+  /*time should be in hh:mm or hhmm, duration in mins
+  * output hh:mm AM / PM
+  * */
   addAMorPMtoTime(time) {
     if (time) {
       if (!time.includes(':')) {
@@ -80,6 +86,23 @@ export class GlobalService {
       return ((hr > 12 ? '0' + (hr - 12) : hr < 10 ? '0' + hr : hr) + ' :' +
         (min < 10 ? '0' + min : min) + (hr < 12 ? ' AM' : ' PM'));
     }
+    return '';
+  }
+
+  /*time should be in hh:mm or hhmm, duration in mins
+  * output AM / PM
+  * */
+  getAMorPMfromTime(time) {
+    if (time) {
+      if (!time.includes(':')) {
+        time = this.convertTimeValuetoTime(time);
+      }
+      const hr = parseInt(time.split(':')[0], 10);
+      const min = parseInt(time.split(':')[1], 10);
+
+      return hr < 12 ? 'AM' : 'PM'
+    }
+    return '';
   }
 
   /*time should be in hhmm or hh:mm*/
@@ -97,6 +120,34 @@ export class GlobalService {
         second: 0
       };
     }
+    return {
+      hour: 0,
+      minute: 0,
+      second: 0
+    }
+  }
+
+  /*time should be {hour: , minute: } and hour is in 24 hr time i.e if PM hour should be 13 or 23  etc*/
+  getTimeInHHMM(time) {
+    let t = '';
+    if (time.hour < 10) {
+      t = '0' + time.hour;
+    } else {
+      t = time.hour;
+    }
+    if (parseInt(time.minute) < 10) {
+      t += '0' + parseInt(time.minute);
+    } else if (parseInt(time.minute)) {
+      t += parseInt(time.minute);
+    }
+    return t;
+  }
+
+  /*startTime, endTime should be {hour: , minute: }*/
+  getDuration(startTime, endTime) {
+    const startMin = isNumeric(startTime.minute) ? parseInt(startTime.minute): 0;
+    const endMin = isNumeric(endTime.minute) ? parseInt(endTime.minute): 0;
+    return (endTime.hour * 60 + endMin) - (startTime.hour * 60 + startMin);
   }
 
   copyObj(obj) {

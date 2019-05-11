@@ -3,7 +3,6 @@ import { RouterModule } from '@angular/router';
 import {WitcurveManagerSharedModule} from '../shared';
 import {ACADEMICS_ROUTE} from './academics.route';
 import {AcademicsComponent} from './academics.component';
-import { ExamsComponent } from './exams/exams.component';
 import {MatStepperModule} from '@angular/material/stepper';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import {MatInputModule} from '@angular/material/input';
@@ -20,10 +19,13 @@ import { ExamComponent } from './exam/exam.component';
 import { MarksEntryComponent } from './exam/marks-entry/marks-entry.component';
 import { SyllabusComponent } from './syllabus/syllabus.component';
 import {SyllabusService} from '../_service/syllabus.service';
-import { StatusDialogComponent } from './exam/status-dialog/status-dialog.component';
 import { MatDialogModule } from '@angular/material';
 import { ResultsComponent } from './results/results.component';
 import {MatExpansionModule} from '@angular/material/expansion';
+import { CreateExamsComponent } from './exam/create-exam/create-exams.component';
+import { ListExamComponent } from './exam/list-exam/list-exam.component';
+import { ExamSlotAdjustmentComponent } from './exam/exam-slot-adjustment/exam-slot-adjustment.component';
+import { CourseSlotAllocationComponent } from './exam/course-slot-allocation/course-slot-allocation.component';
 
 
 @NgModule({
@@ -48,15 +50,16 @@ import {MatExpansionModule} from '@angular/material/expansion';
     ],
     providers: [SyllabusService],
     declarations: [
-        MarksEntryComponent,
+      MarksEntryComponent,
       AcademicsComponent,
-      ExamsComponent,
+      CreateExamsComponent,
       ExamComponent,
       SyllabusComponent,
-      StatusDialogComponent,
-      ResultsComponent
+      ResultsComponent,
+      ListExamComponent,
+      ExamSlotAdjustmentComponent,
+      CourseSlotAllocationComponent
     ],
-    entryComponents: [StatusDialogComponent],
     exports: [FormsModule, ReactiveFormsModule],
     schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })

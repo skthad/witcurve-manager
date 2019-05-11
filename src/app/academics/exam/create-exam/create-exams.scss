@@ -23,23 +23,36 @@ mat-button-toggle.cdk-mouse-focused {
 }
 
 .slots-wrapper {
-    max-width: 800px;
-    mat-list mat-list-item {
-        height: 84px;
-        .list-wrapper {
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
+    width: 800px;
+    .list-wrapper {
+      width: 100%;
+      border-bottom: 1px solid lightgrey;
+      margin-bottom: 20px;
+
+      .item-header {
+        width: 150px;
+        display: inline-block;
+      }
+      .rows-wrapper {
+        width: 170px;
+        display: inline-block;
+        margin-right: 15px;
+        margin-left: 50px;
+
+        .row-name {
+          font-size: 13px;
+          font-weight: bold;
+          text-decoration: underline;
         }
-        .time-wrapper {
-            width: 220px;
-            display: flex;
-            justify-content: space-between;
-            mat-form-field {
-                width: 100px;
-            }
+      }
+
+      .time-wrapper {
+        display: flex;
+        justify-content: space-between;
+        mat-form-field {
+          width: 45px;
         }
+      }
     }
 }
 
@@ -73,3 +86,4 @@ mat-button-toggle.cdk-mouse-focused {
         }
     }
 }
+

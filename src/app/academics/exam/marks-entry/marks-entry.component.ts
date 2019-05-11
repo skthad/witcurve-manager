@@ -6,6 +6,7 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { ExamService } from 'src/app/_service/exam.service';
 import { FormGroup, Validators, FormBuilder } from '@angular/forms';
 import { element } from '@angular/core/src/render3';
+import { GlobalService } from '../../../_service/global.service';
 
 @Component({
   selector: 'app-marks-entry',
@@ -29,11 +30,12 @@ export class MarksEntryComponent implements OnInit {
   section: string;
   noStudentsB: boolean;
   constructor(private route: ActivatedRoute,
-    private router: Router,
-    private examService: ExamService,
-    private standardService: StandardService,
-    private studentService: StudentService,
-    private _formBuilder: FormBuilder, ) { }
+              private router: Router,
+              private examService: ExamService,
+              private standardService: StandardService,
+              private studentService: StudentService,
+              private globalService: GlobalService,
+              private _formBuilder: FormBuilder, ) { }
 
   ngOnInit() {
     this.examId = this.route.snapshot.queryParamMap.get('examId');
@@ -45,7 +47,7 @@ export class MarksEntryComponent implements OnInit {
       this.examSubjects = res.map(exam => exam.course.masterSubject);
 
     });
-    this.standardService.getStandardListBySchoolId().subscribe((res) => {
+    this.globalService.getStandardListForSchoolInfo().subscribe((res) => {
       if (res) {
         this.sectionsList = res.filter(standard => standard.grade === this.grade);
 

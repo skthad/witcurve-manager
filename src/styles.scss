@@ -22,7 +22,6 @@ body {
   font-size: 1.6rem !important;
 }
 
-
 .error-message {
   color: #ab2222;
   margin-bottom: 5px;
@@ -573,5 +572,12 @@ app-section-timetable {
 .section-wise-button {
   .link {
     padding-top: 0.8rem;
+  }
+}
+
+.create-exam-wrapper {
+  .mat-horizontal-content-container {
+    border-top: 20px solid #efefef;
+    padding-top: 10px;
   }
 }

@@ -1,0 +1,105 @@
+<div class="slot-adjustment" *ngIf="isSlotOneAdded() && isValidParentSlotOneDuration()">
+  <p class="text-center font-18 font-weight-bold">Slot adjustment</p>
+  <table class="table table-hover table-bordered">
+    <thead>
+    <tr>
+      <th></th>
+      <th>Class</th>
+      <th class="text-center">First Slot</th>
+      <th class="text-center">Second Slot</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr *ngFor="let slotData of slotsData">
+      <td>
+        <div class="witcurve-checkbox">
+          <input type="checkbox" [(ngModel)]="slotData.isActive" id="slot-checkbox-slot-{{slotData.id}}"
+                 name="slotCheckboxSlot" [checked]="slotData.isActive"/>
+          <label for="slot-checkbox-slot-{{slotData.id}}"></label>
+        </div>
+      </td>
+      <td class="class-name">
+        {{classesNames[slotData.className]}}
+      </td>
+      <td class="text-center slot-td">
+        <ng-container *ngIf="slotData.slots && slotData.slots.length > 0 && slotData.isActive">
+          <div class="slots-wrapper">
+            <div class="slot-checkbox">
+              <div class="witcurve-checkbox">
+                <input type="checkbox" [(ngModel)]="slotData.slots[0].isActive" id="slot-checkbox-slot-one-{{slotData.id}}"
+                       name="slotCheckboxSlotOne"/>
+                <label for="slot-checkbox-slot-one-{{slotData.id}}"></label>
+              </div>
+            </div>
+            <div *ngIf="slotData.slots[0].isActive">
+              <div class="start-time">
+                <p>START TIME</p>
+                <ngb-timepicker [(ngModel)]="slotData.slots[0].startTime" meridian="ON" [spinners]="spinners"></ngb-timepicker>
+              </div>
+              <div class="end-time">
+                <p>END TIME</p>
+                <ngb-timepicker [(ngModel)]="slotData.slots[0].endTime" meridian="ON" [spinners]="spinners"></ngb-timepicker>
+              </div>
+              <div class="duration">
+                <p *ngIf="getDuration(slotData.slots[0].startTime, slotData.slots[0].endTime) > 0">
+                  Duration: {{getDurationString(slotData.slots[0].startTime, slotData.slots[0].endTime)}}
+                </p>
+                <p *ngIf="getDuration(slotData.slots[0].startTime, slotData.slots[0].endTime) <= 0"  class="error-text">
+                  Enter Valid Dates
+                </p>
+              </div>
+            </div>
+            <div *ngIf="!slotData.slots[0].isActive">
+              <p class="not-applicable-text">Exam not applicable</p>
+            </div>
+          </div>
+        </ng-container>
+        <ng-container *ngIf="!slotData.slots || slotData.slots.length === 0 || !slotData.isActive">
+          <p class="not-applicable-text">Exam not applicable</p>
+        </ng-container>
+      </td>
+      <td class="text-center slot-td">
+        <ng-container *ngIf="slotData.slots && slotData.slots.length > 1 && isSlotTwoAdded() && slotData.isActive">
+          <div class="slots-wrapper">
+            <div class="slot-checkbox">
+              <div class="witcurve-checkbox">
+                <input type="checkbox" [(ngModel)]="slotData.slots[1].isActive" id="slot-checkbox-slot-two-{{slotData.id}}"
+                       name="slotCheckboxSlotTwo"/>
+                <label for="slot-checkbox-slot-two-{{slotData.id}}"></label>
+              </div>
+            </div>
+            <div *ngIf="slotData.slots[1].isActive">
+              <div class="start-time">
+                <p>START TIME</p>
+                <ngb-timepicker [(ngModel)]="slotData.slots[1].startTime" meridian="ON" [spinners]="spinners"></ngb-timepicker>
+              </div>
+              <div class="end-time">
+                <p>END TIME</p>
+                <ngb-timepicker [(ngModel)]="slotData.slots[1].endTime" meridian="ON" [spinners]="spinners"></ngb-timepicker>
+              </div>
+              <div class="duration">
+                <p *ngIf="getDuration(slotData.slots[1].startTime, slotData.slots[1].endTime) > 0">
+                  Duration: {{getDurationString(slotData.slots[1].startTime, slotData.slots[1].endTime)}}
+                </p>
+                <p *ngIf="getDuration(slotData.slots[1].startTime, slotData.slots[1].endTime) <= 0"  class="error-text">
+                  Enter Valid Dates
+                </p>
+              </div>
+            </div>
+            <div *ngIf="!slotData.slots[1].isActive">
+              <p class="not-applicable-text">Exam not applicable</p>
+            </div>
+          </div>
+        </ng-container>
+        <ng-container *ngIf="!slotData.slots || slotData.slots.length < 1 || !isSlotTwoAdded() || !slotData.isActive" class="error-text">
+          <p class="not-applicable-text">Exam not applicable</p>
+        </ng-container>
+
+      </td>
+    </tr>
+    </tbody>
+  </table>
+</div>
+<div *ngIf="isSlotOneAdded() && !isValidParentSlotOneDuration()" class="error-text">
+  <p class="text-center font-18 font-weight-bold">Enter valid start and end time in first slot</p>
+</div>

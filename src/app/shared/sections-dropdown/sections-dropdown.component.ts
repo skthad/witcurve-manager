@@ -54,7 +54,7 @@ export class SectionsDropdownComponent implements OnInit, OnChanges {
   }
 
   getGradeList() {
-    this.globalService.getStandardListForSchool()
+    this.globalService.getStandardListForSchoolInfo()
       .subscribe((data) => {
         this.updateGradesList(data);
       });

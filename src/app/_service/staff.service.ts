@@ -144,10 +144,6 @@ export class StaffService {
     return this.http.post(`${environment.apiUrl}/api/substitutions`, sub);
   }
 
-  createExam(body) {
-    return this.http.post<any>(`${environment.apiUrl}/api/exams`, body);
-  }
-
   getCourseBySchoolInfoAndGrade(grade: string, schoolInfoId = 1) {
     const scId = localStorage.getItem('schoolInfoId');
     return this.http.get<any>(`${environment.apiUrl}/api/courses/school-info/${scId}/grades/${grade}`);

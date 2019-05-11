@@ -7,12 +7,26 @@ import { AuthenticationService } from './auth.service';
 export class ExamService {
     constructor(private http: HttpClient, private authService: AuthenticationService) { }
 
+    getExamsBySchoolInfo(schoolInfoId, startDate, endDate) {
+        return this.http.get<any>(`${environment.apiUrl}/api/exams/school-info/${schoolInfoId}?fromDate=${startDate}&endDate=${endDate}`);
+    }
+
     getExamsBySchoolInfoAndGrade(examData: any) {
         return this.http.get<any>(`${environment.apiUrl}/api/exams/school-info/${examData.schoolInfo}/grades/${examData.grade}?startDate=${examData.startDate}&endDate=${examData.endDate}`);
     }
 
     getExamCourseDetailsByGradeAndExamId(grade, examId) {
         return this.http.get<any>(`${environment.apiUrl}/api/exam-course-details/grades/${grade}/exams/${examId}`);
+    }
+
+    /*By list of grades*/
+    getExamCourseDetailsByGradesAndExamId(grades: any[], examId) {
+        return this.http.get<any>(`${environment.apiUrl}/api/exam-course-details/exams/${examId}?grades=${grades}`);
+    }
+
+    /*By list of grades*/
+    getExamCourseDetailsByExamId(examId) {
+        return this.http.get<any>(`${environment.apiUrl}/api/exam-course-details/exams/${examId}`);
     }
 
     deleteExamSlotsByGradeAndExamId(grade, examId) {
@@ -54,8 +68,19 @@ export class ExamService {
     getExamSlotsByGradeAndExamId(grade, examId) {
         return this.http.get<any>(`${environment.apiUrl}/api/general-slot-details/grades/${grade}/exams/${examId}`);
     }
+
+    getExamSlotsByExamId(examId) {
+        return this.http.get<any>(`${environment.apiUrl}/api/general-slot-details/exams/${examId}`);
+    }
+
+    createExam(body) {
+      return this.http.post<any>(`${environment.apiUrl}/api/exams`, body);
+    }
     updateExam(body) {
         return this.http.put<any>(`${environment.apiUrl}/api/exams`, body);
+    }
+    createExamCourseDetails(body, examId) {
+        return this.http.post<any>(`${environment.apiUrl}/api/exam-course-details/exams/${examId}`, body);
     }
     updateExamCourseDetails(body, examId) {
         return this.http.put<any>(`${environment.apiUrl}/api/exam-course-details/exams/${examId}`, body);
@@ -63,6 +88,10 @@ export class ExamService {
 
     deleteExamSlotById(id) {
         return this.http.delete<any>(`${environment.apiUrl}/api/general-slot-details/${id}`);
+    }
+
+    deleteExamSlotByGsdIds(gsdIds) {
+        return this.http.delete<any>(`${environment.apiUrl}/api/general-slot-details/exams?gsdIds=${gsdIds}`);
     }
 
     // api/exams/1004?status=DRAFT
