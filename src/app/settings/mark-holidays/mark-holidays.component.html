@@ -2,7 +2,10 @@
   <div class="row">
     <div class="col-md-4">
       <h3>Upcoming Holidays:</h3>
-
+      <div *ngFor="let h of holidayList; let i = index" class="margin-bottom-20 margin-top-20 holiday">
+        <h4><b>{{h.name}}</b>({{h.date}})</h4>
+        <div>{{h.description}}</div>
+      </div>
     </div>
 
     <div class="col-md-8">
