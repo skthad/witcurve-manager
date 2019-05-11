@@ -559,13 +559,13 @@ export class CreateExamsComponent implements OnInit, OnDestroy {
           if (dateSlot.course.id) {
             courseData.id = dateSlot.id;
             existingCoursesDate.push(courseData);
-            this.examGradeStatus[grade] = 'exists';
+            this.examGradeStatus[grade] = true;
           } else {
             deleteEcdIds.push(dateSlot.id);
           }
         } else {
           if (dateSlot.course.id) {
-            this.examGradeStatus[grade] = 'exists';
+            this.examGradeStatus[grade] = true;
             existingCoursesDate.push(courseData);
           }
         }
@@ -618,60 +618,6 @@ export class CreateExamsComponent implements OnInit, OnDestroy {
       existingOrNewGsds: existingOrNewGsds,
       deleteGsdIds: deleteGsdIds
     };
-  }
-
-  getCourseList(grade: string) {
-    this.staffService.getCourseBySchoolInfoAndGrade(grade).subscribe((res) => {
-      if (res) {
-        this.selectedGradeCourses = res;
-        if (this.examTable.length !== 0) {
-          const savedData = this.examTable;
-          this.examCreationArray = [];
-          const bufferArray1 = [];
-          const bufferArray2 = [];
-          const bufferArrayCheck = [];
-          savedData.forEach(element => {
-            bufferArray1.push({
-              courseName: element.course.masterSubject,
-              courseId: element.course.id,
-              date: moment(element.date).format('YYYY-MM-DD'),
-              gsdId: element.gsd.id,
-              saved: true,
-              savedId: element.id,
-              fullMarks: element.fullMarks
-            });
-            bufferArrayCheck.push(element.course.id);
-          });
-          this.selectedGradeCourses.forEach(element => {
-            if (bufferArrayCheck.indexOf(element.id) === -1) {
-              bufferArray2.push({
-                courseName: element.masterSubject,
-                courseId: element.id,
-                date: null,
-                gsdId: null,
-                saved: false,
-                savedId: null,
-                fullMarks: null
-              });
-            }
-          });
-          this.examCreationArray = [...bufferArray1, ...bufferArray2];
-        } else {
-          this.examCreationArray = [];
-          this.selectedGradeCourses.forEach(element => {
-            this.examCreationArray.push({
-              courseName: element.masterSubject,
-              courseId: element.id,
-              date: null,
-              gsdId: null,
-              saved: false,
-              savedId: null,
-              fullMarks: null
-            });
-          });
-        }
-      }
-    });
   }
 
   publishExam(id, name) {
