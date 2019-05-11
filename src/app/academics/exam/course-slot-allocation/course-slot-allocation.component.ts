@@ -15,14 +15,15 @@ export class CourseSlotAllocationComponent implements OnChanges {
   @Input() selectedGrade;
   @Input() schoolInfoId;
   @Input() slotsData;
+  /***these are exam start and end date***/
   @Input() startDate;
   @Input() endDate;
+  @Input() initialDateSlots;
+  @Input() activeSchoolClassList;
+  initialDateSlotsObj;
   courses = [];
-  dateSlots = [];
-  isSlotsAvailable = true;
+  dateSlotsObj = {};
   dateArray = [];
-  isSlotOneAviable = true;
-  isSlotTwoAviable = true;
   nonSelectedCourses = [];
   selectedCourseIds = [];
 
@@ -31,11 +32,24 @@ export class CourseSlotAllocationComponent implements OnChanges {
               private toastr: ToastrService) {}
 
   ngOnChanges(changes?: any) {
+    if ((changes.initialDateSlots && changes.initialDateSlots.currentValue)) {
+      this.updateInitialDatesSlotsObject();
+    }
     if ((changes.selectedGrade && changes.selectedGrade.currentValue)) {
       this.gradeChanged();
+    } else {
+      this.updateDatesArray();
+      this.updateDatesAndSlots();
     }
-    this.updateDatesArray();
-    this.updateDatesAndSlots();
+
+  }
+
+  updateInitialDatesSlotsObject() {
+    this.initialDateSlotsObj = {};
+    this.initialDateSlots.forEach((dateSlot) => {
+      const key = dateSlot.date + dateSlot.gsd.id;
+      this.initialDateSlotsObj[key] = dateSlot;
+    })
   }
 
   gradeChanged() {
@@ -43,23 +57,26 @@ export class CourseSlotAllocationComponent implements OnChanges {
     this.selectedCourseIds = [];
     this.subjectService.getCoursesBySchoolInfoAndGrade(this.schoolInfoId, this.selectedGrade).subscribe((data) => {
       this.courses = data;
+      this.courseChanged();
     }, (error) => {
-      console.log(error);
       this.toastr.error(error, 'Error', { closeButton: true });
     });
   }
 
   courseChanged() {
-    this.selectedCourseIds = [];
-    this.selectedCourseIds = this.dateSlots.map((slot) => {
-      if (slot.course) {
-        return slot.course.id;
-      }
-    })
+    if (this.selectedGrade) {
+      this.selectedCourseIds = [];
+      const dateSlots = this.dateSlotsObj[this.selectedGrade].dateSlots;
+      this.selectedCourseIds = dateSlots.map((slot) => {
+        if (slot.course.id) {
+          return slot.course.id;
+        }
+      })
+    }
   }
 
   getDateSlots() {
-    return this.dateSlots;
+    return this.dateSlotsObj;
   }
 
   isCourseAlreadySelected(slot, course) {
@@ -71,20 +88,18 @@ export class CourseSlotAllocationComponent implements OnChanges {
 
   updateDatesAndSlots() {
     if (this.slotsData) {
-      this.isSlotOneAviable = true;
-      this.isSlotTwoAviable = true;
-      this.isSlotsAvailable = true;
       this.slotsData.forEach((slotData) => {
-        if (slotData.id === this.selectedGrade) {
-          this.isSlotOneAviable = slotData.slots && slotData.isActive && slotData.slots[0].isActive;
-          this.isSlotTwoAviable = slotData.slots && slotData.isActive && slotData.slots.length > 1 && slotData.slots[1].isActive;
-          if (!this.isSlotOneAviable && !this.isSlotTwoAviable) {
-            this.isSlotsAvailable = false;
-            return;
-          } else {
-            this.updateDateSlots(slotData);
-            return;
-          }
+        const grade = slotData.id;
+        this.dateSlotsObj[grade] = {}
+        this.dateSlotsObj[grade].isSlotOneAviable = slotData.slots && slotData.isActive && slotData.slots[0].isActive;
+        this.dateSlotsObj[grade].isSlotTwoAviable = slotData.slots && slotData.isActive && slotData.slots.length > 1 && slotData.slots[1].isActive;
+        this.dateSlotsObj[grade].isSlotsAvailable = true;
+        if (!this.dateSlotsObj[grade].isSlotOneAviable && !this.dateSlotsObj[grade].isSlotTwoAviable) {
+          this.dateSlotsObj[grade].isSlotsAvailable = false;
+          return;
+        } else {
+          this.updateDateSlots(slotData);
+          return;
         }
       });
     }
@@ -101,31 +116,59 @@ export class CourseSlotAllocationComponent implements OnChanges {
   }
 
   updateDateSlots(slotData) {
-    this.dateSlots = [];
+    const dateSlots = [];
+    const grade = slotData.id;
     this.dateArray.forEach((date) => {
-      if (this.isSlotOneAviable) {
-        this.dateSlots.push({
-          course: null,
-          date: date,
-          formattedDate: moment(date).format('MMM Do, YYYY'),
-          startTime: this.getFormattedTime(slotData.slots[0].startTime),
-          endTime: this.getFormattedTime(slotData.slots[0].endTime),
-          num: 1,
-          gsdId: slotData.slots[0].gsdId,
-        })
+      if (this.dateSlotsObj[grade].isSlotOneAviable) {
+        const key = date + slotData.slots[0].gsdId;
+        if (this.initialDateSlotsObj[key]) {
+          dateSlots.push({
+            ...this.initialDateSlotsObj[key],
+            formattedDate: moment(date).format('MMM Do, YYYY'),
+            startTime: this.getFormattedTime(slotData.slots[0].startTime),
+            endTime: this.getFormattedTime(slotData.slots[0].endTime),
+            num: 1,
+            gsdId: slotData.slots[0].gsdId,
+          });
+        } else {
+          dateSlots.push({
+            course: {},
+            date: date,
+            formattedDate: moment(date).format('MMM Do, YYYY'),
+            startTime: this.getFormattedTime(slotData.slots[0].startTime),
+            endTime: this.getFormattedTime(slotData.slots[0].endTime),
+            num: 1,
+            fullMarks: 100,
+            gsdId: slotData.slots[0].gsdId,
+          })
+        }
       }
-      if (this.isSlotTwoAviable) {
-        this.dateSlots.push({
-          course: null,
-          date: date,
-          formattedDate: moment(date).format('MMM Do, YYYY'),
-          startTime: this.getFormattedTime(slotData.slots[1].startTime),
-          endTime: this.getFormattedTime(slotData.slots[1].endTime),
-          num: 2,
-          gsdId: slotData.slots[1].gsdId,
-        })
+      if (this.dateSlotsObj[grade].isSlotTwoAviable) {
+        const key = date + slotData.slots[1].gsdId;
+        if (this.initialDateSlotsObj[key]) {
+          dateSlots.push({
+            ...this.initialDateSlotsObj[key],
+            formattedDate: moment(date).format('MMM Do, YYYY'),
+            startTime: this.getFormattedTime(slotData.slots[1].startTime),
+            endTime: this.getFormattedTime(slotData.slots[1].endTime),
+            num: 1,
+            gsdId: slotData.slots[1].gsdId,
+          });
+        } else {
+          dateSlots.push({
+            course: {},
+            date: date,
+            formattedDate: moment(date).format('MMM Do, YYYY'),
+            startTime: this.getFormattedTime(slotData.slots[1].startTime),
+            endTime: this.getFormattedTime(slotData.slots[1].endTime),
+            num: 2,
+            fullMarks: 100,
+            gsdId: slotData.slots[1].gsdId,
+          })
+        }
       }
     })
+    this.dateSlotsObj[grade].dateSlots = dateSlots;
   }
 
   getFormattedTime(time) {

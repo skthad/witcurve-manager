@@ -167,6 +167,8 @@
                 [slotsData]="slotsData"
                 [startDate]="startDate"
                 [endDate]="endDate"
+                [initialDateSlots]="initialDateSlots"
+                [activeSchoolClassList]="activeSchoolClassList"
               >
               </app-course-slot-allocation>
               <div class="form-array">
@@ -184,7 +186,7 @@
           <div  class="fourth-form">
             <ng-template matStepLabel>Submit Exam</ng-template>
             <div class="class-select">
-              <table class="table table-hover">
+              <table class="table table-hover text-center">
                 <thead>
                 <tr>
                   <th>Class</th>
@@ -194,16 +196,19 @@
                 <tbody>
                 <tr *ngFor="let cl of activeSchoolClassList">
                   <td>{{cl}}</td>
-                  <td>
-                    Status
+                  <td *ngIf="examGradeStatus[cl]">
+                    <i class="fa fa-check-circle" style="color: #79d979; font-size: 24px;" aria-hidden="true"></i>
+                  </td>
+                  <td *ngIf="!examGradeStatus[cl]">
+                    <i class="fa fa-exclamation-circle" style="color: red; font-size: 24px;" aria-hidden="true"></i>
                   </td>
                 </tr>
                 </tbody>
               </table>
             </div>
             <div class="footer-submit text-center margin-top-20">
-              <button mat-raised-button color="primary">Save</button>
-              <button mat-raised-button color="primary" style="margin-left: 25px;">Publish</button>
+              <!--<button mat-raised-button color="primary">Save</button>-->
+              <button mat-raised-button color="primary" style="margin-left: 25px;" (click)="publishExam(examId, examName)">Publish</button>
             </div>
           </div>
         </mat-step>
