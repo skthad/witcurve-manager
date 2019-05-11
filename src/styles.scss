@@ -265,7 +265,7 @@ Scroll Bar styling
 ===================================================*/
 /* width */
 ::-webkit-scrollbar {
-  width: 0.7rem;
+  width: 0.9rem;
 }
 
 /* Track */
@@ -276,7 +276,7 @@ Scroll Bar styling
 
 /* Handle */
 ::-webkit-scrollbar-thumb {
-  background: $witcurve-color;
+  background: #a9a9a9;
   border-radius: 1rem;
 }
 

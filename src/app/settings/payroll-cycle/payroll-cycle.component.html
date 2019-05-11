@@ -1,3 +1,30 @@
-<p>
-  payroll-cycle works!
-</p>
+<div class="payroll-wrapper">
+  <div *ngFor="let pp of payrollData; let i = index; let j = index;">
+    <div class="row">
+      <div class="col-md-2 margin-top-20">
+        {{pp.month + ' ' + pp.year}}
+      </div>
+      <div class="col-md-3">
+        <mat-form-field appearance="outline" class="width-98 pull-right">
+          <mat-label>Start Date</mat-label>
+          <input (dateChange)="updateCalcs($event, pp, 'st', j)" [max]="pp.de" matInput [matDatepicker]="i" placeholder="Start Date" [attr.id]="dtPicker1 + i" [(ngModel)]="pp.ds">
+          <mat-datepicker-toggle matSuffix [for]="i"></mat-datepicker-toggle>
+          <mat-datepicker #i></mat-datepicker>
+        </mat-form-field>
+      </div>
+      <div class="col-md-3">
+        <mat-form-field appearance="outline" class="width-98 pull-right">
+          <mat-label>End Date</mat-label>
+          <input (dateChange)="updateCalcs($event, pp, 'nd', j)" [min]="pp.ds" matInput [matDatepicker]="ii" placeholder="End Date" [attr.id]="dtPicker2 + i" [(ngModel)]="pp.de">
+          <mat-datepicker-toggle matSuffix [for]="ii"></mat-datepicker-toggle>
+          <mat-datepicker #ii></mat-datepicker>
+        </mat-form-field>
+      </div>
+      <div class="col-md-3 margin-top-20">
+        Duration:&nbsp; <b>{{moment(pp.de).diff(moment(pp.ds), 'days') + ' Days'}}</b>
+      </div>
+    </div>
+  </div>
+
+  <button mat-raised-button (click)="savePayRoll()">Save Payroll Cycle</button>
+</div>
