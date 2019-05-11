@@ -197,7 +197,7 @@
 
                     <div class="item">
                       <div class="label">Reason:</div>
-                      <div class="value">{{leave.reason}}</div>
+                      <div class="value">{{leave.reason.split('_').join(' ')}}</div>
                     </div>
                     <div class="status text-center padding-10">
                       <a class="md-button" [routerLink]="['/student_info/leave_management']">Go to Leave Management</a>
@@ -220,7 +220,7 @@
 
                     <div class="item">
                       <div class="label">Reason:</div>
-                      <div class="value">{{leave.reason}}</div>
+                      <div class="value">{{leave.reason.split('_').join(' ')}}</div>
                     </div>
 
                     <div class="status text-center padding-10">
