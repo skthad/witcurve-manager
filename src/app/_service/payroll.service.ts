@@ -18,4 +18,8 @@ export class PayrollService {
   getPayrollCyclesForSchoolInfoInTheYear(year) {
     return this.http.get<any>(`${environment.apiUrl}/api/payroll-cycle/school-info/${this.schoolInfoId}?year=${year}`);
   }
+
+  createPayrollCycle(data) {
+    return this.http.post(`${environment.apiUrl}/api/payroll-cycle`, data);
+  }
 }

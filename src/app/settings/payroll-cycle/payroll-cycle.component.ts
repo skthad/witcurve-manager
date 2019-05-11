@@ -3,6 +3,7 @@ import * as moment from 'moment';
 import {AuthenticationService} from '../../_service/auth.service';
 import {Router} from '@angular/router';
 import {PayrollService} from '../../_service/payroll.service';
+import {ToastrService} from 'ngx-toastr';
 
 @Component({
   selector: 'app-payroll-cycle',
@@ -18,7 +19,7 @@ export class PayrollCycleComponent implements OnInit {
   moment = moment;
 
   constructor(private authService: AuthenticationService, private router: Router,
-              private payrollService: PayrollService) { }
+              private payrollService: PayrollService, private toastr: ToastrService,) { }
 
   ngOnInit() {
     console.log(moment.months());
@@ -35,13 +36,18 @@ export class PayrollCycleComponent implements OnInit {
           for (const m of months) {
             data.push({
               schoolInfoId: this.schoolInfoId,
-              month: m,
+              month: m.toUpperCase(),
               year: this.currentYear,
               cycleStart: moment(this.currentYear + '-' + m, 'YYYY-MMMM').startOf('month').format('YYYY-MM-DD'),
               cycleEnd: moment(this.currentYear + '-' + m, 'YYYY-MMMM').endOf('month').format('YYYY-MM-DD'),
               ds: new Date(moment(this.currentYear + '-' + m, 'YYYY-MMMM').startOf('month').format('YYYY-MM-DD')),
               de: new Date(moment(this.currentYear + '-' + m, 'YYYY-MMMM').endOf('month').format('YYYY-MM-DD')),
             });
+          }
+        } else {
+          for (const d of data) {
+            d.ds = new Date(d.cycleStart);
+            d.de = new Date(d.cycleEnd);
           }
         }
 
@@ -74,6 +80,14 @@ export class PayrollCycleComponent implements OnInit {
       this.payrollData[ind].ds = new Date(moment(ev.value).subtract(1, 'days').format('YYYY-MM-DD'));
     }
     console.log(this.payrollData);
+  }
+
+  savePayRoll() {
+    this.payrollService.createPayrollCycle(this.payrollData).subscribe(data => {
+      this.toastr.success('Payroll Saved', 'Error', { closeButton: true });
+    }, err => {
+      this.toastr.error('err', 'Error', { closeButton: true });
+    });
   }
 
 }
