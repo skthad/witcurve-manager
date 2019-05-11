@@ -22,7 +22,7 @@
 
               <div class="item">
                 <div class="label">Reason:</div>
-                <div class="value">{{leave.reason}}</div>
+                <div class="value">{{leave.reason.split('_').join(' ')}}</div>
               </div>
 
               <div class="item">
@@ -49,16 +49,32 @@
       </ng-template>
 
       <div class="margin-top-15">
-        <div class="leave-req margin-top-15 margin-left-15" *ngFor="let leave of approvedLR">
-            <mat-card class="leave-req-card">
-                <mat-card-header>
-                  <mat-card-title>Name of Applicant: {{leave.staffName}}</mat-card-title>
-                  <mat-card-subtitle>Dates Applied For: {{leave.fromLeaveDate + ' to ' + leave.toLeaveDate}}</mat-card-subtitle>
-                  <mat-card-subtitle>Reason: {{leave.reason}}</mat-card-subtitle>
-                  <mat-card-subtitle>Description: {{leave.description ? leave.description : 'N/A'}}</mat-card-subtitle>
-                  <mat-card-subtitle color="success">status: {{leave.status}}</mat-card-subtitle>
-                </mat-card-header>
-              </mat-card>
+        <div class="leave-req text-center margin-top-15" *ngFor="let leave of approvedLR">
+          <div class="action-taken">
+            <div class="item">
+              <div class="label">Name of Applicant:</div>
+              <div class="value">{{leave.staffName}}</div>
+            </div>
+
+            <div class="item">
+              <div class="label">Dates Applied For:</div>
+              <div class="value">{{leave.fromLeaveDate + ' to ' + leave.toLeaveDate}}</div>
+            </div>
+
+            <div class="item">
+              <div class="label">Reason:</div>
+              <div class="value">{{leave.reason.split('_').join(' ')}}</div>
+            </div>
+
+            <div class="item">
+              <div class="label">Description:</div>
+              <div class="value">{{leave.description ? leave.description : 'N/A'}}</div>
+            </div>
+
+            <div class="status text-center padding-10">
+              <span [ngClass]="leave.status === 'APPROVED' ? 'appr' : 'reje'">{{leave.status}}</span>
+            </div>
+          </div>
         </div>
       </div>
     </mat-tab>
@@ -69,16 +85,32 @@
       </ng-template>
 
       <div class="margin-top-15">
-        <div class="leave-req margin-top-15" *ngFor="let leave of declinedLR">
-            <mat-card class="leave-req-card">
-                <mat-card-header>
-                  <mat-card-title>Name of Applicant: {{leave.staffName}}</mat-card-title>
-                  <mat-card-subtitle>Dates Applied For: {{leave.fromLeaveDate + ' to ' + leave.toLeaveDate}}</mat-card-subtitle>
-                  <mat-card-subtitle>Reason: {{leave.reason}}</mat-card-subtitle>
-                  <mat-card-subtitle>Description: {{leave.description ? leave.description : 'N/A'}}</mat-card-subtitle>
-                  <mat-card-subtitle color="success">status: {{leave.status}}</mat-card-subtitle>
-                </mat-card-header>
-              </mat-card>
+        <div class="leave-req text-center margin-top-15" *ngFor="let leave of declinedLR">
+          <div class="action-taken">
+            <div class="item">
+              <div class="label">Name of Applicant:</div>
+              <div class="value">{{leave.staffName}}</div>
+            </div>
+
+            <div class="item">
+              <div class="label">Dates Applied For:</div>
+              <div class="value">{{leave.fromLeaveDate + ' to ' + leave.toLeaveDate}}</div>
+            </div>
+
+            <div class="item">
+              <div class="label">Reason:</div>
+              <div class="value">{{leave.reason.split('_').join(' ')}}</div>
+            </div>
+
+            <div class="item">
+              <div class="label">Description:</div>
+              <div class="value">{{leave.description ? leave.description : 'N/A'}}</div>
+            </div>
+
+            <div class="status text-center padding-10">
+              <span [ngClass]="leave.status === 'APPROVED' ? 'appr' : 'reje'">{{leave.status}}</span>
+            </div>
+          </div>
         </div>
       </div>
     </mat-tab>
