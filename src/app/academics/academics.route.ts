@@ -4,8 +4,30 @@ import { MarksEntryComponent } from './exam/marks-entry/marks-entry.component';
 import {SyllabusComponent} from './syllabus/syllabus.component';
 import { ResultsComponent } from './results/results.component';
 import { AcademicsGuard } from '../_guards/academics.guard';
-import { EXAM_ROUTE } from './exam/exam.route';
+import {ExamComponent} from './exam/exam.component';
+import {ListExamComponent} from './exam/list-exam/list-exam.component';
+import {CreateExamsComponent} from './exam/create-exam/create-exams.component';
 
+const EXAM_CHILD_ROUTES: Routes = [{
+  path: '',
+  redirectTo: 'list',
+  pathMatch: 'full',
+}, {
+  path: 'list',
+  component: ListExamComponent,
+  data: {
+    authorities: [],
+    breadcrumb: 'All Exams'
+  }
+}, {
+  path: 'create',
+  component: CreateExamsComponent,
+  data: {
+    authorities: [],
+    breadcrumb: 'Create Exam'
+  }
+},
+];
 
 const CHILD_ROUTES: Routes = [{
     path: '',
@@ -19,7 +41,7 @@ const CHILD_ROUTES: Routes = [{
       pageTitle: 'syllabus.title',
       breadcrumb: 'Syllabus'
     }
-},{
+}, {
     path: 'results',
     component: ResultsComponent,
     data: {
@@ -27,9 +49,17 @@ const CHILD_ROUTES: Routes = [{
       breadcrumb: 'Results'
     }
 },
-{
-    ...EXAM_ROUTE
-},
+  {
+    path: 'exam',
+    component: ExamComponent,
+    canActivate: [AcademicsGuard],
+    data: {
+      authorities: [],
+      pageTitle: 'academics.title',
+      breadcrumb: 'Exam'
+    },
+    children: EXAM_CHILD_ROUTES
+  },
 {
     path: 'marks',
     component: MarksEntryComponent,
