@@ -35,6 +35,7 @@ export class ConfirmPopupComponent implements OnInit, OnDestroy {
           return;
         },
         (reason) => {
+          this.confirmPopupService.confirmPopupCancel(data);
           return reason;
         },
       );

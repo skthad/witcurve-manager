@@ -58,6 +58,10 @@ export class CourseSlotAllocationComponent implements OnChanges {
     })
   }
 
+  getDateSlots() {
+    return this.dateSlots;
+  }
+
   isCourseAlreadySelected(slot, course) {
     if (slot.course && slot.course.id === course.id) {
       return false;
@@ -107,6 +111,7 @@ export class CourseSlotAllocationComponent implements OnChanges {
           startTime: this.getFormattedTime(slotData.slots[0].startTime),
           endTime: this.getFormattedTime(slotData.slots[0].endTime),
           num: 1,
+          gsdId: slotData.slots[0].gsdId,
         })
       }
       if (this.isSlotTwoAviable) {
@@ -117,6 +122,7 @@ export class CourseSlotAllocationComponent implements OnChanges {
           startTime: this.getFormattedTime(slotData.slots[1].startTime),
           endTime: this.getFormattedTime(slotData.slots[1].endTime),
           num: 2,
+          gsdId: slotData.slots[1].gsdId,
         })
       }
     })

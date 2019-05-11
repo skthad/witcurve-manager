@@ -10,6 +10,9 @@ import { StaffService } from 'src/app/_service/staff.service';
 import { StandardService } from 'src/app/_service/standard.service';
 import { ExamSlotAdjustmentComponent } from '../exam-slot-adjustment/exam-slot-adjustment.component';
 import { GlobalService } from '../../../_service/global.service';
+import { CourseSlotAllocationComponent } from '../course-slot-allocation/course-slot-allocation.component';
+import { Subscription } from 'rxjs';
+import { ConfirmPopupService } from '../../../shared/confirm-popup/confirm-popup.service';
 
 export interface PeriodicElement {
   date: string;
@@ -37,6 +40,8 @@ export class CreateExamsComponent implements OnInit {
   selectedDate: any;
   baseClassList = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VII', 'IX', 'X', 'XI', 'XII', 'LKG', 'UKG'];
   schoolClassList: any[] = [];
+  /***Based on slots selected this object will be updated***/
+  activeSchoolClassList: any[] = [];
   apiBody1: any;
   startDate: string;
   endDate: string;
@@ -70,7 +75,11 @@ export class CreateExamsComponent implements OnInit {
   timeAmPmSlotTwo = '';
   timeAmPmEndSlotTwo = '';
   slotsData = [];
+  isSecondStepValid = false;
   @ViewChild(ExamSlotAdjustmentComponent) examSlotAdjustmentComp: ExamSlotAdjustmentComponent ;
+  @ViewChild(CourseSlotAllocationComponent) courseSlotAllocationComp: CourseSlotAllocationComponent ;
+  @ViewChild('stepper') stepper: MatStepper ;
+  subscriptionList: Subscription[] = [];
 
   constructor(private _formBuilder: FormBuilder,
               private staffService: StaffService,
@@ -80,7 +89,8 @@ export class CreateExamsComponent implements OnInit {
               private router: Router,
               private route: ActivatedRoute,
               private globalService: GlobalService,
-              private authenticationService: AuthenticationService) {
+              private authenticationService: AuthenticationService,
+              private confirmPopupService: ConfirmPopupService) {
      }
 
   ngOnInit() {
@@ -88,6 +98,17 @@ export class CreateExamsComponent implements OnInit {
     if (!this.userContext) {
       this.router.navigate(['/']);
     } else {
+      this.subscriptionList.push(
+        this.confirmPopupService.confirmDelete.subscribe((data) => {
+          this.confirmFirstStepSubmit(true);
+        }),
+      );
+      this.subscriptionList.push(
+        this.confirmPopupService.confirmCancel.subscribe((data) => {
+          this.createFirstFormGroup();
+          this.stepper.previous();
+        }),
+      );
       this.globalService.getStandardListForSchoolInfo().subscribe((res) => {
         this.updateSchoolClassList(res);
         this.schoolInfoId = localStorage.getItem('schoolInfoId');
@@ -104,16 +125,11 @@ export class CreateExamsComponent implements OnInit {
             this.startDate = res.startDate;
             this.endDate = res.endDate;
             this.createFirstFormGroup();
-            // this.getExamCourseDetails();
+            this.getExamSlotsData();
+            this.getExamCourseDetails();
             this.displayOne = true;
           });
-          this.examService.getExamSlotsByExamId(this.examId).subscribe(
-            res => {
-              this.setInitialSlotsData(res);
-              this.displayTwo = true;
-              this.displayThree = true;
-            }
-          );
+
         } else {
           this.displayOne = true;
           this.displayThree = true;
@@ -155,6 +171,7 @@ export class CreateExamsComponent implements OnInit {
           startTime: this.globalService.getHoursAndMinsFromTimeString(gsd.start),
           endTime: this.globalService.getHoursAndMinsFromTimeString(endTime),
           isActive: true,
+          gsdId: gsd.id,
         }];
         /***If gsd for same class and slot 2 exists slot should be added for that grade*/
         if (existingGrades[grade].length > 1) {
@@ -165,7 +182,8 @@ export class CreateExamsComponent implements OnInit {
             startTime: this.globalService.getHoursAndMinsFromTimeString(gsd2.start),
             endTime: this.globalService.getHoursAndMinsFromTimeString(endTime2),
             isActive: true,
-          })
+            gsdId: gsd2.id,
+          });
         } else {
           /***If first slot had gsd, checking for adding 2nd slot as active*/
           if (isTwoSlotsUpdated) {
@@ -174,7 +192,8 @@ export class CreateExamsComponent implements OnInit {
               startTime: slotTwoGsd.startTime,
               endTime: slotTwoGsd.endTime,
               isActive: false,
-            })
+              gsdId: null,
+            });
           }
         }
         slotsData.push({
@@ -182,18 +201,23 @@ export class CreateExamsComponent implements OnInit {
           id: grade,
           slots: slots,
           isActive: true,
-        })
+        });
       } else {
+        /***If no gsd for a class we add existing one gsd and isActive will be false*/
         const slots = [{...slotOneGsd}];
-        if (isTwoSlotsUpdated) {slots.push({...slotTwoGsd})}
+        slots[0].gsdId = null;
+        if (isTwoSlotsUpdated) {
+          slots.push({...slotTwoGsd});
+          slots[1].gsdId = null;
+        }
         slotsData.push({
           className: grade,
           id: grade,
           slots: slots,
           isActive: false,
-        })
+        });
       }
-    })
+    });
     this.slotsData = Object.assign([], slotsData);
   }
 
@@ -224,15 +248,15 @@ export class CreateExamsComponent implements OnInit {
             startTime: this.globalService.getHoursAndMinsFromTimeString(existingGrades[gsd.grade][0].start),
             endTime: this.globalService.getHoursAndMinsFromTimeString(slotOneEnd),
             isActive: true,
-          }
+          };
           slotTwoGsd = {
             num: 2,
             startTime: this.globalService.getHoursAndMinsFromTimeString(slotTwoStart),
             endTime: this.globalService.getHoursAndMinsFromTimeString(slotTwoEnd),
             isActive: true,
-          }
+          };
         }
-      })
+      });
       if (!isTwoSlotsUpdated) {
         res.forEach((gsd) => {
           this.updateSlot(existingGrades[gsd.grade][0], 'One');
@@ -243,7 +267,8 @@ export class CreateExamsComponent implements OnInit {
               startTime: this.globalService.getHoursAndMinsFromTimeString(existingGrades[gsd.grade][0]),
               endTime: this.globalService.getHoursAndMinsFromTimeString(slotOneEnd),
               isActive: true,
-            }
+              gsdId: gsd.id,
+            };
           }
         });
       }
@@ -258,6 +283,7 @@ export class CreateExamsComponent implements OnInit {
       this.displayTwo = true;
     }
   }
+
   createFirstFormGroup() {
     this.firstFormGroup = this._formBuilder.group({
       examName: [this.examName ? this.examName : '', Validators.required],
@@ -318,12 +344,22 @@ export class CreateExamsComponent implements OnInit {
     return date ? new Date(date) : this.minDate;
   }
 
+  getExamSlotsData() {
+    this.examService.getExamSlotsByExamId(this.examId).subscribe(
+      res => {
+        this.setInitialSlotsData(res);
+        this.displayTwo = true;
+      }
+    );
+  }
+
   getExamCourseDetails() {
-    this.examService.getExamCourseDetailsByGradeAndExamId(this.selectedGrade, this.examId).subscribe(
+    this.examService.getExamCourseDetailsByExamId(this.examId).subscribe(
       res => {
         if (res) {
           this.examTable = res;
-          this.getCourseList(this.selectedGrade);
+          console.log(res);
+          // this.getCourseList(this.selectedGrade);
           this.displayThree = true;
         }
       }
@@ -359,10 +395,29 @@ export class CreateExamsComponent implements OnInit {
     this.timeAmPmEndSlotTwo = this.secondFormGroup.controls.timeAmPmEndSlotTwo.value;
   }
 
+  stepperChanged($event, stepper: MatStepper) {
+    if ($event.previouslySelectedIndex < $event.selectedIndex) {
+      if ($event.selectedIndex === 1) {
+        this.firstStepSubmit();
+      } else if ($event.selectedIndex === 2) {
+        this.secondStepSubmit(stepper);
+        return;
+      } else if ($event.selectedIndex === 3) {
+        this.thirdStepSubmit();
+      }
+    }
+  }
+
+  showExamDatesChangeError() {
+    /*** send the object that you want to get in return after confirming delete in confirmPopupService here as data***/
+    this.confirmPopupService.showPopup.emit({data: {},
+      completeMessage: 'If you change dates all the slots created, courses assigned will be deleted', popUpHeader: 'Are you sure'});
+  }
+
   isFirstStepFormAndfirstFormResponseDifferent() {
     if (!this.firstFormResponse ||
       this.firstFormResponse.name !== this.firstFormGroup.controls.examName.value ||
-    this.isFirstStepFormAndfirstFormResponseDatesDifferent()) {
+      this.isFirstStepFormAndfirstFormResponseDatesDifferent()) {
       return true;
     }
     return false;
@@ -376,70 +431,81 @@ export class CreateExamsComponent implements OnInit {
     return false;
   }
 
-  firstStepSubmit(stepper: MatStepper) {
-    stepper.next();
+  confirmFirstStepSubmit(datesChanged = false) {
+    this.startDate = this.getFormattedDate(this.firstFormGroup.controls.startDate.value);
+    this.endDate = this.getFormattedDate(this.firstFormGroup.controls.endDate.value);
+    const apiBody = {
+      startDate: this.startDate,
+      endDate: this.endDate,
+      name: this.firstFormGroup.controls.examName.value,
+      schoolInfoId: this.schoolInfoId,
+    };
+    if (this.editMode || this.examId) {
+      apiBody['id'] = this.examId;
+      this.examService.updateExam(apiBody).subscribe((res: any) => {
+        if (res) {
+          this.firstFormResponse = res;
+          this.examId = this.firstFormResponse.id;
+          if (datesChanged) {
+            this.setInitialSlotsData([]);
+          }
+        }
+      }, err => {
+        console.log(err);
+      });
+    } else {
+      this.examService.createExam(apiBody).subscribe((res: any) => {
+        if (res) {
+          this.firstFormResponse = res;
+          this.examId = this.firstFormResponse.id;
+        }
+      },err => {
+        console.log(err);
+      });
+    }
+  }
+
+  firstStepSubmit() {
     //@TODO add popup for date changes
     //@TODO uncomment once done
-    // if (this.firstFormGroup.valid && this.isFirstStepFormAndfirstFormResponseDifferent()) {
-    //   this.startDate = this.getFormattedDate(this.firstFormGroup.controls.startDate.value);
-    //   this.endDate = this.getFormattedDate(this.firstFormGroup.controls.endDate.value);
-    //   const apiBody = {
-    //     startDate: this.startDate,
-    //     endDate: this.endDate,
-    //     name: this.firstFormGroup.controls.examName.value,
-    //     schoolInfoId: this.schoolInfoId
-    //   };
-    //   if (this.editMode || this.examId) {
-    //     apiBody['id'] = this.examId;
-    //     this.examService.updateExam(apiBody).subscribe((res: any) => {
-    //       if (res) {
-    //         this.firstFormResponse = res;
-    //         this.examId = this.firstFormResponse.id;
-    //         stepper.next();
-    //       }
-    //     }, err => {
-    //       console.log(err);
-    //     });
-    //   } else {
-    //     this.examService.createExam(apiBody).subscribe((res: any) => {
-    //       if (res) {
-    //         this.firstFormResponse = res;
-    //         this.examId = this.firstFormResponse.id;
-    //         stepper.next();
-    //       }
-    //     },err => {
-    //       console.log(err);
-    //     });
-    //   }
-    // } else if (this.firstFormGroup.valid && !this.isFirstStepFormAndfirstFormResponseDifferent()) {
-    //   stepper.next();
-    // }
+    if (this.firstFormGroup.valid && this.isFirstStepFormAndfirstFormResponseDifferent()) {
+      if (this.isFirstStepFormAndfirstFormResponseDifferent()) {
+        if (this.isFirstStepFormAndfirstFormResponseDatesDifferent()) {
+          this.showExamDatesChangeError();
+          return;
+        }
+        this.confirmFirstStepSubmit();
+      }
+    }
   }
 
   secondStepSubmit(stepper: MatStepper) {
     if (!this.examSlotAdjustmentComp || !this.examSlotAdjustmentComp.isSlotOneAdded() || !this.examSlotAdjustmentComp.isValidParentSlotOneDuration()) {
       this.toastr.error(`Please enter valid dates for in first slot`, 'Error', { closeButton: true });
+      this.isSecondStepValid = false;
       return;
     }
     if (!this.examSlotAdjustmentComp || !this.examSlotAdjustmentComp.checkSlotDataValidity()) {
-      console.log("Second step error");
+      this.isSecondStepValid = false;
       return;
     }
+    this.isSecondStepValid = true;
     this.slotsData = Object.assign([], this.examSlotAdjustmentComp.getSlotsData());
     const gsds = this.getGSDsFromSlotsData(this.slotsData);
-    stepper.next();
     // @TODO UNCOMMENT ONCES DONE
     // if (this.secondFormGroup.valid) {
     //   if (this.initialSlotsApiBody && this.initialSlotsApiBody.length > 0) {
     //     this.examService.updateExamSlots({}).subscribe(res => {
     //       if (res) {
-    //         stepper.next();
+    //
     //       }
+    //     }, err => {
+    //       this.toastr.error(err, 'Error', { closeButton: true });
+    //       stepper.previous();
     //     });
     //   } else {
     //     this.examService.createExamSlots(gsds).subscribe((res: any) => {
     //       if (res) {
-    //         stepper.next();
     //       }
     //     });
     //   }
@@ -448,29 +514,86 @@ export class CreateExamsComponent implements OnInit {
     // }
   }
 
-  //@todo Check based on existing gsds also, means check for edit gsd and delete gsd
+  thirdStepSubmit() {
+    const apibodyUpdated = [];
+    console.log(this.courseSlotAllocationComp.getDateSlots());
+    const courseData = this.getCourseDetailsData(this.courseSlotAllocationComp.getDateSlots());
+    console.log(courseData);
+    // @TODO UNCOMMENT ONCES DONE
+    if (courseData.length > 0) {
+      this.examService.createExamCourseDetails(courseData, this.examId).subscribe((res) => {
+          if (res) {
+            this.toastr.success('Exam Creation Completed Sussesfully', 'Success', { closeButton: true });
+            console.log(res);
+          }
+        },
+        err => {
+          this.toastr.error('Something went wrong, Please call support', 'Error', { closeButton: true });
+        });
+    }
+  }
+
+  getCourseDetailsData(dateSlots): any[] {
+    const coursesDate = [];
+    dateSlots.forEach((dateSlot) => {
+      if (dateSlot.course) {
+        const courseData = {
+          "gsd": {
+            "id": dateSlot.gsdId
+          },
+          "fullMarks": 100,
+          "date": dateSlot.date,
+          "course": {
+            "id": dateSlot.course.id
+          }
+        }
+        coursesDate.push(courseData);
+      }
+    })
+    return coursesDate;
+  }
+
   getGSDsFromSlotsData(slotsData) {
-    const gsds = [];
+    const existingOrNewGsds = [];
+    this.activeSchoolClassList = [];
+    const deleteGsdIds = [];
     slotsData.forEach((slots) => {
       if (slots.isActive) {
         if (slots.slots) {
           slots.slots.forEach((slot) => {
             if (slot.isActive) {
               const gsd = {
-                "start" : this.globalService.getTimeInHHMM(slot.startTime),
-                "duration" : this.globalService.getDuration(slot.startTime, slot.endTime),
-                "grade": slots.id,
-                "status" : "ACTIVE",
-                "examId": this.examId,
-                "slotOrder": slot.num
+                start : this.globalService.getTimeInHHMM(slot.startTime),
+                duration : this.globalService.getDuration(slot.startTime, slot.endTime),
+                grade: slots.id,
+                status : 'ACTIVE',
+                examId: this.examId,
+                slotOrder: slot.num,
+                id: slot.gsdId,
+              };
+              existingOrNewGsds.push(gsd);
+              if (!this.activeSchoolClassList.includes(slots.id)) {
+                this.activeSchoolClassList.push(slots.id);
               }
-              gsds.push(gsd);
+            } else if (slot.gsdId) {
+              deleteGsdIds.push(slot.gsdId);
             }
-          })
+          });
+        }
+      } else {
+        if (slots.slots) {
+          slots.slots.forEach((slot) => {
+            if (slot.gsdId) {
+              deleteGsdIds.push(slot.gsdId);
+            }
+          });
         }
       }
-    })
-    return gsds;
+    });
+    return {
+      existingOrNewGsds: existingOrNewGsds,
+      deleteGsdIds: deleteGsdIds
+    };
   }
 
   getCourseList(grade: string) {
@@ -542,33 +665,6 @@ export class CreateExamsComponent implements OnInit {
 
   getDate(date) {
     return moment(date).format('Do MMM YYYY, dddd');
-  }
-
-  finalSubmit(stepper: MatStepper) {
-    const apibodyUpdated = [];
-    this.examCreationArray.forEach(element => {
-      if (element.date && element.gsdId && element.fullMarks && element.courseId) {
-        apibodyUpdated.push({
-          fullMarks: Number(element.fullMarks),
-          gsd: { id: element.gsdId },
-          date: element.date,
-          id: element.savedId,
-          course: { id: element.courseId }
-        });
-      }
-    });
-    if (apibodyUpdated.length > 0) {
-      this.staffService.createExamCourseDetails(apibodyUpdated, this.examId).subscribe((res) => {
-        if (res) {
-          this.toastr.success('Exam Creation Completed Sussesfully', 'Success', { closeButton: true });
-          stepper.reset();
-          this.router.navigate(['/academics/exam']);
-        }
-      },
-        err => {
-          this.toastr.error('Something went wrong, Please call support', 'Error', { closeButton: true });
-        });
-    }
   }
 
   updateSchoolClassList(data) {

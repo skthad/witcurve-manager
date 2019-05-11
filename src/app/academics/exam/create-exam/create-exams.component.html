@@ -1,5 +1,5 @@
 <div class="wrapper create-exam-wrapper" *ngIf="displayOne && displayTwo && displayThree" >
-    <mat-horizontal-stepper linear #stepper>
+    <mat-horizontal-stepper linear #stepper (selectionChange)="stepperChanged($event, stepper)">
         <mat-step [stepControl]="firstFormGroup" editable="true">
           <form [formGroup]="firstFormGroup" class="first-form" #form1>
             <ng-template matStepLabel>Create Exam</ng-template>
@@ -21,7 +21,7 @@
             </div>
             <br />
             <div>
-              <button mat-button color="primary" (click)="firstStepSubmit(stepper)">Next</button>
+              <button mat-raised-button color="primary" (click)="stepper.next();">Next</button>
             </div>
           </form>
         </mat-step>
@@ -144,23 +144,23 @@
               [slotsData]="slotsData"
             ></app-exam-slot-adjustment>
             <div>
-              <button mat-button color="primary" (click)="secondStepSubmit(stepper)">Next</button>
+              <button mat-raised-button color="primary" (click)="stepper.next();">Next</button>
             </div>
           </form>
         </mat-step>
         <mat-step [stepControl]="" editable="true">
           <div  class="third-form">
             <ng-template matStepLabel>Assign Date and Slots</ng-template>
-            <div class="class-select">
+            <div class="class-select" *ngIf="isSecondStepValid">
               <mat-form-field>
                 <mat-select [(ngModel)]="selectedGrade" placeholder="Class">
-                  <div class="multiple-options" *ngFor="let class of schoolClassList">
-                    <mat-option [value]="class">{{class}}</mat-option>
+                  <div class="multiple-options" *ngFor="let cl of activeSchoolClassList">
+                    <mat-option [value]="cl">{{cl}}</mat-option>
                   </div>
                 </mat-select>
               </mat-form-field>
             </div>
-            <div class="time-table-wrapper">
+            <div class="time-table-wrapper" *ngIf="isSecondStepValid">
               <app-course-slot-allocation
                 [selectedGrade]="selectedGrade"
                 [schoolInfoId]="schoolInfoId"
@@ -171,11 +171,42 @@
               </app-course-slot-allocation>
               <div class="form-array">
                 <div class="button">
-                    <button mat-button color="primary" (click)="finalSubmit(stepper)">Save</button>
+                    <button mat-raised-button color="primary" (click)="stepper.next();">Next</button>
                 </div>
               </div>
+            </div>
+            <div *ngIf="!isSecondStepValid">
+              Please enter valid slots in 'Create Slots Timings' step
+            </div>
+          </div>
+        </mat-step>
+        <mat-step [stepControl]="" editable="true">
+          <div  class="fourth-form">
+            <ng-template matStepLabel>Submit Exam</ng-template>
+            <div class="class-select">
+              <table class="table table-hover">
+                <thead>
+                <tr>
+                  <th>Class</th>
+                  <th>Status</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr *ngFor="let cl of activeSchoolClassList">
+                  <td>{{cl}}</td>
+                  <td>
+                    Status
+                  </td>
+                </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="footer-submit text-center margin-top-20">
+              <button mat-raised-button color="primary">Save</button>
+              <button mat-raised-button color="primary" style="margin-left: 25px;">Publish</button>
             </div>
           </div>
         </mat-step>
       </mat-horizontal-stepper>
 </div>
+<app-confirm-popup></app-confirm-popup>

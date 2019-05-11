@@ -39,30 +39,67 @@ export class ExamSlotAdjustmentComponent implements OnInit, OnChanges {
   }
 
   updateSlotsData() {
-    if (this.schoolClassList) {
-      this.slotsData = [];
-      this.schoolClassList.forEach((cl) => {
-        const slots = [{
+    const startTimeSlotOne = {hour: this.getHoursBasedOnMedirian(this.timeHoursSlotOne, this.timeAmPmSlotOne), minute: parseInt(this.timeMiutesSlotOne)};
+    const endTimeSlotOne = {hour: this.getHoursBasedOnMedirian(this.timeHoursEndSlotOne, this.timeAmPmEndSlotOne), minute: parseInt(this.timeMiutesEndSlotOne)};
+    let startTimeSlotTwo = null;
+    let endTimeSlotTwo = null;
+    if (this.isSlotTwoAdded()) {
+      startTimeSlotTwo = {hour: this.getHoursBasedOnMedirian(this.timeHoursSlotTwo, this.timeAmPmSlotTwo), minute: parseInt(this.timeMiutesSlotTwo)};
+      endTimeSlotTwo = {hour: this.getHoursBasedOnMedirian(this.timeHoursEndSlotTwo, this.timeAmPmEndSlotTwo), minute: parseInt(this.timeMiutesEndSlotTwo)};
+    }
+    if (this.slotsData.length > 0) {
+      const finalSlotsData = [];
+      this.slotsData.forEach((slots) => {
+        const sls = [{
           num: 1,
-          startTime: {hour: this.getHoursBasedOnMedirian(this.timeHoursSlotOne, this.timeAmPmSlotOne), minute: parseInt(this.timeMiutesSlotOne)},
-          endTime: {hour: this.getHoursBasedOnMedirian(this.timeHoursEndSlotOne, this.timeAmPmEndSlotOne), minute: parseInt(this.timeMiutesEndSlotOne)},
+          startTime: startTimeSlotOne,
+          endTime: endTimeSlotOne,
           isActive: true,
+          gsdId: slots.slots[0] ? slots.slots[0].gsdId: null,
         }];
-        if (this.isSlotTwoAdded()) {
-          slots.push({
+        if (startTimeSlotTwo) {
+          sls.push({
             num: 2,
-            startTime: {hour: this.getHoursBasedOnMedirian(this.timeHoursSlotTwo, this.timeAmPmSlotTwo), minute: parseInt(this.timeMiutesSlotTwo)},
-            endTime: {hour: this.getHoursBasedOnMedirian(this.timeHoursEndSlotTwo, this.timeAmPmEndSlotTwo), minute: parseInt(this.timeMiutesEndSlotTwo)},
+            startTime: startTimeSlotTwo,
+            endTime: endTimeSlotTwo,
             isActive: true,
+            gsdId: slots.slots[1] ? slots.slots[1].gsdId: null,
           })
         }
-        this.slotsData.push({
-          className: cl,
-          id: cl,
-          slots: slots,
+        finalSlotsData.push({
+          className: slots.className,
+          id: slots.id,
+          slots: sls,
           isActive: true,
         })
-      })
+      });
+      this.slotsData = finalSlotsData;
+    } else {
+      if (this.schoolClassList) {
+        this.slotsData = [];
+        this.schoolClassList.forEach((cl) => {
+          const slots = [{
+            num: 1,
+            startTime: startTimeSlotOne,
+            endTime: endTimeSlotOne,
+            isActive: true,
+          }];
+          if (this.isSlotTwoAdded()) {
+            slots.push({
+              num: 2,
+              startTime: startTimeSlotTwo,
+              endTime: endTimeSlotTwo,
+              isActive: true,
+            })
+          }
+          this.slotsData.push({
+            className: cl,
+            id: cl,
+            slots: slots,
+            isActive: true,
+          })
+        })
+      }
     }
   }
 
