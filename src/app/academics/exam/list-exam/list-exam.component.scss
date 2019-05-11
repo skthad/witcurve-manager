@@ -1,6 +1,43 @@
+$draft: #f75f07 !default;
+$published: #ebf948 !default;
+$results_declared: #00a3ef !default;
+
+.dot {
+  height: 12px;
+  width: 12px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 5px;
+}
+
+.draft-background {
+  background-color: $draft;
+}
+
+.published-background {
+  background-color: $published;
+}
+
+.results-declared-background {
+  background-color: $results_declared;
+}
+
+.exam-header {
+  position: relative;
+
+  .status-div {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    width: 200px;
+    text-align: center;
+    border: 1px solid;
+  }
+}
+
 .exam-list{ padding: 0px;    margin: 0 0 15px 0;}
 .exam-list mat-card-header{  background-color: #f0f0f0;}
-.exam-list mat-card-content{ padding: 15px;}
+.exam-list mat-card-content{ padding: 15px; margin-bottom: 0;}
 .add-exam-btn {text-align: center;}
 .col-num-3, .col-num-2, .col-num-5 {
     display: flex;
@@ -20,8 +57,11 @@
     min-width: 400px;
 }
 .ex-sub{ float: right; width: 240px;}
-.exam-view{ float: left; }
-.exam-view mat-card-actions{ margin: 0px;}
+.exam-footer-view {
+  display: flex;
+  justify-content: space-between;
+  padding:10px;
+}
 .first-form {
     .dates-wrapper {
         mat-form-field {

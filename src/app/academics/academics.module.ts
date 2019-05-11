@@ -19,7 +19,6 @@ import { ExamComponent } from './exam/exam.component';
 import { MarksEntryComponent } from './exam/marks-entry/marks-entry.component';
 import { SyllabusComponent } from './syllabus/syllabus.component';
 import {SyllabusService} from '../_service/syllabus.service';
-import { StatusDialogComponent } from './exam/status-dialog/status-dialog.component';
 import { MatDialogModule } from '@angular/material';
 import { ResultsComponent } from './results/results.component';
 import {MatExpansionModule} from '@angular/material/expansion';
@@ -56,13 +55,11 @@ import { CourseSlotAllocationComponent } from './exam/course-slot-allocation/cou
       CreateExamsComponent,
       ExamComponent,
       SyllabusComponent,
-      StatusDialogComponent,
       ResultsComponent,
       ListExamComponent,
       ExamSlotAdjustmentComponent,
       CourseSlotAllocationComponent
     ],
-    entryComponents: [StatusDialogComponent],
     exports: [FormsModule, ReactiveFormsModule],
     schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })

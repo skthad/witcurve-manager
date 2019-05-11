@@ -1,20 +1,22 @@
 import { MatDialog } from '@angular/material/dialog';
 import { AuthenticationService } from 'src/app/_service/auth.service';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import * as moment from 'moment';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ExamService } from 'src/app/_service/exam.service';
 import { StandardService } from 'src/app/_service/standard.service';
-import { StatusDialogComponent } from '../status-dialog/status-dialog.component';
 import { GlobalService } from 'src/app/_service/global.service';
+import { Subscription } from 'rxjs';
+import { ConfirmPopupService } from '../../../shared/confirm-popup/confirm-popup.service';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-list-exam',
   templateUrl: './list-exam.component.html',
   styleUrls: ['./list-exam.component.scss']
 })
-export class ListExamComponent implements OnInit {
+export class ListExamComponent implements OnInit, OnDestroy {
   firstFormGroup: FormGroup;
   baseClassList = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VII', 'IX', 'X', 'XI', 'XII', 'LKG', 'UKG'];
   schoolClassList: any[] = [];
@@ -24,6 +26,7 @@ export class ListExamComponent implements OnInit {
   userContext: any;
   schoolInfoId: any;
   examStatuses = ['DRAFT', 'PUBLISHED', 'CLOSED'];
+  subscriptionList: Subscription[] = [];
 
   constructor(private router: Router,
               public dialog: MatDialog,
@@ -31,7 +34,9 @@ export class ListExamComponent implements OnInit {
               private _formBuilder: FormBuilder,
               private standardService: StandardService,
               private globalService: GlobalService,
-              private authenticationService: AuthenticationService) {
+              private toastr: ToastrService,
+              private authenticationService: AuthenticationService,
+              private confirmPopupService: ConfirmPopupService) {
   }
 
   examsData: Array<any> = [{}];
@@ -40,11 +45,20 @@ export class ListExamComponent implements OnInit {
     if (!this.userContext) {
       this.router.navigate(['/']);
     } else {
+      this.subscriptionList.push(
+        this.confirmPopupService.confirmDelete.subscribe((data) => {
+          if (data.isPublishExam) {
+            this.confirmPublishExam(data.id)
+          } else {
+            this.deleteExam(data.id);
+          }
+        }),
+      );
       this.schoolInfoId = localStorage.getItem('schoolInfoId');
-      this.getStandardList();
       this.showcard = false;
       this.startDate = new Date(this.userContext.currentSessionStartDate);
       this.endDate = new Date(this.userContext.currentSessionEndDate);
+      this.getExams();
     }
     this.firstFormGroup = this._formBuilder.group({
       examName: ['', Validators.required],
@@ -54,40 +68,23 @@ export class ListExamComponent implements OnInit {
     });
   }
 
+  showDeleteExamPopup(id) {
+    /*** send the object that you want to get in return after confirming delete in confirmPopupService here as data***/
+    this.confirmPopupService.showPopup.emit({data: {id: id, popupType: "deleteExam"}, deleteMessage: 'exam', popUpHeader: 'Are you sure?'});
+  }
+
   goToExamCreation() {
     this.router.navigate(['/academics/exam/create'], {queryParams : {edit: false}});
   }
 
-  getStandardList() {
-    this.globalService.getStandardListForSchoolInfo().subscribe((res) => {
-      let responseBody: any;
-      responseBody = res;
-      this.schoolClassList = [];
-      responseBody.forEach(element => {
-        if (this.baseClassList.indexOf(element.grade) !== -1) {
-          this.schoolClassList.push(element.grade);
-        }
-      });
-      const x = (names) => names.filter((v, i) => names.indexOf(v) === i);
-      const unique = x(this.schoolClassList);
-      this.schoolClassList = unique;
-    });
-  }
-
   getExams() {
-    if (this.firstFormGroup.value.selectedGrade) {
-      const schoolInfo = {
-        startDate: moment(this.startDate).format('YYYY-MM-DD'),
-        endDate: moment(this.endDate).format('YYYY-MM-DD'),
-        schoolInfo: this.schoolInfoId,
-        grade: this.firstFormGroup.value.selectedGrade
-      };
-      this.examService.getExamsBySchoolInfoAndGrade(schoolInfo).subscribe((data) => {
-        this.examsData = data;
-        this.showcard = true;
-      });
-
-    }
+    const startDate= moment(this.startDate).format('YYYY-MM-DD');
+    const endDate= moment(this.endDate).format('YYYY-MM-DD');
+    const schoolInfo = this.schoolInfoId;
+    this.examService.getExamsBySchoolInfo(schoolInfo, startDate, endDate).subscribe((data) => {
+      this.examsData = data;
+      this.showcard = true;
+    });
   }
 
   goToExam(grade, examId) {
@@ -103,30 +100,38 @@ export class ListExamComponent implements OnInit {
     this.examService.deleteExamById(examId).subscribe(
       res => {
         this.getExams();
+      }, err => {
+        this.toastr.error(err, 'Error', { closeButton: true });
       }
     );
   }
 
-  changeStatus(examId , status, name) {
-    const dialogRef = this.dialog.open(StatusDialogComponent, {
-      width: '350px',
-      data: {examId: examId, status: status , examName: name}
-    });
+  publishExam(id, name) {
+    /*** send the object that you want to get in return after confirming delete in confirmPopupService here as data***/
+    this.confirmPopupService.showPopup.emit(
+      {data: {id: id, isPublishExam: true},
+        completeMessage: `Do you want to publish ${name}`,
+        popUpHeader: 'Publish Exam'});
+  }
 
-    dialogRef.afterClosed().subscribe(result => {
-      if (result !== status) {
-        this.updateExamStatus(examId, result);
-      }
+  confirmPublishExam(id) {
+    this.examService.updateExamStatus(id, 'PUBLISHED').subscribe(res => {
+      this.getExams();
+    }, err => {
+      this.toastr.error(err, 'Error', { closeButton: true });
     });
   }
 
-  updateExamStatus(examId: any, status: any) {
-    this.examService.updateExamStatus(examId, status).subscribe(res => {
-      this.getExams();
-    });
+  showPublishButton(exam) {
+    return exam.status === 'DRAFT' && new Date().getTime() < new Date(exam.startDate).getTime();
   }
 
   editExam(grade, examId) {
     this.router.navigate(['/academics/exam/create'], {queryParams : {edit: true, examId: examId}});
+  }
+
+  ngOnDestroy() {
+    this.subscriptionList.forEach((s) => s.unsubscribe());
+    this.subscriptionList = [];
   }
 }

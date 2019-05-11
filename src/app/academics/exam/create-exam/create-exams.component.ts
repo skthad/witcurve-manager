@@ -1,5 +1,5 @@
 import { AuthenticationService } from 'src/app/_service/auth.service';
-import { Component, OnInit, Input, ViewChild } from '@angular/core';
+import { Component, OnInit, Input, ViewChild, OnDestroy } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, FormArray, FormControl } from '@angular/forms';
 import * as moment from 'moment';
 import { MatStepper } from '@angular/material/stepper';
@@ -11,7 +11,7 @@ import { StandardService } from 'src/app/_service/standard.service';
 import { ExamSlotAdjustmentComponent } from '../exam-slot-adjustment/exam-slot-adjustment.component';
 import { GlobalService } from '../../../_service/global.service';
 import { CourseSlotAllocationComponent } from '../course-slot-allocation/course-slot-allocation.component';
-import { Subscription } from 'rxjs';
+import { forkJoin, Subscription } from 'rxjs';
 import { ConfirmPopupService } from '../../../shared/confirm-popup/confirm-popup.service';
 
 export interface PeriodicElement {
@@ -27,7 +27,7 @@ const ELEMENT_DATA: PeriodicElement[] = [
   templateUrl: './create-exams.component.html',
   styleUrls: ['./create-exams.scss']
 })
-export class CreateExamsComponent implements OnInit {
+export class CreateExamsComponent implements OnInit, OnDestroy {
   isLinear = false;
   firstFormGroup: FormGroup;
   secondFormGroup: FormGroup;
@@ -119,6 +119,11 @@ export class CreateExamsComponent implements OnInit {
           this.selectedGrade = this.route.snapshot.queryParamMap.get('grade');
           this.examId = this.route.snapshot.queryParamMap.get('examId');
           this.examService.getExamById(this.examId).subscribe(res => {
+            if (res.status !== 'DRAFT') {
+              this.toastr.error(`Exam ${res.name} can't be edited`, 'Error', { closeButton: true });
+              this.router.navigate(['/academics/exam'], {queryParams : {edit: false}});
+              return;
+            }
             this.firstFormResponse = res;
             this.examId = res.id;
             this.examName = res.name;
@@ -264,7 +269,7 @@ export class CreateExamsComponent implements OnInit {
             const slotOneEnd = this.globalService.addDurationToTime(existingGrades[gsd.grade][0].start, existingGrades[gsd.grade][0].duration);
             slotOneGsd = {
               num: 1,
-              startTime: this.globalService.getHoursAndMinsFromTimeString(existingGrades[gsd.grade][0]),
+              startTime: this.globalService.getHoursAndMinsFromTimeString(existingGrades[gsd.grade][0].start),
               endTime: this.globalService.getHoursAndMinsFromTimeString(slotOneEnd),
               isActive: true,
               gsdId: gsd.id,
@@ -493,25 +498,29 @@ export class CreateExamsComponent implements OnInit {
     this.slotsData = Object.assign([], this.examSlotAdjustmentComp.getSlotsData());
     const gsds = this.getGSDsFromSlotsData(this.slotsData);
     // @TODO UNCOMMENT ONCES DONE
-    // if (this.secondFormGroup.valid) {
-    //   if (this.initialSlotsApiBody && this.initialSlotsApiBody.length > 0) {
-    //     this.examService.updateExamSlots({}).subscribe(res => {
-    //       if (res) {
-    //
-    //       }
-    //     }, err => {
-    //       this.toastr.error(err, 'Error', { closeButton: true });
-    //       stepper.previous();
-    //     });
-    //   } else {
-    //     this.examService.createExamSlots(gsds).subscribe((res: any) => {
-    //       if (res) {
-    //       }
-    //     });
-    //   }
-    // } else {
-    //   console.log('invalid form');
-    // }
+    if (this.secondFormGroup.valid) {
+      this.saveExamSlotCall(gsds, stepper);
+    } else {
+      console.log('invalid form');
+    }
+  }
+
+  saveExamSlotCall(gsds, stepper: MatStepper) {
+    console.log(gsds);
+    if (gsds.existingOrNewGsds.length > 0 || gsds.deleteGsdIds.length > 0) {
+      const responses = [this.examService.createExamSlots(gsds.existingOrNewGsds)];
+      if (gsds.deleteGsdIds.length > 0) {
+        responses.push(this.examService.deleteExamSlotByGsdIds(gsds.deleteGsdIds));
+      }
+      forkJoin(
+        responses
+      ).subscribe(([r1, r2]) => {
+        this.setInitialSlotsData(r2);
+      }, err => {
+        this.toastr.error(err, 'Error', { closeButton: true });
+        stepper.previous();
+      });
+    }
   }
 
   thirdStepSubmit() {
@@ -679,4 +688,9 @@ export class CreateExamsComponent implements OnInit {
     const unique = x(this.schoolClassList);
     this.schoolClassList = unique;
   };
+
+  ngOnDestroy() {
+    this.subscriptionList.forEach((s) => s.unsubscribe());
+    this.subscriptionList = [];
+  }
 }
