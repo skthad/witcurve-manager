@@ -9,6 +9,7 @@ import { DefineGradesComponent } from './define-grades/define-grades.component';
 import {RouterModule} from '@angular/router';
 import {SETTINGS} from './settings.route';
 import {NgxDaterangepickerMd} from 'ngx-daterangepicker-material';
+import {PayrollService} from '../_service/payroll.service';
 
 @NgModule({
   declarations: [PayrollCycleComponent, MarkHolidaysComponent, DefineGradesComponent],
@@ -19,6 +20,7 @@ import {NgxDaterangepickerMd} from 'ngx-daterangepicker-material';
     CommonModule,
     NgxDaterangepickerMd.forRoot(),
     RouterModule.forChild([...SETTINGS]),
-  ]
+  ],
+  providers: [PayrollService]
 })
 export class WitcurveSettingsModule { }

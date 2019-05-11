@@ -2,7 +2,6 @@ import { Component, OnInit } from '@angular/core';
 import {StudentService} from '../../_service/student.service';
 import {AuthenticationService} from '../../_service/auth.service';
 import * as moment from 'moment';
-import {forkJoin} from 'rxjs';
 import {Router} from '@angular/router';
 import {AuthoritiesService} from '../../_service/authorities.service';
 import {ToastrService} from 'ngx-toastr';
