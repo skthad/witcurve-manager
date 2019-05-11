@@ -276,55 +276,98 @@
     <mat-step>
       <ng-template matStepLabel>Payroll</ng-template>
       <form [formGroup]="empPayrollFG" class="add-staff-form margin-top-15">
-        <div class="col-num-3">
-          <mat-form-field class="name">
-            <input matInput formControlName="basicSalary" placeholder="Basic Salary" autocomplete="new-password">
-            <mat-error *ngIf="empPayrollFG.get('basicSalary').errors">{{getErrorMessageP('basicSalary')}}</mat-error>
-          </mat-form-field>
+        <h5>Earnings</h5>
+        <div class="form-section">
+          <div class="row">
+            <div class="col-md-4">
+              <mat-form-field appearance="outline" class="width-98">
+                <mat-label>Basic Salary</mat-label>
+                <input matInput formControlName="basicSalary" placeholder="Basic Salary" autocomplete="new-password">
+                <mat-error *ngIf="empPayrollFG.get('basicSalary').errors">{{getErrorMessageP('basicSalary')}}</mat-error>
+              </mat-form-field>
+            </div>
 
-          <mat-form-field class="name">
-            <input matInput formControlName="houseRentAllowance" placeholder="HRA" autocomplete="new-password">
-            <mat-error *ngIf="empPayrollFG.get('houseRentAllowance').errors">{{getErrorMessageP('houseRentAllowance')}}</mat-error>
-          </mat-form-field>
+            <div class="col-md-4">
+              <mat-form-field appearance="outline" class="width-98">
+                <mat-label>HRA</mat-label>
+                <input matInput formControlName="houseRentAllowance" placeholder="HRA" autocomplete="new-password">
+                <mat-error *ngIf="empPayrollFG.get('houseRentAllowance').errors">{{getErrorMessageP('houseRentAllowance')}}</mat-error>
+              </mat-form-field>
+            </div>
 
-          <mat-form-field class="name">
-            <input formControlName="conveyanceAllowance" matInput placeholder="Conveyance Allowance" autocomplete="new-password">
-            <mat-error *ngIf="empPayrollFG.get('conveyanceAllowance').errors">{{getErrorMessageP('conveyanceAllowance')}}</mat-error>
-          </mat-form-field>
+            <div class="col-md-4">
+              <mat-form-field appearance="outline" class="width-98">
+                <mat-label>Conveyance Allowance</mat-label>
+                <input formControlName="conveyanceAllowance" matInput placeholder="Conveyance Allowance" autocomplete="new-password">
+                <mat-error *ngIf="empPayrollFG.get('conveyanceAllowance').errors">{{getErrorMessageP('conveyanceAllowance')}}</mat-error>
+              </mat-form-field>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-4">
+              <mat-form-field appearance="outline" class="width-98">
+                <mat-label>Managerial Allowance</mat-label>
+                <input matInput formControlName="managerialAllowance" placeholder="Managerial Allowance" autocomplete="new-password">
+                <mat-error *ngIf="empPayrollFG.get('managerialAllowance').errors">{{getErrorMessageP('managerialAllowance')}}</mat-error>
+              </mat-form-field>
+            </div>
+
+            <div class="col-md-4">
+              <mat-form-field appearance="outline" class="width-98">
+                <mat-label>Medical Allowance</mat-label>
+                <input matInput formControlName="medicalAllowance" placeholder="Medical Allowance" autocomplete="new-password">
+                <mat-error *ngIf="empPayrollFG.get('medicalAllowance').errors">{{getErrorMessageP('medicalAllowance')}}</mat-error>
+              </mat-form-field>
+            </div>
+
+            <div class="col-md-4">
+              <mat-form-field appearance="outline" class="width-98">
+                <mat-label>Leave Travel Allowance</mat-label>
+                <input formControlName="leaveTravelAllowance" matInput placeholder="Leave Travel Allowance" autocomplete="new-password">
+                <mat-error *ngIf="empPayrollFG.get('leaveTravelAllowance').errors">{{getErrorMessageP('leaveTravelAllowance')}}</mat-error>
+              </mat-form-field>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-4">
+              <mat-form-field appearance="outline" class="width-98">
+                <mat-label>Misc Earningd</mat-label>
+                <input matInput formControlName="miscEarning" placeholder="Misc Earningd" autocomplete="new-password">
+                <mat-error *ngIf="empPayrollFG.get('miscEarning').errors">{{getErrorMessageP('miscEarning')}}</mat-error>
+              </mat-form-field>
+            </div>
+          </div>
         </div>
 
-        <div class="col-num-3">
-          <mat-form-field class="name">
-            <input matInput formControlName="medicalAllowance" placeholder="Medical Allowance" autocomplete="new-password">
-            <mat-error *ngIf="empPayrollFG.get('medicalAllowance').errors">{{getErrorMessageP('medicalAllowance')}}</mat-error>
-          </mat-form-field>
+        <h5>Deductions</h5>
+        <div class="form-section">
+          <div class="row">
+            <div class="col-md-4">
+              <mat-form-field appearance="outline" class="width-98">
+                <mat-label>Provident Fund</mat-label>
+                <input matInput formControlName="providentFund" placeholder="Provident Fund" autocomplete="new-password">
+                <mat-error *ngIf="empPayrollFG.get('providentFund').errors">{{getErrorMessageP('providentFund')}}</mat-error>
+              </mat-form-field>
+            </div>
 
-          <mat-form-field class="name">
-            <input matInput formControlName="managerialAllowance" placeholder="Managerial Allowance" autocomplete="new-password">
-            <mat-error *ngIf="empPayrollFG.get('managerialAllowance').errors">{{getErrorMessageP('managerialAllowance')}}</mat-error>
-          </mat-form-field>
+            <div class="col-md-4">
+              <mat-form-field appearance="outline" class="width-98">
+                <mat-label>Professional Tax</mat-label>
+                <input matInput formControlName="professionalTax" placeholder="Professional Tax" autocomplete="new-password">
+                <mat-error *ngIf="empPayrollFG.get('professionalTax').errors">{{getErrorMessageP('professionalTax')}}</mat-error>
+              </mat-form-field>
+            </div>
 
-          <mat-form-field class="name">
-            <input formControlName="leaveTravelAllowance" matInput placeholder="Leave Travel Allowance" autocomplete="new-password">
-            <mat-error *ngIf="empPayrollFG.get('leaveTravelAllowance').errors">{{getErrorMessageP('leaveTravelAllowance')}}</mat-error>
-          </mat-form-field>
-        </div>
-
-        <div class="col-num-3">
-          <mat-form-field class="name">
-            <input matInput formControlName="providentFund" placeholder="Provident Fund" autocomplete="new-password">
-            <mat-error *ngIf="empPayrollFG.get('providentFund').errors">{{getErrorMessageP('providentFund')}}</mat-error>
-          </mat-form-field>
-
-          <mat-form-field class="name">
-            <input matInput formControlName="professionalTax" placeholder="Professional Tax" autocomplete="new-password">
-            <mat-error *ngIf="empPayrollFG.get('professionalTax').errors">{{getErrorMessageP('professionalTax')}}</mat-error>
-          </mat-form-field>
-
-          <mat-form-field class="name">
-            <input formControlName="incomeTax" matInput placeholder="Income Tax" autocomplete="new-password">
-            <mat-error *ngIf="empPayrollFG.get('incomeTax').errors">{{getErrorMessageP('incomeTax')}}</mat-error>
-          </mat-form-field>
+            <div class="col-md-4">
+              <mat-form-field appearance="outline" class="width-98">
+                <mat-label>Misc Deductions</mat-label>
+                <input matInput formControlName="miscDeductions" placeholder="Misc Deductions" autocomplete="new-password">
+                <mat-error *ngIf="empPayrollFG.get('miscDeductions').errors">{{getErrorMessageP('miscDeductions')}}</mat-error>
+              </mat-form-field>
+            </div>
+          </div>
         </div>
       </form>
       <button type="submit" mat-raised-button (click)="addPayrollForStaff()">Add/Update Payroll</button>

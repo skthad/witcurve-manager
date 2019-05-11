@@ -19,10 +19,9 @@ export class PayrollCycleComponent implements OnInit {
   moment = moment;
 
   constructor(private authService: AuthenticationService, private router: Router,
-              private payrollService: PayrollService, private toastr: ToastrService,) { }
+              private payrollService: PayrollService, private toastr: ToastrService, ) { }
 
   ngOnInit() {
-    console.log(moment.months());
     this.uc = this.authService.getUserContext();
     this.schoolInfoId = localStorage.getItem('schoolInfoId');
     if (!this.uc) {
@@ -30,7 +29,6 @@ export class PayrollCycleComponent implements OnInit {
     } else {
       this.sessionStartDate = this.uc['currentSessionStartDate'];
       this.payrollService.getPayrollCyclesForSchoolInfoInTheYear(this.currentYear).subscribe(data => {
-        console.log(data);
         if (data.length === 0) {
           let months = moment.months();
           for (const m of months) {
@@ -52,14 +50,11 @@ export class PayrollCycleComponent implements OnInit {
         }
 
         this.payrollData = data;
-        console.log(this.payrollData);
       });
     }
   }
 
   updateCalcs(ev, pp, type, ind) {
-    console.log(moment(ev.value).subtract(1, 'days').format('YYYY-MM-DD'));
-    console.log(pp, type, ind);
     if (type === 'st') {
       this.payrollData[ind].cycleStart = moment(ev.value).format('YYYY-MM-DD');
     } else {
@@ -79,7 +74,6 @@ export class PayrollCycleComponent implements OnInit {
       this.payrollData[ind].cycleStart = moment(ev.value).subtract(1, 'days').format('YYYY-MM-DD');
       this.payrollData[ind].ds = new Date(moment(ev.value).subtract(1, 'days').format('YYYY-MM-DD'));
     }
-    console.log(this.payrollData);
   }
 
   savePayRoll() {

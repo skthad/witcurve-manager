@@ -102,7 +102,9 @@ export class AddStaffComponent implements OnInit {
       'leaveTravelAllowance': [0],
       'providentFund': [0],
       'professionalTax': [0],
-      'incomeTax': [0]
+      'incomeTax': [0],
+      'miscEarning': [0],
+      'miscDeductions': [0],
     });
   }
 
