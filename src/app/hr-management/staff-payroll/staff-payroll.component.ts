@@ -1,10 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import {Component, Inject, OnInit} from '@angular/core';
 import * as moment from 'moment';
 import {AuthenticationService} from '../../_service/auth.service';
 import {Router} from '@angular/router';
 import {PayrollService} from '../../_service/payroll.service';
 import {ToastrService} from 'ngx-toastr';
 import {StaffService} from '../../_service/staff.service';
+import {MAT_DIALOG_DATA, MatDialog, MatDialogRef} from '@angular/material';
 
 @Component({
   selector: 'app-staff-payroll',
@@ -21,7 +22,8 @@ export class StaffPayrollComponent implements OnInit {
   moment = moment;
 
   constructor(private authService: AuthenticationService, private router: Router,
-              private payrollService: PayrollService, private toastr: ToastrService, private staffService: StaffService, ) { }
+              private payrollService: PayrollService, private toastr: ToastrService,
+              private staffService: StaffService, public dialog: MatDialog) { }
 
   ngOnInit() {
     this.uc = this.authService.getUserContext();
@@ -76,10 +78,28 @@ export class StaffPayrollComponent implements OnInit {
 
   openPayrollDialog(pcd) {
     console.log(pcd);
+    const dialogRef = this.dialog.open(StaffPayrollDialogComponent, {
+      width: '800',
+      data: pcd
+    });
   }
 
   goToProfile(staff) {
     this.router.navigate([`/hr_management/staff_directory/${staff.id}`]);
   }
 
+}
+
+@Component({
+  selector: 'payroll-dialog',
+  templateUrl: './payroll-dialog.component.html',
+  styleUrls: ['./staff-payroll.component.scss']
+})
+export class StaffPayrollDialogComponent {
+  pcd;
+  constructor(
+    public dialogRef: MatDialogRef<StaffPayrollDialogComponent>,
+    @Inject(MAT_DIALOG_DATA) public data) {
+    this.pcd = data;
+  }
 }

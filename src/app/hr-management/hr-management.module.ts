@@ -3,7 +3,7 @@ import { StaffDirectoryComponent } from './staff-directory/staff-directory.compo
 import { StaffAttendanceComponent } from './staff-attendance/staff-attendance.component';
 import { LeaveManagementComponent } from './leave-management/leave-management.component';
 import { SubAllocationComponent } from './sub-allocation/sub-allocation.component';
-import { StaffPayrollComponent } from './staff-payroll/staff-payroll.component';
+import {StaffPayrollComponent, StaffPayrollDialogComponent} from './staff-payroll/staff-payroll.component';
 import {WitcurveManagerSharedModule} from '../shared';
 import {RouterModule} from '@angular/router';
 import {HR_MANAGEMENT} from './hr-management.route';
@@ -12,6 +12,7 @@ import {StaffService} from '../_service/staff.service';
 import {ProfileComponent} from './profile/profile.component';
 import { AddStaffComponent } from './add-staff/add-staff.component';
 import {CSVColumnDialog, CSVUploadMessageDialog, ImportStaffComponent, KeysPipe, SafeHtml} from './import-staff/import-staff.component';
+
 @NgModule({
   declarations: [
     StaffDirectoryComponent,
@@ -24,10 +25,11 @@ import {CSVColumnDialog, CSVUploadMessageDialog, ImportStaffComponent, KeysPipe,
     SafeHtml,
     CSVColumnDialog,
     CSVUploadMessageDialog,
+    StaffPayrollDialogComponent,
     AddStaffComponent,
     ImportStaffComponent,
   ],
-  entryComponents: [CSVColumnDialog, CSVUploadMessageDialog],
+  entryComponents: [CSVColumnDialog, CSVUploadMessageDialog, StaffPayrollDialogComponent],
   providers: [StaffService],
   imports: [
     WitcurveManagerSharedModule,

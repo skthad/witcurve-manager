@@ -11,7 +11,7 @@
       </mat-form-field>
 
       <span>&nbsp;&nbsp;Payable Days:&nbsp;{{moment(selectedPayroll?.cycleEnd).diff(moment(selectedPayroll?.cycleStart), 'days') +
-        ' Days(' + selectedPayroll?.cycleStart + ' to ' + selectedPayroll?.cycleEnd + ')'}}</span>
+        '(' + selectedPayroll?.cycleStart + ' to ' + selectedPayroll?.cycleEnd + ')'}}</span>
     </div>
 
     <div class="staff-list" *ngIf="staffListWithAttendance">
