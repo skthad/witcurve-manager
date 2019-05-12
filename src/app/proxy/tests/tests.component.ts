@@ -18,18 +18,8 @@ export class TestsComponent implements OnInit {
   schoolInfoId;
   grade;
   standardId;
-  testsData = [{
-    status: 'upcoming',
-    statusLabel: 'Upcoming',
-    description: 'testing sad dasdhasd sadasjd dbsa dasd asdashdkj sakdkjas dgasjdasgdkas dkashdkashdkjhaskdhkas dhkashdkjas dhkjashdkj',
-    syllabus: [{
-      heading: '1.1',
-      desc: 'sydgajs djsadasgdjas gd'
-    }, {
-      heading: '1.2',
-      desc: 'gfdgfdg djsadasgdjas gd'
-    }]
-  }];
+  testsData = [];
+  courseTestDataObj = {};
   courseList = [];
   selectedCourse;
   testsType = 'ALL';
@@ -67,8 +57,13 @@ export class TestsComponent implements OnInit {
       const startDate = moment(new Date(this.userContext.currentSessionStartDate)).format('YYYY-MM-DD');
       const endDate = moment(this.userContext.currentSessionEndDate).format('YYYY-MM-DD');
       this.staffService.getAllTestsForStaffOnGivenDateRange(this.staffId, startDate, endDate).subscribe((data) => {
-        console.log(data);
-        this.testsData = data;
+        data.forEach((testData) => {
+          const courseId = testData.scd.courseTeacher.course.id;
+          if (!this.courseTestDataObj[courseId]) {
+            this.courseTestDataObj[courseId] = [];
+          }
+          this.courseTestDataObj[courseId].push(testData);
+        })
       })
     }
   }
@@ -93,16 +88,20 @@ export class TestsComponent implements OnInit {
   }
 
   courseChanged() {
-    this.selectedCourse;
+    // this.selectedCourse
+    this.testsData = this.courseTestDataObj[this.selectedCourse.id];
+    console.log(this.testsData);
   }
 
   testsTypeChanged() {
 
   }
 
-  showSelectedTest() {
-    this.showMarks = false;
-    this.showAddEditTest = true;
+  showSelectedTest(test) {
+    this.staffService.getCourseContentsByEvent(test.id).subscribe((data) => {
+      this.showMarks = false;
+      this.showAddEditTest = true;
+    })
   }
 
   cancelSaveMarks() {
