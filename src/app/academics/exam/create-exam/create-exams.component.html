@@ -1,5 +1,10 @@
 <div class="wrapper create-exam-wrapper" *ngIf="displayOne && displayTwo && displayThree" >
-    <mat-horizontal-stepper linear #stepper (selectionChange)="stepperChanged($event, stepper)">
+  <div class="all-exam-btn">
+    <button mat-stroked-button (click)="goToAllExams()">
+      ALL EXAMS</button>
+  </div>
+  <hr>
+  <mat-horizontal-stepper linear #stepper (selectionChange)="stepperChanged($event, stepper)">
         <mat-step [stepControl]="firstFormGroup" editable="true">
           <form [formGroup]="firstFormGroup" class="first-form" #form1>
             <ng-template matStepLabel>Create Exam</ng-template>
@@ -20,7 +25,8 @@
               </mat-form-field>
             </div>
             <br />
-            <div>
+            <div class="footer-button">
+              <button mat-raised-button color="primary" (click)="firstStepSubmit();">Save</button>
               <button mat-raised-button color="primary" (click)="stepper.next();">Next</button>
             </div>
           </form>
@@ -143,7 +149,8 @@
 
               [slotsData]="slotsData"
             ></app-exam-slot-adjustment>
-            <div>
+            <div class="footer-button">
+              <button mat-raised-button color="primary" (click)="secondStepSubmit(null);">Save</button>
               <button mat-raised-button color="primary" (click)="stepper.next();">Next</button>
             </div>
           </form>
@@ -172,8 +179,9 @@
               >
               </app-course-slot-allocation>
               <div class="form-array">
-                <div class="button">
-                    <button mat-raised-button color="primary" (click)="stepper.next();">Next</button>
+                <div class="button footer-button">
+                  <button mat-raised-button color="primary" (click)="thirdStepSubmit(null);">Save</button>
+                  <button mat-raised-button color="primary" (click)="stepper.next();">Next</button>
                 </div>
               </div>
             </div>
@@ -184,9 +192,14 @@
         </mat-step>
         <mat-step [stepControl]="" editable="true">
           <div  class="fourth-form">
-            <ng-template matStepLabel>Submit Exam</ng-template>
-            <div class="class-select">
-              <table class="table table-hover text-center">
+            <ng-template matStepLabel>Review</ng-template>
+            <div class="fourth-step-header">
+              <i class="fa fa-check-circle" style="color: #79d979; font-size: 24px;" aria-hidden="true"></i> &nbsp;Subjects Assigned
+              &nbsp;&nbsp;&nbsp;
+              <i class="fa fa-exclamation-circle" style="color: red; font-size: 24px;" aria-hidden="true"></i> &nbsp;Subjects Unassigned
+            </div>
+            <div class="class-select" style="width: 500px; margin: auto">
+              <table class="table table-hover text-center" style="border: 1px solid lightgrey">
                 <thead>
                 <tr>
                   <th>Class</th>

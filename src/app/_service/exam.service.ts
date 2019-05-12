@@ -7,8 +7,8 @@ import { AuthenticationService } from './auth.service';
 export class ExamService {
     constructor(private http: HttpClient, private authService: AuthenticationService) { }
 
-    getExamsBySchoolInfo(schoolInfoId, startDate, endDate) {
-        return this.http.get<any>(`${environment.apiUrl}/api/exams/school-info/${schoolInfoId}?fromDate=${startDate}&endDate=${endDate}`);
+    getExamsBySchoolInfo(schoolInfoId, startDate, endDate, page, size) {
+        return this.http.get<any>(`${environment.apiUrl}/api/exams/school-info/${schoolInfoId}?fromDate=${startDate}&endDate=${endDate}&page=${page}&size=${size}`);
     }
 
     getExamsBySchoolInfoAndGrade(examData: any) {
@@ -92,6 +92,10 @@ export class ExamService {
 
     deleteExamSlotByGsdIds(gsdIds) {
         return this.http.delete<any>(`${environment.apiUrl}/api/general-slot-details/exams?gsdIds=${gsdIds}`);
+    }
+
+  deleteExamCourseDetailsByIds(ecdIds) {
+        return this.http.delete<any>(`${environment.apiUrl}/api/exam-course-details?ecdIds=${ecdIds}`);
     }
 
     // api/exams/1004?status=DRAFT

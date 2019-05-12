@@ -1,6 +1,6 @@
 import { MatDialog } from '@angular/material/dialog';
 import { AuthenticationService } from 'src/app/_service/auth.service';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import * as moment from 'moment';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
@@ -10,6 +10,7 @@ import { GlobalService } from 'src/app/_service/global.service';
 import { Subscription } from 'rxjs';
 import { ConfirmPopupService } from '../../../shared/confirm-popup/confirm-popup.service';
 import { ToastrService } from 'ngx-toastr';
+import { MatPaginator, MatSort, MatTableDataSource } from '@angular/material';
 
 @Component({
   selector: 'app-list-exam',
@@ -27,6 +28,12 @@ export class ListExamComponent implements OnInit, OnDestroy {
   schoolInfoId: any;
   examStatuses = ['DRAFT', 'PUBLISHED', 'CLOSED'];
   subscriptionList: Subscription[] = [];
+  totalElements = 0;
+  page = 1;
+  size = 5;
+  dataSource: MatTableDataSource<any>;
+  @ViewChild(MatPaginator) paginator: MatPaginator;
+  @ViewChild(MatSort) sort: MatSort;
 
   constructor(private router: Router,
               public dialog: MatDialog,
@@ -62,15 +69,14 @@ export class ListExamComponent implements OnInit, OnDestroy {
     }
     this.firstFormGroup = this._formBuilder.group({
       examName: ['', Validators.required],
-      // startDate: [this.startDate, Validators.required],
-      // endDate: [this.endDate, Validators.required],
       selectedGrade: ['', Validators.required]
     });
   }
 
-  showDeleteExamPopup(id) {
+  showDeleteExamPopup(id, name) {
     /*** send the object that you want to get in return after confirming delete in confirmPopupService here as data***/
-    this.confirmPopupService.showPopup.emit({data: {id: id, popupType: "deleteExam"}, deleteMessage: 'exam', popUpHeader: 'Are you sure?'});
+    this.confirmPopupService.showPopup.emit({data: {id: id, popupType: "deleteExam"}, deleteMessage: `exam: ${name}`,
+      popUpHeader: 'Are you sure?'});
   }
 
   goToExamCreation() {
@@ -81,10 +87,18 @@ export class ListExamComponent implements OnInit, OnDestroy {
     const startDate= moment(this.startDate).format('YYYY-MM-DD');
     const endDate= moment(this.endDate).format('YYYY-MM-DD');
     const schoolInfo = this.schoolInfoId;
-    this.examService.getExamsBySchoolInfo(schoolInfo, startDate, endDate).subscribe((data) => {
-      this.examsData = data;
+    this.examService.getExamsBySchoolInfo(schoolInfo, startDate, endDate, this.page - 1, this.size).subscribe((data) => {
+      this.totalElements = data.totalElements;
+      this.examsData = data.content;
       this.showcard = true;
+      this.dataSource = new MatTableDataSource(data.content);
+      this.dataSource.paginator = this.paginator;
+      this.dataSource.sort = this.sort;
     });
+  }
+
+  pageChanged() {
+    this.getExams();
   }
 
   goToExam(grade, examId) {
@@ -110,7 +124,7 @@ export class ListExamComponent implements OnInit, OnDestroy {
     /*** send the object that you want to get in return after confirming delete in confirmPopupService here as data***/
     this.confirmPopupService.showPopup.emit(
       {data: {id: id, isPublishExam: true},
-        completeMessage: `Do you want to publish ${name}`,
+        completeMessage: `Do you want to publish exam: ${name}`,
         popUpHeader: 'Publish Exam'});
   }
 
@@ -122,8 +136,19 @@ export class ListExamComponent implements OnInit, OnDestroy {
     });
   }
 
+  formatDate(date) {
+    if (date) {
+      return moment(date).format('MMM Do, YYYY');
+    }
+    return '';
+  }
+
+  isExamDateAfterToday(exam) {
+    return new Date().getTime() < new Date(exam.startDate).getTime();
+  }
+
   showPublishButton(exam) {
-    return exam.status === 'DRAFT' && new Date().getTime() < new Date(exam.startDate).getTime();
+    return exam.status === 'DRAFT' && this.isExamDateAfterToday(exam);
   }
 
   editExam(grade, examId) {

@@ -57,13 +57,13 @@ export class CourseSlotAllocationComponent implements OnChanges {
     this.selectedCourseIds = [];
     this.subjectService.getCoursesBySchoolInfoAndGrade(this.schoolInfoId, this.selectedGrade).subscribe((data) => {
       this.courses = data;
-      this.courseChanged();
+      this.courseChanged(null);
     }, (error) => {
       this.toastr.error(error, 'Error', { closeButton: true });
     });
   }
 
-  courseChanged() {
+  courseChanged(slot) {
     if (this.selectedGrade) {
       this.selectedCourseIds = [];
       const dateSlots = this.dateSlotsObj[this.selectedGrade].dateSlots;
@@ -72,6 +72,11 @@ export class CourseSlotAllocationComponent implements OnChanges {
           return slot.course.id;
         }
       })
+      if (slot && slot.course && slot.course.id) {
+        slot.fullMarks = 100;
+      } else if (slot) {
+        slot.fullMarks = null;
+      }
     }
   }
 
@@ -138,7 +143,7 @@ export class CourseSlotAllocationComponent implements OnChanges {
             startTime: this.getFormattedTime(slotData.slots[0].startTime),
             endTime: this.getFormattedTime(slotData.slots[0].endTime),
             num: 1,
-            fullMarks: 100,
+            fullMarks: null,
             gsdId: slotData.slots[0].gsdId,
           })
         }
@@ -162,7 +167,7 @@ export class CourseSlotAllocationComponent implements OnChanges {
             startTime: this.getFormattedTime(slotData.slots[1].startTime),
             endTime: this.getFormattedTime(slotData.slots[1].endTime),
             num: 2,
-            fullMarks: 100,
+            fullMarks: null,
             gsdId: slotData.slots[1].gsdId,
           })
         }

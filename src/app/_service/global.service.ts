@@ -133,7 +133,7 @@ export class GlobalService {
     if (time.hour < 10) {
       t = '0' + time.hour;
     } else {
-      t = time.hour;
+      t = time.hour + '';
     }
     if (parseInt(time.minute) < 10) {
       t += '0' + parseInt(time.minute);

@@ -38,7 +38,7 @@ $results_declared: #00a3ef !default;
 .exam-list{ padding: 0px;    margin: 0 0 15px 0;}
 .exam-list mat-card-header{  background-color: #f0f0f0;}
 .exam-list mat-card-content{ padding: 15px; margin-bottom: 0;}
-.add-exam-btn {text-align: center;}
+
 .col-num-3, .col-num-2, .col-num-5 {
     display: flex;
     justify-content: space-between;
@@ -112,7 +112,7 @@ mat-button-toggle.cdk-mouse-focused {
         }
     }
 }
-.exam-cards-main { margin-top: 65px;}
+.exam-cards-main { margin-top: 20px;}
 .time-table-wrapper {
     mat-card {
         padding: 10px 10px;
