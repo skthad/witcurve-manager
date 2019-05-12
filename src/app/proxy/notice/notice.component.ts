@@ -74,6 +74,7 @@ export class NoticeComponent implements OnInit, OnDestroy {
 
   tagForm: FormGroup;
   existingTags = [];
+  sectionNames = [];
 
   constructor(private authenticationService: AuthenticationService,
               private globalService: GlobalService,
@@ -92,6 +93,11 @@ export class NoticeComponent implements OnInit, OnDestroy {
       });
       this.router.navigate(['/']);
     } else {
+      this.globalService.getStandardListForSchoolInfo().subscribe((data) => {
+        data.forEach((section) => {
+          this.sectionNames[section.id] = section.section + ' (' + section.grade + ')';
+        })
+      });
       this.initialSetup();
       this.userId = this.userContext.currentUser.id;
       this.schoolInfoId = localStorage.getItem('schoolInfoId');
@@ -224,8 +230,8 @@ export class NoticeComponent implements OnInit, OnDestroy {
       if (type === 'date') {
         return moment(val).format('YYYY-MM-DD');
       }
-      if (type === this.filterTagNames.section || type === this.filterTagNames.section ) {
-        return val;
+      if (type === this.filterTagNames.section) {
+        return this.sectionNames[val];
       }
     }
     return val;
