@@ -8,14 +8,15 @@ import * as moment from 'moment';
 @Injectable()
 export class StaffService {
   uc;
+  schoolInfoId;
 
   constructor(private http: HttpClient, private authService: AuthenticationService) {
     this.uc = authService.getUserContext();
+    this.schoolInfoId = localStorage.getItem('schoolInfoId');
   }
 
   getStaffListBySchoolInfoId() {
-    const schoolInfoId = localStorage.getItem('schoolInfoId');
-    return this.http.get<any>(`${environment.apiUrl}/api/staff/school-info/${schoolInfoId}`);
+    return this.http.get<any>(`${environment.apiUrl}/api/staff/school-info/${this.schoolInfoId}`);
   }
 
   getStaffListBySchoolInfoAndGrade(schoolInfoId, grade) {
@@ -68,20 +69,21 @@ export class StaffService {
   }
 
   getAttendanceForSchoolInfo(date) {
-    const uc = this.authService.getUserContext();
-    const scId = uc.currentAcademicSession.schoolInfo.id;
     const toDate = moment(date).format('YYYY-MM-DD');
     const fromDate = moment(date).subtract(14, 'days').format('YYYY-MM-DD');
-    return this.http.get<any>(`${environment.apiUrl}/api/events/attendance?fromDate=${fromDate}&toDate=${toDate}&schoolInfoId=${scId}`);
+    return this.http.get<any>(`${environment.apiUrl}/api/events/attendance?fromDate=${fromDate}&toDate=${toDate}&schoolInfoId=${this.schoolInfoId}`);
+  }
+
+  getAttendanceForSchoolInfoInDateRange(stDate, ndDate) {
+    return this.http.get<any>(`${environment.apiUrl}/api/events/attendance?fromDate=${stDate}&toDate=${ndDate}&schoolInfoId=${this.schoolInfoId}`);
   }
 
   getTodaysAttendance() {
     const uc = this.authService.getUserContext();
-    const scId = uc.currentAcademicSession.schoolInfo.id;
     const toDate = moment().format('YYYY-MM-DD');
     const fromDate = moment().format('YYYY-MM-DD');
 
-    return this.http.get<any>(`${environment.apiUrl}/api/events/attendance?fromDate=${fromDate}&toDate=${toDate}&schoolInfoId=${scId}`);
+    return this.http.get<any>(`${environment.apiUrl}/api/events/attendance?fromDate=${fromDate}&toDate=${toDate}&schoolInfoId=${this.schoolInfoId}`);
   }
 
   takeAttendance(attData) {
@@ -94,32 +96,29 @@ export class StaffService {
 
   getAllPendingStaffLeaveLetters() {
     const uc = this.authService.getUserContext();
-    const scId = uc.currentAcademicSession.schoolInfo.id;
     const toDate = moment(this.uc.currentSessionEndDate).format('YYYY-MM-DD');
     const fromDate = moment(this.uc.currentSessionStartDate).format('YYYY-MM-DD');
 
     return this.http
-      .get(`${environment.apiUrl}/api/leave-application?fromDate=${fromDate}&toDate=${toDate}&schoolInfoId=${scId}&status=PENDING`);
+      .get(`${environment.apiUrl}/api/leave-application?fromDate=${fromDate}&toDate=${toDate}&schoolInfoId=${this.schoolInfoId}&status=PENDING`);
   }
 
   getAllApprovedStaffLeaveLetters() {
     const uc = this.authService.getUserContext();
-    const scId = uc.currentAcademicSession.schoolInfo.id;
     const toDate = moment(this.uc.currentSessionEndDate).format('YYYY-MM-DD');
     const fromDate = moment(this.uc.currentSessionStartDate).format('YYYY-MM-DD');
 
     return this.http
-      .get(`${environment.apiUrl}/api/leave-application?fromDate=${fromDate}&toDate=${toDate}&schoolInfoId=${scId}&status=APPROVED`);
+      .get(`${environment.apiUrl}/api/leave-application?fromDate=${fromDate}&toDate=${toDate}&schoolInfoId=${this.schoolInfoId}&status=APPROVED`);
   }
 
   getAllDeclinedStaffLeaveLetters() {
     const uc = this.authService.getUserContext();
-    const scId = uc.currentAcademicSession.schoolInfo.id;
     const toDate = moment(this.uc.currentSessionEndDate).format('YYYY-MM-DD');
     const fromDate = moment(this.uc.currentSessionStartDate).format('YYYY-MM-DD');
 
     return this.http
-      .get(`${environment.apiUrl}/api/leave-application?fromDate=${fromDate}&toDate=${toDate}&schoolInfoId=${scId}&status=DECLINED`);
+      .get(`${environment.apiUrl}/api/leave-application?fromDate=${fromDate}&toDate=${toDate}&schoolInfoId=${this.schoolInfoId}&status=DECLINED`);
   }
 
   approveDeclineLeaveRequest(leaveReq) {
@@ -144,9 +143,8 @@ export class StaffService {
     return this.http.post(`${environment.apiUrl}/api/substitutions`, sub);
   }
 
-  getCourseBySchoolInfoAndGrade(grade: string, schoolInfoId = 1) {
-    const scId = localStorage.getItem('schoolInfoId');
-    return this.http.get<any>(`${environment.apiUrl}/api/courses/school-info/${scId}/grades/${grade}`);
+  getCourseBySchoolInfoAndGrade(grade: string) {
+    return this.http.get<any>(`${environment.apiUrl}/api/courses/school-info/${this.schoolInfoId}/grades/${grade}`);
   }
 
   createExamSlots(body) {
@@ -198,8 +196,7 @@ export class StaffService {
   }
 
   getCoursesBySchoolInfoAndGrade(grade: string) {
-    const scId = localStorage.getItem('schoolInfoId');
-    return this.http.get<any>(`${environment.apiUrl}/api/courses/school-info/${scId}/grades/${grade}`);
+    return this.http.get<any>(`${environment.apiUrl}/api/courses/school-info/${this.schoolInfoId}/grades/${grade}`);
   }
 
   getNotices(userId, schoolInfoId, startDate, endDate, keywords = null, standardIds = null, page = null, size = null) {
