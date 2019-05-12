@@ -18,18 +18,7 @@ export class TestsComponent implements OnInit {
   schoolInfoId;
   grade;
   standardId;
-  testsData = [{
-    status: 'upcoming',
-    statusLabel: 'Upcoming',
-    description: 'testing',
-    syllabus: [{
-      heading: '1.1',
-      desc: 'sydgajs djsadasgdjas gd'
-    }, {
-      heading: '1.2',
-      desc: 'gfdgfdg djsadasgdjas gd'
-    }]
-  }];
+  testsData = [];
   courseTestDataObj = {};
   courseList = [];
   selectedCourse;
@@ -108,9 +97,11 @@ export class TestsComponent implements OnInit {
 
   }
 
-  showSelectedTest() {
-    this.showMarks = false;
-    this.showAddEditTest = true;
+  showSelectedTest(test) {
+    this.staffService.getCourseContentsByEvent(test.id).subscribe((data) => {
+      this.showMarks = false;
+      this.showAddEditTest = true;
+    })
   }
 
   cancelSaveMarks() {

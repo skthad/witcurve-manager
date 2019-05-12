@@ -233,4 +233,8 @@ export class StaffService {
   staffBulkImport(formData: FormData, schoolInfoId) {
     return this.http.post(`${environment.apiUrl}/api/bulk-import/schoolInfo/${schoolInfoId}?type=staff`, formData);
   }
+
+  getCourseContentsByEvent(eventId) {
+    return this.http.get(`${environment.apiUrl}/api/course-content/events/${eventId}`);
+  }
 }

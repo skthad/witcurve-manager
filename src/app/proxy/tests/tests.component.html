@@ -60,11 +60,8 @@
           <div class="test-description">
             {{test.description}}
           </div>
-          <div class="test-syllabus">
-            <span *ngFor="let syllabus of test.syllabus">{{syllabus.heading}} {{syllabus.desc}}, </span>
-          </div>
           <div class="test-open-btn-div margin-top-25">
-            <button mat-stroked-button (click)="showSelectedTest()">Open</button>
+            <button mat-stroked-button (click)="showSelectedTest(test)">Open</button>
           </div>
           <div class="clearfix"></div>
         </mat-card-content>
