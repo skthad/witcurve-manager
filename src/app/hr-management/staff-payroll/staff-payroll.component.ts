@@ -17,7 +17,7 @@ export class StaffPayrollComponent implements OnInit {
   uc;
   schoolInfoId;
   selectedPayroll;
-  staffList;
+  staffListWithAttendance;
   moment = moment;
 
   constructor(private authService: AuthenticationService, private router: Router,
@@ -37,13 +37,45 @@ export class StaffPayrollComponent implements OnInit {
             this.selectedPayroll = pp;
           }
         }
+        this.getStaffAttendance();
       });
-
-      this.staffService.getStaffListBySchoolInfoId()
-        .subscribe((data) => {
-          this.staffList = data;
-        });
     }
+  }
+
+  getStaffAttendance() {
+    this.staffService.getAttendanceForSchoolInfoInDateRange(this.selectedPayroll.cycleStart, this.selectedPayroll.cycleEnd)
+      .subscribe(data => {
+        this.formatAttendanceForPayroll(data);
+      });
+  }
+
+  formatAttendanceForPayroll(data) {
+    const dataArray = [];
+    for (const key in data) {
+      const dp = data[key];
+      const obj = {
+        name: dp[0].staffName,
+        staffId: dp[0].staffId,
+        noOfAbsent: 0,
+        noOfPresent: 0,
+      };
+
+      for (const d of dp) {
+        if (d.attendanceType === 'ABSENT') {
+          obj.noOfAbsent++;
+        } else {
+          obj.noOfPresent++;
+        }
+      }
+
+      dataArray.push(obj);
+    }
+    console.log(dataArray);
+    this.staffListWithAttendance = dataArray;
+  }
+
+  openPayrollDialog(pcd) {
+    console.log(pcd);
   }
 
   goToProfile(staff) {
