@@ -72,12 +72,10 @@ export class StaffPayrollComponent implements OnInit {
 
       dataArray.push(obj);
     }
-    console.log(dataArray);
     this.staffListWithAttendance = dataArray;
   }
 
   openPayrollDialog(pcd) {
-    console.log(pcd);
     const dialogRef = this.dialog.open(StaffPayrollDialogComponent, {
       width: '800',
       data: pcd
