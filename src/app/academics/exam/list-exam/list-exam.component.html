@@ -15,31 +15,38 @@
             {{exam.name}}
           </mat-card-title>
           <div class="status-div">
+            <ng-container *ngIf="exam.status === 'PUBLISHED' && !isExamDateAfterToday(exam)">
               <span class="dot {{exam.status.toLowerCase()}}-background"></span>
-            {{exam.status}}
+              TEST CONDUCTED
+            </ng-container>
+            <ng-container *ngIf="exam.status !== 'PUBLISHED' || isExamDateAfterToday(exam)">
+              <span class="dot {{exam.status.toLowerCase()}}-background"></span>
+              {{exam.status.replace('_', " ")}}
+            </ng-container>
+
           </div>
         </mat-card-header>
         <mat-card-content>
           <div class="exam-content">
-            <div>Start Date : {{exam.startDate}} &nbsp;-&nbsp; End Date : {{exam.endDate}}</div>
+            <div>{{formatDate(exam.startDate)}} &nbsp;-&nbsp; {{formatDate(exam.endDate)}}</div>
             <hr>
-            <div>Classes applicable:
-              <ng-container *ngIf="exam.grades">
-                <span *ngFor="let grade of exam.grades; let $i = index;">{{grade}}
-                  <span *ngIf="$i !== exam.grades.length - 1">, </span>
-                </span>
-              </ng-container>
+            <div *ngIf="exam.grades">Classes applicable:
+              <span *ngFor="let grade of exam.grades; let $i = index;">{{grade}}
+                <span *ngIf="$i !== exam.grades.length - 1">, </span>
+              </span>
+            </div>
+            <div *ngIf="!exam.grades">No class added
             </div>
           </div>
           <div class="clearfix"></div>
         </mat-card-content>
         <div class="exam-footer-view" *ngIf="exam.status !== 'RESULTS_DECLARED'">
-          <button mat-stroked-button (click)="goToExam(exam.grade, exam.id)" *ngIf="exam.status === 'PUBLISHED'" >View / Add Marks</button>
-          <button mat-stroked-button (click)="editExam(exam.grade, exam.id)" *ngIf="exam.status === 'DRAFT'">Edit Exam</button>
-          <button mat-stroked-button (click)="showDeleteExamPopup(exam.id)" *ngIf="exam.status === 'DRAFT'">Delete Exam</button>
-          <button mat-stroked-button (click)="publishExam(exam.id, exam.name)"
+          <button mat-raised-button color="primary" (click)="goToExam(exam.grade, exam.id)" *ngIf="exam.status === 'PUBLISHED'" >View / Add Marks</button>
+          <button mat-raised-button color="primary" (click)="editExam(exam.grade, exam.id)" *ngIf="exam.status === 'DRAFT'">Edit Exam</button>
+          <button mat-raised-button color="primary" (click)="publishExam(exam.id, exam.name)"
                   *ngIf="showPublishButton(exam)">
             Publish Exam</button>
+          <button mat-raised-button color="primary" (click)="showDeleteExamPopup(exam.id, exam.name)" *ngIf="exam.status === 'DRAFT'">Delete Exam</button>
         </div>
       </mat-card>
     </div>

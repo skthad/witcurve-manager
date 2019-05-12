@@ -62,15 +62,14 @@ export class ListExamComponent implements OnInit, OnDestroy {
     }
     this.firstFormGroup = this._formBuilder.group({
       examName: ['', Validators.required],
-      // startDate: [this.startDate, Validators.required],
-      // endDate: [this.endDate, Validators.required],
       selectedGrade: ['', Validators.required]
     });
   }
 
-  showDeleteExamPopup(id) {
+  showDeleteExamPopup(id, name) {
     /*** send the object that you want to get in return after confirming delete in confirmPopupService here as data***/
-    this.confirmPopupService.showPopup.emit({data: {id: id, popupType: "deleteExam"}, deleteMessage: 'exam', popUpHeader: 'Are you sure?'});
+    this.confirmPopupService.showPopup.emit({data: {id: id, popupType: "deleteExam"}, deleteMessage: `exam: ${name}`,
+      popUpHeader: 'Are you sure?'});
   }
 
   goToExamCreation() {
@@ -110,7 +109,7 @@ export class ListExamComponent implements OnInit, OnDestroy {
     /*** send the object that you want to get in return after confirming delete in confirmPopupService here as data***/
     this.confirmPopupService.showPopup.emit(
       {data: {id: id, isPublishExam: true},
-        completeMessage: `Do you want to publish ${name}`,
+        completeMessage: `Do you want to publish exam: ${name}`,
         popUpHeader: 'Publish Exam'});
   }
 
@@ -122,8 +121,19 @@ export class ListExamComponent implements OnInit, OnDestroy {
     });
   }
 
+  formatDate(date) {
+    if (date) {
+      return moment(date).format('MMM Do, YYYY');
+    }
+    return '';
+  }
+
+  isExamDateAfterToday(exam) {
+    return new Date().getTime() < new Date(exam.startDate).getTime();
+  }
+
   showPublishButton(exam) {
-    return exam.status === 'DRAFT' && new Date().getTime() < new Date(exam.startDate).getTime();
+    return exam.status === 'DRAFT' && this.isExamDateAfterToday(exam);
   }
 
   editExam(grade, examId) {

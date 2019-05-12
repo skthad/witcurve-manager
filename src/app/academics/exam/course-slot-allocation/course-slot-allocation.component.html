@@ -6,7 +6,7 @@
         <th>Date</th>
         <th>Slot</th>
         <th>Course</th>
-        <th>Marks</th>
+        <th style="width: 85px;">Marks</th>
       </tr>
       </thead>
       <tbody>
@@ -22,7 +22,7 @@
             <mat-form-field >
               <mat-select placeholder="Select Course"
                           [(ngModel)]="slot.course.id"
-                          (selectionChange)="courseChanged()">
+                          (selectionChange)="courseChanged(slot)">
                 <mat-option [value]="null"></mat-option>
                 <ng-container *ngFor="let course of courses">
                   <mat-option *ngIf="!isCourseAlreadySelected(slot, course)"
@@ -32,8 +32,12 @@
               </mat-select>
             </mat-form-field>
           </td>
-          <td>
-            <input matInput type="text" placeholder="Marks" [(ngModel)]="slot.fullMarks" />
+          <td *ngIf="slot.fullMarks || slot.fullMarks === 0">
+            <input matInput type="number" placeholder="Marks"
+                   [min]="0" [(ngModel)]="slot.fullMarks" style="border-bottom: 1px solid grey;"/>
+          </td>
+          <td *ngIf="!slot.fullMarks && slot.fullMarks !== 0">
+            ---
           </td>
         </tr>
       </ng-container>

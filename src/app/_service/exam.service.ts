@@ -94,6 +94,10 @@ export class ExamService {
         return this.http.delete<any>(`${environment.apiUrl}/api/general-slot-details/exams?gsdIds=${gsdIds}`);
     }
 
+  deleteExamCourseDetailsByIds(ecdIds) {
+        return this.http.delete<any>(`${environment.apiUrl}/api/exam-course-details?ecdIds=${ecdIds}`);
+    }
+
     // api/exams/1004?status=DRAFT
     updateExamStatus(examId, status) {
         return this.http.put<any>(`${environment.apiUrl}/api/exams/${examId}?status=${status}`, {});
