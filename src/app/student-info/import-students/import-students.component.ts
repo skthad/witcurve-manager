@@ -38,7 +38,7 @@ export class ImportStudentsComponent implements OnInit {
     this.files = event.target.files;
   }
 
-  uploadFile(event) {
+  uploadFile() {
     if (!this.files) {
       this.toastr.error('No Files Selected', 'Error', {closeButton: true});
       return;
