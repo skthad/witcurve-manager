@@ -37,4 +37,21 @@ export class DefineGradesComponent implements OnInit {
     }
   }
 
+  addRow() {
+    const length = this.gradingScale.length;
+    this.gradingScale.push({
+      'schoolId': this.schoolId,
+      'configType': 'GRADING_SCALE',
+      'fieldType': 'STRING',
+      'fieldName': 'GRADE',
+      'displayFieldName': '',
+      'fieldValue': '',
+      'displayOrder': length
+    });
+  }
+
+  saveGradeDefinition() {
+
+  }
+
 }

@@ -10,7 +10,8 @@
           Relative
         </mat-option>
       </mat-select>
-    </mat-form-field>
+    </mat-form-field>&nbsp;&nbsp;
+    <button mat-raised-button (click)="addRow()" class="pull-right">Add Row</button>
   </div>
 
   <div class="g-scale">
@@ -31,6 +32,6 @@
   </div>
 
   <div class="text-center margin-top-20">
-    <button mat-raised-button>Submit</button>
+    <button mat-raised-button (click)="saveGradeDefinition()">Submit</button>
   </div>
 </div>
