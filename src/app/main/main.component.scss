@@ -123,6 +123,14 @@ mat-toolbar {
   padding: 200px;
   font-size: 32px;
   text-align: center;
+  z-index: 111;
+  position: absolute;
+  width: 100%;
+  top: 65px;
+  height: calc(100vh - 65px);
+  background-color: #333333;
+  color: #ffffff;
+  opacity: 0.8;
 }
 
 .collapsed-side-nav .nav-list.bottom-links {

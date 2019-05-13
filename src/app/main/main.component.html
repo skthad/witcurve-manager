@@ -157,7 +157,7 @@
     </button>
   </mat-toolbar>
 
-  <mat-sidenav-container class="sidenav-container" *ngIf="selectedSchool">
+  <mat-sidenav-container class="sidenav-container">
 
     <mat-sidenav class="mat-elevation-z10 background-dark" #start [opened]="open" fixedTopGap="64" [mode]="mode" fixedInViewport="true"
                  style="width:240px;">
@@ -403,7 +403,7 @@
 
   </mat-sidenav-container>
 
-  <div class="no-school">
+  <div class="no-school" *ngIf="!selectedSchool">
     Select School Board to Proceed.
   </div>
 

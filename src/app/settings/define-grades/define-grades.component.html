@@ -1,3 +1,36 @@
-<p>
-  define-grades works!
-</p>
+<div class="define-grades">
+  <div *ngIf="gradingType">
+    <mat-form-field appearance="outline" class="width-98">
+      <mat-label>Grading Method</mat-label>
+      <mat-select required placeholder="Grading Method" [(value)]="gradingType.fieldValue">
+        <mat-option value="Absolute">
+          Absolute
+        </mat-option>
+        <mat-option value="Relative">
+          Relative
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <div class="g-scale">
+    <div class="row" *ngFor="let gs of gradingScale; let i = index;">
+      <div class="col-md-6">
+        <mat-form-field appearance="outline">
+          <mat-label>{{gs.fieldName}}</mat-label>
+          <input required matInput [placeholder]="gs.fieldName" autocomplete="new-password" [(ngModel)]="gs.displayFieldName">
+        </mat-form-field>
+      </div>
+      <div class="col-md-6">
+        <mat-form-field appearance="outline" class="pull-right">
+          <mat-label>Min Score</mat-label>
+          <input type="number" required matInput placeholder="Min Score" autocomplete="new-password" [(ngModel)]="gs.fieldValue">
+        </mat-form-field>
+      </div>
+    </div>
+  </div>
+
+  <div class="text-center margin-top-20">
+    <button mat-raised-button>Submit</button>
+  </div>
+</div>
