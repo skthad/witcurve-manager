@@ -26,11 +26,15 @@ export class MainComponent implements OnInit {
     resetPasswordForm: FormGroup;
     loading = false;
     submitted = false;
-    schoolList;
     canViewDD = false;
     schoolInfoId;
     requestPasswordSubmitted = false;
     resetPasswordSubmitted = false;
+    institutes;
+    selectedInstitute;
+    selectedBranch;
+    selectedSchool;
+    keys = Object.keys;
     uc;
 
     constructor(public ngZone: NgZone,
@@ -72,26 +76,44 @@ export class MainComponent implements OnInit {
     }
   }
 
+  selectInstitute(ev) {
+    this.selectedSchool = null;
+    this.selectedBranch = null;
+  }
+
+  selectBranch(ev) {
+    this.selectedSchool = null;
+  }
+
+  selectSchool(ev) {
+    this.schoolInfoId = ev.id;
+    localStorage.setItem('schoolInfoId', ev.id);
+    this.globalService.getStandardListForSchoolInfo(true);
+    setTimeout(() => {
+      this.router.navigate(['/']);
+    }, 100);
+  }
+
   setUpSchoolDD() {
-      const instiMap = this.uc.instituteMap;
-      const schoolList = [];
-      for (const i in instiMap) {
-        for (const j in instiMap[i].schoolMap) {
-          for (const schInfo of instiMap[i].schoolMap[j].schoolInfos) {
-            schoolList.push({
-              branchName: instiMap[i].schoolMap[j].name,
-              schoolInfoid: schInfo.id,
-              board: schInfo.board,
-              medium: schInfo.medium
-            });
+      this.institutes = this.uc.instituteMap;
+      const instiMap = this.institutes;
+      if (this.schoolInfoId) {
+        for (const i in instiMap) {
+          for (const j in instiMap[i].schoolMap) {
+            for (const schInfo of instiMap[i].schoolMap[j].schoolInfos) {
+              if (schInfo.id == this.schoolInfoId) {
+                this.selectedInstitute = instiMap[i];
+                this.selectedBranch = instiMap[i].schoolMap[j];
+                this.selectedSchool = schInfo;
+              }
+            }
           }
         }
       }
 
-      this.schoolList = schoolList;
       const bool = this.globalService.haveCommonElements(this.uc.currentUser.authorities,
         ['INSTITUTE_ADMIN', 'INSTITUTE_MANAGER', 'SCHOOL_MANAGER']);
-      if (bool && this.schoolList.length > 1) {
+      if (bool) {
         this.canViewDD = true;
       }
   }
@@ -105,12 +127,6 @@ export class MainComponent implements OnInit {
       this.isLoggedIn = false;
       this.checkUC();
     }
-  }
-
-  changeSchoolInfo(ev) {
-      localStorage.setItem('schoolInfoId', this.schoolInfoId);
-      this.globalService.getStandardListForSchoolInfo(true);
-      this.router.navigate(['/']);
   }
 
   ngOnInit() {
