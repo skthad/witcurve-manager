@@ -3,8 +3,6 @@ import { HttpClient } from '@angular/common/http';
 import { environment } from '../../environments/environment';
 import {AuthenticationService} from './auth.service';
 
-import * as moment from 'moment';
-
 @Injectable()
 export class SettingsService {
   uc;

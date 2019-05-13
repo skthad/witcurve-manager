@@ -13,6 +13,7 @@ export class ImportStudentsComponent implements OnInit {
   showError = false;
   error = '';
   studentImpFile = null;
+  files;
   constructor(private studentService: StudentService,
               private toastr: ToastrService, public dialog: MatDialog) { }
 
@@ -33,13 +34,20 @@ export class ImportStudentsComponent implements OnInit {
     });
   }
 
-  fileChange(event) {
-    const fileList: FileList = event.target.files;
+  updateFile(event) {
+    this.files = event.target.files;
+  }
+
+  uploadFile(event) {
+    if (!this.files) {
+      this.toastr.error('No Files Selected', 'Error', {closeButton: true});
+      return;
+    }
     const schoolInfoId = localStorage.getItem('schoolInfoId');
     this.error = '';
     this.showError = false;
-    if (fileList.length > 0) {
-      const file: File = fileList[0];
+    if (this.files.length > 0) {
+      const file: File = this.files[0];
       const formData: FormData = new FormData();
       formData.append('file', file, file.name);
       this.studentService.studentBulkImport(formData, schoolInfoId).subscribe(
@@ -51,7 +59,7 @@ export class ImportStudentsComponent implements OnInit {
             data['fileName'] = file.name.split('.csv')[0] + '_errors.csv';
             dlnk.click();
           } else {
-            this.toastr.success('Student Import Success', 'Success', { closeButton: true });
+            this.toastr.success('Staff Import Success', 'Success', { closeButton: true });
           }
           this.openMessageDialog(data);
           this.studentImpFile = null;
@@ -140,7 +148,7 @@ export class CSVUploadMessageDialog {
         <tr><td><b>Blood Group</b></td> <td>NO</td> <td>This field takes one of these values as input - A+, A-, B+, B-, AB+, AB-, O+, O-</td></tr>
         <tr><td><b>Mother Tongue</b></td> <td>NO</td> <td>Alphanumeric Text</td></tr>
         <tr><td><b>Religion</b></td> <td>NO</td> <td>Alphanumeric Text</td></tr>
-        <tr><td><b>Category</b></td> <td>NO</td> <td>This field takes one of these values as input - General, SC, ST, OBC, N/A, Other</td></tr>
+        <tr><td><b>Category</b></td> <td>NO</td> <td>This field takes one of these values as input - General, SC, ST, OBC, N/A, Other. If nothing is entered N/A will be selected by default</td></tr>
         <tr><td><b>Sub Category</b></td> <td>NO</td> <td>Sub Category will be read if the category field is entered and is not General, otherwise this field value will be neglected.</td></tr>
         <tr><td><b>Caste</b></td> <td>NO</td> <td>Alphanumeric Text</td></tr>
         <tr><td><b>Sub Caste</b></td> <td>NO</td> <td>Sub Caste value will be read if the caste field is entered, otherwise this field value will neglected.</td></tr>
@@ -153,6 +161,9 @@ export class CSVUploadMessageDialog {
         <tr><td><b>Roll Number</b></td> <td>NO</td> <td>Alphanumeric Text</td></tr>
         </tbody>
       </table>
+      <div class="margin-top-10 margin-bottom-20">
+        <strong>NOTE: Grade, Section and Roll Number must be entered all together or none at all.</strong>
+      </div>
     </div>
   `,
 })
