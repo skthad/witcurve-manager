@@ -1,20 +1,21 @@
 <div class="mark-holiday">
-  <div class="row">
-    <div class="col-md-4 height-100 overflow-auto">
+  <div class="row margin-top-20">
+    <div class="col-md-1"></div>
+    <div class="col-md-5 height-100 overflow-auto">
       <h3>Holidays:</h3>
       <div *ngFor="let h of holidayList; let i = index" class="margin-bottom-20 margin-top-20 holiday">
-        <h4><b>{{h.name}}</b><small>({{h.date}})</small></h4>
+        <h4><b>{{h.name}}</b><small>({{h.date + ' - ' + h.endDate}})</small></h4>
         <div>{{h.description}}</div>
       </div>
     </div>
 
-    <div class="col-md-8">
+    <div class="col-md-5">
       <h3>Add New Holiday:</h3>
       <mat-form-field class="field">
-        <input matInput placeholder="Name" >
+        <input required matInput placeholder="Holiday Name" [(ngModel)]="holidayName">
       </mat-form-field>
       <mat-form-field class="field">
-        <input matInput placeholder="Reason for Holiday" >
+        <input required matInput placeholder="Reason for Holiday" [(ngModel)]="holidayDesc">
       </mat-form-field>
       <br>
       <label>Select Date/Date Range:</label>
@@ -22,5 +23,6 @@
       <ngx-daterangepicker-material [locale]="{applyLabel: 'Mark Holiday', format: 'YYYY-MM-DD'}" (choosedDate)="choosedDate($event)">
       </ngx-daterangepicker-material>
     </div>
+    <div class="col-md-1"></div>
   </div>
 </div>

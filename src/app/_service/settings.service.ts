@@ -16,6 +16,6 @@ export class SettingsService {
   }
 
   createHoliday(holidayObj) {
-    this.http.post(`${environment.apiUrl}/api/events`, holidayObj);
+    return this.http.post<any>(`${environment.apiUrl}/api/events`, holidayObj);
   }
 }
