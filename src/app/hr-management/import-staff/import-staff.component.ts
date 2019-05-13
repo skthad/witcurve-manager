@@ -13,6 +13,7 @@ export class ImportStaffComponent implements OnInit {
   showError = false;
   error = '';
   staffImpFile = null;
+  files;
   constructor(private staffService: StaffService,
               private toastr: ToastrService, public dialog: MatDialog) { }
 
@@ -37,13 +38,20 @@ export class ImportStaffComponent implements OnInit {
     });
   }
 
-  fileChange(event) {
-    const fileList: FileList = event.target.files;
+  updateFile(event) {
+    this.files = event.target.files;
+  }
+
+  uploadFile(event) {
+    if (!this.files) {
+      this.toastr.error('No Files Selected', 'Error', {closeButton: true});
+      return;
+    }
     const schoolInfoId = localStorage.getItem('schoolInfoId');
     this.error = '';
     this.showError = false;
-    if (fileList.length > 0) {
-      const file: File = fileList[0];
+    if (this.files.length > 0) {
+      const file: File = this.files[0];
       const formData: FormData = new FormData();
       formData.append('file', file, file.name);
       this.staffService.staffBulkImport(formData, schoolInfoId).subscribe(

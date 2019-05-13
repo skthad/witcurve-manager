@@ -42,7 +42,8 @@
   </div>
 
   <div class="import margin-top-20">
-    <input [(ngModel)]="studentImpFile" accept=".csv" class="btn btn-dark btn-lg" type="file" (change)="fileChange($event)" placeholder="Upload file">
+    <input [(ngModel)]="studentImpFile" accept=".csv" class="btn btn-dark btn-lg" type="file" (change)="updateFile($event)" placeholder="Upload file">&nbsp;&nbsp;
+    <button mat-raised-button (click)="uploadFile()">Upload</button>
   </div>
 
   <a id="dwnldLnk" style="display:none;"></a>

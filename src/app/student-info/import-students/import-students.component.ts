@@ -13,6 +13,7 @@ export class ImportStudentsComponent implements OnInit {
   showError = false;
   error = '';
   studentImpFile = null;
+  files;
   constructor(private studentService: StudentService,
               private toastr: ToastrService, public dialog: MatDialog) { }
 
@@ -33,13 +34,20 @@ export class ImportStudentsComponent implements OnInit {
     });
   }
 
-  fileChange(event) {
-    const fileList: FileList = event.target.files;
+  updateFile(event) {
+    this.files = event.target.files;
+  }
+
+  uploadFile(event) {
+    if (!this.files) {
+      this.toastr.error('No Files Selected', 'Error', {closeButton: true});
+      return;
+    }
     const schoolInfoId = localStorage.getItem('schoolInfoId');
     this.error = '';
     this.showError = false;
-    if (fileList.length > 0) {
-      const file: File = fileList[0];
+    if (this.files.length > 0) {
+      const file: File = this.files[0];
       const formData: FormData = new FormData();
       formData.append('file', file, file.name);
       this.studentService.studentBulkImport(formData, schoolInfoId).subscribe(
@@ -51,7 +59,7 @@ export class ImportStudentsComponent implements OnInit {
             data['fileName'] = file.name.split('.csv')[0] + '_errors.csv';
             dlnk.click();
           } else {
-            this.toastr.success('Student Import Success', 'Success', { closeButton: true });
+            this.toastr.success('Staff Import Success', 'Success', { closeButton: true });
           }
           this.openMessageDialog(data);
           this.studentImpFile = null;
