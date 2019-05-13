@@ -148,7 +148,7 @@ export class CSVUploadMessageDialog {
         <tr><td><b>Blood Group</b></td> <td>NO</td> <td>This field takes one of these values as input - A+, A-, B+, B-, AB+, AB-, O+, O-</td></tr>
         <tr><td><b>Mother Tongue</b></td> <td>NO</td> <td>Alphanumeric Text</td></tr>
         <tr><td><b>Religion</b></td> <td>NO</td> <td>Alphanumeric Text</td></tr>
-        <tr><td><b>Category</b></td> <td>NO</td> <td>This field takes one of these values as input - General, SC, ST, OBC, N/A, Other</td></tr>
+        <tr><td><b>Category</b></td> <td>NO</td> <td>This field takes one of these values as input - General, SC, ST, OBC, N/A, Other. If nothing is entered N/A will be selected by default</td></tr>
         <tr><td><b>Sub Category</b></td> <td>NO</td> <td>Sub Category will be read if the category field is entered and is not General, otherwise this field value will be neglected.</td></tr>
         <tr><td><b>Caste</b></td> <td>NO</td> <td>Alphanumeric Text</td></tr>
         <tr><td><b>Sub Caste</b></td> <td>NO</td> <td>Sub Caste value will be read if the caste field is entered, otherwise this field value will neglected.</td></tr>
@@ -161,6 +161,9 @@ export class CSVUploadMessageDialog {
         <tr><td><b>Roll Number</b></td> <td>NO</td> <td>Alphanumeric Text</td></tr>
         </tbody>
       </table>
+      <div class="margin-top-10 margin-bottom-20">
+        <strong>NOTE: Grade, Section and Roll Number must be entered all together or none at all.</strong>
+      </div>
     </div>
   `,
 })
