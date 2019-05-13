@@ -172,7 +172,6 @@ export class MainComponent implements OnInit {
             this.globalService.getStandardListForSchoolInfo(true);
             this.authenticationService.isLoading = false;
             this.uc = user;
-            // this.router.navigate(['/home']);
           });
         },
         error => {

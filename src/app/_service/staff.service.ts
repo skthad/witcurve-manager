@@ -65,17 +65,20 @@ export class StaffService {
 
   getLeaveLettersByStaffId(id) {
     // @ts-ignore
-    return this.http.get<any>(`${environment.apiUrl}/api/leave-application?fromDate=${this.uc.currentSessionStartDate}&toDate=${this.uc.currentSessionEndDate}&staffId=${id}`);
+    return this.http.get<any>(`${environment.apiUrl}/api/leave-application?fromDate=${this.uc.currentSessionStartDate}
+    &toDate=${this.uc.currentSessionEndDate}&staffId=${id}`);
   }
 
   getAttendanceForSchoolInfo(date) {
     const toDate = moment(date).format('YYYY-MM-DD');
     const fromDate = moment(date).subtract(14, 'days').format('YYYY-MM-DD');
-    return this.http.get<any>(`${environment.apiUrl}/api/events/attendance?fromDate=${fromDate}&toDate=${toDate}&schoolInfoId=${this.schoolInfoId}`);
+    return this.http.get<any>(`${environment.apiUrl}/api/events/attendance?fromDate=${fromDate}
+    &toDate=${toDate}&schoolInfoId=${this.schoolInfoId}`);
   }
 
   getAttendanceForSchoolInfoInDateRange(stDate, ndDate) {
-    return this.http.get<any>(`${environment.apiUrl}/api/events/attendance?fromDate=${stDate}&toDate=${ndDate}&schoolInfoId=${this.schoolInfoId}`);
+    return this.http.get<any>(`${environment.apiUrl}/api/events/attendance?fromDate=${stDate}
+    &toDate=${ndDate}&schoolInfoId=${this.schoolInfoId}`);
   }
 
   getTodaysAttendance() {
@@ -83,7 +86,8 @@ export class StaffService {
     const toDate = moment().format('YYYY-MM-DD');
     const fromDate = moment().format('YYYY-MM-DD');
 
-    return this.http.get<any>(`${environment.apiUrl}/api/events/attendance?fromDate=${fromDate}&toDate=${toDate}&schoolInfoId=${this.schoolInfoId}`);
+    return this.http.get<any>(`${environment.apiUrl}/api/events/attendance?fromDate=${fromDate}
+    &toDate=${toDate}&schoolInfoId=${this.schoolInfoId}`);
   }
 
   takeAttendance(attData) {
@@ -100,7 +104,8 @@ export class StaffService {
     const fromDate = moment(this.uc.currentSessionStartDate).format('YYYY-MM-DD');
 
     return this.http
-      .get(`${environment.apiUrl}/api/leave-application?fromDate=${fromDate}&toDate=${toDate}&schoolInfoId=${this.schoolInfoId}&status=PENDING`);
+      .get(`${environment.apiUrl}/api/leave-application?fromDate=${fromDate}
+      &toDate=${toDate}&schoolInfoId=${this.schoolInfoId}&status=PENDING`);
   }
 
   getAllApprovedStaffLeaveLetters() {
@@ -109,7 +114,8 @@ export class StaffService {
     const fromDate = moment(this.uc.currentSessionStartDate).format('YYYY-MM-DD');
 
     return this.http
-      .get(`${environment.apiUrl}/api/leave-application?fromDate=${fromDate}&toDate=${toDate}&schoolInfoId=${this.schoolInfoId}&status=APPROVED`);
+      .get(`${environment.apiUrl}/api/leave-application?fromDate=${fromDate}
+      &toDate=${toDate}&schoolInfoId=${this.schoolInfoId}&status=APPROVED`);
   }
 
   getAllDeclinedStaffLeaveLetters() {
@@ -118,7 +124,8 @@ export class StaffService {
     const fromDate = moment(this.uc.currentSessionStartDate).format('YYYY-MM-DD');
 
     return this.http
-      .get(`${environment.apiUrl}/api/leave-application?fromDate=${fromDate}&toDate=${toDate}&schoolInfoId=${this.schoolInfoId}&status=DECLINED`);
+      .get(`${environment.apiUrl}/api/leave-application?fromDate=${fromDate}
+      &toDate=${toDate}&schoolInfoId=${this.schoolInfoId}&status=DECLINED`);
   }
 
   approveDeclineLeaveRequest(leaveReq) {
@@ -168,7 +175,8 @@ export class StaffService {
   }
 
   getStaffBySchoolInfoAndSubjectAndGrade(schoolInfoId, masterSubject, grade) {
-    return this.http.get<any>(`${environment.apiUrl}/api/staff-eligibility/school-info/${schoolInfoId}?subject=${masterSubject}&grade=${grade}`);
+    return this.http.get<any>(`${environment.apiUrl}/api/staff-eligibility/school-info/
+    ${schoolInfoId}?subject=${masterSubject}&grade=${grade}`);
   }
 
   getClassTeachersBySchoolInfoId(schoolInfoId) {
@@ -200,7 +208,8 @@ export class StaffService {
   }
 
   getNotices(userId, schoolInfoId, startDate, endDate, keywords = null, standardIds = null, page = null, size = null) {
-    return this.http.get<any>(`${environment.apiUrl}/api/events/notices?userId=${userId}&schoolInfoId=${schoolInfoId}&startDate=${startDate}&endDate=${endDate}&keywords=${keywords}&standardIds=${standardIds}&page=${page}&size=${size}`);
+    return this.http.get<any>(`${environment.apiUrl}/api/events/notices?userId=${userId}&schoolInfoId=${schoolInfoId}
+    &startDate=${startDate}&endDate=${endDate}&keywords=${keywords}&standardIds=${standardIds}&page=${page}&size=${size}`);
   }
 
   getNoticesWithKeywords(userId, startDate, endDate) {
