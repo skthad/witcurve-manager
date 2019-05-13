@@ -118,14 +118,28 @@
       <img src="../../assets/images/WC_Logo.svg" alt="Witcurve: Admin App">
     </div>
 
-    <span *ngIf="canViewDD" class="inline-block" style="margin-left: 20px; margin-top: 16px">
-      <div class="form-group">
-        <label for="sel1">School Info:</label>
-        <select (change)="changeSchoolInfo($event)" class="form-control" id="sel1" [(ngModel)]="schoolInfoId">
-          <option *ngFor="let si of schoolList" [value]="si.schoolInfoid">{{si.branchName + ' (' + si.board + ' | ' +si.medium + ')'}}</option>
+    <div *ngIf="canViewDD" class="inline-block" style="margin-left: 40px; margin-top: 16px">
+      <div class="form-group inline-block">
+        <label class="bold" for="insti">Institute:</label>
+        <select (ngModelChange)="selectInstitute($event)" class="form-control" id="insti" [(ngModel)]="selectedInstitute">
+          <option *ngFor="let insti of keys(institutes)" [ngValue]="institutes[insti]">{{institutes[insti].name}}</option>
         </select>
       </div>
-    </span>
+
+      <div class="form-group inline-block" *ngIf="selectedInstitute" style="margin-left: 100px;">
+        <label class="bold" for="branch">Branch:</label>
+        <select (ngModelChange)="selectBranch($event)" class="form-control" id="branch" [(ngModel)]="selectedBranch">
+          <option *ngFor="let insti of keys(selectedInstitute.schoolMap)" [ngValue]="selectedInstitute.schoolMap[insti]">{{selectedInstitute.schoolMap[insti].name}}</option>
+        </select>
+      </div>
+
+      <div class="form-group inline-block" *ngIf="selectedBranch" style="margin-left: 100px;">
+        <label class="bold" for="school-info">School Board:</label>
+        <select (ngModelChange)="selectSchool($event)" class="form-control" id="school-info" [(ngModel)]="selectedSchool">
+          <option *ngFor="let insti of keys(selectedBranch?.schoolInfos)" [ngValue]="selectedBranch?.schoolInfos[insti]">{{selectedBranch?.schoolInfos[insti]?.board + ' | ' + selectedBranch?.schoolInfos[insti]?.medium}}</option>
+        </select>
+      </div>
+    </div>
 
     <!-- This fills the remaining space of the current row -->
     <span class="fill-remaining-space"></span>
@@ -143,7 +157,7 @@
     </button>
   </mat-toolbar>
 
-  <mat-sidenav-container class="sidenav-container">
+  <mat-sidenav-container class="sidenav-container" *ngIf="selectedSchool">
 
     <mat-sidenav class="mat-elevation-z10 background-dark" #start [opened]="open" fixedTopGap="64" [mode]="mode" fixedInViewport="true"
                  style="width:240px;">
@@ -388,6 +402,10 @@
     </mat-sidenav-content>
 
   </mat-sidenav-container>
+
+  <div class="no-school">
+    Select School Board to Proceed.
+  </div>
 
 
   <mat-menu x-position="before" #menu="matMenu">
