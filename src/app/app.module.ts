@@ -35,6 +35,8 @@ import { WitcurveManagerProxyModule } from './proxy/proxy.module';
 import {InstiSettingsGuard, SchoolSettingsGuard, SettingsGuard} from './_guards/settings.guard';
 import {WitcurveAnalyticsModule} from './analytics/analytics.module';
 import { WitcurveManagerHomeModule } from './home/home.module';
+import {APP_DATE_FORMATS, AppDateAdapter} from './_adaptor/date.adaptor';
+import { DateAdapter, MAT_DATE_FORMATS } from '@angular/material';
 
 const LoaderServices = [HTTPListener, HTTPStatus];
 
@@ -82,6 +84,8 @@ const LoaderServices = [HTTPListener, HTTPStatus];
     { provide: HTTP_INTERCEPTORS, useClass: HTTPListener, multi: true },
     { provide: HTTP_INTERCEPTORS, useClass: JwtInterceptor, multi: true },
     { provide: HTTP_INTERCEPTORS, useClass: ErrorInterceptor, multi: true },
+    { provide: DateAdapter, useClass: AppDateAdapter },
+    { provide: MAT_DATE_FORMATS, useValue: APP_DATE_FORMATS }
   ],
   bootstrap: [AppComponent]
 })
