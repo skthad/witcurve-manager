@@ -11,9 +11,12 @@ import {SETTINGS} from './settings.route';
 import {NgxDaterangepickerMd} from 'ngx-daterangepicker-material';
 import {PayrollService} from '../_service/payroll.service';
 import {SettingsService} from '../_service/settings.service';
+import { SchoolSettingsComponent } from './school-settings/school-settings.component';
+import { SchoolInfoSettingsComponent } from './school-info-settings/school-info-settings.component';
+import { InstituteSettingsComponent } from './institute-settings/institute-settings.component';
 
 @NgModule({
-  declarations: [PayrollCycleComponent, MarkHolidaysComponent, DefineGradesComponent],
+  declarations: [PayrollCycleComponent, MarkHolidaysComponent, DefineGradesComponent, SchoolSettingsComponent, SchoolInfoSettingsComponent, InstituteSettingsComponent],
   imports: [
     WitcurveManagerSharedModule,
     ReactiveFormsModule,
