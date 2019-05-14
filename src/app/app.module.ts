@@ -32,7 +32,7 @@ import {AuthoritiesService} from './_service/authorities.service';
 import { InteractionGuard } from './_guards/interaction.guard';
 import { AcademicsGuard } from './_guards/academics.guard';
 import { WitcurveManagerProxyModule } from './proxy/proxy.module';
-import {SettingsGuard} from './_guards/settings.guard';
+import {InstiSettingsGuard, SchoolSettingsGuard, SettingsGuard} from './_guards/settings.guard';
 import {WitcurveAnalyticsModule} from './analytics/analytics.module';
 import { WitcurveManagerHomeModule } from './home/home.module';
 
@@ -77,6 +77,8 @@ const LoaderServices = [HTTPListener, HTTPStatus];
     InteractionGuard,
     AcademicsGuard,
     SettingsGuard,
+    InstiSettingsGuard,
+    SchoolSettingsGuard,
     { provide: HTTP_INTERCEPTORS, useClass: HTTPListener, multi: true },
     { provide: HTTP_INTERCEPTORS, useClass: JwtInterceptor, multi: true },
     { provide: HTTP_INTERCEPTORS, useClass: ErrorInterceptor, multi: true },

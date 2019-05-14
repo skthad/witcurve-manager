@@ -1,9 +1,11 @@
 import { Routes } from '@angular/router';
-import {RoleAuthGuard} from '../_guards/role-auth.guard';
 import {MarkHolidaysComponent} from './mark-holidays/mark-holidays.component';
 import {DefineGradesComponent} from './define-grades/define-grades.component';
 import {PayrollCycleComponent} from './payroll-cycle/payroll-cycle.component';
-import {SettingsGuard} from '../_guards/settings.guard';
+import {InstiSettingsGuard, SchoolSettingsGuard, SettingsGuard} from '../_guards/settings.guard';
+import {InstituteSettingsComponent} from './institute-settings/institute-settings.component';
+import {SchoolSettingsComponent} from './school-settings/school-settings.component';
+import {SchoolInfoSettingsComponent} from './school-info-settings/school-info-settings.component';
 
 const CHILD_ROUTES: Routes = [
     {
@@ -27,14 +29,40 @@ const CHILD_ROUTES: Routes = [
             breadcrumb: 'Define Grades'
         }
     }, {
+        path: 'insti_settings',
+        canActivate: [InstiSettingsGuard],
+        component: InstituteSettingsComponent,
+        data: {
+            authorities: [],
+            pageTitle: 'insti_settings.title',
+            breadcrumb: 'Institute'
+        }
+    }, {
+        path: 'school_settings',
+        canActivate: [SchoolSettingsGuard],
+        component: SchoolSettingsComponent,
+        data: {
+          authorities: [],
+          pageTitle: 'school_settings.title',
+          breadcrumb: 'School'
+        }
+      }, {
+        path: 'school_info_settings',
+        component: SchoolInfoSettingsComponent,
+        data: {
+          authorities: [],
+          pageTitle: 'school_info_settings.title',
+          breadcrumb: 'School Info'
+        }
+      }, {
         path: 'payroll_cycle',
         component: PayrollCycleComponent,
         data: {
-            authorities: [],
-            pageTitle: 'payroll_cycle.title',
-            breadcrumb: 'Payroll Cycle'
+          authorities: [],
+          pageTitle: 'payroll_cycle.title',
+          breadcrumb: 'Payroll Cycle'
         }
-    },
+      },
 ];
 
 export const SETTINGS: Routes = [

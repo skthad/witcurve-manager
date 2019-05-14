@@ -119,21 +119,21 @@
     </div>
 
     <div *ngIf="canViewDD" class="inline-block" style="margin-left: 40px; margin-top: 16px">
-      <div class="form-group inline-block">
+      <div class="form-group inline-block" *ngIf="uc['currentUser']['type'] === 'SUPER_USER'" style="margin-right: 100px;">
         <label class="bold" for="insti">Institute:</label>
         <select (ngModelChange)="selectInstitute($event)" class="form-control" id="insti" [(ngModel)]="selectedInstitute">
           <option *ngFor="let insti of keys(institutes)" [ngValue]="institutes[insti]">{{institutes[insti].name}}</option>
         </select>
       </div>
 
-      <div class="form-group inline-block" *ngIf="selectedInstitute" style="margin-left: 100px;">
+      <div class="form-group inline-block" *ngIf="selectedInstitute" style="margin-right: 100px;">
         <label class="bold" for="branch">Branch:</label>
         <select (ngModelChange)="selectBranch($event)" class="form-control" id="branch" [(ngModel)]="selectedBranch">
           <option *ngFor="let insti of keys(selectedInstitute.schoolMap)" [ngValue]="selectedInstitute.schoolMap[insti]">{{selectedInstitute.schoolMap[insti].name}}</option>
         </select>
       </div>
 
-      <div class="form-group inline-block" *ngIf="selectedBranch" style="margin-left: 100px;">
+      <div class="form-group inline-block" *ngIf="selectedBranch">
         <label class="bold" for="school-info">School Board:</label>
         <select (ngModelChange)="selectSchool($event)" class="form-control" id="school-info" [(ngModel)]="selectedSchool">
           <option *ngFor="let insti of keys(selectedBranch?.schoolInfos)" [ngValue]="selectedBranch?.schoolInfos[insti]">{{selectedBranch?.schoolInfos[insti]?.board + ' | ' + selectedBranch?.schoolInfos[insti]?.medium}}</option>
