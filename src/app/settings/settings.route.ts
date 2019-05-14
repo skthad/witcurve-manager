@@ -30,17 +30,19 @@ const CHILD_ROUTES: Routes = [
         }
     }, {
         path: 'insti_settings',
+        canActivate: [InstiSettingsGuard],
         component: InstituteSettingsComponent,
         data: {
-            authorities: [InstiSettingsGuard],
+            authorities: [],
             pageTitle: 'insti_settings.title',
             breadcrumb: 'Institute'
         }
     }, {
         path: 'school_settings',
+        canActivate: [SchoolSettingsGuard],
         component: SchoolSettingsComponent,
         data: {
-          authorities: [SchoolSettingsGuard],
+          authorities: [],
           pageTitle: 'school_settings.title',
           breadcrumb: 'School'
         }
