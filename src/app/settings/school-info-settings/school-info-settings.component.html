@@ -1,3 +1,18 @@
-<p>
-  school-info-settings works!
-</p>
+<div class="school-info-settings">
+  <h3>{{currentSchool.name}}</h3>
+  <div class="content">
+    <mat-form-field appearance="outline" class="max-width-50">
+      <mat-label>Board</mat-label>
+      <input [(ngModel)]="currentSchoolInfo.board" required matInput placeholder="Board" autocomplete="new-password">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="pull-right max-width-50">
+      <mat-label>Medium</mat-label>
+      <input [(ngModel)]="currentSchoolInfo.medium" required matInput placeholder="Medium" autocomplete="new-password">
+    </mat-form-field>
+
+    <div class="margin-top-5 text-center">
+      <button mat-raised-button>Submit</button>
+    </div>
+  </div>
+</div>
