@@ -20,4 +20,8 @@ export class SettingsService {
   getConfigSettingsForSchoolByType(schoolId, type) {
     return this.http.get<any>(`${environment.apiUrl}/api/config-settings/school/${schoolId}?configType=${type}`);
   }
+
+  getSchoolInfoById(id) {
+    return this.http.get<any>(`${environment.apiUrl}/api/school-info/${id}`);
+  }
 }
