@@ -130,9 +130,9 @@ export class StudentDirectoryComponent implements OnInit {
   }
 
   getStudentStandardList() {
-    this.roles = this.uc.currentUser.authorities;
+    const userType = this.uc.currentUser.type;
 
-    if (this.canViewAllStudents) {
+    if (userType !== 'TEACHING_STAFF') {
       this.studentList = [];
       this.studentService.getStudentStandardListBySchoolInfoId()
         .subscribe((studList) => {
