@@ -3,6 +3,7 @@ import {AuthenticationService} from '../../_service/auth.service';
 import {Router} from '@angular/router';
 import {ToastrService} from 'ngx-toastr';
 import {SettingsService} from '../../_service/settings.service';
+import * as moment from 'moment';
 
 @Component({
   selector: 'app-mark-holidays',
@@ -14,6 +15,7 @@ export class MarkHolidaysComponent implements OnInit {
   schoolInfoId;
   holidayName;
   holidayDesc;
+  moment = moment;
   uc;
   constructor(private authService: AuthenticationService, private router: Router, private toastr: ToastrService,
               private settingsService: SettingsService) { }

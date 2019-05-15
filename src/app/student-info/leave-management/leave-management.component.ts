@@ -4,6 +4,7 @@ import {ToastrService} from 'ngx-toastr';
 import {AuthenticationService} from '../../_service/auth.service';
 import {Router} from '@angular/router';
 import {forkJoin} from 'rxjs';
+import * as moment from 'moment';
 
 @Component({
   selector: 'app-leave-management',
@@ -24,6 +25,7 @@ export class LeaveManagementComponent implements OnInit {
   roles = [];
   isAdmin;
   staffStandards = [];
+  moment = moment;
 
   constructor(private studentService: StudentService,
               private toastr: ToastrService,
