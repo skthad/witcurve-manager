@@ -12,16 +12,7 @@ export class AuthenticationService {
   isLoggedIn = false;
   subscription;
   constructor(private http: HttpClient, private router: Router) {
-    this.subscription = router.events.subscribe((event) => {
-      if (event instanceof NavigationStart) {
-        const browserRefresh = !router.navigated;
-        if (browserRefresh) {
-          this.setUserContext().subscribe(user => {
-            localStorage.setItem('user_context', JSON.stringify(user));
-          });
-        }
-      }
-    });
+
   }
 
   login(username: string, password: string) {
