@@ -26,6 +26,8 @@ import { CreateExamsComponent } from './exam/create-exam/create-exams.component'
 import { ListExamComponent } from './exam/list-exam/list-exam.component';
 import { ExamSlotAdjustmentComponent } from './exam/exam-slot-adjustment/exam-slot-adjustment.component';
 import { CourseSlotAllocationComponent } from './exam/course-slot-allocation/course-slot-allocation.component';
+import { TimeTableComponent } from './time-table/time-table.component';
+import {StaffService} from '../_service/staff.service';
 
 
 @NgModule({
@@ -48,7 +50,7 @@ import { CourseSlotAllocationComponent } from './exam/course-slot-allocation/cou
       MatButtonModule,
       RouterModule.forChild([ ...ACADEMICS_ROUTE ])
     ],
-    providers: [SyllabusService],
+    providers: [SyllabusService, StaffService],
     declarations: [
       MarksEntryComponent,
       AcademicsComponent,
@@ -58,7 +60,8 @@ import { CourseSlotAllocationComponent } from './exam/course-slot-allocation/cou
       ResultsComponent,
       ListExamComponent,
       ExamSlotAdjustmentComponent,
-      CourseSlotAllocationComponent
+      CourseSlotAllocationComponent,
+      TimeTableComponent
     ],
     exports: [FormsModule, ReactiveFormsModule],
     schemas: [CUSTOM_ELEMENTS_SCHEMA]

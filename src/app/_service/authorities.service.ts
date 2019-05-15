@@ -132,6 +132,13 @@ export class AuthoritiesService {
     );
   }
 
+  isTeachingStaff() {
+    if (this.uc.currentUser.type === 'TEACHING_STAFF') {
+      return true;
+    }
+    return false;
+  }
+
   hasCurriculumSetupFullAccess() {
     return this.globalService.haveCommonElements(this.currentUserPermissions,
       this.globalConstantsService.getCurriculumSetupFullAccessRoles());
