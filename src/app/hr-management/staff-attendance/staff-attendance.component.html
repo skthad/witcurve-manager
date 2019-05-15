@@ -37,6 +37,9 @@
         Take Attendance
       </ng-template>
       <div class="att-take margin-top-10">
+        <div class="disabled-el" *ngIf="isTodayHoliday">
+          Today is a Holiday.
+        </div>
         <table class="table table-striped">
           <thead>
           <tr>

@@ -17,6 +17,7 @@ export class StaffAttendanceComponent implements OnInit {
   rawAttendance;
   dateHeader = [];
   keys = Object.keys;
+  isTodayHoliday: Boolean = false;
 
   staffList;
   attTypes = [
@@ -69,6 +70,7 @@ export class StaffAttendanceComponent implements OnInit {
   ngOnInit() {
     if (this.authoritiesService.canViewStaffAttendance()) {
       this.fetchFresh();
+      this.isTodayHoliday = this.staffService.isTodayHoliday();
     } else {
       this.toastr.error('No Access to view Staff Attendance', 'Error', { closeButton: true });
       this.router.navigate([`/`]);
