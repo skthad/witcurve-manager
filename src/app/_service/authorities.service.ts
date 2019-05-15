@@ -81,6 +81,12 @@ export class AuthoritiesService {
     );
   }
 
+  canViewAllStudents() {
+    return (
+      this.globalService.haveCommonElements(this.currentUserPermissions, this.globalConstantsService.getStudentDirectoryFullAccess())
+    );
+  }
+
   canViewStudentAttendance() {
     return (this.globalService.haveCommonElements(this.currentUserPermissions,
       this.globalConstantsService.getStudentAttendanceFullAccess()) ||

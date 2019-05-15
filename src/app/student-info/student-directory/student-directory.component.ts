@@ -47,6 +47,7 @@ export class StudentDirectoryComponent implements OnInit {
   standardId;
   schoolInfoId;
   isStudentManager;
+  canViewAllStudents;
 
   @ViewChild(MatPaginator) paginatorU: MatPaginator;
   @ViewChild(MatSort) sortU: MatSort;
@@ -67,6 +68,7 @@ export class StudentDirectoryComponent implements OnInit {
       this.router.navigate(['/']);
     } else {
       this.isStudentManager = this.authoritesService.isStudentManager();
+      this.canViewAllStudents = this.authoritesService.canViewAllStudents();
       this.schoolInfoId = localStorage.getItem('schoolInfoId');
       this.roles = this.uc.currentUser.authorities;
       this.getStudentStandardList();
@@ -130,7 +132,7 @@ export class StudentDirectoryComponent implements OnInit {
   getStudentStandardList() {
     this.roles = this.uc.currentUser.authorities;
 
-    if (this.isStudentManager) {
+    if (this.canViewAllStudents) {
       this.studentList = [];
       this.studentService.getStudentStandardListBySchoolInfoId()
         .subscribe((studList) => {
