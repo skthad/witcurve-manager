@@ -17,7 +17,7 @@
         </span>
         </td>
         <td>
-          <i *ngIf="userAccessHasWrite" class="fa fa-pencil pointer" (click)="setActiveGrade(gradesList[gradeName])"></i>
+          <i *ngIf="userAccessHasWrite" class="fa fa-pencil link" (click)="setActiveGrade(gradesList[gradeName])"></i>
           &nbsp;&nbsp;
         </td>
       </tr>
@@ -40,26 +40,26 @@
           <input id="name" type="text" [(ngModel)]="section.section" />
         </td>
         <td *ngIf="!section.edit && !section.add" class="text-center">
-          <i class="fa fa-pencil pointer" (click)="editSection(section)"></i>
+          <i class="fa fa-pencil link" (click)="editSection(section)"></i>
           &nbsp;&nbsp;
-          <i class="fa fa-trash pointer" (click)="deleteSection(section)"></i>
+          <i class="fa fa-trash link-red" (click)="deleteSection(section)"></i>
         </td>
         <td *ngIf="section.edit" class="text-center">
-          <i class="fa fa-save pointer" (click)="updateSection(section)"></i>
+          <i class="fa fa-save link" (click)="updateSection(section)"></i>
           &nbsp;&nbsp;
-          <i class="fa fa-times pointer" (click)="cancelEditSection(section)"></i>
+          <i class="fa fa-times link" (click)="cancelEditSection(section)"></i>
           &nbsp;
         </td>
         <td *ngIf="section.add" class="text-center">
-          <i class="fa fa-save pointer" (click)="saveNewSection(section)"></i>
+          <i class="fa fa-save link" (click)="saveNewSection(section)"></i>
           &nbsp;&nbsp;
-          <i class="fa fa-times pointer" (click)="removeNewSection(section)"></i>
+          <i class="fa fa-times link" (click)="removeNewSection(section)"></i>
           &nbsp;
         </td>
       </tr>
       <tr>
         <td colspan="2">
-          <button type="button pointer" class="font-13" (click)="addNewSection(activeGrade.grade)">
+          <button type="button link" class="font-13" (click)="addNewSection(activeGrade.grade)">
             <i class="fa fa-plus"></i>&nbsp;Add New
           </button>
         </td>

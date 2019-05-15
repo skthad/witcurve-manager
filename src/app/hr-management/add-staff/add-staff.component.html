@@ -400,7 +400,7 @@
 
           <span *ngIf="e.id && e.edit" class="link margin-right-25" title="Update Eligibility" (click)="updateCourse(e, i)"><i title="Update Eligibility" class="fa fa-save"></i></span>
           <span *ngIf="e.id && !e.edit" class="link margin-right-25" title="Update Eligibility" (click)="e.edit = true;"><i title="Update Eligibility" class="fa fa-pencil"></i></span>
-          <span class="link margin-right-25" title="Delete Eligibility" (click)="deleteCourse(e, i)"><i title="Delete Eligibility" class="fa fa-trash"></i></span>
+          <span class="link-red margin-right-25" title="Delete Eligibility" (click)="deleteCourse(e, i)"><i title="Delete Eligibility" class="fa fa-trash"></i></span>
           <button mat-raised-button *ngIf="!e.id" class="link margin-right-25" title="Add Eligibility" (click)="addCourse(e, i)"><i class="fa fa-plus"></i>&nbsp; Add</button>
         </div>
       </div>
