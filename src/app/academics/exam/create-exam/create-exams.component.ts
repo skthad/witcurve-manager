@@ -652,6 +652,7 @@ export class CreateExamsComponent implements OnInit, OnDestroy {
                 examId: this.examId,
                 slotOrder: slot.num,
                 id: slot.gsdId,
+                marksPublished: false,
               };
               existingOrNewGsds.push(gsd);
               if (!this.activeSchoolClassList.includes(slots.id)) {

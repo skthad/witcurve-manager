@@ -1,72 +1,73 @@
-<div class="page-title">
-  <h3>Editing marks for grade {{grade}}</h3>
-</div>
-<div class="container">
-  <div class="exam-form" *ngIf="examSubjects && sectionsList">
-    <div class="selction-wrapper"> 
-      
-      <div class="section-select">
-        <mat-form-field>
-          <mat-select matInput placeholder="Select Section" (selectionChange)="selectedStandard($event)" required>
-            <mat-option>None</mat-option>
-            <div class="multiple-options" *ngFor="let section of sectionsList">
-              <mat-option [value]="section.id">{{section.section}}</mat-option>
-            </div>
-          </mat-select>
-        </mat-form-field>
-      </div>
-      <div class="subject-select" *ngIf="examSubjects" >
-        <mat-form-field>
-          <mat-select matInput placeholder="Select Subject" (selectionChange)="selectedSubjects($event)" required>
-            <mat-option>None</mat-option>
-            <div class="multiple-options" *ngFor="let subject of examSubjects; let i = index" >
-              <mat-option [value]="i">{{subject}}</mat-option>
-            </div>
-          </mat-select>
-        </mat-form-field>
-      </div>
-      
-      <div class="fullMarks" *ngIf="selectedSubject || selectedSubject == 0" >
-        <mat-form-field>
-          <input name="fullmarks" matInput placeholder="Total Marks" type="number" maxlength="3" [value]="examCourseDetailsRes[selectedSubject]?.fullMarks"
-            readonly="true">
-        </mat-form-field>
-      </div>
-
-      <div class="button-wrapper" *ngIf="examCourseDetailsRes[selectedSubject] && selctedStandardId" >
-          <button mat-raised-button color="primary" (click)="populateStudentList()">
-            Get Student List
-          </button>
+<div *ngIf="isExamPublished">
+  <div class="page-title">
+    <h3 *ngIf="exam">Editing marks for exam: {{exam.name}}</h3>
+  </div>
+  <div class="grades-container" *ngIf="!grade && grades">
+    <table class="table table-striped">
+      <thead>
+      <tr>
+        <th>Class</th>
+        <th>Publish Marks</th>
+        <th>View/Add Marks</th>
+      </tr>
+      </thead>
+      <tbody>
+        <ng-container *ngIf="!grades">
+          <tr col-span="3">No grades available for this exam</tr>
+        </ng-container>
+        <ng-container *ngIf="grades">
+          <tr *ngFor="let gradeName of grades;">
+            <td>{{ gradeName }}</td>
+            <td>
+              <span class="witcurve-blue link" (click)="publishMarks(gradeName)">
+                publish marks
+              </span>
+            </td>
+            <td>
+              <span class="witcurve-blue link" (click)="viewOrAddMarks(gradeName)">view/add marks</span>
+            </td>
+          </tr>
+        </ng-container>
+      </tbody>
+    </table>
+  </div>
+  <div class="container-fluid" *ngIf="grade">
+    <div class="row" *ngIf="sectionsList && sectionsList.length > 0">
+      <div class="col-md-2">
+        <div class="list-group">
+          <div class="grey">Sections</div>
+          <a *ngFor="let section of sectionsList" class="font-12 list-group-item list-group-item-action"
+             [ngClass]="selctedStandardId && section.id === selctedStandardId ? 'active' : ''"
+             (click)="selectedStandard(section.id)">{{section.section}}</a>
         </div>
+      </div>
     </div>
-
-    <div class="student-list">
-      <div class="student-wrapper" *ngFor="let studentFormGroup of studentsFormArray?.controls">
-
-        <form [formGroup]="studentFormGroup">
-          <div class="form-wrapper">
-            <div class="student-roll">
+    <div class="col-md-10">
+      <div class="student-list">
+        <div class="student-wrapper" *ngFor="let studentFormGroup of studentsFormArray?.controls">
+          <form [formGroup]="studentFormGroup">
+            <div class="form-wrapper">
+              <div class="student-roll">
                 <p>{{ studentFormGroup?.controls?.studentRollNumber?.value }}</p>
+              </div>
+              <div class="student-name">
+                <p>{{ studentFormGroup?.controls?.studentName?.value }}</p>
+              </div>
+              <div class="student-marks">
+                <mat-form-field>
+                  <input matInput placeholder="Marks Scored" type="number" formControlName="marks" required>
+                </mat-form-field>
+              </div>
             </div>
-            <div class="student-name">
-              <p>{{ studentFormGroup?.controls?.studentName?.value }}</p>
-            </div>
-            <div class="student-marks">
-              <mat-form-field>
-                <input matInput placeholder="Marks Scored" type="number" formControlName="marks" required>
-              </mat-form-field>
-            </div>
-          </div>
-        </form>
-      </div>
-      <div class="button-wrapper" *ngIf="studentsFormArray?.length" >
-        <button mat-raised-button color="primary" (click)="submitMarks()" [disabled]="!studentsFormArray?.valid">
-          Submit
-        </button>
+          </form>
+        </div>
       </div>
     </div>
+    <div class="no-kids" *ngIf="noStudentsB" >
+      No Students found in the selected standard and grade
+    </div>
   </div>
-  <div class="no-kids" *ngIf="noStudentsB" >
-    No Students found in the selected standard and grade
-  </div>
+</div>
+<div *ngIf="!isExamPublished">
+  <p>Exam is not published yet</p>
 </div>

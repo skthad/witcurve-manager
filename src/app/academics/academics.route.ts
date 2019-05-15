@@ -26,7 +26,15 @@ const EXAM_CHILD_ROUTES: Routes = [{
     authorities: [],
     breadcrumb: 'Create Exam'
   }
-},
+}, {
+    path: 'marks',
+    component: MarksEntryComponent,
+    data: {
+      authorities: [],
+      pageTitle: 'attendance.title',
+      breadcrumb: 'Marks'
+    }
+  },
 ];
 
 const CHILD_ROUTES: Routes = [{
@@ -60,15 +68,6 @@ const CHILD_ROUTES: Routes = [{
     },
     children: EXAM_CHILD_ROUTES
   },
-{
-    path: 'marks',
-    component: MarksEntryComponent,
-    data: {
-        authorities: [],
-        pageTitle: 'attendance.title',
-        breadcrumb: 'Marks'
-    }
-},
 ];
 
 export const ACADEMICS_ROUTE: Routes = [{

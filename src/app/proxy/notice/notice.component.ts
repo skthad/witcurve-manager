@@ -28,7 +28,7 @@ export class NoticeComponent implements OnInit, OnDestroy {
   showDateFilter = false;
   showTagsFilter = false;
   showClassFilter = false;
-
+  moment = moment;
   selectedStartDate = new Date();
   selectedEndDate = new Date();
   minDate = new Date();

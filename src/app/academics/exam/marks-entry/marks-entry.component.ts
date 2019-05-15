@@ -7,6 +7,9 @@ import { ExamService } from 'src/app/_service/exam.service';
 import { FormGroup, Validators, FormBuilder } from '@angular/forms';
 import { element } from '@angular/core/src/render3';
 import { GlobalService } from '../../../_service/global.service';
+import { ToastrService } from 'ngx-toastr';
+import { AuthenticationService } from '../../../_service/auth.service';
+import { forkJoin, Observable } from 'rxjs';
 
 @Component({
   selector: 'app-marks-entry',
@@ -15,7 +18,7 @@ import { GlobalService } from '../../../_service/global.service';
 })
 export class MarksEntryComponent implements OnInit {
   examSubjects: any[] = [];
-  examName: string;
+  exam: any;
   selectedSubject: any;
   sectionsList: any;
   studentList: any;
@@ -25,34 +28,71 @@ export class MarksEntryComponent implements OnInit {
   formInvalid: boolean;
   examId: string;
   grade: string;
+  grades: any[];
   existingMarksArray: any;
   selctedStandardId: any;
   section: string;
   noStudentsB: boolean;
+  userContext: any;
+  isExamPublished = true;
+  standardsList = [];
+  ecds = [];
+  ecdIdsWithEcds = {};
+  ecdIdsWithStudentMarks = {};
   constructor(private route: ActivatedRoute,
               private router: Router,
               private examService: ExamService,
               private standardService: StandardService,
               private studentService: StudentService,
               private globalService: GlobalService,
-              private _formBuilder: FormBuilder, ) { }
+              private _formBuilder: FormBuilder,
+              private authenticationService: AuthenticationService) { }
 
   ngOnInit() {
-    this.examId = this.route.snapshot.queryParamMap.get('examId');
-    this.grade = this.route.snapshot.queryParamMap.get('grade');
-    // this.section = this.route.snapshot.queryParamMap.get('section');
-    this.examService.getExamCourseDetailsByGradeAndExamId(this.grade, this.examId).subscribe(res => {
+    this.userContext = this.authenticationService.getUserContext();
+    if (!this.userContext) {
+      this.router.navigate(['/']);
+    } else {
+      this.examId = this.route.snapshot.queryParamMap.get('examId');
+      this.globalService.getStandardListForSchoolInfo().subscribe((standardsList) => {
+        this.standardsList = standardsList;
+        this.examService.getExamById(this.examId).subscribe(res => {
+        if (res.status === 'PUBLISHED' || res.status === 'RESULTS_DECLARED') {
+          this.isExamPublished = true;
+          this.exam = res;
+          this.grades = res.grades;
+        } else {
+          this.isExamPublished = false;
+        }
+        // this.examCourseDetailsRes = res;
+        // this.examSubjects = res.map(exam => exam.course.masterSubject);
 
-      this.examCourseDetailsRes = res;
-      this.examSubjects = res.map(exam => exam.course.masterSubject);
+      });
+      });
+    }
+  }
 
-    });
-    this.globalService.getStandardListForSchoolInfo().subscribe((res) => {
-      if (res) {
-        this.sectionsList = res.filter(standard => standard.grade === this.grade);
+  updateSectionsList() {
+    this.sectionsList = this.standardsList.filter(standard => standard.grade === this.grade);
+  }
 
-      }
-    });
+  publishMarks(grade) {
+    this.grade = grade;
+    this.updateSectionsList();
+  }
+
+  viewOrAddMarks(grade) {
+    this.grade = grade;
+    this.updateSectionsList();
+    this.getExamCourseDetails();
+  }
+
+  getExamCourseDetails() {
+    this.ecds = [];
+    this.examService.getExamCourseDetailsByGradesAndExamId([this.grade], this.examId).subscribe((data) => {
+      console.log(data);
+      this.ecds = data;
+    })
   }
 
   selectedSubjects(event) {
@@ -60,9 +100,10 @@ export class MarksEntryComponent implements OnInit {
     this.studentsFormArray = [];
   }
 
-  selectedStandard(event) {
-    this.selctedStandardId = event.value;
+  selectedStandard(sectionId) {
+    this.selctedStandardId = sectionId;
     this.studentsFormArray = [];
+    this.populateStudentList();
   }
 
   populateStudentList() {
@@ -77,40 +118,56 @@ export class MarksEntryComponent implements OnInit {
       console.log(err);
     });
   }
-  
+
+  requestDataFromMultipleEcdsSources(): Observable<any[]> {
+    const responses = [];
+    this.ecdIdsWithEcds = {};
+    this.ecds.forEach((ecd) => {
+      responses.push(this.examService.getStudentMarksByExamIdAndEcdId(this.examId, ecd.id));
+      this.ecdIdsWithEcds[ecd.id] = ecd;
+    })
+    return forkJoin(responses);
+  }
+
   generateStudentListForm() {
     this.existingMarksArray = [];
+    this.ecdIdsWithStudentMarks = {};
     this.studentsFormArray = this._formBuilder.array([]);
-    this.examService.getStudentMarksByExamIdAndEcdId(this.examId, this.examCourseDetailsRes[this.selectedSubject].id).subscribe(
-      res => {
-        if (res.length > 0) {
-          this.existingMarksArray = res;
-          this.studentList.forEach(student => {
-            const index = this.existingMarksArray ? this.existingMarksArray.findIndex(element => element.studentId === student.id) : null;
-            const formGroup = this._formBuilder.group({
-              studentName: [`${student.firstName} ${student.lastName}`, Validators.required],
-              studentId: [student.id, Validators.required],
-              studentRollNumber: [student.rollNo, Validators.required],
-              marks: [index !== -1 ? this.existingMarksArray[index].marks : null, [Validators.required, Validators.max(100), Validators.min(0)]],
-              marksObjId: index !== -1 ? this.existingMarksArray[index].id : null
-            });
-            this.studentsFormArray.push(formGroup);
-          });
-        } else {
-          this.studentList.forEach(student => {
-            const formGroup = this._formBuilder.group({
-              studentName: [`${student.firstName} ${student.lastName}`, Validators.required],
-              studentId: [student.id, Validators.required],
-              studentRollNumber: [student.rollNo, Validators.required],
-              marks: [null, [Validators.required, Validators.max(100), Validators.min(0)]]
-            });
-            this.studentsFormArray.push(formGroup);
-          });
-        }
+    this.requestDataFromMultipleEcdsSources().subscribe((data) => {
+      console.log(data);
+      let index = 0;
+      for (const d of data) {
+        this.ecdIdsWithStudentMarks[this.ecds[index].id] = d;
       }
-    );
-
-
+    })
+    // this.examService.getStudentMarksByExamIdAndEcdId(this.examId, this.examCourseDetailsRes[this.selectedSubject].id).subscribe(
+    //   res => {
+    //     if (res.length > 0) {
+    //       this.existingMarksArray = res;
+    //       this.studentList.forEach(student => {
+    //         const index = this.existingMarksArray ? this.existingMarksArray.findIndex(element => element.studentId === student.id) : null;
+    //         const formGroup = this._formBuilder.group({
+    //           studentName: [`${student.firstName} ${student.lastName}`, Validators.required],
+    //           studentId: [student.id, Validators.required],
+    //           studentRollNumber: [student.rollNo, Validators.required],
+    //           marks: [index !== -1 ? this.existingMarksArray[index].marks : null, [Validators.required, Validators.max(100), Validators.min(0)]],
+    //           marksObjId: index !== -1 ? this.existingMarksArray[index].id : null
+    //         });
+    //         this.studentsFormArray.push(formGroup);
+    //       });
+    //     } else {
+    //       this.studentList.forEach(student => {
+    //         const formGroup = this._formBuilder.group({
+    //           studentName: [`${student.firstName} ${student.lastName}`, Validators.required],
+    //           studentId: [student.id, Validators.required],
+    //           studentRollNumber: [student.rollNo, Validators.required],
+    //           marks: [null, [Validators.required, Validators.max(100), Validators.min(0)]]
+    //         });
+    //         this.studentsFormArray.push(formGroup);
+    //       });
+    //     }
+    //   }
+    // );
   }
 
   submitMarks() {
