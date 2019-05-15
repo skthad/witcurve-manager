@@ -3,7 +3,6 @@ import {StaffService} from '../../_service/staff.service';
 
 import * as moment from 'moment';
 import {ToastrService} from 'ngx-toastr';
-import {forkJoin} from 'rxjs';
 
 @Component({
   selector: 'app-sub-allocation',
@@ -16,6 +15,7 @@ export class SubAllocationComponent implements OnInit {
   moment = moment;
   day = moment().format('dddd').toUpperCase();
   slotCourseDetails = [];
+  isTodayHoliday: Boolean = false;
 
   constructor(private staffService: StaffService, private toastr: ToastrService) {
     staffService.getTodaysAttendance().subscribe(data => {
@@ -28,6 +28,7 @@ export class SubAllocationComponent implements OnInit {
   }
 
   ngOnInit() {
+    this.isTodayHoliday = this.staffService.isTodayHoliday();
   }
 
   selectAbsentee(ev, ab) {
