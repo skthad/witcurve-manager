@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import {StaffService} from '../../_service/staff.service';
 import {ToastrService} from 'ngx-toastr';
 import {forkJoin} from 'rxjs';
+import * as moment from 'moment';
 
 @Component({
   selector: 'app-leave-management',
@@ -12,6 +13,7 @@ export class LeaveManagementComponent implements OnInit {
   leaveRequests: any;
   approvedLR = [];
   declinedLR = [];
+  moment = moment;
   keys = Object.keys;
 
   constructor(private staffService: StaffService, private toastr: ToastrService) { }
