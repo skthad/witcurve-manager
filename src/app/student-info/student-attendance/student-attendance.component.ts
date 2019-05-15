@@ -22,7 +22,6 @@ export class StudentAttendanceComponent implements OnInit {
   dateHeader = [];
   roles = [];
   keys = Object.keys;
-  studentList;
   staffStandards = [];
 
   constructor(private studentService: StudentService, private authService: AuthenticationService,

@@ -24,4 +24,8 @@ export class SettingsService {
   getSchoolInfoById(id) {
     return this.http.get<any>(`${environment.apiUrl}/api/school-info/${id}`);
   }
+
+  deleteEvent(id) {
+    return this.http.delete<any>(`${environment.apiUrl}/api/events/${id}`);
+  }
 }

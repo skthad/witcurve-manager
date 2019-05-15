@@ -149,4 +149,19 @@ export class StudentService {
   studentBulkImport(formData: FormData, schoolInfoId) {
     return this.http.post(`${environment.apiUrl}/api/bulk-import/schoolInfo/${schoolInfoId}?type=student`, formData);
   }
+
+  isTodayHoliday() {
+    const uc = this.authService.getUserContext();
+    const holidayList = uc.holidayList;
+    const currentDate = moment(new Date());
+    for (const hd of holidayList) {
+      const st = moment(hd.date, 'YYYY-MM-DD');
+      const nd = moment(hd.endDate, 'YYYY-MM-DD').add(1, 'd');
+      console.log(st, nd);
+      if (currentDate.isBetween(st, nd)) {
+        return true;
+      }
+    }
+    return false;
+  }
 }

@@ -66,4 +66,14 @@ export class MarkHolidaysComponent implements OnInit {
     }
   }
 
+  deleteHoliday(h, index) {
+    this.settingsService.deleteEvent(h.id).subscribe(data => {
+      this.holidayList.splice(index, 1);
+      this.authService.setUserContext().subscribe(user => {
+        localStorage.setItem('user_context', JSON.stringify(user));
+      });
+      this.toastr.success('Holiday Deleted', 'Sussecc', {closeButton: true});
+    });
+  }
+
 }

@@ -190,12 +190,16 @@
   border-radius: 1rem;
 }
 
-.link {
+.link, .link-red {
   cursor: pointer;
 };
 
 .link:hover {
   color: #60C0FE;
+}
+
+.link-red:hover {
+  color: darkred;
 }
 
 .link.linker {
