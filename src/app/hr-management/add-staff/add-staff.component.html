@@ -17,7 +17,7 @@
             <div class="col-md-6">
               <mat-form-field appearance="outline" class="width-98 pull-right">
                 <mat-label>Joining Date</mat-label>
-                <input required matInput formControlName="joiningDate" [matDatepicker]="picker" placeholder="Joining Date" autocomplete="new-password">
+                <input [disableControl]="formType === 'edit'" required matInput formControlName="joiningDate" [matDatepicker]="picker" placeholder="Joining Date" autocomplete="new-password">
                 <mat-error *ngIf="employeeFormGroup.get('joiningDate').errors">{{getErrorMessage('joiningDate')}}</mat-error>
                 <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
                 <mat-datepicker #picker></mat-datepicker>

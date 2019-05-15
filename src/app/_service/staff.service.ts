@@ -133,7 +133,7 @@ export class StaffService {
   }
 
   getTeacherSlotCourseDetail(id) {
-    return this.http.get(`${environment.apiUrl}/api/slot-course-details/teachers/${id}`);
+    return this.http.get<any>(`${environment.apiUrl}/api/slot-course-details/teachers/${id}`);
   }
 
   getSubstituteTeacher(gsdId, teacherId) {
