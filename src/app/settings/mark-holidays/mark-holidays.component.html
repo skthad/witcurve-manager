@@ -4,7 +4,7 @@
     <div class="col-md-5 height-100 overflow-auto">
       <h3>Holidays:</h3>
       <div *ngFor="let h of holidayList; let i = index" class="margin-bottom-20 margin-top-20 holiday">
-        <h4><b>{{h.name}}</b><small>({{h.date + ' - ' + h.endDate}})</small></h4>
+        <h4><b>{{h.name}}&nbsp;</b><small>({{moment(h.date).format('DD/MM/YYYY') + ' - ' + moment(h.endDate).format('DD/MM/YYYY')}})</small></h4>
         <div>{{h.description}}</div>
       </div>
     </div>

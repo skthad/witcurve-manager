@@ -17,7 +17,7 @@
 
               <div class="item">
                 <div class="label">Dates Applied For:</div>
-                <div class="value">{{leave.fromLeaveDate + ' to ' + leave.toLeaveDate}}</div>
+                <div class="value">{{moment(leave.fromLeaveDate).format('DD/MM/YYYY') + ' - ' + moment(leave.toLeaveDate).format('DD/MM/YYYY')}}</div>
               </div>
 
               <div class="item">
@@ -58,7 +58,7 @@
 
             <div class="item">
               <div class="label">Dates Applied For:</div>
-              <div class="value">{{leave.fromLeaveDate + ' to ' + leave.toLeaveDate}}</div>
+              <div class="value">{{moment(leave.fromLeaveDate).format('DD/MM/YYYY') + ' - ' + moment(leave.toLeaveDate).format('DD/MM/YYYY')}}</div>
             </div>
 
             <div class="item">
@@ -94,7 +94,7 @@
 
             <div class="item">
               <div class="label">Dates Applied For:</div>
-              <div class="value">{{leave.fromLeaveDate + ' to ' + leave.toLeaveDate}}</div>
+              <div class="value">{{moment(leave.fromLeaveDate).format('DD/MM/YYYY') + ' - ' + moment(leave.toLeaveDate).format('DD/MM/YYYY')}}</div>
             </div>
 
             <div class="item">
