@@ -191,12 +191,17 @@
 
                     <div class="item">
                       <div class="label">Dates Applied For:</div>
-                      <div class="value">{{leave.fromLeaveDate + ' to ' + leave.toLeaveDate}}</div>
+                      <div class="value">{{moment(leave.fromLeaveDate).format('DD/MM/YYYY') + ' - ' + moment(leave.toLeaveDate).format('DD/MM/YYYY')}}</div>
                     </div>
 
                     <div class="item">
                       <div class="label">Reason:</div>
                       <div class="value">{{leave.reason.split('_').join(' ')}}</div>
+                    </div>
+
+                    <div class="item">
+                      <div class="label">Description:</div>
+                      <div class="value">{{leave.description ? leave.description : 'N/A'}}</div>
                     </div>
                     <div class="status text-center padding-10">
                       <a class="md-button" [routerLink]="['/student_info/leave_management']">Go to Leave Management</a>
@@ -214,12 +219,17 @@
 
                     <div class="item">
                       <div class="label">Dates Applied For:</div>
-                      <div class="value">{{leave.fromLeaveDate + ' to ' + leave.toLeaveDate}}</div>
+                      <div class="value">{{moment(leave.fromLeaveDate).format('DD/MM/YYYY') + ' - ' + moment(leave.toLeaveDate).format('DD/MM/YYYY')}}</div>
                     </div>
 
                     <div class="item">
                       <div class="label">Reason:</div>
                       <div class="value">{{leave.reason.split('_').join(' ')}}</div>
+                    </div>
+
+                    <div class="item">
+                      <div class="label">Description:</div>
+                      <div class="value">{{leave.description ? leave.description : 'N/A'}}</div>
                     </div>
 
                     <div class="status text-center padding-10">
