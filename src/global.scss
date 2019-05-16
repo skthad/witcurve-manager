@@ -295,3 +295,7 @@
 .mat-drawer-container {
   background-color: #f8f8f8 !important;
 }
+
+.mat-tab-body, .mat-tab-body.mat-tab-body-active {
+  min-height: 500px !important;
+}
