@@ -5,8 +5,6 @@ import * as moment from 'moment';
 import {forkJoin} from 'rxjs';
 import * as jspdf from 'jspdf';
 import html2canvas from 'html2canvas';
-import {CSVColumnDialog} from '../import-staff/import-staff.component';
-import {MAT_DIALOG_DATA, MatDialog, MatDialogRef} from '@angular/material';
 import {ToastrService} from 'ngx-toastr';
 
 @Component({
@@ -42,7 +40,7 @@ export class ProfileComponent implements AfterViewInit {
   leaveRequests;
 
   constructor(private staffService: StaffService, private route: ActivatedRoute, private router: Router,
-              public dialog: MatDialog, private toastr: ToastrService) {
+              private toastr: ToastrService) {
     this.route.params.subscribe(params => {
       this.staffDBId = params.id;
       this.setStaffDetails();
