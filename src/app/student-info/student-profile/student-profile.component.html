@@ -5,6 +5,8 @@
       <div>{{studentInfo.firstName + ' ' + studentInfo.lastName }}&nbsp;<span>{{'(' + studentInfo.admissionId + ')'}}</span></div>
       <div class="flex1"></div>
       <a class="pull-right inline-block" [routerLink]="['/student_info/edit_student/' + studentId]"><i class="fa fa-pencil"></i></a>
+      &nbsp;&nbsp;
+      <a class="pull-right inline-block link-red" (click)="openDeleteDialog(studentInfo)"><i class="fa fa-trash link-red"></i></a>
     </h3>
     <div class="minor-info">
       <span>{{'Class: ' + standardInfo.grade + '-' +standardInfo.section}}</span>&nbsp;

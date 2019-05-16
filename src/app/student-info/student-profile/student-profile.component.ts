@@ -1,8 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import {StudentService} from '../../_service/student.service';
-import {ActivatedRoute} from '@angular/router';
+import {ActivatedRoute, Router} from '@angular/router';
 import * as moment from 'moment';
 import {forkJoin} from 'rxjs';
+import {ConfirmationDialogComponent} from '../../shared/confirmation-dialog/confirmation-dialog.component';
+import {MatDialog} from '@angular/material';
+import {ToastrService} from 'ngx-toastr';
 
 @Component({
   selector: 'app-student-profile',
@@ -33,7 +36,8 @@ export class StudentProfileComponent implements OnInit {
   inboxType = 'MEETING_REQUEST';
   outboxType = 'MEETING_REQUEST';
 
-  constructor(private studentService: StudentService, private route: ActivatedRoute) {
+  constructor(private studentService: StudentService, private route: ActivatedRoute,
+              private toastr: ToastrService, public dialog: MatDialog, private router: Router) {
     this.route.params.subscribe(params => {
       this.studentId = params.id;
       this.setStudentDetails();
@@ -74,6 +78,23 @@ export class StudentProfileComponent implements OnInit {
     }
 
     return '';
+  }
+
+  openDeleteDialog(studentInfo) {
+    const dialogRef = this.dialog.open(ConfirmationDialogComponent, {
+      width: '400px',
+      data: 'Do you confirm deletion of student ' + studentInfo.firstName + ' ' + studentInfo.lastName,
+    });
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        this.studentService.deleteStudentById(studentInfo.id).subscribe(data => {
+          this.toastr.success('Staff Deleted', 'Success', {closeButton: true});
+          this.router.navigate([`/student_info`]);
+        }, err => {
+          this.toastr.error(err, 'Error', {closeButton: true});
+        });
+      }
+    });
   }
 
   setStudentDetails() {
