@@ -6,6 +6,8 @@ import {forkJoin} from 'rxjs';
 import * as jspdf from 'jspdf';
 import html2canvas from 'html2canvas';
 import {ToastrService} from 'ngx-toastr';
+import {MatDialog} from '@angular/material';
+import {ConfirmationDialogComponent} from '../../shared/confirmation-dialog/confirmation-dialog.component';
 
 @Component({
   selector: 'staff-profile',
@@ -40,7 +42,7 @@ export class ProfileComponent implements AfterViewInit {
   leaveRequests;
 
   constructor(private staffService: StaffService, private route: ActivatedRoute, private router: Router,
-              private toastr: ToastrService) {
+              private toastr: ToastrService, public dialog: MatDialog) {
     this.route.params.subscribe(params => {
       this.staffDBId = params.id;
       this.setStaffDetails();
@@ -87,14 +89,20 @@ export class ProfileComponent implements AfterViewInit {
   }
 
   openDeleteDialog(staffInfo) {
-    if (confirm('A\'re you sure to delete ' + staffInfo.firstName + ' ' + staffInfo.lastName)) {
-      this.staffService.deleteStaffById(staffInfo.id).subscribe(data => {
-        this.toastr.success('Staff Deleted', 'Success', {closeButton: true});
-        this.router.navigate([`/hr_management`]);
-      }, err => {
-        this.toastr.error(err, 'Error', {closeButton: true});
-      });
-    }
+    const dialogRef = this.dialog.open(ConfirmationDialogComponent, {
+      width: '400px',
+      data: 'Do you confirm deletion of staff ' + staffInfo.firstName + ' ' + staffInfo.lastName,
+    });
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        this.staffService.deleteStaffById(staffInfo.id).subscribe(data => {
+          this.toastr.success('Staff Deleted', 'Success', {closeButton: true});
+          this.router.navigate([`/hr_management`]);
+        }, err => {
+          this.toastr.error(err, 'Error', {closeButton: true});
+        });
+      }
+    });
   }
 
   setStaffDetails() {
