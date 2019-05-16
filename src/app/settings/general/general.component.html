@@ -1,0 +1,271 @@
+<div class="general-settings" *ngIf="institute">
+  <h5>Institute&nbsp; <i class="fa fa-pencil link pull-right" (click)="editInsti = !editInsti"></i></h5>
+  <div class="form-section">
+    <div class="info" *ngIf="!editInsti">
+      <div class="row-div">
+          <label class="inline-block">Institute Name:</label>
+          <div class="inline-block">{{institute.name}}</div>
+      </div>
+
+      <div class="row-div">
+        <label class="inline-block">SMS Signature:</label>
+        <div class="inline-block">{{institute.smsSignature}}</div>
+      </div>
+
+      <div class="row-div">
+        <label class="inline-block">Subscription Model:</label>
+        <div class="inline-block">{{institute.subscriptionModel}}</div>
+      </div>
+
+      <div class="row-div">
+        <label class="inline-block">Phone:</label>
+        <div class="inline-block">{{institute.primaryPhone}}</div>
+      </div>
+
+      <div class="row-div">
+        <label class="inline-block">Email:</label>
+        <div class="inline-block">{{institute.primaryEmail}}</div>
+      </div>
+    </div>
+
+    <div class="edit" *ngIf="editInsti">
+      <div class="row">
+        <div class="col-md-12">
+          <mat-form-field appearance="outline" class="width-100">
+            <mat-label>Institute Name</mat-label>
+            <input [disableControl]="userType !== 'INSTITUTE_MANAGER'" required matInput placeholder="Institute Name" [(ngModel)]="institute.name" autocomplete="doNotAutoComplete">
+          </mat-form-field>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6">
+          <mat-form-field appearance="outline" class="width-98">
+            <mat-label>SMS Signature</mat-label>
+            <input [disableControl]="userType !== 'INSTITUTE_MANAGER'" required matInput placeholder="SMS Signature" [(ngModel)]="institute.smsSignature" autocomplete="doNotAutoComplete">
+          </mat-form-field>
+        </div>
+
+        <div class="col-md-6">
+          <mat-form-field appearance="outline" class="width-98 pull-right">
+            <mat-label>Subscription Model</mat-label>
+            <input [disableControl]="userType !== 'INSTITUTE_MANAGER'" required matInput placeholder="Subscription Model" [(ngModel)]="institute.subscriptionModel" autocomplete="doNotAutoComplete">
+          </mat-form-field>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6">
+          <mat-form-field appearance="outline" class="width-98">
+            <mat-label>Phone Number</mat-label>
+            <input [disableControl]="userType !== 'INSTITUTE_MANAGER'" required matInput placeholder="Phone Number" [(ngModel)]="institute.primaryPhone" autocomplete="doNotAutoComplete">
+          </mat-form-field>
+        </div>
+
+        <div class="col-md-6">
+          <mat-form-field appearance="outline" class="width-98 pull-right">
+            <mat-label>Email</mat-label>
+            <input [disableControl]="userType !== 'INSTITUTE_MANAGER'" required matInput placeholder="Email" [(ngModel)]="institute.primaryEmail" autocomplete="doNotAutoComplete">
+          </mat-form-field>
+        </div>
+      </div>
+
+      <div>
+        <button [disabled]="userType !== 'INSTITUTE_MANAGER'" mat-flat-button color="warn">Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <h5>School&nbsp; <i class="fa fa-pencil link pull-right" (click)="editSchool = !editSchool"></i></h5>
+  <div class="form-section">
+    <div class="info" *ngIf="!editSchool">
+      <div class="row-div">
+        <label class="inline-block">Institute Name:</label>
+        <div class="inline-block">{{school.name}}</div>
+      </div>
+
+      <div class="row-div">
+        <label class="inline-block">Address:</label>
+        <div class="inline-block">{{school.address1}}</div>
+      </div>
+
+      <div class="row-div">
+        <label class="inline-block">Location:</label>
+        <div class="inline-block">{{school.address2}}</div>
+      </div>
+
+      <div class="row-div">
+        <label class="inline-block">City:</label>
+        <div class="inline-block">{{school.city}}</div>
+      </div>
+
+      <div class="row-div">
+        <label class="inline-block">District:</label>
+        <div class="inline-block">{{school.district}}</div>
+      </div>
+
+      <div class="row-div">
+        <label class="inline-block">State:</label>
+        <div class="inline-block">{{school.state}}</div>
+      </div>
+
+      <div class="row-div">
+        <label class="inline-block">Country:</label>
+        <div class="inline-block">{{school.country}}</div>
+      </div>
+
+      <div class="row-div">
+        <label class="inline-block">ZIP:</label>
+        <div class="inline-block">{{school.pinCode}}</div>
+      </div>
+
+      <div class="row-div">
+        <label class="inline-block">Affilliation ID:</label>
+        <div class="inline-block">{{school.affiliationId}}</div>
+      </div>
+
+      <div class="row-div">
+        <label class="inline-block">Phone:</label>
+        <div class="inline-block">{{school.primaryPhone}}</div>
+      </div>
+
+      <div class="row-div">
+        <label class="inline-block">Email:</label>
+        <div class="inline-block">{{school.primaryEmail}}</div>
+      </div>
+    </div>
+    <div class="edit" *ngIf="editSchool">
+      <div class="row">
+        <div class="col-md-12">
+          <mat-form-field appearance="outline" class="width-100">
+            <mat-label>School Name</mat-label>
+            <input [disableControl]="userType !== 'SCHOOL_MANAGER'" required matInput placeholder="School Name" [(ngModel)]="school.name" autocomplete="doNotAutoComplete">
+          </mat-form-field>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-12">
+          <mat-form-field appearance="outline" class="width-100">
+            <mat-label>Address</mat-label>
+            <input [disableControl]="userType !== 'SCHOOL_MANAGER'" required matInput placeholder="Address" [(ngModel)]="school.address1" autocomplete="doNotAutoComplete">
+          </mat-form-field>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-12">
+          <mat-form-field appearance="outline" class="width-100">
+            <mat-label>Location</mat-label>
+            <input [disableControl]="userType !== 'SCHOOL_MANAGER'" required matInput placeholder="Location" [(ngModel)]="school.address2" autocomplete="doNotAutoComplete">
+          </mat-form-field>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6">
+          <mat-form-field appearance="outline" class="width-98">
+            <mat-label>City</mat-label>
+            <input [disableControl]="userType !== 'SCHOOL_MANAGER'" required matInput [(ngModel)]="school.city" placeholder="City" autocomplete="new-password">
+          </mat-form-field>
+        </div>
+
+        <div class="col-md-6">
+          <mat-form-field appearance="outline" class="width-98 pull-right">
+            <mat-label>District</mat-label>
+            <input [disableControl]="userType !== 'SCHOOL_MANAGER'" required [(ngModel)]="school.district" matInput placeholder="District" autocomplete="new-password">
+          </mat-form-field>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6">
+          <mat-form-field appearance="outline" class="width-98">
+            <mat-label>State</mat-label>
+            <input [disableControl]="userType !== 'SCHOOL_MANAGER'" required [(ngModel)]="school.state" matInput placeholder="State" autocomplete="new-password">
+          </mat-form-field>
+        </div>
+
+        <div class="col-md-6">
+          <mat-form-field appearance="outline" class="width-98 pull-right">
+            <mat-label>Country</mat-label>
+            <input [disableControl]="userType !== 'SCHOOL_MANAGER'" required [(ngModel)]="school.country" matInput placeholder="Country" autocomplete="new-password">
+          </mat-form-field>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6">
+          <mat-form-field appearance="outline" class="width-98">
+            <mat-label>ZIP</mat-label>
+            <input [disableControl]="userType !== 'SCHOOL_MANAGER'" required [(ngModel)]="school.pincode" matInput placeholder="ZIP" autocomplete="new-password">
+          </mat-form-field>
+        </div>
+
+        <div class="col-md-6">
+          <mat-form-field appearance="outline" class="width-98 pull-right">
+            <mat-label>Affiliation ID</mat-label>
+            <input [disableControl]="userType !== 'SCHOOL_MANAGER'" required [(ngModel)]="school.affiliationId" matInput placeholder="Affiliation ID" autocomplete="new-password">
+          </mat-form-field>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6">
+          <mat-form-field appearance="outline" class="width-98">
+            <mat-label>Phone Number</mat-label>
+            <input [disableControl]="userType !== 'SCHOOL_MANAGER'" required matInput placeholder="Phone Number" [(ngModel)]="school.primaryPhone" autocomplete="doNotAutoComplete">
+          </mat-form-field>
+        </div>
+
+        <div class="col-md-6">
+          <mat-form-field appearance="outline" class="width-98 pull-right">
+            <mat-label>Email</mat-label>
+            <input [disableControl]="userType !== 'SCHOOL_MANAGER'" required matInput placeholder="Email" [(ngModel)]="school.primaryEmail" autocomplete="doNotAutoComplete">
+          </mat-form-field>
+        </div>
+      </div>
+
+      <div>
+        <button [disabled]="userType !== 'SCHOOL_MANAGER'" mat-flat-button color="warn">Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <h5>School Info&nbsp; <i class="fa fa-pencil link pull-right" (click)="editSchInfo = !editSchInfo"></i></h5>
+  <div class="form-section">
+    <div class="info" *ngIf="!editSchInfo">
+      <div class="row-div">
+        <label class="inline-block">Board:</label>
+        <div class="inline-block">{{schoolInfo.board}}</div>
+      </div>
+
+      <div class="row-div">
+        <label class="inline-block">Medium:</label>
+        <div class="inline-block">{{schoolInfo.medium}}</div>
+      </div>
+    </div>
+
+    <div class="edit" *ngIf="editSchInfo">
+      <div class="row">
+        <div class="col-md-6">
+          <mat-form-field appearance="outline" class="width-98">
+            <mat-label>Board</mat-label>
+            <input [disableControl]="userType !== 'SCHOOL_BOARD_MANAGER'" [(ngModel)]="schoolInfo.board" required matInput placeholder="Board" autocomplete="new-password">
+          </mat-form-field>
+        </div>
+
+        <div class="col-md-6">
+          <mat-form-field appearance="outline" class="pull-right width-98">
+            <mat-label>Medium</mat-label>
+            <input [disableControl]="userType !== 'SCHOOL_BOARD_MANAGER'" [(ngModel)]="schoolInfo.medium" required matInput placeholder="Medium" autocomplete="new-password">
+          </mat-form-field>
+        </div>
+      </div>
+
+      <div>
+        <button [disabled]="userType !== 'SCHOOL_BOARD_MANAGER'" mat-flat-button color="warn">Submit</button>
+      </div>
+    </div>
+  </div>
+</div>

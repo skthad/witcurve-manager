@@ -6,6 +6,9 @@ import {InstiSettingsGuard, SchoolSettingsGuard, SettingsGuard} from '../_guards
 import {InstituteSettingsComponent} from './institute-settings/institute-settings.component';
 import {SchoolSettingsComponent} from './school-settings/school-settings.component';
 import {SchoolInfoSettingsComponent} from './school-info-settings/school-info-settings.component';
+import {EmailNotificationsComponent} from './email-notifications/email-notifications.component';
+import {SmsNotificationsComponent} from './sms-notifications/sms-notifications.component';
+import {GeneralComponent} from './general/general.component';
 
 const CHILD_ROUTES: Routes = [
     {
@@ -61,6 +64,30 @@ const CHILD_ROUTES: Routes = [
           authorities: [],
           pageTitle: 'payroll_cycle.title',
           breadcrumb: 'Payroll Cycle'
+        }
+      }, {
+        path: 'email_notification',
+        component: EmailNotificationsComponent,
+        data: {
+          authorities: [],
+          pageTitle: 'email_notification.title',
+          breadcrumb: 'Email Notification'
+        }
+      }, {
+        path: 'sms_notification',
+        component: SmsNotificationsComponent,
+        data: {
+          authorities: [],
+          pageTitle: 'sms_notification.title',
+          breadcrumb: 'SMS Notification'
+        }
+      }, {
+        path: 'general_settings',
+        component: GeneralComponent,
+        data: {
+          authorities: [],
+          pageTitle: 'general_settings.title',
+          breadcrumb: 'General Settings'
         }
       },
 ];

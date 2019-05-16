@@ -376,6 +376,9 @@
                       </div>
                     </mat-panel-title>
                   </mat-expansion-panel-header>
+                  <a class="side-nav-details" [routerLink]="['/settings/general_settings']" routerLinkActive="active">
+                    &nbsp;General Settings
+                  </a>
                   <a class="side-nav-details" [routerLink]="['/settings/mark_holidays']" routerLinkActive="active">
                     &nbsp;Mark Holidays
                   </a>
@@ -384,6 +387,12 @@
                   </a>
                   <a class="side-nav-details" [routerLink]="['/settings/payroll_cycle']" routerLinkActive="active">
                     &nbsp;Payroll Cycle
+                  </a>
+                  <a class="side-nav-details" [routerLink]="['/settings/email_notification']" routerLinkActive="active">
+                    &nbsp;Email Notification
+                  </a>
+                  <a class="side-nav-details" [routerLink]="['/settings/sms_notification']" routerLinkActive="active">
+                    &nbsp;SMS Notification
                   </a>
                 </mat-expansion-panel>
               </mat-accordion>
