@@ -88,7 +88,7 @@ export class StudentProfileComponent implements OnInit {
     dialogRef.afterClosed().subscribe(result => {
       if (result) {
         this.studentService.deleteStudentById(studentInfo.id).subscribe(data => {
-          this.toastr.success('Staff Deleted', 'Success', {closeButton: true});
+          this.toastr.success('Student Deleted', 'Success', {closeButton: true});
           this.router.navigate([`/student_info`]);
         }, err => {
           this.toastr.error(err, 'Error', {closeButton: true});
