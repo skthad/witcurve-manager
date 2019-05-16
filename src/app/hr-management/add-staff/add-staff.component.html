@@ -383,7 +383,7 @@
         <div *ngFor="let e of staffEligibilityList; let i = index" class="elig-unit">
           <div class="inline-block margin-right-25">
             <class-dropdown *ngIf="e.edit" [selectedClass]="e.grade" (classChanged)="classChanged($event, e)"></class-dropdown>
-            <span *ngIf="!e.edit">{{e.grade}}</span>
+            <span *ngIf="!e.edit">Class:&nbsp;<strong>{{e.grade}}</strong></span>
           </div>
 
           <div class="inline-block margin-right-25">
@@ -395,7 +395,7 @@
                 </mat-option>
               </mat-autocomplete>
             </mat-form-field>
-            <span *ngIf="!e.edit">{{e.masterSubject}}</span>
+            <span *ngIf="!e.edit">Subject:&nbsp;<strong>{{e.masterSubject}}</strong></span>
           </div>
 
           <span *ngIf="e.id && e.edit" class="link margin-right-25" title="Update Eligibility" (click)="updateCourse(e, i)"><i title="Update Eligibility" class="fa fa-save"></i></span>
