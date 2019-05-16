@@ -75,92 +75,91 @@
           &nbsp;Activity Log
         </ng-template>
         <div class="padding-15">
-          <ul class="nav nav-tabs justify-content-end" id="myTab" role="tablist">
-            <li class="nav-item">
-              <a class="nav-link active" id="home-tab" data-toggle="tab" href="#inbox" role="tab" aria-controls="home" aria-selected="true">
+          <div class="row">
+            <div class="nav flex-column nav-pills col-md-3" id="myTab" role="tablist" aria-orientation="vertical">
+              <a class="nav-link active" id="home-tab" data-toggle="pill" href="#inbox" role="tab" aria-controls="home" aria-selected="false">
                 <i class="fa fa-inbox"></i>&nbsp;Inbox
               </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" id="profile-tab" data-toggle="tab" href="#outbox" role="tab" aria-controls="profile" aria-selected="false">
+              <a class="nav-link" id="profile-tab" data-toggle="pill" href="#outbox" role="tab" aria-controls="profile" aria-selected="true">
                 <i class="fa fa-send"></i>&nbsp;Outbox
               </a>
-            </li>
-          </ul>
-          <div class="tab-content" id="myTabContent">
-            <div class="tab-pane fade show active" id="inbox" role="tabpanel" aria-labelledby="home-tab">
-              <div class="form-group row" style="margin: 0;">
-                <select class="form-control col-sm-3" [(ngModel)]="inboxType">
-                  <option value="MEETING_REQUEST" selected>Meeting Request</option>
-                  <option value="PERSONAL">Personal</option>
-                </select>
-              </div>
-
-              <div class="margin-top-10 io-wrapper">
-                <mat-accordion>
-                  <mat-expansion-panel *ngFor="let m of inbox[inboxType].content; let index;">
-                    <mat-expansion-panel-header>
-                      <mat-panel-title>
-                        {{'From: ' + m.messageDTOs[0].fromUserName}}
-                      </mat-panel-title>
-                      <mat-panel-description>
-                        <div class="inline-block"> {{m.messageDTOs[0].subject}}</div>
-                        <div class="inline-block font-12 margin-left-10 mato-4">({{ moment(m.createdDate).format('DD/MM/YYYY hh:mmA')}})</div>
-                      </mat-panel-description>
-                    </mat-expansion-panel-header>
-                    <div class="padding-15">
-                      <div class="subject margin-bottom-20">
-                        <b>Subject: {{m.messageDTOs[0].subject}}</b>
-                      </div>
-                      <div class="thread-unit margin-bottom-20" *ngFor="let tu of m.messageDTOs">
-                        <div class="title">
-                          <i>From: {{tu.fromUserName}}</i>
-                        </div>
-                        <div class="message">
-                          {{tu.body}}
-                        </div>
-                      </div>
-                    </div>
-                  </mat-expansion-panel>
-                </mat-accordion>
-              </div>
             </div>
 
-            <div class="tab-pane fade" id="outbox" role="tabpanel" aria-labelledby="profile-tab">
-              <div class="form-group row" style="margin: 0;">
-                <select class="form-control col-sm-3" [(ngModel)]="outboxType">
-                  <option value="MEETING_REQUEST" selected>Meeting Request</option>
-                  <option value="PERSONAL">Personal</option>
-                </select>
+            <div class="tab-content col-md-9" id="myTabContent">
+              <div class="tab-pane fade show active" id="inbox" role="tabpanel" aria-labelledby="home-tab">
+                <div class="form-group row" style="margin: 0;">
+                  <select class="form-control col-sm-3" [(ngModel)]="inboxType">
+                    <option value="MEETING_REQUEST" selected>Meeting Request</option>
+                    <option value="PERSONAL">Personal</option>
+                  </select>
+                </div>
+
+                <div class="margin-top-10 io-wrapper">
+                  <mat-accordion>
+                    <mat-expansion-panel *ngFor="let m of inbox[inboxType].content; let index;">
+                      <mat-expansion-panel-header>
+                        <mat-panel-title>
+                          {{'From: ' + m.messageDTOs[0].fromUserName}}
+                        </mat-panel-title>
+                        <mat-panel-description>
+                          <div class="inline-block"> {{m.messageDTOs[0].subject}}</div>
+                          <div class="inline-block font-12 margin-left-10 mato-4">({{ moment(m.createdDate).format('DD/MM/YYYY hh:mmA')}})</div>
+                        </mat-panel-description>
+                      </mat-expansion-panel-header>
+                      <div class="padding-15">
+                        <div class="subject margin-bottom-20">
+                          <b>Subject: {{m.messageDTOs[0].subject}}</b>
+                        </div>
+                        <div class="thread-unit margin-bottom-20" *ngFor="let tu of m.messageDTOs">
+                          <div class="title">
+                            <i>From: {{tu.fromUserName}}</i>
+                          </div>
+                          <div class="message">
+                            {{tu.body}}
+                          </div>
+                        </div>
+                      </div>
+                    </mat-expansion-panel>
+                  </mat-accordion>
+                </div>
               </div>
 
-              <div class="margin-top-10 io-wrapper">
-                <mat-accordion>
-                  <mat-expansion-panel *ngFor="let m of outbox[outboxType].content; let index;">
-                    <mat-expansion-panel-header>
-                      <mat-panel-title>
-                        {{'To: ' + m.messageDTOs[0].toUserName}}
-                      </mat-panel-title>
-                      <mat-panel-description>
-                        <div class="inline-block"> {{m.messageDTOs[0].subject}}</div>
-                        <div class="inline-block font-12 margin-left-10 mato-4">({{ moment(m.createdDate).format('DD/MM/YYYY hh:mmA')}})</div>
-                      </mat-panel-description>
-                    </mat-expansion-panel-header>
-                    <div class="padding-15">
-                      <div class="subject margin-bottom-20">
-                        <b>Subject: {{m.messageDTOs[0].subject}}</b>
-                      </div>
-                      <div class="thread-unit margin-bottom-20" *ngFor="let tu of m.messageDTOs">
-                        <div class="title">
-                          <i>From: {{tu.fromUserName}}</i>
+              <div class="tab-pane fade" id="outbox" role="tabpanel" aria-labelledby="profile-tab">
+                <div class="form-group row" style="margin: 0;">
+                  <select class="form-control col-sm-3" [(ngModel)]="outboxType">
+                    <option value="MEETING_REQUEST" selected>Meeting Request</option>
+                    <option value="PERSONAL">Personal</option>
+                  </select>
+                </div>
+
+                <div class="margin-top-10 io-wrapper">
+                  <mat-accordion>
+                    <mat-expansion-panel *ngFor="let m of outbox[outboxType].content; let index;">
+                      <mat-expansion-panel-header>
+                        <mat-panel-title>
+                          {{'To: ' + m.messageDTOs[0].toUserName}}
+                        </mat-panel-title>
+                        <mat-panel-description>
+                          <div class="inline-block"> {{m.messageDTOs[0].subject}}</div>
+                          <div class="inline-block font-12 margin-left-10 mato-4">({{ moment(m.createdDate).format('DD/MM/YYYY hh:mmA')}})</div>
+                        </mat-panel-description>
+                      </mat-expansion-panel-header>
+                      <div class="padding-15">
+                        <div class="subject margin-bottom-20">
+                          <b>Subject: {{m.messageDTOs[0].subject}}</b>
                         </div>
-                        <div class="message">
-                          {{tu.body}}
+                        <div class="thread-unit margin-bottom-20" *ngFor="let tu of m.messageDTOs">
+                          <div class="title">
+                            <i>From: {{tu.fromUserName}}</i>
+                          </div>
+                          <div class="message">
+                            {{tu.body}}
+                          </div>
                         </div>
                       </div>
-                    </div>
-                  </mat-expansion-panel>
-                </mat-accordion>
+                    </mat-expansion-panel>
+                  </mat-accordion>
+                </div>
               </div>
             </div>
           </div>
@@ -192,12 +191,17 @@
 
                     <div class="item">
                       <div class="label">Dates Applied For:</div>
-                      <div class="value">{{leave.fromLeaveDate + ' to ' + leave.toLeaveDate}}</div>
+                      <div class="value">{{moment(leave.fromLeaveDate).format('DD/MM/YYYY') + ' - ' + moment(leave.toLeaveDate).format('DD/MM/YYYY')}}</div>
                     </div>
 
                     <div class="item">
                       <div class="label">Reason:</div>
                       <div class="value">{{leave.reason.split('_').join(' ')}}</div>
+                    </div>
+
+                    <div class="item">
+                      <div class="label">Description:</div>
+                      <div class="value">{{leave.description ? leave.description : 'N/A'}}</div>
                     </div>
                     <div class="status text-center padding-10">
                       <a class="md-button" [routerLink]="['/student_info/leave_management']">Go to Leave Management</a>
@@ -215,12 +219,17 @@
 
                     <div class="item">
                       <div class="label">Dates Applied For:</div>
-                      <div class="value">{{leave.fromLeaveDate + ' to ' + leave.toLeaveDate}}</div>
+                      <div class="value">{{moment(leave.fromLeaveDate).format('DD/MM/YYYY') + ' - ' + moment(leave.toLeaveDate).format('DD/MM/YYYY')}}</div>
                     </div>
 
                     <div class="item">
                       <div class="label">Reason:</div>
                       <div class="value">{{leave.reason.split('_').join(' ')}}</div>
+                    </div>
+
+                    <div class="item">
+                      <div class="label">Description:</div>
+                      <div class="value">{{leave.description ? leave.description : 'N/A'}}</div>
                     </div>
 
                     <div class="status text-center padding-10">
