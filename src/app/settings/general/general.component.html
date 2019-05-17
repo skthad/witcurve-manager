@@ -272,9 +272,19 @@
   <h5>Attendance&nbsp; <i class="fa fa-pencil link pull-right" (click)="editAS = !editAS"></i></h5>
   <div class="form-section">
     <div class="info" *ngIf="!editAS">
-      <div class="row-div" *ngFor="let aset of attendanceSettings">
-        <label class="inline-block">{{aset.displayFieldName + ':'}}</label>
-        <div class="inline-block">{{aset.fieldValue}}</div>
+      <div class="row-div">
+        <label class="inline-block">On Time:</label>
+        <div class="inline-block">{{'Before ' + gs.convertTimeValuetoTime(attendanceSettings[0].fieldValue)}}</div>
+      </div>
+
+      <div class="row-div">
+        <label class="inline-block">Grace Period:</label>
+        <div class="inline-block">{{gs.convertTimeValuetoTime(attendanceSettings[0].fieldValue) + ' - ' + gs.addDurationToTime(attendanceSettings[0].fieldValue, attendanceSettings[1].fieldValue)}}</div>
+      </div>
+
+      <div class="row-div">
+        <label class="inline-block">Late:</label>
+        <div class="inline-block">{{'After ' + gs.addDurationToTime(attendanceSettings[0].fieldValue, attendanceSettings[1].fieldValue)}}</div>
       </div>
     </div>
 
