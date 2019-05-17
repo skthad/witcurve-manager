@@ -41,25 +41,40 @@
              (click)="selectedStandard(section.id)">{{section.section}}</a>
         </div>
       </div>
-    </div>
-    <div class="col-md-10">
-      <div class="student-list">
-        <div class="student-wrapper" *ngFor="let studentFormGroup of studentsFormArray?.controls">
-          <form [formGroup]="studentFormGroup">
-            <div class="form-wrapper">
-              <div class="student-roll">
-                <p>{{ studentFormGroup?.controls?.studentRollNumber?.value }}</p>
-              </div>
-              <div class="student-name">
-                <p>{{ studentFormGroup?.controls?.studentName?.value }}</p>
-              </div>
-              <div class="student-marks">
-                <mat-form-field>
-                  <input matInput placeholder="Marks Scored" type="number" formControlName="marks" required>
-                </mat-form-field>
-              </div>
-            </div>
-          </form>
+      <div class="col-md-10">
+        <div class="student-list" *ngIf="selctedStandardId">
+          <table class="table table-striped table-bordered">
+            <thead>
+            <tr>
+              <th>Student</th>
+              <th *ngFor="let ecd of ecds">
+                {{ecd.course.masterSubject}}
+                &nbsp;&nbsp;
+                <i class="fa fa-pencil link" *ngIf="!ecd.isEdit" (click)="editCourseMarks(ecd)"></i>
+                <i class="fa fa-save link" *ngIf="ecd.isEdit" (click)="saveCourseMarks(ecd)"></i>
+              </th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr *ngFor="let student of studentList">
+              <td>
+                {{student.firstName}} {{student.middleName ? student.middleName : '' }}
+                {{student.lastName}}
+              </td>
+              <td *ngFor="let ecd of ecds" class="course-mark-td">
+                <ng-container *ngIf="studentIdsWithMarksAndCourses[student.id]['ecd'+ecd.id].marks && !ecd.isEdit">
+                  {{studentIdsWithMarksAndCourses[student.id]['ecd'+ecd.id].marks}}
+                </ng-container>
+                <ng-container *ngIf="!studentIdsWithMarksAndCourses[student.id]['ecd'+ecd.id].marks && !ecd.isEdit">
+                  ---
+                </ng-container>
+                <ng-container *ngIf="ecd.isEdit">
+                  <input type="number" class="course-marks" [min]="0" [(ngModel)]="studentIdsWithMarksAndCourses[student.id]['ecd'+ecd.id].marks" />
+                </ng-container>
+              </td>
+            </tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </div>

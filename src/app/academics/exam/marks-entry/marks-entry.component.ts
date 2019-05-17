@@ -22,6 +22,7 @@ export class MarksEntryComponent implements OnInit {
   selectedSubject: any;
   sectionsList: any;
   studentList: any;
+  studentIdsWithMarksAndCourses: any;
   examCourseDetailsRes: any;
   studentsForm: FormGroup;
   studentsFormArray: any;
@@ -107,10 +108,18 @@ export class MarksEntryComponent implements OnInit {
   }
 
   populateStudentList() {
+    this.noStudentsB = false;
+    this.studentList = [];
+    this.studentIdsWithMarksAndCourses = {};
     this.studentService.getStudentByStandardId(this.selctedStandardId).subscribe(res => {
       if (res) {
         this.noStudentsB = res.length == 0 ? true : false;
         this.studentList = res;
+        for (const student of this.studentList) {
+          this.studentIdsWithMarksAndCourses[student.id] = {
+            student: student,
+          };
+        }
         this.generateStudentListForm();
       }
     },
@@ -125,8 +134,15 @@ export class MarksEntryComponent implements OnInit {
     this.ecds.forEach((ecd) => {
       responses.push(this.examService.getStudentMarksByExamIdAndEcdId(this.examId, ecd.id));
       this.ecdIdsWithEcds[ecd.id] = ecd;
+      this.addEcdToStudentList(ecd);
     })
     return forkJoin(responses);
+  }
+
+  addEcdToStudentList(ecd) {
+    for (const student of this.studentList) {
+      this.studentIdsWithMarksAndCourses[student.id][`ecd${ecd.id}`] = ecd;
+    }
   }
 
   generateStudentListForm() {
@@ -134,40 +150,34 @@ export class MarksEntryComponent implements OnInit {
     this.ecdIdsWithStudentMarks = {};
     this.studentsFormArray = this._formBuilder.array([]);
     this.requestDataFromMultipleEcdsSources().subscribe((data) => {
-      console.log(data);
       let index = 0;
       for (const d of data) {
         this.ecdIdsWithStudentMarks[this.ecds[index].id] = d;
+      //@TODO add marks to studentIdsWithMarksAndCourses and use it in html
       }
     })
-    // this.examService.getStudentMarksByExamIdAndEcdId(this.examId, this.examCourseDetailsRes[this.selectedSubject].id).subscribe(
-    //   res => {
-    //     if (res.length > 0) {
-    //       this.existingMarksArray = res;
-    //       this.studentList.forEach(student => {
-    //         const index = this.existingMarksArray ? this.existingMarksArray.findIndex(element => element.studentId === student.id) : null;
-    //         const formGroup = this._formBuilder.group({
-    //           studentName: [`${student.firstName} ${student.lastName}`, Validators.required],
-    //           studentId: [student.id, Validators.required],
-    //           studentRollNumber: [student.rollNo, Validators.required],
-    //           marks: [index !== -1 ? this.existingMarksArray[index].marks : null, [Validators.required, Validators.max(100), Validators.min(0)]],
-    //           marksObjId: index !== -1 ? this.existingMarksArray[index].id : null
-    //         });
-    //         this.studentsFormArray.push(formGroup);
-    //       });
-    //     } else {
-    //       this.studentList.forEach(student => {
-    //         const formGroup = this._formBuilder.group({
-    //           studentName: [`${student.firstName} ${student.lastName}`, Validators.required],
-    //           studentId: [student.id, Validators.required],
-    //           studentRollNumber: [student.rollNo, Validators.required],
-    //           marks: [null, [Validators.required, Validators.max(100), Validators.min(0)]]
-    //         });
-    //         this.studentsFormArray.push(formGroup);
-    //       });
-    //     }
-    //   }
-    // );
+  }
+
+  editCourseMarks(ecd) {
+    ecd.isEdit = true;
+  }
+
+  saveCourseMarks(ecd) {
+    ecd.isEdit = false;
+    const students = Object.keys(this.studentIdsWithMarksAndCourses);
+    const studentsMarks = [];
+    for (const studentId of students) {
+      if (this.studentIdsWithMarksAndCourses[studentId]['ecd' + ecd.id].marks ||
+        this.studentIdsWithMarksAndCourses[studentId]['ecd' + ecd.id].marks === 0) {
+        studentsMarks.push({
+          "studentId": studentId,
+          "marks": this.studentIdsWithMarksAndCourses[studentId]['ecd' + ecd.id].marks,
+          "examCourseDetailsDTO": {
+            "id":  ecd.id
+          }
+        })
+      }
+    }
   }
 
   submitMarks() {
