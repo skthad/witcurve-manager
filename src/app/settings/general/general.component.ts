@@ -23,6 +23,8 @@ export class GeneralComponent implements OnInit {
   editInsti = false;
   editSchool = false;
   editSchInfo = false;
+  attendanceSettings;
+  editAS = false;
 
   constructor(private authService: AuthenticationService, private router: Router, private toastr: ToastrService,
               private settingsService: SettingsService) { }
@@ -43,11 +45,11 @@ export class GeneralComponent implements OnInit {
     forkJoin(
       this.settingsService.getSchoolInfoById(this.schoolInfoId),
       this.settingsService.getConfigSettingsForSchoolByType(this.schoolId, 'STAFF_ATTENDANCE'),
-      this.settingsService.getConfigSettingsForSchoolByType(this.schoolId, 'STAFF_PAYROLL'),
-    ).subscribe(([r1, r2, r3]) => {
+    ).subscribe(([r1, r2, ]) => {
       this.institute = r1['school']['institute'];
       this.school = r1['school'];
       this.schoolInfo = r1;
+      this.attendanceSettings = r2;
     });
   }
 
