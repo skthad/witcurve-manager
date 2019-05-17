@@ -116,7 +116,7 @@
 
       <div class="row-div">
         <label class="inline-block">ZIP:</label>
-        <div class="inline-block">{{school.pinCode}}</div>
+        <div class="inline-block">{{school.pincode}}</div>
       </div>
 
       <div class="row-div">
@@ -283,13 +283,13 @@
         <div class="col-md-6" *ngFor="let aset of attendanceSettings">
           <mat-form-field appearance="outline" class="width-98">
             <mat-label>{{aset.displayFieldName}}</mat-label>
-            <input [disabled]="userType !== 'SCHOOL_BOARD_MANAGER'" [disableControl]="userType !== 'SCHOOL_BOARD_MANAGER'" [(ngModel)]="aset.fieldValue" required matInput [placeholder]="aset.displayFieldName" autocomplete="new-password">
+            <input [disableControl]="userType !== 'SCHOOL_MANAGER'" [(ngModel)]="aset.fieldValue" required matInput [placeholder]="aset.displayFieldName" autocomplete="new-password">
           </mat-form-field>
         </div>
       </div>
 
       <div>
-        <button [disabled]="userType !== 'SCHOOL_BOARD_MANAGER'" mat-flat-button color="warn">Submit</button>
+        <button (click)="updateAttendanceSettings()" [disabled]="userType !== 'SCHOOL_MANAGER'" mat-flat-button color="warn">Submit</button>
       </div>
     </div>
   </div>

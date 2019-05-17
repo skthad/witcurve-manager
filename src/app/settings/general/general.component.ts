@@ -53,4 +53,12 @@ export class GeneralComponent implements OnInit {
     });
   }
 
+  updateAttendanceSettings() {
+    this.settingsService.updateConfigSettingsForSchool(this.schoolId, this.attendanceSettings).subscribe(data => {
+      this.toastr.success('Attendance Settings Updated', 'Success', {closeButton: true});
+    }, err => {
+      this.toastr.error(err, 'Error', {closeButton: true});
+    });
+  }
+
 }
