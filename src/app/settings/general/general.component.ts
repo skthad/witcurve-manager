@@ -5,6 +5,7 @@ import {ToastrService} from 'ngx-toastr';
 import {SettingsService} from '../../_service/settings.service';
 import * as moment from 'moment';
 import {forkJoin} from 'rxjs';
+import {GlobalService} from '../../_service/global.service';
 
 @Component({
   selector: 'app-general',
@@ -25,9 +26,13 @@ export class GeneralComponent implements OnInit {
   editSchInfo = false;
   attendanceSettings;
   editAS = false;
+  gs;
 
   constructor(private authService: AuthenticationService, private router: Router, private toastr: ToastrService,
-              private settingsService: SettingsService) { }
+              private globalService: GlobalService,
+              private settingsService: SettingsService) {
+    this.gs = this.globalService;
+  }
 
   ngOnInit() {
     this.uc = this.authService.getUserContext();
