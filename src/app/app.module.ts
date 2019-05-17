@@ -27,7 +27,7 @@ import {MessageService} from './_service/message.service';
 import { GlobalConstantsService } from './_service/global-constants.service';
 import { HrManagementGuard } from './_guards/hr-management.guard';
 import { CurriculumSetupGuard } from './_guards/curriculum-setup.guard';
-import { StudentInfoGuard } from './_guards/student-info.guard';
+import {StudentAddEditGuard, StudentInfoGuard} from './_guards/student-info.guard';
 import {AuthoritiesService} from './_service/authorities.service';
 import { InteractionGuard } from './_guards/interaction.guard';
 import { AcademicsGuard } from './_guards/academics.guard';
@@ -76,6 +76,7 @@ const LoaderServices = [HTTPListener, HTTPStatus];
     HrManagementGuard,
     CurriculumSetupGuard,
     StudentInfoGuard,
+    StudentAddEditGuard,
     InteractionGuard,
     AcademicsGuard,
     SettingsGuard,

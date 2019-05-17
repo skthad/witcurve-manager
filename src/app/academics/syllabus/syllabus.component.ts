@@ -61,6 +61,18 @@ export class SyllabusComponent implements OnInit {
     this.grade = $event;
     this.syllabusService.getCoursesBySchoolInfoIdandGrade(this.grade).subscribe(courses => {
       this.courseList = courses;
+      if (this.uc.currentUser.type === 'TEACHING_STAFF') {
+        const staffCourse = this.uc.standardCourseMap;
+        this.courseList = this.courseList.filter((course) => {
+          for (const key in staffCourse) {
+            for (const cr of staffCourse[key]) {
+              if (cr.id === course.id) {
+                return true;
+              }
+            }
+          }
+        });
+      }
     });
   }
 

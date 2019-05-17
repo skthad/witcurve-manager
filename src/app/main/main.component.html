@@ -249,10 +249,10 @@
                   <a class="side-nav-details" [routerLink]="['/student_info/leave_management']" routerLinkActive="active">
                     &nbsp;Leave Management
                   </a>
-                  <a class="side-nav-details" [routerLink]="['/student_info/add_student']" routerLinkActive="active">
+                  <a *ngIf="authoritiesService.canAddEditStudent()" class="side-nav-details" [routerLink]="['/student_info/add_student']" routerLinkActive="active">
                     &nbsp;Add Student
                   </a>
-                  <a class="side-nav-details" [routerLink]="['/student_info/import']" routerLinkActive="active">
+                  <a *ngIf="authoritiesService.canAddEditStudent()" class="side-nav-details" [routerLink]="['/student_info/import']" routerLinkActive="active">
                     &nbsp;Bulk Student Import
                   </a>
                 </mat-expansion-panel>
