@@ -9,7 +9,8 @@ import { element } from '@angular/core/src/render3';
 import { GlobalService } from '../../../_service/global.service';
 import { ToastrService } from 'ngx-toastr';
 import { AuthenticationService } from '../../../_service/auth.service';
-import { forkJoin, Observable } from 'rxjs';
+import { forkJoin, Observable, Subscription } from 'rxjs';
+import { ConfirmPopupService } from '../../../shared/confirm-popup/confirm-popup.service';
 
 @Component({
   selector: 'app-marks-entry',
@@ -40,6 +41,7 @@ export class MarksEntryComponent implements OnInit {
   ecds = [];
   ecdIdsWithEcds = {};
   ecdIdsWithStudentMarks = {};
+  subscriptionList: Subscription[] = [];
   constructor(private route: ActivatedRoute,
               private router: Router,
               private examService: ExamService,
@@ -48,7 +50,8 @@ export class MarksEntryComponent implements OnInit {
               private globalService: GlobalService,
               private _formBuilder: FormBuilder,
               private authenticationService: AuthenticationService,
-              private toastr: ToastrService) { }
+              private toastr: ToastrService,
+              private confirmPopupService: ConfirmPopupService) { }
 
   ngOnInit() {
     this.userContext = this.authenticationService.getUserContext();
@@ -56,6 +59,11 @@ export class MarksEntryComponent implements OnInit {
       this.router.navigate(['/']);
     } else {
       this.examId = this.route.snapshot.queryParamMap.get('examId');
+      this.subscriptionList.push(
+        this.confirmPopupService.confirmDelete.subscribe((data) => {
+          this.confirmPublishExamMarks(data.id)
+        }),
+      );
       this.globalService.getStandardListForSchoolInfo().subscribe((standardsList) => {
         this.standardsList = standardsList;
         this.examService.getExamById(this.examId).subscribe(res => {
@@ -66,21 +74,29 @@ export class MarksEntryComponent implements OnInit {
         } else {
           this.isExamPublished = false;
         }
-        // this.examCourseDetailsRes = res;
-        // this.examSubjects = res.map(exam => exam.course.masterSubject);
-
       });
       });
     }
   }
 
-  updateSectionsList() {
-    this.sectionsList = this.standardsList.filter(standard => standard.grade === this.grade);
+  publishExamMarks(grade) {
+    /*** send the object that you want to get in return after confirming delete in confirmPopupService here as data***/
+    this.confirmPopupService.showPopup.emit(
+      {data: {id: grade},
+        completeMessage: `Do you want to publish marks for ${name}`,
+        popUpHeader: 'Publish Marks'});
   }
 
-  publishMarks(grade) {
-    this.grade = grade;
-    this.updateSectionsList();
+  confirmPublishExamMarks(grade) {
+    this.examService.publishExamMarksForSlotsByGradeAndExamId(grade, this.examId).subscribe(res => {
+      this.toastr.success(`Exam marks published for grade: ${grade}`, 'Success', { closeButton: true });
+    }, err => {
+      this.toastr.error(err, 'Error', { closeButton: true });
+    });
+  }
+
+  updateSectionsList() {
+    this.sectionsList = this.standardsList.filter(standard => standard.grade === this.grade);
   }
 
   viewOrAddMarks(grade) {

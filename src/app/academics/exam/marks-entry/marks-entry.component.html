@@ -19,7 +19,7 @@
           <tr *ngFor="let gradeName of grades;">
             <td>{{ gradeName }}</td>
             <td>
-              <span class="witcurve-blue link" (click)="publishMarks(gradeName)">
+              <span class="witcurve-blue link" (click)="publishExamMarks(gradeName)">
                 publish marks
               </span>
             </td>
@@ -110,3 +110,4 @@
 <div *ngIf="!isExamPublished">
   <p>Exam is not published yet</p>
 </div>
+<app-confirm-popup></app-confirm-popup>

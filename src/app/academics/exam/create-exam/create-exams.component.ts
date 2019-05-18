@@ -683,7 +683,7 @@ export class CreateExamsComponent implements OnInit, OnDestroy {
     /*** send the object that you want to get in return after confirming delete in confirmPopupService here as data***/
     this.confirmPopupService.showPopup.emit(
       {data: {id: id, isPublishExam: true},
-        completeMessage: `Do you want to publish eaxm: ${name}`,
+        completeMessage: `Do you want to publish exam: ${name}`,
         popUpHeader: 'Publish Exam'});
   }
 
