@@ -277,6 +277,12 @@
                   <a class="side-nav-details" [routerLink]="['/academics/exam']" routerLinkActive="active">
                     &nbsp;Exam
                   </a>
+                  <a class="side-nav-details" [routerLink]="['/academics/set_target']" routerLinkActive="active">
+                    &nbsp;Set Target
+                  </a>
+                  <a class="side-nav-details" [routerLink]="['/academics/track_target']" routerLinkActive="active">
+                    &nbsp;Track Target
+                  </a>
                   <a *ngIf="authoritiesService.isTeachingStaff()" class="side-nav-details" [routerLink]="['/academics/time_table']" routerLinkActive="active">
                     &nbsp;Time Table
                   </a>
