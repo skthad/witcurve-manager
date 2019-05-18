@@ -24,6 +24,7 @@ export class DiaryComponent implements OnInit {
   diaryData = [];
   existingScdsForDailyUpdate = [];
   isClassesAvailableForToday = false;
+  isStaffChanged = true;
 
   subscriptionList: Subscription[] = [];
 
@@ -47,8 +48,9 @@ export class DiaryComponent implements OnInit {
         this.staffService.getStaffListBySchoolInfoId().subscribe((data) => {
           this.staffData = data;
         });
-      } else {
+      } else if (this.userContext.currentUser.type === 'TEACHING_STAFF') {
         this.isStaff = true;
+        this.changeSelectedStaff(this.userContext.currentUser.staffDTO);
       }
     }
   }
@@ -61,6 +63,7 @@ export class DiaryComponent implements OnInit {
 
   updatedDiaryData() {
     this.diaryData = [];
+    this.isStaffChanged = false;
     this.requestDataFromMultipleSources().subscribe(responseList => {
       this.isClassesAvailableForToday = false;
       responseList[1].forEach((scd) => {
@@ -98,17 +101,20 @@ export class DiaryComponent implements OnInit {
           }
         }
       })
+      this.isStaffChanged = true;
     }, (err) => {
       this.toastr.error(err, 'Error', { closeButton: true });
     });
   }
 
   changeSelectedStaff(staff) {
-    this.diaryData = [];
-    if (!this.selectedStaff || this.selectedStaff.id !== staff.id) {
-      this.selectedStaff = staff;
-      this.isClassesAvailableForToday = true;
-      this.updatedDiaryData();
+    if (this.isStaffChanged) {
+      if (!this.selectedStaff || this.selectedStaff.id !== staff.id) {
+        this.diaryData = [];
+        this.selectedStaff = staff;
+        this.isClassesAvailableForToday = true;
+        this.updatedDiaryData();
+      }
     }
   }
 

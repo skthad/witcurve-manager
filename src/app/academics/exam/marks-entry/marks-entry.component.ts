@@ -31,7 +31,7 @@ export class MarksEntryComponent implements OnInit {
   grade: string;
   grades: any[];
   existingMarksArray: any;
-  selctedStandardId: any;
+  selectedStandardId: any;
   section: string;
   noStudentsB: boolean;
   userContext: any;
@@ -47,7 +47,8 @@ export class MarksEntryComponent implements OnInit {
               private studentService: StudentService,
               private globalService: GlobalService,
               private _formBuilder: FormBuilder,
-              private authenticationService: AuthenticationService) { }
+              private authenticationService: AuthenticationService,
+              private toastr: ToastrService) { }
 
   ngOnInit() {
     this.userContext = this.authenticationService.getUserContext();
@@ -88,10 +89,14 @@ export class MarksEntryComponent implements OnInit {
     this.getExamCourseDetails();
   }
 
+  showAllGrades() {
+    this.grade = null;
+    this.selectedStandardId = null;
+  }
+
   getExamCourseDetails() {
     this.ecds = [];
     this.examService.getExamCourseDetailsByGradesAndExamId([this.grade], this.examId).subscribe((data) => {
-      console.log(data);
       this.ecds = data;
     })
   }
@@ -102,8 +107,11 @@ export class MarksEntryComponent implements OnInit {
   }
 
   selectedStandard(sectionId) {
-    this.selctedStandardId = sectionId;
+    this.selectedStandardId = sectionId;
     this.studentsFormArray = [];
+    for (const ecd of this.ecds) {
+      ecd.isEdit = false;
+    }
     this.populateStudentList();
   }
 
@@ -111,7 +119,7 @@ export class MarksEntryComponent implements OnInit {
     this.noStudentsB = false;
     this.studentList = [];
     this.studentIdsWithMarksAndCourses = {};
-    this.studentService.getStudentByStandardId(this.selctedStandardId).subscribe(res => {
+    this.studentService.getStudentByStandardId(this.selectedStandardId).subscribe(res => {
       if (res) {
         this.noStudentsB = res.length == 0 ? true : false;
         this.studentList = res;
@@ -128,34 +136,27 @@ export class MarksEntryComponent implements OnInit {
     });
   }
 
-  requestDataFromMultipleEcdsSources(): Observable<any[]> {
-    const responses = [];
-    this.ecdIdsWithEcds = {};
-    this.ecds.forEach((ecd) => {
-      responses.push(this.examService.getStudentMarksByExamIdAndEcdId(this.examId, ecd.id));
-      this.ecdIdsWithEcds[ecd.id] = ecd;
-      this.addEcdToStudentList(ecd);
-    })
-    return forkJoin(responses);
-  }
-
   addEcdToStudentList(ecd) {
     for (const student of this.studentList) {
-      this.studentIdsWithMarksAndCourses[student.id][`ecd${ecd.id}`] = ecd;
+      this.studentIdsWithMarksAndCourses[student.id][`ecd${ecd.id}`] = this.globalService.copyObj(ecd);
     }
   }
 
   generateStudentListForm() {
     this.existingMarksArray = [];
     this.ecdIdsWithStudentMarks = {};
-    this.studentsFormArray = this._formBuilder.array([]);
-    this.requestDataFromMultipleEcdsSources().subscribe((data) => {
-      let index = 0;
-      for (const d of data) {
-        this.ecdIdsWithStudentMarks[this.ecds[index].id] = d;
-      //@TODO add marks to studentIdsWithMarksAndCourses and use it in html
-      }
-    })
+    this.ecdIdsWithEcds = {};
+    if (this.selectedStandardId) {
+      this.ecds.forEach((ecd) => {
+        this.ecdIdsWithEcds[ecd.id] = this.globalService.copyObj(ecd);
+        this.addEcdToStudentList(ecd);
+      })
+      this.examService.getStudentMarksByExamIdAndStandardId(this.examId, this.selectedStandardId).subscribe((data) => {
+        for (const d of data) {
+
+        }
+      })
+    }
   }
 
   editCourseMarks(ecd) {
@@ -163,60 +164,55 @@ export class MarksEntryComponent implements OnInit {
   }
 
   saveCourseMarks(ecd) {
-    ecd.isEdit = false;
+    const studentsMarksObj = [];
     const students = Object.keys(this.studentIdsWithMarksAndCourses);
-    const studentsMarks = [];
     for (const studentId of students) {
-      if (this.studentIdsWithMarksAndCourses[studentId]['ecd' + ecd.id].marks ||
-        this.studentIdsWithMarksAndCourses[studentId]['ecd' + ecd.id].marks === 0) {
-        studentsMarks.push({
-          "studentId": studentId,
-          "marks": this.studentIdsWithMarksAndCourses[studentId]['ecd' + ecd.id].marks,
-          "examCourseDetailsDTO": {
-            "id":  ecd.id
-          }
-        })
+      const studentMarksObj = this.getStudentMarksObj(studentId, ecd.id);
+      if (studentMarksObj) {
+        studentsMarksObj.push(studentMarksObj);
       }
+    }
+    if (studentsMarksObj.length > 0) {
+      this.examService.createStudentMarksForExam(studentsMarksObj, ecd.id).subscribe((res) => {
+        ecd.isEdit = false;
+        console.log(res);
+      }, err => {
+        this.toastr.error(err, 'Error', { closeButton: true });
+      });
     }
   }
 
-  submitMarks() {
-    if (this.studentsFormArray.valid) {
-      const apiBody = [];
-      if (this.existingMarksArray.length > 0) {
-        this.studentsFormArray.controls.forEach(control => {
-          const marksObj = {
-            id: control.controls.marksObjId.value,
-            studentId: control.controls.studentId.value,
-            marks: control.controls.marks.value,
-            examCourseDetailsDTO: {
-              id: this.examCourseDetailsRes[this.selectedSubject].id
-            }
-          }
-          apiBody.push(marksObj);
-        });
-        this.examService.createStudentMarksForExam(apiBody).subscribe((res) => {
-          this.generateStudentListForm();
-        });
-      } else {
-        this.studentsFormArray.controls.forEach(control => {
-          const marksObj = {
-            studentId: control.controls.studentId.value,
-            marks: control.controls.marks.value,
-            examCourseDetailsDTO: {
-              id: this.examCourseDetailsRes[this.selectedSubject].id
-            }
-          }
-          apiBody.push(marksObj);
-        });
-        this.examService.createStudentMarksForExam(apiBody).subscribe((res) => {
-          this.generateStudentListForm();
-        });
+  getStudentMarksObj(studentId, ecdId) {
+    if (this.studentIdsWithMarksAndCourses[studentId]['ecd' + ecdId].marks ||
+      this.studentIdsWithMarksAndCourses[studentId]['ecd' + ecdId].marks === 0) {
+      return {
+        studentId: studentId,
+        marks: this.studentIdsWithMarksAndCourses[studentId]['ecd' + ecdId].marks,
+        examCourseDetailsDTO: {
+          id: ecdId
+        }
       }
-
-      this.formInvalid = false;
-    } else {
-      this.formInvalid = true;
     }
+    return null;
+  }
+
+  saveStudentsAllEcdMarks() {
+    const studentsMarksObj = [];
+    for (const ecd of this.ecds) {
+      ecd.isEdit = false;
+      const students = Object.keys(this.studentIdsWithMarksAndCourses);
+      for (const studentId of students) {
+        const studentMarksObj = this.getStudentMarksObj(studentId, ecd.id);
+        if (studentMarksObj) {
+          studentsMarksObj.push(studentMarksObj);
+        }
+      }
+    }
+
+    // if (studentsMarksObj.length > 0) {
+    //   this.examService.createStudentMarksForExam(studentsMarksObj).subscribe((res) => {
+    //     console.log(res);
+    //   });
+    // }
   }
 }

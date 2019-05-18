@@ -1,6 +1,15 @@
 .diary-div {
-  max-width: 1050px;
+  max-width: 1250px;
   margin: auto;
+
+  .list-group {
+    height: 500px;
+    overflow-y: auto;
+  }
+
+  .header-teacher-name {
+    font-weight: bold;
+  }
 
   .teachers-div {
     max-width: 250px;

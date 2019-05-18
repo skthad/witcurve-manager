@@ -14,12 +14,7 @@ import { ToastrService } from 'ngx-toastr';
 @Component({
   selector: 'app-exam',
   templateUrl: './exam.component.html',
-  styles: [`
-    .exam-container {
-      max-width: 800px;
-      margin: auto;
-    }
-  `]
+  styles: [``]
 })
 export class ExamComponent implements OnInit {
   userContext: any;

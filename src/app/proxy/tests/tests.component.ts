@@ -88,9 +88,7 @@ export class TestsComponent implements OnInit {
   }
 
   courseChanged() {
-    // this.selectedCourse
     this.testsData = this.courseTestDataObj[this.selectedCourse.id];
-    console.log(this.testsData);
   }
 
   testsTypeChanged() {
