@@ -67,7 +67,8 @@ export class AuthoritiesService {
   }
 
   isConfigManager() {
-    return this.globalService.haveCommonElements(this.currentUserPermissions, this.globalConstantsService.getConfigFullAccess());
+    return (this.globalService.haveCommonElements(this.currentUserPermissions, this.globalConstantsService.getConfigFullAccess()) ||
+    ['SUPER_USER', 'SCHOOL_MANAGER', 'INSTITUTE_MANAGER', 'SCHOOL_BOARD_MANAGER'].indexOf(this.userType) !== -1);
   }
 
   isStudentManager() {

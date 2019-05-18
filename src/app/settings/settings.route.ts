@@ -2,7 +2,7 @@ import { Routes } from '@angular/router';
 import {MarkHolidaysComponent} from './mark-holidays/mark-holidays.component';
 import {DefineGradesComponent} from './define-grades/define-grades.component';
 import {PayrollCycleComponent} from './payroll-cycle/payroll-cycle.component';
-import {SettingsGuard} from '../_guards/settings.guard';
+import {SchoolSettingsGuard, SettingsGuard} from '../_guards/settings.guard';
 import {EmailNotificationsComponent} from './email-notifications/email-notifications.component';
 import {SmsNotificationsComponent} from './sms-notifications/sms-notifications.component';
 import {GeneralComponent} from './general/general.component';
@@ -38,6 +38,7 @@ const CHILD_ROUTES: Routes = [
         }
       }, {
         path: 'email_notification',
+        canActivate: [SchoolSettingsGuard],
         component: EmailNotificationsComponent,
         data: {
           authorities: [],
@@ -46,6 +47,7 @@ const CHILD_ROUTES: Routes = [
         }
       }, {
         path: 'sms_notification',
+        canActivate: [SchoolSettingsGuard],
         component: SmsNotificationsComponent,
         data: {
           authorities: [],

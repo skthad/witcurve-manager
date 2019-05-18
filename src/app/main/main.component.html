@@ -372,7 +372,7 @@
               </mat-accordion>
             </li>
             <li>
-              <mat-accordion>
+              <mat-accordion *ngIf="authoritiesService.isConfigManager()">
                 <mat-expansion-panel>
                   <mat-expansion-panel-header>
                     <mat-panel-title>

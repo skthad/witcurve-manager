@@ -84,7 +84,7 @@ export class SchoolSettingsGuard implements CanActivate {
     if (currentUser) {
       // check if route is restricted by role
       if (!currentUser.currentUser ||
-        (currentUser.currentUser.type !== 'SUPER_USER' && currentUser.currentUser.type !== 'INSTITUTE_MANAGER')) {
+        (currentUser.currentUser.type !== 'SUPER_USER' && currentUser.currentUser.type !== 'SCHOOL_MANAGER')) {
         this.toastr.error('No Access for School Settings', 'Error', { closeButton: true });
 
         // role not authorised so redirect to home page
