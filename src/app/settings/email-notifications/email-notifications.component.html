@@ -1,3 +1,20 @@
-<p>
-  email-notifications works!
-</p>
+<div class="email-note" *ngIf="emailConfigSettings">
+  <div class="row">
+    <div class="col-md-3" *ngFor="let ecs of emailConfigSettings">
+      <mat-form-field appearance="outline" class="width-100">
+        <mat-label>{{ecs.displayFieldName}}</mat-label>
+        <mat-select [(value)]="ecs.fieldValue" [placeholder]="ecs.displayFieldName">
+          <mat-option value="TRUE">
+            True
+          </mat-option>
+          <mat-option value="FALSE">
+            False
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+  </div>
+  <div>
+    <button (click)="updateEmailPreferences()" mat-flat-button color="warn">Submit</button>
+  </div>
+</div>
