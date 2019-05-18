@@ -2,7 +2,6 @@ import { Component, OnInit } from '@angular/core';
 import {AuthenticationService} from '../../_service/auth.service';
 import {Router} from '@angular/router';
 import {ToastrService} from 'ngx-toastr';
-import {GlobalService} from '../../_service/global.service';
 import {SettingsService} from '../../_service/settings.service';
 
 @Component({
@@ -17,7 +16,6 @@ export class EmailNotificationsComponent implements OnInit {
   emailConfigSettings;
 
   constructor(private authService: AuthenticationService, private router: Router, private toastr: ToastrService,
-              private globalService: GlobalService,
               private settingsService: SettingsService) { }
 
   ngOnInit() {
