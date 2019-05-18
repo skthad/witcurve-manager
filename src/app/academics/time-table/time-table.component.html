@@ -1,0 +1,21 @@
+<div class="time-table" *ngIf="staffId">
+  <div class="row">
+    <div class="col-md-6 tt-div" *ngFor="let scd of slotCourseDetails">
+      <div class="head">
+        {{scd.day}}
+      </div>
+
+      <div class="body">
+        <div class="row">
+          <div class="col-md-6 period" *ngFor="let u of scd.period">
+            <div>
+              <h4><strong>{{u.st + ' - ' + u.nd}}</strong></h4>
+              <span>Standard:&nbsp;{{u.courseTeacher.standard.grade + '-' + u.courseTeacher.standard.section}}</span>&nbsp;&nbsp;
+              <span>Subject:&nbsp;{{u.courseTeacher.course.masterSubject}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

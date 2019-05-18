@@ -28,6 +28,10 @@ export class StaffService {
     return this.http.get<any>(`${environment.apiUrl}/api/staff/${id}`);
   }
 
+  deleteStaffById(id) {
+    return this.http.delete(`${environment.apiUrl}/api/staff/${id}`);
+  }
+
   getStaffAttendanceForfullYearById(id) {
     const toDate = moment().format('YYYY-MM-DD');
     const fromDate = moment().subtract(396, 'days').format('YYYY-MM-DD');
@@ -133,7 +137,7 @@ export class StaffService {
   }
 
   getTeacherSlotCourseDetail(id) {
-    return this.http.get(`${environment.apiUrl}/api/slot-course-details/teachers/${id}`);
+    return this.http.get<any>(`${environment.apiUrl}/api/slot-course-details/teachers/${id}`);
   }
 
   getSubstituteTeacher(gsdId, teacherId) {

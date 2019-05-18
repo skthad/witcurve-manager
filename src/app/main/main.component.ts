@@ -1,5 +1,5 @@
 import {Component, NgZone, OnInit} from '@angular/core';
-import {NavigationEnd, Router} from '@angular/router';
+import {NavigationEnd, NavigationStart, Router} from '@angular/router';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {AuthenticationService} from '../_service/auth.service';
 import { first } from 'rxjs/operators';
@@ -35,6 +35,7 @@ export class MainComponent implements OnInit {
     selectedBranch;
     selectedSchool;
     keys = Object.keys;
+    subscription;
     uc;
 
     constructor(public ngZone: NgZone,
@@ -51,6 +52,16 @@ export class MainComponent implements OnInit {
             });
         };
         this.checkUC();
+      this.subscription = router.events.subscribe((event) => {
+        if (event instanceof NavigationStart) {
+          const browserRefresh = !router.navigated;
+          if (browserRefresh && this.isLoggedIn) {
+            this.authenticationService.setUserContext().subscribe(user => {
+              localStorage.setItem('user_context', JSON.stringify(user));
+            });
+          }
+        }
+      });
   }
 
   checkUC() {

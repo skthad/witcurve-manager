@@ -4,7 +4,7 @@ import {StudentAttendanceComponent} from './student-attendance/student-attendanc
 import {AddStudentComponent} from './add-student/add-student.component';
 import {StudentProfileComponent} from './student-profile/student-profile.component';
 import {LeaveManagementComponent} from './leave-management/leave-management.component';
-import { StudentInfoGuard } from '../_guards/student-info.guard';
+import {StudentAddEditGuard, StudentInfoGuard} from '../_guards/student-info.guard';
 import {ImportStudentsComponent} from './import-students/import-students.component';
 
 const CHILD_ROUTES: Routes = [
@@ -39,7 +39,7 @@ const CHILD_ROUTES: Routes = [
   }, {
     path: 'add_student',
     component: AddStudentComponent,
-    canActivate: [StudentInfoGuard],
+    canActivate: [StudentAddEditGuard],
     data: {
       autorities: [],
       pageTitle: 'Add Student',
@@ -48,7 +48,7 @@ const CHILD_ROUTES: Routes = [
   }, {
     path: 'edit_student/:id',
     component: AddStudentComponent,
-    canActivate: [StudentInfoGuard],
+    canActivate: [StudentAddEditGuard],
     data: {
       autorities: [],
       pageTitle: 'Edit Student',
@@ -57,6 +57,7 @@ const CHILD_ROUTES: Routes = [
   }, {
     path: 'import',
     component: ImportStudentsComponent,
+    canActivate: [StudentAddEditGuard],
     data: {
       autorities: [],
       pageTitle: 'Import',

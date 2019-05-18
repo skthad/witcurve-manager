@@ -28,4 +28,8 @@ export class SettingsService {
   deleteEvent(id) {
     return this.http.delete<any>(`${environment.apiUrl}/api/events/${id}`);
   }
+
+  updateConfigSettingsForSchool(schoolId, configData) {
+    return this.http.put<any>(`${environment.apiUrl}/api/config-settings/school/${schoolId}`, configData);
+  }
 }

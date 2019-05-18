@@ -4,12 +4,16 @@ import { map } from 'rxjs/operators';
 
 import { environment } from '../../environments/environment';
 import {Observable, of} from 'rxjs';
+import {NavigationStart, Router} from '@angular/router';
 
 @Injectable()
 export class AuthenticationService {
   isLoading = false;
   isLoggedIn = false;
-  constructor(private http: HttpClient) { }
+  subscription;
+  constructor(private http: HttpClient, private router: Router) {
+
+  }
 
   login(username: string, password: string) {
     return this.http.post<any>(`${environment.apiUrl}/api/authenticate`, { username: username, password: password })

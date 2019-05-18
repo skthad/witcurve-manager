@@ -21,6 +21,7 @@ import {BulkActionsComponent} from './bulk-actions/bulk-actions.component';
 import { RecipentsComponent } from './recipents/recipents.component';
 import { RecipentService } from './recipents/recipent.service';
 import { FiltersComponent } from './filters/filters.component';
+import { ConfirmationDialogComponent } from './confirmation-dialog/confirmation-dialog.component';
 
 @NgModule({
     imports: [
@@ -46,8 +47,9 @@ import { FiltersComponent } from './filters/filters.component';
       MultiSelectDropdownWithFilterComponent,
       RecipentsComponent,
       FiltersComponent,
+      ConfirmationDialogComponent,
     ],
-    entryComponents: [SelectClassSectionComponent, SelectCSDialog],
+    entryComponents: [SelectClassSectionComponent, SelectCSDialog, ConfirmationDialogComponent],
     providers: [
       ConfirmPopupService,
       RecipentService
@@ -68,6 +70,7 @@ import { FiltersComponent } from './filters/filters.component';
       MultiSelectDropdownWithFilterComponent,
       RecipentsComponent,
       FiltersComponent,
+      ConfirmationDialogComponent,
     ],
     schemas: [CUSTOM_ELEMENTS_SCHEMA]
 

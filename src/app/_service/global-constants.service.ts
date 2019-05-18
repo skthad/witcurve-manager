@@ -71,7 +71,7 @@ export class GlobalConstantsService {
 
   /***Student Module***/
   getStudentDirectoryFullAccess() {
-    return ['StudentNotificationFullAccess', 'SuperAccess'];
+    return ['StudentDirectoryFullAccess', 'SuperAccess'];
   }
 
   getStudentDirectoryReadOnlyAccess() {

@@ -7,6 +7,7 @@ import { AcademicsGuard } from '../_guards/academics.guard';
 import {ExamComponent} from './exam/exam.component';
 import {ListExamComponent} from './exam/list-exam/list-exam.component';
 import {CreateExamsComponent} from './exam/create-exam/create-exams.component';
+import {TimeTableComponent} from './time-table/time-table.component';
 
 const EXAM_CHILD_ROUTES: Routes = [{
   path: '',
@@ -67,6 +68,14 @@ const CHILD_ROUTES: Routes = [{
       breadcrumb: 'Exam'
     },
     children: EXAM_CHILD_ROUTES
+  },
+  {
+    path: 'time_table',
+    component: TimeTableComponent,
+    data: {
+      authorities: [],
+      breadcrumb: 'Time Table'
+    }
   },
 ];
 

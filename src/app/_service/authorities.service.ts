@@ -81,6 +81,12 @@ export class AuthoritiesService {
     );
   }
 
+  canViewAllStudents() {
+    return (
+      this.globalService.haveCommonElements(this.currentUserPermissions, this.globalConstantsService.getStudentDirectoryFullAccess())
+    );
+  }
+
   canViewStudentAttendance() {
     return (this.globalService.haveCommonElements(this.currentUserPermissions,
       this.globalConstantsService.getStudentAttendanceFullAccess()) ||
@@ -124,6 +130,13 @@ export class AuthoritiesService {
         this.globalService.haveCommonElements(this.currentUserPermissions,
           this.globalConstantsService.getCurriculumSetupReadOnlyAccessRoles())
     );
+  }
+
+  isTeachingStaff() {
+    if (this.uc.currentUser.type === 'TEACHING_STAFF') {
+      return true;
+    }
+    return false;
   }
 
   hasCurriculumSetupFullAccess() {

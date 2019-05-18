@@ -29,6 +29,10 @@ export class StudentService {
     return this.http.put<any>(`${environment.apiUrl}/api/students`, studentInfo);
   }
 
+  deleteStudentById(id) {
+    return this.http.delete(`${environment.apiUrl}/api/students/${id}`);
+  }
+
   getStudentStandardListBySchoolInfoId() {
     const schoolInfoId = localStorage.getItem('schoolInfoId');
     return this.http.get<any>(`${environment.apiUrl}/api/student-standard/school-info/${schoolInfoId}`);

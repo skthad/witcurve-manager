@@ -5,6 +5,8 @@ import {ActivatedRoute, Router} from '@angular/router';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {ToastrService} from 'ngx-toastr';
 import {AuthoritiesService} from '../../_service/authorities.service';
+import {ConfirmationDialogComponent} from '../../shared/confirmation-dialog/confirmation-dialog.component';
+import {MatDialog} from '@angular/material';
 
 @Component({
   selector: 'app-add-staff',
@@ -25,7 +27,8 @@ export class AddStaffComponent implements OnInit {
               private router: Router,
               private toastr: ToastrService,
               private fbuilder: FormBuilder,
-              private authoritiesService: AuthoritiesService) {
+              private authoritiesService: AuthoritiesService,
+              public dialog: MatDialog) {
     if (!this.authoritiesService.canAddEditStaff()) {
       this.toastr.error('No Access to edit Staff Info', 'Error', { closeButton: true });
       this.router.navigate([`/`]);
@@ -209,16 +212,24 @@ export class AddStaffComponent implements OnInit {
   }
 
   deleteCourse(e, i) {
-    if (!e.id) {
-      this.staffEligibilityList.splice(i, 1);
-    } else {
-      this.staffService.deleteStaffElig(e.id).subscribe(data => {
-        this.toastr.success('Done', 'Success', { closeButton: true });
-        this.staffEligibilityList.splice(i, 1);
-      }, err => {
-        this.toastr.error(err, 'Error', { closeButton: true });
-      });
-    }
+    const dialogRef = this.dialog.open(ConfirmationDialogComponent, {
+      width: '400px',
+      data: 'Do you confirm deletion of the staff eligibility',
+    });
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        if (!e.id) {
+          this.staffEligibilityList.splice(i, 1);
+        } else {
+          this.staffService.deleteStaffElig(e.id).subscribe(data => {
+            this.toastr.success('Done', 'Success', { closeButton: true });
+            this.staffEligibilityList.splice(i, 1);
+          }, err => {
+            this.toastr.error(err, 'Error', { closeButton: true });
+          });
+        }
+      }
+    });
   }
 
 }

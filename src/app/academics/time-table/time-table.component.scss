@@ -1,0 +1,26 @@
+.tt-div {
+  margin-bottom: 20px;
+  .head {
+    background-color: #efefef;
+    border: 1px solid #dddddd;
+    border-bottom: 0;
+    padding: 20px;
+    margin: 0;
+  }
+  .body {
+    height: 180px;
+    padding: 20px;
+    overflow-y: auto;
+    background-color: #ffffff;
+    border: 1px solid #dddddd;
+  }
+}
+.period {
+  margin-bottom: 15px;
+  div {
+    border-bottom: 1px solid #dddddd;
+  }
+  span {
+    font-size: 14px;
+  }
+}

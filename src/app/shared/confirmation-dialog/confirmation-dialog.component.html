@@ -1,0 +1,8 @@
+<div mat-dialog-title="">Confirm Deletion</div>
+<div mat-dialog-content>
+  {{message}}
+</div>
+<div mat-dialog-actions class="margin-top-20">
+  <button class="inline-block" mat-flat-button color="primary" (click)="onNoClick()">No</button>
+  <button class="margin-left-10 inline-block" mat-flat-button color="warn" [mat-dialog-close]="true" cdkFocusInitial>Yes</button>
+</div>
