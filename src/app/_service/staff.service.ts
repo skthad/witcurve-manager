@@ -45,7 +45,15 @@ export class StaffService {
   }
 
   getStaffPayrollById(id) {
-    return this.http.get<any>(`${environment.apiUrl}/api/payroll-details/${id}`);
+    return this.http.get<any>(`${environment.apiUrl}/api/payroll-details/staff/${id}`);
+  }
+
+  createStaffPayroll(pd) {
+    return this.http.post<any>(`${environment.apiUrl}/api/payroll-details`, pd);
+  }
+
+  updateStaffPayroll(pd) {
+    return this.http.put<any>(`${environment.apiUrl}/api/payroll-details`, pd);
   }
 
   createStaff(staff) {

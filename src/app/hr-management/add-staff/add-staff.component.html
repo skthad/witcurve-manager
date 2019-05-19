@@ -1,5 +1,5 @@
 <div class="add-staff" *ngIf="formType !== 'edit' || this.staffInfo">
-  <mat-horizontal-stepper [linear]="formType === 'add'" #stepper>
+  <mat-horizontal-stepper [linear]="formType === 'add'" #stepper (selectionChange)="changeStepper($event)">
     <mat-step [stepControl]="employeeFormGroup">
       <ng-template matStepLabel>Staff Detail</ng-template>
       <form autocomplete="false" (ngSubmit)="addUpdateStaff()" [formGroup]="employeeFormGroup" class="add-staff-form margin-top-15">
@@ -329,16 +329,6 @@
               </mat-form-field>
             </div>
           </div>
-
-          <div class="row">
-            <div class="col-md-4">
-              <mat-form-field appearance="outline" class="width-98">
-                <mat-label>Misc Earningd</mat-label>
-                <input matInput formControlName="miscEarning" placeholder="Misc Earningd" autocomplete="new-password">
-                <mat-error *ngIf="empPayrollFG.get('miscEarning').errors">{{getErrorMessageP('miscEarning')}}</mat-error>
-              </mat-form-field>
-            </div>
-          </div>
         </div>
 
         <h5>Deductions</h5>
@@ -359,18 +349,10 @@
                 <mat-error *ngIf="empPayrollFG.get('professionalTax').errors">{{getErrorMessageP('professionalTax')}}</mat-error>
               </mat-form-field>
             </div>
-
-            <div class="col-md-4">
-              <mat-form-field appearance="outline" class="width-98">
-                <mat-label>Misc Deductions</mat-label>
-                <input matInput formControlName="miscDeductions" placeholder="Misc Deductions" autocomplete="new-password">
-                <mat-error *ngIf="empPayrollFG.get('miscDeductions').errors">{{getErrorMessageP('miscDeductions')}}</mat-error>
-              </mat-form-field>
-            </div>
           </div>
         </div>
       </form>
-      <button type="submit" mat-raised-button (click)="addPayrollForStaff()">Add/Update Payroll</button>
+      <button type="submit" mat-raised-button (click)="addUpdatePayrollForStaff()">Add/Update Payroll</button>
     </mat-step>
 
     <mat-step *ngIf="staffInfo && staffInfo.type && staffInfo.type === 'TEACHING'">
