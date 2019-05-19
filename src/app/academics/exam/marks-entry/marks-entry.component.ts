@@ -159,6 +159,7 @@ export class MarksEntryComponent implements OnInit {
   addEcdToStudentList(ecd) {
     for (const student of this.studentList) {
       this.studentIdsWithMarksAndCourses[student.id][`ecd${ecd.id}`] = this.globalService.copyObj(ecd);
+      this.studentIdsWithMarksAndCourses[student.id][`ecd${ecd.id}`].studentMarksId = null;
     }
   }
 
@@ -173,7 +174,9 @@ export class MarksEntryComponent implements OnInit {
       })
       this.examService.getStudentMarksByExamIdAndStandardId(this.examId, this.selectedStandardId).subscribe((data) => {
         for (const d of data) {
-
+          const ecdId = d.examCourseDetailsDTO.id;
+          this.studentIdsWithMarksAndCourses[d.studentId]['ecd' + ecdId].marks = d.marks;
+          this.studentIdsWithMarksAndCourses[d.studentId]['ecd' + ecdId].studentMarksId = d.id;
         }
       })
     }
@@ -210,7 +213,8 @@ export class MarksEntryComponent implements OnInit {
         marks: this.studentIdsWithMarksAndCourses[studentId]['ecd' + ecdId].marks,
         examCourseDetailsDTO: {
           id: ecdId
-        }
+        },
+        id: this.studentIdsWithMarksAndCourses[studentId]['ecd' + ecdId].studentMarksId,
       }
     }
     return null;
