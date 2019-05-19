@@ -21,6 +21,7 @@ export class AddStaffComponent implements OnInit {
   empPayrollFG: FormGroup;
   staffEligibilityList = [];
   currentDate = new Date();
+  staffPayroll;
 
   constructor(private staffService: StaffService,
               private route: ActivatedRoute,
@@ -54,8 +55,18 @@ export class AddStaffComponent implements OnInit {
           });
         } else {
           this.initializeForm();
-          this.initializePayroll();
         }
+      });
+    }
+  }
+
+  changeStepper($event) {
+    console.log($event);
+    if ($event.selectedIndex === 1) {
+      this.staffService.getStaffPayrollById(this.staffDBId).subscribe(data => {
+        this.staffPayroll = data && data[0] ? data[0] : null;
+        this.empPayrollFG = null;
+        this.initializePayroll();
       });
     }
   }
@@ -97,17 +108,14 @@ export class AddStaffComponent implements OnInit {
 
   initializePayroll() {
     this.empPayrollFG = this.fbuilder.group({
-      'basicSalary': [0],
-      'houseRentAllowance': [0],
-      'conveyanceAllowance': [0],
-      'medicalAllowance': [0],
-      'managerialAllowance': [0],
-      'leaveTravelAllowance': [0],
-      'providentFund': [0],
-      'professionalTax': [0],
-      'incomeTax': [0],
-      'miscEarning': [0],
-      'miscDeductions': [0],
+      'basicSalary': [this.staffPayroll ? this.staffPayroll.basicSalary : 0],
+      'houseRentAllowance': [this.staffPayroll ? this.staffPayroll.houseRentAllowance : 0],
+      'conveyanceAllowance': [this.staffPayroll ? this.staffPayroll.conveyanceAllowance : 0],
+      'medicalAllowance': [this.staffPayroll ? this.staffPayroll.medicalAllowance : 0],
+      'managerialAllowance': [this.staffPayroll ? this.staffPayroll.managerialAllowance : 0],
+      'leaveTravelAllowance': [this.staffPayroll ? this.staffPayroll.leaveTravelAllowance : 0],
+      'providentFund': [this.staffPayroll ? this.staffPayroll.providentFund : 0],
+      'professionalTax': [this.staffPayroll ? this.staffPayroll.professionalTax : 0],
     });
   }
 
@@ -126,6 +134,28 @@ export class AddStaffComponent implements OnInit {
     const err = this.empPayrollFG.get(prop).errors;
     if (err) {
       return 'err';
+    }
+  }
+
+  addUpdatePayrollForStaff() {
+    this.staffPayroll = this.staffPayroll || {};
+    this.staffPayroll = Object.assign(this.staffPayroll, this.empPayrollFG.value);
+    this.staffPayroll['staff'] = {
+      id: this.staffDBId,
+    };
+    if (this.staffPayroll.id) {
+      this.staffService.createStaffPayroll(this.staffPayroll).subscribe(data => {
+        this.toastr.success('Payroll Created', 'Success', { closeButton: true });
+      }, err => {
+        this.toastr.error(err, 'Error', { closeButton: true });
+      });
+    } else {
+      this.staffService.createStaffPayroll(this.staffPayroll).subscribe(data => {
+        this.staffPayroll = data;
+        this.toastr.success('Payroll Created', 'Success', { closeButton: true });
+      }, err => {
+        this.toastr.error(err, 'Error', { closeButton: true });
+      });
     }
   }
 
