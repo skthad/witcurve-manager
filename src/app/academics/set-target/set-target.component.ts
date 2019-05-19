@@ -75,19 +75,17 @@ export class SetTargetComponent implements OnInit, OnDestroy {
       let co = this.courseContentRaw[0].index;
       const contentDs = [];
       let ind = 0;
-      contentDs.push({parent: this.courseContentRaw[0], children: [], showChildren: true});
+      contentDs.push({parent: this.courseContentRaw[0], children: [], showChildren: false});
       for (const cc of this.courseContentRaw) {
-        if (cc.index.charAt(0) === co && cc.parentContentId) {
+        if (cc.index.split('.')[0] === co && cc.parentContentId) {
           contentDs[ind].children.push(cc);
-        } else if (cc.index.charAt(0) !== co) {
+        } else if (cc.index.split('.')[0] !== co) {
           ind++;
           contentDs.push({parent: cc, children: []});
           co = cc.index;
         }
       }
-
-      this.modifiedCC = contentDs;
-      console.log(this.modifiedCC);
+      this.modifiedCC = contentDs.sort((a, b) =>  parseFloat(a.parent.index) - parseFloat(b.parent.index));
     }
   }
 
