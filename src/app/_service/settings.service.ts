@@ -17,8 +17,8 @@ export class SettingsService {
     return this.http.post<any>(`${environment.apiUrl}/api/events`, holidayObj);
   }
 
-  getConfigSettingsForSchoolByType(schoolId, type) {
-    return this.http.get<any>(`${environment.apiUrl}/api/config-settings/school/${schoolId}?configType=${type}`);
+  getConfigSettingsForSchoolByTypes(schoolId, types) {
+    return this.http.get<any>(`${environment.apiUrl}/api/config-settings/schools/${schoolId}?configTypes=${types}`);
   }
 
   getSchoolInfoById(id) {
@@ -30,6 +30,6 @@ export class SettingsService {
   }
 
   updateConfigSettingsForSchool(schoolId, configData) {
-    return this.http.put<any>(`${environment.apiUrl}/api/config-settings/school/${schoolId}`, configData);
+    return this.http.put<any>(`${environment.apiUrl}/api/config-settings/schools/${schoolId}`, configData);
   }
 }
