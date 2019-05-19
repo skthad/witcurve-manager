@@ -8,7 +8,7 @@
       [noEntriesFoundLabel]="'no matching found'"
     ></ngx-mat-select-search>
     <mat-option *ngFor="let option of filteredOptionsMulti | async" [value]="option">
-      {{option.label}}
+      <span [attr.title]="option.tooltip">{{option.label}}</span>
     </mat-option>
   </mat-select>
 </mat-form-field>

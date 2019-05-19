@@ -8,6 +8,7 @@ import * as moment from 'moment';
 import { GlobalService } from '../../_service/global.service';
 import { StudentService } from '../../_service/student.service';
 import { Router } from '@angular/router';
+import { SyllabusService } from '../../_service/syllabus.service';
 
 @Component({
   selector: 'app-diary',
@@ -25,7 +26,11 @@ export class DiaryComponent implements OnInit {
   existingScdsForDailyUpdate = [];
   isClassesAvailableForToday = false;
   isStaffChanged = true;
-
+  allCourses = [];
+  scdCourses = [];
+  coursesWithContentObj = {};
+  tagsDataWithCourseId = {};
+  courseContentObj = {};
   subscriptionList: Subscription[] = [];
 
   days = ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY', 'SUNDAY'];
@@ -33,6 +38,7 @@ export class DiaryComponent implements OnInit {
   constructor(private staffServece: StaffService,
               private authenticationService: AuthenticationService,
               private staffService: StaffService,
+              private syllabusService: SyllabusService,
               private toastr: ToastrService,
               private globalSerive: GlobalService,
               private router: Router) {}
@@ -61,18 +67,76 @@ export class DiaryComponent implements OnInit {
     return forkJoin([response1, response2]);
   }
 
+  getCourseContent() {
+    const existingCourseContents = Object.keys(this.coursesWithContentObj);
+    const courseIds = [];
+    this.scdCourses.map((courseId) => {
+      if (!existingCourseContents.includes(courseId)) {
+        courseIds.push(courseId);
+      }
+    })
+    if (courseIds.length > 0) {
+      const requests = [];
+      courseIds.map((id) => {
+        requests.push(this.syllabusService.getCourseContentsByCourseForATeacher(id))
+      })
+      forkJoin(requests).subscribe((data) => {
+        courseIds.map((id, index) => {
+          this.coursesWithContentObj[id] = data[index];
+          this.tagsDataWithCourseId[id] = [];
+          data[index].map((courseContent) => {
+            if (courseContent.parentContentId) {
+              this.tagsDataWithCourseId[id].push({
+                label: courseContent.index,
+                id: courseContent.id,
+                courseContent: courseContent,
+              })
+              this.courseContentObj[courseContent.id] = courseContent;
+            }
+
+          })
+        })
+        this.isStaffChanged = true;
+      })
+    } else {
+      this.isStaffChanged = true;
+    }
+  }
+
+  selectSyllabus(diary, selectedCourse) {
+    if (!diary.selectedCourseContents) {
+      diary.selectedCourseContents = [selectedCourse.id];
+    } else if (diary.selectedCourseContents) {
+      if (diary.selectedCourseContents.includes(selectedCourse.id)) {
+        const index = diary.selectedCourseContents.indexOf(selectedCourse.id);
+        diary.selectedCourseContents.splice(index, 1);
+      } else if (diary.selectedCourseContents.length < 3) {
+        diary.selectedCourseContents.push(selectedCourse.id);
+      }
+    }
+  }
+
   updatedDiaryData() {
     this.diaryData = [];
     this.isStaffChanged = false;
+    this.scdCourses = [];
     this.requestDataFromMultipleSources().subscribe(responseList => {
       this.isClassesAvailableForToday = false;
       responseList[1].forEach((scd) => {
-        if (scd.dayOfWeek === this.days[moment().isoWeekday() - 1]) {
+        if (!this.scdCourses.includes(scd.courseTeacher.course.id)) {
+          this.scdCourses.push(scd.courseTeacher.course.id);
+        }
+      });
+      this.getCourseContent();
+      responseList[1].forEach((scd) => {
+        if (!scd.gsd.recess && scd.dayOfWeek === this.days[moment().isoWeekday() - 1]) {
           this.isClassesAvailableForToday = true;
           let isDiaryExist = false;
           const endTime = this.globalSerive.addDurationToTime(scd.gsd.start, scd.gsd.duration);
           const diaryObj = {
             scd: scd,
+            courseId: scd.courseTeacher.course.id,
+            masterSubject: scd.courseTeacher.course.masterSubject,
             standardId: scd.gsd.standard.id,
             standardName: this.globalSerive.getStandardNameFromStandardId(scd.gsd.standard.id),
             standard: scd.gsd.standard.id,
@@ -101,7 +165,6 @@ export class DiaryComponent implements OnInit {
           }
         }
       })
-      this.isStaffChanged = true;
     }, (err) => {
       this.toastr.error(err, 'Error', { closeButton: true });
     });
@@ -119,8 +182,11 @@ export class DiaryComponent implements OnInit {
   }
 
   submitDiary(diaryData) {
+    if (!diaryData.selectedCourseContents || diaryData.selectedCourseContents.length === 0) {
+      return;
+    }
     if (!diaryData.description || diaryData.description === '') {
-      this.toastr.error('Please add a message', 'Error', { closeButton: true });
+      this.toastr.error('Please add description', 'Error', { closeButton: true });
       return;
     }
     const event = {

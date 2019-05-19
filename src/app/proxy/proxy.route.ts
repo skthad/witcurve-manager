@@ -4,6 +4,31 @@ import { TestsComponent } from './tests/tests.component';
 import { AttendanceComponent } from './attendance/attendance.component';
 import { AssignmentComponent } from './assignment/assignment.component';
 import { NoticeComponent } from './notice/notice.component';
+import { ListTestsComponent } from './tests/list-tests/list-tests.component';
+import { CreateTestComponent } from './tests/create-test/create-test.component';
+
+
+const TEST_ROUTES: Routes = [
+  {
+    path: '',
+    redirectTo: 'list',
+    pathMatch: 'full',
+  }, {
+    path: 'list',
+    component: ListTestsComponent,
+    data: {
+      authorities: [],
+      breadcrumb: 'All Tests'
+    }
+  }, {
+    path: 'create',
+    component: CreateTestComponent,
+    data: {
+      authorities: [],
+      breadcrumb: 'Create Test'
+    }
+  }
+];
 
 const CHILD_ROUTES: Routes = [
   {
@@ -41,11 +66,12 @@ const CHILD_ROUTES: Routes = [
     },
   }, {
     path: 'tests',
+    component: TestsComponent,
     data: {
       authorities: [],
       breadcrumb: 'Tests'
     },
-    component: TestsComponent,
+    children: TEST_ROUTES,
   }
 ];
 

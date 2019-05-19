@@ -13,7 +13,9 @@
       </thead>
       <tbody>
         <ng-container *ngIf="!grades">
-          <tr col-span="3">No grades available for this exam</tr>
+          <tr>
+            <td [attr.colspan]="3" class="text-center">No grades selected for this exam</td>
+          </tr>
         </ng-container>
         <ng-container *ngIf="grades">
           <tr *ngFor="let gradeName of grades;">
@@ -35,7 +37,7 @@
     <div class="row" *ngIf="sectionsList && sectionsList.length > 0">
       <div class="col-md-2">
         <div class="list-group">
-          <div class="grey">Sections</div>
+          <div class="grey" style="font-weight: bold;padding-left: 5px;">{{grade}}</div>
           <a *ngFor="let section of sectionsList" class="font-12 list-group-item list-group-item-action"
              [ngClass]="selectedStandardId && section.id === selectedStandardId ? 'active' : ''"
              (click)="selectedStandard(section.id)">{{section.section}}</a>
@@ -90,7 +92,7 @@
               </ng-container>
               <ng-container *ngIf="!studentList || studentList.length === 0">
                 <tr>
-                  <td [attr.rowspan]="ecds.length">No Students available for this standard</td>
+                  <td [attr.colspan]="ecds.length+2" class="text-center">No students available for this standard</td>
                 </tr>
               </ng-container>
 

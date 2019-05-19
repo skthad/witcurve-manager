@@ -22,6 +22,8 @@ export class MultiSelectDropdownWithFilterComponent implements OnInit, AfterView
   /** list of options */
   @Input() protected options = [];
 
+  @Input() protected initialSelectedOptions = [];
+
   /** control for the selected option for multi-selection */
   public optionMultiCtrl: FormControl = new FormControl();
 
@@ -43,12 +45,17 @@ export class MultiSelectDropdownWithFilterComponent implements OnInit, AfterView
     // load the initial option list
     this.filteredOptionsMulti.next(this.options.slice());
 
+    if (this.initialSelectedOptions.length > 0) {
+      this.optionMultiCtrl.setValue(this.initialSelectedOptions);
+    }
+
     // listen for search field value changes
     this.optionMultiFilterCtrl.valueChanges
       .pipe(takeUntil(this._onDestroy))
       .subscribe(() => {
         this.filterOptionsMulti();
       });
+
   }
 
   ngAfterViewInit() {

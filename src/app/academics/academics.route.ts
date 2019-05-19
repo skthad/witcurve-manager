@@ -64,7 +64,6 @@ const CHILD_ROUTES: Routes = [{
     canActivate: [AcademicsGuard],
     data: {
       authorities: [],
-      pageTitle: 'academics.title',
       breadcrumb: 'Exam'
     },
     children: EXAM_CHILD_ROUTES

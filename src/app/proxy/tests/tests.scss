@@ -126,3 +126,14 @@ $test-done: #1cbf03 !default;
     justify-content: space-between;
   }
 }
+
+.create-test-div {
+  width: 750px;
+  margin: auto;
+  background-color: #ffffff;
+  padding: 15px;
+
+  .test-desc-input {
+    width: 100%;
+  }
+}

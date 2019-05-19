@@ -11,6 +11,7 @@ import { ToastrService } from 'ngx-toastr';
 import { AuthenticationService } from '../../../_service/auth.service';
 import { forkJoin, Observable, Subscription } from 'rxjs';
 import { ConfirmPopupService } from '../../../shared/confirm-popup/confirm-popup.service';
+import { GlobalConstantsService } from '../../../_service/global-constants.service';
 
 @Component({
   selector: 'app-marks-entry',
@@ -42,12 +43,14 @@ export class MarksEntryComponent implements OnInit {
   ecdIdsWithEcds = {};
   ecdIdsWithStudentMarks = {};
   subscriptionList: Subscription[] = [];
+  classNames = {};
   constructor(private route: ActivatedRoute,
               private router: Router,
               private examService: ExamService,
               private standardService: StandardService,
               private studentService: StudentService,
               private globalService: GlobalService,
+              private globalConstantService: GlobalConstantsService,
               private _formBuilder: FormBuilder,
               private authenticationService: AuthenticationService,
               private toastr: ToastrService,
@@ -59,6 +62,7 @@ export class MarksEntryComponent implements OnInit {
       this.router.navigate(['/']);
     } else {
       this.examId = this.route.snapshot.queryParamMap.get('examId');
+      this.classNames = this.globalConstantService.getClassWithNames();
       this.subscriptionList.push(
         this.confirmPopupService.confirmDelete.subscribe((data) => {
           this.confirmPublishExamMarks(data.id)
