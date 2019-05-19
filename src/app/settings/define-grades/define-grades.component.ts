@@ -28,8 +28,8 @@ export class DefineGradesComponent implements OnInit {
       this.router.navigate(['/']);
     } else {
       forkJoin(
-        this.settingsService.getConfigSettingsForSchoolByType(this.schoolId, 'GRADING_METHOD'),
-        this.settingsService.getConfigSettingsForSchoolByType(this.schoolId, 'GRADING_SCALE')
+        this.settingsService.getConfigSettingsForSchoolByTypes(this.schoolId, 'GRADING_METHOD'),
+        this.settingsService.getConfigSettingsForSchoolByTypes(this.schoolId, 'GRADING_SCALE')
       ).subscribe(([r1, r2]) => {
         this.gradingType = r1[0];
         this.gradingScale = r2;
