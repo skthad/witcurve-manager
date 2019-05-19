@@ -6,8 +6,9 @@ import {SyllabusService} from '../../_service/syllabus.service';
 import {animate, style, transition, trigger} from '@angular/animations';
 import {AuthoritiesService} from '../../_service/authorities.service';
 import {SubjectService} from '../../_service/subject.service';
-import {ConfirmPopupService} from '../../shared/confirm-popup/confirm-popup.service';
 import {Subscription} from 'rxjs';
+import {ConfirmationDialogComponent} from '../../shared/confirmation-dialog/confirmation-dialog.component';
+import {MatDialog} from '@angular/material';
 
 @Component({
   selector: 'app-syllabus',
@@ -49,7 +50,7 @@ export class SyllabusComponent implements OnInit, OnDestroy {
               private authService: AuthenticationService,
               private router: Router,
               private authoritiesService: AuthoritiesService,
-              private confirmPopupService: ConfirmPopupService) {}
+              public dialog: MatDialog) {}
 
   ngOnInit() {
     this.uc = this.authService.getUserContext();
@@ -222,16 +223,21 @@ export class SyllabusComponent implements OnInit, OnDestroy {
     this.subscriptionList.push(
       this.syllabusService.getCourse(selectedCourseId).subscribe(course => {
         course['contentPublished'] = true;
-        this.confirmPopupService.showPopup
-          .emit({data: {course: course}, completeMessage: 'Once published course cannot be edited.', popUpHeader: 'Are you sure?'});
-        this.subscriptionList.push(
-          this.confirmPopupService.confirmDelete.subscribe((data) => {
-            this.subjectService.updateCourse(data.course).subscribe(updatedCourse => {
-              this.toastr.success('Course has been published', 'Success', { closeButton: true });
-              this.selectedCourse = updatedCourse;
-            });
-          })
-        );
+
+        const dialogRef = this.dialog.open(ConfirmationDialogComponent, {
+          width: '400px',
+          data: 'Once published course cannot be edited.',
+        });
+        dialogRef.afterClosed().subscribe(result => {
+          if (result) {
+            this.subscriptionList.push(
+              this.subjectService.updateCourse(course).subscribe(updatedCourse => {
+                this.toastr.success('Course has been published', 'Success', { closeButton: true });
+                this.selectedCourse = updatedCourse;
+              })
+            );
+          }
+        });
       })
     );
   }
