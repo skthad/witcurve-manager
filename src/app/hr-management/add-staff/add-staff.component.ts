@@ -144,7 +144,7 @@ export class AddStaffComponent implements OnInit {
       id: this.staffDBId,
     };
     if (this.staffPayroll.id) {
-      this.staffService.updateStaffPayroll(this.staffPayroll).subscribe(data => {
+      this.staffService.createStaffPayroll(this.staffPayroll).subscribe(data => {
         this.toastr.success('Payroll Created', 'Success', { closeButton: true });
       }, err => {
         this.toastr.error(err, 'Error', { closeButton: true });

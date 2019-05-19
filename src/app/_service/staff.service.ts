@@ -52,10 +52,6 @@ export class StaffService {
     return this.http.post<any>(`${environment.apiUrl}/api/payroll-details`, pd);
   }
 
-  updateStaffPayroll(pd) {
-    return this.http.put<any>(`${environment.apiUrl}/api/payroll-details`, pd);
-  }
-
   createStaff(staff) {
     return this.http.post<any>(`${environment.apiUrl}/api/staff`, staff);
   }
