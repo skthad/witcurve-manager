@@ -17,7 +17,7 @@ const CHILD_ROUTES: Routes = [
       data: {
         authorities: [],
         pageTitle: 'mark_holidays.title',
-        breadcrumb: 'Mark Holidays'
+        breadcrumb: 'Mark Holidays & Events'
       }
     }, {
         path: 'define_grades',

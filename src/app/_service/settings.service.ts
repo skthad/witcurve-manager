@@ -13,8 +13,8 @@ export class SettingsService {
     this.schoolInfoId = localStorage.getItem('schoolInfoId');
   }
 
-  createHoliday(holidayObj) {
-    return this.http.post<any>(`${environment.apiUrl}/api/events`, holidayObj);
+  createEvent(evObj) {
+    return this.http.post<any>(`${environment.apiUrl}/api/events`, evObj);
   }
 
   getConfigSettingsForSchoolByTypes(schoolId, types) {
@@ -31,5 +31,13 @@ export class SettingsService {
 
   updateConfigSettingsForSchool(schoolId, configData) {
     return this.http.put<any>(`${environment.apiUrl}/api/config-settings/schools/${schoolId}`, configData);
+  }
+
+  getHolidaysAndSchoolEvents() {
+    const uc = this.authService.getUserContext();
+    const fd = uc.currentSessionStartDate;
+    const ed = uc.currentSessionEndDate;
+    return this.http.get<any>
+    (`${environment.apiUrl}/api/events/schoolInfo/${this.schoolInfoId}/holidays-school-events?fromDate=${fd}&endDate=${ed}`);
   }
 }

@@ -4,6 +4,8 @@ import {Router} from '@angular/router';
 import {ToastrService} from 'ngx-toastr';
 import {SettingsService} from '../../_service/settings.service';
 import * as moment from 'moment';
+import {MatDialog} from '@angular/material';
+import {ConfirmationDialogComponent} from '../../shared/confirmation-dialog/confirmation-dialog.component';
 
 @Component({
   selector: 'app-mark-holidays',
@@ -15,10 +17,14 @@ export class MarkHolidaysComponent implements OnInit {
   schoolInfoId;
   holidayName;
   holidayDesc;
+  eventDate;
+  evName;
+  evDesc;
+  eventType = 'HOLIDAY';
   moment = moment;
   uc;
   constructor(private authService: AuthenticationService, private router: Router, private toastr: ToastrService,
-              private settingsService: SettingsService) { }
+              private settingsService: SettingsService, public dialog: MatDialog) { }
 
   ngOnInit() {
     this.uc = this.authService.getUserContext();
@@ -26,12 +32,42 @@ export class MarkHolidaysComponent implements OnInit {
     if (!this.uc) {
       this.router.navigate(['/']);
     } else {
-      this.holidayList = this.uc.holidayList;
+      this.settingsService.getHolidaysAndSchoolEvents().subscribe(data => {
+        this.holidayList = data;
+      });
+    }
+  }
+
+  createEvent() {
+    if (!this.evName) {
+      this.toastr.error('Name Of Holiday Is Required', 'Error', {closeButton: true});
+    } else if (!this.evDesc) {
+      this.toastr.error('Please Provide Holiday Description', 'Error', {closeButton: true});
+    } else {
+      const holidayObj = {
+        'name': this.evName,
+        'description': this.evDesc,
+        'type': 'SCHOOL_EVENT',
+        'date': this.moment(this.eventDate).format('YYYY-MM-DD'),
+        'eventStartTime': null,
+        'eventEndTime': null,
+        'studentId': null,
+        'standardId': null,
+        'staffId': null,
+        'grade': null,
+        'schoolInfoId': localStorage.getItem('schoolInfoId')
+      };
+
+      this.settingsService.createEvent([holidayObj]).subscribe(data => {
+        this.toastr.success('Event Saved', 'Success', {closeButton: true});
+        this.holidayList.push(holidayObj);
+      }, err => {
+        this.toastr.error(err, 'Error', {closeButton: true});
+      });
     }
   }
 
   choosedDate(ev) {
-    console.log(ev);
     if (!ev.chosenLabel) {
       this.toastr.error('Select Date Range', 'Error', {closeButton: true});
     } else if (!this.holidayName) {
@@ -54,12 +90,9 @@ export class MarkHolidaysComponent implements OnInit {
         'schoolInfoId': localStorage.getItem('schoolInfoId')
       };
 
-      this.settingsService.createHoliday([holidayObj]).subscribe(data => {
+      this.settingsService.createEvent([holidayObj]).subscribe(data => {
         this.toastr.success('Holiday Saved', 'Success', {closeButton: true});
         this.holidayList.push(holidayObj);
-        this.authService.setUserContext().subscribe(user => {
-          localStorage.setItem('user_context', JSON.stringify(user));
-        });
       }, err => {
         this.toastr.error(err, 'Error', {closeButton: true});
       });
@@ -67,12 +100,27 @@ export class MarkHolidaysComponent implements OnInit {
   }
 
   deleteHoliday(h, index) {
+    const dialogRef = this.dialog.open(ConfirmationDialogComponent, {
+      width: '400px',
+      data: 'Do you confirm deletion of this Event',
+    });
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        this.settingsService.deleteEvent(h.id).subscribe(data => {
+          this.holidayList.splice(index, 1);
+          this.toastr.success('Deletion Successful', 'Sussecc', {closeButton: true});
+        });
+      }
+    });
+  }
+
+  deleteHoliday0(h, index) {
     this.settingsService.deleteEvent(h.id).subscribe(data => {
       this.holidayList.splice(index, 1);
       this.authService.setUserContext().subscribe(user => {
         localStorage.setItem('user_context', JSON.stringify(user));
       });
-      this.toastr.success('Holiday Deleted', 'Sussecc', {closeButton: true});
+      this.toastr.success('Deletion Successful', 'Sussecc', {closeButton: true});
     });
   }
 
