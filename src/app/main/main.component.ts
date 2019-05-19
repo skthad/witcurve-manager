@@ -202,7 +202,7 @@ export class MainComponent implements OnInit {
           });
         },
         error => {
-          this.toastr.error(`Login Failed ${error}`, 'Error', { closeButton: true });
+          this.toastr.error(`Login Failed`, 'Error', { closeButton: true });
           this.loading = false;
           this.authenticationService.isLoading = false;
         });
