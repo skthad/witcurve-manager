@@ -101,8 +101,8 @@ export class ListExamComponent implements OnInit, OnDestroy {
     this.getExams();
   }
 
-  goToExam(grade, examId) {
-    this.router.navigate(['/academics/marks'], {queryParams: {examId: examId, grade: grade}});
+  goToMarks(grade, examId) {
+    this.router.navigate(['/academics/exam/marks'], {queryParams: {examId: examId, grade: grade}});
   }
 
   onChange(event): void {

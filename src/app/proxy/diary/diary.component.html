@@ -1,53 +1,83 @@
 <div class="diary-div">
-  <div class="teachers-div d-inline-block" *ngIf="!isStaff">
-    <h3>Teachers</h3>
-    <div class="teachers-names-div">
-      <ng-container *ngFor="let staff of staffData">
-        <div class="teacher-div" [ngClass]="selectedStaff && selectedStaff.id == staff.id ? 'active-teacher' : ''"
+  <div class="">
+    <div class="row">
+      <div class="col-md-2">
+        <div class="grey" *ngIf="!isStaff">Teachers</div>
+        <div class="list-group" *ngIf="!isStaff">
+          <a *ngFor="let staff of staffData" class="font-12 list-group-item list-group-item-action"
+             [ngClass]="selectedStaff && selectedStaff.id == staff.id ? 'active' : ''"
              (click)="changeSelectedStaff(staff)">
-          {{staff.firstName}} {{staff.middleName ? staff.middleName : '' }}
-          {{staff.lastName}}
-        </div>
-      </ng-container>
-    </div>
-  </div>
-  <div class="diary-details-div d-inline-block">
-    <h3 *ngIf="selectedStaff">{{selectedStaff.firstName}} {{selectedStaff.middleName ? selectedStaff.middleName : '' }}
-      {{selectedStaff.lastName}}
-    </h3>
-    <p *ngIf="!selectedStaff">
-      Please select a teacher
-    </p>
-    <ng-container *ngIf="isClassesAvailableForToday && selectedStaff">
-      <div class="diary-detail-div" *ngFor="let diary of diaryData">
-        <div class="standard-details d-inline-block">
-          {{ diary.standardName }}
-        </div>
-        <div class="period-time d-inline-block">
-          <div class="text-center">
-            {{ diary.periodStartTime }}
-          </div>
-          <div class="text-center" style="line-height: 5px;">
-            -
-          </div>
-          <div class="text-center">
-            {{ diary.periodEndTime }}
-          </div>
-        </div>
-        <div class="diary-input d-inline-block">
-          <mat-form-field style="width: 400px;">
-            <input matInput maxlength="255" [(ngModel)]="diary.description">
-          </mat-form-field>
-        </div>
-        <div class="diary-submit d-inline-block">
-          <button class="witcurve-btn font-12" *ngIf="diary.isNew" (click)="submitDiary(diary)">SUBMIT</button>
-          <button class="witcurve-btn font-12" *ngIf="!diary.isNew" [ngClass]="!diary.isEditable ? 'visibility-hidden' : ''"
-                  (click)="submitDiary(diary)">UPDATE</button>
+            {{staff.firstName}} {{staff.middleName ? staff.middleName : '' }}
+            {{staff.lastName}}
+          </a>
         </div>
       </div>
-    </ng-container>
-    <ng-container *ngIf="!isClassesAvailableForToday && selectedStaff">
-      <p class="margin-top-15">No classes available for today</p>
-    </ng-container>
+      <div class="col-md-10">
+        <div class="diary-details-div d-inline-block">
+          <h3 class="header-teacher-name" *ngIf="selectedStaff">{{selectedStaff.firstName}} {{selectedStaff.middleName ? selectedStaff.middleName : '' }}
+            {{selectedStaff.lastName}}
+          </h3>
+          <p *ngIf="!selectedStaff && !isStaff">
+            Please select a teacher
+          </p>
+          <ng-container *ngIf="isClassesAvailableForToday && selectedStaff && isStaffChanged">
+            <mat-card class="diary-card dairy-list" *ngFor="let diary of diaryData">
+              <mat-card-header class="diary-header">
+                <mat-card-title>
+                  {{diary.standardName}} ({{diary.masterSubject}})
+                </mat-card-title>
+                <div class="diary-time">
+                  {{diary.periodStartTime}} - {{ diary.periodEndTime }}
+                </div>
+              </mat-card-header>
+              <mat-card-content>
+                <div class="diary-content">
+                  <div class="diary-description">
+                    <mat-form-field style="width: 400px;">
+                      <input matInput maxlength="255" #description placeholder="Description" [(ngModel)]="diary.description">
+                      <mat-hint align="end">{{description.value.length}} / 255</mat-hint>
+                    </mat-form-field>
+                  </div>
+                  <div class="diary-syallabus">
+                    <div *ngIf="tagsDataWithCourseId[diary.courseId] && tagsDataWithCourseId[diary.courseId].length > 0">
+                      <div class="syllabus-div">
+                        <ng-container *ngFor="let tag of tagsDataWithCourseId[diary.courseId]">
+                          <div class="syllabus-label"
+                           [ngClass]="diary.selectedCourseContents && diary.selectedCourseContents.includes(tag.id) ? 'selected-syllabus link':
+                              (!diary.selectedCourseContents || diary.selectedCourseContents.length < 3 ? 'link': 'not-allowed')"
+                           (click)="selectSyllabus(diary, tag.courseContent)"
+                            [attr.title]="tag.courseContent.contentName">
+                              {{tag.label}}
+                          </div>
+                        </ng-container>
+                      </div>
+                    </div>
+                    <div *ngIf="!tagsDataWithCourseId[diary.courseId] || tagsDataWithCourseId[diary.courseId].length === 0">
+                      Please add course content
+                    </div>
+                  </div>
+                </div>
+                <div class="clearfix"></div>
+              </mat-card-content>
+              <div class="diary-footer-view">
+                <button  mat-raised-button color="primary"
+                         [ngClass]="!diary.selectedCourseContents || diary.selectedCourseContents.length === 0 ? 'invalid-submit': ''"
+                         *ngIf="diary.isNew" (click)="submitDiary(diary)">SUBMIT</button>
+                <button  mat-raised-button color="primary"
+                         [ngClass]="!diary.selectedCourseContents || diary.selectedCourseContents.length === 0 ? 'invalid-submit': ''"
+                         *ngIf="!diary.isNew" [ngClass]="!diary.isEditable ? 'visibility-hidden' : ''"
+                        (click)="submitDiary(diary)">UPDATE</button>
+              </div>
+            </mat-card>
+          </ng-container>
+          <ng-container *ngIf="!isClassesAvailableForToday && selectedStaff && isStaffChanged">
+            <p class="margin-top-15">No classes available for today</p>
+          </ng-container>
+          <ng-container *ngIf="selectedStaff && !isStaffChanged">
+            <img src="data:image/gif;base64,R0lGODlhEAAQAPIAAP///wAAAMLCwkJCQgAAAGJiYoKCgpKSkiH/C05FVFNDQVBFMi4wAwEAAAAh/hpDcmVhdGVkIHdpdGggYWpheGxvYWQuaW5mbwAh+QQJCgAAACwAAAAAEAAQAAADMwi63P4wyklrE2MIOggZnAdOmGYJRbExwroUmcG2LmDEwnHQLVsYOd2mBzkYDAdKa+dIAAAh+QQJCgAAACwAAAAAEAAQAAADNAi63P5OjCEgG4QMu7DmikRxQlFUYDEZIGBMRVsaqHwctXXf7WEYB4Ag1xjihkMZsiUkKhIAIfkECQoAAAAsAAAAABAAEAAAAzYIujIjK8pByJDMlFYvBoVjHA70GU7xSUJhmKtwHPAKzLO9HMaoKwJZ7Rf8AYPDDzKpZBqfvwQAIfkECQoAAAAsAAAAABAAEAAAAzMIumIlK8oyhpHsnFZfhYumCYUhDAQxRIdhHBGqRoKw0R8DYlJd8z0fMDgsGo/IpHI5TAAAIfkECQoAAAAsAAAAABAAEAAAAzIIunInK0rnZBTwGPNMgQwmdsNgXGJUlIWEuR5oWUIpz8pAEAMe6TwfwyYsGo/IpFKSAAAh+QQJCgAAACwAAAAAEAAQAAADMwi6IMKQORfjdOe82p4wGccc4CEuQradylesojEMBgsUc2G7sDX3lQGBMLAJibufbSlKAAAh+QQJCgAAACwAAAAAEAAQAAADMgi63P7wCRHZnFVdmgHu2nFwlWCI3WGc3TSWhUFGxTAUkGCbtgENBMJAEJsxgMLWzpEAACH5BAkKAAAALAAAAAAQABAAAAMyCLrc/jDKSatlQtScKdceCAjDII7HcQ4EMTCpyrCuUBjCYRgHVtqlAiB1YhiCnlsRkAAAOwAAAAAAAAAAAA==" />
+          </ng-container>
+        </div>
+      </div>
+    </div>
   </div>
 </div>

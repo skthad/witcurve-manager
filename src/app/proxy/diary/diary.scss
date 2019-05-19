@@ -1,6 +1,15 @@
 .diary-div {
-  max-width: 1050px;
+  max-width: 1250px;
   margin: auto;
+
+  .list-group {
+    height: 500px;
+    overflow-y: auto;
+  }
+
+  .header-teacher-name {
+    font-weight: bold;
+  }
 
   .teachers-div {
     max-width: 250px;
@@ -26,9 +35,25 @@
   .diary-details-div {
     vertical-align: top;
     margin-top: 20px;
-
+    width: 800px;
+    margin: auto;
+    .diary-card {
+      margin-bottom: 10px;
+    }
     .diary-detail-div {
       margin-bottom: 15px;
+    }
+    .diary-header {
+      position: relative;
+      .diary-time {
+        position: absolute;
+        top: 5px;
+        right: 5px;
+      }
+    }
+
+    .diary-footer-view {
+      text-align: center;
     }
     .standard-details {
       background-color: #f0f0f0;
@@ -55,6 +80,35 @@
       border: 1px solid #171923;
       padding: 12px 10px 5px 15px;
       background-color: #f0f0f0;
+    }
+    .syllabus-div {
+      overflow-x: auto;
+      white-space: nowrap;
+      width: 90%;
+    }
+    .syllabus-div::-webkit-scrollbar {
+      height: 10px
+    }
+    .syllabus-label {
+      display: inline-block;
+      padding: 3px 7px;
+      border: 1px solid grey;
+      margin-right: 5px;
+      border-radius: 20px;
+      margin-bottom: 5px;
+    }
+    .syllabus-label:hover {
+      color: black;
+    }
+    .not-allowed {
+      cursor: not-allowed;
+    }
+    .selected-syllabus {
+      background-color: green;
+    }
+
+    .invalid-submit {
+      cursor: not-allowed;
     }
   }
 }

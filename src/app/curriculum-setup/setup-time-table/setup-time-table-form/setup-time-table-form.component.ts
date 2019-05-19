@@ -180,14 +180,11 @@ export class SetupTimeTableFormComponent implements OnInit, OnChanges, OnDestroy
       this.toastr.error('Select start time', 'Error', { closeButton: true });
       return;
     }
-    // console.log(this.time);
-
     this.header = [];
 
     for (let i = 0; i < this.numPeriod; i++) {
       this.addPeriodOrBreak(i);
     }
-    // console.log(this.gsds);
     this.viewPreview = true;
   }
 
@@ -221,7 +218,6 @@ export class SetupTimeTableFormComponent implements OnInit, OnChanges, OnDestroy
         hr = hr + 12;
       }
       const min = parseInt(lastPer.split(':')[1], 10);
-      // console.log(lastPer, hr, min);
       let totalMin: number = min + this.durationPeriod;
       let hrCurr: number, minCurr: number, x: number, y: number;
       for (const br in this.breaks) {

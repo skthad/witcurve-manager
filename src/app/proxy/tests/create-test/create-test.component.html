@@ -1,27 +1,29 @@
-<div class="add-edit-test-div">
+<div class="create-test-div">
   <div class="date-test-div">
     <b>Date:</b>&nbsp;
     <mat-form-field class="input-fields">
       <input matInput [(ngModel)]="test.date" [min]="minDate"
-             [max]="maxDate" [matDatepicker]="picker1" placeholder="Test Date">
+             [max]="maxDate" [matDatepicker]="picker1" placeholder="" (dateChange)="dateChanged()">
       <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
       <mat-datepicker #picker1></mat-datepicker>
     </mat-form-field>
   </div>
   <div class="description-test-div">
     <b>Description:</b>
-    <p>
-      {{test.description}}
-    </p>
-  </div>
-  <div class="topics-test-div">
-    <b>Topics:</b>
-    <mat-form-field class="sms-text">
-      <textarea [(ngModel)]="test.description" class="message" matInput #description maxlength="160" placeholder="Description"></textarea>
+    <mat-form-field class="test-desc-input">
+      <textarea [(ngModel)]="test.description" class="message" matInput #description maxlength="160" placeholder=""></textarea>
       <mat-hint align="end">{{description.value.length}} / 160</mat-hint>
     </mat-form-field>
   </div>
+  <div class="slot-test-div">
+    <b>Slots:</b>
+
+  </div>
+  <div class="topics-test-div">
+    <b>Topics:</b>
+
+  </div>
   <div class="save-test-div">
-    <button mat-raised-button>Save</button>
+    <button mat-raised-button color="primary">Save</button>
   </div>
 </div>

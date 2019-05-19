@@ -123,7 +123,6 @@ export class SetupTimeTableComponent implements OnInit, OnDestroy {
             this.slotUnAssignedStandards.push(sc);
           }
         }
-        console.log(this.slotUnAssignedStandards);
       }, (err) => {
         this.toastr.error(err, 'Error', { closeButton: true });
       });

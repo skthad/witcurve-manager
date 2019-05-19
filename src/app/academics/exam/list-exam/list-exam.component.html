@@ -4,7 +4,6 @@
     <button mat-stroked-button (click)="goToExamCreation()"><i class="fa fa-plus" aria-hidden="true"></i> &nbsp;&nbsp;
       ADD NEW EXAM</button>
   </div>
-
   <hr>
   <ng-template matStepLabel>Exams List</ng-template>
   <div class="exam-cards-main">
@@ -45,7 +44,7 @@
           <div class="clearfix"></div>
         </mat-card-content>
         <div class="exam-footer-view" *ngIf="exam.status !== 'RESULTS_DECLARED'">
-          <button mat-raised-button color="primary" (click)="goToExam(exam.grade, exam.id)" *ngIf="exam.status === 'PUBLISHED'" >View / Add Marks</button>
+          <button mat-raised-button color="primary" (click)="goToMarks(exam.grade, exam.id)" *ngIf="exam.status === 'PUBLISHED'" >View / Add Marks</button>
           <button mat-raised-button color="primary" (click)="editExam(exam.grade, exam.id)" *ngIf="exam.status === 'DRAFT'">Edit Exam</button>
           <button mat-raised-button color="primary" (click)="publishExam(exam.id, exam.name)"
                   *ngIf="showPublishButton(exam)">

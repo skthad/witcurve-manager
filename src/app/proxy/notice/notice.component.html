@@ -34,12 +34,6 @@
         <span>Tags</span>
       </div>
       <div class="filter-tags-body filter-div-body">
-        <!--<app-multi-select-dropdown-with-filter-->
-          <!--class="input-fields"-->
-          <!--(selectionChanged)="tagsChanged($event)"-->
-          <!--[options]="tagsData"-->
-          <!--[placeholder]="'Select Tags'"-->
-        <!--&gt;</app-multi-select-dropdown-with-filter>-->
         <form class="master-subject-form" [formGroup]='tagForm'>
           <mat-form-field>
             <input matInput placeholder="Tags"
@@ -115,7 +109,7 @@
       <mat-card-actions>
         <div class="notice-footer">
           <div class="d-inline-block">
-            Posted On : {{ notice.date }}
+            Posted On : {{ moment(notice.date).format('DD/MM/YYYY') }}
           </div>
           <span class="footer-pipe"> | </span>
           <div class="d-inline-block">

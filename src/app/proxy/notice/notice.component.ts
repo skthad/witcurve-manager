@@ -28,7 +28,7 @@ export class NoticeComponent implements OnInit, OnDestroy {
   showDateFilter = false;
   showTagsFilter = false;
   showClassFilter = false;
-
+  moment = moment;
   selectedStartDate = new Date();
   selectedEndDate = new Date();
   minDate = new Date();
@@ -266,8 +266,10 @@ export class NoticeComponent implements OnInit, OnDestroy {
         delete this.selectedFilters['class'];
       }
     }
-    this.page = 1;
-    this.getNotices();
+    if (type !== 'selectedClasses') {
+      this.page = 1;
+      this.getNotices();
+    }
   }
 
   changePostNotice(val) {

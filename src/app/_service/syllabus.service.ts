@@ -27,6 +27,10 @@ export class SyllabusService {
     return this.http.get<any>(`${environment.apiUrl}/api/course-content/courses/${cid}`, {params : {admin}});
   }
 
+  getCourseContentsByCourseForATeacher(cid) {
+    return this.http.get<any>(`${environment.apiUrl}/api/course-content/courses/${cid}`);
+  }
+
   getCourse(courseId) {
     return this.http.get<any>(`${environment.apiUrl}/api/courses/` + courseId);
   }

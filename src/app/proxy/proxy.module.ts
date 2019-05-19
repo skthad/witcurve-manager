@@ -10,6 +10,7 @@ import { AssignmentComponent } from './assignment/assignment.component';
 import { NoticeComponent } from './notice/notice.component';
 import { PostNoticeComponent } from './notice/post-notice/post-notice.component';
 import { CreateTestComponent } from './tests/create-test/create-test.component';
+import { ListTestsComponent } from './tests/list-tests/list-tests.component';
 
 @NgModule({
   imports: [
@@ -24,6 +25,7 @@ import { CreateTestComponent } from './tests/create-test/create-test.component';
     PostNoticeComponent,
     AttendanceComponent,
     AssignmentComponent,
+    ListTestsComponent,
     CreateTestComponent,
   ],
   providers: [],

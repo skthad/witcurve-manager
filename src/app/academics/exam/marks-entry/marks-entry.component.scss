@@ -5,6 +5,26 @@
         margin-bottom: 40px;
     }
 }
+
+.grades-container.max-width, .page-title.max-width {
+  max-width: 1000px;
+  margin: auto;
+}
+
+.back-to-all-grades {
+  margin-bottom: 15px;
+}
+
+.page-title {
+  h3 {
+    font-weight: bold;
+    margin-bottom: 30px;
+    margin-top: 40px;
+    font-size: 22px;
+  }
+
+}
+
 .form-wrapper{
     display: flex;
     .student-roll {
@@ -20,3 +40,12 @@
         }
     }
 }
+.exam-co
+
+.course-mark-td {
+  text-align: center;
+  .course-marks {
+    width: 60px;
+  }
+}
+

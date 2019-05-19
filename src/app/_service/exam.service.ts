@@ -58,8 +58,8 @@ export class ExamService {
         return this.http.put<any>(`${environment.apiUrl}/api/general-slot-details?exam=true`, body);
 
     }
-    createStudentMarksForExam(body) {
-        return this.http.post<any>(`${environment.apiUrl}/api/student-marks`, body);
+    createStudentMarksForExam(body, ecdId) {
+        return this.http.post<any>(`${environment.apiUrl}/api/student-marks?ecdId=${ecdId}`, body);
     }
     updateStudentMarksForExam(body) {
         return this.http.put<any>(`${environment.apiUrl}/api/student-marks`, body);
@@ -102,4 +102,8 @@ export class ExamService {
     updateExamStatus(examId, status) {
         return this.http.put<any>(`${environment.apiUrl}/api/exams/${examId}?status=${status}`, {});
     }
+
+  publishExamMarksForSlotsByGradeAndExamId(grade, examId) {
+    return this.http.put<any>(`${environment.apiUrl}/api//general-slot-details/exam/publish-marks?grades=${grade}I&examId=${examId}`, {});
+  }
 }

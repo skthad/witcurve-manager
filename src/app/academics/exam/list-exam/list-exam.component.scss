@@ -24,14 +24,20 @@ $results_declared: #00a3ef !default;
 
 .exam-header {
   position: relative;
-
+  background-color: #ffffff !important;
   .status-div {
     position: absolute;
-    top: 8px;
+    top: 4px;
     right: 12px;
     width: 200px;
     text-align: center;
     border: 1px solid;
+  }
+  mat-card-title {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 0;
+    padding-top: 8px;
   }
 }
 
@@ -112,7 +118,15 @@ mat-button-toggle.cdk-mouse-focused {
         }
     }
 }
-.exam-cards-main { margin-top: 20px;}
+.exam-cards-main {
+  margin-top: 20px;
+  max-width: 1000px;
+  margin: auto;
+}
+.add-exam-btn {
+  max-width: 1000px;
+  margin: auto;
+}
 .time-table-wrapper {
     mat-card {
         padding: 10px 10px;
