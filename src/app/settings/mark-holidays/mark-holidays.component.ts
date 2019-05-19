@@ -120,7 +120,7 @@ export class MarkHolidaysComponent implements OnInit {
       this.authService.setUserContext().subscribe(user => {
         localStorage.setItem('user_context', JSON.stringify(user));
       });
-      this.toastr.success('Deletion Successful', 'Sussecc', {closeButton: true});
+      this.toastr.success('Deletion Successful', 'Success', {closeButton: true});
     });
   }
 
