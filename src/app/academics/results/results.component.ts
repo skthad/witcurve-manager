@@ -60,7 +60,7 @@ export class ResultsComponent implements OnInit {
 
   getStandardList() {
     this.globalService.getStandardListForSchoolInfo().subscribe((res) => {
-      this.stdListResponseBody = res;     
+      this.stdListResponseBody = res;
       this.schoolClassList = [];
       this.stdListResponseBody.forEach(element => {
         if (this.baseClassList.indexOf(element.grade) !== -1) {
@@ -103,16 +103,16 @@ export class ResultsComponent implements OnInit {
     this.selectedExamId = examId;
     this.selectedSectionId = sectionId;
     this.tableData = null;
-    this.examService.getStudentMarksByExamIdAndStandardId(examId, sectionId).subscribe((res)=> {
+    this.examService.getStudentMarksByExamIdAndStandardId(examId, sectionId).subscribe((res) => {
       this.marksResultData = res;
-      let resultsObjArray = [];
+      const resultsObjArray = [];
       this.studentService.getStudentByStandardId(sectionId).subscribe(studentList => {
         this.marksResultData.forEach(element1 => {
           const index = resultsObjArray.findIndex(e => e.studentId === element1.studentId);
           const index2 = studentList.findIndex(e => e.id === element1.studentId);
           const studentName = studentList[index2].firstName + studentList[index2].lastName;
           const rollNo = studentList[index2].rollNo;
-          let examName = element1.examCourseDetailsDTO.course.masterSubject;
+          const examName = element1.examCourseDetailsDTO.course.masterSubject;
           if (index === -1) {
             resultsObjArray.push({
               studentId: element1.studentId,
@@ -125,14 +125,14 @@ export class ResultsComponent implements OnInit {
           }
       });
       if (resultsObjArray.length > 0) {
-        let coloumnNames = Object.keys(resultsObjArray[0]);
+        const coloumnNames = Object.keys(resultsObjArray[0]);
         this.displayedColumns = coloumnNames.slice(1);
         this.dataSource = new MatTableDataSource(resultsObjArray);
         this.tableData = resultsObjArray;
       }
       });
     });
-    
+
   }
 
   editScores() {

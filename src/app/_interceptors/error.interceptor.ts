@@ -14,7 +14,6 @@ export class ErrorInterceptor implements HttpInterceptor {
             if (err.status === 401 || err.status === 403) {
                 // auto logout if 401 response returned from api
                 this.authenticationService.logout();
-                location.reload(true);
             } else if (err.status === 500) {
               return throwError('Something went wrong. Please try again later or contact us contact@witcurve.com');
             }

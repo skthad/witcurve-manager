@@ -2,10 +2,9 @@ import { Routes } from '@angular/router';
 import {MarkHolidaysComponent} from './mark-holidays/mark-holidays.component';
 import {DefineGradesComponent} from './define-grades/define-grades.component';
 import {PayrollCycleComponent} from './payroll-cycle/payroll-cycle.component';
-import {SettingsGuard} from '../_guards/settings.guard';
-import {EmailNotificationsComponent} from './email-notifications/email-notifications.component';
-import {SmsNotificationsComponent} from './sms-notifications/sms-notifications.component';
+import {SchoolSettingsGuard, SettingsGuard} from '../_guards/settings.guard';
 import {GeneralComponent} from './general/general.component';
+import {NotificationsComponent} from './notifications/notifications.component';
 
 const CHILD_ROUTES: Routes = [
     {
@@ -18,7 +17,7 @@ const CHILD_ROUTES: Routes = [
       data: {
         authorities: [],
         pageTitle: 'mark_holidays.title',
-        breadcrumb: 'Mark Holidays'
+        breadcrumb: 'Mark Holidays & Events'
       }
     }, {
         path: 'define_grades',
@@ -37,20 +36,13 @@ const CHILD_ROUTES: Routes = [
           breadcrumb: 'Payroll Cycle'
         }
       }, {
-        path: 'email_notification',
-        component: EmailNotificationsComponent,
+        path: 'notifications',
+        canActivate: [SchoolSettingsGuard],
+        component: NotificationsComponent,
         data: {
           authorities: [],
-          pageTitle: 'email_notification.title',
-          breadcrumb: 'Email Notification'
-        }
-      }, {
-        path: 'sms_notification',
-        component: SmsNotificationsComponent,
-        data: {
-          authorities: [],
-          pageTitle: 'sms_notification.title',
-          breadcrumb: 'SMS Notification'
+          pageTitle: 'notification.title',
+          breadcrumb: 'Notifications'
         }
       }, {
         path: 'general_settings',

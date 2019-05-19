@@ -1,20 +1,20 @@
 import { async, ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { SmsNotificationsComponent } from './sms-notifications.component';
+import { SetTargetComponent } from './set-target.component';
 
-describe('SmsNotificationsComponent', () => {
-  let component: SmsNotificationsComponent;
-  let fixture: ComponentFixture<SmsNotificationsComponent>;
+describe('SetTargetComponent', () => {
+  let component: SetTargetComponent;
+  let fixture: ComponentFixture<SetTargetComponent>;
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ SmsNotificationsComponent ]
+      declarations: [ SetTargetComponent ]
     })
     .compileComponents();
   }));
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(SmsNotificationsComponent);
+    fixture = TestBed.createComponent(SetTargetComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

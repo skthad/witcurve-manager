@@ -28,6 +28,8 @@ import { ExamSlotAdjustmentComponent } from './exam/exam-slot-adjustment/exam-sl
 import { CourseSlotAllocationComponent } from './exam/course-slot-allocation/course-slot-allocation.component';
 import { TimeTableComponent } from './time-table/time-table.component';
 import {StaffService} from '../_service/staff.service';
+import { SetTargetComponent } from './set-target/set-target.component';
+import { TrackTargetComponent } from './track-target/track-target.component';
 
 
 @NgModule({
@@ -61,7 +63,9 @@ import {StaffService} from '../_service/staff.service';
       ListExamComponent,
       ExamSlotAdjustmentComponent,
       CourseSlotAllocationComponent,
-      TimeTableComponent
+      TimeTableComponent,
+      SetTargetComponent,
+      TrackTargetComponent
     ],
     exports: [FormsModule, ReactiveFormsModule],
     schemas: [CUSTOM_ELEMENTS_SCHEMA]

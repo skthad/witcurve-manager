@@ -11,18 +11,16 @@ import {SETTINGS} from './settings.route';
 import {NgxDaterangepickerMd} from 'ngx-daterangepicker-material';
 import {PayrollService} from '../_service/payroll.service';
 import {SettingsService} from '../_service/settings.service';
-import { EmailNotificationsComponent } from './email-notifications/email-notifications.component';
-import { SmsNotificationsComponent } from './sms-notifications/sms-notifications.component';
 import { GeneralComponent } from './general/general.component';
+import { NotificationsComponent } from './notifications/notifications.component';
 
 @NgModule({
   declarations: [
     PayrollCycleComponent,
     MarkHolidaysComponent,
     DefineGradesComponent,
-    EmailNotificationsComponent,
-    SmsNotificationsComponent,
     GeneralComponent,
+    NotificationsComponent,
   ],
   imports: [
     WitcurveManagerSharedModule,

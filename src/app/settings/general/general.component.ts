@@ -49,7 +49,7 @@ export class GeneralComponent implements OnInit {
   initializeSettings() {
     forkJoin(
       this.settingsService.getSchoolInfoById(this.schoolInfoId),
-      this.settingsService.getConfigSettingsForSchoolByType(this.schoolId, 'STAFF_ATTENDANCE'),
+      this.settingsService.getConfigSettingsForSchoolByTypes(this.schoolId, 'STAFF_ATTENDANCE'),
     ).subscribe(([r1, r2, ]) => {
       this.institute = r1['school']['institute'];
       this.school = r1['school'];

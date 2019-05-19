@@ -8,6 +8,8 @@ import {ExamComponent} from './exam/exam.component';
 import {ListExamComponent} from './exam/list-exam/list-exam.component';
 import {CreateExamsComponent} from './exam/create-exam/create-exams.component';
 import {TimeTableComponent} from './time-table/time-table.component';
+import {SetTargetComponent} from './set-target/set-target.component';
+import {TrackTargetComponent} from './track-target/track-target.component';
 
 const EXAM_CHILD_ROUTES: Routes = [{
   path: '',
@@ -68,7 +70,23 @@ const CHILD_ROUTES: Routes = [{
     },
     children: EXAM_CHILD_ROUTES
   },
-  {
+{
+    path: 'set_target',
+    component: SetTargetComponent,
+    data: {
+        authorities: [],
+        pageTitle: 'attendance.title',
+        breadcrumb: 'Set Target'
+    }
+}, {
+    path: 'track_target',
+    component: TrackTargetComponent,
+    data: {
+        authorities: [],
+        pageTitle: 'attendance.title',
+        breadcrumb: 'Track Target'
+    }
+}, {
     path: 'time_table',
     component: TimeTableComponent,
     data: {
