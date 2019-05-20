@@ -12,12 +12,12 @@ const CHILD_ROUTES: Routes = [
         redirectTo: 'mark_holidays',
         pathMatch: 'full'
     }, {
-      path: 'mark_holidays',
+      path: 'mark_events',
       component: MarkHolidaysComponent,
       data: {
         authorities: [],
-        pageTitle: 'mark_holidays.title',
-        breadcrumb: 'Mark Holidays & Events'
+        pageTitle: 'mark_events.title',
+        breadcrumb: 'Mark Events'
       }
     }, {
         path: 'define_grades',
