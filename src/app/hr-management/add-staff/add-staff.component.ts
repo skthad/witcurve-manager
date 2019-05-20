@@ -55,6 +55,7 @@ export class AddStaffComponent implements OnInit {
           });
         } else {
           this.initializeForm();
+          this.initializePayroll();
         }
       });
     }
