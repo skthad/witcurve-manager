@@ -131,7 +131,8 @@ export class SyllabusComponent implements OnInit, OnDestroy {
       parent: {
         contentName: '',
         description: '',
-        courseId: this.selectedCourse.id
+        courseId: this.selectedCourse.id,
+        isEdit: true
       },
       children: [],
     });
@@ -240,6 +241,12 @@ export class SyllabusComponent implements OnInit, OnDestroy {
         });
       })
     );
+  }
+
+  handleSpaceBar(event) {
+    if (event.keyCode === 32 || event.key === ' ') {
+      event.stopPropagation();
+    }
   }
 
   ngOnDestroy(): void {

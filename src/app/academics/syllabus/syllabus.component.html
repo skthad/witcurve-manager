@@ -37,15 +37,13 @@
 
                 <!-- parent content header-->
                 <mat-expansion-panel-header>
-                  <mat-panel-title *ngIf="cont.parent.contentName" class="align-items-center">
+                  <mat-panel-title class="align-items-center">
                     <span *ngIf="cont.parent.index" class="m-r-5">{{cont.parent.index}}) </span>
                     <mat-form-field class="title" [floatLabel]="'never'" *ngIf="cont.parent.isEdit">
-                      <input matInput placeholder="Title" [(ngModel)]="cont.parent.contentName" (click)="$event.stopPropagation();">
+                      <input matInput placeholder="Title" [(ngModel)]="cont.parent.contentName" (click)="$event.stopPropagation();"
+                             (keydown)="handleSpaceBar($event)">
                     </mat-form-field>
                     <span *ngIf="!cont.parent.isEdit">{{cont.parent.contentName}}</span>
-                  </mat-panel-title>
-                  <mat-panel-title *ngIf="!cont.parent.contentName" >
-                    Click to add content
                   </mat-panel-title>
 
                   <!-- parent content edit-->
@@ -74,7 +72,8 @@
                             <mat-panel-title class="align-items-center">
                               <span *ngIf="ch.contentName" class="m-r-5">{{ch.index}}) </span>
                               <mat-form-field class="title" [floatLabel]="'never'" *ngIf="ch.isEdit">
-                                <input matInput placeholder="Title" [(ngModel)]="ch.contentName" (click)="$event.stopPropagation();">
+                                <input matInput placeholder="Title" [(ngModel)]="ch.contentName" (click)="$event.stopPropagation();"
+                                       (keydown)="handleSpaceBar($event)">
                               </mat-form-field>
                               <span *ngIf="ch.contentName && !ch.isEdit">{{ch.contentName}}</span>
                             </mat-panel-title>
