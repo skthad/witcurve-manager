@@ -138,6 +138,26 @@ export class SyllabusComponent implements OnInit, OnDestroy {
     });
   }
 
+  deleteTopic(topic, index) {
+    if (!topic.id) {
+       this.modifiedCC.splice(index, 1);
+    } else {
+      this.subscriptionList.push(
+        this.syllabusService.deleteTopic(topic.id).subscribe(data => {
+          this.subscriptionList.push(
+            this.syllabusService.getCourseContentByCourseId(this.selectedCourse.id).subscribe(courseContent => {
+              this.courseContentRaw = courseContent;
+              this.modifyCC();
+            })
+          );
+        }, err => {
+          this.toastr.error(err, 'Error', { closeButton: true });
+        })
+      );
+    }
+  }
+
+
   getMaxContentOrderSubtopic(topic) {
     let maxCO = 0;
     for (const key of topic.children) {
@@ -174,7 +194,7 @@ export class SyllabusComponent implements OnInit, OnDestroy {
       topic.children.splice(index, 1);
     } else {
       this.subscriptionList.push(
-        this.syllabusService.deleteSubTopic(subtopic.id).subscribe(data => {
+        this.syllabusService.deleteTopic(subtopic.id).subscribe(data => {
           this.subscriptionList.push(
             this.syllabusService.getCourseContentByCourseId(this.selectedCourse.id).subscribe(courseContent => {
               this.courseContentRaw = courseContent;
