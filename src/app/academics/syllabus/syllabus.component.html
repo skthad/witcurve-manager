@@ -32,7 +32,7 @@
           <mat-accordion>
 
             <!-- parent content details -->
-            <div class="content-unit" *ngFor="let cont of modifiedCC">
+            <div class="content-unit" *ngFor="let cont of modifiedCC, let topicIndex = index;">
               <mat-expansion-panel  [expanded]="cont.parent.isEdit">
 
                 <!-- parent content header-->
@@ -51,7 +51,9 @@
                     Number of sub topics : {{cont.children.length}}
                     <div *ngIf="!selectedCourse.contentPublished">&nbsp;
                       <i (click)="saveTopic(cont.parent);$event.stopPropagation();" [class]="'fa font-16 link ' + (cont.parent.isEdit ? 'fa-save' : 'fa-pencil')"
-                         title="save/update"></i>&nbsp;&nbsp;&nbsp;
+                         title="save/update"></i>&nbsp;&nbsp;
+                      <i (click)="deleteTopic(cont.parent, topicIndex);$event.stopPropagation();" class="fa fa-trash font-16 link-red"
+                         title="delete"></i>
                     </div>
                   </mat-panel-description>
                 </mat-expansion-panel-header>
