@@ -43,7 +43,7 @@
           <mat-option [value]="'DONE'">Done</mat-option>
         </mat-select>
       </mat-form-field>
-      <div class="float-right">
+      <div class="float-right" *ngIf="hasCourseTeacher">
         <button mat-raised-button class="add-test-btn witcurve-black-background" (click)="navigateToCreateTest()">Add Test</button>
       </div>
     </div>
@@ -68,7 +68,7 @@
       </mat-card>
     </ng-container>
     <ng-container *ngIf="!testsData || testsData.length === 0">
-      No Tests Available for these course/grade
+      No Tests Available for these standard/course
     </ng-container>
   </ng-container>
 </div>

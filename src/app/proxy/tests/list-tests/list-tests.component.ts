@@ -18,7 +18,6 @@ export class ListTestsComponent  implements OnInit {
   grade;
   standardId;
   testsData = [];
-  courseTestDataObj = {};
   courseList = [];
   selectedCourse;
   testsType = 'ALL';
@@ -26,6 +25,8 @@ export class ListTestsComponent  implements OnInit {
   showMarks = false;
   staffId;
   studentsData = [];
+  startDate;
+  endDate;
   selectedTest = {
     status: 'upcoming',
     statusLabel: 'Upcoming',
@@ -39,6 +40,7 @@ export class ListTestsComponent  implements OnInit {
       desc: 'Syllabus 2'
     }]
   }
+  hasCourseTeacher = false;
 
   constructor(private authenticationService: AuthenticationService,
               private router: Router,
@@ -54,17 +56,8 @@ export class ListTestsComponent  implements OnInit {
     } else {
       this.schoolInfoId = localStorage.getItem('schoolInfoId');
       this.staffId = this.userContext.currentUser.id;
-      const startDate = moment(new Date(this.userContext.currentSessionStartDate)).format('YYYY-MM-DD');
-      const endDate = moment(this.userContext.currentSessionEndDate).format('YYYY-MM-DD');
-      this.staffService.getAllTestsForStaffOnGivenDateRange(this.staffId, startDate, endDate).subscribe((data) => {
-        data.forEach((testData) => {
-          const courseId = testData.scd.courseTeacher.course.id;
-          if (!this.courseTestDataObj[courseId]) {
-            this.courseTestDataObj[courseId] = [];
-          }
-          this.courseTestDataObj[courseId].push(testData);
-        })
-      })
+      this.startDate = moment(new Date(this.userContext.currentSessionStartDate)).format('YYYY-MM-DD');
+      this.endDate = moment(this.userContext.currentSessionEndDate).format('YYYY-MM-DD');
     }
   }
 
@@ -88,7 +81,15 @@ export class ListTestsComponent  implements OnInit {
   }
 
   courseChanged() {
-    this.testsData = this.courseTestDataObj[this.selectedCourse.id];
+    this.staffService.getTestsForStandardAndCourseInDateRange(this.standardId, this.selectedCourse.id, this.startDate, this.endDate).subscribe((data) => {
+      console.log(data);
+      this.testsData = data;
+      this.hasCourseTeacher = true;
+    },
+      error => {
+        this.testsData = [];
+        this.hasCourseTeacher = false;
+      })
   }
 
   testsTypeChanged() {
