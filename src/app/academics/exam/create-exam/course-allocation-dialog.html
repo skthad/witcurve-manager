@@ -1,0 +1,17 @@
+<div class="time-table-wrapper">
+  <app-course-slot-allocation
+    [selectedGrade]="selectedGrade"
+    [schoolInfoId]="schoolInfoId"
+    [slotsData]="slotsData"
+    [startDate]="startDate"
+    [endDate]="endDate"
+    [initialDateSlots]="initialDateSlots"
+    [activeSchoolClassList]="activeSchoolClassList"
+  >
+  </app-course-slot-allocation>
+
+  <div mat-dialog-actions>
+    <button mat-button (click)="onCancelClick()">Cancel</button>
+    <button mat-button (click)="thirdStepSubmit()" cdkFocusInitial>Save</button>
+  </div>
+</div>

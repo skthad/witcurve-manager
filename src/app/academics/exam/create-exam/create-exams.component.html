@@ -1,230 +1,220 @@
-<div class="wrapper create-exam-wrapper" *ngIf="displayOne && displayTwo && displayThree" >
-  <div class="all-exam-btn">
-    <button mat-stroked-button (click)="goToAllExams()">
-      ALL EXAMS</button>
-  </div>
-  <hr>
-  <mat-horizontal-stepper linear #stepper (selectionChange)="stepperChanged($event, stepper)">
-        <mat-step [stepControl]="firstFormGroup" editable="true">
-          <form [formGroup]="firstFormGroup" class="first-form" #form1>
-            <ng-template matStepLabel>Create Exam</ng-template>
+<div class="create-exam-container">
+  <ng-container *ngIf="!(displayOne && displayTwo && displayThree)">
+    <img
+      src="data:image/gif;base64,R0lGODlhEAAQAPIAAP///wAAAMLCwkJCQgAAAGJiYoKCgpKSkiH/C05FVFNDQVBFMi4wAwEAAAAh/hpDcmVhdGVkIHdpdGggYWpheGxvYWQuaW5mbwAh+QQJCgAAACwAAAAAEAAQAAADMwi63P4wyklrE2MIOggZnAdOmGYJRbExwroUmcG2LmDEwnHQLVsYOd2mBzkYDAdKa+dIAAAh+QQJCgAAACwAAAAAEAAQAAADNAi63P5OjCEgG4QMu7DmikRxQlFUYDEZIGBMRVsaqHwctXXf7WEYB4Ag1xjihkMZsiUkKhIAIfkECQoAAAAsAAAAABAAEAAAAzYIujIjK8pByJDMlFYvBoVjHA70GU7xSUJhmKtwHPAKzLO9HMaoKwJZ7Rf8AYPDDzKpZBqfvwQAIfkECQoAAAAsAAAAABAAEAAAAzMIumIlK8oyhpHsnFZfhYumCYUhDAQxRIdhHBGqRoKw0R8DYlJd8z0fMDgsGo/IpHI5TAAAIfkECQoAAAAsAAAAABAAEAAAAzIIunInK0rnZBTwGPNMgQwmdsNgXGJUlIWEuR5oWUIpz8pAEAMe6TwfwyYsGo/IpFKSAAAh+QQJCgAAACwAAAAAEAAQAAADMwi6IMKQORfjdOe82p4wGccc4CEuQradylesojEMBgsUc2G7sDX3lQGBMLAJibufbSlKAAAh+QQJCgAAACwAAAAAEAAQAAADMgi63P7wCRHZnFVdmgHu2nFwlWCI3WGc3TSWhUFGxTAUkGCbtgENBMJAEJsxgMLWzpEAACH5BAkKAAAALAAAAAAQABAAAAMyCLrc/jDKSatlQtScKdceCAjDII7HcQ4EMTCpyrCuUBjCYRgHVtqlAiB1YhiCnlsRkAAAOwAAAAAAAAAAAA=="/>
+  </ng-container>
+  <div class="wrapper create-exam-wrapper" *ngIf="displayOne && displayTwo && displayThree">
+    <div class="all-exam-btn">
+      <button mat-stroked-button (click)="goToAllExams()">
+        ALL EXAMS
+      </button>
+    </div>
+    <hr>
+    <mat-horizontal-stepper linear #stepper (selectionChange)="stepperChanged($event, stepper)">
+      <mat-step [stepControl]="firstFormGroup" editable="true">
+        <form [formGroup]="firstFormGroup" class="first-form" #form1>
+          <ng-template matStepLabel>Create Exam</ng-template>
+          <mat-form-field>
+            <input matInput placeholder="Name of Exam" formControlName="examName" required>
+          </mat-form-field>
+          <div class="dates-wrapper">
             <mat-form-field>
-              <input matInput placeholder="Name of Exam" formControlName="examName" required>
+              <input matInput [min]="minDate" [max]="getMaxStartDate()"
+                     formControlName="startDate" [matDatepicker]="picker1" placeholder="Start date">
+              <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
+              <mat-datepicker #picker1></mat-datepicker>
             </mat-form-field>
-            <div class="dates-wrapper">
-              <mat-form-field>
-                <input matInput [min]="minDate" [max]="getMaxStartDate()"
-                       formControlName="startDate" [matDatepicker]="picker1" placeholder="Start date">
-                <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
-                <mat-datepicker #picker1></mat-datepicker>
-              </mat-form-field>
-              <mat-form-field>
-                <input matInput [min]="getMinEndDate()" [max]="maxDate" formControlName="endDate" [matDatepicker]="picker2" placeholder="End date">
-                <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
-                <mat-datepicker #picker2></mat-datepicker>
-              </mat-form-field>
-            </div>
-            <br />
-            <div class="footer-button">
-              <button mat-raised-button color="primary" (click)="firstStepSubmit();">Save</button>
-              <button mat-raised-button color="primary" (click)="stepper.next();">Next</button>
-            </div>
-          </form>
-        </mat-step>
-        <mat-step [stepControl]="secondFormGroup" editable="true" class="second-step">
-          <form [formGroup]="secondFormGroup">
-            <ng-template matStepLabel>Create Slots Timings</ng-template>
-            <div class="slots-wrapper">
-              <div class="list-wrapper">
-                <div class="item-header text-center">
-                  <h3> <b>First Slot </b></h3>
+            <mat-form-field>
+              <input matInput [min]="getMinEndDate()" [max]="maxDate" formControlName="endDate"
+                     [matDatepicker]="picker2" placeholder="End date">
+              <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
+              <mat-datepicker #picker2></mat-datepicker>
+            </mat-form-field>
+          </div>
+          <br/>
+          <div class="footer-button">
+            <button mat-raised-button color="primary" (click)="firstStepSubmit();">Save</button>
+            <button mat-raised-button color="primary" (click)="stepper.next();">Next</button>
+          </div>
+        </form>
+      </mat-step>
+      <mat-step [stepControl]="secondFormGroup" editable="true" class="second-step">
+        <form [formGroup]="secondFormGroup">
+          <ng-template matStepLabel>Create Slots Timings</ng-template>
+          <div class="slots-wrapper">
+            <div class="list-wrapper">
+              <div class="item-header text-center">
+                <h3><b>First Slot </b></h3>
+              </div>
+              <div class="rows-wrapper">
+                <div class="row-name">
+                  Start Time
                 </div>
-                <div class="rows-wrapper">
-                  <div class="row-name">
-                    Start Time
-                  </div>
-                  <div class="time-wrapper">
-                    <mat-form-field>
-                      <input matInput placeholder="Hrs" [min]="0" [max]="12" type="number" maxlength="2" formControlName="timeHoursSlotOne" required>
-                    </mat-form-field>
-                    <mat-form-field>
-                      <input matInput placeholder="Min" [min]="0" [max]="59" maxlength="2" type="number" formControlName="timeMiutesSlotOne" required>
-                    </mat-form-field>
-                    <mat-form-field>
-                      <mat-select formControlName="timeAmPmSlotOne" required>
-                        <div>
-                          <mat-option [value]="'AM'">AM</mat-option>
-                          <mat-option [value]="'PM'">PM</mat-option>
-                        </div>
-                      </mat-select>
-                    </mat-form-field>
-                  </div>
-                </div>
-                <div class="rows-wrapper">
-                  <div class="row-name">
-                    End Time
-                  </div>
-                  <div class="time-wrapper">
-                    <mat-form-field>
-                      <input matInput placeholder="Hrs" [min]="0" [max]="12" type="number" maxlength="2" formControlName="timeHoursEndSlotOne" required>
-                    </mat-form-field>
-                    <mat-form-field>
-                      <input matInput placeholder="Min" [min]="0" [max]="59" maxlength="2" type="number" formControlName="timeMiutesEndSlotOne" required>
-                    </mat-form-field>
-                    <mat-form-field>
-                      <mat-select formControlName="timeAmPmEndSlotOne" required>
-                        <div>
-                          <mat-option [value]=""></mat-option>
-                          <mat-option [value]="'AM'">AM</mat-option>
-                          <mat-option [value]="'PM'">PM</mat-option>
-                        </div>
-                      </mat-select>
-                    </mat-form-field>
-                  </div>
+                <div class="time-wrapper">
+                  <mat-form-field>
+                    <input matInput placeholder="Hrs" [min]="0" [max]="12" type="number" maxlength="2"
+                           formControlName="timeHoursSlotOne" required>
+                  </mat-form-field>
+                  <mat-form-field>
+                    <input matInput placeholder="Min" [min]="0" [max]="59" maxlength="2" type="number"
+                           formControlName="timeMiutesSlotOne" required>
+                  </mat-form-field>
+                  <mat-form-field>
+                    <mat-select formControlName="timeAmPmSlotOne" required>
+                      <div>
+                        <mat-option [value]="'AM'">AM</mat-option>
+                        <mat-option [value]="'PM'">PM</mat-option>
+                      </div>
+                    </mat-select>
+                  </mat-form-field>
                 </div>
               </div>
-              <div class="list-wrapper">
-                <div class="item-header text-center">
-                    <h3> <b>Second Slot</b></h3>
+              <div class="rows-wrapper">
+                <div class="row-name">
+                  End Time
                 </div>
-                <div class="rows-wrapper">
-                  <div class="row-name">
-                    Start Time
-                  </div>
-                  <div class="time-wrapper">
-                    <mat-form-field>
-                      <input matInput placeholder="Hrs" [min]="0" [max]="12" type="number" formControlName="timeHoursSlotTwo">
-                    </mat-form-field>
-                    <mat-form-field>
-                      <input matInput placeholder="Min" type="number" [min]="0" [max]="59" type="number" formControlName="timeMiutesSlotTwo">
-                    </mat-form-field>
-                    <mat-form-field>
-                      <mat-select formControlName="timeAmPmSlotTwo">
-                        <div>
-                          <mat-option [value]="'AM'">AM</mat-option>
-                          <mat-option [value]="'PM'">PM</mat-option>
-                        </div>
-                      </mat-select>
-                    </mat-form-field>
-                  </div>
-                </div>
-                <div class="rows-wrapper">
-                  <div class="row-name">
-                    End Time
-                  </div>
-                  <div class="time-wrapper">
-                    <mat-form-field>
-                      <input matInput placeholder="Hrs" [min]="0" [max]="12" type="number" maxlength="2" formControlName="timeHoursEndSlotTwo">
-                    </mat-form-field>
-                    <mat-form-field>
-                      <input matInput placeholder="Min" [min]="0" [max]="59" maxlength="2" type="number" formControlName="timeMiutesEndSlotTwo">
-                    </mat-form-field>
-                    <mat-form-field>
-                      <mat-select formControlName="timeAmPmEndSlotTwo">
-                        <div>
-                          <mat-option [value]="'AM'">AM</mat-option>
-                          <mat-option [value]="'PM'">PM</mat-option>
-                        </div>
-                      </mat-select>
-                    </mat-form-field>
-                  </div>
+                <div class="time-wrapper">
+                  <mat-form-field>
+                    <input matInput placeholder="Hrs" [min]="0" [max]="12" type="number" maxlength="2"
+                           formControlName="timeHoursEndSlotOne" required>
+                  </mat-form-field>
+                  <mat-form-field>
+                    <input matInput placeholder="Min" [min]="0" [max]="59" maxlength="2" type="number"
+                           formControlName="timeMiutesEndSlotOne" required>
+                  </mat-form-field>
+                  <mat-form-field>
+                    <mat-select formControlName="timeAmPmEndSlotOne" required>
+                      <div>
+                        <mat-option [value]=""></mat-option>
+                        <mat-option [value]="'AM'">AM</mat-option>
+                        <mat-option [value]="'PM'">PM</mat-option>
+                      </div>
+                    </mat-select>
+                  </mat-form-field>
                 </div>
               </div>
             </div>
-            <app-exam-slot-adjustment
-              [schoolClassList]="schoolClassList"
-              [timeHoursSlotOne]=secondFormGroup.controls.timeHoursSlotOne.value
-              [timeHoursEndSlotOne]=secondFormGroup.controls.timeHoursEndSlotOne.value
-              [timeMiutesSlotOne]=secondFormGroup.controls.timeMiutesSlotOne.value
-              [timeMiutesEndSlotOne]=secondFormGroup.controls.timeMiutesEndSlotOne.value
-              [timeAmPmSlotOne]=secondFormGroup.controls.timeAmPmSlotOne.value
-              [timeAmPmEndSlotOne]=secondFormGroup.controls.timeAmPmEndSlotOne.value
-
-              [timeHoursSlotTwo]=secondFormGroup.controls.timeHoursSlotTwo.value
-              [timeHoursEndSlotTwo]=secondFormGroup.controls.timeHoursEndSlotTwo.value
-              [timeMiutesSlotTwo]=secondFormGroup.controls.timeMiutesSlotTwo.value
-              [timeMiutesEndSlotTwo]=secondFormGroup.controls.timeMiutesEndSlotTwo.value
-              [timeAmPmSlotTwo]=secondFormGroup.controls.timeAmPmSlotTwo.value
-              [timeAmPmEndSlotTwo]=secondFormGroup.controls.timeAmPmEndSlotTwo.value
-
-              [slotsData]="slotsData"
-            ></app-exam-slot-adjustment>
-            <div class="footer-button">
-              <button mat-raised-button color="primary" (click)="secondStepSubmit(null);">Save</button>
-              <button mat-raised-button color="primary" (click)="stepper.next();">Next</button>
-            </div>
-          </form>
-        </mat-step>
-        <mat-step [stepControl]="" editable="true">
-          <div  class="third-form">
-            <ng-template matStepLabel>Assign Date and Slots</ng-template>
-            <div class="class-select" *ngIf="isSecondStepValid">
-              <mat-form-field>
-                <mat-select [(ngModel)]="selectedGrade" placeholder="Class">
-                  <div class="multiple-options" *ngFor="let cl of activeSchoolClassList">
-                    <mat-option [value]="cl">{{cl}}</mat-option>
-                  </div>
-                </mat-select>
-              </mat-form-field>
-            </div>
-            <div class="time-table-wrapper" *ngIf="isSecondStepValid">
-              <app-course-slot-allocation
-                [selectedGrade]="selectedGrade"
-                [schoolInfoId]="schoolInfoId"
-                [slotsData]="slotsData"
-                [startDate]="startDate"
-                [endDate]="endDate"
-                [initialDateSlots]="initialDateSlots"
-                [activeSchoolClassList]="activeSchoolClassList"
-              >
-              </app-course-slot-allocation>
-              <div class="form-array">
-                <div class="button footer-button">
-                  <button mat-raised-button color="primary" (click)="thirdStepSubmit(null);">Save</button>
-                  <button mat-raised-button color="primary" (click)="stepper.next();">Next</button>
+            <div class="list-wrapper">
+              <div class="item-header text-center">
+                <h3><b>Second Slot</b></h3>
+              </div>
+              <div class="rows-wrapper">
+                <div class="row-name">
+                  Start Time
+                </div>
+                <div class="time-wrapper">
+                  <mat-form-field>
+                    <input matInput placeholder="Hrs" [min]="0" [max]="12" type="number"
+                           formControlName="timeHoursSlotTwo">
+                  </mat-form-field>
+                  <mat-form-field>
+                    <input matInput placeholder="Min" type="number" [min]="0" [max]="59" type="number"
+                           formControlName="timeMiutesSlotTwo">
+                  </mat-form-field>
+                  <mat-form-field>
+                    <mat-select formControlName="timeAmPmSlotTwo">
+                      <div>
+                        <mat-option [value]="'AM'">AM</mat-option>
+                        <mat-option [value]="'PM'">PM</mat-option>
+                      </div>
+                    </mat-select>
+                  </mat-form-field>
                 </div>
               </div>
-            </div>
-            <div *ngIf="!isSecondStepValid">
-              Please enter valid slots in 'Create Slots Timings' step
+              <div class="rows-wrapper">
+                <div class="row-name">
+                  End Time
+                </div>
+                <div class="time-wrapper">
+                  <mat-form-field>
+                    <input matInput placeholder="Hrs" [min]="0" [max]="12" type="number" maxlength="2"
+                           formControlName="timeHoursEndSlotTwo">
+                  </mat-form-field>
+                  <mat-form-field>
+                    <input matInput placeholder="Min" [min]="0" [max]="59" maxlength="2" type="number"
+                           formControlName="timeMiutesEndSlotTwo">
+                  </mat-form-field>
+                  <mat-form-field>
+                    <mat-select formControlName="timeAmPmEndSlotTwo">
+                      <div>
+                        <mat-option [value]="'AM'">AM</mat-option>
+                        <mat-option [value]="'PM'">PM</mat-option>
+                      </div>
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+              </div>
             </div>
           </div>
-        </mat-step>
-        <mat-step [stepControl]="" editable="true">
-          <div  class="fourth-form">
-            <ng-template matStepLabel>Review</ng-template>
-            <div class="fourth-step-header">
-              <i class="fa fa-check-circle" style="color: #79d979; font-size: 24px;" aria-hidden="true"></i> &nbsp;Subjects Assigned
-              &nbsp;&nbsp;&nbsp;
-              <i class="fa fa-exclamation-circle" style="color: red; font-size: 24px;" aria-hidden="true"></i> &nbsp;Subjects Unassigned
-            </div>
-            <div class="class-select" style="width: 500px; margin: auto">
-              <table class="table table-hover text-center" style="border: 1px solid lightgrey">
-                <thead>
-                <tr>
-                  <th>Class</th>
-                  <th>Status</th>
-                </tr>
-                </thead>
-                <tbody>
-                <tr *ngFor="let cl of activeSchoolClassList">
-                  <td>{{cl}}</td>
-                  <td *ngIf="examGradeStatus[cl]">
-                    <i class="fa fa-check-circle" style="color: #79d979; font-size: 24px;" aria-hidden="true"></i>
-                  </td>
-                  <td *ngIf="!examGradeStatus[cl]">
-                    <i class="fa fa-exclamation-circle" style="color: red; font-size: 24px;" aria-hidden="true"></i>
-                  </td>
-                </tr>
-                </tbody>
-              </table>
-            </div>
-            <div class="footer-submit text-center margin-top-20">
-              <!--<button mat-raised-button color="primary">Save</button>-->
-              <button mat-raised-button color="primary" style="margin-left: 25px;" (click)="publishExam(examId, examName)">Publish</button>
-            </div>
+          <app-exam-slot-adjustment
+            [schoolClassList]="schoolClassList"
+            [timeHoursSlotOne]=secondFormGroup.controls.timeHoursSlotOne.value
+            [timeHoursEndSlotOne]=secondFormGroup.controls.timeHoursEndSlotOne.value
+            [timeMiutesSlotOne]=secondFormGroup.controls.timeMiutesSlotOne.value
+            [timeMiutesEndSlotOne]=secondFormGroup.controls.timeMiutesEndSlotOne.value
+            [timeAmPmSlotOne]=secondFormGroup.controls.timeAmPmSlotOne.value
+            [timeAmPmEndSlotOne]=secondFormGroup.controls.timeAmPmEndSlotOne.value
+
+            [timeHoursSlotTwo]=secondFormGroup.controls.timeHoursSlotTwo.value
+            [timeHoursEndSlotTwo]=secondFormGroup.controls.timeHoursEndSlotTwo.value
+            [timeMiutesSlotTwo]=secondFormGroup.controls.timeMiutesSlotTwo.value
+            [timeMiutesEndSlotTwo]=secondFormGroup.controls.timeMiutesEndSlotTwo.value
+            [timeAmPmSlotTwo]=secondFormGroup.controls.timeAmPmSlotTwo.value
+            [timeAmPmEndSlotTwo]=secondFormGroup.controls.timeAmPmEndSlotTwo.value
+
+            [slotsData]="slotsData"
+          ></app-exam-slot-adjustment>
+          <div class="footer-button">
+            <button mat-raised-button color="primary" (click)="secondStepSubmit(null);">Save</button>
+            <button mat-raised-button color="primary" (click)="stepper.next();">Next</button>
           </div>
-        </mat-step>
-      </mat-horizontal-stepper>
+        </form>
+      </mat-step>
+      <mat-step [stepControl]="" class="third-step">
+        <ng-template matStepLabel>Review</ng-template>
+        <div class="fourth-form" *ngIf="isSecondStepValid">
+          <div class="fourth-step-header">
+            <i class="fa fa-check-circle" style="color: #79d979; font-size: 24px;" aria-hidden="true"></i> &nbsp;Subjects
+            Assigned
+            &nbsp;&nbsp;&nbsp;
+            <i class="fa fa-exclamation-circle" style="color: red; font-size: 24px;" aria-hidden="true"></i> &nbsp;Subjects
+            Unassigned
+          </div>
+          <div class="class-select" style="width: 500px; margin: auto">
+            <table class="table table-hover text-center" style="border: 1px solid lightgrey">
+              <thead>
+              <tr>
+                <th>Class</th>
+                <th>Status</th>
+              </tr>
+              </thead>
+              <tbody>
+              <tr *ngFor="let cl of activeSchoolClassList">
+                <td>{{cl}}</td>
+                <td *ngIf="examGradeStatus[cl]">
+                  <i class="fa fa-check-circle link" (click)="selectCourseSlots(cl)"
+                     style="color: #79d979; font-size: 24px;" aria-hidden="true"></i>
+                </td>
+                <td *ngIf="!examGradeStatus[cl]">
+                  <i class="fa fa-exclamation-circle link" (click)="selectCourseSlots(cl)"
+                     style="color: red; font-size: 24px;" aria-hidden="true"></i>
+                </td>
+              </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="footer-submit text-center margin-top-20">
+            <!--<button mat-raised-button color="primary">Save</button>-->
+            <button mat-raised-button color="primary" style="margin-left: 25px;"
+                    (click)="publishExam(examId, examName)">Publish
+            </button>
+          </div>
+        </div>
+        <div class="fourth-form" *ngIf="!isSecondStepValid">
+          Please enter valid slots in 'Create Slots Timings' step
+        </div>
+      </mat-step>
+    </mat-horizontal-stepper>
+  </div>
+  <app-confirm-popup></app-confirm-popup>
 </div>
-<app-confirm-popup></app-confirm-popup>

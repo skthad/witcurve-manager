@@ -1,5 +1,5 @@
 import { AuthenticationService } from 'src/app/_service/auth.service';
-import { Component, OnInit, Input, ViewChild, OnDestroy } from '@angular/core';
+import { Component, OnInit, Input, ViewChild, OnDestroy, Inject } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, FormArray, FormControl } from '@angular/forms';
 import * as moment from 'moment';
 import { MatStepper } from '@angular/material/stepper';
@@ -13,6 +13,8 @@ import { GlobalService } from '../../../_service/global.service';
 import { CourseSlotAllocationComponent } from '../course-slot-allocation/course-slot-allocation.component';
 import { forkJoin, Subscription } from 'rxjs';
 import { ConfirmPopupService } from '../../../shared/confirm-popup/confirm-popup.service';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { MatDialogRef, MAT_DIALOG_DATA, MatDialog } from '@angular/material';
 
 export interface PeriodicElement {
   date: string;
@@ -79,8 +81,8 @@ export class CreateExamsComponent implements OnInit, OnDestroy {
   isSecondStepValid = false;
   examGradeStatus = {};
   @ViewChild(ExamSlotAdjustmentComponent) examSlotAdjustmentComp: ExamSlotAdjustmentComponent ;
-  @ViewChild(CourseSlotAllocationComponent) courseSlotAllocationComp: CourseSlotAllocationComponent ;
-  @ViewChild('stepper') stepper: MatStepper ;
+  @ViewChild('stepper') stepper: MatStepper;
+
   subscriptionList: Subscription[] = [];
 
   constructor(private _formBuilder: FormBuilder,
@@ -92,7 +94,8 @@ export class CreateExamsComponent implements OnInit, OnDestroy {
               private route: ActivatedRoute,
               private globalService: GlobalService,
               private authenticationService: AuthenticationService,
-              private confirmPopupService: ConfirmPopupService) {
+              private confirmPopupService: ConfirmPopupService,
+              private dialog: MatDialog) {
      }
 
   ngOnInit() {
@@ -103,7 +106,7 @@ export class CreateExamsComponent implements OnInit, OnDestroy {
       this.subscriptionList.push(
         this.confirmPopupService.confirmDelete.subscribe((data) => {
           if (data.isPublishExam) {
-            this.confirmPublishExam(data.id)
+            this.confirmPublishExam(data.id);
           } else {
             this.confirmFirstStepSubmit(true);
           }
@@ -394,7 +397,11 @@ export class CreateExamsComponent implements OnInit, OnDestroy {
       res => {
         if (res) {
           this.initialDateSlots = res;
-          // this.getCourseList(this.selectedGrade);
+          for (const data of res) {
+            if (data.course) {
+              this.examGradeStatus[data.course.grade] = true;
+            }
+          }
           this.displayThree = true;
         }
       },
@@ -440,7 +447,7 @@ export class CreateExamsComponent implements OnInit, OnDestroy {
         this.secondStepSubmit(stepper);
         return;
       } else if ($event.selectedIndex === 3) {
-        this.thirdStepSubmit(stepper);
+        // this.thirdStepSubmit(stepper);
       }
     }
   }
@@ -546,7 +553,7 @@ export class CreateExamsComponent implements OnInit, OnDestroy {
             if (stepper) {
               stepper.previous();
             }
-          })
+          });
         } else {
           this.toastr.success('Slots Saved', 'Success', { closeButton: true });
           this.setInitialSlotsData(res1);
@@ -556,83 +563,8 @@ export class CreateExamsComponent implements OnInit, OnDestroy {
         if (stepper) {
           stepper.previous();
         }
-      })
+      });
     }
-  }
-
-  thirdStepSubmit(stepper: MatStepper) {
-    const courseData = this.getCourseDetailsData(this.courseSlotAllocationComp.getDateSlots());
-    if (courseData.existingCoursesDate.length > 0 || courseData.deleteEcdIds.length > 0) {
-      this.examService.createExamCourseDetails(courseData.existingCoursesDate, this.examId).subscribe((res1) => {
-        if (courseData.deleteEcdIds.length > 0) {
-          this.examService.deleteExamCourseDetailsByIds(courseData.deleteEcdIds).subscribe((res2) => {
-            this.toastr.success('Courses Saved', 'Success', { closeButton: true });
-            this.initialDateSlots = res2;
-          }, err => {
-            this.toastr.error(err, 'Error', { closeButton: true });
-            if (stepper) {
-              stepper.previous();
-            }
-          })
-        } else {
-          this.toastr.success('Courses Saved', 'Success', { closeButton: true });
-          this.initialDateSlots = res1;
-        }
-      }, err => {
-        this.toastr.error(err, 'Error', { closeButton: true });
-        if (stepper) {
-          stepper.previous();
-        }
-      })
-    }
-  }
-
-  getCourseDetailsData(dateSlotsObj) {
-    const coursesDate = [];
-    const existingCoursesDate = [];
-    const deleteEcdIds = [];
-    this.examGradeStatus = {};
-    Object.keys(dateSlotsObj).forEach((grade) => {
-      if (dateSlotsObj[grade].dateSlots) {
-        const dateSlots = dateSlotsObj[grade].dateSlots;
-        dateSlots.forEach((dateSlot) => {
-          const courseData = {
-            "gsd": {
-              "id": dateSlot.gsdId
-            },
-            "date": dateSlot.date,
-            "course": {
-              "id": dateSlot.course.id
-            },
-            fullMarks: dateSlot.fullMarks,
-            id: null,
-          }
-          /***This means already existing ecd*/
-          if (dateSlot.id) {
-            if (dateSlot.course.id) {
-              courseData.id = dateSlot.id;
-              existingCoursesDate.push(courseData);
-              if (dateSlot.fullMarks) {
-                this.examGradeStatus[grade] = true;
-              }
-            } else {
-              deleteEcdIds.push(dateSlot.id);
-            }
-          } else {
-            if (dateSlot.course.id) {
-              if (dateSlot.fullMarks) {
-                this.examGradeStatus[grade] = true;
-              }
-              existingCoursesDate.push(courseData);
-            }
-          }
-        })
-      }
-    })
-    return {
-      existingCoursesDate: existingCoursesDate,
-      deleteEcdIds: deleteEcdIds,
-    };
   }
 
   getGSDsFromSlotsData(slotsData) {
@@ -709,6 +641,32 @@ export class CreateExamsComponent implements OnInit, OnDestroy {
     this.schoolClassList = unique;
   };
 
+  selectCourseSlots(grade) {
+    this.selectedGrade = grade;
+    const dialogRef = this.dialog.open(CourseAllocationDialog, {
+      disableClose: true,
+      width: '800px',
+      data: {
+        selectedGrade: this.selectedGrade,
+        schoolInfoId: this.schoolInfoId,
+        slotsData: this.slotsData,
+        startDate: this.startDate,
+        endDate: this.endDate,
+        initialDateSlots: this.initialDateSlots,
+        activeSchoolClassList: this.activeSchoolClassList,
+        examGradeStatus: this.examGradeStatus,
+        examId: this.examId,
+      }
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        if (result.dateSlots) this.initialDateSlots = result.dateSlots;
+        if (result.examGradeStatus) this.examGradeStatus = result.examGradeStatus;
+      }
+    });
+  }
+
   getDate(date) {
     return moment(date).format('Do MMM YYYY, dddd');
   }
@@ -735,4 +693,117 @@ export class CreateExamsComponent implements OnInit, OnDestroy {
     this.subscriptionList.forEach((s) => s.unsubscribe());
     this.subscriptionList = [];
   }
+}
+
+@Component({
+  selector: 'course-allocation-dialog',
+  templateUrl: 'course-allocation-dialog.html',
+})
+export class CourseAllocationDialog {
+  selectedGrade;
+  schoolInfoId;
+  slotsData;
+  startDate;
+  endDate;
+  initialDateSlots;
+  activeSchoolClassList;
+  examGradeStatus;
+  examId;
+  @ViewChild(CourseSlotAllocationComponent) courseSlotAllocationComp: CourseSlotAllocationComponent ;
+
+  constructor(
+    public dialogRef: MatDialogRef<CourseAllocationDialog>,
+    private toastr: ToastrService,
+    private examService: ExamService,
+    @Inject(MAT_DIALOG_DATA) public data: any) {}
+
+  ngOnInit() {
+    this.selectedGrade = this.data.selectedGrade;
+    this.schoolInfoId = this.data.schoolInfoId;
+    this.slotsData = this.data.slotsData;
+    this.startDate = this.data.startDate;
+    this.endDate = this.data.endDate;
+    this.initialDateSlots = this.data.initialDateSlots;
+    this.activeSchoolClassList = this.data.activeSchoolClassList;
+    this.examGradeStatus = this.data.examGradeStatus;
+    this.examId = this.data.examId;
+  }
+
+  onCancelClick(): void {
+    this.dialogRef.close();
+  }
+
+  thirdStepSubmit() {
+    const courseData = this.getCourseDetailsData(this.courseSlotAllocationComp.getDateSlots());
+    if (courseData.existingCoursesDate.length > 0 || courseData.deleteEcdIds.length > 0) {
+      this.examService.createExamCourseDetails(courseData.existingCoursesDate, this.examId).subscribe((res1) => {
+        if (courseData.deleteEcdIds.length > 0) {
+          this.examService.deleteExamCourseDetailsByIds(courseData.deleteEcdIds).subscribe((res2) => {
+            this.toastr.success('Courses Saved', 'Success', { closeButton: true });
+            this.initialDateSlots = res2;
+            this.dialogRef.close({dateSlots: res2, examGradeStatus: this.examGradeStatus});
+          }, err => {
+            this.toastr.error(err, 'Error', { closeButton: true });
+            this.dialogRef.close({dateSlots: res1, examGradeStatus: this.examGradeStatus});
+          });
+        } else {
+          this.toastr.success('Courses Saved', 'Success', { closeButton: true });
+          this.initialDateSlots = res1;
+          this.dialogRef.close({dateSlots: res1, examGradeStatus: this.examGradeStatus});
+        }
+      }, err => {
+        this.toastr.error(err, 'Error', { closeButton: true });
+        this.dialogRef.close({dateSlots: null, examGradeStatus: this.examGradeStatus});
+      });
+    }
+  }
+
+  getCourseDetailsData(dateSlotsObj) {
+    const coursesDate = [];
+    const existingCoursesDate = [];
+    const deleteEcdIds = [];
+    this.examGradeStatus = {};
+    Object.keys(dateSlotsObj).forEach((grade) => {
+      if (dateSlotsObj[grade].dateSlots) {
+        const dateSlots = dateSlotsObj[grade].dateSlots;
+        dateSlots.forEach((dateSlot) => {
+          const courseData = {
+            'gsd': {
+              'id': dateSlot.gsdId
+            },
+            'date': dateSlot.date,
+            'course': {
+              'id': dateSlot.course.id
+            },
+            fullMarks: dateSlot.fullMarks,
+            id: null,
+          };
+          /***This means already existing ecd*/
+          if (dateSlot.id) {
+            if (dateSlot.course.id) {
+              courseData.id = dateSlot.id;
+              existingCoursesDate.push(courseData);
+              if (dateSlot.fullMarks) {
+                this.examGradeStatus[grade] = true;
+              }
+            } else {
+              deleteEcdIds.push(dateSlot.id);
+            }
+          } else {
+            if (dateSlot.course.id) {
+              if (dateSlot.fullMarks) {
+                this.examGradeStatus[grade] = true;
+              }
+              existingCoursesDate.push(courseData);
+            }
+          }
+        });
+      }
+    });
+    return {
+      existingCoursesDate: existingCoursesDate,
+      deleteEcdIds: deleteEcdIds,
+    };
+  }
+
 }
