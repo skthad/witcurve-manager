@@ -59,7 +59,6 @@ export class CreateTestComponent implements OnInit {
   }
 
   updateCourseContentObj(data) {
-    console.log(data);
     for (const courseContent of data) {
       if (courseContent.parentContentId) {
         /***Means this is sub content, eg: 1.1***/

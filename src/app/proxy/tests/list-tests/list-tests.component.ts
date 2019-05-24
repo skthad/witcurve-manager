@@ -6,6 +6,7 @@ import { StaffService } from '../../../_service/staff.service';
 import { SyllabusService } from '../../../_service/syllabus.service';
 import { forkJoin, Observable } from 'rxjs';
 import * as moment from 'moment';
+import { GlobalService } from '../../../_service/global.service';
 
 @Component({
   selector: 'app-list-tests',
@@ -46,7 +47,8 @@ export class ListTestsComponent  implements OnInit {
               private router: Router,
               private studentService: StudentService,
               private staffService: StaffService,
-              private syllabusService: SyllabusService) {
+              private syllabusService: SyllabusService,
+              private globalService: GlobalService) {
   }
 
   ngOnInit(): void {
@@ -82,7 +84,6 @@ export class ListTestsComponent  implements OnInit {
 
   courseChanged() {
     this.staffService.getTestsForStandardAndCourseInDateRange(this.standardId, this.selectedCourse.id, this.startDate, this.endDate).subscribe((data) => {
-      console.log(data);
       this.testsData = data;
       this.hasCourseTeacher = true;
     },
@@ -90,6 +91,19 @@ export class ListTestsComponent  implements OnInit {
         this.testsData = [];
         this.hasCourseTeacher = false;
       })
+  }
+
+  getDatesLabel(test) {
+    const dt = test.scd.gsd;
+    const date = moment(test.date).format('MMM Do, YYYY');
+    if (dt) {
+      const stTime = this.globalService.convertTimeValuetoTime(dt.start);
+      const stTimeMediraian = this.globalService.addAMorPMtoTime(dt.start);
+      const endTime = this.globalService.addDurationToTime(stTime, dt.duration);
+      const endTimeMedirian = this.globalService.addAMorPMtoTime(endTime);
+      return `${date} (${stTimeMediraian} - ${endTimeMedirian})`;
+    }
+    return `${date}`;
   }
 
   testsTypeChanged() {

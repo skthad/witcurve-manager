@@ -33,7 +33,7 @@
   </div>
   <ng-container *ngIf="grade && standardId && selectedCourse">
     <div class="all-tests-header margin-top-20">
-      <mat-form-field *ngIf="testsData && testsData.length > 0">
+      <mat-form-field *ngIf="testsData && testsData.length > 0" style="visibility: hidden;">
         <mat-select placeholder="Select Test Type"
                     [(ngModel)]="testsType"
                     (selectionChange)="testsTypeChanged()">
@@ -51,9 +51,11 @@
       <mat-card class="test-card" *ngFor="let test of testsData">
         <mat-card-content>
           <div class="test-time-details">
-            <span class="dot {{test.status}}-test-background"></span> {{test.statusLabel}}
             {{test.name}}
             <div class="float-right">
+              <span style="padding-right: 15px;">
+                {{getDatesLabel(test)}}
+              </span>
               <i class="fa fa-ellipsis-v pointer" aria-hidden="true"></i>
             </div>
           </div>
