@@ -113,6 +113,7 @@ export class ListExamComponent implements OnInit, OnDestroy {
   deleteExam(examId) {
     this.examService.deleteExamById(examId).subscribe(
       res => {
+        this.page = 1;
         this.getExams();
       }, err => {
         this.toastr.error(err, 'Error', { closeButton: true });
@@ -130,6 +131,7 @@ export class ListExamComponent implements OnInit, OnDestroy {
 
   confirmPublishExam(id) {
     this.examService.updateExamStatus(id, 'PUBLISHED').subscribe(res => {
+      this.page = 1;
       this.getExams();
     }, err => {
       this.toastr.error(err, 'Error', { closeButton: true });

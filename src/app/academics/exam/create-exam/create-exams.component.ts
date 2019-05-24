@@ -121,7 +121,7 @@ export class CreateExamsComponent implements OnInit, OnDestroy {
       this.globalService.getStandardListForSchoolInfo().subscribe((res) => {
         this.updateSchoolClassList(res);
         this.schoolInfoId = localStorage.getItem('schoolInfoId');
-        this.minDate = new Date(this.userContext.currentSessionStartDate);
+        this.minDate = new Date();
         this.maxDate = new Date(this.userContext.currentSessionEndDate);
         this.editMode = (this.route.snapshot.queryParamMap.get('edit') == 'true');
         if (this.editMode) {

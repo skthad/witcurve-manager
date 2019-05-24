@@ -31,6 +31,7 @@ export class CreateTestComponent implements OnInit {
   /***parentCourseContentId: {courseContentObj: {}, children: []}***/
   courseContentObj = {};
   parentCourseContentIds = [];
+  isLoading = true;
 
   constructor(private authenticationService: AuthenticationService,
               private router: Router,
@@ -49,7 +50,6 @@ export class CreateTestComponent implements OnInit {
       this.courseId = this.route.snapshot.queryParamMap.get('courseId');
       this.standardService.getSCDByStandardId(this.standardId).subscribe((data) => {
         this.allScdsData = data;
-        console.log(data);
         this.dateChanged();
       })
       this.syllabusService.getCourseContentsByCourseForATeacher(this.courseId).subscribe((data) => {
@@ -59,6 +59,7 @@ export class CreateTestComponent implements OnInit {
   }
 
   updateCourseContentObj(data) {
+    console.log(data);
     for (const courseContent of data) {
       if (courseContent.parentContentId) {
         /***Means this is sub content, eg: 1.1***/
@@ -94,16 +95,19 @@ export class CreateTestComponent implements OnInit {
 
   dateChanged() {
     this.selectableScds = [];
+    this.isLoading = true;
     for (const scd of this.allScdsData) {
       if (!scd.gsd.recess && scd.dayOfWeek === this.daysOfWeek[moment(this.test.date).isoWeekday() - 1] &&
-      scd.courseTeacher && scd.courseTeacher.course.id === this.courseId) {
-        // console.log(scd);
+      scd.courseTeacher && scd.courseTeacher.course.id === parseInt(this.courseId)) {
         const dt = scd.gsd;
         const stTime = this.globalService.convertTimeValuetoTime(dt.start);
+        const stTimeMediraian = this.globalService.addAMorPMtoTime(dt.start);
         const endTime = this.globalService.addDurationToTime(stTime, dt.duration);
-        scd.label = `${stTime} - ${endTime}`;
+        const endTimeMedirian = this.globalService.addAMorPMtoTime(endTime);
+        scd.label = `${stTimeMediraian} - ${endTimeMedirian}`;
         this.selectableScds.push(scd);
       }
     }
+    this.isLoading = false;
   }
 }
