@@ -22,6 +22,11 @@ mat-button-toggle.cdk-mouse-focused {
     }
 }
 
+.create-exam-container {
+  width: 1000px;
+  margin: auto;
+}
+
 .slots-wrapper {
     width: 800px;
     .list-wrapper {
@@ -97,3 +102,14 @@ mat-button-toggle.cdk-mouse-focused {
   justify-content: space-between;
 }
 
+.modal-content {
+  width: 800px;
+  left: -100px;
+}
+
+.mat-select-panel {
+  z-index: 2000;
+  mat-option {
+    z-index: 2000;
+  }
+}

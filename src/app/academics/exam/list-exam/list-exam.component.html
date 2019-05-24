@@ -49,7 +49,7 @@
           <button mat-raised-button color="primary" (click)="publishExam(exam.id, exam.name)"
                   *ngIf="showPublishButton(exam)">
             Publish Exam</button>
-          <button mat-raised-button color="primary" (click)="showDeleteExamPopup(exam.id, exam.name)" *ngIf="exam.status === 'DRAFT'">Delete Exam</button>
+          <button mat-raised-button color="warn" (click)="showDeleteExamPopup(exam.id, exam.name)" *ngIf="exam.status === 'DRAFT'">Delete Exam</button>
         </div>
       </mat-card>
 

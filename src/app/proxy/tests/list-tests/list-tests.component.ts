@@ -6,6 +6,7 @@ import { StaffService } from '../../../_service/staff.service';
 import { SyllabusService } from '../../../_service/syllabus.service';
 import { forkJoin, Observable } from 'rxjs';
 import * as moment from 'moment';
+import { GlobalService } from '../../../_service/global.service';
 
 @Component({
   selector: 'app-list-tests',
@@ -18,7 +19,6 @@ export class ListTestsComponent  implements OnInit {
   grade;
   standardId;
   testsData = [];
-  courseTestDataObj = {};
   courseList = [];
   selectedCourse;
   testsType = 'ALL';
@@ -26,6 +26,8 @@ export class ListTestsComponent  implements OnInit {
   showMarks = false;
   staffId;
   studentsData = [];
+  startDate;
+  endDate;
   selectedTest = {
     status: 'upcoming',
     statusLabel: 'Upcoming',
@@ -39,12 +41,14 @@ export class ListTestsComponent  implements OnInit {
       desc: 'Syllabus 2'
     }]
   }
+  hasCourseTeacher = false;
 
   constructor(private authenticationService: AuthenticationService,
               private router: Router,
               private studentService: StudentService,
               private staffService: StaffService,
-              private syllabusService: SyllabusService) {
+              private syllabusService: SyllabusService,
+              private globalService: GlobalService) {
   }
 
   ngOnInit(): void {
@@ -54,17 +58,8 @@ export class ListTestsComponent  implements OnInit {
     } else {
       this.schoolInfoId = localStorage.getItem('schoolInfoId');
       this.staffId = this.userContext.currentUser.id;
-      const startDate = moment(new Date(this.userContext.currentSessionStartDate)).format('YYYY-MM-DD');
-      const endDate = moment(this.userContext.currentSessionEndDate).format('YYYY-MM-DD');
-      this.staffService.getAllTestsForStaffOnGivenDateRange(this.staffId, startDate, endDate).subscribe((data) => {
-        data.forEach((testData) => {
-          const courseId = testData.scd.courseTeacher.course.id;
-          if (!this.courseTestDataObj[courseId]) {
-            this.courseTestDataObj[courseId] = [];
-          }
-          this.courseTestDataObj[courseId].push(testData);
-        })
-      })
+      this.startDate = moment(new Date(this.userContext.currentSessionStartDate)).format('YYYY-MM-DD');
+      this.endDate = moment(this.userContext.currentSessionEndDate).format('YYYY-MM-DD');
     }
   }
 
@@ -88,7 +83,27 @@ export class ListTestsComponent  implements OnInit {
   }
 
   courseChanged() {
-    this.testsData = this.courseTestDataObj[this.selectedCourse.id];
+    this.staffService.getTestsForStandardAndCourseInDateRange(this.standardId, this.selectedCourse.id, this.startDate, this.endDate).subscribe((data) => {
+      this.testsData = data;
+      this.hasCourseTeacher = true;
+    },
+      error => {
+        this.testsData = [];
+        this.hasCourseTeacher = false;
+      })
+  }
+
+  getDatesLabel(test) {
+    const dt = test.scd.gsd;
+    const date = moment(test.date).format('MMM Do, YYYY');
+    if (dt) {
+      const stTime = this.globalService.convertTimeValuetoTime(dt.start);
+      const stTimeMediraian = this.globalService.addAMorPMtoTime(dt.start);
+      const endTime = this.globalService.addDurationToTime(stTime, dt.duration);
+      const endTimeMedirian = this.globalService.addAMorPMtoTime(endTime);
+      return `${date} (${stTimeMediraian} - ${endTimeMedirian})`;
+    }
+    return `${date}`;
   }
 
   testsTypeChanged() {

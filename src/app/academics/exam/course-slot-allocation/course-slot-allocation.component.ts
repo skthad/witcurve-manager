@@ -31,6 +31,13 @@ export class CourseSlotAllocationComponent implements OnChanges {
               private globalService: GlobalService,
               private toastr: ToastrService) {}
 
+  ngOnInit() {
+    this.updateInitialDatesSlotsObject();
+    this.gradeChanged();
+    this.updateDatesArray();
+    this.updateDatesAndSlots();
+  }
+
   ngOnChanges(changes?: any) {
     if ((changes.initialDateSlots && changes.initialDateSlots.currentValue)) {
       this.updateInitialDatesSlotsObject();
@@ -67,9 +74,9 @@ export class CourseSlotAllocationComponent implements OnChanges {
     if (this.selectedGrade) {
       this.selectedCourseIds = [];
       const dateSlots = this.dateSlotsObj[this.selectedGrade].dateSlots;
-      this.selectedCourseIds = dateSlots.map((slot) => {
-        if (slot.course.id) {
-          return slot.course.id;
+      this.selectedCourseIds = dateSlots.map((sl) => {
+        if (sl.course.id) {
+          return sl.course.id;
         }
       })
       if (slot && slot.course && slot.course.id) {

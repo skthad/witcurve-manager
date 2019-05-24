@@ -19,10 +19,10 @@ import { ExamComponent } from './exam/exam.component';
 import { MarksEntryComponent } from './exam/marks-entry/marks-entry.component';
 import { SyllabusComponent } from './syllabus/syllabus.component';
 import {SyllabusService} from '../_service/syllabus.service';
-import { MatDialogModule } from '@angular/material';
+import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material';
 import { ResultsComponent } from './results/results.component';
 import {MatExpansionModule} from '@angular/material/expansion';
-import { CreateExamsComponent } from './exam/create-exam/create-exams.component';
+import { CreateExamsComponent, CourseAllocationDialog } from './exam/create-exam/create-exams.component';
 import { ListExamComponent } from './exam/list-exam/list-exam.component';
 import { ExamSlotAdjustmentComponent } from './exam/exam-slot-adjustment/exam-slot-adjustment.component';
 import { CourseSlotAllocationComponent } from './exam/course-slot-allocation/course-slot-allocation.component';
@@ -30,7 +30,6 @@ import { TimeTableComponent } from './time-table/time-table.component';
 import {StaffService} from '../_service/staff.service';
 import { SetTargetComponent } from './set-target/set-target.component';
 import { TrackTargetComponent } from './track-target/track-target.component';
-
 
 @NgModule({
     imports: [
@@ -52,7 +51,9 @@ import { TrackTargetComponent } from './track-target/track-target.component';
       MatButtonModule,
       RouterModule.forChild([ ...ACADEMICS_ROUTE ])
     ],
-    providers: [SyllabusService, StaffService],
+    providers: [SyllabusService, StaffService,
+      {provide: MatDialogRef, useValue: {}},
+      { provide: MAT_DIALOG_DATA, useValue: {} }],
     declarations: [
       MarksEntryComponent,
       AcademicsComponent,
@@ -65,9 +66,11 @@ import { TrackTargetComponent } from './track-target/track-target.component';
       CourseSlotAllocationComponent,
       TimeTableComponent,
       SetTargetComponent,
-      TrackTargetComponent
+      TrackTargetComponent,
+      CourseAllocationDialog
     ],
-    exports: [FormsModule, ReactiveFormsModule],
+  entryComponents: [CourseAllocationDialog],
+  exports: [FormsModule, ReactiveFormsModule],
     schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 export class WitcurveManagerAcademicsModule {}

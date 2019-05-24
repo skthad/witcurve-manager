@@ -1,29 +1,72 @@
 <div class="create-test-div">
-  <div class="date-test-div">
-    <b>Date:</b>&nbsp;
-    <mat-form-field class="input-fields">
-      <input matInput [(ngModel)]="test.date" [min]="minDate"
-             [max]="maxDate" [matDatepicker]="picker1" placeholder="" (dateChange)="dateChanged()">
-      <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
-      <mat-datepicker #picker1></mat-datepicker>
-    </mat-form-field>
+  <div class="row" *ngIf="!isLoading">
+    <div class="col-md-6">
+      <div class="date-test-div">
+        <b>Date:</b>&nbsp;
+        <mat-form-field class="input-fields">
+          <input matInput [(ngModel)]="test.date" [min]="minDate"
+                 [max]="maxDate" [matDatepicker]="picker1" placeholder="" (dateChange)="dateChanged()">
+          <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
+          <mat-datepicker #picker1></mat-datepicker>
+        </mat-form-field>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="slot-test-div" *ngIf="selectableScds.length > 0">
+        <b>Slot:</b>
+        <mat-form-field>
+          <mat-select placeholder="" [(value)]="test.slot">
+            <mat-option *ngFor="let scd of selectableScds" [value]="scd.id">
+              {{scd.label}}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+    </div>
   </div>
-  <div class="description-test-div">
-    <b>Description:</b>
-    <mat-form-field class="test-desc-input">
-      <textarea [(ngModel)]="test.description" class="message" matInput #description maxlength="160" placeholder=""></textarea>
-      <mat-hint align="end">{{description.value.length}} / 160</mat-hint>
-    </mat-form-field>
+  <div *ngIf="selectableScds.length > 0 && !isLoading">
+    <div class="row">
+      <div class="col-md-6">
+        <div class="topics-test-div">
+          <b>Topics:</b>
+          <mat-form-field>
+            <mat-select placeholder="" [multiple]="true"
+                        [(value)]="test.topics">
+              <mat-optgroup *ngFor="let parentCourseContentId of parentCourseContentIds"
+                            [label]="getParentCourseLabel(parentCourseContentId)">
+                <mat-option *ngFor="let courseContent of courseContentObj[parentCourseContentId].children"
+                            [value]="courseContent.id">
+                  {{courseContent.index}}) {{courseContent.contentName}}
+                </mat-option>
+              </mat-optgroup>
+            </mat-select>
+          </mat-form-field>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <b>Total Marks:</b>&nbsp;&nbsp;
+        <mat-form-field>
+          <input type="number" required matInput [min]="0" [(ngModel)]="test.fullMarks">
+        </mat-form-field>
+      </div>
+    </div>
+    <div class="description-test-div">
+      <b>Description:</b>
+      <mat-form-field class="test-desc-input">
+        <textarea [(ngModel)]="test.description" class="message" matInput #description maxlength="160" placeholder=""></textarea>
+        <mat-hint align="end">{{description.value.length}} / 160</mat-hint>
+      </mat-form-field>
+    </div>
+    <div class="save-test-div">
+      <button mat-raised-button color="primary">Save</button>
+    </div>
   </div>
-  <div class="slot-test-div">
-    <b>Slots:</b>
+  <div *ngIf="selectableScds.length === 0 && !isLoading">
+    No Slots available for this date and course. Please change the date.
+  </div>
+  <div *ngIf="isLoading">
+    <img
+      src="data:image/gif;base64,R0lGODlhEAAQAPIAAP///wAAAMLCwkJCQgAAAGJiYoKCgpKSkiH/C05FVFNDQVBFMi4wAwEAAAAh/hpDcmVhdGVkIHdpdGggYWpheGxvYWQuaW5mbwAh+QQJCgAAACwAAAAAEAAQAAADMwi63P4wyklrE2MIOggZnAdOmGYJRbExwroUmcG2LmDEwnHQLVsYOd2mBzkYDAdKa+dIAAAh+QQJCgAAACwAAAAAEAAQAAADNAi63P5OjCEgG4QMu7DmikRxQlFUYDEZIGBMRVsaqHwctXXf7WEYB4Ag1xjihkMZsiUkKhIAIfkECQoAAAAsAAAAABAAEAAAAzYIujIjK8pByJDMlFYvBoVjHA70GU7xSUJhmKtwHPAKzLO9HMaoKwJZ7Rf8AYPDDzKpZBqfvwQAIfkECQoAAAAsAAAAABAAEAAAAzMIumIlK8oyhpHsnFZfhYumCYUhDAQxRIdhHBGqRoKw0R8DYlJd8z0fMDgsGo/IpHI5TAAAIfkECQoAAAAsAAAAABAAEAAAAzIIunInK0rnZBTwGPNMgQwmdsNgXGJUlIWEuR5oWUIpz8pAEAMe6TwfwyYsGo/IpFKSAAAh+QQJCgAAACwAAAAAEAAQAAADMwi6IMKQORfjdOe82p4wGccc4CEuQradylesojEMBgsUc2G7sDX3lQGBMLAJibufbSlKAAAh+QQJCgAAACwAAAAAEAAQAAADMgi63P7wCRHZnFVdmgHu2nFwlWCI3WGc3TSWhUFGxTAUkGCbtgENBMJAEJsxgMLWzpEAACH5BAkKAAAALAAAAAAQABAAAAMyCLrc/jDKSatlQtScKdceCAjDII7HcQ4EMTCpyrCuUBjCYRgHVtqlAiB1YhiCnlsRkAAAOwAAAAAAAAAAAA=="/>
 
-  </div>
-  <div class="topics-test-div">
-    <b>Topics:</b>
-
-  </div>
-  <div class="save-test-div">
-    <button mat-raised-button color="primary">Save</button>
   </div>
 </div>

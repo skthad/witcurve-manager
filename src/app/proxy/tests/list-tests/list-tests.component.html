@@ -33,7 +33,7 @@
   </div>
   <ng-container *ngIf="grade && standardId && selectedCourse">
     <div class="all-tests-header margin-top-20">
-      <mat-form-field *ngIf="testsData && testsData.length > 0">
+      <mat-form-field *ngIf="testsData && testsData.length > 0" style="visibility: hidden;">
         <mat-select placeholder="Select Test Type"
                     [(ngModel)]="testsType"
                     (selectionChange)="testsTypeChanged()">
@@ -43,7 +43,7 @@
           <mat-option [value]="'DONE'">Done</mat-option>
         </mat-select>
       </mat-form-field>
-      <div class="float-right">
+      <div class="float-right" *ngIf="hasCourseTeacher">
         <button mat-raised-button class="add-test-btn witcurve-black-background" (click)="navigateToCreateTest()">Add Test</button>
       </div>
     </div>
@@ -51,9 +51,11 @@
       <mat-card class="test-card" *ngFor="let test of testsData">
         <mat-card-content>
           <div class="test-time-details">
-            <span class="dot {{test.status}}-test-background"></span> {{test.statusLabel}}
             {{test.name}}
             <div class="float-right">
+              <span style="padding-right: 15px;">
+                {{getDatesLabel(test)}}
+              </span>
               <i class="fa fa-ellipsis-v pointer" aria-hidden="true"></i>
             </div>
           </div>
@@ -68,7 +70,7 @@
       </mat-card>
     </ng-container>
     <ng-container *ngIf="!testsData || testsData.length === 0">
-      No Tests Available for these course/grade
+      No Tests Available for these standard/course
     </ng-container>
   </ng-container>
 </div>

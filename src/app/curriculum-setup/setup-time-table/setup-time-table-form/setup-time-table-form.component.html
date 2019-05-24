@@ -47,17 +47,17 @@
       </div>
     </div>
 
-    <button *ngIf="breaks.length < numPeriod - 1" (click)="addBreak()" class="margin-right-25">Add Break</button>
+    <button mat-raised-button color="primary" *ngIf="breaks.length < numPeriod - 1" (click)="addBreak()" class="margin-right-25">Add Break</button>
 
-    <button (click)="showPreview()" class="margin-right-25">Show Preview</button>
-    <button (click)="savePreview()">Save Preview</button>
+    <button mat-raised-button color="primary" (click)="showPreview()" class="margin-right-25">Show Preview</button>
+    <button mat-raised-button color="primary" (click)="savePreview()">Save Timetable</button>
   </div>
 </div>
 <div class="preview" *ngIf="viewPreview">
   <app-setup-time-table-preview [header]="header"></app-setup-time-table-preview>
 </div>
 <div class="delete-preview-div" *ngIf="gsdAlreadyExist && header.length > 0 && userAccessHasWrite">
-  <button mat-raised-button  class="icon-padding" (click)="deactivatePreview()">Deactivate Preview</button>
+  <button mat-raised-button color="warn" class="icon-padding" (click)="deactivatePreview()">Deactivate Preview</button>
   <p>* To change timetable, deactivate existing one, and create a new timetable</p>
   <app-confirm-popup></app-confirm-popup>
 </div>
