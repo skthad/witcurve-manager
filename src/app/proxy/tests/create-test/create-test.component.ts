@@ -5,6 +5,7 @@ import { ToastrService } from 'ngx-toastr';
 import { StandardService } from '../../../_service/standard.service';
 import * as moment from 'moment';
 import { SyllabusService } from '../../../_service/syllabus.service';
+import { GlobalService } from '../../../_service/global.service';
 
 @Component({
   selector: 'app-create-test',
@@ -35,7 +36,8 @@ export class CreateTestComponent implements OnInit {
               private router: Router,
               private route: ActivatedRoute,
               private standardService: StandardService,
-              private syllabusService: SyllabusService) {}
+              private syllabusService: SyllabusService,
+              private globalService: GlobalService) {}
 
   ngOnInit(): void {
     this.userContext = this.authenticationService.getUserContext();
@@ -47,6 +49,7 @@ export class CreateTestComponent implements OnInit {
       this.courseId = this.route.snapshot.queryParamMap.get('courseId');
       this.standardService.getSCDByStandardId(this.standardId).subscribe((data) => {
         this.allScdsData = data;
+        console.log(data);
         this.dateChanged();
       })
       this.syllabusService.getCourseContentsByCourseForATeacher(this.courseId).subscribe((data) => {
@@ -92,8 +95,13 @@ export class CreateTestComponent implements OnInit {
   dateChanged() {
     this.selectableScds = [];
     for (const scd of this.allScdsData) {
-      if (!scd.gsd.recess && scd.dayOfWeek === this.daysOfWeek[moment(this.test.date).isoWeekday() - 1]) {
+      if (!scd.gsd.recess && scd.dayOfWeek === this.daysOfWeek[moment(this.test.date).isoWeekday() - 1] &&
+      scd.courseTeacher && scd.courseTeacher.course.id === this.courseId) {
         // console.log(scd);
+        const dt = scd.gsd;
+        const stTime = this.globalService.convertTimeValuetoTime(dt.start);
+        const endTime = this.globalService.addDurationToTime(stTime, dt.duration);
+        scd.label = `${stTime} - ${endTime}`;
         this.selectableScds.push(scd);
       }
     }

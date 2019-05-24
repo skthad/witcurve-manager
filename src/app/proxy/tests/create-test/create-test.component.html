@@ -17,7 +17,7 @@
         <mat-form-field>
           <mat-select placeholder="" [(value)]="test.slot">
             <mat-option *ngFor="let scd of selectableScds" [value]="scd.id">
-              {{scd.id}}
+              {{scd.label}}
             </mat-option>
           </mat-select>
         </mat-form-field>
