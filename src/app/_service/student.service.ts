@@ -137,6 +137,8 @@ export class StudentService {
   }
 
   createUpdateStudentStandard(ss) {
+    const uc = this.authService.getUserContext();
+    ss.sessionId = uc.currentAcademicSession.id;
     return this.http.post(`${environment.apiUrl}/api/student-standard`, ss);
   }
 
