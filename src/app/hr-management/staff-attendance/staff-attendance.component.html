@@ -21,10 +21,10 @@
           </thead>
 
           <tbody>
-          <tr *ngFor="let key of keys(rawAttendance)" class="t-row">
-            <td><span class="link" (click)="goToProfile({id: key})">{{rawAttendance[key][0].staffName}}</span></td>
+          <tr *ngFor="let att of prevAttendance" class="t-row">
+            <td><span class="link" (click)="goToProfile(att.id)">{{att.firstName + ' ' + att.lastName}}</span></td>
             <td *ngFor="let d of dateHeader" class="date-h text-center">
-              <div class="chip-att" *ngIf="findAttForDate(d, key)">{{findAttForDate(d, key)}}</div>
+              <div class="chip-att" [ngClass]="findAttForDate(d, att.id) == 'P' ? 'present' : 'absent'" *ngIf="findAttForDate(d, att.id)">{{findAttForDate(d, att.id)}}</div>
             </td>
           </tr>
           </tbody>
