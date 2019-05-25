@@ -26,11 +26,12 @@ import {MessageService} from '../../_service/message.service';
 })
 export class StaffDirectoryComponent implements OnInit {
   staffList = [];
+  staffListForTable = [];
   showSlidePane = false;
   sendMessage = false;
   sendMail = false;
   messageBody = '';
-  displayedColumns: string[] = ['select', 'staffId', 'name', 'mob', 'subjects'];
+  displayedColumns: string[] = ['select', 'employeeId', 'name', 'mob', 'subjects'];
   dataSource: MatTableDataSource<any>;
   @ViewChild(MatPaginator) paginator: MatPaginator;
   @ViewChild(MatSort) sort: MatSort;
@@ -43,8 +44,17 @@ export class StaffDirectoryComponent implements OnInit {
   ngOnInit() {
     this.staffService.getStaffListBySchoolInfoId()
       .subscribe((data) => {
+        for (const staff of data) {
+          this.staffListForTable.push({
+            id: staff.id,
+            name: staff.firstName + ' ' + staff.lastName,
+            employeeId: staff.employeeId,
+            subjects: staff.subjects,
+            primaryPhone: staff.primaryPhone
+          });
+        }
         this.staffList = data;
-        this.dataSource = new MatTableDataSource(this.staffList);
+        this.dataSource = new MatTableDataSource(this.staffListForTable);
         this.dataSource.paginator = this.paginator;
         this.dataSource.sort = this.sort;
       });

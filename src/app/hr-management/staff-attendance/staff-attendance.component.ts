@@ -15,6 +15,7 @@ export class StaffAttendanceComponent implements OnInit {
   selectedDate = new Date();
   maxDate = new Date();
   rawAttendance;
+  prevAttendance;
   dateHeader = [];
   keys = Object.keys;
   isTodayHoliday: Boolean = false;
@@ -78,8 +79,25 @@ export class StaffAttendanceComponent implements OnInit {
   }
 
   fetchFresh() {
-    this.staffService.getAttendanceForSchoolInfo(this.selectedDate).subscribe(attList => {
-      this.rawAttendance = attList;
+    forkJoin(
+      this.staffService.getAttendanceForSchoolInfo(this.selectedDate),
+      this.staffService.getStaffListBySchoolInfoId()
+    ).subscribe(([r1, r2]) => {
+      this.rawAttendance = r1;
+      for (const staff of r2) {
+        staff.attendance = {};
+      }
+
+      for (const key in r1) {
+        for (const staff of r2) {
+          if (key == staff.id) {
+            staff.attendance = r1[key];
+            break;
+          }
+        }
+      }
+
+      this.prevAttendance = r2;
     });
 
     this.setHeader();
@@ -100,9 +118,11 @@ export class StaffAttendanceComponent implements OnInit {
   }
   
   findAttForDate(d, i) {
-    for (const dp of this.rawAttendance[i]) {
-      if (d.match === dp.date) {
-        return dp.attendanceType.charAt(0);
+    if (this.rawAttendance[i]) {
+      for (const dp of this.rawAttendance[i]) {
+        if (d.match === dp.date) {
+          return dp.attendanceType.charAt(0);
+        }
       }
     }
 
