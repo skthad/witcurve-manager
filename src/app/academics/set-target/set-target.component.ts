@@ -31,11 +31,6 @@ export class SetTargetComponent implements OnInit, OnDestroy {
     this.uc = this.authService.getUserContext();
     if (!this.uc) {
       this.router.navigate(['/']);
-    } else {
-/*      this.schoolInfoId = localStorage.getItem('schoolInfoId');
-      this.roles = this.uc.currentUser.authorities;
-      this.isCurriculumSetupManager = this.authoritiesService.isCurriculumSetupManager();
-      this.staffStandards = this.uc.staffStandards;*/
     }
   }
 
