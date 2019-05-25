@@ -5,6 +5,7 @@ import * as moment from 'moment';
 import {Router} from '@angular/router';
 import {AuthoritiesService} from '../../_service/authorities.service';
 import {ToastrService} from 'ngx-toastr';
+import {forkJoin} from 'rxjs';
 
 @Component({
   selector: 'app-student-attendance',
@@ -23,6 +24,7 @@ export class StudentAttendanceComponent implements OnInit {
   roles = [];
   keys = Object.keys;
   staffStandards = [];
+  prevAttendance;
 
   constructor(private studentService: StudentService, private authService: AuthenticationService,
               private router: Router,
@@ -65,8 +67,25 @@ export class StudentAttendanceComponent implements OnInit {
   }
 
   fetchFresh() {
-    this.studentService.getAttendanceByClassId(this.selectedDate, this.standardId).subscribe(attList => {
-      this.rawAttendance = attList;
+    forkJoin(
+      this.studentService.getAttendanceByClassId(this.selectedDate, this.standardId),
+      this.studentService.getStudentByStandardId(this.standardId)
+    ).subscribe(([r1, r2]) => {
+      this.rawAttendance = r1;
+      for (const staff of r2) {
+        staff.attendance = {};
+      }
+
+      for (const key in r1) {
+        for (const stud of r2) {
+          if (key == stud.id) {
+            stud.attendance = r1[key];
+            break;
+          }
+        }
+      }
+
+      this.prevAttendance = r2;
     });
 
     this.setHeader();
@@ -83,9 +102,11 @@ export class StudentAttendanceComponent implements OnInit {
   }
 
   findAttForDate(d, i) {
-    for (const dp of this.rawAttendance[i]) {
-      if (d.match === dp.date) {
-        return dp.attendanceType.charAt(0);
+    if (this.rawAttendance[i]) {
+      for (const dp of this.rawAttendance[i]) {
+        if (d.match === dp.date) {
+          return dp.attendanceType.charAt(0);
+        }
       }
     }
 

@@ -118,9 +118,11 @@ export class StaffAttendanceComponent implements OnInit {
   }
   
   findAttForDate(d, i) {
-    for (const dp of this.rawAttendance[i]) {
-      if (d.match === dp.date) {
-        return dp.attendanceType.charAt(0);
+    if (this.rawAttendance[i]) {
+      for (const dp of this.rawAttendance[i]) {
+        if (d.match === dp.date) {
+          return dp.attendanceType.charAt(0);
+        }
       }
     }
 
