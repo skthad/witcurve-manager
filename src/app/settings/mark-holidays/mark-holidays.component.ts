@@ -59,6 +59,12 @@ export class MarkHolidaysComponent implements OnInit {
       };
 
       this.settingsService.createEvent([holidayObj]).subscribe(data => {
+        this.eventDate = null;
+        this.evDesc = null;
+        this.evName = null;
+        this.settingsService.getHolidaysAndSchoolEvents().subscribe(data => {
+          this.holidayList = data;
+        });
         this.toastr.success('Event Saved', 'Success', {closeButton: true});
         this.holidayList.push(holidayObj);
       }, err => {
@@ -91,6 +97,11 @@ export class MarkHolidaysComponent implements OnInit {
       };
 
       this.settingsService.createEvent([holidayObj]).subscribe(data => {
+        this.holidayDesc = null;
+        this.holidayName = null;
+        this.settingsService.getHolidaysAndSchoolEvents().subscribe(data => {
+          this.holidayList = data;
+        });
         this.toastr.success('Holiday Saved', 'Success', {closeButton: true});
         this.holidayList.push(holidayObj);
       }, err => {
@@ -111,16 +122,6 @@ export class MarkHolidaysComponent implements OnInit {
           this.toastr.success('Deletion Successful', 'Sussecc', {closeButton: true});
         });
       }
-    });
-  }
-
-  deleteHoliday0(h, index) {
-    this.settingsService.deleteEvent(h.id).subscribe(data => {
-      this.holidayList.splice(index, 1);
-      this.authService.setUserContext().subscribe(user => {
-        localStorage.setItem('user_context', JSON.stringify(user));
-      });
-      this.toastr.success('Deletion Successful', 'Success', {closeButton: true});
     });
   }
 
