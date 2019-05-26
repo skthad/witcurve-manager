@@ -20,7 +20,7 @@
           <div class="tab-content col-md-9" id="tab-content-inbox">
             <div class="tab-pane fade show active" id="meeting-request-inbox" role="tabpanel" aria-labelledby="meeting-request-inbox">
               <mat-accordion>
-                <mat-expansion-panel *ngFor="let m of inbox['MEETING_REQUEST'].content; let index;">
+                <mat-expansion-panel *ngFor="let m of inbox['MEETING_REQUEST']['content']; let index;">
                   <mat-expansion-panel-header>
                     <mat-panel-title>
                       {{'From: ' + m.messageDTOs[0].fromUserName}}
@@ -49,7 +49,7 @@
 
             <div class="tab-pane fade show" id="personal-inbox" role="tabpanel" aria-labelledby="personal-inbox">
               <mat-accordion>
-                <mat-expansion-panel *ngFor="let m of inbox['PERSONAL'].content; let index;">
+                <mat-expansion-panel *ngFor="let m of inbox['PERSONAL']['content']; let index;">
                   <mat-expansion-panel-header>
                     <mat-panel-title>
                       {{'From: ' + m.messageDTOs[0].fromUserName}}
@@ -105,7 +105,7 @@
           <div class="tab-content col-md-9" id="tab-content-outbox">
             <div class="tab-pane fade show active" id="meeting-request-outbox" role="tabpanel" aria-labelledby="meeting-request-outbox">
               <mat-accordion>
-                <mat-expansion-panel *ngFor="let m of outbox['MEETING_REQUEST'].content; let index;">
+                <mat-expansion-panel *ngFor="let m of outbox['MEETING_REQUEST']['content']; let index;">
                   <mat-expansion-panel-header>
                     <mat-panel-title>
                       {{'To: ' + m.messageDTOs[0].toUserName}}
@@ -134,7 +134,7 @@
 
             <div class="tab-pane fade show" id="personal-outbox" role="tabpanel" aria-labelledby="personal-outbox">
               <mat-accordion>
-                <mat-expansion-panel *ngFor="let m of outbox['PERSONAL'].content; let index;">
+                <mat-expansion-panel *ngFor="let m of outbox['PERSONAL']['content']; let index;">
                   <mat-expansion-panel-header>
                     <mat-panel-title>
                       {{'To: ' + m.messageDTOs[0].toUserName}}
@@ -163,7 +163,7 @@
 
             <div class="tab-pane fade show" id="sub-outbox" role="tabpanel" aria-labelledby="sub-outbox">
               <mat-accordion>
-                <mat-expansion-panel *ngFor="let m of outbox['SUBJECT_NOTE'].content; let index;">
+                <mat-expansion-panel *ngFor="let m of outbox['SUBJECT_NOTE']['content']; let index;">
                   <mat-expansion-panel-header>
                     <mat-panel-title>
 
