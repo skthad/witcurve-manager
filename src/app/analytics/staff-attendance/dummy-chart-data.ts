@@ -1,5 +1,5 @@
 const options = {colors : ['#5FE3A1', 'FFDA83', '#FF6565'], backgroundColor : '#fafafa', tooltip : {isHtml : true},
-  chartArea: {width: '85%', height: '70%', left: 10}};
+  chartArea: {width: '98%', height: '70%', left: 10}};
 const width = 1250;
 const height = 500;
 
@@ -85,7 +85,7 @@ export const lineCharts = [
       'Present', {type : 'string', role : 'tooltip', p : {html : true}},
       'Late', {type : 'string', role : 'tooltip', p : {html : true}},
       'Absent', {type : 'string', role : 'tooltip', p : {html : true}}],
-    options: { ...options, isStacked: true },
+    options: { ...options, isStacked: true, legend: 'none' },
     width: width,
     height: height,
     elementId: 'april'
