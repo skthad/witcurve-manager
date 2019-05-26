@@ -66,6 +66,7 @@ export class SyllabusComponent implements OnInit, OnDestroy {
 
   changeClass($event) {
     this.grade = $event;
+    this.selectedCourse = undefined;
     this.subscriptionList.push(
       this.syllabusService.getCoursesBySchoolInfoIdandGrade(this.grade).subscribe(courses => {
         this.courseList = courses;
