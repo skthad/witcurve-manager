@@ -41,7 +41,7 @@ export class StaffInAppMessagesComponent implements OnInit {
     if (!this.uc) {
       this.router.navigate(['/']);
     } else {
-      if (!this.staffId) {
+      if (!this.userId) {
         this.userId = this.uc.currentUser.id;
       }
     }

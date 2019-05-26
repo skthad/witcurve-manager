@@ -4,6 +4,8 @@ import {SmsComponent} from './sms/sms.component';
 import {EmailComponent} from './email/email.component';
 import { InteractionGuard } from '../_guards/interaction.guard';
 import {StaffInAppMessagesComponent} from './staff-in-app-messages/staff-in-app-messages.component';
+import {SchoolTeacherGuard} from '../_guards/role-auth.guard';
+import {AdminViewForStaffInappComponent} from './admin-view-for-staff-inapp/admin-view-for-staff-inapp.component';
 
 const CHILD_ROUTES: Routes = [
   {
@@ -41,10 +43,19 @@ const CHILD_ROUTES: Routes = [
   }, {
     path: 'staff_in_app',
     component: StaffInAppMessagesComponent,
+    canActivate: [SchoolTeacherGuard],
     data: {
       authorities: [],
       pageTitle: 'staff_in_app.title',
       breadcrumb: 'In App Message'
+    }
+  }, {
+    path: 'admin_in_app',
+    component: AdminViewForStaffInappComponent,
+    data: {
+      authorities: [],
+      pageTitle: 'staff_in_app.title',
+      breadcrumb: 'Staff In App Message'
     }
   }
 ];

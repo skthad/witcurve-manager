@@ -6,6 +6,7 @@ import {INTERACTION_ROUTES} from './interaction.route';
 import { SmsComponent } from './sms/sms.component';
 import { EmailComponent } from './email/email.component';
 import { StaffInAppMessagesComponent } from './staff-in-app-messages/staff-in-app-messages.component';
+import { AdminViewForStaffInappComponent } from './admin-view-for-staff-inapp/admin-view-for-staff-inapp.component';
 
 @NgModule({
   imports: [
@@ -17,6 +18,7 @@ import { StaffInAppMessagesComponent } from './staff-in-app-messages/staff-in-ap
     SmsComponent,
     EmailComponent,
     StaffInAppMessagesComponent,
+    AdminViewForStaffInappComponent,
   ],
   providers: [],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
