@@ -15,7 +15,7 @@ import * as moment from 'moment';
 })
 export class StaffInAppMessagesComponent implements OnInit {
   inbox = {
-    MEETING_REQUEST: {content: []},
+    MEETING_REQUEST: {},
     PERSONAL: {}
   };
   outbox = {
