@@ -4,6 +4,8 @@ import { environment } from '../../environments/environment';
 import {AuthenticationService} from './auth.service';
 
 import * as moment from 'moment';
+import {catchError, map} from 'rxjs/operators';
+import {of} from 'rxjs';
 
 @Injectable()
 export class StaffService {
@@ -242,6 +244,11 @@ export class StaffService {
 
   getTestsForStandardAndCourseInDateRange(standardId, courseId, startDate, endDate) {
     return this.http.get<any>(`${environment.apiUrl}/api/events/standards/${standardId}/courses/${courseId}?eventStart=${startDate}&eventEnd=${endDate}&type=TEST`);
+  }
+
+  getDailyUpdatesForStandardAndCourse(standardId, courseId) {
+    return this.http.get<any>(`${environment.apiUrl}/api/events/standards/${standardId}/courses/${courseId}?type=DAILY_UPDATE`)
+      .pipe(map((res) => res), catchError(e => of('error')));
   }
 
   getScdByTeacher(staffId) {
