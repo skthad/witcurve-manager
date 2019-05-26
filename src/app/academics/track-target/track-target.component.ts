@@ -38,6 +38,8 @@ export class TrackTargetComponent implements OnInit, OnDestroy {
 
   subscriptionList = [];
 
+  currentDate;
+
   ngOnInit() {
     this.uc = this.authService.getUserContext();
     if (!this.uc) {
@@ -45,6 +47,8 @@ export class TrackTargetComponent implements OnInit, OnDestroy {
     } else {
       this.setStandardIdList();
     }
+    this.currentDate = new Date();
+    this.currentDate.setHours(0, 0, 0, 0);
   }
 
   setStandardIdList() {
@@ -117,6 +121,10 @@ export class TrackTargetComponent implements OnInit, OnDestroy {
 
       for (const topic of this.modifiedCC) {
         for (const subtopic of topic.children) {
+            let targetDate;
+            if (subtopic.targetDate) {
+              targetDate = moment(subtopic.targetDate, 'YYYY-MM-DD');
+            }
             // no need to check course as the courseContentId will be for the course only
             const taggedUpdates = dailyUpdates.filter((dailyUpdate) => dailyUpdate.courseContentIds
               && dailyUpdate.courseContentIds.indexOf(subtopic.id) > -1);
@@ -124,7 +132,8 @@ export class TrackTargetComponent implements OnInit, OnDestroy {
             const row = {
               index: subtopic.index,
               targetPeriod: subtopic.targetPeriods || 'Not Set',
-              targetDate: subtopic.targetDate ? this.convertDate(subtopic.targetDate) : 'Not Set',
+              targetDate: targetDate ? this.formatDate(targetDate) : 'Not Set',
+              isPastDate: targetDate ? (moment(targetDate).isBefore(this.currentDate)) : true
             };
             for (const standard of this.standardList) {
               row[standard.section] = taggedUpdates.filter((update) => update.standardId === standard.id).length;
@@ -136,8 +145,8 @@ export class TrackTargetComponent implements OnInit, OnDestroy {
     });
   }
 
-  convertDate(date) {
-    return moment(moment(date, 'YYYY-MM-DD')).format('DD/MM/YYYY');
+  formatDate(date) {
+    return moment(date).format('DD/MM/YYYY');
   }
 
   getDailyUpdatesForStandards(): Observable<any[]> {
