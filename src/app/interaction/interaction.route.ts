@@ -1,23 +1,17 @@
 import {Routes} from '@angular/router';
-import {SchoolAppComponent} from './school-app/school-app.component';
 import {DiaryComponent} from '../proxy/diary/diary.component';
 import {SmsComponent} from './sms/sms.component';
 import {EmailComponent} from './email/email.component';
 import { InteractionGuard } from '../_guards/interaction.guard';
+import {StaffInAppMessagesComponent} from './staff-in-app-messages/staff-in-app-messages.component';
+import {SchoolTeacherGuard} from '../_guards/role-auth.guard';
+import {AdminViewForStaffInappComponent} from './admin-view-for-staff-inapp/admin-view-for-staff-inapp.component';
 
 const CHILD_ROUTES: Routes = [
   {
     path: '',
     redirectTo: 'school_app',
     pathMatch: 'full'
-  }, {
-    path: 'school_app',
-    component: SchoolAppComponent,
-    data: {
-      authorities: [],
-      pageTitle: 'school_app.title',
-      breadcrumb: 'School App'
-    }
   }, {
     path: 'diary',
     component: DiaryComponent,
@@ -45,6 +39,23 @@ const CHILD_ROUTES: Routes = [
       authorities: [],
       pageTitle: 'email.title',
       breadcrumb: 'Email'
+    }
+  }, {
+    path: 'staff_in_app',
+    component: StaffInAppMessagesComponent,
+    canActivate: [SchoolTeacherGuard],
+    data: {
+      authorities: [],
+      pageTitle: 'staff_in_app.title',
+      breadcrumb: 'In App Message'
+    }
+  }, {
+    path: 'admin_in_app',
+    component: AdminViewForStaffInappComponent,
+    data: {
+      authorities: [],
+      pageTitle: 'staff_in_app.title',
+      breadcrumb: 'Staff In App Message'
     }
   }
 ];
