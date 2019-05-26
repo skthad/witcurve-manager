@@ -25,7 +25,10 @@
         <!-- master subject header -->
         <h3>
           {{selectedCourse.masterSubject + '(' + selectedCourse.courseCode + ')'}}
-          <button *ngIf="!selectedCourse.contentPublished" mat-stroked-button style="margin-left: 20px;" (click)="publishCourse()">Publish</button>
+          <ng-container *ngIf="hasCurriculumSetupFullAccess">
+            <button *ngIf="!selectedCourse.contentPublished" mat-stroked-button style="margin-left: 20px;" (click)="updatePublishStatus(true)">Publish</button>
+            <button *ngIf="selectedCourse.contentPublished" mat-stroked-button style="margin-left: 20px;" (click)="updatePublishStatus(false)">Unpublish</button>
+          </ng-container>
           <span *ngIf="!selectedCourse.contentPublished" (click)="newTopic()" class="link pull-right"><i class="fa fa-plus font-16"></i>&nbsp;New Topic</span>
         </h3>
         <div class="content-details">
