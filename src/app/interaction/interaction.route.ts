@@ -1,5 +1,4 @@
 import {Routes} from '@angular/router';
-import {SchoolAppComponent} from './school-app/school-app.component';
 import {DiaryComponent} from '../proxy/diary/diary.component';
 import {SmsComponent} from './sms/sms.component';
 import {EmailComponent} from './email/email.component';
@@ -10,14 +9,6 @@ const CHILD_ROUTES: Routes = [
     path: '',
     redirectTo: 'school_app',
     pathMatch: 'full'
-  }, {
-    path: 'school_app',
-    component: SchoolAppComponent,
-    data: {
-      authorities: [],
-      pageTitle: 'school_app.title',
-      breadcrumb: 'School App'
-    }
   }, {
     path: 'diary',
     component: DiaryComponent,
