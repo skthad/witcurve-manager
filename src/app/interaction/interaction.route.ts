@@ -3,6 +3,7 @@ import {DiaryComponent} from '../proxy/diary/diary.component';
 import {SmsComponent} from './sms/sms.component';
 import {EmailComponent} from './email/email.component';
 import { InteractionGuard } from '../_guards/interaction.guard';
+import {StaffInAppMessagesComponent} from './staff-in-app-messages/staff-in-app-messages.component';
 
 const CHILD_ROUTES: Routes = [
   {
@@ -36,6 +37,14 @@ const CHILD_ROUTES: Routes = [
       authorities: [],
       pageTitle: 'email.title',
       breadcrumb: 'Email'
+    }
+  }, {
+    path: 'staff_in_app',
+    component: StaffInAppMessagesComponent,
+    data: {
+      authorities: [],
+      pageTitle: 'staff_in_app.title',
+      breadcrumb: 'In App Message'
     }
   }
 ];
