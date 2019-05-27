@@ -1,0 +1,197 @@
+<div class="tab-container mat-elevation-z8">
+  <mat-tab-group (selectedTabChange)="tabChanged($event)" #tabGroup>
+    <mat-tab>
+      <ng-template mat-tab-label>
+        <i class="fa fa-inbox"></i>
+        &nbsp;Inbox
+      </ng-template>
+      <div class="padding-15">
+        <div class="row">
+          <div class="nav flex-column nav-pills col-md-3" id="inbox-tab" role="tablist" aria-orientation="vertical">
+            <a class="nav-link active" id="meeting-in" data-toggle="pill" href="#meeting-request-inbox" role="tab" aria-controls="home" aria-selected="false">
+              <i class="fa fa-bullhorn"></i>&nbsp;Meeting Request
+            </a>
+
+            <a class="nav-link" id="personal-in" data-toggle="pill" href="#personal-inbox" role="tab" aria-controls="home" aria-selected="false">
+              <i class="fa fa-user-circle-o"></i>&nbsp;Personal
+            </a>
+          </div>
+
+          <div class="tab-content col-md-9" id="tab-content-inbox">
+            <div class="tab-pane fade show active" id="meeting-request-inbox" role="tabpanel" aria-labelledby="meeting-request-inbox">
+              <mat-accordion>
+                <mat-expansion-panel *ngFor="let m of inbox['MEETING_REQUEST']['content']; let index;">
+                  <mat-expansion-panel-header>
+                    <mat-panel-title>
+                      {{'From: ' + m.messageDTOs[0].fromUserName}}
+                    </mat-panel-title>
+                    <mat-panel-description>
+                      <div class="inline-block"> {{m.messageDTOs[0].subject}}</div>
+                      <div class="inline-block font-12 margin-left-10 mato-4">({{ moment(m.createdDate).format('DD/MM/YYYY hh:mmA')}})</div>
+                    </mat-panel-description>
+                  </mat-expansion-panel-header>
+                  <div class="padding-15">
+                    <div class="subject margin-bottom-20">
+                      <b>Subject: {{m.messageDTOs[0].subject}}</b>
+                    </div>
+                    <div class="thread-unit margin-bottom-20" *ngFor="let tu of m.messageDTOs">
+                      <div class="title">
+                        <i>From: {{tu.fromUserName}}</i>
+                      </div>
+                      <div class="message">
+                        {{tu.body}}
+                      </div>
+                    </div>
+                  </div>
+                </mat-expansion-panel>
+              </mat-accordion>
+            </div>
+
+            <div class="tab-pane fade show" id="personal-inbox" role="tabpanel" aria-labelledby="personal-inbox">
+              <mat-accordion>
+                <mat-expansion-panel *ngFor="let m of inbox['PERSONAL']['content']; let index;">
+                  <mat-expansion-panel-header>
+                    <mat-panel-title>
+                      {{'From: ' + m.messageDTOs[0].fromUserName}}
+                    </mat-panel-title>
+                    <mat-panel-description>
+                      <div class="inline-block"> {{m.messageDTOs[0].subject}}</div>
+                      <div class="inline-block font-12 margin-left-10 mato-4">({{ moment(m.createdDate).format('DD/MM/YYYY hh:mmA')}})</div>
+                    </mat-panel-description>
+                  </mat-expansion-panel-header>
+                  <div class="padding-15">
+                    <div class="subject margin-bottom-20">
+                      <b>Subject: {{m.messageDTOs[0].subject}}</b>
+                    </div>
+                    <div class="thread-unit margin-bottom-20" *ngFor="let tu of m.messageDTOs">
+                      <div class="title">
+                        <i>From: {{tu.fromUserName}}</i>
+                      </div>
+                      <div class="message">
+                        {{tu.body}}
+                      </div>
+                    </div>
+                  </div>
+                </mat-expansion-panel>
+              </mat-accordion>
+            </div>
+          </div>
+        </div>
+      </div>
+    </mat-tab>
+
+    <mat-tab>
+      <ng-template mat-tab-label>
+        <i class="fa fa-send-o"></i>
+        &nbsp;Sent
+      </ng-template>
+
+      <div class="padding-15">
+        <div class="row">
+          <div class="nav flex-column nav-pills col-md-3" id="outbox-tab" role="tablist" aria-orientation="vertical">
+            <a class="nav-link active" id="meeting-out" data-toggle="pill" href="#meeting-request-outbox" role="tab" aria-controls="home" aria-selected="false">
+              <i class="fa fa-bullhorn"></i>&nbsp;Meeting Request
+            </a>
+
+            <a class="nav-link" id="personal-out" data-toggle="pill" href="#personal-outbox" role="tab" aria-controls="home" aria-selected="false">
+              <i class="fa fa-user-circle-o"></i>&nbsp;Personal
+            </a>
+
+            <a class="nav-link" id="sub-out" data-toggle="pill" href="#sub-outbox" role="tab" aria-controls="home" aria-selected="false">
+              <i class="fa fa-sticky-note-o"></i>&nbsp;Subject Note
+            </a>
+          </div>
+
+          <div class="tab-content col-md-9" id="tab-content-outbox">
+            <div class="tab-pane fade show active" id="meeting-request-outbox" role="tabpanel" aria-labelledby="meeting-request-outbox">
+              <mat-accordion>
+                <mat-expansion-panel *ngFor="let m of outbox['MEETING_REQUEST']['content']; let index;">
+                  <mat-expansion-panel-header>
+                    <mat-panel-title>
+                      {{'To: ' + m.messageDTOs[0].toUserName}}
+                    </mat-panel-title>
+                    <mat-panel-description>
+                      <div class="inline-block"> {{m.messageDTOs[0].subject}}</div>
+                      <div class="inline-block font-12 margin-left-10 mato-4">({{ moment(m.createdDate).format('DD/MM/YYYY hh:mmA')}})</div>
+                    </mat-panel-description>
+                  </mat-expansion-panel-header>
+                  <div class="padding-15">
+                    <div class="subject margin-bottom-20">
+                      <b>Subject: {{m.messageDTOs[0].subject}}</b>
+                    </div>
+                    <div class="thread-unit margin-bottom-20" *ngFor="let tu of m.messageDTOs">
+                      <div class="title">
+                        <i>From: {{tu.fromUserName}}</i>
+                      </div>
+                      <div class="message">
+                        {{tu.body}}
+                      </div>
+                    </div>
+                  </div>
+                </mat-expansion-panel>
+              </mat-accordion>
+            </div>
+
+            <div class="tab-pane fade show" id="personal-outbox" role="tabpanel" aria-labelledby="personal-outbox">
+              <mat-accordion>
+                <mat-expansion-panel *ngFor="let m of outbox['PERSONAL']['content']; let index;">
+                  <mat-expansion-panel-header>
+                    <mat-panel-title>
+                      {{'To: ' + m.messageDTOs[0].toUserName}}
+                    </mat-panel-title>
+                    <mat-panel-description>
+                      <div class="inline-block"> {{m.messageDTOs[0].subject}}</div>
+                      <div class="inline-block font-12 margin-left-10 mato-4">({{ moment(m.createdDate).format('DD/MM/YYYY hh:mmA')}})</div>
+                    </mat-panel-description>
+                  </mat-expansion-panel-header>
+                  <div class="padding-15">
+                    <div class="subject margin-bottom-20">
+                      <b>Subject: {{m.messageDTOs[0].subject}}</b>
+                    </div>
+                    <div class="thread-unit margin-bottom-20" *ngFor="let tu of m.messageDTOs">
+                      <div class="title">
+                        <i>From: {{tu.fromUserName}}</i>
+                      </div>
+                      <div class="message">
+                        {{tu.body}}
+                      </div>
+                    </div>
+                  </div>
+                </mat-expansion-panel>
+              </mat-accordion>
+            </div>
+
+            <div class="tab-pane fade show" id="sub-outbox" role="tabpanel" aria-labelledby="sub-outbox">
+              <mat-accordion>
+                <mat-expansion-panel *ngFor="let m of outbox['SUBJECT_NOTE']['content']; let index;">
+                  <mat-expansion-panel-header>
+                    <mat-panel-title>
+
+                    </mat-panel-title>
+                    <mat-panel-description>
+                      <div class="inline-block"> {{m.messageDTOs[0].subject}}</div>
+                      <div class="inline-block font-12 margin-left-10 mato-4">({{ moment(m.createdDate).format('DD/MM/YYYY hh:mmA')}})</div>
+                    </mat-panel-description>
+                  </mat-expansion-panel-header>
+                  <div class="padding-15">
+                    <div class="subject margin-bottom-20">
+                      <b>Subject: {{m.messageDTOs[0].subject}}</b>
+                    </div>
+                    <div class="thread-unit margin-bottom-20" *ngFor="let tu of m.messageDTOs">
+                      <div class="title">
+                        <i>From: {{tu.fromUserName}}</i>
+                      </div>
+                      <div class="message">
+                        {{tu.body}}
+                      </div>
+                    </div>
+                  </div>
+                </mat-expansion-panel>
+              </mat-accordion>
+            </div>
+          </div>
+        </div>
+      </div>
+    </mat-tab>
+  </mat-tab-group>
+</div>

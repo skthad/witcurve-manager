@@ -36,6 +36,7 @@ export class SyllabusComponent implements OnInit, OnDestroy {
   standardId;
   roles = [];
   isCurriculumSetupManager;
+  hasCurriculumSetupFullAccess;
   staffStandards = [];
   courseList = [];
   selectedCourse;
@@ -60,12 +61,14 @@ export class SyllabusComponent implements OnInit, OnDestroy {
       this.schoolInfoId = localStorage.getItem('schoolInfoId');
       this.roles = this.uc.currentUser.authorities;
       this.isCurriculumSetupManager = this.authoritiesService.isCurriculumSetupManager();
+      this.hasCurriculumSetupFullAccess = this.authoritiesService.hasCurriculumSetupFullAccess();
       this.staffStandards = this.uc.staffStandards;
     }
   }
 
   changeClass($event) {
     this.grade = $event;
+    this.selectedCourse = undefined;
     this.subscriptionList.push(
       this.syllabusService.getCoursesBySchoolInfoIdandGrade(this.grade).subscribe(courses => {
         this.courseList = courses;
@@ -239,22 +242,25 @@ export class SyllabusComponent implements OnInit, OnDestroy {
     topic.isEdit = !topic.isEdit;
   }
 
-  publishCourse() {
+  updatePublishStatus(publish: boolean) {
     const selectedCourseId = this.selectedCourse.id;
     this.subscriptionList.push(
       this.syllabusService.getCourse(selectedCourseId).subscribe(course => {
-        course['contentPublished'] = true;
+        course['contentPublished'] = publish;
 
         const dialogRef = this.dialog.open(ConfirmationDialogComponent, {
           width: '400px',
-          data: 'Once published course cannot be edited.',
+          data: publish ? 'Once published course cannot be edited.'
+            : 'Unpublishing a course and deleting content may cause lose of syllabus tracking data.',
         });
         dialogRef.afterClosed().subscribe(result => {
           if (result) {
             this.subscriptionList.push(
               this.subjectService.updateCourse(course).subscribe(updatedCourse => {
-                this.toastr.success('Course has been published', 'Success', { closeButton: true });
+                this.toastr.success('Course has been ' + (publish ? 'published' : 'unpublished'), 'Success', { closeButton: true });
                 this.selectedCourse = updatedCourse;
+                 const courseIndex = this.courseList.findIndex(c => c.id === this.selectedCourse.id);
+                 this.courseList[courseIndex] = this.selectedCourse;
               })
             );
           }

@@ -329,8 +329,11 @@
                       </div>
                     </mat-panel-title>
                   </mat-expansion-panel-header>
-                  <a class="side-nav-details" [routerLink]="['/interaction/school_app']" routerLinkActive="active">
-                    &nbsp;School App
+                  <a *ngIf="authoritiesService.isTeachingStaff()" class="side-nav-details" [routerLink]="['/interaction/staff_in_app']" routerLinkActive="active">
+                    &nbsp;In App Message
+                  </a>
+                  <a *ngIf="!authoritiesService.isTeachingStaff()" class="side-nav-details" [routerLink]="['/interaction/admin_in_app']" routerLinkActive="active">
+                    &nbsp;In App Staff Message
                   </a>
                   <a class="side-nav-details" [routerLink]="['/interaction/email']" routerLinkActive="active">
                     &nbsp;Email
@@ -348,7 +351,7 @@
                   <mat-expansion-panel-header>
                     <mat-panel-title>
                       <div>
-                        <i class="fa fa-product-hunt witcurve-blue" aria-hidden="true"></i>
+                        <img class="sidebar-icon" src="../../assets/images/icons/proxy.png" alt="H">
                         <span class="expanded-nav-titles witcurve-blue">Proxy</span>
                       </div>
                     </mat-panel-title>
@@ -377,7 +380,7 @@
                   <mat-expansion-panel-header>
                     <mat-panel-title>
                       <div>
-                        <i class="fa fa-cogs witcurve-blue" aria-hidden="true"></i>
+                        <img class="sidebar-icon" src="../../assets/images/icons/settings.png" alt="H">
                         <span class="expanded-nav-titles witcurve-blue">Settings</span>
                       </div>
                     </mat-panel-title>

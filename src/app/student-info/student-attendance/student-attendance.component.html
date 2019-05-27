@@ -29,10 +29,10 @@
       </thead>
 
       <tbody>
-      <tr *ngFor="let key of keys(rawAttendance)">
-        <td>{{rawAttendance[key][0].studentName}}</td>
+      <tr *ngFor="let att of prevAttendance">
+        <td>{{att.firstName + ' ' + att.lastName}}</td>
         <td *ngFor="let d of dateHeader" class="date-h text-center">
-          <div class="chip-att" *ngIf="findAttForDate(d, key)">{{findAttForDate(d, key)}}</div>
+          <div class="chip-att" [ngClass]="findAttForDate(d, att.id) == 'P' ? 'present' : 'absent'" *ngIf="findAttForDate(d, att.id)">{{findAttForDate(d, att.id)}}</div>
         </td>
       </tr>
       </tbody>

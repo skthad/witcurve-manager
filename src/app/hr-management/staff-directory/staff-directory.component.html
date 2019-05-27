@@ -37,12 +37,12 @@
 
           <!-- Name Column -->
           <ng-container matColumnDef="name">
-            <th mat-header-cell *matHeaderCellDef mat-sort-header="firstName"> Name </th>
-            <td mat-cell *matCellDef="let row"> {{row.firstName + ' ' + row.lastName}} </td>
+            <th mat-header-cell *matHeaderCellDef mat-sort-header="name"> Name </th>
+            <td mat-cell *matCellDef="let row"> {{row.name}} </td>
           </ng-container>
 
           <!-- Staff Id Column -->
-          <ng-container matColumnDef="staffId">
+          <ng-container matColumnDef="employeeId">
             <th mat-header-cell *matHeaderCellDef mat-sort-header="employeeId"> Employee Id </th>
             <td class="link" mat-cell *matCellDef="let row" (click)="redirectToProfile(row)"> {{row.employeeId}} </td>
           </ng-container>
