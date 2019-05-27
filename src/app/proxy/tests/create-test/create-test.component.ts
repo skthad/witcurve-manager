@@ -46,6 +46,8 @@ export class CreateTestComponent implements OnInit, OnDestroy {
   schoolInfoId;
   courseContentLabelsForEditTest = [];
   subscriptionList: Subscription[] = [];
+  standardName = '';
+  course = null;
 
   constructor(private authenticationService: AuthenticationService,
               private router: Router,
@@ -67,6 +69,12 @@ export class CreateTestComponent implements OnInit, OnDestroy {
       this.standardId = this.route.snapshot.queryParamMap.get('standardId');
       this.courseId = this.route.snapshot.queryParamMap.get('courseId');
       this.eventId = this.route.snapshot.queryParamMap.get('id');
+      this.globalService.getStandardListForSchoolInfo().subscribe((data) => {
+        this.standardName = this.globalService.getStandardNameFromStandardId(parseInt(this.standardId));
+      })
+      this.syllabusService.getCourse(this.courseId).subscribe((data) => {
+        this.course = data;
+      })
       if (this.eventId) {
        this.isEdit = true;
        this.settingsService.getEvent(this.eventId).subscribe((data) => {
@@ -157,7 +165,7 @@ export class CreateTestComponent implements OnInit, OnDestroy {
         this.selectableScds.push(scd);
       }
     }
-    if (this.selectableScds.length > 0 && !isFirstTime) {
+    if (this.selectableScds.length > 0 && (!isFirstTime || !this.isEdit)) {
       this.test.scd = {
         id: this.selectableScds[0].id
       }
@@ -172,22 +180,52 @@ export class CreateTestComponent implements OnInit, OnDestroy {
   saveTest(test) {
     let finalTestObj = null;
     if (test) {
-      finalTestObj = {...this.test};
-    } else {
       finalTestObj = {...test}
+    } else {
+      finalTestObj = {...this.test};
     }
-    finalTestObj['type'] = 'TEST';
-    finalTestObj['standardId'] = this.standardId;
-    finalTestObj['schoolInfoId'] = this.schoolInfoId;
-    finalTestObj['scd'] = {
-      id: test.slot
-    };
     if (!finalTestObj.name) {
       this.toastr.error('Please enter test name', 'Error', { closeButton: true });
       return;
     }
+    if (!finalTestObj.scd || !finalTestObj.scd.id) {
+      this.toastr.error('Please select a slot', 'Error', { closeButton: true });
+      return;
+    }
+    if (!this.isEdit && (!finalTestObj.topics || finalTestObj.topics.length === 0)) {
+      this.toastr.error('Please select a topic', 'Error', { closeButton: true });
+      return;
+    }
+    finalTestObj.date = moment(this.test.date).format('YYYY-MM-DD');
+    finalTestObj.scd = this.test.scd;
+    finalTestObj['type'] = 'TEST';
+    finalTestObj['standardId'] = this.standardId;
+    finalTestObj['schoolInfoId'] = this.schoolInfoId;
+
+    console.log(finalTestObj);
     this.settingsService.createEvent([finalTestObj]).subscribe((data) => {
-      console.log(data);
+      if (!this.isEdit) {
+        const courseContents = [];
+        for (const courseContent of finalTestObj.topics) {
+          courseContents.push({
+            eventId: data[0].id,
+            courseContent: {
+              id: courseContent
+            }
+          })
+        }
+        this.settingsService.linkCourseContent(courseContents).subscribe((d) => {
+          this.toastr.success('Successfully created test', 'Error', { closeButton: true });
+          this.cancelCreateorEdit();
+        }, (err) => {
+          this.toastr.error(err, 'Error', { closeButton: true });
+        })
+      } else {
+        this.toastr.success('Successfully updated test', 'Error', { closeButton: true });
+        this.cancelCreateorEdit();
+      }
+    }, err => {
+      this.toastr.error(err, 'Error', { closeButton: true });
     })
   }
 

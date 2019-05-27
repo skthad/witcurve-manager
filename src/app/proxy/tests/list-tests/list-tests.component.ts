@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { AuthenticationService } from '../../../_service/auth.service';
 import { Router } from '@angular/router';
 import { StudentService } from '../../../_service/student.service';
@@ -10,6 +10,7 @@ import { GlobalService } from '../../../_service/global.service';
 import { ToastrService } from 'ngx-toastr';
 import { ConfirmPopupService } from '../../../shared/confirm-popup/confirm-popup.service';
 import { SettingsService } from '../../../_service/settings.service';
+import { MatPaginator, MatSort, MatTableDataSource } from '@angular/material';
 
 @Component({
   selector: 'app-list-tests',
@@ -47,6 +48,12 @@ export class ListTestsComponent  implements OnInit, OnDestroy {
   hasCourseTeacher = false;
   testCourseContents: any[];
   subscriptionList: Subscription[] = [];
+  totalElements = 0;
+  page = 1;
+  size = 5;
+  dataSource: MatTableDataSource<any>;
+  @ViewChild(MatPaginator) paginator: MatPaginator;
+  @ViewChild(MatSort) sort: MatSort;
 
   constructor(private authenticationService: AuthenticationService,
               private router: Router,
@@ -113,11 +120,14 @@ export class ListTestsComponent  implements OnInit, OnDestroy {
   }
 
   courseChanged() {
-    this.staffService.getTestsForStandardAndCourseInDateRange(this.standardId, this.selectedCourse.id, this.startDate, this.endDate).subscribe((data) => {
-      this.testsData = data;
+    this.staffService.getTestsForStandardAndCourseInDateRangeAndPage(this.standardId, this.selectedCourse.id, this.startDate, this.endDate, this.page - 1, this.size).subscribe((data) => {
+      this.testsData = data.content;
       this.hasCourseTeacher = true;
-    },
-      error => {
+      this.totalElements = data.totalElements;
+      this.dataSource = new MatTableDataSource(data.content);
+      this.dataSource.paginator = this.paginator;
+      this.dataSource.sort = this.sort;
+    }, error => {
         this.testsData = [];
         this.hasCourseTeacher = false;
       })
@@ -160,6 +170,10 @@ export class ListTestsComponent  implements OnInit, OnDestroy {
       // @ts-ignore
       this.testCourseContents = data;
     })
+  }
+
+  pageChanged() {
+    this.courseChanged();
   }
 
   cancelSaveMarks() {

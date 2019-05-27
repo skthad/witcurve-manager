@@ -43,6 +43,11 @@ $test-done: #1cbf03 !default;
   }
 }
 
+.pagination-div-2 {
+  max-width: 800px;
+  margin: auto;
+}
+
 .test-card {
   max-width: 800px;
   margin: auto;
@@ -167,6 +172,9 @@ $test-done: #1cbf03 !default;
     border: 1px solid black;
     border-radius: 20px;
     padding: 5px 7px;
+  }
+  .edit-test-topics-div {
+    margin-top: 10px;
   }
   .edit-save-test-div {
     display: flex;
