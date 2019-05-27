@@ -42,6 +42,7 @@ export class ListTestsComponent  implements OnInit {
     }]
   }
   hasCourseTeacher = false;
+  testCourseContents: any[];
 
   constructor(private authenticationService: AuthenticationService,
               private router: Router,
@@ -111,9 +112,20 @@ export class ListTestsComponent  implements OnInit {
   }
 
   showSelectedTest(test) {
+    console.log(test);
+    const dt = test.scd.gsd;
+    const stTime = this.globalService.convertTimeValuetoTime(dt.start);
+    const stTimeMediraian = this.globalService.addAMorPMtoTime(dt.start);
+    const endTime = this.globalService.addDurationToTime(stTime, dt.duration);
+    const endTimeMedirian = this.globalService.addAMorPMtoTime(endTime);
+    test.timeLabel = `${stTimeMediraian} - ${endTimeMedirian}`;
+    this.testCourseContents = [];
+    this.selectedTest = test;
     this.staffService.getCourseContentsByEvent(test.id).subscribe((data) => {
       this.showMarks = false;
       this.showAddEditTest = true;
+      // @ts-ignore
+      this.testCourseContents = data;
     })
   }
 

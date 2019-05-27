@@ -79,8 +79,8 @@
     "You will be able to input marks after the test date"
   </div>
   <div class="status-test-div">
-    <b>Status:</b>&nbsp; <span class="dot {{selectedTest.status}}-test-background"></span>
-    <span>{{selectedTest.statusLabel}}</span>
+    <b>{{selectedTest.name}}</b>
+    <span class="standard-name">{{selectedTest.standardName}}&nbsp;({{selectedTest.timeLabel}})</span>
     <span class="float-right input-marks-btn witcurve-blue" *ngIf="selectedTest.status === 'input-marks' || selectedTest.status === 'input-draft'"
           (click)="showStudents()">Enter Marks</span>
   </div>
@@ -99,7 +99,7 @@
   <div class="topics-test-div">
     <b>Topics:</b>
     <p>
-      <span *ngFor="let syllabus of selectedTest.syllabus">{{syllabus.heading}} {{syllabus.desc}}, </span>
+      <span *ngFor="let course of testCourseContents" class="content-name">{{course.index}}) {{course.contentName}}</span>
     </p>
   </div>
   <div class="delete-test-div">

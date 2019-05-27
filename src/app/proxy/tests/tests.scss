@@ -94,6 +94,13 @@ $test-done: #1cbf03 !default;
   .dot {
     margin-right: 5px;
   }
+  .standard-name {
+    float: right;
+  }
+  .content-name {
+    border: 1px solid black;
+    border-radius: 20px;
+  }
 }
 
 .students-marks-div {
