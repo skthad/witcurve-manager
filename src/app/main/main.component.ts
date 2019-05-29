@@ -30,6 +30,8 @@ export class MainComponent implements OnInit {
     schoolInfoId;
     requestPasswordSubmitted = false;
     resetPasswordSubmitted = false;
+    passwordResetToken;
+    passwordResetEmail;
     institutes;
     selectedInstitute;
     selectedBranch;
@@ -160,6 +162,10 @@ export class MainComponent implements OnInit {
         const contextIndex = routeUrl.indexOf('context=');
         if (contextIndex !== -1) {
           this.context = routeUrl.substr(contextIndex + 8);
+          if (this.context.indexOf('reset-password') > -1) {
+            this.context = this.context.substring(0, this.context.indexOf('&'));
+            this.passwordResetToken = routeUrl.substring(routeUrl.indexOf('token=') + 6);
+          }
         } else {
           this.context = '';
         }
@@ -216,18 +222,39 @@ export class MainComponent implements OnInit {
       return;
     }
 
-    this.navigateToResetPasswordSent();
+    this.authenticationService.requestPasswordMail(this.requestPasswordForm.value.username).subscribe(
+      (data) => {
+        this.passwordResetEmail = data.email;
+        this.navigateToResetPasswordSent();
+      }, (error) => {
+        this.toastr.error(error, 'Error', { closeButton: true });
+      }
+    );
+
   }
 
   onResetPasswordSubmit() {
     this.resetPasswordSubmitted = true;
+    // const username = this.activatedRoute.snapshot.paramMap.get('username');
+    const decodedToken = atob(decodeURIComponent(this.passwordResetToken));
+    const username = decodedToken.substring(0, decodedToken.lastIndexOf('|')) ;
+    const tokenDateTime = decodedToken.substring(decodedToken.lastIndexOf('|') + 1) ;
 
     // stop here if form is invalid
-    if (this.resetPasswordForm.invalid) {
+    if (this.resetPasswordForm.invalid
+      || (this.resetPasswordForm.value.password !== this.resetPasswordForm.value.confirmPassword)) {
       return;
     }
 
-    // this.navigateToResetPasswordSent();
+    this.authenticationService.resetPassword(username, this.resetPasswordForm.value.password, tokenDateTime).subscribe(
+      (data) => {
+        this.toastr.success(`Password updated`, 'Success', { closeButton: true });
+        this.navigateToLogin();
+      }, (error) => {
+        this.toastr.error(error, 'Error', { closeButton: true });
+      }
+    );
+
   }
 
   logout() {

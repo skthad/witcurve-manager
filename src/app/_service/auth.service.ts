@@ -65,4 +65,15 @@ export class AuthenticationService {
         this.logout();
     }
   }
+
+  requestPasswordMail(username) {
+    return this.http.post<any>(`${environment.apiUrl}/api/account/request-reset-password`, { username: username });
+  }
+
+  resetPassword(username, newPassword, tokenDateTime) {
+    const body = { username: username, newPassword: newPassword };
+    tokenDateTime = encodeURIComponent(tokenDateTime);
+    return this.http.post<any>(`${environment.apiUrl}/api/account/reset-password?tokenDateTime=${tokenDateTime}`, body);
+  }
+
 }

@@ -63,7 +63,7 @@
           </form>
         </div>
         <div *ngIf="context === 'request-password-sent'">
-          <span>We have sent a password reset link to <span style="text-decoration: underline">[email-placeholder]</span>,
+          <span>We have sent a password reset link to <span style="text-decoration: underline">{{ this.passwordResetEmail }}</span>,
             please check your inbox.</span>
         </div>
         <div *ngIf="context === 'request-password' || context === 'request-password-sent'"
@@ -90,6 +90,9 @@
               </mat-form-field>
               <div *ngIf="resetPasswordSubmitted && resetPasswordF.confirmPassword.errors" class="invalid-feedback">
                 <div *ngIf="resetPasswordF.confirmPassword.errors.required">Confirm Password is required</div>
+              </div>
+              <div *ngIf="resetPasswordSubmitted && !resetPasswordF.confirmPassword.errors" class="invalid-feedback">
+                <div *ngIf="resetPasswordForm.value.password !== resetPasswordForm.value.confirmPassword">Confirm Password does not match the password!</div>
               </div>
             </div>
             <div class="form-group text-center">

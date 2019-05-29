@@ -247,7 +247,9 @@ export class StaffService {
   }
 
   getDailyUpdatesForStandardAndCourse(standardId, courseId) {
-    return this.http.get<any>(`${environment.apiUrl}/api/events/standards/${standardId}/courses/${courseId}?type=DAILY_UPDATE`)
+    return this.http
+      .get<any>(`${environment.apiUrl}/api/events/standards/${standardId}/courses/${courseId}?` +
+      `eventStart=${this.uc.currentSessionStartDate}&eventEnd=${this.uc.currentSessionEndDate}&type=DAILY_UPDATE&page=0&size=2147483647`)
       .pipe(map((res) => res), catchError(e => of('error')));
   }
 
