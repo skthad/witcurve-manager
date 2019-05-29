@@ -1,19 +1,23 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { AuthenticationService } from '../../../_service/auth.service';
 import { Router } from '@angular/router';
 import { StudentService } from '../../../_service/student.service';
 import { StaffService } from '../../../_service/staff.service';
 import { SyllabusService } from '../../../_service/syllabus.service';
-import { forkJoin, Observable } from 'rxjs';
+import { forkJoin, Observable, Subscription } from 'rxjs';
 import * as moment from 'moment';
 import { GlobalService } from '../../../_service/global.service';
+import { ToastrService } from 'ngx-toastr';
+import { ConfirmPopupService } from '../../../shared/confirm-popup/confirm-popup.service';
+import { SettingsService } from '../../../_service/settings.service';
+import { MatPaginator, MatSort, MatTableDataSource } from '@angular/material';
 
 @Component({
   selector: 'app-list-tests',
   templateUrl: './list-tests.component.html',
   styleUrls: ['../tests.scss'],
 })
-export class ListTestsComponent  implements OnInit {
+export class ListTestsComponent  implements OnInit, OnDestroy {
   userContext;
   schoolInfoId;
   grade;
@@ -42,13 +46,24 @@ export class ListTestsComponent  implements OnInit {
     }]
   }
   hasCourseTeacher = false;
+  testCourseContents: any[];
+  subscriptionList: Subscription[] = [];
+  totalElements = 0;
+  page = 1;
+  size = 5;
+  dataSource: MatTableDataSource<any>;
+  @ViewChild(MatPaginator) paginator: MatPaginator;
+  @ViewChild(MatSort) sort: MatSort;
 
   constructor(private authenticationService: AuthenticationService,
               private router: Router,
               private studentService: StudentService,
               private staffService: StaffService,
               private syllabusService: SyllabusService,
-              private globalService: GlobalService) {
+              private globalService: GlobalService,
+              private confirmPopupService: ConfirmPopupService,
+              private settingsService: SettingsService,
+              private toastr: ToastrService) {
   }
 
   ngOnInit(): void {
@@ -60,7 +75,29 @@ export class ListTestsComponent  implements OnInit {
       this.staffId = this.userContext.currentUser.id;
       this.startDate = moment(new Date(this.userContext.currentSessionStartDate)).format('YYYY-MM-DD');
       this.endDate = moment(this.userContext.currentSessionEndDate).format('YYYY-MM-DD');
+
+      this.subscriptionList.push(this.confirmPopupService.confirmDelete.subscribe((test) => {
+        this.removeTest(test);
+      }));
     }
+  }
+
+  removeTest(test) {
+    this.settingsService.deleteEvent(test.id).subscribe((data) => {
+      if (this.showAddEditTest) {
+        this.showAddEditTest = false;
+      }
+    }, error => {
+      console.log(error);
+      this.toastr.error(error, 'Error', { closeButton: true });
+    })
+  }
+
+  deleteTest(test) {
+    /*** send the object that you want to get in return after confirming delete in confirmPopupService here as data***/
+    this.confirmPopupService.showPopup.emit({data: test,
+      popUpHeader: 'Delete',
+      completeMessage: `Are you Sure? Do you want to delete test: ${test.name}`});
   }
 
   changeClass($event) {
@@ -83,11 +120,14 @@ export class ListTestsComponent  implements OnInit {
   }
 
   courseChanged() {
-    this.staffService.getTestsForStandardAndCourseInDateRange(this.standardId, this.selectedCourse.id, this.startDate, this.endDate).subscribe((data) => {
-      this.testsData = data;
+    this.staffService.getTestsForStandardAndCourseInDateRangeAndPage(this.standardId, this.selectedCourse.id, this.startDate, this.endDate, this.page - 1, this.size).subscribe((data) => {
+      this.testsData = data.content;
       this.hasCourseTeacher = true;
-    },
-      error => {
+      this.totalElements = data.totalElements;
+      this.dataSource = new MatTableDataSource(data.content);
+      this.dataSource.paginator = this.paginator;
+      this.dataSource.sort = this.sort;
+    }, error => {
         this.testsData = [];
         this.hasCourseTeacher = false;
       })
@@ -110,11 +150,30 @@ export class ListTestsComponent  implements OnInit {
 
   }
 
+  editTest(test) {
+    this.router.navigate(['/proxy/tests/create'],
+      {queryParams : {standardId: this.standardId, courseId: this.selectedCourse.id, id: test.id}});
+  }
+
   showSelectedTest(test) {
+    const dt = test.scd.gsd;
+    const stTime = this.globalService.convertTimeValuetoTime(dt.start);
+    const stTimeMediraian = this.globalService.addAMorPMtoTime(dt.start);
+    const endTime = this.globalService.addDurationToTime(stTime, dt.duration);
+    const endTimeMedirian = this.globalService.addAMorPMtoTime(endTime);
+    test.timeLabel = `${stTimeMediraian} - ${endTimeMedirian}`;
+    this.testCourseContents = [];
+    this.selectedTest = test;
     this.staffService.getCourseContentsByEvent(test.id).subscribe((data) => {
       this.showMarks = false;
       this.showAddEditTest = true;
+      // @ts-ignore
+      this.testCourseContents = data;
     })
+  }
+
+  pageChanged() {
+    this.courseChanged();
   }
 
   cancelSaveMarks() {
@@ -138,5 +197,10 @@ export class ListTestsComponent  implements OnInit {
 
   navigateToCreateTest() {
     this.router.navigate(['/proxy/tests/create'], {queryParams: {standardId: this.standardId, courseId: this.selectedCourse.id}});
+  }
+
+  ngOnDestroy() {
+    this.subscriptionList.forEach((s) => s.unsubscribe());
+    this.subscriptionList = [];
   }
 }

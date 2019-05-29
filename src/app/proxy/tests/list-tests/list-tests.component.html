@@ -33,7 +33,7 @@
   </div>
   <ng-container *ngIf="grade && standardId && selectedCourse">
     <div class="all-tests-header margin-top-20">
-      <mat-form-field *ngIf="testsData && testsData.length > 0" style="visibility: hidden;">
+      <mat-form-field *ngIf="testsData && testsData.length > 0" style="display: none;">
         <mat-select placeholder="Select Test Type"
                     [(ngModel)]="testsType"
                     (selectionChange)="testsTypeChanged()">
@@ -43,44 +43,57 @@
           <mat-option [value]="'DONE'">Done</mat-option>
         </mat-select>
       </mat-form-field>
+
+      <div class="pagination-div inline-block" *ngIf="totalElements && totalElements > 0">
+        <ngb-pagination [collectionSize]="totalElements" [(page)]="page" [(pageSize)]="size" [maxSize]="5" [boundaryLinks]="true" (pageChange)="pageChanged()"></ngb-pagination>
+      </div>
       <div class="float-right" *ngIf="hasCourseTeacher">
         <button mat-raised-button class="add-test-btn witcurve-black-background" (click)="navigateToCreateTest()">Add Test</button>
       </div>
     </div>
     <ng-container *ngIf="testsData && testsData.length > 0">
-      <mat-card class="test-card" *ngFor="let test of testsData">
+      <mat-card class="test-card" *ngFor="let test of testsData;let $i = index">
         <mat-card-content>
           <div class="test-time-details">
             {{test.name}}
-            <div class="float-right">
+            <div class="float-right test-options-btn">
               <span style="padding-right: 15px;">
                 {{getDatesLabel(test)}}
               </span>
-              <i class="fa fa-ellipsis-v pointer" aria-hidden="true"></i>
             </div>
           </div>
           <div class="test-description">
             {{test.description}}
           </div>
           <div class="test-open-btn-div margin-top-25">
-            <button mat-stroked-button (click)="showSelectedTest(test)">Open</button>
+            <button mat-raised-button color="primary" (click)="editTest(test)">Edit</button>
+            <button mat-stroked-button (click)="showSelectedTest(test)" class="open-btn">Open</button>
+            <button mat-raised-button color="warn" (click)="deleteTest(test)">Delete</button>
           </div>
           <div class="clearfix"></div>
         </mat-card-content>
       </mat-card>
     </ng-container>
+    <div class="pagination-div pagination-div-2" *ngIf="totalElements && totalElements > 0">
+      <ngb-pagination [collectionSize]="totalElements" [(page)]="page" [(pageSize)]="size" [maxSize]="5" [boundaryLinks]="true" (pageChange)="pageChanged()"></ngb-pagination>
+    </div>
     <ng-container *ngIf="!testsData || testsData.length === 0">
       No Tests Available for these standard/course
     </ng-container>
   </ng-container>
 </div>
 <div class="add-edit-test-div" *ngIf="showAddEditTest">
+  <div>
+    <span (click)="showAddEditTest = false" class="link witcurve-blue">
+      <i class="fa fa-backward" aria-hidden="true"></i>&nbsp;&nbsp;All Tests
+    </span>
+  </div>
   <div class="input-marks-test-div text-center" *ngIf="selectedTest.status === 'upcoming'">
     "You will be able to input marks after the test date"
   </div>
   <div class="status-test-div">
-    <b>Status:</b>&nbsp; <span class="dot {{selectedTest.status}}-test-background"></span>
-    <span>{{selectedTest.statusLabel}}</span>
+    <b>{{selectedTest.name}}</b>
+    <span class="standard-name">{{selectedTest.standardName}}&nbsp;({{selectedTest.timeLabel}})</span>
     <span class="float-right input-marks-btn witcurve-blue" *ngIf="selectedTest.status === 'input-marks' || selectedTest.status === 'input-draft'"
           (click)="showStudents()">Enter Marks</span>
   </div>
@@ -97,13 +110,13 @@
     </p>
   </div>
   <div class="topics-test-div">
-    <b>Topics:</b>
+    <b style="margin-bottom: 5px;">Topics:</b>
     <p>
-      <span *ngFor="let syllabus of selectedTest.syllabus">{{syllabus.heading}} {{syllabus.desc}}, </span>
+      <span *ngFor="let course of testCourseContents" class="content-name">{{course.index}}) {{course.contentName}}</span>
     </p>
   </div>
   <div class="delete-test-div">
-    <button mat-raised-button [ngClass]="selectedTest.status === 'upcoming' ? 'witcurve-black-background' : 'delete-btn-background'">Delete Test</button>
+    <button mat-raised-button class="delete-btn-background" (click)="deleteTest(selectedTest)">Delete Test</button>
   </div>
 </div>
 <div *ngIf="showMarks && studentsData && studentsData.length > 0">
@@ -138,4 +151,4 @@
     </div>
   </div>
 </div>
-
+<app-confirm-popup></app-confirm-popup>

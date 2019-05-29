@@ -1,4 +1,17 @@
 <div class="create-test-div">
+  <div class="test-name" *ngIf="!isLoading">
+    <b>{{standardName}}</b>
+    <b *ngIf="course" class="float-right">{{course.masterSubject + '(' + course.courseCode + ')'}}</b>
+  </div>
+  <div class="test-name" *ngIf="!isLoading">
+    <b>Name:</b>
+    <mat-form-field *ngIf="!isEdit">
+      <input matInput type="text" [(ngModel)]="test.name" placeholder="" />
+    </mat-form-field>
+    <span class="padding-left-10" *ngIf="isEdit">
+      {{test.name}}
+    </span>
+  </div>
   <div class="row" *ngIf="!isLoading">
     <div class="col-md-6">
       <div class="date-test-div">
@@ -15,7 +28,7 @@
       <div class="slot-test-div" *ngIf="selectableScds.length > 0">
         <b>Slot:</b>
         <mat-form-field>
-          <mat-select placeholder="" [(value)]="test.slot">
+          <mat-select placeholder="" [(ngModel)]="test.scd.id">
             <mat-option *ngFor="let scd of selectableScds" [value]="scd.id">
               {{scd.label}}
             </mat-option>
@@ -24,7 +37,7 @@
       </div>
     </div>
   </div>
-  <div *ngIf="selectableScds.length > 0 && !isLoading">
+  <div *ngIf="selectableScds.length > 0 && !isLoading && !isEdit">
     <div class="row">
       <div class="col-md-6">
         <div class="topics-test-div">
@@ -58,15 +71,44 @@
       </mat-form-field>
     </div>
     <div class="save-test-div">
-      <button mat-raised-button color="primary">Save</button>
+      <button mat-raised-button color="primary" (click)="saveTest()">Save</button>
+      <button mat-raised-button class="float-right" (click)="cancelCreateorEdit()">Cancel</button>
+    </div>
+  </div>
+  <div *ngIf="selectableScds.length > 0 && !isLoading && isEdit">
+    <div class="topics-test-div">
+      <b>Topics:</b>
+      <div class="edit-test-topics-div" *ngIf="courseContentLabelsForEditTest">
+        <span *ngFor="let content of courseContentLabelsForEditTest" class="course-content-label">
+          {{content}}
+        </span>
+      </div>
+    </div>
+    <div>
+      <b>Full Marks:</b>
+      <span class="padding-left-10">
+        {{test.fullMarks}}
+      </span>
+    </div>
+    <div style="margin: 10px 0">
+      <b>Description:</b>
+      <span class="padding-left-10">
+        {{test.description}}
+      </span>
+    </div>
+
+    <div class="edit-save-test-div">
+      <button mat-raised-button color="primary" (click)="saveTest()">Save</button>
+      <button mat-raised-button color="warn" (click)="deleteTest(test)">Delete</button>
+      <button mat-raised-button (click)="cancelCreateorEdit()">Cancel</button>
     </div>
   </div>
   <div *ngIf="selectableScds.length === 0 && !isLoading">
     No Slots available for this date and course. Please change the date.
   </div>
   <div *ngIf="isLoading">
-    <img
-      src="data:image/gif;base64,R0lGODlhEAAQAPIAAP///wAAAMLCwkJCQgAAAGJiYoKCgpKSkiH/C05FVFNDQVBFMi4wAwEAAAAh/hpDcmVhdGVkIHdpdGggYWpheGxvYWQuaW5mbwAh+QQJCgAAACwAAAAAEAAQAAADMwi63P4wyklrE2MIOggZnAdOmGYJRbExwroUmcG2LmDEwnHQLVsYOd2mBzkYDAdKa+dIAAAh+QQJCgAAACwAAAAAEAAQAAADNAi63P5OjCEgG4QMu7DmikRxQlFUYDEZIGBMRVsaqHwctXXf7WEYB4Ag1xjihkMZsiUkKhIAIfkECQoAAAAsAAAAABAAEAAAAzYIujIjK8pByJDMlFYvBoVjHA70GU7xSUJhmKtwHPAKzLO9HMaoKwJZ7Rf8AYPDDzKpZBqfvwQAIfkECQoAAAAsAAAAABAAEAAAAzMIumIlK8oyhpHsnFZfhYumCYUhDAQxRIdhHBGqRoKw0R8DYlJd8z0fMDgsGo/IpHI5TAAAIfkECQoAAAAsAAAAABAAEAAAAzIIunInK0rnZBTwGPNMgQwmdsNgXGJUlIWEuR5oWUIpz8pAEAMe6TwfwyYsGo/IpFKSAAAh+QQJCgAAACwAAAAAEAAQAAADMwi6IMKQORfjdOe82p4wGccc4CEuQradylesojEMBgsUc2G7sDX3lQGBMLAJibufbSlKAAAh+QQJCgAAACwAAAAAEAAQAAADMgi63P7wCRHZnFVdmgHu2nFwlWCI3WGc3TSWhUFGxTAUkGCbtgENBMJAEJsxgMLWzpEAACH5BAkKAAAALAAAAAAQABAAAAMyCLrc/jDKSatlQtScKdceCAjDII7HcQ4EMTCpyrCuUBjCYRgHVtqlAiB1YhiCnlsRkAAAOwAAAAAAAAAAAA=="/>
-
+    <img class="ui-loader"
+      src="../../../../assets/images/witcurve-loader-1.gif"/>
   </div>
 </div>
+<app-confirm-popup></app-confirm-popup>

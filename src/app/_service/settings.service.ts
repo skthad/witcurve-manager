@@ -17,12 +17,20 @@ export class SettingsService {
     return this.http.post<any>(`${environment.apiUrl}/api/events`, evObj);
   }
 
+  linkCourseContent(courseContents) {
+    return this.http.post<any>(`${environment.apiUrl}/api/event-content/events`, courseContents);
+  }
+
   getConfigSettingsForSchoolByTypes(schoolId, types) {
     return this.http.get<any>(`${environment.apiUrl}/api/config-settings/schools/${schoolId}?configTypes=${types}`);
   }
 
   getSchoolInfoById(id) {
     return this.http.get<any>(`${environment.apiUrl}/api/school-info/${id}`);
+  }
+
+  getEvent(id) {
+    return this.http.get<any>(`${environment.apiUrl}/api/events/${id}`);
   }
 
   deleteEvent(id) {

@@ -246,6 +246,10 @@ export class StaffService {
     return this.http.get<any>(`${environment.apiUrl}/api/events/standards/${standardId}/courses/${courseId}?eventStart=${startDate}&eventEnd=${endDate}&type=TEST`);
   }
 
+  getTestsForStandardAndCourseInDateRangeAndPage(standardId, courseId, startDate, endDate, page = null, size = null) {
+    return this.http.get<any>(`${environment.apiUrl}/api/events/standards/${standardId}/courses/${courseId}?eventStart=${startDate}&eventEnd=${endDate}&type=TEST&page=${page}&size=${size}`);
+  }
+
   getDailyUpdatesForStandardAndCourse(standardId, courseId) {
     return this.http
       .get<any>(`${environment.apiUrl}/api/events/standards/${standardId}/courses/${courseId}?` +
