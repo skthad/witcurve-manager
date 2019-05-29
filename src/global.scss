@@ -72,7 +72,7 @@
 }
 
 .margin-left-10 {
-  margin-left: 10px;
+  margin-left: 10px !important;
 }
 
 .margin-left-15 {
@@ -220,6 +220,19 @@
 
 .link.linker {
   color: #1e67ff;
+}
+
+a.nav-link {
+  color: #60C0FE !important;
+}
+
+a.nav-link:hover {
+  color: #1e67ff !important;
+}
+
+.nav-pills .nav-link.active, .nav-pills .show>.nav-link {
+  background: #60C0FE !important;
+  color: #ffffff !important;
 }
 
 .cursor-pointer {

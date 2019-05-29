@@ -70,6 +70,14 @@ export class StaffService {
     }
   }
 
+  deleteMessage(id) {
+    return this.http.delete(`${environment.apiUrl}/api/message-thread/message/${id}`);
+  }
+
+  deleteMessageThread(id) {
+    return this.http.delete(`${environment.apiUrl}/api/message-thread/${id}`);
+  }
+
   getResponsibilitiesByStaffId(id) {
     return this.http.get<any>(`${environment.apiUrl}/api/course-teacher/teachers/${id}`);
   }

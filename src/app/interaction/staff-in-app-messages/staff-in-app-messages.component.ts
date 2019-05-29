@@ -7,6 +7,7 @@ import {MatDialog} from '@angular/material';
 import {forkJoin} from 'rxjs';
 import {StaffService} from '../../_service/staff.service';
 import * as moment from 'moment';
+import {GlobalService} from '../../_service/global.service';
 
 @Component({
   selector: 'app-staff-in-app-messages',
@@ -16,24 +17,31 @@ import * as moment from 'moment';
 export class StaffInAppMessagesComponent implements OnInit {
   inbox = {
     MEETING_REQUEST: {},
-    PERSONAL: {}
+    PERSONAL: {},
+    ADMIN: {}
   };
   outbox = {
     MEETING_REQUEST: {},
     PERSONAL: {},
     SUBJECT_NOTE: {},
+    ADMIN: {}
   };
+  box = 'inbox';
   inboxType = 'MEETING_REQUEST';
   outboxType = 'MEETING_REQUEST';
   moment = moment;
   @Input() staffId;
   @Input() userId;
   uc;
+  isAdmin = true;
   schoolInfoId;
+  gs;
 
   constructor(private authService: AuthenticationService, private router: Router, private toastr: ToastrService,
-              private settingsService: SettingsService, public dialog: MatDialog,
-              private staffService: StaffService, ) { }
+              private settingsService: SettingsService, public dialog: MatDialog, private globalService: GlobalService,
+              private staffService: StaffService, ) {
+    this.gs = globalService;
+  }
 
   ngOnInit() {
     this.uc = this.authService.getUserContext();
@@ -43,6 +51,7 @@ export class StaffInAppMessagesComponent implements OnInit {
     } else {
       if (!this.userId) {
         this.userId = this.uc.currentUser.id;
+        this.isAdmin = false;
       }
     }
     this.setUpActivityLogs();
@@ -55,16 +64,44 @@ export class StaffInAppMessagesComponent implements OnInit {
       this.staffService.getActivityLogUserId(this.userId, 'out', 'MEETING_REQUEST'),
       this.staffService.getActivityLogUserId(this.userId, 'out', 'PERSONAL'),
       this.staffService.getActivityLogUserId(this.userId, 'out', 'SUBJECT_NOTE'),
-    ).subscribe(([r1, r2, r3, r4, r5]) => {
+      this.staffService.getActivityLogUserId(this.userId, 'inbox', 'PERSONAL&boardAdminMessage=true'),
+      this.staffService.getActivityLogUserId(this.userId, 'out', 'PERSONAL&boardAdminMessage=true'),
+    ).subscribe(([r1, r2, r3, r4, r5, r6, r7]) => {
       this.inbox.MEETING_REQUEST = r1;
       this.inbox.PERSONAL = r2;
+      this.inbox.ADMIN = r6;
       this.outbox.MEETING_REQUEST = r3;
       this.outbox.PERSONAL = r4;
       this.outbox.SUBJECT_NOTE = r5;
+      this.outbox.ADMIN = r7;
     });
   }
 
-  tabChanged(ev) {
+  approveRequest(m) {
 
+  }
+
+  declineRequest(m) {
+
+  }
+
+  deleteThread(m) {
+
+  }
+
+  showDetail(m) {
+    if (!m.isExpanded) {
+      m.isExpanded = true;
+    } else {
+      m.isExpanded = false;
+    }
+  }
+
+  tabChanged(ev) {
+    if (ev.index > 0) {
+      this.box = 'outbox';
+    } else {
+      this.box = 'inbox';
+    }
   }
 }
