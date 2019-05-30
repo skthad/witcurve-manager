@@ -277,39 +277,13 @@
                   </div>
                 </div>
               </div>
-              <!--<mat-accordion>
-                <mat-expansion-panel *ngFor="let m of outbox['SUBJECT_NOTE']['content']; let index;">
-                  <mat-expansion-panel-header>
-                    <mat-panel-title>
-
-                    </mat-panel-title>
-                    <mat-panel-description>
-                      <div class="inline-block"> {{m.messageDTOs[0].subject}}</div>
-                      <div class="inline-block font-12 margin-left-10 mato-4">({{ moment(m.createdDate).format('DD/MM/YYYY hh:mmA')}})</div>
-                    </mat-panel-description>
-                  </mat-expansion-panel-header>
-                  <div class="padding-15">
-                    <div class="subject margin-bottom-20">
-                      <b>Subject: {{m.messageDTOs[0].subject}}</b>
-                    </div>
-                    <div class="thread-unit margin-bottom-20" *ngFor="let tu of m.messageDTOs">
-                      <div class="title">
-                        <i>From: {{tu.fromUserName}}</i>
-                      </div>
-                      <div class="message">
-                        {{tu.body}}
-                      </div>
-                    </div>
-                  </div>
-                </mat-expansion-panel>
-              </mat-accordion>-->
             </div>
           </div>
         </div>
       </div>
     </mat-tab>
   </mat-tab-group>
-  <a class="float" *ngIf="!isAdmin">
+  <a class="float" *ngIf="!isAdmin" (click)="showComposeModal()">
     <i class="fa fa-envelope my-float"></i>
   </a>
 </div>

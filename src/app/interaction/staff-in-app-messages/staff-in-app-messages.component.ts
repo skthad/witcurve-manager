@@ -9,6 +9,7 @@ import {StaffService} from '../../_service/staff.service';
 import * as moment from 'moment';
 import {GlobalService} from '../../_service/global.service';
 import {ConfirmationDialogComponent} from '../../shared/confirmation-dialog/confirmation-dialog.component';
+import {ComposeInAmComponent} from '../compose-in-am/compose-in-am.component';
 
 @Component({
   selector: 'app-staff-in-app-messages',
@@ -84,6 +85,13 @@ export class StaffInAppMessagesComponent implements OnInit {
 
   declineRequest(m) {
 
+  }
+
+  showComposeModal() {
+    const dialogRef = this.dialog.open(ComposeInAmComponent, {
+      width: '60vw',
+      data: 'Do you confirm deletion of this Thread',
+    });
   }
 
   deleteThread(m) {

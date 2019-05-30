@@ -206,12 +206,45 @@
   border-radius: 1rem;
 }
 
+a:hover {
+  text-decoration: none !important;
+}
+
 .link, .link-red {
   cursor: pointer;
+  position: relative;
 };
+
+.link-s::after {
+  content: "";
+  position: absolute;
+  cursor: pointer;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 1px;
+  background: #60C0FE;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 300ms ease-in-out;
+}
 
 .link:hover {
   color: #60C0FE;
+}
+
+.link-s {
+  color: #60C0FE !important;
+  cursor: pointer;
+  position: relative;
+  a {
+    color: #60C0FE !important;
+  }
+}
+
+.link-s:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
 }
 
 .link-red:hover {
