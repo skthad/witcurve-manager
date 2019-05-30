@@ -10,7 +10,8 @@ import { GlobalService } from '../../../_service/global.service';
 import { ToastrService } from 'ngx-toastr';
 import { ConfirmPopupService } from '../../../shared/confirm-popup/confirm-popup.service';
 import { SettingsService } from '../../../_service/settings.service';
-import { MatPaginator, MatSort, MatTableDataSource } from '@angular/material';
+import { MatDialog, MatPaginator, MatSort, MatTableDataSource } from '@angular/material';
+import { TestAssignmentMarksDialog } from '../../test-assignment-marks-dialog/test-assignment-marks-dialog';
 
 @Component({
   selector: 'app-list-assignments',
@@ -51,7 +52,8 @@ export class ListAssignmentsComponent  implements OnInit, OnDestroy {
               private globalService: GlobalService,
               private confirmPopupService: ConfirmPopupService,
               private settingsService: SettingsService,
-              private toastr: ToastrService) {
+              private toastr: ToastrService,
+              private dialog: MatDialog) {
   }
 
   ngOnInit(): void {
@@ -168,6 +170,27 @@ export class ListAssignmentsComponent  implements OnInit, OnDestroy {
   requestDataFromMultipleSources(): Observable<any[]> {
     const response1 = this.studentService.getStudentByStandardId(this.standardId);
     return forkJoin([response1]);
+  }
+
+  addMarks(assignment) {
+    const eventId = assignment.id;
+    const dialogRef = this.dialog.open(TestAssignmentMarksDialog, {
+      disableClose: true,
+      width: '800px',
+      data: {
+        eventId,
+        standardId: this.standardId,
+        courseLabel: this.selectedCourse.masterSubject + '(' + this.selectedCourse.courseCode + ')',
+        fullMarks: assignment.fullMarks,
+        testName: assignment.name,
+      }
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        console.log('Marks Posted');
+      }
+    });
   }
 
   navigateToCreateAssignment() {

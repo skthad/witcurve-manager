@@ -13,6 +13,7 @@ import { CreateTestComponent } from './tests/create-test/create-test.component';
 import { ListTestsComponent } from './tests/list-tests/list-tests.component';
 import { CreateAssignmentComponent } from './assignment/create-assignment/create-assignment.component';
 import { ListAssignmentsComponent } from './assignment/list-assignments/list-assignments.component';
+import { TestAssignmentMarksDialog } from './test-assignment-marks-dialog/test-assignment-marks-dialog';
 
 @NgModule({
   imports: [
@@ -31,7 +32,9 @@ import { ListAssignmentsComponent } from './assignment/list-assignments/list-ass
     CreateTestComponent,
     ListAssignmentsComponent,
     CreateAssignmentComponent,
+    TestAssignmentMarksDialog,
   ],
+  entryComponents: [TestAssignmentMarksDialog],
   providers: [],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })

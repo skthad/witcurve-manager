@@ -49,6 +49,9 @@ export class ExamService {
     getStudentMarksByExamIdAndStandardId(examId, stdId) {
         return this.http.get<any>(`${environment.apiUrl}/api/student-marks/exams/${examId}?standardId=${stdId}`);
     }
+  getStudentMarksByEventId(eventId) {
+        return this.http.get<any>(`${environment.apiUrl}/api/student-marks/events/${eventId}`);
+    }
 
     createExamSlots(body) {
         return this.http.post<any>(`${environment.apiUrl}/api/general-slot-details?exam=true`, body);
@@ -57,6 +60,9 @@ export class ExamService {
     updateExamSlots(body) {
         return this.http.put<any>(`${environment.apiUrl}/api/general-slot-details?exam=true`, body);
 
+    }
+    createStudentMarksForTestOrAssignment(body, eventId) {
+        return this.http.post<any>(`${environment.apiUrl}/api/student-marks?eventId=${eventId}`, body);
     }
     createStudentMarksForExam(body, ecdId) {
         return this.http.post<any>(`${environment.apiUrl}/api/student-marks?ecdId=${ecdId}`, body);

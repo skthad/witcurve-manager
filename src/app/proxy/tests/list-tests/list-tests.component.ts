@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { AuthenticationService } from '../../../_service/auth.service';
 import { Router } from '@angular/router';
 import { StudentService } from '../../../_service/student.service';
@@ -10,7 +10,10 @@ import { GlobalService } from '../../../_service/global.service';
 import { ToastrService } from 'ngx-toastr';
 import { ConfirmPopupService } from '../../../shared/confirm-popup/confirm-popup.service';
 import { SettingsService } from '../../../_service/settings.service';
-import { MatPaginator, MatSort, MatTableDataSource } from '@angular/material';
+import { MAT_DIALOG_DATA, MatDialog, MatDialogRef, MatPaginator, MatSort, MatTableDataSource } from '@angular/material';
+import { CourseSlotAllocationComponent } from '../../../academics/exam/course-slot-allocation/course-slot-allocation.component';
+import { ExamService } from '../../../_service/exam.service';
+import { TestAssignmentMarksDialog } from '../../test-assignment-marks-dialog/test-assignment-marks-dialog';
 
 @Component({
   selector: 'app-list-tests',
@@ -51,7 +54,8 @@ export class ListTestsComponent  implements OnInit, OnDestroy {
               private globalService: GlobalService,
               private confirmPopupService: ConfirmPopupService,
               private settingsService: SettingsService,
-              private toastr: ToastrService) {
+              private toastr: ToastrService,
+              private dialog: MatDialog) {
   }
 
   ngOnInit(): void {
@@ -78,7 +82,7 @@ export class ListTestsComponent  implements OnInit, OnDestroy {
     }, error => {
       console.log(error);
       this.toastr.error(error, 'Error', { closeButton: true });
-    })
+    });
   }
 
   deleteTest(test) {
@@ -118,7 +122,7 @@ export class ListTestsComponent  implements OnInit, OnDestroy {
     }, error => {
         this.testsData = [];
         this.hasCourseTeacher = false;
-      })
+      });
   }
 
   getDatesLabel(test) {
@@ -157,7 +161,7 @@ export class ListTestsComponent  implements OnInit, OnDestroy {
       this.showAddEditTest = true;
       // @ts-ignore
       this.testCourseContents = data;
-    })
+    });
   }
 
   pageChanged() {
@@ -183,6 +187,27 @@ export class ListTestsComponent  implements OnInit, OnDestroy {
     return forkJoin([response1]);
   }
 
+  addMarks(test) {
+    const eventId = test.id;
+    const dialogRef = this.dialog.open(TestAssignmentMarksDialog, {
+      disableClose: true,
+      width: '800px',
+      data: {
+        eventId,
+        standardId: this.standardId,
+        courseLabel: this.selectedCourse.masterSubject + '(' + this.selectedCourse.courseCode + ')',
+        fullMarks: test.fullMarks,
+        testName: test.name,
+      }
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        console.log('Marks Posted');
+      }
+    });
+  }
+
   navigateToCreateTest() {
     this.router.navigate(['/proxy/tests/create'], {queryParams: {standardId: this.standardId, courseId: this.selectedCourse.id}});
   }
@@ -192,3 +217,4 @@ export class ListTestsComponent  implements OnInit, OnDestroy {
     this.subscriptionList = [];
   }
 }
+
