@@ -1,7 +1,56 @@
-<div mat-dialog-title="">Compose</div>
+<div mat-dialog-title=""><i class="fa fa-pencil-square-o"></i>&nbsp;Compose</div>
 <div mat-dialog-content>
-  hello
+  <mat-form-field appearance="outline" class="width-98">
+    <mat-label>Message Type</mat-label>
+    <mat-select required [(value)]="messageType" placeholder="Staff Type">
+      <mat-option value="MEETING_REQUEST">
+        Meeting Request
+      </mat-option>
+      <mat-option value="PERSONAL">
+        Personal
+      </mat-option>
+      <mat-option value="SUBJECT_NOTE">
+        Group Message
+      </mat-option>
+      <mat-option value="ADMIN">
+        Admin
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <div class="row" *ngIf="messageType == 'MEETING_REQUEST'">
+    <div class="col-md-6">
+      <mat-form-field class="width-98">
+        <input required matInput [matDatepicker]="picker1" [min]="currentDate" placeholder="Meeting Date" autocomplete="new-password">
+        <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
+        <mat-datepicker #picker1></mat-datepicker>
+      </mat-form-field>
+    </div>
+
+    <div class="col-md-6 center-all">
+      <ngb-timepicker [(ngModel)]="time" meridian="ON"></ngb-timepicker>
+    </div>
+  </div>
+
+  <mat-form-field class="width-98" *ngIf="messageType == 'SUBJECT_NOTE'">
+    <mat-label>Select Standard</mat-label>
+    <mat-select required [(value)]="selectedStandard" placeholder="Select Standard">
+      <mat-option [value]="s.id" *ngFor="let s of staffStandard">
+        {{s.grade + '-' + s.section}}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field class="width-98">
+    <input [(ngModel)]="messageSubject" required matInput placeholder="Subject" autocomplete="new-password">
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="width-98">
+    <mat-label>Message Body</mat-label>
+    <textarea [(ngModel)]="messageBody" style="height: 100px" required matInput placeholder="Body" autocomplete="new-password"></textarea>
+  </mat-form-field>
 </div>
-<div mat-dialog-actions class="margin-top-20">
-  <button class="inline-block" mat-flat-button color="primary" (click)="onNoClick()">Cancel</button>
+<div mat-dialog-actions class="margin-top-15 margin-bottom-15">
+  <button class="inline-block" mat-flat-button color="primary" (click)="onNoClick()"><i class="fa fa-close"></i>&nbsp;Cancel</button>
+  <button class="inline-block margin-left-10" mat-flat-button color="warn" (click)="sendMessage()"><i class="fa fa-send-o"></i>&nbsp;Send</button>
 </div>

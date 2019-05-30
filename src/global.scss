@@ -80,7 +80,7 @@
 }
 
 .margin-left-20 {
-  margin-left: 20px;
+  margin-left: 20px !important;
 }
 
 .margin-left-25 {
@@ -223,7 +223,7 @@ a:hover {
   bottom: -1px;
   width: 100%;
   height: 1px;
-  background: #60C0FE;
+  background: #1e67ff;
   transform: scaleX(0);
   transform-origin: right;
   transition: transform 300ms ease-in-out;
@@ -234,11 +234,11 @@ a:hover {
 }
 
 .link-s {
-  color: #60C0FE !important;
+  color: #1e67ff !important;
   cursor: pointer;
   position: relative;
   a {
-    color: #60C0FE !important;
+    color: #1e67ff !important;
   }
 }
 

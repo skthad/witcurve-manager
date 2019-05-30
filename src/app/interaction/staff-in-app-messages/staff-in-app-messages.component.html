@@ -22,11 +22,11 @@
               <div class="message-container" *ngFor="let m of inbox['MEETING_REQUEST']['content']; let index;">
                 <div class="row">
                   <div class="col-md-4">
-                    <span class="link" (click)="showDetail(m)">
+                    <span class="link-s" (click)="showDetail(m)">
                       {{'From: ' + (m.messageDTOs[0].fromUserId != userId ? m.messageDTOs[0].fromUserName : m.messageDTOs[0].toUserName)}}
                       &nbsp;
-                      <i *ngIf="!m.isExpanded" class="fa fa-angle-down link font-18" ></i>
-                      <i *ngIf="m.isExpanded" class="fa fa-angle-up link font-18"></i>
+                      <i *ngIf="!m.isExpanded" class="fa fa-angle-down font-18" ></i>
+                      <i *ngIf="m.isExpanded" class="fa fa-angle-up font-18"></i>
                     </span>
                   </div>
 
@@ -45,7 +45,7 @@
                     </div>
 
                     <div class="pull-right">
-                      <i *ngIf="isAdmin" (click)="deleteThread(m)" class="fa fa-trash link"></i>
+                      <i *ngIf="isAdmin" (click)="deleteThread(m)" class="fa fa-trash link-red"></i>
                     </div>
                   </div>
 
@@ -74,11 +74,11 @@
               <div class="message-container" *ngFor="let m of inbox['PERSONAL']['content']; let index;">
                 <div class="row">
                   <div class="col-md-4">
-                    <span class="link" (click)="showDetail(m)">
+                    <span class="link-s" (click)="showDetail(m)">
                       {{'From: ' + (m.messageDTOs[0].fromUserId != userId ? m.messageDTOs[0].fromUserName : m.messageDTOs[0].toUserName)}}
                       &nbsp;
-                      <i *ngIf="!m.isExpanded" class="fa fa-angle-down link font-18" ></i>
-                      <i *ngIf="m.isExpanded" class="fa fa-angle-up link font-18"></i>
+                      <i *ngIf="!m.isExpanded" class="fa fa-angle-down font-18" ></i>
+                      <i *ngIf="m.isExpanded" class="fa fa-angle-up font-18"></i>
                     </span>
                   </div>
 
@@ -91,7 +91,7 @@
                   <div class="col-md-4">
                     {{ moment(m.createdDate).format('DD/MM/YYYY hh:mmA')}}
                     <div class="pull-right">
-                      <i *ngIf="isAdmin" (click)="deleteThread(m)" class="fa fa-trash link"></i>
+                      <i *ngIf="isAdmin" (click)="deleteThread(m)" class="fa fa-trash link-red"></i>
                     </div>
                   </div>
                 </div>
@@ -149,11 +149,11 @@
               <div class="message-container" *ngFor="let m of outbox['MEETING_REQUEST']['content']; let index;">
                 <div class="row">
                   <div class="col-md-4">
-                    <span class="link" (click)="showDetail(m)">
+                    <span class="link-s" (click)="showDetail(m)">
                       {{'To: ' + (m.messageDTOs[0].toUserId != userId ? m.messageDTOs[0].toUserName : m.messageDTOs[0].fromUserName)}}
                       &nbsp;
-                      <i *ngIf="!m.isExpanded" class="fa fa-angle-down link font-18" ></i>
-                      <i *ngIf="m.isExpanded" class="fa fa-angle-up link font-18"></i>
+                      <i *ngIf="!m.isExpanded" class="fa fa-angle-down font-18" ></i>
+                      <i *ngIf="m.isExpanded" class="fa fa-angle-up font-18"></i>
                     </span>
                   </div>
 
@@ -166,7 +166,7 @@
                       {{m.status}}
                     </div>
                     <div class="pull-right">
-                      <i *ngIf="isAdmin" (click)="deleteThread(m)" class="fa fa-trash link"></i>
+                      <i *ngIf="isAdmin" (click)="deleteThread(m)" class="fa fa-trash link-red"></i>
                     </div>
                   </div>
 
@@ -195,11 +195,11 @@
               <div class="message-container" *ngFor="let m of outbox['PERSONAL']['content']; let index;">
                 <div class="row">
                   <div class="col-md-4">
-                    <span class="link" (click)="showDetail(m)">
+                    <span class="link-s" (click)="showDetail(m)">
                       {{'To: ' + (m.messageDTOs[0].toUserId != userId ? m.messageDTOs[0].toUserName : m.messageDTOs[0].fromUserName)}}
                       &nbsp;
-                      <i *ngIf="!m.isExpanded" class="fa fa-angle-down link font-18" ></i>
-                      <i *ngIf="m.isExpanded" class="fa fa-angle-up link font-18"></i>
+                      <i *ngIf="!m.isExpanded" class="fa fa-angle-down font-18" ></i>
+                      <i *ngIf="m.isExpanded" class="fa fa-angle-up font-18"></i>
                     </span>
                   </div>
 
@@ -212,7 +212,7 @@
                   <div class="col-md-4">
                     {{ moment(m.createdDate).format('DD/MM/YYYY hh:mmA')}}
                     <div class="pull-right">
-                      <i *ngIf="isAdmin" (click)="deleteThread(m)" class="fa fa-trash link"></i>
+                      <i *ngIf="isAdmin" (click)="deleteThread(m)" class="fa fa-trash link-red"></i>
                     </div>
                   </div>
                 </div>
@@ -239,11 +239,11 @@
               <div class="message-container" *ngFor="let m of outbox['SUBJECT_NOTE']['content']; let index;">
                 <div class="row">
                   <div class="col-md-4">
-                    <span class="link" (click)="showDetail(m)">
+                    <span class="link-s" (click)="showDetail(m)">
                       {{'Subject: ' + m.messageDTOs[0].subject}}
                       &nbsp;
-                      <i *ngIf="!m.isExpanded" class="fa fa-angle-down link font-18" ></i>
-                      <i *ngIf="m.isExpanded" class="fa fa-angle-up link font-18"></i>
+                      <i *ngIf="!m.isExpanded" class="fa fa-angle-down font-18" ></i>
+                      <i *ngIf="m.isExpanded" class="fa fa-angle-up font-18"></i>
                     </span>
                   </div>
 
@@ -256,7 +256,7 @@
                   <div class="col-md-4">
                     {{ moment(m.createdDate).format('DD/MM/YYYY hh:mmA')}}
                     <div class="pull-right">
-                      <i *ngIf="isAdmin" (click)="deleteThread(m)" class="fa fa-trash link"></i>
+                      <i *ngIf="isAdmin" (click)="deleteThread(m)" class="fa fa-trash link-red"></i>
                     </div>
                   </div>
                 </div>

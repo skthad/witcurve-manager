@@ -89,7 +89,8 @@ export class StaffInAppMessagesComponent implements OnInit {
 
   showComposeModal() {
     const dialogRef = this.dialog.open(ComposeInAmComponent, {
-      width: '60vw',
+      width: '400px',
+      disableClose: true,
       data: 'Do you confirm deletion of this Thread',
     });
   }
