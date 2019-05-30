@@ -1,4 +1,4 @@
-<div class="time-table-wrapper">
+<div class="time-table-wrapper" style="overflow-y: auto; height: 95vh;">
   <app-course-slot-allocation
     [selectedGrade]="selectedGrade"
     [schoolInfoId]="schoolInfoId"
@@ -10,8 +10,8 @@
   >
   </app-course-slot-allocation>
 
-  <div mat-dialog-actions>
-    <button mat-button (click)="onCancelClick()">Cancel</button>
-    <button mat-button (click)="thirdStepSubmit()" cdkFocusInitial>Save</button>
+  <div mat-dialog-actions style="display: flex; justify-content: space-between; margin-bottom: 15px; padding-right: 10px;">
+    <button  mat-raised-button (click)="thirdStepSubmit()" color="primary" cdkFocusInitial>Save</button>
+    <button mat-stroked-button (click)="onCancelClick()" style="border: 2px solid;">Cancel</button>
   </div>
 </div>
