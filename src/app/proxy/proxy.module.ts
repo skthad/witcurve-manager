@@ -11,6 +11,8 @@ import { NoticeComponent } from './notice/notice.component';
 import { PostNoticeComponent } from './notice/post-notice/post-notice.component';
 import { CreateTestComponent } from './tests/create-test/create-test.component';
 import { ListTestsComponent } from './tests/list-tests/list-tests.component';
+import { CreateAssignmentComponent } from './assignment/create-assignment/create-assignment.component';
+import { ListAssignmentsComponent } from './assignment/list-assignments/list-assignments.component';
 
 @NgModule({
   imports: [
@@ -27,6 +29,8 @@ import { ListTestsComponent } from './tests/list-tests/list-tests.component';
     AssignmentComponent,
     ListTestsComponent,
     CreateTestComponent,
+    ListAssignmentsComponent,
+    CreateAssignmentComponent,
   ],
   providers: [],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]

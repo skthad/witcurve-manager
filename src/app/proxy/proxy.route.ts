@@ -6,6 +6,8 @@ import { AssignmentComponent } from './assignment/assignment.component';
 import { NoticeComponent } from './notice/notice.component';
 import { ListTestsComponent } from './tests/list-tests/list-tests.component';
 import { CreateTestComponent } from './tests/create-test/create-test.component';
+import { CreateAssignmentComponent } from './assignment/create-assignment/create-assignment.component';
+import { ListAssignmentsComponent } from './assignment/list-assignments/list-assignments.component';
 
 
 const TEST_ROUTES: Routes = [
@@ -26,6 +28,27 @@ const TEST_ROUTES: Routes = [
     data: {
       authorities: [],
       breadcrumb: 'Create Test'
+    }
+  }
+];
+const ASSIGNMENT_ROUTES: Routes = [
+  {
+    path: '',
+    redirectTo: 'list',
+    pathMatch: 'full',
+  }, {
+    path: 'list',
+    component: ListAssignmentsComponent,
+    data: {
+      authorities: [],
+      breadcrumb: 'All Assignments'
+    }
+  }, {
+    path: 'create',
+    component: CreateAssignmentComponent,
+    data: {
+      authorities: [],
+      breadcrumb: 'Create Assigment'
     }
   }
 ];
@@ -58,12 +81,13 @@ const CHILD_ROUTES: Routes = [
       breadcrumb: 'Attendance'
     },
   }, {
-    path: 'assignment',
+    path: 'assignments',
     component: AssignmentComponent,
     data: {
       authorities: [],
-      breadcrumb: 'Assignment'
+      breadcrumb: 'Assignments'
     },
+    children: ASSIGNMENT_ROUTES,
   }, {
     path: 'tests',
     component: TestsComponent,

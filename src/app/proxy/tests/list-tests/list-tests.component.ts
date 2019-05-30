@@ -32,19 +32,7 @@ export class ListTestsComponent  implements OnInit, OnDestroy {
   studentsData = [];
   startDate;
   endDate;
-  selectedTest = {
-    status: 'upcoming',
-    statusLabel: 'Upcoming',
-    date: '21 Jan, 2019',
-    description: 'Test description',
-    syllabus: [{
-      heading: '1.1',
-      desc: 'Syllabus 1'
-    }, {
-      heading: '1.2',
-      desc: 'Syllabus 2'
-    }]
-  }
+  selectedTest = {};
   hasCourseTeacher = false;
   testCourseContents: any[];
   subscriptionList: Subscription[] = [];

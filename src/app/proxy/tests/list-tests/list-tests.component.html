@@ -115,8 +115,9 @@
       <span *ngFor="let course of testCourseContents" class="content-name">{{course.index}}) {{course.contentName}}</span>
     </p>
   </div>
-  <div class="delete-test-div">
-    <button mat-raised-button class="delete-btn-background" (click)="deleteTest(selectedTest)">Delete Test</button>
+  <div class="open-test-buttons-div">
+    <button mat-raised-button color="primary" (click)="editTest(selectedTest)">Edit</button>
+    <button mat-raised-button color="warn" (click)="deleteTest(selectedTest)">Delete</button>
   </div>
 </div>
 <div *ngIf="showMarks && studentsData && studentsData.length > 0">
