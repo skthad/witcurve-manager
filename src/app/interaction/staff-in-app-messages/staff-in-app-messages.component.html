@@ -21,23 +21,31 @@
             <div class="tab-pane fade show active" id="meeting-request-inbox" role="tabpanel" aria-labelledby="meeting-request-inbox">
               <div class="message-container" *ngFor="let m of inbox['MEETING_REQUEST']['content']; let index;">
                 <div class="row">
-                  <div class="col-md-6">
+                  <div class="col-md-4">
                     <span class="link" (click)="showDetail(m)">
-                      {{'From: ' + m.messageDTOs[0].fromUserName}}
+                      {{'From: ' + (m.messageDTOs[0].fromUserId != userId ? m.messageDTOs[0].fromUserName : m.messageDTOs[0].toUserName)}}
                       &nbsp;
-                      <i *ngIf="!m.isExpanded" class="fa fa-angle-double-down link font-20" ></i>
-                      <i *ngIf="m.isExpanded" class="fa fa-angle-double-up link font-20"></i>
+                      <i *ngIf="!m.isExpanded" class="fa fa-angle-down link font-18" ></i>
+                      <i *ngIf="m.isExpanded" class="fa fa-angle-up link font-18"></i>
                     </span>
                   </div>
 
-                  <div class="col-md-6">
-                    <div class="pull-right" [ngClass]="m.status.toLowerCase()" *ngIf="m.status != 'PENDING'">
+                  <div class="col-md-4">
+                    {{m.messageDTOs[0].subject}}
+                  </div>
+
+                  <div class="col-md-4">
+                    <div class="inline-block" [ngClass]="m.status.toLowerCase()" *ngIf="m.status != 'PENDING'">
                       {{m.status}}
                     </div>
 
-                    <div class="pull-right" [ngClass]="m.status.toLowerCase()" *ngIf="m.status == 'PENDING'">
+                    <div class="inline-block" [ngClass]="m.status.toLowerCase()" *ngIf="m.status == 'PENDING'">
                       <button mat-flat-button color="primary" (click)="approveRequest(m)">Approve</button>
                       <button class="margin-left-10" mat-flat-button color="warn" (click)="declineRequest(m)">Decline</button>
+                    </div>
+
+                    <div class="pull-right">
+                      <i *ngIf="isAdmin" (click)="deleteThread(m)" class="fa fa-trash link"></i>
                     </div>
                   </div>
 
@@ -65,22 +73,23 @@
             <div class="tab-pane fade show" id="personal-inbox" role="tabpanel" aria-labelledby="personal-inbox">
               <div class="message-container" *ngFor="let m of inbox['PERSONAL']['content']; let index;">
                 <div class="row">
-                  <div class="col-md-6">
+                  <div class="col-md-4">
                     <span class="link" (click)="showDetail(m)">
-                      {{'From: ' + m.messageDTOs[0].fromUserName}}
+                      {{'From: ' + (m.messageDTOs[0].fromUserId != userId ? m.messageDTOs[0].fromUserName : m.messageDTOs[0].toUserName)}}
                       &nbsp;
-                      <i *ngIf="!m.isExpanded" class="fa fa-angle-double-down link font-20" ></i>
-                      <i *ngIf="m.isExpanded" class="fa fa-angle-double-up link font-20"></i>
+                      <i *ngIf="!m.isExpanded" class="fa fa-angle-down link font-18" ></i>
+                      <i *ngIf="m.isExpanded" class="fa fa-angle-up link font-18"></i>
                     </span>
                   </div>
 
-                  <div class="col-md-3">
+                  <div class="col-md-4">
                     <div>
-                      ({{ moment(m.createdDate).format('DD/MM/YYYY hh:mmA')}})
+                      {{m.messageDTOs[0].subject}}
                     </div>
                   </div>
 
-                  <div class="col-md-3">
+                  <div class="col-md-4">
+                    {{ moment(m.createdDate).format('DD/MM/YYYY hh:mmA')}}
                     <div class="pull-right">
                       <i *ngIf="isAdmin" (click)="deleteThread(m)" class="fa fa-trash link"></i>
                     </div>
@@ -139,18 +148,25 @@
             <div class="tab-pane fade show active" id="meeting-request-outbox" role="tabpanel" aria-labelledby="meeting-request-outbox">
               <div class="message-container" *ngFor="let m of outbox['MEETING_REQUEST']['content']; let index;">
                 <div class="row">
-                  <div class="col-md-6">
+                  <div class="col-md-4">
                     <span class="link" (click)="showDetail(m)">
-                      {{'To: ' + m.messageDTOs[0].toUserName}}
+                      {{'To: ' + (m.messageDTOs[0].toUserId != userId ? m.messageDTOs[0].toUserName : m.messageDTOs[0].fromUserName)}}
                       &nbsp;
-                      <i *ngIf="!m.isExpanded" class="fa fa-angle-double-down link font-20" ></i>
-                      <i *ngIf="m.isExpanded" class="fa fa-angle-double-up link font-20"></i>
+                      <i *ngIf="!m.isExpanded" class="fa fa-angle-down link font-18" ></i>
+                      <i *ngIf="m.isExpanded" class="fa fa-angle-up link font-18"></i>
                     </span>
                   </div>
 
-                  <div class="col-md-6">
-                    <div class="pull-right" [ngClass]="m.status.toLowerCase()">
+                  <div class="col-md-4">
+                    {{m.messageDTOs[0].subject}}
+                  </div>
+
+                  <div class="col-md-4">
+                    <div class="inline-block" [ngClass]="m.status.toLowerCase()">
                       {{m.status}}
+                    </div>
+                    <div class="pull-right">
+                      <i *ngIf="isAdmin" (click)="deleteThread(m)" class="fa fa-trash link"></i>
                     </div>
                   </div>
 
@@ -176,22 +192,37 @@
             </div>
 
             <div class="tab-pane fade show" id="personal-outbox" role="tabpanel" aria-labelledby="personal-outbox">
-              <mat-accordion>
-                <mat-expansion-panel *ngFor="let m of outbox['PERSONAL']['content']; let index;">
-                  <mat-expansion-panel-header>
-                    <mat-panel-title>
-                      {{'To: ' + m.messageDTOs[0].toUserName}}
-                    </mat-panel-title>
-                    <mat-panel-description>
-                      <div class="inline-block"> {{m.messageDTOs[0].subject}}</div>
-                      <div class="inline-block font-12 margin-left-10 mato-4">({{ moment(m.createdDate).format('DD/MM/YYYY hh:mmA')}})</div>
-                    </mat-panel-description>
-                  </mat-expansion-panel-header>
+              <div class="message-container" *ngFor="let m of outbox['PERSONAL']['content']; let index;">
+                <div class="row">
+                  <div class="col-md-4">
+                    <span class="link" (click)="showDetail(m)">
+                      {{'To: ' + (m.messageDTOs[0].toUserId != userId ? m.messageDTOs[0].toUserName : m.messageDTOs[0].fromUserName)}}
+                      &nbsp;
+                      <i *ngIf="!m.isExpanded" class="fa fa-angle-down link font-18" ></i>
+                      <i *ngIf="m.isExpanded" class="fa fa-angle-up link font-18"></i>
+                    </span>
+                  </div>
+
+                  <div class="col-md-4">
+                    <div>
+                      {{m.messageDTOs[0].subject}}
+                    </div>
+                  </div>
+
+                  <div class="col-md-4">
+                    {{ moment(m.createdDate).format('DD/MM/YYYY hh:mmA')}}
+                    <div class="pull-right">
+                      <i *ngIf="isAdmin" (click)="deleteThread(m)" class="fa fa-trash link"></i>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-12 border-top" *ngIf="m.isExpanded">
                   <div class="padding-15">
                     <div class="subject margin-bottom-20">
                       <b>Subject: {{m.messageDTOs[0].subject}}</b>
                     </div>
-                    <div class="thread-unit margin-bottom-20" *ngFor="let tu of m.messageDTOs">
+                    <div class="thread-unit margin-bottom-20 border-bottom" *ngFor="let tu of m.messageDTOs">
                       <div class="title">
                         <i>From: {{tu.fromUserName}}</i>
                       </div>
@@ -200,12 +231,53 @@
                       </div>
                     </div>
                   </div>
-                </mat-expansion-panel>
-              </mat-accordion>
+                </div>
+              </div>
             </div>
 
             <div class="tab-pane fade show" id="sub-outbox" role="tabpanel" aria-labelledby="sub-outbox">
-              <mat-accordion>
+              <div class="message-container" *ngFor="let m of outbox['SUBJECT_NOTE']['content']; let index;">
+                <div class="row">
+                  <div class="col-md-4">
+                    <span class="link" (click)="showDetail(m)">
+                      {{'Subject: ' + m.messageDTOs[0].subject}}
+                      &nbsp;
+                      <i *ngIf="!m.isExpanded" class="fa fa-angle-down link font-18" ></i>
+                      <i *ngIf="m.isExpanded" class="fa fa-angle-up link font-18"></i>
+                    </span>
+                  </div>
+
+                  <div class="col-md-4">
+                    <div>
+
+                    </div>
+                  </div>
+
+                  <div class="col-md-4">
+                    {{ moment(m.createdDate).format('DD/MM/YYYY hh:mmA')}}
+                    <div class="pull-right">
+                      <i *ngIf="isAdmin" (click)="deleteThread(m)" class="fa fa-trash link"></i>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-12 border-top" *ngIf="m.isExpanded">
+                  <div class="padding-15">
+                    <div class="subject margin-bottom-20">
+                      <b>Subject: {{m.messageDTOs[0].subject}}</b>
+                    </div>
+                    <div class="thread-unit margin-bottom-20 border-bottom" *ngFor="let tu of m.messageDTOs">
+                      <div class="title">
+                        <i>From: {{tu.fromUserName}}</i>
+                      </div>
+                      <div class="message">
+                        {{tu.body}}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!--<mat-accordion>
                 <mat-expansion-panel *ngFor="let m of outbox['SUBJECT_NOTE']['content']; let index;">
                   <mat-expansion-panel-header>
                     <mat-panel-title>
@@ -230,7 +302,7 @@
                     </div>
                   </div>
                 </mat-expansion-panel>
-              </mat-accordion>
+              </mat-accordion>-->
             </div>
           </div>
         </div>

@@ -8,6 +8,7 @@ import {forkJoin} from 'rxjs';
 import {StaffService} from '../../_service/staff.service';
 import * as moment from 'moment';
 import {GlobalService} from '../../_service/global.service';
+import {ConfirmationDialogComponent} from '../../shared/confirmation-dialog/confirmation-dialog.component';
 
 @Component({
   selector: 'app-staff-in-app-messages',
@@ -30,7 +31,7 @@ export class StaffInAppMessagesComponent implements OnInit {
   inboxType = 'MEETING_REQUEST';
   outboxType = 'MEETING_REQUEST';
   moment = moment;
-  @Input() staffId;
+  @Input() userName;
   @Input() userId;
   uc;
   isAdmin = true;
@@ -86,7 +87,20 @@ export class StaffInAppMessagesComponent implements OnInit {
   }
 
   deleteThread(m) {
-
+    const dialogRef = this.dialog.open(ConfirmationDialogComponent, {
+      width: '400px',
+      data: 'Do you confirm deletion of this Thread',
+    });
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        this.staffService.deleteMessageThread(m.id).subscribe(data => {
+          this.toastr.success('Message Thread Deleted', 'Success', {closeButton: true});
+          this.setUpActivityLogs();
+        }, err => {
+          this.toastr.error(err, 'Error', {closeButton: true});
+        });
+      }
+    });
   }
 
   showDetail(m) {
