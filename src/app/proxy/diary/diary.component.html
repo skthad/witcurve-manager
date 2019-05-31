@@ -45,8 +45,8 @@
                           <div class="syllabus-label"
                            [ngClass]="diary.selectedCourseContents && diary.selectedCourseContents.includes(tag.id) ? 'selected-syllabus link':
                               (!diary.selectedCourseContents || diary.selectedCourseContents.length < 3 ? 'link': 'not-allowed')"
-                           (click)="selectSyllabus(diary, tag.courseContentObj)"
-                            [attr.title]="tag.courseContentObj.contentName">
+                           (click)="selectSyllabus(diary, tag.courseContent)"
+                            [attr.title]="tag.courseContent.contentName">
                               {{tag.label}}
                           </div>
                         </ng-container>
