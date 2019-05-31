@@ -14,6 +14,7 @@ export class TestAssignmentMarksDialog {
   courseLabel;
   fullMarks;
   testName;
+  eventType;
   noStudentsB = true;
   studentList = [];
   existingStudentMarks = [];
@@ -33,6 +34,7 @@ export class TestAssignmentMarksDialog {
     this.courseLabel = this.data.courseLabel;
     this.fullMarks = this.data.fullMarks;
     this.testName = this.data.testName;
+    this.eventType = this.data.eventType;
     this.studentService.getStudentByStandardId(this.standardId).subscribe(res => {
       if (res) {
         this.noStudentsB = res.length == 0 ? true : false;
@@ -76,7 +78,7 @@ export class TestAssignmentMarksDialog {
           })
         } else {
           body = [];
-          this.toastr.error(`Maximum marks for this test is ${this.fullMarks}`, 'Error', { closeButton: true });
+          this.toastr.error(`Maximum marks for this ${this.eventType} is ${this.fullMarks}`, 'Error', { closeButton: true });
           hasError = true;
           return;
         }

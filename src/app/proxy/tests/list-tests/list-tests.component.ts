@@ -198,6 +198,7 @@ export class ListTestsComponent  implements OnInit, OnDestroy {
         courseLabel: this.selectedCourse.masterSubject + '(' + this.selectedCourse.courseCode + ')',
         fullMarks: test.fullMarks,
         testName: test.name,
+        eventType: 'test',
       }
     });
 

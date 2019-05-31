@@ -185,6 +185,7 @@ export class ListAssignmentsComponent  implements OnInit, OnDestroy {
         courseLabel: this.selectedCourse.masterSubject + '(' + this.selectedCourse.courseCode + ')',
         fullMarks: assignment.fullMarks,
         testName: assignment.name,
+        eventType: 'assignment',
       }
     });
 
