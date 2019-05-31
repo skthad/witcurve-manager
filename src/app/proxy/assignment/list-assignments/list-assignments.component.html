@@ -66,7 +66,8 @@
             {{assignment.description}}
           </div>
           <div class="assignment-open-btn-div margin-top-25">
-            <button mat-raised-button color="primary" (click)="editAssignment(assignment)">Edit</button>
+            <button mat-raised-button color="primary" (click)="editAssignment(assignment)" *ngIf="isAssignmentDateAfterToday(assignment)">Edit</button>
+            <button mat-raised-button color="primary" (click)="editAssignment(assignment)" *ngIf="!isAssignmentDateAfterToday(assignment)">Edit</button>
             <button mat-stroked-button (click)="showSelectedAssignment(assignment)" class="open-btn">View</button>
             <button mat-raised-button color="warn" (click)="deleteAssignment(assignment)">Delete</button>
           </div>

@@ -208,6 +208,10 @@ export class ListTestsComponent  implements OnInit, OnDestroy {
     });
   }
 
+  isTestDateAfterToday(test) {
+    return new Date().getTime() < new Date(test.date).getTime();
+  }
+
   navigateToCreateTest() {
     this.router.navigate(['/proxy/tests/create'], {queryParams: {standardId: this.standardId, courseId: this.selectedCourse.id}});
   }

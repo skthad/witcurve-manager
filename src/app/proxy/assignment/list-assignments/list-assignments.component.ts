@@ -12,6 +12,7 @@ import { ConfirmPopupService } from '../../../shared/confirm-popup/confirm-popup
 import { SettingsService } from '../../../_service/settings.service';
 import { MatDialog, MatPaginator, MatSort, MatTableDataSource } from '@angular/material';
 import { TestAssignmentMarksDialog } from '../../test-assignment-marks-dialog/test-assignment-marks-dialog';
+import { StandardService } from '../../../_service/standard.service';
 
 @Component({
   selector: 'app-list-assignments',
@@ -96,6 +97,7 @@ export class ListAssignmentsComponent  implements OnInit, OnDestroy {
     this.setInitialValues();
     this.courseList = [];
     this.syllabusService.getCoursesBySchoolInfoIdandGrade(this.grade).subscribe(courses => {
+      console.log(courses);
       this.courseList = courses;
     });
   }
@@ -191,6 +193,10 @@ export class ListAssignmentsComponent  implements OnInit, OnDestroy {
         console.log('Marks Posted');
       }
     });
+  }
+
+  isAssignmentDateAfterToday(assignment) {
+    return new Date().getTime() < new Date(assignment.date).getTime();
   }
 
   navigateToCreateAssignment() {
