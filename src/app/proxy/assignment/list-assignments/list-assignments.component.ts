@@ -1,0 +1,204 @@
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AuthenticationService } from '../../../_service/auth.service';
+import { Router } from '@angular/router';
+import { StudentService } from '../../../_service/student.service';
+import { StaffService } from '../../../_service/staff.service';
+import { SyllabusService } from '../../../_service/syllabus.service';
+import { forkJoin, Observable, Subscription } from 'rxjs';
+import * as moment from 'moment';
+import { GlobalService } from '../../../_service/global.service';
+import { ToastrService } from 'ngx-toastr';
+import { ConfirmPopupService } from '../../../shared/confirm-popup/confirm-popup.service';
+import { SettingsService } from '../../../_service/settings.service';
+import { MatDialog, MatPaginator, MatSort, MatTableDataSource } from '@angular/material';
+import { TestAssignmentMarksDialog } from '../../test-assignment-marks-dialog/test-assignment-marks-dialog';
+
+@Component({
+  selector: 'app-list-assignments',
+  templateUrl: './list-assignments.component.html',
+  styleUrls: ['../assignment.scss'],
+})
+export class ListAssignmentsComponent  implements OnInit, OnDestroy {
+  userContext;
+  schoolInfoId;
+  grade;
+  standardId;
+  assignmentsData = [];
+  courseList = [];
+  selectedCourse;
+  assignmentsType = 'ALL';
+  showAddEditAssignment = false;
+  showMarks = false;
+  staffId;
+  studentsData = [];
+  startDate;
+  endDate;
+  selectedAssignment = {};
+  hasCourseTeacher = false;
+  assignmentCourseContents: any[];
+  subscriptionList: Subscription[] = [];
+  totalElements = 0;
+  page = 1;
+  size = 5;
+  dataSource: MatTableDataSource<any>;
+  @ViewChild(MatPaginator) paginator: MatPaginator;
+  @ViewChild(MatSort) sort: MatSort;
+
+  constructor(private authenticationService: AuthenticationService,
+              private router: Router,
+              private studentService: StudentService,
+              private staffService: StaffService,
+              private syllabusService: SyllabusService,
+              private globalService: GlobalService,
+              private confirmPopupService: ConfirmPopupService,
+              private settingsService: SettingsService,
+              private toastr: ToastrService,
+              private dialog: MatDialog) {
+  }
+
+  ngOnInit(): void {
+    this.userContext = this.authenticationService.getUserContext();
+    if (!this.userContext) {
+      this.router.navigate(['/']);
+    } else {
+      this.schoolInfoId = localStorage.getItem('schoolInfoId');
+      this.staffId = this.userContext.currentUser.id;
+      this.startDate = moment(new Date(this.userContext.currentSessionStartDate)).format('YYYY-MM-DD');
+      this.endDate = moment(this.userContext.currentSessionEndDate).format('YYYY-MM-DD');
+
+      this.subscriptionList.push(this.confirmPopupService.confirmDelete.subscribe((assignment) => {
+        this.removeAssignment(assignment);
+      }));
+    }
+  }
+
+  removeAssignment(assignment) {
+    this.settingsService.deleteEvent(assignment.id).subscribe((data) => {
+      if (this.showAddEditAssignment) {
+        this.showAddEditAssignment = false;
+      }
+    }, error => {
+      console.log(error);
+      this.toastr.error(error, 'Error', { closeButton: true });
+    })
+  }
+
+  deleteAssignment(assignment) {
+    /*** send the object that you want to get in return after confirming delete in confirmPopupService here as data***/
+    this.confirmPopupService.showPopup.emit({data: assignment,
+      popUpHeader: 'Delete',
+      completeMessage: `Are you Sure? Do you want to delete assignment: ${assignment.name}`});
+  }
+
+  changeClass($event) {
+    this.grade = $event;
+    this.standardId = null;
+    this.setInitialValues();
+    this.courseList = [];
+    this.syllabusService.getCoursesBySchoolInfoIdandGrade(this.grade).subscribe(courses => {
+      this.courseList = courses;
+    });
+  }
+
+  sectionChanged($event) {
+    this.standardId = $event;
+    this.setInitialValues();
+  }
+
+  setInitialValues() {
+    this.selectedCourse = null;
+  }
+
+  courseChanged() {
+    this.staffService.getAssignmentsForStandardAndCourseInDateRangeAndPage(this.standardId, this.selectedCourse.id, this.startDate, this.endDate, this.page - 1, this.size).subscribe((data) => {
+      this.assignmentsData = data.content;
+      this.hasCourseTeacher = true;
+      this.totalElements = data.totalElements;
+      this.dataSource = new MatTableDataSource(data.content);
+      this.dataSource.paginator = this.paginator;
+      this.dataSource.sort = this.sort;
+    }, error => {
+        this.assignmentsData = [];
+        this.hasCourseTeacher = false;
+      })
+  }
+
+  getDatesLabel(assignment) {
+    const date = moment(assignment.date).format('MMM Do, YYYY');
+    return `${date}`;
+  }
+
+  assignmentsTypeChanged() {
+
+  }
+
+  editAssignment(assignment) {
+    this.router.navigate(['/proxy/assignments/create'],
+      {queryParams : {standardId: this.standardId, courseId: this.selectedCourse.id, id: assignment.id}});
+  }
+
+  showSelectedAssignment(assignment) {
+    assignment.timeLabel = this.getDatesLabel(assignment);
+    this.assignmentCourseContents = [];
+    this.selectedAssignment = assignment;
+    this.staffService.getCourseContentsByEvent(assignment.id).subscribe((data) => {
+      this.showMarks = false;
+      this.showAddEditAssignment = true;
+      // @ts-ignore
+      this.assignmentCourseContents = data;
+    })
+  }
+
+  pageChanged() {
+    this.courseChanged();
+  }
+
+  cancelSaveMarks() {
+    this.showAddEditAssignment = false;
+    this.showMarks = false;
+  }
+
+  showStudents() {
+    this.studentsData = [];
+    this.showAddEditAssignment = false;
+    this.showMarks = true;
+    this.requestDataFromMultipleSources().subscribe(responseList => {
+      this.studentsData = responseList[0];
+    });
+  }
+
+  requestDataFromMultipleSources(): Observable<any[]> {
+    const response1 = this.studentService.getStudentByStandardId(this.standardId);
+    return forkJoin([response1]);
+  }
+
+  addMarks(assignment) {
+    const eventId = assignment.id;
+    const dialogRef = this.dialog.open(TestAssignmentMarksDialog, {
+      disableClose: true,
+      width: '800px',
+      data: {
+        eventId,
+        standardId: this.standardId,
+        courseLabel: this.selectedCourse.masterSubject + '(' + this.selectedCourse.courseCode + ')',
+        fullMarks: assignment.fullMarks,
+        testName: assignment.name,
+      }
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        console.log('Marks Posted');
+      }
+    });
+  }
+
+  navigateToCreateAssignment() {
+    this.router.navigate(['/proxy/assignments/create'], {queryParams: {standardId: this.standardId, courseId: this.selectedCourse.id}});
+  }
+
+  ngOnDestroy() {
+    this.subscriptionList.forEach((s) => s.unsubscribe());
+    this.subscriptionList = [];
+  }
+}

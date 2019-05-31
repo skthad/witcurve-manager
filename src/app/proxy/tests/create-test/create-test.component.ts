@@ -214,7 +214,7 @@ export class CreateTestComponent implements OnInit, OnDestroy {
             }
           })
         }
-        this.settingsService.linkCourseContent(courseContents).subscribe((d) => {
+        this.settingsService.linkCourseContent(courseContents, data[0].id).subscribe((d) => {
           this.toastr.success('Successfully created test', 'Error', { closeButton: true });
           this.cancelCreateorEdit();
         }, (err) => {

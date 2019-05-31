@@ -67,7 +67,7 @@
           </div>
           <div class="test-open-btn-div margin-top-25">
             <button mat-raised-button color="primary" (click)="editTest(test)">Edit</button>
-            <button mat-stroked-button (click)="showSelectedTest(test)" class="open-btn">Open</button>
+            <button mat-stroked-button (click)="showSelectedTest(test)" class="open-btn">View</button>
             <button mat-raised-button color="warn" (click)="deleteTest(test)">Delete</button>
           </div>
           <div class="clearfix"></div>
@@ -109,14 +109,19 @@
       {{selectedTest.description}}
     </p>
   </div>
+  <div class="status-test-div">
+    <b>Full Marks:</b>
+    <span class="standard-name">&nbsp;({{selectedTest.fullMarks}})</span>
+  </div>
   <div class="topics-test-div">
     <b style="margin-bottom: 5px;">Topics:</b>
     <p>
       <span *ngFor="let course of testCourseContents" class="content-name">{{course.index}}) {{course.contentName}}</span>
     </p>
   </div>
-  <div class="delete-test-div">
-    <button mat-raised-button class="delete-btn-background" (click)="deleteTest(selectedTest)">Delete Test</button>
+  <div class="open-test-buttons-div">
+    <button mat-raised-button color="primary" (click)="editTest(selectedTest)">Edit</button>
+    <button mat-raised-button color="warn" (click)="deleteTest(selectedTest)">Delete</button>
   </div>
 </div>
 <div *ngIf="showMarks && studentsData && studentsData.length > 0">

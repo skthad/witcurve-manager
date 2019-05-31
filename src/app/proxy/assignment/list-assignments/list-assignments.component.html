@@ -1,0 +1,155 @@
+<div *ngIf="!showMarks && !showAddEditAssignment">
+  <div class="class-section-dropdown-divs">
+    <div class="class-dropdown-div">
+      <class-dropdown [selectedClass]="grade"
+                      (classChanged)="changeClass($event)"></class-dropdown>
+    </div>
+    <div class="section-dropdown-div">
+      <sections-dropdown *ngIf="grade" [selectedSection]="standardId"
+                         [selectedGrade]="grade" (sectionChanged)="sectionChanged($event)"></sections-dropdown>
+      <div *ngIf="courseList.length > 0 && standardId" class="courses-div">
+        <mat-form-field >
+          <mat-select placeholder="Select Course"
+                      [(ngModel)]="selectedCourse"
+                      (selectionChange)="courseChanged()">
+            <mat-option *ngFor="let course of courseList"
+                        [value]="course">{{course.masterSubject + '(' + course.courseCode + ')'}}</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+    </div>
+    <p *ngIf="!grade">
+      * Select class to proceed further
+    </p>
+    <p *ngIf="!standardId && grade">
+      * Select section to proceed further
+    </p>
+    <p *ngIf="courseList.length > 0 && !selectedCourse && grade && standardId">
+      * Select course to proceed further
+    </p>
+    <p *ngIf="courseList.length === 0 && standardId">
+      No Courses available for this standard, please select another standard
+    </p>
+  </div>
+  <ng-container *ngIf="grade && standardId && selectedCourse">
+    <div class="all-assignments-header margin-top-20">
+      <mat-form-field *ngIf="assignmentsData && assignmentsData.length > 0" style="display: none;">
+        <mat-select placeholder="Select Assignment Type"
+                    [(ngModel)]="assignmentsType"
+                    (selectionChange)="assignmentsTypeChanged()">
+          <mat-option [value]="'ALL'">All</mat-option>
+          <mat-option [value]="'UPCOMING'">Upcoming</mat-option>
+          <mat-option [value]="'INPUT_MARKS'">Input Marks</mat-option>
+          <mat-option [value]="'DONE'">Done</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <div class="pagination-div inline-block" *ngIf="totalElements && totalElements > 0">
+        <ngb-pagination [collectionSize]="totalElements" [(page)]="page" [(pageSize)]="size" [maxSize]="5" [boundaryLinks]="true" (pageChange)="pageChanged()"></ngb-pagination>
+      </div>
+      <div class="float-right" *ngIf="hasCourseTeacher">
+        <button mat-raised-button class="add-assignment-btn witcurve-black-background" (click)="navigateToCreateAssignment()">Add Assignment</button>
+      </div>
+    </div>
+    <ng-container *ngIf="assignmentsData && assignmentsData.length > 0">
+      <mat-card class="assignment-card" *ngFor="let assignment of assignmentsData;let $i = index">
+        <mat-card-content>
+          <div class="assignment-time-details">
+            {{assignment.name}}
+            <div class="float-right assignment-options-btn">
+              <span style="padding-right: 15px;">
+                {{getDatesLabel(assignment)}}
+              </span>
+            </div>
+          </div>
+          <div class="assignment-description">
+            {{assignment.description}}
+          </div>
+          <div class="assignment-open-btn-div margin-top-25">
+            <button mat-raised-button color="primary" (click)="editAssignment(assignment)">Edit</button>
+            <button mat-stroked-button (click)="showSelectedAssignment(assignment)" class="open-btn">View</button>
+            <button mat-raised-button color="warn" (click)="deleteAssignment(assignment)">Delete</button>
+          </div>
+          <div class="clearfix"></div>
+        </mat-card-content>
+      </mat-card>
+    </ng-container>
+    <div class="pagination-div pagination-div-2" *ngIf="totalElements && totalElements > 0">
+      <ngb-pagination [collectionSize]="totalElements" [(page)]="page" [(pageSize)]="size" [maxSize]="5" [boundaryLinks]="true" (pageChange)="pageChanged()"></ngb-pagination>
+    </div>
+    <ng-container *ngIf="!assignmentsData || assignmentsData.length === 0">
+      No Assignments Available for these standard/course
+    </ng-container>
+  </ng-container>
+</div>
+<div class="add-edit-assignment-div" *ngIf="showAddEditAssignment">
+  <div>
+    <span (click)="showAddEditAssignment = false" class="link witcurve-blue">
+      <i class="fa fa-backward" aria-hidden="true"></i>&nbsp;&nbsp;All Assignments
+    </span>
+  </div>
+  <div class="input-marks-assignment-div text-center" *ngIf="selectedAssignment.status === 'upcoming'">
+    "You will be able to input marks after the assignment date"
+  </div>
+  <div class="status-assignment-div">
+    <b>{{selectedAssignment.name}}</b>
+    <span class="standard-name">{{selectedAssignment.standardName}}&nbsp;({{selectedAssignment.timeLabel}})</span>
+    <span class="float-right input-marks-btn witcurve-blue" *ngIf="selectedAssignment.status === 'input-marks' || selectedAssignment.status === 'input-draft'"
+          (click)="showStudents()">Enter Marks</span>
+  </div>
+  <div class="date-assignment-div">
+    <b>Date:</b>&nbsp; {{selectedAssignment.date}}
+    <div class="edit-date-div float-right" *ngIf="selectedAssignment.status === 'upcoming'">
+      <span class="witcurve-blue pointer">Edit</span>
+    </div>
+  </div>
+  <div class="description-assignment-div">
+    <b>Description:</b>
+    <p>
+      {{selectedAssignment.description}}
+    </p>
+  </div>
+  <div class="topics-assignment-div">
+    <b style="margin-bottom: 5px;">Topics:</b>
+    <p>
+      <span *ngFor="let course of assignmentCourseContents" class="content-name">{{course.index}}) {{course.contentName}}</span>
+    </p>
+  </div>
+  <div class="open-assignment-buttons-div">
+    <button mat-raised-button color="primary" (click)="editAssignment(selectedAssignment)">Edit</button>
+    <button mat-raised-button color="warn" (click)="deleteAssignment(selectedAssignment)">Delete</button>
+  </div>
+</div>
+<div *ngIf="showMarks && studentsData && studentsData.length > 0">
+  <div class="students-marks-div">
+    <div class="students-marks-div-header">
+      <div class="roll-number inline-block">
+        Roll
+      </div>
+      <div class="name-of-student inline-block">
+        Name of Student
+      </div>
+      <div class="student-marks inline-block">
+        Marks
+      </div>
+    </div>
+    <div class="students-mark-div" *ngFor="let student of studentsData">
+      <div class="roll-number inline-block">
+        {{student.rollNo}}
+      </div>
+      <div class="name-of-student inline-block">
+        {{student.firstName}} {{student.middleName ? student.middleName : '' }}
+        {{student.lastName}}
+      </div>
+      <div class="student-marks inline-block">
+        <input type="text" [(ngModel)]="student.marks" />
+      </div>
+    </div>
+    <div class="marks-btns-div">
+      <button mat-raised-button class="witcurve-blue-background">Save</button>
+      <button mat-raised-button class="done-assignment-background">Publish</button>
+      <button mat-raised-button class="witcurve-black-background" style="color: #ffffff" (click)="cancelSaveMarks()">Cancel</button>
+    </div>
+  </div>
+</div>
+<app-confirm-popup></app-confirm-popup>

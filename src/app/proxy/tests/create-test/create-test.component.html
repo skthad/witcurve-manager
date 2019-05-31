@@ -1,7 +1,7 @@
 <div class="create-test-div">
   <div class="test-name" *ngIf="!isLoading">
     <b>{{standardName}}</b>
-    <b *ngIf="course" class="float-right">{{course.masterSubject + '(' + course.courseCode + ')'}}</b>
+    <b *ngIf="course" class="float-right">{{course.masterSubject + ' (' + course.courseCode + ')'}}</b>
   </div>
   <div class="test-name" *ngIf="!isLoading">
     <b>Name:</b>
