@@ -7,6 +7,9 @@ import { SmsComponent } from './sms/sms.component';
 import { EmailComponent } from './email/email.component';
 import { StaffInAppMessagesComponent } from './staff-in-app-messages/staff-in-app-messages.component';
 import { AdminViewForStaffInappComponent } from './admin-view-for-staff-inapp/admin-view-for-staff-inapp.component';
+import { ComposeInAmComponent } from './compose-in-am/compose-in-am.component';
+import { AdminInAppMessagesComponent } from './admin-in-app-messages/admin-in-app-messages.component';
+import { ComposeAdminComponent } from './compose-admin/compose-admin.component';
 
 @NgModule({
   imports: [
@@ -19,7 +22,11 @@ import { AdminViewForStaffInappComponent } from './admin-view-for-staff-inapp/ad
     EmailComponent,
     StaffInAppMessagesComponent,
     AdminViewForStaffInappComponent,
+    ComposeInAmComponent,
+    AdminInAppMessagesComponent,
+    ComposeAdminComponent,
   ],
+  entryComponents: [ComposeInAmComponent, ComposeAdminComponent],
   providers: [],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })

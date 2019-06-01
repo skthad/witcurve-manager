@@ -62,14 +62,6 @@ export class StaffService {
     return this.http.put<any>(`${environment.apiUrl}/api/staff`, staff);
   }
 
-  getActivityLogUserId(id, io, type) {
-    if (io === 'inbox') {
-      return this.http.get<any>(`${environment.apiUrl}/api/message-thread/user/${id}/inbox?type=${type}`);
-    } else {
-      return this.http.get<any>(`${environment.apiUrl}/api/message-thread/user/${id}/outbox?type=${type}`);
-    }
-  }
-
   getResponsibilitiesByStaffId(id) {
     return this.http.get<any>(`${environment.apiUrl}/api/course-teacher/teachers/${id}`);
   }
@@ -287,4 +279,61 @@ export class StaffService {
     }
     return false;
   }
+
+  /*--staff messages START--*/
+
+  getCount(userId) {
+    return this.http.get<any>(`${environment.apiUrl}/api/message-thread/user/${userId}/inbox/count`);
+  }
+
+  getCourseTeachersByStaffId(staffId) {
+    return this.http.get<any>(`${environment.apiUrl}/api/course-teacher/teachers/${staffId}?termId=${this.uc.currentTerm.id}`);
+  }
+
+  getActivityLogUserId(id, io, type) {
+    if (io === 'inbox') {
+      return this.http.get<any>(`${environment.apiUrl}/api/message-thread/user/${id}/inbox?type=${type}`);
+    } else {
+      return this.http.get<any>(`${environment.apiUrl}/api/message-thread/user/${id}/outbox?type=${type}`);
+    }
+  }
+
+  deleteMessage(id) {
+    return this.http.delete(`${environment.apiUrl}/api/message-thread/message/${id}`);
+  }
+
+  deleteMessageThread(id) {
+    return this.http.delete(`${environment.apiUrl}/api/message-thread/${id}`);
+  }
+
+  createMessageThread(messageObject) {
+    return this.http.post<any>(`${environment.apiUrl}/api/message-thread`, messageObject);
+  }
+
+  getStudentStandardByStandardId (stdId) {
+    return this.http.get(`${environment.apiUrl}/api/student-standard/standards/${stdId}`);
+  }
+
+  readMessageThread(id) {
+    const serviceUrl = `${environment.apiUrl}/api/message-thread/read/message/${id}`;
+    return this.http.patch(serviceUrl, {});
+  }
+
+  approveMeetingRequest(id) {
+    const serviceUrl = `${environment.apiUrl}/api/message-thread/thread-approval/${id}?status=APPROVED`;
+    return this.http.patch(serviceUrl, {});
+  }
+
+  declineMeetingRequest(id) {
+    const serviceUrl = `${environment.apiUrl}/api/message-thread/thread-approval/${id}?status=DECLINED`;
+    return this.http.patch(serviceUrl, {});
+  }
+
+
+  replyMessage(messageBody) {
+    const serviceUrl = `${environment.apiUrl}/api/message-thread/reply-message`;
+    return this.http.post(serviceUrl, messageBody);
+  }
+
+  /*--staff messages END--*/
 }

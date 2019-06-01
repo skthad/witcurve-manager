@@ -32,7 +32,7 @@
 }
 
 .font-18 {
-  font-size: 18px;
+  font-size: 18px !important;
 }
 
 .font-24 {
@@ -72,7 +72,7 @@
 }
 
 .margin-left-10 {
-  margin-left: 10px;
+  margin-left: 10px !important;
 }
 
 .margin-left-15 {
@@ -80,7 +80,7 @@
 }
 
 .margin-left-20 {
-  margin-left: 20px;
+  margin-left: 20px !important;
 }
 
 .margin-left-25 {
@@ -206,12 +206,45 @@
   border-radius: 1rem;
 }
 
+a:hover {
+  text-decoration: none !important;
+}
+
 .link, .link-red {
   cursor: pointer;
+  position: relative;
 };
+
+.link-s::after {
+  content: "";
+  position: absolute;
+  cursor: pointer;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 1px;
+  background: #1e67ff;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 300ms ease-in-out;
+}
 
 .link:hover {
   color: #60C0FE;
+}
+
+.link-s {
+  color: #1e67ff !important;
+  cursor: pointer;
+  position: relative;
+  a {
+    color: #1e67ff !important;
+  }
+}
+
+.link-s:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
 }
 
 .link-red:hover {
@@ -220,6 +253,19 @@
 
 .link.linker {
   color: #1e67ff;
+}
+
+a.nav-link {
+  color: #60C0FE !important;
+}
+
+a.nav-link:hover {
+  color: #1e67ff !important;
+}
+
+.nav-pills .nav-link.active, .nav-pills .show>.nav-link {
+  background: #60C0FE !important;
+  color: #ffffff !important;
 }
 
 .cursor-pointer {
@@ -321,4 +367,10 @@
 
 .mat-tab-body, .mat-tab-body.mat-tab-body-active {
   min-height: 500px !important;
+}
+.no-rec {
+  text-align: center;
+  padding: 60px 0;
+  font-size: 22px;
+  background: #FFFFFF;
 }

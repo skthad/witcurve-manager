@@ -1,0 +1,126 @@
+import { Component, OnInit } from '@angular/core';
+import {AuthenticationService} from '../../_service/auth.service';
+import {Router} from '@angular/router';
+import {ToastrService} from 'ngx-toastr';
+import {SettingsService} from '../../_service/settings.service';
+import {MatDialog} from '@angular/material';
+import {GlobalService} from '../../_service/global.service';
+import {StaffService} from '../../_service/staff.service';
+import * as moment from 'moment';
+import {forkJoin} from 'rxjs';
+import {ConfirmationDialogComponent} from '../../shared/confirmation-dialog/confirmation-dialog.component';
+import {ComposeAdminComponent} from '../compose-admin/compose-admin.component';
+
+@Component({
+  selector: 'app-admin-in-app-messages',
+  templateUrl: './admin-in-app-messages.component.html',
+  styleUrls: ['./admin-in-app-messages.component.scss']
+})
+export class AdminInAppMessagesComponent implements OnInit {
+  gs;
+  uc;
+  schoolInfoId;
+  moment = moment;
+  userId;
+  inbox;
+  outbox;
+
+  constructor(private authService: AuthenticationService, private router: Router, private toastr: ToastrService,
+              private settingsService: SettingsService, public dialog: MatDialog, private globalService: GlobalService,
+              private staffService: StaffService, ) {
+    this.gs = globalService;
+  }
+
+  ngOnInit() {
+    this.uc = this.authService.getUserContext();
+    this.schoolInfoId = localStorage.getItem('schoolInfoId');
+    if (!this.uc) {
+      this.router.navigate(['/']);
+    } else {
+      this.userId = this.uc.currentUser.id;
+      this.setUpActivityLogs();
+    }
+  }
+
+  setUpActivityLogs() {
+    forkJoin(
+      this.staffService.getActivityLogUserId(this.userId, 'inbox', 'PERSONAL&boardAdminMessage=true'),
+      this.staffService.getActivityLogUserId(this.userId, 'out', 'PERSONAL&boardAdminMessage=true'),
+    ).subscribe(([r1, r2]) => {
+      this.inbox = r1;
+      this.outbox = r2;
+    });
+  }
+
+  showComposeModal() {
+    const dialogRef = this.dialog.open(ComposeAdminComponent, {
+      width: '400px',
+      disableClose: true,
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      console.log(result);
+      if (result) {
+        this.setUpActivityLogs();
+        this.toastr.success(result, 'Success', {closeButton: true});
+      }
+    });
+  }
+
+  deleteThread(m) {
+    const dialogRef = this.dialog.open(ConfirmationDialogComponent, {
+      width: '400px',
+      data: 'Do you confirm deletion of this Thread',
+    });
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        this.staffService.deleteMessageThread(m.id).subscribe(data => {
+          this.toastr.success('Message Thread Deleted', 'Success', {closeButton: true});
+          this.setUpActivityLogs();
+        }, err => {
+          this.toastr.error(err, 'Error', {closeButton: true});
+        });
+      }
+    });
+  }
+
+  showDetail(m) {
+    if (!m.isExpanded) {
+      m.isExpanded = true;
+    } else {
+      m.isExpanded = false;
+    }
+  }
+
+  activateReply(m) {
+    if (!m.replyActive) {
+      m.replyActive = true;
+      m.messageBody = '';
+    } else {
+      m.replyActive = false;
+    }
+  }
+
+  sendReply(m) {
+    console.log(m);
+    if (!m.messageBody.trim()) {
+      this.toastr.error('Reply Message can\'t be Empty', 'Error', {closeButton: true});
+    } else {
+      const replyObj = {
+        subject: m.messageDTOs[0].subject,
+        body: m.messageBody,
+        messageThreadId: m.id,
+        fromUserId: this.userId,
+        toUserId: m.fromUserId !== this.userId ? m.fromUserId : m.toUserId,
+      };
+
+      this.staffService.replyMessage(replyObj).subscribe(data => {
+        m.replyActive = false;
+        m.isExpanded = false;
+        this.setUpActivityLogs();
+        this.toastr.success('Reply Sent', 'Success', {closeButton: true});
+      });
+    }
+  }
+
+}
