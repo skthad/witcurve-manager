@@ -1,5 +1,5 @@
 <div class="tab-container" *ngIf="inbox">
-  <mat-tab-group #tabGroup>
+  <mat-tab-group mat-stretch-tabs #tabGroup>
     <mat-tab>
       <ng-template mat-tab-label>
         <i class="fa fa-inbox"></i>
@@ -12,7 +12,7 @@
             <div class="col-md-4">
               <span class="link" (click)="showDetail(m)">
                 {{'From: ' + (m.messageDTOs[0].fromUserId != userId ? m.messageDTOs[0].fromUserName : m.messageDTOs[0].toUserName)}}
-                &nbsp;
+                <small>{{'(' + m.userType + ')'}}</small>&nbsp;
                 <i *ngIf="!m.isExpanded" class="fa fa-angle-down font-18" ></i>
                 <i *ngIf="m.isExpanded" class="fa fa-angle-up font-18"></i>
               </span>
@@ -78,8 +78,8 @@
           <div class="row" [ngClass]="isUnread(m)">
             <div class="col-md-4">
               <span class="link" (click)="showDetail(m)">
-                {{'From: ' + (m.messageDTOs[0].fromUserId != userId ? m.messageDTOs[0].fromUserName : m.messageDTOs[0].toUserName)}}
-                &nbsp;
+                {{'To: ' + (m.messageDTOs[0].fromUserId != userId ? m.messageDTOs[0].fromUserName : m.messageDTOs[0].toUserName)}}
+                <small>{{'(' + m.userType + ')'}}</small>&nbsp;
                 <i *ngIf="!m.isExpanded" class="fa fa-angle-down font-18" ></i>
                 <i *ngIf="m.isExpanded" class="fa fa-angle-up font-18"></i>
               </span>

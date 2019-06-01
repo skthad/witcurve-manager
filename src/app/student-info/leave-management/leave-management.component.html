@@ -10,7 +10,7 @@
   </div>
 
   <div class="leave-management" *ngIf="standardId">
-    <mat-tab-group (selectedTabChange)="tabChanged($event)" [selectedIndex]="selectedTab">
+    <mat-tab-group mat-stretch-tabs (selectedTabChange)="tabChanged($event)" [selectedIndex]="selectedTab">
       <mat-tab>
         <ng-template mat-tab-label>
           <i class="fa fa-pencil-square"></i>

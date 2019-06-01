@@ -110,14 +110,18 @@ export class AdminInAppMessagesComponent implements OnInit {
     }
 
     if (this.isUnread(m) === 'bold') {
-      this.staffService.readMessageThread(m.id).subscribe(data => {
-        for (const mess of m.messageDTOs) {
-          if (!mess.read && mess.toUserId === this.userId) {
-            mess.read = true;
-          }
-        }
-        this.getCount();
-      });
+      this.markRead(m);
+    }
+  }
+
+  markRead(m) {
+    for (const mess of m.messageDTOs) {
+      if (!mess.read && mess.toUserId === this.userId) {
+        this.staffService.readMessageThread(mess.id).subscribe(data => {
+          mess.read = true;
+          this.getCount();
+        });
+      }
     }
   }
 
