@@ -15,6 +15,10 @@
             <a class="nav-link" id="personal-in" data-toggle="pill" href="#personal-inbox" role="tab" aria-controls="home" aria-selected="false">
               <i class="fa fa-user-circle-o"></i>&nbsp;Personal
             </a>
+
+            <a class="nav-link" id="admin-in" data-toggle="pill" href="#admin-inbox" role="tab" aria-controls="home" aria-selected="false">
+              <i class="fa fa-user-times"></i>&nbsp;Admin
+            </a>
           </div>
 
           <div class="tab-content col-md-9" id="tab-content-inbox">
@@ -88,6 +92,66 @@
 
             <div class="tab-pane fade show" id="personal-inbox" role="tabpanel" aria-labelledby="personal-inbox">
               <div class="message-container" *ngFor="let m of inbox['PERSONAL']['content']; let index;">
+                <div class="row">
+                  <div class="col-md-4">
+                    <span class="link-s" (click)="showDetail(m)">
+                      {{'From: ' + (m.messageDTOs[0].fromUserId != userId ? m.messageDTOs[0].fromUserName : m.messageDTOs[0].toUserName)}}
+                      &nbsp;
+                      <i *ngIf="!m.isExpanded" class="fa fa-angle-down font-18" ></i>
+                      <i *ngIf="m.isExpanded" class="fa fa-angle-up font-18"></i>
+                    </span>
+                  </div>
+
+                  <div class="col-md-4">
+                    <div>
+                      {{m.messageDTOs[0].subject}}
+                    </div>
+                  </div>
+
+                  <div class="col-md-4">
+                    {{ moment(m.createdDate).format('DD/MM/YYYY hh:mmA')}}
+                    <div class="pull-right">
+                      <i *ngIf="isAdmin" (click)="deleteThread(m)" class="fa fa-trash link-red"></i>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-12 border-top" *ngIf="m.isExpanded">
+                  <div class="padding-15">
+                    <div class="subject margin-bottom-20">
+                      <b>Subject: {{m.messageDTOs[0].subject}}</b>
+                    </div>
+                    <div class="thread-unit margin-bottom-20 border-bottom" *ngFor="let tu of m.messageDTOs">
+                      <div class="title">
+                        <i>From: {{tu.fromUserName}}</i>
+                      </div>
+                      <div class="message">
+                        {{tu.body}}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="margin-top-15" *ngIf="!isAdmin">
+                    <div class="link" (click)="activateReply(m)" *ngIf="!m.replyActive">
+                      <i class="fa fa-reply"></i>&nbsp;Reply
+                    </div>
+                    <div *ngIf="m.replyActive">
+                      <mat-form-field appearance="outline" class="width-98">
+                        <mat-label>Message Body</mat-label>
+                        <textarea [(ngModel)]="m.messageBody" style="height: 100px" required matInput placeholder="Body" autocomplete="new-password"></textarea>
+                      </mat-form-field>
+                      <div>
+                        <button class="inline-block" mat-flat-button color="primary" (click)="activateReply(m)"><i class="fa fa-close"></i>&nbsp;Cancel</button>
+                        <button class="inline-block margin-left-10" mat-flat-button color="warn" (click)="sendReply(m)"><i class="fa fa-send-o"></i>&nbsp;Send</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-pane fade show" id="admin-inbox" role="tabpanel" aria-labelledby="personal-inbox">
+              <div class="message-container" *ngFor="let m of inbox['ADMIN']['content']; let index;">
                 <div class="row">
                   <div class="col-md-4">
                     <span class="link-s" (click)="showDetail(m)">
@@ -336,6 +400,66 @@
                       </div>
                       <div class="message">
                         {{tu.body}}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-pane fade show" id="admin-outbox" role="tabpanel" aria-labelledby="personal-inbox">
+              <div class="message-container" *ngFor="let m of outbox['ADMIN']['content']; let index;">
+                <div class="row">
+                  <div class="col-md-4">
+                    <span class="link-s" (click)="showDetail(m)">
+                      {{'From: ' + (m.messageDTOs[0].fromUserId != userId ? m.messageDTOs[0].fromUserName : m.messageDTOs[0].toUserName)}}
+                      &nbsp;
+                      <i *ngIf="!m.isExpanded" class="fa fa-angle-down font-18" ></i>
+                      <i *ngIf="m.isExpanded" class="fa fa-angle-up font-18"></i>
+                    </span>
+                  </div>
+
+                  <div class="col-md-4">
+                    <div>
+                      {{m.messageDTOs[0].subject}}
+                    </div>
+                  </div>
+
+                  <div class="col-md-4">
+                    {{ moment(m.createdDate).format('DD/MM/YYYY hh:mmA')}}
+                    <div class="pull-right">
+                      <i *ngIf="isAdmin" (click)="deleteThread(m)" class="fa fa-trash link-red"></i>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-12 border-top" *ngIf="m.isExpanded">
+                  <div class="padding-15">
+                    <div class="subject margin-bottom-20">
+                      <b>Subject: {{m.messageDTOs[0].subject}}</b>
+                    </div>
+                    <div class="thread-unit margin-bottom-20 border-bottom" *ngFor="let tu of m.messageDTOs">
+                      <div class="title">
+                        <i>From: {{tu.fromUserName}}</i>
+                      </div>
+                      <div class="message">
+                        {{tu.body}}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="margin-top-15" *ngIf="!isAdmin">
+                    <div class="link" (click)="activateReply(m)" *ngIf="!m.replyActive">
+                      <i class="fa fa-reply"></i>&nbsp;Reply
+                    </div>
+                    <div *ngIf="m.replyActive">
+                      <mat-form-field appearance="outline" class="width-98">
+                        <mat-label>Message Body</mat-label>
+                        <textarea [(ngModel)]="m.messageBody" style="height: 100px" required matInput placeholder="Body" autocomplete="new-password"></textarea>
+                      </mat-form-field>
+                      <div>
+                        <button class="inline-block" mat-flat-button color="primary" (click)="activateReply(m)"><i class="fa fa-close"></i>&nbsp;Cancel</button>
+                        <button class="inline-block margin-left-10" mat-flat-button color="warn" (click)="sendReply(m)"><i class="fa fa-send-o"></i>&nbsp;Send</button>
                       </div>
                     </div>
                   </div>
