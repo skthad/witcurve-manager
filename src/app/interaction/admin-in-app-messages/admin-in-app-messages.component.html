@@ -3,7 +3,7 @@
     <mat-tab>
       <ng-template mat-tab-label>
         <i class="fa fa-inbox"></i>
-        &nbsp;Received<small>{{'(' + totalInboxCount() + ' unread)'}}</small>
+        &nbsp;Received&nbsp;<small>{{'(' + totalInboxCount() + '/' + inbox['totalElements'] + ')'}}</small>
       </ng-template>
       <div class="padding-15">
         <div class="no-rec" *ngIf="!inbox['totalElements']">No Records</div>
@@ -63,6 +63,13 @@
               </div>
             </div>
           </div>
+        </div>
+        <div class="margin-top-10">
+          <mat-paginator [length]="inbox['totalElements']"
+                         [pageSize]="20"
+                         [pageSizeOptions]="pageSizeOptions"
+                         (page)="changePage($event)">
+          </mat-paginator>
         </div>
       </div>
     </mat-tab>
@@ -130,6 +137,13 @@
               </div>
             </div>
           </div>
+        </div>
+        <div class="margin-top-10">
+          <mat-paginator [length]="outbox['totalElements']"
+                         [pageSize]="20"
+                         [pageSizeOptions]="pageSizeOptions"
+                         (page)="changePageOutbox($event)">
+          </mat-paginator>
         </div>
       </div>
     </mat-tab>

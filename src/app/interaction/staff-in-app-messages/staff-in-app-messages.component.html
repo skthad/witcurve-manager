@@ -94,6 +94,14 @@
                   </div>
                 </div>
               </div>
+
+              <div class="margin-top-10">
+                <mat-paginator [length]="inbox['MEETING_REQUEST']['totalElements']"
+                               [pageSize]="20"
+                               [pageSizeOptions]="pageSizeOptions"
+                               (page)="changePage($event, 'inbox', 'MEETING_REQUEST')">
+                </mat-paginator>
+              </div>
             </div>
 
             <div class="tab-pane fade show" id="personal-inbox" role="tabpanel" aria-labelledby="personal-inbox">
@@ -155,6 +163,13 @@
                   </div>
                 </div>
               </div>
+              <div class="margin-top-10">
+                <mat-paginator [length]="inbox['PERSONAL']['totalElements']"
+                               [pageSize]="20"
+                               [pageSizeOptions]="pageSizeOptions"
+                               (page)="changePage($event, 'inbox', 'PERSONAL')">
+                </mat-paginator>
+              </div>
             </div>
 
             <div class="tab-pane fade show" id="admin-inbox" role="tabpanel" aria-labelledby="personal-inbox">
@@ -215,6 +230,13 @@
                     </div>
                   </div>
                 </div>
+              </div>
+              <div class="margin-top-10">
+                <mat-paginator [length]="inbox['ADMIN']['totalElements']"
+                               [pageSize]="20"
+                               [pageSizeOptions]="pageSizeOptions"
+                               (page)="changePage($event, 'inbox', 'ADMIN')">
+                </mat-paginator>
               </div>
             </div>
           </div>
@@ -310,6 +332,13 @@
                   </div>
                 </div>
               </div>
+              <div class="margin-top-10">
+                <mat-paginator [length]="outbox['MEETING_REQUEST']['totalElements']"
+                               [pageSize]="20"
+                               [pageSizeOptions]="pageSizeOptions"
+                               (page)="changePage($event, 'outbox', 'MEETING_REQUEST')">
+                </mat-paginator>
+              </div>
             </div>
 
             <div class="tab-pane fade show" id="personal-outbox" role="tabpanel" aria-labelledby="personal-outbox">
@@ -371,6 +400,13 @@
                   </div>
                 </div>
               </div>
+              <div class="margin-top-10">
+                <mat-paginator [length]="outbox['PERSONAL']['totalElements']"
+                               [pageSize]="20"
+                               [pageSizeOptions]="pageSizeOptions"
+                               (page)="changePage($event, 'outbox', 'PERSONAL')">
+                </mat-paginator>
+              </div>
             </div>
 
             <div class="tab-pane fade show" id="sub-outbox" role="tabpanel" aria-labelledby="sub-outbox">
@@ -415,6 +451,13 @@
                     </div>
                   </div>
                 </div>
+              </div>
+              <div class="margin-top-10">
+                <mat-paginator [length]="outbox['SUBJECT_NOTE']['totalElements']"
+                               [pageSize]="20"
+                               [pageSizeOptions]="pageSizeOptions"
+                               (page)="changePage($event, 'outbox', 'SUBJECT_NOTE')">
+                </mat-paginator>
               </div>
             </div>
 
@@ -476,6 +519,13 @@
                     </div>
                   </div>
                 </div>
+              </div>
+              <div class="margin-top-10">
+                <mat-paginator [length]="outbox['ADMIN']['totalElements']"
+                               [pageSize]="20"
+                               [pageSizeOptions]="pageSizeOptions"
+                               (page)="changePage($event, 'outbox', 'ADMIN')">
+                </mat-paginator>
               </div>
             </div>
           </div>

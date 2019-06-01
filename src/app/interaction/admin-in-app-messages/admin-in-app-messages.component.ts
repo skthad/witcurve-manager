@@ -25,6 +25,7 @@ export class AdminInAppMessagesComponent implements OnInit {
   inbox;
   outbox;
   inboxCount;
+  pageSizeOptions = [20];
 
   constructor(private authService: AuthenticationService, private router: Router, private toastr: ToastrService,
               private settingsService: SettingsService, public dialog: MatDialog, private globalService: GlobalService,
@@ -52,6 +53,14 @@ export class AdminInAppMessagesComponent implements OnInit {
       this.outbox = r2;
       this.getCount();
     });
+  }
+
+  changePage($event) {
+    console.log($event);
+  }
+
+  changePageOutbox($event) {
+
   }
 
   showComposeModal() {

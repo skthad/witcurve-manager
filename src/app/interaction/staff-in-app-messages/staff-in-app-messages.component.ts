@@ -35,6 +35,7 @@ export class StaffInAppMessagesComponent implements OnInit {
   uc;
   isAdmin = true;
   schoolInfoId;
+  pageSizeOptions = [20];
   gs;
 
   constructor(private authService: AuthenticationService, private router: Router, private toastr: ToastrService,
@@ -83,6 +84,10 @@ export class StaffInAppMessagesComponent implements OnInit {
       this.caView = true;
       this.getCount();
     });
+  }
+
+  changePage($event, box, type) {
+
   }
 
   approveRequest(m) {
