@@ -97,8 +97,10 @@ export class ListAssignmentsComponent  implements OnInit, OnDestroy {
     this.setInitialValues();
     this.courseList = [];
     this.syllabusService.getCoursesBySchoolInfoIdandGrade(this.grade).subscribe(courses => {
-      console.log(courses);
       this.courseList = courses;
+    }, error => {
+      console.log(error);
+      this.toastr.error(error, 'Error', { closeButton: true });
     });
   }
 
@@ -122,7 +124,8 @@ export class ListAssignmentsComponent  implements OnInit, OnDestroy {
     }, error => {
         this.assignmentsData = [];
         this.hasCourseTeacher = false;
-      })
+        this.toastr.error(error, 'Error', { closeButton: true });
+    })
   }
 
   getDatesLabel(assignment) {

@@ -94,6 +94,8 @@ export class ListExamComponent implements OnInit, OnDestroy {
       this.dataSource = new MatTableDataSource(data.content);
       this.dataSource.paginator = this.paginator;
       this.dataSource.sort = this.sort;
+    }, error => {
+      this.toastr.error(error, 'Error', { closeButton: true });
     });
   }
 

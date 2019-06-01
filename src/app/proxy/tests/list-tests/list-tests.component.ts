@@ -99,6 +99,9 @@ export class ListTestsComponent  implements OnInit, OnDestroy {
     this.courseList = [];
     this.syllabusService.getCoursesBySchoolInfoIdandGrade(this.grade).subscribe(courses => {
       this.courseList = courses;
+    }, error => {
+      console.log(error);
+      this.toastr.error(error, 'Error', { closeButton: true });
     });
   }
 
@@ -122,7 +125,8 @@ export class ListTestsComponent  implements OnInit, OnDestroy {
     }, error => {
         this.testsData = [];
         this.hasCourseTeacher = false;
-      });
+        this.toastr.error(error, 'Error', { closeButton: true });
+    });
   }
 
   getDatesLabel(test) {
