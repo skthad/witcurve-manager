@@ -71,6 +71,14 @@
                   "with": "src/environments/environment.qa.ts"
                 }
               ]
+            },
+            "opt_prod": {
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.prod.ts"
+                }
+              ]
             }
           }
         },
@@ -85,6 +93,9 @@
             },
             "qa": {
               "browserTarget": "witcurve-manager:build:qa"
+            },
+            "opt_prod": {
+              "browserTarget": "witcurve-manager:build:opt_prod"
             }
           }
         },
