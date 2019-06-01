@@ -25,6 +25,7 @@ export class AdminInAppMessagesComponent implements OnInit {
   inbox;
   outbox;
   inboxCount;
+  pageSizeOptions = [20];
 
   constructor(private authService: AuthenticationService, private router: Router, private toastr: ToastrService,
               private settingsService: SettingsService, public dialog: MatDialog, private globalService: GlobalService,
@@ -52,6 +53,14 @@ export class AdminInAppMessagesComponent implements OnInit {
       this.outbox = r2;
       this.getCount();
     });
+  }
+
+  changePage($event) {
+    console.log($event);
+  }
+
+  changePageOutbox($event) {
+
   }
 
   showComposeModal() {
@@ -110,14 +119,18 @@ export class AdminInAppMessagesComponent implements OnInit {
     }
 
     if (this.isUnread(m) === 'bold') {
-      this.staffService.readMessageThread(m.id).subscribe(data => {
-        for (const mess of m.messageDTOs) {
-          if (!mess.read && mess.toUserId === this.userId) {
-            mess.read = true;
-          }
-        }
-        this.getCount();
-      });
+      this.markRead(m);
+    }
+  }
+
+  markRead(m) {
+    for (const mess of m.messageDTOs) {
+      if (!mess.read && mess.toUserId === this.userId) {
+        this.staffService.readMessageThread(mess.id).subscribe(data => {
+          mess.read = true;
+          this.getCount();
+        });
+      }
     }
   }
 

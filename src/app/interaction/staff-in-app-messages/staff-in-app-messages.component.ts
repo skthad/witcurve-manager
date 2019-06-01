@@ -22,21 +22,20 @@ export class StaffInAppMessagesComponent implements OnInit {
     PERSONAL: {},
     ADMIN: {}
   };
+  caView = false;
   outbox = {
     MEETING_REQUEST: {},
     PERSONAL: {},
     SUBJECT_NOTE: {},
     ADMIN: {}
   };
-  box = 'inbox';
-  inboxType = 'MEETING_REQUEST';
-  outboxType = 'MEETING_REQUEST';
   moment = moment;
   @Input() userId;
   inboxCount;
   uc;
   isAdmin = true;
   schoolInfoId;
+  pageSizeOptions = [20];
   gs;
 
   constructor(private authService: AuthenticationService, private router: Router, private toastr: ToastrService,
@@ -65,16 +64,6 @@ export class StaffInAppMessagesComponent implements OnInit {
     });
   }
 
-  totalInboxCount() {
-    let count = 0;
-    for (const key in this.inboxCount) {
-      if (this.inboxCount[key]) {
-        count += this.inboxCount[key];
-      }
-    }
-    return count;
-  }
-
   setUpActivityLogs() {
     forkJoin(
       this.staffService.getActivityLogUserId(this.userId, 'inbox', 'MEETING_REQUEST'),
@@ -92,8 +81,13 @@ export class StaffInAppMessagesComponent implements OnInit {
       this.outbox.PERSONAL = r4;
       this.outbox.SUBJECT_NOTE = r5;
       this.outbox.ADMIN = r7;
+      this.caView = true;
       this.getCount();
     });
+  }
+
+  changePage($event, box, type) {
+
   }
 
   approveRequest(m) {
@@ -148,14 +142,18 @@ export class StaffInAppMessagesComponent implements OnInit {
     }
 
     if (this.isUnread(m) === 'bold') {
-      this.staffService.readMessageThread(m.id).subscribe(data => {
-        for (const mess of m.messageDTOs) {
-          if (!mess.read && mess.toUserId === this.userId) {
-            mess.read = true;
-          }
-        }
-        this.getCount();
-      });
+      this.markRead(m);
+    }
+  }
+
+  markRead(m) {
+    for (const mess of m.messageDTOs) {
+      if (!mess.read && mess.toUserId === this.userId) {
+        this.staffService.readMessageThread(mess.id).subscribe(data => {
+          mess.read = true;
+          this.getCount();
+        });
+      }
     }
   }
 
@@ -198,14 +196,6 @@ export class StaffInAppMessagesComponent implements OnInit {
       }, err => {
         this.toastr.error(err, 'Error', {closeButton: true});
       });
-    }
-  }
-
-  tabChanged(ev) {
-    if (ev.index > 0) {
-      this.box = 'outbox';
-    } else {
-      this.box = 'inbox';
     }
   }
 }

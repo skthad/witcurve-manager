@@ -1,9 +1,9 @@
 <div class="tab-container" *ngIf="inbox">
-  <mat-tab-group #tabGroup>
+  <mat-tab-group mat-stretch-tabs #tabGroup>
     <mat-tab>
       <ng-template mat-tab-label>
         <i class="fa fa-inbox"></i>
-        &nbsp;Received<small>{{'(' + totalInboxCount() + ' unread)'}}</small>
+        &nbsp;Received&nbsp;<small>{{'(' + totalInboxCount() + '/' + inbox['totalElements'] + ')'}}</small>
       </ng-template>
       <div class="padding-15">
         <div class="no-rec" *ngIf="!inbox['totalElements']">No Records</div>
@@ -12,7 +12,7 @@
             <div class="col-md-4">
               <span class="link" (click)="showDetail(m)">
                 {{'From: ' + (m.messageDTOs[0].fromUserId != userId ? m.messageDTOs[0].fromUserName : m.messageDTOs[0].toUserName)}}
-                &nbsp;
+                <small>{{'(' + m.userType + ')'}}</small>&nbsp;
                 <i *ngIf="!m.isExpanded" class="fa fa-angle-down font-18" ></i>
                 <i *ngIf="m.isExpanded" class="fa fa-angle-up font-18"></i>
               </span>
@@ -64,6 +64,13 @@
             </div>
           </div>
         </div>
+        <div class="margin-top-10">
+          <mat-paginator [length]="inbox['totalElements']"
+                         [pageSize]="20"
+                         [pageSizeOptions]="pageSizeOptions"
+                         (page)="changePage($event)">
+          </mat-paginator>
+        </div>
       </div>
     </mat-tab>
 
@@ -78,8 +85,8 @@
           <div class="row" [ngClass]="isUnread(m)">
             <div class="col-md-4">
               <span class="link" (click)="showDetail(m)">
-                {{'From: ' + (m.messageDTOs[0].fromUserId != userId ? m.messageDTOs[0].fromUserName : m.messageDTOs[0].toUserName)}}
-                &nbsp;
+                {{'To: ' + (m.messageDTOs[0].fromUserId != userId ? m.messageDTOs[0].fromUserName : m.messageDTOs[0].toUserName)}}
+                <small>{{'(' + m.userType + ')'}}</small>&nbsp;
                 <i *ngIf="!m.isExpanded" class="fa fa-angle-down font-18" ></i>
                 <i *ngIf="m.isExpanded" class="fa fa-angle-up font-18"></i>
               </span>
@@ -130,6 +137,13 @@
               </div>
             </div>
           </div>
+        </div>
+        <div class="margin-top-10">
+          <mat-paginator [length]="outbox['totalElements']"
+                         [pageSize]="20"
+                         [pageSizeOptions]="pageSizeOptions"
+                         (page)="changePageOutbox($event)">
+          </mat-paginator>
         </div>
       </div>
     </mat-tab>
