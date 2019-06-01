@@ -1,7 +1,8 @@
 <div *ngIf="!isLoggedIn" class="login-main">
   <div class="login-image-container">
     <span class="helper"></span>
-    <img class="school-logo" src="../../assets/images/school-logo/witcurve.jpg" alt="School Logo">
+    <img *ngIf="!attache" class="school-logo" src="../../assets/images/school-logo/witcurve.jpg" alt="School Logo">
+    <img *ngIf="attache" class="school-logo" [src]="'../../assets/images/login-logo/' + attache + 'login-logo.png'" alt="School Logo">
   </div>
   <div class="login-widget-container">
     <div *ngIf="context === ''">
