@@ -128,6 +128,37 @@ export class StaffInAppMessagesComponent implements OnInit {
     }
   }
 
+  activateReply(m) {
+    if (!m.replyActive) {
+      m.replyActive = true;
+      m.messageBody = '';
+    } else {
+      m.replyActive = false;
+    }
+  }
+
+  sendReply(m) {
+    console.log(m);
+    if (!m.messageBody.trim()) {
+      this.toastr.error('Reply Message can\'t be Empty', 'Error', {closeButton: true});
+    } else {
+      const replyObj = {
+        subject: m.messageDTOs[0].subject,
+        body: m.messageBody,
+        messageThreadId: m.id,
+        fromUserId: this.userId,
+        toUserId: m.fromUserId !== this.userId ? m.fromUserId : m.toUserId,
+      };
+
+      this.staffService.replyMessage(replyObj).subscribe(data => {
+        m.replyActive = false;
+        m.isExpanded = false;
+        this.setUpActivityLogs();
+        this.toastr.success('Reply Sent', 'Success', {closeButton: true});
+      });
+    }
+  }
+
   tabChanged(ev) {
     if (ev.index > 0) {
       this.box = 'outbox';

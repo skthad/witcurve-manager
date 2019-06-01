@@ -202,6 +202,7 @@ export class MainComponent implements OnInit {
           this.authenticationService.setUserContext().subscribe(user => {
             localStorage.setItem('schoolInfoId', user.currentAcademicSession.schoolInfo.id);
             localStorage.setItem('user_context', JSON.stringify(user));
+            this.checkLogin();
             this.globalService.getStandardListForSchoolInfo(true);
             this.authenticationService.isLoading = false;
             this.uc = user;

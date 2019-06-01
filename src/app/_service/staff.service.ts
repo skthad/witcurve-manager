@@ -310,5 +310,26 @@ export class StaffService {
     return this.http.get(`${environment.apiUrl}/api/student-standard/standards/${stdId}`);
   }
 
+  readMessageThread(id) {
+    const serviceUrl = `${environment.apiUrl}/api/message-thread/read/message/${id}`;
+    return this.http.patch(serviceUrl, {});
+  }
+
+  approveMeetingRequest(id) {
+    const serviceUrl = `${environment.apiUrl}/api/message-thread/thread-approval/${id}?status=APPROVED`;
+    return this.http.patch(serviceUrl, {});
+  }
+
+  declineMeetingRequest(id) {
+    const serviceUrl = `${environment.apiUrl}/api/message-thread/thread-approval/${id}?status=DECLINED`;
+    return this.http.patch(serviceUrl, {});
+  }
+
+
+  replyMessage(messageBody) {
+    const serviceUrl = `${environment.apiUrl}/api/message-thread/reply-message`;
+    return this.http.post(serviceUrl, messageBody);
+  }
+
   /*--staff messages END--*/
 }
