@@ -32,8 +32,8 @@ export class StaffInAppMessagesComponent implements OnInit {
   inboxType = 'MEETING_REQUEST';
   outboxType = 'MEETING_REQUEST';
   moment = moment;
-  @Input() userName;
   @Input() userId;
+  inboxCount;
   uc;
   isAdmin = true;
   schoolInfoId;
@@ -59,6 +59,22 @@ export class StaffInAppMessagesComponent implements OnInit {
     this.setUpActivityLogs();
   }
 
+  getCount() {
+    this.staffService.getCount(this.userId).subscribe(data => {
+      this.inboxCount = data;
+    });
+  }
+
+  totalInboxCount() {
+    let count = 0;
+    for (const key in this.inboxCount) {
+      if (this.inboxCount[key]) {
+        count += this.inboxCount[key];
+      }
+    }
+    return count;
+  }
+
   setUpActivityLogs() {
     forkJoin(
       this.staffService.getActivityLogUserId(this.userId, 'inbox', 'MEETING_REQUEST'),
@@ -76,15 +92,20 @@ export class StaffInAppMessagesComponent implements OnInit {
       this.outbox.PERSONAL = r4;
       this.outbox.SUBJECT_NOTE = r5;
       this.outbox.ADMIN = r7;
+      this.getCount();
     });
   }
 
   approveRequest(m) {
-
+    this.staffService.approveMeetingRequest(m.id).subscribe(data => {
+      m.status = 'APPROVED';
+    });
   }
 
   declineRequest(m) {
-
+    this.staffService.declineMeetingRequest(m.id).subscribe(data => {
+      m.status = 'DECLINED';
+    });
   }
 
   showComposeModal() {
@@ -133,6 +154,7 @@ export class StaffInAppMessagesComponent implements OnInit {
             mess.read = true;
           }
         }
+        this.getCount();
       });
     }
   }

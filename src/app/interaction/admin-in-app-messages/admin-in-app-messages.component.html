@@ -3,7 +3,7 @@
     <mat-tab>
       <ng-template mat-tab-label>
         <i class="fa fa-inbox"></i>
-        &nbsp;Received
+        &nbsp;Received<small>{{'(' + totalInboxCount() + ' unread)'}}</small>
       </ng-template>
       <div class="padding-15">
         <div class="no-rec" *ngIf="!inbox['totalElements']">No Records</div>

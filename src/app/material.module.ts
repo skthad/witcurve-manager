@@ -1,6 +1,6 @@
 import {NgModule} from '@angular/core';
 import {
-  MatAutocompleteModule,
+  MatAutocompleteModule, MatBadgeModule,
   MatButtonModule,
   MatButtonToggleModule,
   MatCardModule,
@@ -57,6 +57,7 @@ import {
     MatSliderModule,
     MatSlideToggleModule,
     MatSnackBarModule,
+    MatBadgeModule,
     MatSortModule,
     MatTableModule,
     MatTabsModule,
@@ -90,6 +91,7 @@ import {
     MatSidenavModule,
     MatSliderModule,
     MatSlideToggleModule,
+    MatBadgeModule,
     MatSnackBarModule,
     MatSortModule,
     MatTableModule,
