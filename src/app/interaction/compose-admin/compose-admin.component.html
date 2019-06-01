@@ -1,10 +1,24 @@
 <div mat-dialog-title=""><i class="fa fa-pencil-square-o"></i>&nbsp;Compose</div>
 <div mat-dialog-content>
-  <mat-form-field appearance="outline" class="width-98">
+  <mat-radio-group [(ngModel)]="messageTo" aria-label="Message to:">
+    <mat-radio-button class="margin-top-10 margin-bottom-10" value="staff" checked="true">Teacher</mat-radio-button>
+    <mat-radio-button class="margin-top-10 margin-bottom-10 margin-left-20" value="parent">Parent</mat-radio-button>
+  </mat-radio-group>
+
+  <mat-form-field *ngIf="messageTo != 'parent'" appearance="outline" class="width-98">
     <mat-label>Select Staff</mat-label>
-    <mat-select  required [(value)]="selectedStaff" placeholder="Select Standard">
+    <mat-select required [(value)]="selectedStaff" placeholder="Select Standard">
       <mat-option [value]="s" *ngFor="let s of staffList">
         {{s.firstName + '-' + s.lastName + '(' + s.employeeId + ')'}}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field *ngIf="messageTo == 'parent'" appearance="outline" class="width-98">
+    <mat-label>Select Student</mat-label>
+    <mat-select required [(value)]="selectedStudent" placeholder="Select Student">
+      <mat-option [value]="s" *ngFor="let s of studentList">
+        {{s.student.firstName + '-' + s.student.lastName + '(' + s.student.admissionId + ')'}}
       </mat-option>
     </mat-select>
   </mat-form-field>
