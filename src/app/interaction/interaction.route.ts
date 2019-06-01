@@ -50,7 +50,7 @@ const CHILD_ROUTES: Routes = [
       breadcrumb: 'In App Message'
     }
   }, {
-    path: 'admin_in_app',
+    path: 'staff_messages',
     component: AdminViewForStaffInappComponent,
     data: {
       authorities: [],
