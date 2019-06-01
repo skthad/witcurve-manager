@@ -1,6 +1,7 @@
 import {Component, OnInit, Input, Output, EventEmitter, OnChanges} from '@angular/core';
 import {GlobalService} from '../../_service/global.service';
 import {AuthenticationService} from '../../_service/auth.service';
+import { StaffService } from '../../_service/staff.service';
 
 @Component({
   selector: 'sections-dropdown',
@@ -29,6 +30,8 @@ export class SectionsDropdownComponent implements OnInit, OnChanges {
   @Input() isAllSectionsSelectedBasedOnClass = false;
   @Input() sectionsData = [];
   customMultipleSections = [];
+  isTeachingStaff = false;
+  userContext;
   constructor(private globalService: GlobalService,
               private authenticationService: AuthenticationService) {}
 
@@ -36,6 +39,12 @@ export class SectionsDropdownComponent implements OnInit, OnChanges {
     console.log("in sections dropdown init");
     if (!this.isCustomSections) {
       this.authenticationService.getUserContextObservable().subscribe((data) => {
+        this.userContext = data;
+        if (data.currentUser.type === 'TEACHING_STAFF') {
+          this.isTeachingStaff = true;
+        } else {
+          this.isTeachingStaff = false;
+        }
         this.getGradeList();
       });
     } else {
@@ -54,10 +63,14 @@ export class SectionsDropdownComponent implements OnInit, OnChanges {
   }
 
   getGradeList() {
-    this.globalService.getStandardListForSchoolInfo()
-      .subscribe((data) => {
-        this.updateGradesList(data);
-      });
+    if (!this.isTeachingStaff) {
+      this.globalService.getStandardListForSchoolInfo()
+        .subscribe((data) => {
+          this.updateGradesList(data);
+        });
+    } else {
+      this.updateGradesList(this.userContext.staffStandards);
+    }
   }
 
   updateGradesList(data) {

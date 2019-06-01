@@ -44,6 +44,9 @@ export class CreateAssignmentComponent implements OnInit, OnDestroy {
   standardName = '';
   course = null;
   courseTeachersList = [];
+  isTeachingStaff;
+  /***Used only when isTeachingStaff is true***/
+  teachingStaffTeacher = false;
 
   constructor(private authenticationService: AuthenticationService,
               private router: Router,
@@ -66,6 +69,10 @@ export class CreateAssignmentComponent implements OnInit, OnDestroy {
       this.standardId = this.route.snapshot.queryParamMap.get('standardId');
       this.courseId = this.route.snapshot.queryParamMap.get('courseId');
       this.eventId = this.route.snapshot.queryParamMap.get('id');
+      this.isTeachingStaff = this.userContext.currentUser.type === 'TEACHING_STAFF';
+      if (this.isTeachingStaff) {
+        this.teachingStaffTeacher = this.userContext.currentUser.staffDTO;
+      }
       this.globalService.getStandardListForSchoolInfo().subscribe((data) => {
         this.standardName = this.globalService.getStandardNameFromStandardId(parseInt(this.standardId));
       });
@@ -75,9 +82,18 @@ export class CreateAssignmentComponent implements OnInit, OnDestroy {
       this.standardService.getActiveCoursTeachersByStandardId(this.standardId).subscribe((courseTeachers) => {
         for (const courseTeacher of courseTeachers) {
           if (courseTeacher.course.id === parseInt(this.courseId)) {
-            this.courseTeachersList.push(courseTeacher);
-            if (!this.assignment.courseTeacher.id) {
-              this.assignment.courseTeacher.id = courseTeacher.id;
+            if (!this.isTeachingStaff) {
+              this.courseTeachersList.push(courseTeacher);
+              if (!this.assignment.courseTeacher.id) {
+                this.assignment.courseTeacher.id = courseTeacher.id;
+              }
+            } else {
+              if (courseTeacher.teacher.id === this.userContext.currentUser.staffDTO.id) {
+                this.courseTeachersList.push(courseTeacher);
+                if (!this.assignment.courseTeacher.id) {
+                  this.assignment.courseTeacher.id = courseTeacher.id;
+                }
+              }
             }
           }
         }
@@ -183,10 +199,8 @@ export class CreateAssignmentComponent implements OnInit, OnDestroy {
     finalAssignmentObj['type'] = 'ASSIGNMENT';
     finalAssignmentObj['standardId'] = this.standardId;
     finalAssignmentObj['schoolInfoId'] = this.schoolInfoId;
-
-    console.log(finalAssignmentObj);
-    this.settingsService.createEvent([finalAssignmentObj]).subscribe((data) => {
-      if (!this.isEdit) {
+    if (!this.isEdit) {
+      this.settingsService.createEvent([finalAssignmentObj]).subscribe((data) => {
         const courseContents = [];
         for (const courseContent of finalAssignmentObj.topics) {
           courseContents.push({
@@ -202,13 +216,18 @@ export class CreateAssignmentComponent implements OnInit, OnDestroy {
         }, (err) => {
           this.toastr.error(err, 'Error', {closeButton: true});
         });
-      } else {
+
+      }, err => {
+        this.toastr.error(err, 'Error', {closeButton: true});
+      });
+    } else {
+      this.settingsService.updateEvent([finalAssignmentObj]).subscribe((data) => {
         this.toastr.success('Successfully updated assignment', 'Error', {closeButton: true});
         this.cancelCreateorEdit();
-      }
-    }, err => {
-      this.toastr.error(err, 'Error', {closeButton: true});
-    });
+      }, err => {
+        this.toastr.error(err, 'Error', {closeButton: true});
+      });
+    }
   }
 
   removeAssignment(assignment) {

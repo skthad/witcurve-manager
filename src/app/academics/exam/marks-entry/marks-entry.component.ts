@@ -189,16 +189,24 @@ export class MarksEntryComponent implements OnInit {
   saveCourseMarks(ecd) {
     const studentsMarksObj = [];
     const students = Object.keys(this.studentIdsWithMarksAndCourses);
+    const courseLabel = ecd.course.masterSubject + ' (' + ecd.course.courseCode + ')';
+    const fullMarks = ecd.fullMarks;
+    let hasError = false;
     for (const studentId of students) {
       const studentMarksObj = this.getStudentMarksObj(studentId, ecd.id);
       if (studentMarksObj) {
-        studentsMarksObj.push(studentMarksObj);
+        if (studentMarksObj.marks <= fullMarks) {
+          studentsMarksObj.push(studentMarksObj);
+        } else {
+          this.toastr.error(`Maximum marks for ${courseLabel} is ${fullMarks}`, 'Error', { closeButton: true });
+          hasError = true;
+          break;
+        }
       }
     }
-    if (studentsMarksObj.length > 0) {
+    if (!hasError && studentsMarksObj.length > 0) {
       this.examService.createStudentMarksForExam(studentsMarksObj, ecd.id).subscribe((res) => {
         ecd.isEdit = false;
-        console.log(res);
       }, err => {
         this.toastr.error(err, 'Error', { closeButton: true });
       });

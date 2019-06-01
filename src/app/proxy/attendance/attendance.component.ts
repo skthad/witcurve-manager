@@ -5,6 +5,7 @@ import { StudentService } from '../../_service/student.service';
 import { AuthenticationService } from '../../_service/auth.service';
 import { AuthoritiesService } from '../../_service/authorities.service';
 import { Router } from '@angular/router';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-attendance',
@@ -30,9 +31,11 @@ export class AttendanceComponent implements OnInit {
   staffStandards = [];
   schoolInfoId;
   subscriptionList: Subscription[] = [];
+  isEdit = false;
 
   constructor(private authenticationService: AuthenticationService,
               private studentService: StudentService,
+              private toastr: ToastrService,
               private router: Router) {
     this.userContext = this.authenticationService.getUserContext();
   }
@@ -79,6 +82,67 @@ export class AttendanceComponent implements OnInit {
         }
       }
     });
+  }
+
+  saveAllAttendance() {
+    const existingAttendance = [];
+    const newAttendance = [];
+    for (const stud of this.studentList) {
+      if (stud.attendance) {
+        const attObj = {
+          'name': 'Attendance',
+          'description': null,
+          'type': 'ATTENDANCE',
+          'date': moment().format('YYYY-MM-DD'),
+          'eventStartTime': null,
+          'eventEndTime': null,
+          'studentId': stud.id,
+          'standardId': this.standardId,
+          'grade': null,
+          'attendanceType': stud.attendance,
+          'schoolInfoId': null
+        };
+        if (stud.eventId) {
+          attObj['id'] = stud.eventId;
+          existingAttendance.push(attObj);
+        } else {
+          newAttendance.push(attObj);
+        }
+      }
+    }
+    const requests = [];
+    let hasNewAttendance = false;
+    let hasExistingAttendance = false;
+    if (newAttendance.length > 0) {
+      requests.push(this.studentService.takeAttendance(newAttendance));
+      hasNewAttendance = true;
+    }
+    if (existingAttendance.length > 0) {
+      requests.push(this.studentService.updateAttendance(existingAttendance));
+      hasExistingAttendance = true;
+    }
+    if (hasNewAttendance || hasExistingAttendance) {
+      forkJoin(
+        requests
+      ).subscribe(([r1, r2]) => {
+        this.isEdit = false;
+        const res = hasNewAttendance ? r1: [];
+        for (const st of this.studentList) {
+          for (const stud of res) {
+            if (stud.studentId === st.id) {
+              st.attendance = stud.attendanceType;
+              st.eventId = stud.id;
+              st.isSaved = true;
+            }
+          }
+        }
+      }, error => {
+        console.log(error);
+        this.toastr.error(error, 'Error', { closeButton: true });
+      });
+    } else {
+      this.isEdit = false;
+    }
   }
 
   saveAtt(stud) {

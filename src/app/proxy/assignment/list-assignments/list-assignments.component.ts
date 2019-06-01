@@ -44,6 +44,9 @@ export class ListAssignmentsComponent  implements OnInit, OnDestroy {
   dataSource: MatTableDataSource<any>;
   @ViewChild(MatPaginator) paginator: MatPaginator;
   @ViewChild(MatSort) sort: MatSort;
+  isTeachingStaff = false;
+  /***Used only when isTeachingStaff is true***/
+  courseTeachersList = [];
 
   constructor(private authenticationService: AuthenticationService,
               private router: Router,
@@ -66,7 +69,12 @@ export class ListAssignmentsComponent  implements OnInit, OnDestroy {
       this.staffId = this.userContext.currentUser.id;
       this.startDate = moment(new Date(this.userContext.currentSessionStartDate)).format('YYYY-MM-DD');
       this.endDate = moment(this.userContext.currentSessionEndDate).format('YYYY-MM-DD');
-
+      this.isTeachingStaff = this.userContext.currentUser.type === 'TEACHING_STAFF';
+      if (this.isTeachingStaff) {
+        this.staffService.getResponsibilitiesByStaffId(this.userContext.currentUser.staffDTO.id).subscribe((data) => {
+          this.courseTeachersList = data;
+        })
+      }
       this.subscriptionList.push(this.confirmPopupService.confirmDelete.subscribe((assignment) => {
         this.removeAssignment(assignment);
       }));
@@ -96,19 +104,33 @@ export class ListAssignmentsComponent  implements OnInit, OnDestroy {
     this.standardId = null;
     this.setInitialValues();
     this.courseList = [];
-    this.syllabusService.getCoursesBySchoolInfoIdandGrade(this.grade).subscribe(courses => {
-      console.log(courses);
-      this.courseList = courses;
-    });
+    if (!this.isTeachingStaff) {
+      this.syllabusService.getCoursesBySchoolInfoIdandGrade(this.grade).subscribe(courses => {
+        this.courseList = courses;
+      }, error => {
+        console.log(error);
+        this.toastr.error(error, 'Error', {closeButton: true});
+      });
+    }
   }
 
   sectionChanged($event) {
     this.standardId = $event;
     this.setInitialValues();
+    if (this.isTeachingStaff) {
+      this.courseList = [];
+      for (const courseTeacher of this.courseTeachersList) {
+        if (courseTeacher.standard.id === this.standardId) {
+          this.courseList.push(courseTeacher.course);
+        }
+      }
+    }
   }
 
   setInitialValues() {
     this.selectedCourse = null;
+    this.totalElements = 0;
+    this.page = 1;
   }
 
   courseChanged() {
@@ -122,7 +144,8 @@ export class ListAssignmentsComponent  implements OnInit, OnDestroy {
     }, error => {
         this.assignmentsData = [];
         this.hasCourseTeacher = false;
-      })
+        this.toastr.error(error, 'Error', { closeButton: true });
+    })
   }
 
   getDatesLabel(assignment) {

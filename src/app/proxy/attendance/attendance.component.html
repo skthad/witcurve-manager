@@ -14,7 +14,11 @@
       <th>#</th>
       <th>NAME</th>
       <th>Admission ID</th>
-      <th>MARK ATTENDANCE</th>
+      <th>
+        MARK ATTENDANCE &nbsp;
+        <a (click)="isEdit = true;" *ngIf="!isEdit"><i class="fa fa-pencil"></i></a>
+        <a (click)="saveAllAttendance()" *ngIf="isEdit"><i class="fa fa-save"></i></a>
+      </th>
     </tr>
     </thead>
 
@@ -23,20 +27,13 @@
       <td>{{i + 1}}</td>
       <td>{{st.firstName + ' ' + st.lastName}}</td>
       <td>{{st.admissionId}}</td>
-      <td>
-        <div *ngIf="st.isSaved">
-          {{st.attendance}}
-          &nbsp;
-          <a (click)="st.isSaved = false;"><i class="fa fa-pencil"></i></a>
-        </div>
-
-        <div *ngIf="!st.isSaved">
-          <select [(ngModel)]="st.attendance">
-            <option [value]="type.value" *ngFor="let type of attTypes">{{type.name}}</option>
-          </select>
-          &nbsp;
-          <a (click)="saveAtt(st)"><i class="fa fa-save"></i></a>
-        </div>
+      <td *ngIf="!isEdit">
+        {{st.attendance}}
+      </td>
+      <td *ngIf="isEdit">
+        <select [(ngModel)]="st.attendance">
+          <option [value]="type.value" *ngFor="let type of attTypes">{{type.name}}</option>
+        </select>
       </td>
     </tr>
     </tbody>
