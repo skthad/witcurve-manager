@@ -93,6 +93,14 @@ export class StaffInAppMessagesComponent implements OnInit {
       disableClose: true,
       data: 'Do you confirm deletion of this Thread',
     });
+
+    dialogRef.afterClosed().subscribe(result => {
+      console.log(result);
+      if (result) {
+        this.setUpActivityLogs();
+        this.toastr.success(result, 'Success', {closeButton: true});
+      }
+    });
   }
 
   deleteThread(m) {

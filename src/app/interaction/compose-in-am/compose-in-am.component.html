@@ -10,7 +10,7 @@
         Personal
       </mat-option>
       <mat-option value="SUBJECT_NOTE">
-        Group Message
+        Group Messages
       </mat-option>
       <mat-option value="ADMIN">
         Admin
@@ -21,7 +21,7 @@
   <div class="row" *ngIf="messageType == 'MEETING_REQUEST'">
     <div class="col-md-6">
       <mat-form-field class="width-98">
-        <input required matInput [matDatepicker]="picker1" [min]="currentDate" placeholder="Meeting Date" autocomplete="new-password">
+        <input required matInput [(ngModel)]="meetingDate" [matDatepicker]="picker1" [min]="currentDate" placeholder="Meeting Date" autocomplete="new-password">
         <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
         <mat-datepicker #picker1></mat-datepicker>
       </mat-form-field>
@@ -32,11 +32,20 @@
     </div>
   </div>
 
-  <mat-form-field class="width-98" *ngIf="messageType == 'SUBJECT_NOTE'">
+  <mat-form-field class="width-98" *ngIf="messageType != 'ADMIN'">
     <mat-label>Select Standard</mat-label>
-    <mat-select required [(value)]="selectedStandard" placeholder="Select Standard">
-      <mat-option [value]="s.id" *ngFor="let s of staffStandard">
-        {{s.grade + '-' + s.section}}
+    <mat-select (selectionChange)="getStudents()" required [(value)]="selectedCourse" placeholder="Select Standard">
+      <mat-option [value]="s" *ngFor="let s of staffStandardCourses">
+        {{s.standard.grade + '-' + s.standard.section + '(' + s.course.masterSubject + ')'}}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field class="width-98" *ngIf="messageType != 'ADMIN' && messageType != 'SUBJECT_NOTE'">
+    <mat-label>Select Student</mat-label>
+    <mat-select required [(value)]="selectedStudent" placeholder="Select Standard">
+      <mat-option [value]="s" *ngFor="let s of studentStandardList">
+        {{s.student.firstName + '-' + s.student.lastName + '(' + s.student.admissionId + ')'}}
       </mat-option>
     </mat-select>
   </mat-form-field>
