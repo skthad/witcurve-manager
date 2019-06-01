@@ -24,6 +24,7 @@ export class AdminInAppMessagesComponent implements OnInit {
   userId;
   inbox;
   outbox;
+  inboxCount;
 
   constructor(private authService: AuthenticationService, private router: Router, private toastr: ToastrService,
               private settingsService: SettingsService, public dialog: MatDialog, private globalService: GlobalService,
@@ -49,6 +50,7 @@ export class AdminInAppMessagesComponent implements OnInit {
     ).subscribe(([r1, r2]) => {
       this.inbox = r1;
       this.outbox = r2;
+      this.getCount();
     });
   }
 
@@ -84,12 +86,48 @@ export class AdminInAppMessagesComponent implements OnInit {
     });
   }
 
+  getCount() {
+    this.staffService.getCount(this.userId).subscribe(data => {
+      this.inboxCount = data;
+    });
+  }
+
+  totalInboxCount() {
+    let count = 0;
+    for (const key in this.inboxCount) {
+      if (this.inboxCount[key]) {
+        count += this.inboxCount[key];
+      }
+    }
+    return count;
+  }
+
   showDetail(m) {
     if (!m.isExpanded) {
       m.isExpanded = true;
     } else {
       m.isExpanded = false;
     }
+
+    if (this.isUnread(m) === 'bold') {
+      this.staffService.readMessageThread(m.id).subscribe(data => {
+        for (const mess of m.messageDTOs) {
+          if (!mess.read && mess.toUserId === this.userId) {
+            mess.read = true;
+          }
+        }
+        this.getCount();
+      });
+    }
+  }
+
+  isUnread(m) {
+    for (const mess of m.messageDTOs) {
+      if (!mess.read && mess.toUserId === this.userId) {
+        return 'bold';
+      }
+    }
+    return 'normal';
   }
 
   activateReply(m) {
