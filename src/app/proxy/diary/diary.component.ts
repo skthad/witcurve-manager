@@ -9,6 +9,7 @@ import { GlobalService } from '../../_service/global.service';
 import { StudentService } from '../../_service/student.service';
 import { Router } from '@angular/router';
 import { SyllabusService } from '../../_service/syllabus.service';
+import { SettingsService } from 'src/app/_service/settings.service';
 
 @Component({
   selector: 'app-diary',
@@ -38,6 +39,7 @@ export class DiaryComponent implements OnInit {
   constructor(private staffServece: StaffService,
               private authenticationService: AuthenticationService,
               private staffService: StaffService,
+              private settingsService: SettingsService,
               private syllabusService: SyllabusService,
               private toastr: ToastrService,
               private globalSerive: GlobalService,
@@ -74,12 +76,12 @@ export class DiaryComponent implements OnInit {
       if (!existingCourseContents.includes(courseId)) {
         courseIds.push(courseId);
       }
-    })
+    });
     if (courseIds.length > 0) {
       const requests = [];
       courseIds.map((id) => {
-        requests.push(this.syllabusService.getCourseContentsByCourseForATeacher(id))
-      })
+        requests.push(this.syllabusService.getCourseContentsByCourseForATeacher(id));
+      });
       forkJoin(requests).subscribe((data) => {
         courseIds.map((id, index) => {
           this.coursesWithContentObj[id] = data[index];
@@ -90,14 +92,14 @@ export class DiaryComponent implements OnInit {
                 label: courseContent.index,
                 id: courseContent.id,
                 courseContent: courseContent,
-              })
+              });
               this.courseContentObj[courseContent.id] = courseContent;
             }
 
-          })
-        })
+          });
+        });
         this.isStaffChanged = true;
-      })
+      });
     } else {
       this.isStaffChanged = true;
     }
@@ -128,6 +130,8 @@ export class DiaryComponent implements OnInit {
         }
       });
       this.getCourseContent();
+      const courseContentRequests = [];
+      const eventIds = [];
       responseList[1].forEach((scd) => {
         if (!scd.gsd.recess && scd.dayOfWeek === this.days[moment().isoWeekday() - 1]) {
           this.isClassesAvailableForToday = true;
@@ -142,9 +146,11 @@ export class DiaryComponent implements OnInit {
             standard: scd.gsd.standard.id,
             periodStartTime: this.globalSerive.addAMorPMtoTime(scd.gsd.start),
             periodEndTime: this.globalSerive.addAMorPMtoTime(endTime),
-          }
+          };
           responseList[0].forEach((diaryUpdate) => {
             if (diaryUpdate.type === 'DAILY_UPDATE' && scd.id === diaryUpdate.scd.id) {
+              courseContentRequests.push(this.staffService.getCourseContentsByEvent(diaryUpdate.id));
+              eventIds.push(diaryUpdate.id);
               isDiaryExist = true;
               this.diaryData.push({
                 isNew: false,
@@ -159,15 +165,40 @@ export class DiaryComponent implements OnInit {
             this.diaryData.push({
               isNew: true,
               scd: scd,
-              description: "",
+              description: '',
               ...diaryObj,
-            })
+            });
           }
         }
-      })
+      });
+      this.getCourseContentsForDiary(courseContentRequests, eventIds);
     }, (err) => {
       this.toastr.error(err, 'Error', { closeButton: true });
     });
+  }
+
+  getCourseContentsForDiary(requests, eventIds) {
+    forkJoin(requests).subscribe((data) => {
+      let index = 0;
+      for (const eventId of eventIds) {
+        for (const diary of this.diaryData) {
+          if (diary.id === eventId && data[index]) {
+            const cc = data[index];
+            // @ts-ignore
+            for (const courseContent of cc) {
+              if (!diary['selectedCourseContents']) {
+                diary['selectedCourseContents'] = [];
+              }
+              if (!diary['selectedCourseContents'].includes(courseContent.id) && courseContent.parentContentId) {
+                diary['selectedCourseContents'].push(courseContent.id);
+              }
+            }
+            break;
+          }
+        }
+        index++;
+      }
+    })
   }
 
   changeSelectedStaff(staff) {
@@ -179,6 +210,18 @@ export class DiaryComponent implements OnInit {
         this.updatedDiaryData();
       }
     }
+  }
+  getCourseContentData(selectedCourseContents, eventId) {
+    const courseContents = [];
+    for (const courseContentId of selectedCourseContents) {
+      courseContents.push({
+        "eventId": eventId,
+        "courseContent": {
+          "id": courseContentId
+        }
+      })
+    }
+    return courseContents;
   }
 
   submitDiary(diaryData) {
@@ -199,22 +242,33 @@ export class DiaryComponent implements OnInit {
       date: moment().format('YYYY-MM-DD'),
       standardId: diaryData.standardId,
       schoolInfoId: parseInt(this.schoolInfoId, 10),
-    }
+    };
     if (diaryData.isNew) {
       this.staffService.createEvents([event]).subscribe((data) => {
-        this.toastr.success('Diary Added', 'Success', { closeButton: true });
-        this.updatedDiaryData();
+        const courseContents = this.getCourseContentData(diaryData.selectedCourseContents, data[0].id);
+        this.settingsService.linkCourseContent(courseContents, data[0].id).subscribe((d) => {
+          this.toastr.success('Diary Added', 'Success', { closeButton: true });
+          this.updatedDiaryData();
+        }, (err) => {
+          this.toastr.error(err, 'Error', { closeButton: true });
+        });
       }, (err) => {
         this.toastr.error(err, 'Error', { closeButton: true });
-      })
+      });
     } else {
       event['id'] = diaryData.id;
       this.staffService.updateEvents([event]).subscribe((data) => {
-        this.toastr.success('Diary Updated', 'Success', { closeButton: true });
-        this.updatedDiaryData();
+        const courseContents = this.getCourseContentData(diaryData.selectedCourseContents, data[0].id);
+        console.log(courseContents);
+        this.settingsService.linkCourseContent(courseContents, data[0].id).subscribe((d) => {
+          this.toastr.success('Diary Updated', 'Success', { closeButton: true });
+          this.updatedDiaryData();
+        }, (err) => {
+          this.toastr.error(err, 'Error', { closeButton: true });
+        });
       }, (err) => {
         this.toastr.error(err, 'Error', { closeButton: true });
-      })
+      });
     }
   }
 }
