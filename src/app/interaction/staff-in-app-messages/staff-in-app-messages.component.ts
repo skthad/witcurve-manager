@@ -125,6 +125,16 @@ export class StaffInAppMessagesComponent implements OnInit {
     } else {
       m.isExpanded = false;
     }
+
+    if (this.isUnread(m) === 'bold') {
+      this.staffService.readMessageThread(m.id).subscribe(data => {
+        for (const mess of m.messageDTOs) {
+          if (!mess.read && mess.toUserId === this.userId) {
+            mess.read = true;
+          }
+        }
+      });
+    }
   }
 
   activateReply(m) {
@@ -134,6 +144,15 @@ export class StaffInAppMessagesComponent implements OnInit {
     } else {
       m.replyActive = false;
     }
+  }
+
+  isUnread(m) {
+    for (const mess of m.messageDTOs) {
+      if (!mess.read && mess.toUserId === this.userId) {
+        return 'bold';
+      }
+    }
+    return 'normal';
   }
 
   sendReply(m) {

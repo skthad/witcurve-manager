@@ -25,9 +25,9 @@
             <div class="tab-pane fade show active" id="meeting-request-inbox" role="tabpanel" aria-labelledby="meeting-request-inbox">
               <div class="no-rec" *ngIf="!inbox['MEETING_REQUEST']['totalElements']">No Records</div>
               <div class="message-container" *ngFor="let m of inbox['MEETING_REQUEST']['content']; let index;">
-                <div class="row">
+                <div class="row" [ngClass]="isUnread(m)">
                   <div class="col-md-4">
-                    <span class="link-s" (click)="showDetail(m)">
+                    <span class="link" (click)="showDetail(m)">
                       {{'From: ' + (m.messageDTOs[0].fromUserId != userId ? m.messageDTOs[0].fromUserName : m.messageDTOs[0].toUserName)}}
                       &nbsp;
                       <i *ngIf="!m.isExpanded" class="fa fa-angle-down font-18" ></i>
@@ -54,36 +54,38 @@
                     </div>
                   </div>
 
-                  <div class="col-md-12" *ngIf="m.isExpanded">
-                    <div class="padding-15">
-                      <div class="subject margin-bottom-20">
-                        <b>Subject: {{m.messageDTOs[0].subject}}</b>
+
+                </div>
+
+                <div class="col-md-12 border-top" *ngIf="m.isExpanded">
+                  <div class="padding-15">
+                    <div class="subject margin-bottom-20">
+                      <b>Subject: {{m.messageDTOs[0].subject}}</b>
+                    </div>
+                    <div class="thread-unit margin-bottom-20 border-bottom" *ngFor="let tu of m.messageDTOs">
+                      <div class="title">
+                        <i>From: {{tu.fromUserName}}</i>
                       </div>
-                      <div class="thread-unit margin-bottom-20" *ngFor="let tu of m.messageDTOs">
-                        <div class="title">
-                          <i>From: {{tu.fromUserName}}</i>
-                        </div>
-                        <div class="message">
-                          {{tu.body}}<br>
-                          Meeting Date: {{moment(m.meetingDate).format('DD/MM/YYYY')}}<br>
-                          Meeting Time: {{gs.convertTimeValuetoTime(m.meetingTime)}}
-                        </div>
+                      <div class="message">
+                        {{tu.body}}<br>
+                        Meeting Date: {{moment(m.meetingDate).format('DD/MM/YYYY')}}<br>
+                        Meeting Time: {{gs.convertTimeValuetoTime(m.meetingTime)}}
                       </div>
                     </div>
+                  </div>
 
-                    <div class="margin-top-15" *ngIf="!isAdmin">
-                      <div class="link" (click)="activateReply(m)" *ngIf="!m.replyActive">
-                        <i class="fa fa-reply"></i>&nbsp;Reply
-                      </div>
-                      <div *ngIf="m.replyActive">
-                        <mat-form-field appearance="outline" class="width-98">
-                          <mat-label>Message Body</mat-label>
-                          <textarea [(ngModel)]="m.messageBody" style="height: 100px" required matInput placeholder="Body" autocomplete="new-password"></textarea>
-                        </mat-form-field>
-                        <div>
-                          <button class="inline-block" mat-flat-button color="primary" (click)="activateReply(m)"><i class="fa fa-close"></i>&nbsp;Cancel</button>
-                          <button class="inline-block margin-left-10" mat-flat-button color="warn" (click)="sendReply(m)"><i class="fa fa-send-o"></i>&nbsp;Send</button>
-                        </div>
+                  <div class="margin-top-15" *ngIf="!isAdmin">
+                    <div class="link" (click)="activateReply(m)" *ngIf="!m.replyActive">
+                      <i class="fa fa-reply"></i>&nbsp;Reply
+                    </div>
+                    <div *ngIf="m.replyActive">
+                      <mat-form-field appearance="outline" class="width-98">
+                        <mat-label>Message Body</mat-label>
+                        <textarea [(ngModel)]="m.messageBody" style="height: 100px" required matInput placeholder="Body" autocomplete="new-password"></textarea>
+                      </mat-form-field>
+                      <div>
+                        <button class="inline-block" mat-flat-button color="primary" (click)="activateReply(m)"><i class="fa fa-close"></i>&nbsp;Cancel</button>
+                        <button class="inline-block margin-left-10" mat-flat-button color="warn" (click)="sendReply(m)"><i class="fa fa-send-o"></i>&nbsp;Send</button>
                       </div>
                     </div>
                   </div>
@@ -94,9 +96,9 @@
             <div class="tab-pane fade show" id="personal-inbox" role="tabpanel" aria-labelledby="personal-inbox">
               <div class="no-rec" *ngIf="!inbox['PERSONAL']['totalElements']">No Records</div>
               <div class="message-container" *ngFor="let m of inbox['PERSONAL']['content']; let index;">
-                <div class="row">
+                <div class="row" [ngClass]="isUnread(m)">
                   <div class="col-md-4">
-                    <span class="link-s" (click)="showDetail(m)">
+                    <span class="link" (click)="showDetail(m)">
                       {{'From: ' + (m.messageDTOs[0].fromUserId != userId ? m.messageDTOs[0].fromUserName : m.messageDTOs[0].toUserName)}}
                       &nbsp;
                       <i *ngIf="!m.isExpanded" class="fa fa-angle-down font-18" ></i>
@@ -155,9 +157,9 @@
             <div class="tab-pane fade show" id="admin-inbox" role="tabpanel" aria-labelledby="personal-inbox">
               <div class="no-rec" *ngIf="!inbox['ADMIN']['totalElements']">No Records</div>
               <div class="message-container" *ngFor="let m of inbox['ADMIN']['content']; let index;">
-                <div class="row">
+                <div class="row" [ngClass]="isUnread(m)">
                   <div class="col-md-4">
-                    <span class="link-s" (click)="showDetail(m)">
+                    <span class="link" (click)="showDetail(m)">
                       {{'From: ' + (m.messageDTOs[0].fromUserId != userId ? m.messageDTOs[0].fromUserName : m.messageDTOs[0].toUserName)}}
                       &nbsp;
                       <i *ngIf="!m.isExpanded" class="fa fa-angle-down font-18" ></i>
@@ -247,9 +249,9 @@
             <div class="tab-pane fade show active" id="meeting-request-outbox" role="tabpanel" aria-labelledby="meeting-request-outbox">
               <div class="no-rec" *ngIf="!outbox['MEETING_REQUEST']['totalElements']">No Records</div>
               <div class="message-container" *ngFor="let m of outbox['MEETING_REQUEST']['content']; let index;">
-                <div class="row">
+                <div class="row" [ngClass]="isUnread(m)">
                   <div class="col-md-4">
-                    <span class="link-s" (click)="showDetail(m)">
+                    <span class="link" (click)="showDetail(m)">
                       {{'To: ' + (m.messageDTOs[0].toUserId != userId ? m.messageDTOs[0].toUserName : m.messageDTOs[0].fromUserName)}}
                       &nbsp;
                       <i *ngIf="!m.isExpanded" class="fa fa-angle-down font-18" ></i>
@@ -269,50 +271,50 @@
                       <i *ngIf="isAdmin" (click)="deleteThread(m)" class="fa fa-trash link-red"></i>
                     </div>
                   </div>
+                </div>
 
-                  <div class="col-md-12" *ngIf="m.isExpanded">
-                    <div class="padding-15">
-                      <div class="subject margin-bottom-20">
-                        <b>Subject: {{m.messageDTOs[0].subject}}</b>
-                      </div>
-                      <div class="thread-unit margin-bottom-20" *ngFor="let tu of m.messageDTOs">
-                        <div class="title">
-                          <i>From: {{tu.fromUserName}}</i>
-                        </div>
-                        <div class="message">
-                          {{tu.body}}<br>
-                          Meeting Date: {{moment(m.meetingDate).format('DD/MM/YYYY')}}<br>
-                          Meeting Time: {{gs.convertTimeValuetoTime(m.meetingTime)}}
-                        </div>
-                      </div>
+                <div class="col-md-12" *ngIf="m.isExpanded">
+                  <div class="padding-15">
+                    <div class="subject margin-bottom-20">
+                      <b>Subject: {{m.messageDTOs[0].subject}}</b>
                     </div>
-
-                    <div class="margin-top-15" *ngIf="!isAdmin">
-                      <div class="link" (click)="activateReply(m)" *ngIf="!m.replyActive">
-                        <i class="fa fa-reply"></i>&nbsp;Reply
+                    <div class="thread-unit margin-bottom-20" *ngFor="let tu of m.messageDTOs">
+                      <div class="title">
+                        <i>From: {{tu.fromUserName}}</i>
                       </div>
-                      <div *ngIf="m.replyActive">
-                        <mat-form-field appearance="outline" class="width-98">
-                          <mat-label>Message Body</mat-label>
-                          <textarea [(ngModel)]="m.messageBody" style="height: 100px" required matInput placeholder="Body" autocomplete="new-password"></textarea>
-                        </mat-form-field>
-                        <div>
-                          <button class="inline-block" mat-flat-button color="primary" (click)="activateReply(m)"><i class="fa fa-close"></i>&nbsp;Cancel</button>
-                          <button class="inline-block margin-left-10" mat-flat-button color="warn" (click)="sendReply(m)"><i class="fa fa-send-o"></i>&nbsp;Send</button>
-                        </div>
+                      <div class="message">
+                        {{tu.body}}<br>
+                        Meeting Date: {{moment(m.meetingDate).format('DD/MM/YYYY')}}<br>
+                        Meeting Time: {{gs.convertTimeValuetoTime(m.meetingTime)}}
                       </div>
                     </div>
                   </div>
+
+                  <div class="margin-top-15" *ngIf="!isAdmin">
+                    <div class="link" (click)="activateReply(m)" *ngIf="!m.replyActive">
+                      <i class="fa fa-reply"></i>&nbsp;Reply
+                    </div>
+                    <div *ngIf="m.replyActive">
+                      <mat-form-field appearance="outline" class="width-98">
+                        <mat-label>Message Body</mat-label>
+                        <textarea [(ngModel)]="m.messageBody" style="height: 100px" required matInput placeholder="Body" autocomplete="new-password"></textarea>
+                      </mat-form-field>
+                      <div>
+                        <button class="inline-block" mat-flat-button color="primary" (click)="activateReply(m)"><i class="fa fa-close"></i>&nbsp;Cancel</button>
+                        <button class="inline-block margin-left-10" mat-flat-button color="warn" (click)="sendReply(m)"><i class="fa fa-send-o"></i>&nbsp;Send</button>
+                      </div>
+                    </div>
                   </div>
+                </div>
               </div>
             </div>
 
             <div class="tab-pane fade show" id="personal-outbox" role="tabpanel" aria-labelledby="personal-outbox">
               <div class="no-rec" *ngIf="!outbox['PERSONAL']['totalElements']">No Records</div>
               <div class="message-container" *ngFor="let m of outbox['PERSONAL']['content']; let index;">
-                <div class="row">
+                <div class="row" [ngClass]="isUnread(m)">
                   <div class="col-md-4">
-                    <span class="link-s" (click)="showDetail(m)">
+                    <span class="link" (click)="showDetail(m)">
                       {{'To: ' + (m.messageDTOs[0].toUserId != userId ? m.messageDTOs[0].toUserName : m.messageDTOs[0].fromUserName)}}
                       &nbsp;
                       <i *ngIf="!m.isExpanded" class="fa fa-angle-down font-18" ></i>
@@ -371,9 +373,9 @@
             <div class="tab-pane fade show" id="sub-outbox" role="tabpanel" aria-labelledby="sub-outbox">
               <div class="no-rec" *ngIf="!outbox['SUBJECT_NOTE']['totalElements']">No Records</div>
               <div class="message-container" *ngFor="let m of outbox['SUBJECT_NOTE']['content']; let index;">
-                <div class="row">
+                <div class="row" [ngClass]="isUnread(m)">
                   <div class="col-md-4">
-                    <span class="link-s" (click)="showDetail(m)">
+                    <span class="link" (click)="showDetail(m)">
                       {{'Subject: ' + m.messageDTOs[0].subject}}
                       &nbsp;
                       <i *ngIf="!m.isExpanded" class="fa fa-angle-down font-18" ></i>
@@ -416,9 +418,9 @@
             <div class="tab-pane fade show" id="admin-outbox" role="tabpanel" aria-labelledby="personal-inbox">
               <div class="no-rec" *ngIf="!outbox['ADMIN']['totalElements']">No Records</div>
               <div class="message-container" *ngFor="let m of outbox['ADMIN']['content']; let index;">
-                <div class="row">
+                <div class="row" [ngClass]="isUnread(m)">
                   <div class="col-md-4">
-                    <span class="link-s" (click)="showDetail(m)">
+                    <span class="link" (click)="showDetail(m)">
                       {{'From: ' + (m.messageDTOs[0].fromUserId != userId ? m.messageDTOs[0].fromUserName : m.messageDTOs[0].toUserName)}}
                       &nbsp;
                       <i *ngIf="!m.isExpanded" class="fa fa-angle-down font-18" ></i>

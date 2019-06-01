@@ -8,14 +8,14 @@
       <div class="padding-15">
         <div class="no-rec" *ngIf="!inbox['totalElements']">No Records</div>
         <div class="message-container" *ngFor="let m of inbox['content']; let index;">
-          <div class="row">
+          <div class="row" [ngClass]="isUnread(m)">
             <div class="col-md-4">
-                    <span class="link-s" (click)="showDetail(m)">
-                      {{'From: ' + (m.messageDTOs[0].fromUserId != userId ? m.messageDTOs[0].fromUserName : m.messageDTOs[0].toUserName)}}
-                      &nbsp;
-                      <i *ngIf="!m.isExpanded" class="fa fa-angle-down font-18" ></i>
-                      <i *ngIf="m.isExpanded" class="fa fa-angle-up font-18"></i>
-                    </span>
+              <span class="link" (click)="showDetail(m)">
+                {{'From: ' + (m.messageDTOs[0].fromUserId != userId ? m.messageDTOs[0].fromUserName : m.messageDTOs[0].toUserName)}}
+                &nbsp;
+                <i *ngIf="!m.isExpanded" class="fa fa-angle-down font-18" ></i>
+                <i *ngIf="m.isExpanded" class="fa fa-angle-up font-18"></i>
+              </span>
             </div>
 
             <div class="col-md-4">
@@ -75,14 +75,14 @@
       <div class="padding-15">
         <div class="no-rec" *ngIf="!outbox['totalElements']">No Records</div>
         <div class="message-container" *ngFor="let m of outbox['content']; let index;">
-          <div class="row">
+          <div class="row" [ngClass]="isUnread(m)">
             <div class="col-md-4">
-                    <span class="link-s" (click)="showDetail(m)">
-                      {{'From: ' + (m.messageDTOs[0].fromUserId != userId ? m.messageDTOs[0].fromUserName : m.messageDTOs[0].toUserName)}}
-                      &nbsp;
-                      <i *ngIf="!m.isExpanded" class="fa fa-angle-down font-18" ></i>
-                      <i *ngIf="m.isExpanded" class="fa fa-angle-up font-18"></i>
-                    </span>
+              <span class="link" (click)="showDetail(m)">
+                {{'From: ' + (m.messageDTOs[0].fromUserId != userId ? m.messageDTOs[0].fromUserName : m.messageDTOs[0].toUserName)}}
+                &nbsp;
+                <i *ngIf="!m.isExpanded" class="fa fa-angle-down font-18" ></i>
+                <i *ngIf="m.isExpanded" class="fa fa-angle-up font-18"></i>
+              </span>
             </div>
 
             <div class="col-md-4">

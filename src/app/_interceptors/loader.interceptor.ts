@@ -35,17 +35,40 @@ export class HTTPListener implements HttpInterceptor {
     req: HttpRequest<any>,
     next: HttpHandler
   ): Observable<HttpEvent<any>> {
-    this.status.setHttpStatus(true);
-    return next.handle(req).pipe(
-      map(event => {
-        return event;
-      }),
-      catchError(error => {
-        return Observable.throw(error);
-      }),
-      finalize(() => {
-        this.status.setHttpStatus(false);
-      })
-    );
+    let flag = true;
+    const exempt = ['/message-thread/read/message', ];
+    for (const e of exempt) {
+      if (req.url.includes(e)) {
+        flag = false;
+      }
+    }
+
+    if (flag) {
+      this.status.setHttpStatus(true);
+      return next.handle(req).pipe(
+        map(event => {
+          return event;
+        }),
+        catchError(error => {
+          return Observable.throw(error);
+        }),
+        finalize(() => {
+          this.status.setHttpStatus(false);
+        })
+      );
+    } else {
+      this.status.setHttpStatus(false);
+      return next.handle(req).pipe(
+        map(event => {
+          return event;
+        }),
+        catchError(error => {
+          return Observable.throw(error);
+        }),
+        finalize(() => {
+          this.status.setHttpStatus(false);
+        })
+      );
+    }
   }
 }
