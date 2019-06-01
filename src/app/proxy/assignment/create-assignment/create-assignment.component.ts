@@ -183,10 +183,8 @@ export class CreateAssignmentComponent implements OnInit, OnDestroy {
     finalAssignmentObj['type'] = 'ASSIGNMENT';
     finalAssignmentObj['standardId'] = this.standardId;
     finalAssignmentObj['schoolInfoId'] = this.schoolInfoId;
-
-    console.log(finalAssignmentObj);
-    this.settingsService.createEvent([finalAssignmentObj]).subscribe((data) => {
-      if (!this.isEdit) {
+    if (!this.isEdit) {
+      this.settingsService.createEvent([finalAssignmentObj]).subscribe((data) => {
         const courseContents = [];
         for (const courseContent of finalAssignmentObj.topics) {
           courseContents.push({
@@ -202,13 +200,18 @@ export class CreateAssignmentComponent implements OnInit, OnDestroy {
         }, (err) => {
           this.toastr.error(err, 'Error', {closeButton: true});
         });
-      } else {
+
+      }, err => {
+        this.toastr.error(err, 'Error', {closeButton: true});
+      });
+    } else {
+      this.settingsService.updateEvent([finalAssignmentObj]).subscribe((data) => {
         this.toastr.success('Successfully updated assignment', 'Error', {closeButton: true});
         this.cancelCreateorEdit();
-      }
-    }, err => {
-      this.toastr.error(err, 'Error', {closeButton: true});
-    });
+      }, err => {
+        this.toastr.error(err, 'Error', {closeButton: true});
+      });
+    }
   }
 
   removeAssignment(assignment) {

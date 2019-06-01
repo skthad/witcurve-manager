@@ -17,6 +17,10 @@ export class SettingsService {
     return this.http.post<any>(`${environment.apiUrl}/api/events`, evObj);
   }
 
+  updateEvent(evObj) {
+    return this.http.put<any>(`${environment.apiUrl}/api/events`, evObj);
+  }
+
   linkCourseContent(courseContents, eventId) {
     return this.http.post<any>(`${environment.apiUrl}/api/event-content/events/${eventId}`, courseContents);
   }

@@ -202,9 +202,8 @@ export class CreateTestComponent implements OnInit, OnDestroy {
     finalTestObj['standardId'] = this.standardId;
     finalTestObj['schoolInfoId'] = this.schoolInfoId;
 
-    console.log(finalTestObj);
-    this.settingsService.createEvent([finalTestObj]).subscribe((data) => {
-      if (!this.isEdit) {
+    if (!this.isEdit) {
+      this.settingsService.createEvent([finalTestObj]).subscribe((data) => {
         const courseContents = [];
         for (const courseContent of finalTestObj.topics) {
           courseContents.push({
@@ -220,13 +219,18 @@ export class CreateTestComponent implements OnInit, OnDestroy {
         }, (err) => {
           this.toastr.error(err, 'Error', { closeButton: true });
         })
-      } else {
+      }, err => {
+        this.toastr.error(err, 'Error', { closeButton: true });
+      })
+    } else {
+      this.settingsService.updateEvent([finalTestObj]).subscribe((data) => {
         this.toastr.success('Successfully updated test', 'Error', { closeButton: true });
         this.cancelCreateorEdit();
-      }
-    }, err => {
-      this.toastr.error(err, 'Error', { closeButton: true });
-    })
+      }, err => {
+        this.toastr.error(err, 'Error', { closeButton: true });
+      })
+    }
+
   }
 
   removeTest(test) {
