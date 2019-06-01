@@ -91,7 +91,6 @@ export class StaffInAppMessagesComponent implements OnInit {
     const dialogRef = this.dialog.open(ComposeInAmComponent, {
       width: '400px',
       disableClose: true,
-      data: 'Do you confirm deletion of this Thread',
     });
 
     dialogRef.afterClosed().subscribe(result => {
@@ -155,6 +154,8 @@ export class StaffInAppMessagesComponent implements OnInit {
         m.isExpanded = false;
         this.setUpActivityLogs();
         this.toastr.success('Reply Sent', 'Success', {closeButton: true});
+      }, err => {
+        this.toastr.error(err, 'Error', {closeButton: true});
       });
     }
   }

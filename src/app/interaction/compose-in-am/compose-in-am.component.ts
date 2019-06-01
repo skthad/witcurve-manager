@@ -63,6 +63,8 @@ export class ComposeInAmComponent implements OnInit {
       };
       this.staffService.createMessageThread(personalMail).subscribe(data => {
         this.dialogRef.close('Message Sent');
+      }, err => {
+        this.toastr.error(err, 'Error', {closeButton: true});
       });
     } else if (this.messageType === 'SUBJECT_NOTE') {
       if (!this.selectedCourse || !this.messageSubject || !this.messageBody) {
@@ -83,6 +85,8 @@ export class ComposeInAmComponent implements OnInit {
       };
       this.staffService.createMessageThread(snMail).subscribe(data => {
         this.dialogRef.close('Group Message Sent');
+      }, err => {
+        this.toastr.error(err, 'Error', {closeButton: true});
       });
     } else if (this.messageType === 'MEETING_REQUEST') {
       if (!this.selectedStudent || !this.messageSubject || !this.messageBody || !this.meetingDate) {
@@ -113,6 +117,8 @@ export class ComposeInAmComponent implements OnInit {
       };
       this.staffService.createMessageThread(mrMail).subscribe(data => {
         this.dialogRef.close('Message Sent');
+      }, err => {
+        this.toastr.error(err, 'Error', {closeButton: true});
       });
     } else {
       if (!this.messageSubject || !this.messageBody) {
@@ -133,6 +139,8 @@ export class ComposeInAmComponent implements OnInit {
       };
       this.staffService.createMessageThread(adminMail).subscribe(data => {
         this.dialogRef.close('Message Sent to Admin');
+      }, err => {
+        this.toastr.error(err, 'Error', {closeButton: true});
       });
     }
   }

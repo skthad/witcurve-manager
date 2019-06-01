@@ -23,6 +23,7 @@
 
           <div class="tab-content col-md-9" id="tab-content-inbox">
             <div class="tab-pane fade show active" id="meeting-request-inbox" role="tabpanel" aria-labelledby="meeting-request-inbox">
+              <div class="no-rec" *ngIf="!inbox['MEETING_REQUEST']['totalElements']">No Records</div>
               <div class="message-container" *ngFor="let m of inbox['MEETING_REQUEST']['content']; let index;">
                 <div class="row">
                   <div class="col-md-4">
@@ -91,6 +92,7 @@
             </div>
 
             <div class="tab-pane fade show" id="personal-inbox" role="tabpanel" aria-labelledby="personal-inbox">
+              <div class="no-rec" *ngIf="!inbox['PERSONAL']['totalElements']">No Records</div>
               <div class="message-container" *ngFor="let m of inbox['PERSONAL']['content']; let index;">
                 <div class="row">
                   <div class="col-md-4">
@@ -151,6 +153,7 @@
             </div>
 
             <div class="tab-pane fade show" id="admin-inbox" role="tabpanel" aria-labelledby="personal-inbox">
+              <div class="no-rec" *ngIf="!inbox['ADMIN']['totalElements']">No Records</div>
               <div class="message-container" *ngFor="let m of inbox['ADMIN']['content']; let index;">
                 <div class="row">
                   <div class="col-md-4">
@@ -216,7 +219,7 @@
 
     <mat-tab>
       <ng-template mat-tab-label>
-        <i class="fa fa-send-o"></i>
+        <i class="fa fa-send"></i>
         &nbsp;Sent
       </ng-template>
 
@@ -242,6 +245,7 @@
 
           <div class="tab-content col-md-9" id="tab-content-outbox">
             <div class="tab-pane fade show active" id="meeting-request-outbox" role="tabpanel" aria-labelledby="meeting-request-outbox">
+              <div class="no-rec" *ngIf="!outbox['MEETING_REQUEST']['totalElements']">No Records</div>
               <div class="message-container" *ngFor="let m of outbox['MEETING_REQUEST']['content']; let index;">
                 <div class="row">
                   <div class="col-md-4">
@@ -304,6 +308,7 @@
             </div>
 
             <div class="tab-pane fade show" id="personal-outbox" role="tabpanel" aria-labelledby="personal-outbox">
+              <div class="no-rec" *ngIf="!outbox['PERSONAL']['totalElements']">No Records</div>
               <div class="message-container" *ngFor="let m of outbox['PERSONAL']['content']; let index;">
                 <div class="row">
                   <div class="col-md-4">
@@ -364,6 +369,7 @@
             </div>
 
             <div class="tab-pane fade show" id="sub-outbox" role="tabpanel" aria-labelledby="sub-outbox">
+              <div class="no-rec" *ngIf="!outbox['SUBJECT_NOTE']['totalElements']">No Records</div>
               <div class="message-container" *ngFor="let m of outbox['SUBJECT_NOTE']['content']; let index;">
                 <div class="row">
                   <div class="col-md-4">
@@ -408,6 +414,7 @@
             </div>
 
             <div class="tab-pane fade show" id="admin-outbox" role="tabpanel" aria-labelledby="personal-inbox">
+              <div class="no-rec" *ngIf="!outbox['ADMIN']['totalElements']">No Records</div>
               <div class="message-container" *ngFor="let m of outbox['ADMIN']['content']; let index;">
                 <div class="row">
                   <div class="col-md-4">
@@ -471,6 +478,7 @@
       </div>
     </mat-tab>
   </mat-tab-group>
+
   <a class="float" *ngIf="!isAdmin" (click)="showComposeModal()">
     <i class="fa fa-envelope my-float"></i>
   </a>
