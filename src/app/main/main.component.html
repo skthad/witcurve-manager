@@ -6,7 +6,8 @@
   </div>
   <div class="login-widget-container">
     <div *ngIf="context === ''">
-      <h1 class="login-header" >Witcurve International School</h1>
+      <h1 *ngIf="!schoolName" class="login-header" >Witcurve International School</h1>
+      <h1 *ngIf="schoolName" class="login-header" >{{schoolName}}</h1>
       <div class="login-widget">
         <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
           <div class="form-group">

@@ -18,6 +18,7 @@ export class MainComponent implements OnInit {
     width;
     currentURL = window.location.href;
     attache = '';
+    schoolName = '';
     urlInstiMap = environment.urlInstiMap;
     height;
     mode = 'side';
@@ -54,6 +55,7 @@ export class MainComponent implements OnInit {
       for (const insti of this.urlInstiMap) {
         if (this.currentURL.includes(insti['url'])) {
           this.attache = insti['id'] + '-';
+          this.schoolName = insti['schoolName'];
           break;
         }
       }
