@@ -25,11 +25,20 @@
       </div>
     </div>
     <div class="col-md-6">
-      <div class="slot-assignment-div">
+      <div class="slot-test-div" *ngIf="courseTeachersList.length > 0">
+        <b>Teacher:</b>
+        <mat-form-field>
+          <mat-select placeholder="" [(ngModel)]="assignment.courseTeacher.id">
+            <mat-option *ngFor="let courseTeacher of courseTeachersList" [value]="courseTeacher.id">
+              {{courseTeacher.teacher.firstName}} {{courseTeacher.teacher.middleName ? courseTeacher.teacher.middleName : '' }}
+              {{courseTeacher.teacher.lastName}}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
       </div>
     </div>
   </div>
-  <div *ngIf="!isLoading && !isEdit">
+  <div *ngIf="courseTeachersList.length > 0 && !isLoading && !isEdit">
     <div class="row">
       <div class="col-md-6">
         <div class="topics-assignment-div">
@@ -67,7 +76,7 @@
       <button mat-raised-button class="float-right" (click)="cancelCreateorEdit()">Cancel</button>
     </div>
   </div>
-  <div *ngIf="!isLoading && isEdit">
+  <div *ngIf="courseTeachersList.length > 0 && !isLoading && isEdit">
     <div class="topics-assignment-div">
       <b>Topics:</b>
       <div class="edit-assignment-topics-div" *ngIf="courseContentLabelsForEditAssignment">
@@ -94,6 +103,9 @@
       <button mat-raised-button color="warn" (click)="deleteAssignment(assignment)">Delete</button>
       <button mat-raised-button (click)="cancelCreateorEdit()">Cancel</button>
     </div>
+  </div>
+  <div *ngIf="courseTeachersList.length === 0 && !isLoading">
+    No Teachers available for this standard and course.
   </div>
   <div *ngIf="isLoading">
     <img class="ui-loader"

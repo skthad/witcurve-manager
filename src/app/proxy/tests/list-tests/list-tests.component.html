@@ -66,7 +66,8 @@
             {{test.description}}
           </div>
           <div class="test-open-btn-div margin-top-25">
-            <button mat-raised-button color="primary" (click)="editTest(test)">Edit</button>
+            <button mat-raised-button color="primary" (click)="editTest(test)" *ngIf="isTestDateAfterToday(test)">Edit</button>
+            <button mat-raised-button color="primary" (click)="addMarks(test)" *ngIf="!isTestDateAfterToday(test)">View/Add marks</button>
             <button mat-stroked-button (click)="showSelectedTest(test)" class="open-btn">View</button>
             <button mat-raised-button color="warn" (click)="deleteTest(test)">Delete</button>
           </div>

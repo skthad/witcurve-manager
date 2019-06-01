@@ -198,6 +198,7 @@ export class ListTestsComponent  implements OnInit, OnDestroy {
         courseLabel: this.selectedCourse.masterSubject + '(' + this.selectedCourse.courseCode + ')',
         fullMarks: test.fullMarks,
         testName: test.name,
+        eventType: 'test',
       }
     });
 
@@ -206,6 +207,10 @@ export class ListTestsComponent  implements OnInit, OnDestroy {
         console.log('Marks Posted');
       }
     });
+  }
+
+  isTestDateAfterToday(test) {
+    return new Date().getTime() < new Date(test.date).getTime();
   }
 
   navigateToCreateTest() {

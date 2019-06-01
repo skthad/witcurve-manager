@@ -22,6 +22,7 @@ export class CreateAssignmentComponent implements OnInit, OnDestroy {
     name: '',
     topics: [],
     fullMarks: 100,
+    courseTeacher: {id: null}
   };
   userContext;
   maxDate = new Date();
@@ -42,6 +43,7 @@ export class CreateAssignmentComponent implements OnInit, OnDestroy {
   subscriptionList: Subscription[] = [];
   standardName = '';
   course = null;
+  courseTeachersList = [];
 
   constructor(private authenticationService: AuthenticationService,
               private router: Router,
@@ -51,7 +53,8 @@ export class CreateAssignmentComponent implements OnInit, OnDestroy {
               private globalService: GlobalService,
               private settingsService: SettingsService,
               private toastr: ToastrService,
-              private confirmPopupService: ConfirmPopupService) {}
+              private confirmPopupService: ConfirmPopupService) {
+  }
 
   ngOnInit(): void {
     this.userContext = this.authenticationService.getUserContext();
@@ -65,26 +68,36 @@ export class CreateAssignmentComponent implements OnInit, OnDestroy {
       this.eventId = this.route.snapshot.queryParamMap.get('id');
       this.globalService.getStandardListForSchoolInfo().subscribe((data) => {
         this.standardName = this.globalService.getStandardNameFromStandardId(parseInt(this.standardId));
-      })
+      });
       this.syllabusService.getCourse(this.courseId).subscribe((data) => {
         this.course = data;
-      })
+      });
+      this.standardService.getActiveCoursTeachersByStandardId(this.standardId).subscribe((courseTeachers) => {
+        for (const courseTeacher of courseTeachers) {
+          if (courseTeacher.course.id === parseInt(this.courseId)) {
+            this.courseTeachersList.push(courseTeacher);
+            if (!this.assignment.courseTeacher.id) {
+              this.assignment.courseTeacher.id = courseTeacher.id;
+            }
+          }
+        }
+      });
       if (this.eventId) {
-       this.isEdit = true;
-       this.settingsService.getEvent(this.eventId).subscribe((data) => {
-         this.assignment = data;
-         this.syllabusService.getCourseContentsByCourseForATeacher(this.courseId).subscribe((res) => {
-           this.updateCourseContentObj(res);
-           this.updateCourseContentLabels(data.courseContentIds);
-         })
-       })
+        this.isEdit = true;
+        this.settingsService.getEvent(this.eventId).subscribe((data) => {
+          this.assignment = data;
+          this.syllabusService.getCourseContentsByCourseForATeacher(this.courseId).subscribe((res) => {
+            this.updateCourseContentObj(res);
+            this.updateCourseContentLabels(data.courseContentIds);
+          });
+        });
         this.subscriptionList.push(this.confirmPopupService.confirmDelete.subscribe((assignment) => {
           this.removeAssignment(assignment);
         }));
       } else {
         this.syllabusService.getCourseContentsByCourseForATeacher(this.courseId).subscribe((data) => {
           this.updateCourseContentObj(data);
-        })
+        });
       }
     }
   }
@@ -95,7 +108,7 @@ export class CreateAssignmentComponent implements OnInit, OnDestroy {
       for (const id of courseContentIds) {
         if (this.allCourseContents[id]) {
           const content = this.allCourseContents[id];
-          this.courseContentLabelsForEditAssignment.push(`${content.index}) ${content.contentName}`)
+          this.courseContentLabelsForEditAssignment.push(`${content.index}) ${content.contentName}`);
         }
       }
     }
@@ -110,7 +123,7 @@ export class CreateAssignmentComponent implements OnInit, OnDestroy {
         if (!this.courseContentObj[courseContent.parentContentId]) {
           this.courseContentObj[courseContent.parentContentId] = {
             children: [{...courseContent}]
-          }
+          };
           this.parentCourseContentIds.push(courseContent.parentContentId);
         } else {
           this.courseContentObj[courseContent.parentContentId].children.push({...courseContent});
@@ -121,7 +134,7 @@ export class CreateAssignmentComponent implements OnInit, OnDestroy {
           this.courseContentObj[courseContent.id] = {
             courseContent: {...courseContent},
             children: [],
-          }
+          };
           this.parentCourseContentIds.push(courseContent.id);
         } else {
           /***Means sub content object came before parent content object in the loop***/
@@ -149,19 +162,24 @@ export class CreateAssignmentComponent implements OnInit, OnDestroy {
   saveAssignment(assignment) {
     let finalAssignmentObj = null;
     if (assignment) {
-      finalAssignmentObj = {...assignment}
+      finalAssignmentObj = {...assignment};
     } else {
       finalAssignmentObj = {...this.assignment};
     }
     if (!finalAssignmentObj.name) {
-      this.toastr.error('Please enter assignment name', 'Error', { closeButton: true });
+      this.toastr.error('Please enter assignment name', 'Error', {closeButton: true});
+      return;
+    }
+    if (!finalAssignmentObj.courseTeacher || !finalAssignmentObj.courseTeacher.id) {
+      this.toastr.error('Please select a slot', 'Error', {closeButton: true});
       return;
     }
     if (!this.isEdit && (!finalAssignmentObj.topics || finalAssignmentObj.topics.length === 0)) {
-      this.toastr.error('Please select a topic', 'Error', { closeButton: true });
+      this.toastr.error('Please select a topic', 'Error', {closeButton: true});
       return;
     }
     finalAssignmentObj.date = moment(this.assignment.date).format('YYYY-MM-DD');
+    finalAssignmentObj.courseTeacher = this.assignment.courseTeacher;
     finalAssignmentObj['type'] = 'ASSIGNMENT';
     finalAssignmentObj['standardId'] = this.standardId;
     finalAssignmentObj['schoolInfoId'] = this.schoolInfoId;
@@ -176,21 +194,21 @@ export class CreateAssignmentComponent implements OnInit, OnDestroy {
             courseContent: {
               id: courseContent
             }
-          })
+          });
         }
         this.settingsService.linkCourseContent(courseContents, data[0].id).subscribe((d) => {
-          this.toastr.success('Successfully created assignment', 'Error', { closeButton: true });
+          this.toastr.success('Successfully created assignment', 'Error', {closeButton: true});
           this.cancelCreateorEdit();
         }, (err) => {
-          this.toastr.error(err, 'Error', { closeButton: true });
-        })
+          this.toastr.error(err, 'Error', {closeButton: true});
+        });
       } else {
-        this.toastr.success('Successfully updated assignment', 'Error', { closeButton: true });
+        this.toastr.success('Successfully updated assignment', 'Error', {closeButton: true});
         this.cancelCreateorEdit();
       }
     }, err => {
-      this.toastr.error(err, 'Error', { closeButton: true });
-    })
+      this.toastr.error(err, 'Error', {closeButton: true});
+    });
   }
 
   removeAssignment(assignment) {
@@ -199,15 +217,17 @@ export class CreateAssignmentComponent implements OnInit, OnDestroy {
       this.cancelCreateorEdit();
     }, error => {
       console.log(error);
-      this.toastr.error(error, 'Error', { closeButton: true });
-    })
+      this.toastr.error(error, 'Error', {closeButton: true});
+    });
   }
 
   deleteAssignment(assignment) {
     /*** send the object that you want to get in return after confirming delete in confirmPopupService here as data***/
-    this.confirmPopupService.showPopup.emit({data: assignment,
+    this.confirmPopupService.showPopup.emit({
+      data: assignment,
       popUpHeader: 'Delete',
-      completeMessage: `Are you Sure? Do you want to delete assignment: ${assignment.name}`});
+      completeMessage: `Are you Sure? Do you want to delete assignment: ${assignment.name}`
+    });
   }
 
   ngOnDestroy() {
