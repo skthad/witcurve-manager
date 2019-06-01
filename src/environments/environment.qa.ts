@@ -4,5 +4,8 @@ export const environment = {
   urlInstiMap: [{
     url: 'random.witcurve',
     id: 1000
+  }, {
+    url: 'localhost',
+    id: 1000
   }]
 };

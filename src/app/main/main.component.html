@@ -118,7 +118,8 @@
       <mat-icon aria-hidden="true">menu</mat-icon>
     </button>
     <div id="logo" class="logo cursor-pointer" routerLink="/">
-      <img src="../../assets/images/WC_Logo.svg" alt="Witcurve: Admin App">
+      <img *ngIf="!attache" src="../../assets/images/WC_Logo.svg" alt="Witcurve: Admin App">
+      <img *ngIf="attache" [src]="'../../assets/images/top-logo/' + attache + 'logo.png'" alt="Witcurve: Admin App">
     </div>
 
     <div *ngIf="canViewDD" class="inline-block" style="margin-left: 40px; margin-top: 16px">
