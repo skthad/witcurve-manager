@@ -6,6 +6,7 @@ import { first } from 'rxjs/operators';
 import {ToastrService} from 'ngx-toastr';
 import { AuthoritiesService } from '../_service/authorities.service';
 import {GlobalService} from '../_service/global.service';
+import {environment} from '../../environments/environment';
 
 @Component({
     selector: 'app-main',
@@ -15,6 +16,9 @@ import {GlobalService} from '../_service/global.service';
 export class MainComponent implements OnInit {
     // Sidenav responsive
     width;
+    currentURL = window.location.href;
+    attache = '';
+    urlInstiMap = environment.urlInstiMap;
     height;
     mode = 'side';
     open = 'true';
@@ -47,13 +51,19 @@ export class MainComponent implements OnInit {
                 private authenticationService: AuthenticationService,
                 private authoritiesService: AuthoritiesService,
                 private globalService: GlobalService) {
-        this.changeMode();
-        window.onresize = (e) => {
-            ngZone.run(() => {
-                this.changeMode();
-            });
-        };
-        this.checkUC();
+      for (const insti of this.urlInstiMap) {
+        if (this.currentURL.includes(insti['url'])) {
+          this.attache = insti['id'] + '-';
+          break;
+        }
+      }
+      this.changeMode();
+      window.onresize = (e) => {
+          ngZone.run(() => {
+              this.changeMode();
+          });
+      };
+      this.checkUC();
       this.subscription = router.events.subscribe((event) => {
         if (event instanceof NavigationStart) {
           const browserRefresh = !router.navigated;
@@ -193,7 +203,7 @@ export class MainComponent implements OnInit {
 
     this.loading = true;
     this.authenticationService.isLoading = true;
-    this.authenticationService.login(this.f.username.value, this.f.password.value)
+    this.authenticationService.login((this.attache + this.f.username.value), this.f.password.value)
       .pipe(first())
       .subscribe(
         data => {
