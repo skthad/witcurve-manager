@@ -9,6 +9,7 @@ import { GlobalService } from '../../../_service/global.service';
 import { SettingsService } from '../../../_service/settings.service';
 import { Subscription } from 'rxjs';
 import { ConfirmPopupService } from '../../../shared/confirm-popup/confirm-popup.service';
+import { StaffService } from '../../../_service/staff.service';
 
 @Component({
   selector: 'app-create-test',
@@ -48,11 +49,13 @@ export class CreateTestComponent implements OnInit, OnDestroy {
   subscriptionList: Subscription[] = [];
   standardName = '';
   course = null;
+  isTeachingStaff;
 
   constructor(private authenticationService: AuthenticationService,
               private router: Router,
               private route: ActivatedRoute,
               private standardService: StandardService,
+              private staffService: StaffService,
               private syllabusService: SyllabusService,
               private globalService: GlobalService,
               private settingsService: SettingsService,
@@ -69,6 +72,7 @@ export class CreateTestComponent implements OnInit, OnDestroy {
       this.standardId = this.route.snapshot.queryParamMap.get('standardId');
       this.courseId = this.route.snapshot.queryParamMap.get('courseId');
       this.eventId = this.route.snapshot.queryParamMap.get('id');
+      this.isTeachingStaff = this.userContext.currentUser.type === 'TEACHING_STAFF';
       this.globalService.getStandardListForSchoolInfo().subscribe((data) => {
         this.standardName = this.globalService.getStandardNameFromStandardId(parseInt(this.standardId));
       })
@@ -92,14 +96,26 @@ export class CreateTestComponent implements OnInit, OnDestroy {
           this.updateCourseContentObj(data);
         })
       }
-      this.standardService.getSCDByStandardId(this.standardId).subscribe((data) => {
-        this.allScdsData = data;
-        this.dateChanged(true);
-      }, err => {
-        this.toastr.error(err, 'Error', {closeButton: true});
-        // this.cancelCreateorEdit();
-        this.isLoading = false;
-      })
+      if (!this.isTeachingStaff) {
+        this.standardService.getSCDByStandardId(this.standardId).subscribe((data) => {
+          this.allScdsData = data;
+          this.dateChanged(true);
+        }, err => {
+          this.toastr.error(err, 'Error', {closeButton: true});
+          // this.cancelCreateorEdit();
+          this.isLoading = false;
+        })
+      } else {
+        this.staffService.getScdByTeacher(this.userContext.currentUser.staffDTO.id).subscribe((data) => {
+          this.allScdsData = data;
+          this.dateChanged(true);
+        }, err => {
+          this.toastr.error(err, 'Error', {closeButton: true});
+          // this.cancelCreateorEdit();
+          this.isLoading = false;
+        })
+      }
+
     }
   }
 

@@ -26,8 +26,8 @@
     </div>
     <div class="col-md-6">
       <div class="slot-test-div" *ngIf="courseTeachersList.length > 0">
-        <b>Teacher:</b>
-        <mat-form-field>
+        <b>Teacher:</b>&nbsp;
+        <mat-form-field *ngIf="!isTeachingStaff">
           <mat-select placeholder="" [(ngModel)]="assignment.courseTeacher.id">
             <mat-option *ngFor="let courseTeacher of courseTeachersList" [value]="courseTeacher.id">
               {{courseTeacher.teacher.firstName}} {{courseTeacher.teacher.middleName ? courseTeacher.teacher.middleName : '' }}
@@ -35,6 +35,10 @@
             </mat-option>
           </mat-select>
         </mat-form-field>
+        <span *ngIf="isTeachingStaff">
+          {{teachingStaffTeacher.firstName}} {{teachingStaffTeacher.middleName ? teachingStaffTeacher.middleName : '' }}
+          {{teachingStaffTeacher.lastName}}
+        </span>
       </div>
     </div>
   </div>
