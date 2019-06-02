@@ -155,8 +155,8 @@
     </span>
 
     <mat-menu #appMenu="matMenu">
-      <button mat-menu-item (click)="logout()">Logout</button>
       <button mat-menu-item (click)="goToAccount()">Account</button>
+      <button mat-menu-item (click)="logout()">Logout</button>
     </mat-menu>
 
     <button mat-icon-button [matMenuTriggerFor]="appMenu">
