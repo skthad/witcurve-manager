@@ -294,7 +294,7 @@ export class StaffService {
     return this.http.get<any>(`${environment.apiUrl}/api/course-teacher/teachers/${staffId}?termId=${this.uc.currentTerm.id}`);
   }
 
-  getActivityLogUserId(id, io, type, page) {
+  getActivityLogUserId(id, io, type, page = 0) {
     if (io === 'inbox') {
       return this.http.get<any>(`${environment.apiUrl}/api/message-thread/user/${id}/inbox?type=${type}&page=${page}`);
     } else {
