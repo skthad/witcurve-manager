@@ -10,7 +10,7 @@ import {SettingsService} from '../../_service/settings.service';
 export class AccountSettingsComponent implements OnInit {
   currentPassword = '';
   newPassword = '';
-  newPass = ''
+  newPass = '';
 
   constructor(private toastr: ToastrService, private settingService: SettingsService) { }
 
