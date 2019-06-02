@@ -8,14 +8,16 @@ import {displayedColumns, ELEMENT_DATA, lineCharts, pieCharts} from './dummy-cha
 })
 export class StaffAttendanceComponent implements OnInit {
 
-  constructor() {
-  }
+  hide = true;
 
   pieCharts = pieCharts.reverse();
   lineCharts = [];
 
   dataSource = ELEMENT_DATA;
   displayedColumns = displayedColumns;
+
+  constructor() {
+  }
 
   ngOnInit() {
     this.displayAttendanceChart();

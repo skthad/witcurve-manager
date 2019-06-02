@@ -20,8 +20,10 @@ export class StudentPerformanceComponent implements OnInit {
               private analyticsService: AnalyticsService,
               private formBuilder: FormBuilder) { }
 
-  chart = chartWithAverageLine;
 
+  hide = true;
+
+  chart = chartWithAverageLine;
   formGroup: FormGroup;
   baseClassList = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VII', 'IX', 'X', 'XI', 'XII', 'LKG', 'UKG'];
   schoolClassList: any[] = [];
