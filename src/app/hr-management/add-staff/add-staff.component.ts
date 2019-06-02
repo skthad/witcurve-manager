@@ -61,6 +61,23 @@ export class AddStaffComponent implements OnInit {
     }
   }
 
+  openDeleteDialog(staffInfo) {
+    const dialogRef = this.dialog.open(ConfirmationDialogComponent, {
+      width: '400px',
+      data: 'Do you confirm deletion of staff ' + staffInfo.firstName + ' ' + staffInfo.lastName,
+    });
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        this.staffService.deleteStaffById(staffInfo.id).subscribe(data => {
+          this.toastr.success('Staff Deleted', 'Success', {closeButton: true});
+          this.router.navigate([`/hr_management`]);
+        }, err => {
+          this.toastr.error(err, 'Error', {closeButton: true});
+        });
+      }
+    });
+  }
+
   changeStepper($event) {
     console.log($event);
     if ($event.selectedIndex === 1) {

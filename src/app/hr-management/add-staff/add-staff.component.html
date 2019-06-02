@@ -1,4 +1,13 @@
 <div class="add-staff" *ngIf="formType !== 'edit' || this.staffInfo">
+  <div class="staff-info" *ngIf="staffInfo">
+    <h3>
+      <div mat-card-avatar [ngClass]="staffInfo.gender && staffInfo.gender === 'FEMALE' ? 'she-avatar-image' : 'he-avatar-image'"></div>
+      <div>{{staffInfo.firstName + ' ' + staffInfo.lastName}}&nbsp;<span>{{'(' + staffInfo.employeeId + ')'}}</span></div>
+      <div class="flex1"></div>
+      &nbsp;&nbsp;
+      <a class="pull-right inline-block link-red" (click)="openDeleteDialog(staffInfo)"><i class="fa fa-trash link-red"></i></a>
+    </h3>
+  </div>
   <mat-horizontal-stepper [linear]="formType === 'add'" #stepper (selectionChange)="changeStepper($event)">
     <mat-step [stepControl]="employeeFormGroup">
       <ng-template matStepLabel>Staff Detail</ng-template>
