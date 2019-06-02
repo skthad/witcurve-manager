@@ -61,7 +61,8 @@ mat-toolbar {
 }
 
 .logo {
-  height: 3.5rem;
+  height: inherit;
+  padding: 8px 0;
   img {
     height: 100%;
   }
