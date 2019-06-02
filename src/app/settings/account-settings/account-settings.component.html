@@ -1,0 +1,34 @@
+<div class="account-settings">
+  <h5>Change Password</h5>
+  <div class="form-section">
+    <div class="row">
+      <div class="col-md-6">
+        <mat-form-field appearance="outline" class="width-98">
+          <mat-label>Current Password</mat-label>
+          <input type="password" required [(ngModel)]="currentPassword" matInput placeholder="Current Password">
+        </mat-form-field>
+      </div>
+      <div class="col-md-6"></div>
+    </div>
+    <div class="row">
+      <div class="col-md-6">
+        <mat-form-field appearance="outline" class="width-98">
+          <mat-label>New Password</mat-label>
+          <input type="password" required [(ngModel)]="newPassword" matInput placeholder="New Password">
+        </mat-form-field>
+      </div>
+      <div class="col-md-6"></div>
+    </div>
+    <div class="row">
+      <div class="col-md-6">
+        <mat-form-field appearance="outline" class="width-98">
+          <mat-label>Repeat New Password</mat-label>
+          <input type="password" required [(ngModel)]="newPass" matInput placeholder="Repeat New Password">
+        </mat-form-field>
+      </div>
+      <div class="col-md-6"></div>
+    </div>
+
+    <button (click)="changePassword()" class="inline-block" mat-flat-button color="warn">Change Password</button>
+  </div>
+</div>

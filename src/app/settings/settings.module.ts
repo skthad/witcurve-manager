@@ -13,6 +13,7 @@ import {PayrollService} from '../_service/payroll.service';
 import {SettingsService} from '../_service/settings.service';
 import { GeneralComponent } from './general/general.component';
 import { NotificationsComponent } from './notifications/notifications.component';
+import { AccountSettingsComponent } from './account-settings/account-settings.component';
 
 @NgModule({
   declarations: [
@@ -21,6 +22,7 @@ import { NotificationsComponent } from './notifications/notifications.component'
     DefineGradesComponent,
     GeneralComponent,
     NotificationsComponent,
+    AccountSettingsComponent,
   ],
   imports: [
     WitcurveManagerSharedModule,

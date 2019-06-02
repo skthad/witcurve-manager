@@ -52,4 +52,8 @@ export class SettingsService {
     return this.http.get<any>
     (`${environment.apiUrl}/api/events/schoolInfo/${this.schoolInfoId}/holidays-school-events?fromDate=${fd}&endDate=${ed}`);
   }
+
+  changePassword(passObj) {
+    return this.http.post(`${environment.apiUrl}/api/account/change-password`, passObj);
+  }
 }
