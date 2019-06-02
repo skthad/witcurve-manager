@@ -294,11 +294,11 @@ export class StaffService {
     return this.http.get<any>(`${environment.apiUrl}/api/course-teacher/teachers/${staffId}?termId=${this.uc.currentTerm.id}`);
   }
 
-  getActivityLogUserId(id, io, type) {
+  getActivityLogUserId(id, io, type, page) {
     if (io === 'inbox') {
-      return this.http.get<any>(`${environment.apiUrl}/api/message-thread/user/${id}/inbox?type=${type}`);
+      return this.http.get<any>(`${environment.apiUrl}/api/message-thread/user/${id}/inbox?type=${type}&page=${page}`);
     } else {
-      return this.http.get<any>(`${environment.apiUrl}/api/message-thread/user/${id}/outbox?type=${type}`);
+      return this.http.get<any>(`${environment.apiUrl}/api/message-thread/user/${id}/outbox?type=${type}&page=${page}`);
     }
   }
 
