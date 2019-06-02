@@ -235,7 +235,7 @@ export class MainComponent implements OnInit {
       return;
     }
 
-    this.authenticationService.requestPasswordMail(this.requestPasswordForm.value.username).subscribe(
+    this.authenticationService.requestPasswordMail(this.attache + this.requestPasswordForm.value.username).subscribe(
       (data) => {
         this.passwordResetEmail = data.email;
         this.navigateToResetPasswordSent();
@@ -248,10 +248,6 @@ export class MainComponent implements OnInit {
 
   onResetPasswordSubmit() {
     this.resetPasswordSubmitted = true;
-    // const username = this.activatedRoute.snapshot.paramMap.get('username');
-    const decodedToken = atob(decodeURIComponent(this.passwordResetToken));
-    const username = decodedToken.substring(0, decodedToken.lastIndexOf('|')) ;
-    const tokenDateTime = decodedToken.substring(decodedToken.lastIndexOf('|') + 1) ;
 
     // stop here if form is invalid
     if (this.resetPasswordForm.invalid
@@ -259,7 +255,7 @@ export class MainComponent implements OnInit {
       return;
     }
 
-    this.authenticationService.resetPassword(username, this.resetPasswordForm.value.password, tokenDateTime).subscribe(
+    this.authenticationService.resetPassword(this.passwordResetToken, this.resetPasswordForm.value.password).subscribe(
       (data) => {
         this.toastr.success(`Password updated`, 'Success', { closeButton: true });
         this.navigateToLogin();
