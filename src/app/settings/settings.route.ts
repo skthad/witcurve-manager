@@ -15,6 +15,7 @@ const CHILD_ROUTES: Routes = [
     }, {
       path: 'mark_events',
       component: MarkHolidaysComponent,
+      canActivate: [SettingsGuard],
       data: {
         authorities: [],
         pageTitle: 'mark_events.title',
@@ -23,6 +24,7 @@ const CHILD_ROUTES: Routes = [
     }, {
         path: 'define_grades',
         component: DefineGradesComponent,
+        canActivate: [SettingsGuard],
         data: {
             authorities: [],
             pageTitle: 'define_grades.title',
@@ -31,6 +33,7 @@ const CHILD_ROUTES: Routes = [
     }, {
         path: 'payroll_cycle',
         component: PayrollCycleComponent,
+        canActivate: [SettingsGuard],
         data: {
           authorities: [],
           pageTitle: 'payroll_cycle.title',
@@ -38,7 +41,7 @@ const CHILD_ROUTES: Routes = [
         }
       }, {
         path: 'notifications',
-        canActivate: [SchoolSettingsGuard],
+        canActivate: [SettingsGuard, SchoolSettingsGuard],
         component: NotificationsComponent,
         data: {
           authorities: [],
@@ -56,6 +59,7 @@ const CHILD_ROUTES: Routes = [
       }, {
         path: 'general_settings',
         component: GeneralComponent,
+        canActivate: [SettingsGuard],
         data: {
           authorities: [],
           pageTitle: 'general_settings.title',
@@ -67,7 +71,6 @@ const CHILD_ROUTES: Routes = [
 export const SETTINGS: Routes = [
     {
         path: 'settings',
-        canActivate: [SettingsGuard],
         data: {
             authorities: [],
             pageTitle: 'settings.title',
