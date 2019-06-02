@@ -5,6 +5,7 @@ import {PayrollCycleComponent} from './payroll-cycle/payroll-cycle.component';
 import {SchoolSettingsGuard, SettingsGuard} from '../_guards/settings.guard';
 import {GeneralComponent} from './general/general.component';
 import {NotificationsComponent} from './notifications/notifications.component';
+import {AccountSettingsComponent} from './account-settings/account-settings.component';
 
 const CHILD_ROUTES: Routes = [
     {
@@ -43,6 +44,14 @@ const CHILD_ROUTES: Routes = [
           authorities: [],
           pageTitle: 'notification.title',
           breadcrumb: 'Notifications'
+        }
+      }, {
+        path: 'account',
+        component: AccountSettingsComponent,
+        data: {
+          authorities: [],
+          pageTitle: 'account.title',
+          breadcrumb: 'Account'
         }
       }, {
         path: 'general_settings',

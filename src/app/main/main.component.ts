@@ -276,6 +276,10 @@ export class MainComponent implements OnInit {
       this.authoritiesService.checkUserContext();
   }
 
+  goToAccount() {
+    this.router.navigate(['/settings/account']);
+  }
+
   changeMode() {
       this.width = window.innerWidth;
       this.height = window.innerHeight;
