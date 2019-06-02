@@ -1,4 +1,4 @@
-import {Component, Inject, OnInit} from '@angular/core';
+import {Component, Inject, Input, OnInit} from '@angular/core';
 import {MAT_DIALOG_DATA, MatDialogRef} from '@angular/material';
 import {AuthenticationService} from '../../_service/auth.service';
 import {StaffService} from '../../_service/staff.service';
@@ -24,8 +24,11 @@ export class ComposeAdminComponent implements OnInit {
 
   constructor(public dialogRef: MatDialogRef<ComposeAdminComponent>,
               @Inject(MAT_DIALOG_DATA) public message: string, private authService: AuthenticationService,
-              private staffService: StaffService, private studentService: StudentService,
-              private toastr: ToastrService) { }
+              private staffService: StaffService,
+              private toastr: ToastrService) {
+    this.studentList = message['studentList'];
+    this.staffList = message['staffList'];
+  }
 
   onNoClick(): void {
     this.dialogRef.close();
@@ -35,12 +38,6 @@ export class ComposeAdminComponent implements OnInit {
     this.uc = this.authService.getUserContext();
     this.schoolInfoId = localStorage.getItem('schoolInfoId');
     this.userId = this.uc.currentUser.id;
-    this.staffService.getStaffListBySchoolInfoId().subscribe(sl => {
-      this.staffList = sl;
-    });
-    this.studentService.getStudentStandardListBySchoolInfoId().subscribe(stl => {
-      this.studentList = stl;
-    });
   }
 
   sendMessage() {

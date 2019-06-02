@@ -29,6 +29,13 @@ export class StaffInAppMessagesComponent implements OnInit {
     SUBJECT_NOTE: {},
     ADMIN: {}
   };
+  mrip = 0;
+  mrop = 0;
+  pip = 0;
+  pop = 0;
+  snop = 0;
+  aip = 0;
+  aop = 0;
   moment = moment;
   @Input() userId;
   inboxCount;
@@ -66,13 +73,13 @@ export class StaffInAppMessagesComponent implements OnInit {
 
   setUpActivityLogs() {
     forkJoin(
-      this.staffService.getActivityLogUserId(this.userId, 'inbox', 'MEETING_REQUEST'),
-      this.staffService.getActivityLogUserId(this.userId, 'inbox', 'PERSONAL'),
-      this.staffService.getActivityLogUserId(this.userId, 'out', 'MEETING_REQUEST'),
-      this.staffService.getActivityLogUserId(this.userId, 'out', 'PERSONAL'),
-      this.staffService.getActivityLogUserId(this.userId, 'out', 'SUBJECT_NOTE'),
-      this.staffService.getActivityLogUserId(this.userId, 'inbox', 'PERSONAL&boardAdminMessage=true'),
-      this.staffService.getActivityLogUserId(this.userId, 'out', 'PERSONAL&boardAdminMessage=true'),
+      this.staffService.getActivityLogUserId(this.userId, 'inbox', 'MEETING_REQUEST', this.mrip),
+      this.staffService.getActivityLogUserId(this.userId, 'inbox', 'PERSONAL', this.pip),
+      this.staffService.getActivityLogUserId(this.userId, 'out', 'MEETING_REQUEST', this.mrop),
+      this.staffService.getActivityLogUserId(this.userId, 'out', 'PERSONAL', this.pop),
+      this.staffService.getActivityLogUserId(this.userId, 'out', 'SUBJECT_NOTE', this.snop),
+      this.staffService.getActivityLogUserId(this.userId, 'inbox', 'PERSONAL&boardAdminMessage=true', this.aip),
+      this.staffService.getActivityLogUserId(this.userId, 'out', 'PERSONAL&boardAdminMessage=true', this.aop),
     ).subscribe(([r1, r2, r3, r4, r5, r6, r7]) => {
       this.inbox.MEETING_REQUEST = r1;
       this.inbox.PERSONAL = r2;
@@ -87,7 +94,26 @@ export class StaffInAppMessagesComponent implements OnInit {
   }
 
   changePage($event, box, type) {
-
+    if (box === 'inbox') {
+      if (type === 'MEETING_REQUEST') {
+        this.mrip = $event.pageIndex;
+      } else if (type === 'PERSONAL') {
+        this.pip = $event.pageIndex;
+      } else {
+        this.aip = $event.pageIndex;
+      }
+    } else {
+      if (type === 'MEETING_REQUEST') {
+        this.mrop = $event.pageIndex;
+      } else if (type === 'PERSONAL') {
+        this.pop = $event.pageIndex;
+      } else if (type === 'SUBJECT_NOTE') {
+        this.snop = $event.pageIndex;
+      } else {
+        this.aop = $event.pageIndex;
+      }
+    }
+    this.setUpActivityLogs();
   }
 
   approveRequest(m) {

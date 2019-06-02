@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import {Component, Input, OnInit} from '@angular/core';
 import {AuthenticationService} from '../../_service/auth.service';
 import {Router} from '@angular/router';
 import {ToastrService} from 'ngx-toastr';
@@ -10,6 +10,7 @@ import * as moment from 'moment';
 import {forkJoin} from 'rxjs';
 import {ConfirmationDialogComponent} from '../../shared/confirmation-dialog/confirmation-dialog.component';
 import {ComposeAdminComponent} from '../compose-admin/compose-admin.component';
+import {StudentService} from '../../_service/student.service';
 
 @Component({
   selector: 'app-admin-in-app-messages',
@@ -23,13 +24,17 @@ export class AdminInAppMessagesComponent implements OnInit {
   moment = moment;
   userId;
   inbox;
+  ip = 0;
   outbox;
+  op = 0;
   inboxCount;
   pageSizeOptions = [20];
+  staffList;
+  studentList;
 
   constructor(private authService: AuthenticationService, private router: Router, private toastr: ToastrService,
               private settingsService: SettingsService, public dialog: MatDialog, private globalService: GlobalService,
-              private staffService: StaffService, ) {
+              private staffService: StaffService,  private studentService: StudentService, ) {
     this.gs = globalService;
   }
 
@@ -41,13 +46,19 @@ export class AdminInAppMessagesComponent implements OnInit {
     } else {
       this.userId = this.uc.currentUser.id;
       this.setUpActivityLogs();
+      this.staffService.getStaffListBySchoolInfoId().subscribe(sl => {
+        this.staffList = sl;
+      });
+      this.studentService.getStudentStandardListBySchoolInfoId().subscribe(stl => {
+        this.studentList = stl;
+      });
     }
   }
 
   setUpActivityLogs() {
     forkJoin(
-      this.staffService.getActivityLogUserId(this.userId, 'inbox', 'PERSONAL&boardAdminMessage=true'),
-      this.staffService.getActivityLogUserId(this.userId, 'out', 'PERSONAL&boardAdminMessage=true'),
+      this.staffService.getActivityLogUserId(this.userId, 'inbox', 'PERSONAL&boardAdminMessage=true', this.ip),
+      this.staffService.getActivityLogUserId(this.userId, 'out', 'PERSONAL&boardAdminMessage=true', this.op),
     ).subscribe(([r1, r2]) => {
       this.inbox = r1;
       this.outbox = r2;
@@ -56,21 +67,23 @@ export class AdminInAppMessagesComponent implements OnInit {
   }
 
   changePage($event) {
-    console.log($event);
+    this.ip = $event.pageIndex;
+    this.setUpActivityLogs();
   }
 
   changePageOutbox($event) {
-
+    this.op = $event.pageIndex;
+    this.setUpActivityLogs();
   }
 
   showComposeModal() {
     const dialogRef = this.dialog.open(ComposeAdminComponent, {
       width: '400px',
       disableClose: true,
+      data: {staffList: this.staffList, studentList: this.studentList}
     });
 
     dialogRef.afterClosed().subscribe(result => {
-      console.log(result);
       if (result) {
         this.setUpActivityLogs();
         this.toastr.success(result, 'Success', {closeButton: true});
@@ -153,7 +166,6 @@ export class AdminInAppMessagesComponent implements OnInit {
   }
 
   sendReply(m) {
-    console.log(m);
     if (!m.messageBody.trim()) {
       this.toastr.error('Reply Message can\'t be Empty', 'Error', {closeButton: true});
     } else {
