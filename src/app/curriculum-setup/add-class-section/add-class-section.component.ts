@@ -17,7 +17,7 @@ import { Router } from '@angular/router';
 })
 export class AddClassSectionComponent implements OnInit, OnDestroy {
   /*gradesList = {LKG:{grade: 'LKG',sections: [of sections]}*/
-  allGrades = ['LKG', 'UKG', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
+  allGrades = ['NURSERY', 'LKG', 'UKG', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
   gradesList = {};
   activeGrade;
   userContext;
