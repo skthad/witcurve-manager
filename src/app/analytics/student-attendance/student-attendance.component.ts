@@ -8,9 +8,10 @@ import {classChart} from './dummy-chart-data';
 })
 export class StudentAttendanceComponent implements OnInit {
 
-  constructor() { }
-
+  hide = true;
   chart = classChart;
+
+  constructor() { }
 
   ngOnInit() {
   }
