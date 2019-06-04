@@ -46,7 +46,6 @@ export class DiaryComponent implements OnInit {
               private router: Router) {}
 
   ngOnInit(): void {
-    this.globalSerive.showErrorDiv();
     this.userContext = this.authenticationService.getUserContext();
     if (!this.userContext) {
       this.router.navigate(['/']);
