@@ -79,7 +79,7 @@
           </tr>
         </table>
 
-        <mat-paginator #paginator [pageSizeOptions]="[10, 25, 50, 100]"></mat-paginator>
+        <mat-paginator [showFirstLastButtons]="true" #paginator [pageSizeOptions]="[10, 25, 50, 100]"></mat-paginator>
       </div>
 
       <div *ngIf="showSlidePane" class="slide-in-out" [@slideInOut]>
