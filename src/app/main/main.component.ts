@@ -52,6 +52,7 @@ export class MainComponent implements OnInit {
                 private authenticationService: AuthenticationService,
                 private authoritiesService: AuthoritiesService,
                 private globalService: GlobalService) {
+      window['foundError'] = false;
       for (const insti of this.urlInstiMap) {
         if (this.currentURL.includes(insti['url'])) {
           this.attache = insti['id'] + '-';
@@ -67,6 +68,7 @@ export class MainComponent implements OnInit {
       };
       this.checkUC();
       this.subscription = router.events.subscribe((event) => {
+        window['foundError'] = false;
         if (event instanceof NavigationStart) {
           const browserRefresh = !router.navigated;
           if (browserRefresh && this.isLoggedIn) {
@@ -264,6 +266,13 @@ export class MainComponent implements OnInit {
       }
     );
 
+  }
+
+  foundError() {
+      if (window['foundError']) {
+        return true;
+      }
+      return false;
   }
 
   logout() {
