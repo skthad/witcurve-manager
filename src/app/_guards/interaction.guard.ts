@@ -25,7 +25,7 @@ export class InteractionGuard implements CanActivate {
       // check if route is restricted by role
       if (!currentUser.currentUser ||
         !this.authoritiesService.isInteractionManager()) {
-        this.toastr.error('No Access for Integration', 'Error', {closeButton: true});
+        this.toastr.error('No Access for Interactions', 'Error', {closeButton: true});
         // role not authorised so redirect to home page
         this.router.navigate(['/']);
         return false;
@@ -35,7 +35,7 @@ export class InteractionGuard implements CanActivate {
           const { userType, canLoad } = authority;
           if (userType && userType === currentUser.currentUser.type) {
             if (canLoad !== undefined && !canLoad) {
-              this.toastr.error('No Access for Integration', 'Error', {closeButton: true});
+              this.toastr.error('No Access for Interactions', 'Error', {closeButton: true});
               // role not authorised so redirect to home page
               this.router.navigate(['/']);
               return false;
