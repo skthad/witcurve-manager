@@ -264,8 +264,9 @@ a.nav-link:hover {
 }
 
 .nav-pills .nav-link.active, .nav-pills .show>.nav-link {
-  background: #60C0FE !important;
-  color: #ffffff !important;
+  background: transparent !important;
+  color: #60C0FE !important;
+  border: 2px solid #60C0FE !important;
 }
 
 .cursor-pointer {

@@ -30,14 +30,18 @@ const CHILD_ROUTES: Routes = [
         userType: 'TEACHING_STAFF',
         canLoad: false,
       }],
-      pageTitle: 'sma.title',
+      pageTitle: 'sms.title',
       breadcrumb: 'SMS',
     }
   }, {
     path: 'email',
     component: EmailComponent,
+    canActivate: [InteractionGuard],
     data: {
-      authorities: [],
+      authorities: [{
+        userType: 'TEACHING_STAFF',
+        canLoad: false,
+      }],
       pageTitle: 'email.title',
       breadcrumb: 'Email'
     }

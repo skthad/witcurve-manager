@@ -68,6 +68,7 @@
           <mat-paginator [length]="inbox['totalElements']"
                          [pageSize]="20"
                          [pageSizeOptions]="pageSizeOptions"
+                         [showFirstLastButtons]="true"
                          (page)="changePage($event)">
           </mat-paginator>
         </div>
@@ -142,6 +143,7 @@
           <mat-paginator [length]="outbox['totalElements']"
                          [pageSize]="20"
                          [pageSizeOptions]="pageSizeOptions"
+                         [showFirstLastButtons]="true"
                          (page)="changePageOutbox($event)">
           </mat-paginator>
         </div>

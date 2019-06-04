@@ -345,10 +345,10 @@
                   <a *ngIf="!authoritiesService.isTeachingStaff()" class="side-nav-details" [routerLink]="['/interaction/staff_messages']" routerLinkActive="active">
                     &nbsp;Staff Message
                   </a>
-                  <a class="side-nav-details" [routerLink]="['/interaction/email']" routerLinkActive="active">
+                  <a class="side-nav-details" *ngIf="!authoritiesService.isTeachingStaff()" [routerLink]="['/interaction/email']" routerLinkActive="active">
                     &nbsp;Email
                   </a>
-                  <a *ngIf="authoritiesService.hasSMSAccess()"
+                  <a *ngIf="!authoritiesService.isTeachingStaff()"
                      class="side-nav-details" [routerLink]="['/interaction/sms']" routerLinkActive="active">
                     &nbsp;SMS
                   </a>

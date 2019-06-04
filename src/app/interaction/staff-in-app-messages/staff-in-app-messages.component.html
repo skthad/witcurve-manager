@@ -96,7 +96,7 @@
               </div>
 
               <div class="margin-top-10">
-                <mat-paginator [length]="inbox['MEETING_REQUEST']['totalElements']"
+                <mat-paginator [showFirstLastButtons]="true" [length]="inbox['MEETING_REQUEST']['totalElements']"
                                [pageSize]="20"
                                [pageSizeOptions]="pageSizeOptions"
                                (page)="changePage($event, 'inbox', 'MEETING_REQUEST')">
@@ -164,7 +164,7 @@
                 </div>
               </div>
               <div class="margin-top-10">
-                <mat-paginator [length]="inbox['PERSONAL']['totalElements']"
+                <mat-paginator [showFirstLastButtons]="true" [length]="inbox['PERSONAL']['totalElements']"
                                [pageSize]="20"
                                [pageSizeOptions]="pageSizeOptions"
                                (page)="changePage($event, 'inbox', 'PERSONAL')">
@@ -232,7 +232,7 @@
                 </div>
               </div>
               <div class="margin-top-10">
-                <mat-paginator [length]="inbox['ADMIN']['totalElements']"
+                <mat-paginator [showFirstLastButtons]="true" [length]="inbox['ADMIN']['totalElements']"
                                [pageSize]="20"
                                [pageSizeOptions]="pageSizeOptions"
                                (page)="changePage($event, 'inbox', 'ADMIN')">
@@ -333,7 +333,7 @@
                 </div>
               </div>
               <div class="margin-top-10">
-                <mat-paginator [length]="outbox['MEETING_REQUEST']['totalElements']"
+                <mat-paginator [showFirstLastButtons]="true" [length]="outbox['MEETING_REQUEST']['totalElements']"
                                [pageSize]="20"
                                [pageSizeOptions]="pageSizeOptions"
                                (page)="changePage($event, 'outbox', 'MEETING_REQUEST')">
@@ -401,7 +401,7 @@
                 </div>
               </div>
               <div class="margin-top-10">
-                <mat-paginator [length]="outbox['PERSONAL']['totalElements']"
+                <mat-paginator [showFirstLastButtons]="true" [length]="outbox['PERSONAL']['totalElements']"
                                [pageSize]="20"
                                [pageSizeOptions]="pageSizeOptions"
                                (page)="changePage($event, 'outbox', 'PERSONAL')">
@@ -453,7 +453,7 @@
                 </div>
               </div>
               <div class="margin-top-10">
-                <mat-paginator [length]="outbox['SUBJECT_NOTE']['totalElements']"
+                <mat-paginator [showFirstLastButtons]="true" [length]="outbox['SUBJECT_NOTE']['totalElements']"
                                [pageSize]="20"
                                [pageSizeOptions]="pageSizeOptions"
                                (page)="changePage($event, 'outbox', 'SUBJECT_NOTE')">
@@ -521,7 +521,7 @@
                 </div>
               </div>
               <div class="margin-top-10">
-                <mat-paginator [length]="outbox['ADMIN']['totalElements']"
+                <mat-paginator [showFirstLastButtons]="true" [length]="outbox['ADMIN']['totalElements']"
                                [pageSize]="20"
                                [pageSizeOptions]="pageSizeOptions"
                                (page)="changePage($event, 'outbox', 'ADMIN')">
