@@ -14,7 +14,6 @@ import {SettingsService} from '../_service/settings.service';
 import {GeneralComponent} from './general/general.component';
 import {NotificationsComponent} from './notifications/notifications.component';
 import {AccountSettingsComponent} from './account-settings/account-settings.component';
-import {ErrorComponent} from './error/error.component';
 
 @NgModule({
   declarations: [
@@ -24,7 +23,6 @@ import {ErrorComponent} from './error/error.component';
     GeneralComponent,
     NotificationsComponent,
     AccountSettingsComponent,
-    ErrorComponent,
   ],
   imports: [
     WitcurveManagerSharedModule,
