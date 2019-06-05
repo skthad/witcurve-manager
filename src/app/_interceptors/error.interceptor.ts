@@ -19,7 +19,7 @@ export class ErrorInterceptor implements HttpInterceptor {
               return throwError('Something went wrong. Please try again later or contact us contact@witcurve.com');
             } else if (err.status === 404) {
               this.router.navigate(['/']);
-              return throwError('The page you are trying to access doesn\'t exist.');
+              return throwError('The page/service you are trying to access doesn\'t exist.');
             }
             const error = err.error['Error Message'] || err.error.message || err.statusText || 'Something went wrong. Please try again';
             return throwError(error);
