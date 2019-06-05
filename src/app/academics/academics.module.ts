@@ -1,10 +1,10 @@
-import { NgModule, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
-import { RouterModule } from '@angular/router';
+import {CUSTOM_ELEMENTS_SCHEMA, NgModule} from '@angular/core';
+import {RouterModule} from '@angular/router';
 import {WitcurveManagerSharedModule} from '../shared';
 import {ACADEMICS_ROUTE} from './academics.route';
 import {AcademicsComponent} from './academics.component';
 import {MatStepperModule} from '@angular/material/stepper';
-import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 import {MatInputModule} from '@angular/material/input';
 import {MatDatepickerModule} from '@angular/material/datepicker';
 import {MatListModule} from '@angular/material/list';
@@ -15,62 +15,63 @@ import {MatTableModule} from '@angular/material/table';
 import {MatSelectModule} from '@angular/material/select';
 import {MatButtonToggleModule} from '@angular/material/button-toggle';
 import {MatCardModule} from '@angular/material/card';
-import { ExamComponent } from './exam/exam.component';
-import { MarksEntryComponent } from './exam/marks-entry/marks-entry.component';
-import { SyllabusComponent } from './syllabus/syllabus.component';
+import {ExamComponent} from './exam/exam.component';
+import {MarksEntryComponent} from './exam/marks-entry/marks-entry.component';
+import {SyllabusComponent} from './syllabus/syllabus.component';
 import {SyllabusService} from '../_service/syllabus.service';
-import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material';
-import { ResultsComponent } from './results/results.component';
+import {MAT_DIALOG_DATA, MatDialogModule, MatDialogRef} from '@angular/material';
+import {ResultsComponent} from './results/results.component';
 import {MatExpansionModule} from '@angular/material/expansion';
-import { CreateExamsComponent, CourseAllocationDialog } from './exam/create-exam/create-exams.component';
-import { ListExamComponent } from './exam/list-exam/list-exam.component';
-import { ExamSlotAdjustmentComponent } from './exam/exam-slot-adjustment/exam-slot-adjustment.component';
-import { CourseSlotAllocationComponent } from './exam/course-slot-allocation/course-slot-allocation.component';
-import { TimeTableComponent } from './time-table/time-table.component';
+import {CourseAllocationDialog, CreateExamsComponent} from './exam/create-exam/create-exams.component';
+import {ListExamComponent} from './exam/list-exam/list-exam.component';
+import {ExamSlotAdjustmentComponent} from './exam/exam-slot-adjustment/exam-slot-adjustment.component';
+import {CourseSlotAllocationComponent} from './exam/course-slot-allocation/course-slot-allocation.component';
+import {TimeTableComponent} from './time-table/time-table.component';
 import {StaffService} from '../_service/staff.service';
-import { SetTargetComponent } from './set-target/set-target.component';
-import { TrackTargetComponent } from './track-target/track-target.component';
+import {SetTargetComponent} from './set-target/set-target.component';
+import {TrackTargetComponent} from './track-target/track-target.component';
 
 @NgModule({
-    imports: [
-      WitcurveManagerSharedModule,
-      MatStepperModule,
-      ReactiveFormsModule,
-      FormsModule,
-      MatInputModule,
-      MatDividerModule,
-      MatListModule,
-      MatCardModule,
-      MatDatepickerModule,
-      MatSlideToggleModule,
-      MatExpansionModule,
-      MatTableModule,
-      MatButtonToggleModule,
-      MatSelectModule,
-      MatDialogModule,
-      MatButtonModule,
-      RouterModule.forChild([ ...ACADEMICS_ROUTE ])
-    ],
-    providers: [SyllabusService, StaffService,
-      {provide: MatDialogRef, useValue: {}},
-      { provide: MAT_DIALOG_DATA, useValue: {} }],
-    declarations: [
-      MarksEntryComponent,
-      AcademicsComponent,
-      CreateExamsComponent,
-      ExamComponent,
-      SyllabusComponent,
-      ResultsComponent,
-      ListExamComponent,
-      ExamSlotAdjustmentComponent,
-      CourseSlotAllocationComponent,
-      TimeTableComponent,
-      SetTargetComponent,
-      TrackTargetComponent,
-      CourseAllocationDialog
-    ],
+  imports: [
+    WitcurveManagerSharedModule,
+    MatStepperModule,
+    ReactiveFormsModule,
+    FormsModule,
+    MatInputModule,
+    MatDividerModule,
+    MatListModule,
+    MatCardModule,
+    MatDatepickerModule,
+    MatSlideToggleModule,
+    MatExpansionModule,
+    MatTableModule,
+    MatButtonToggleModule,
+    MatSelectModule,
+    MatDialogModule,
+    MatButtonModule,
+    RouterModule.forChild([...ACADEMICS_ROUTE])
+  ],
+  providers: [SyllabusService, StaffService,
+    {provide: MatDialogRef, useValue: {}},
+    {provide: MAT_DIALOG_DATA, useValue: {}}],
+  declarations: [
+    MarksEntryComponent,
+    AcademicsComponent,
+    CreateExamsComponent,
+    ExamComponent,
+    SyllabusComponent,
+    ResultsComponent,
+    ListExamComponent,
+    ExamSlotAdjustmentComponent,
+    CourseSlotAllocationComponent,
+    TimeTableComponent,
+    SetTargetComponent,
+    TrackTargetComponent,
+    CourseAllocationDialog
+  ],
   entryComponents: [CourseAllocationDialog],
   exports: [FormsModule, ReactiveFormsModule],
-    schemas: [CUSTOM_ELEMENTS_SCHEMA]
+  schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
-export class WitcurveManagerAcademicsModule {}
+export class WitcurveManagerAcademicsModule {
+}

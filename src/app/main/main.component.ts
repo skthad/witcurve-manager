@@ -2,82 +2,94 @@ import {Component, NgZone, OnInit} from '@angular/core';
 import {NavigationEnd, NavigationStart, Router} from '@angular/router';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {AuthenticationService} from '../_service/auth.service';
-import { first } from 'rxjs/operators';
+import {first} from 'rxjs/operators';
 import {ToastrService} from 'ngx-toastr';
-import { AuthoritiesService } from '../_service/authorities.service';
+import {AuthoritiesService} from '../_service/authorities.service';
 import {GlobalService} from '../_service/global.service';
 import {environment} from '../../environments/environment';
 
 @Component({
-    selector: 'app-main',
-    templateUrl: './main.component.html',
-    styleUrls: ['./main.component.scss']
+  selector: 'app-main',
+  templateUrl: './main.component.html',
+  styleUrls: ['./main.component.scss']
 })
 export class MainComponent implements OnInit {
-    // Sidenav responsive
-    width;
-    currentURL = window.location.href;
-    attache = '';
-    schoolName = '';
-    urlInstiMap = environment.urlInstiMap;
-    height;
-    mode = 'side';
-    open = 'true';
-    title = 'Witcurve: Admin App';
-    isLoggedIn = false;
-    context = '';
-    loginForm: FormGroup;
-    requestPasswordForm: FormGroup;
-    resetPasswordForm: FormGroup;
-    loading = false;
-    submitted = false;
-    canViewDD = false;
-    schoolInfoId;
-    requestPasswordSubmitted = false;
-    resetPasswordSubmitted = false;
-    passwordResetToken;
-    passwordResetEmail;
-    institutes;
-    selectedInstitute;
-    selectedBranch;
-    selectedSchool;
-    keys = Object.keys;
-    subscription;
-    uc;
+  // Sidenav responsive
+  width;
+  currentURL = window.location.href;
+  attache = '';
+  schoolName = '';
+  urlInstiMap = environment.urlInstiMap;
+  height;
+  mode = 'side';
+  open = 'true';
+  title = 'Witcurve: Admin App';
+  isLoggedIn = false;
+  context = '';
+  loginForm: FormGroup;
+  requestPasswordForm: FormGroup;
+  resetPasswordForm: FormGroup;
+  loading = false;
+  submitted = false;
+  canViewDD = false;
+  schoolInfoId;
+  requestPasswordSubmitted = false;
+  resetPasswordSubmitted = false;
+  passwordResetToken;
+  passwordResetEmail;
+  institutes;
+  selectedInstitute;
+  selectedBranch;
+  selectedSchool;
+  keys = Object.keys;
+  subscription;
+  uc;
 
-    constructor(public ngZone: NgZone,
-                private formBuilder: FormBuilder,
-                private router: Router,
-                private toastr: ToastrService,
-                private authenticationService: AuthenticationService,
-                private authoritiesService: AuthoritiesService,
-                private globalService: GlobalService) {
+  constructor(public ngZone: NgZone,
+              private formBuilder: FormBuilder,
+              private router: Router,
+              private toastr: ToastrService,
+              private authenticationService: AuthenticationService,
+              private authoritiesService: AuthoritiesService,
+              private globalService: GlobalService) {
+    window['foundError'] = false;
+    for (const insti of this.urlInstiMap) {
+      if (this.currentURL.includes(insti['url'])) {
+        this.attache = insti['id'] + '-';
+        this.schoolName = insti['schoolName'];
+        break;
+      }
+    }
+    this.changeMode();
+    window.onresize = (e) => {
+      ngZone.run(() => {
+        this.changeMode();
+      });
+    };
+    this.checkUC();
+    this.subscription = router.events.subscribe((event) => {
       window['foundError'] = false;
-      for (const insti of this.urlInstiMap) {
-        if (this.currentURL.includes(insti['url'])) {
-          this.attache = insti['id'] + '-';
-          this.schoolName = insti['schoolName'];
-          break;
+      if (event instanceof NavigationStart) {
+        const browserRefresh = !router.navigated;
+        if (browserRefresh && this.isLoggedIn) {
+          this.authenticationService.setUserContext().subscribe(user => {
+            localStorage.setItem('user_context', JSON.stringify(user));
+          });
         }
       }
-      this.changeMode();
-      window.onresize = (e) => {
-          ngZone.run(() => {
-              this.changeMode();
-          });
-      };
-      this.checkUC();
-      this.subscription = router.events.subscribe((event) => {
-        window['foundError'] = false;
-        if (event instanceof NavigationStart) {
-          const browserRefresh = !router.navigated;
-          if (browserRefresh && this.isLoggedIn) {
-            this.authenticationService.setUserContext().subscribe(user => {
-              localStorage.setItem('user_context', JSON.stringify(user));
-            });
-          }
-        }
-      });
+    });
+  }
+
+  get f() {
+    return this.loginForm.controls;
+  }
+
+  get requestPasswordF() {
+    return this.requestPasswordForm.controls;
+  }
+
+  get resetPasswordF() {
+    return this.resetPasswordForm.controls;
   }
 
   checkUC() {
@@ -122,27 +134,30 @@ export class MainComponent implements OnInit {
   }
 
   setUpSchoolDD() {
-      this.institutes = this.uc.instituteMap;
-      const instiMap = this.institutes;
-      if (this.schoolInfoId) {
-        for (const i in instiMap) {
-          for (const j in instiMap[i].schoolMap) {
-            for (const schInfo of instiMap[i].schoolMap[j].schoolInfos) {
-              if (schInfo.id == this.schoolInfoId) {
-                this.selectedInstitute = instiMap[i];
-                this.selectedBranch = instiMap[i].schoolMap[j];
-                this.selectedSchool = schInfo;
-              }
+    this.institutes = this.uc.instituteMap;
+    const instiMap = this.institutes;
+    if (this.schoolInfoId) {
+      // tslint:disable-next-line:forin
+      for (const i in instiMap) {
+        // tslint:disable-next-line:forin
+        for (const j in instiMap[i].schoolMap) {
+          for (const schInfo of instiMap[i].schoolMap[j].schoolInfos) {
+            // tslint:disable-next-line:triple-equals
+            if (schInfo.id == this.schoolInfoId) {
+              this.selectedInstitute = instiMap[i];
+              this.selectedBranch = instiMap[i].schoolMap[j];
+              this.selectedSchool = schInfo;
             }
           }
         }
       }
+    }
 
-      const bool = this.globalService.haveCommonElements(this.uc.currentUser.authorities,
-        ['INSTITUTE_ADMIN', 'INSTITUTE_MANAGER', 'SCHOOL_MANAGER']);
-      if (bool) {
-        this.canViewDD = true;
-      }
+    const bool = this.globalService.haveCommonElements(this.uc.currentUser.authorities,
+      ['INSTITUTE_ADMIN', 'INSTITUTE_MANAGER', 'SCHOOL_MANAGER']);
+    if (bool) {
+      this.canViewDD = true;
+    }
   }
 
   checkLogin() {
@@ -187,16 +202,6 @@ export class MainComponent implements OnInit {
     });
   }
 
-  get f() { return this.loginForm.controls; }
-
-  get requestPasswordF() {
-      return this.requestPasswordForm.controls;
-  }
-
-  get resetPasswordF() {
-    return this.resetPasswordForm.controls;
-  }
-
   onSubmit() {
     this.submitted = true;
 
@@ -223,7 +228,7 @@ export class MainComponent implements OnInit {
           });
         },
         error => {
-          this.toastr.error(`Login Failed`, 'Error', { closeButton: true });
+          this.toastr.error(`Login Failed`, 'Error', {closeButton: true});
           this.loading = false;
           this.authenticationService.isLoading = false;
         });
@@ -242,7 +247,7 @@ export class MainComponent implements OnInit {
         this.passwordResetEmail = data.email;
         this.navigateToResetPasswordSent();
       }, (error) => {
-        this.toastr.error(error, 'Error', { closeButton: true });
+        this.toastr.error(error, 'Error', {closeButton: true});
       }
     );
 
@@ -259,26 +264,26 @@ export class MainComponent implements OnInit {
 
     this.authenticationService.resetPassword(this.passwordResetToken, this.resetPasswordForm.value.password).subscribe(
       (data) => {
-        this.toastr.success(`Password updated`, 'Success', { closeButton: true });
+        this.toastr.success(`Password updated`, 'Success', {closeButton: true});
         this.navigateToLogin();
       }, (error) => {
-        this.toastr.error(error, 'Error', { closeButton: true });
+        this.toastr.error(error, 'Error', {closeButton: true});
       }
     );
 
   }
 
   foundError() {
-      if (window['foundError']) {
-        return true;
-      }
-      return false;
+    if (window['foundError']) {
+      return true;
+    }
+    return false;
   }
 
   logout() {
-      this.authenticationService.logout();
-      this.checkLogin();
-      this.authoritiesService.checkUserContext();
+    this.authenticationService.logout();
+    this.checkLogin();
+    this.authoritiesService.checkUserContext();
   }
 
   goToAccount() {
@@ -286,16 +291,16 @@ export class MainComponent implements OnInit {
   }
 
   changeMode() {
-      this.width = window.innerWidth;
-      this.height = window.innerHeight;
-      if (this.width <= 1100) {
-          this.mode = 'over';
-          this.open = 'false';
-      }
-      if (this.width > 1100) {
-          this.mode = 'side';
-          this.open = 'true';
-      }
+    this.width = window.innerWidth;
+    this.height = window.innerHeight;
+    if (this.width <= 1100) {
+      this.mode = 'over';
+      this.open = 'false';
+    }
+    if (this.width > 1100) {
+      this.mode = 'side';
+      this.open = 'true';
+    }
   }
 
 
@@ -304,11 +309,11 @@ export class MainComponent implements OnInit {
   }
 
   navigateToResetPassword() {
-      this.router.navigate(['/'], {queryParams : {context : 'request-password'}});
+    this.router.navigate(['/'], {queryParams: {context: 'request-password'}});
   }
 
   navigateToResetPasswordSent() {
-    this.router.navigate(['/'], {queryParams : {context : 'request-password-sent'}});
+    this.router.navigate(['/'], {queryParams: {context: 'request-password-sent'}});
   }
 
 }

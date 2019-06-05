@@ -1,20 +1,20 @@
-import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import {NgModule} from '@angular/core';
+import {CommonModule} from '@angular/common';
 import {WitcurveManagerSharedModule} from '../shared';
 import {ReactiveFormsModule} from '@angular/forms';
 import {MaterialModule} from '../material.module';
-import { PayrollCycleComponent } from './payroll-cycle/payroll-cycle.component';
-import { MarkHolidaysComponent } from './mark-holidays/mark-holidays.component';
-import { DefineGradesComponent } from './define-grades/define-grades.component';
+import {PayrollCycleComponent} from './payroll-cycle/payroll-cycle.component';
+import {MarkHolidaysComponent} from './mark-holidays/mark-holidays.component';
+import {DefineGradesComponent} from './define-grades/define-grades.component';
 import {RouterModule} from '@angular/router';
 import {SETTINGS} from './settings.route';
 import {NgxDaterangepickerMd} from 'ngx-daterangepicker-material';
 import {PayrollService} from '../_service/payroll.service';
 import {SettingsService} from '../_service/settings.service';
-import { GeneralComponent } from './general/general.component';
-import { NotificationsComponent } from './notifications/notifications.component';
-import { AccountSettingsComponent } from './account-settings/account-settings.component';
-import { ErrorComponent } from './error/error.component';
+import {GeneralComponent} from './general/general.component';
+import {NotificationsComponent} from './notifications/notifications.component';
+import {AccountSettingsComponent} from './account-settings/account-settings.component';
+import {ErrorComponent} from './error/error.component';
 
 @NgModule({
   declarations: [
@@ -36,4 +36,5 @@ import { ErrorComponent } from './error/error.component';
   ],
   providers: [PayrollService, SettingsService]
 })
-export class WitcurveSettingsModule { }
+export class WitcurveSettingsModule {
+}
