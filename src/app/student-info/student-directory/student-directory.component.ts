@@ -35,7 +35,7 @@ export class StudentDirectoryComponent implements OnInit {
   messageBody = '';
   uc;
   roles = [];
-  displayedColumns: string[] = ['select', 'admissionId', 'name', 'grade', 'dateOfBirth', 'mob'];
+  displayedColumns: string[] = ['select', 'admissionId', 'name', 'roll', 'grade', 'dateOfBirth', 'mob'];
   displayedCol: string[] = ['admissionId', 'name', 'dateOfBirth', 'mob', 'action'];
   dataSource: MatTableDataSource<any>;
   datasrc: MatTableDataSource<any>;
@@ -146,6 +146,7 @@ export class StudentDirectoryComponent implements OnInit {
               sortDate: this.moment(stud.student.dateOfBirth).format('YYYY/MM/DD'),
               phone: stud.student.registeredMobileNumber,
               grade: stud.standard.grade + '-' + stud.standard.section,
+              roll: stud.rollNo,
             });
           }
           this.dataSource = new MatTableDataSource(this.studentList);
@@ -165,6 +166,7 @@ export class StudentDirectoryComponent implements OnInit {
               sortDate: this.moment(stud.student.dateOfBirth).format('YYYY/MM/DD'),
               phone: stud.student.registeredMobileNumber,
               grade: stud.standard.grade + '-' + stud.standard.section,
+              roll: stud.rollNo,
             });
           }
           this.dataSource = new MatTableDataSource(this.studentList);
