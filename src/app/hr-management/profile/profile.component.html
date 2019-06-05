@@ -1,5 +1,5 @@
-<div class="profile-container">
-  <div class="staff-info" *ngIf="staffInfo">
+<div class="profile-container"*ngIf="staffInfo">
+  <div class="staff-info">
     <h3>
       <div mat-card-avatar [ngClass]="staffInfo.gender && staffInfo.gender === 'FEMALE' ? 'she-avatar-image' : 'he-avatar-image'"></div>
       <div>{{staffInfo.firstName + ' ' + staffInfo.lastName}}&nbsp;<span>{{'(' + staffInfo.employeeId + ')'}}</span></div>

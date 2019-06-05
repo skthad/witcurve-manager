@@ -14,7 +14,7 @@ import {ConfirmationDialogComponent} from '../../shared/confirmation-dialog/conf
   templateUrl: './profile.component.html',
   styleUrls: ['./profile.component.scss']
 })
-export class ProfileComponent implements AfterViewInit {
+export class ProfileComponent {
   @ViewChild('tabGroup') tabGroup;
 
   staffDBId;
@@ -53,10 +53,6 @@ export class ProfileComponent implements AfterViewInit {
     if (ev.index === 2) {
       this.setUpActivityLogs();
     }
-  }
-
-  ngAfterViewInit() {
-    console.log('afterViewInit => ', this.tabGroup.selectedIndex);
   }
 
   setUpActivityLogs() {
