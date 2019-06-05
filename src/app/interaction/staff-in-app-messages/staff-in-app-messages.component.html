@@ -85,8 +85,8 @@
                         <textarea [(ngModel)]="m.messageBody" style="height: 100px" required matInput placeholder="Body" autocomplete="new-password"></textarea>
                       </mat-form-field>
                       <div>
-                        <button class="inline-block" mat-flat-button color="primary" (click)="activateReply(m)"><i class="fa fa-close"></i>&nbsp;Cancel</button>
-                        <button class="inline-block margin-left-10" mat-flat-button color="warn" (click)="sendReply(m)"><i class="fa fa-send-o"></i>&nbsp;Send</button>
+                        <button class="inline-block" mat-flat-button color="primary" (click)="activateReply(m)"><i class="fa fa-close"></i>&nbsp;<span class="inline-block">Cancel</span></button>
+                        <button class="inline-block margin-left-10" mat-flat-button color="warn" (click)="sendReply(m)"><i class="fa fa-send-o"></i>&nbsp;<span class="inline-block">Send</span></button>
                       </div>
                     </div>
                   </div>
@@ -154,8 +154,8 @@
                         <textarea [(ngModel)]="m.messageBody" style="height: 100px" required matInput placeholder="Body" autocomplete="new-password"></textarea>
                       </mat-form-field>
                       <div>
-                        <button class="inline-block" mat-flat-button color="primary" (click)="activateReply(m)"><i class="fa fa-close"></i>&nbsp;Cancel</button>
-                        <button class="inline-block margin-left-10" mat-flat-button color="warn" (click)="sendReply(m)"><i class="fa fa-send-o"></i>&nbsp;Send</button>
+                        <button class="inline-block" mat-flat-button color="primary" (click)="activateReply(m)"><i class="fa fa-close"></i>&nbsp;<span class="inline-block">Cancel</span></button>
+                        <button class="inline-block margin-left-10" mat-flat-button color="warn" (click)="sendReply(m)"><i class="fa fa-send-o"></i>&nbsp;<span class="inline-block">Send</span></button>
                       </div>
                     </div>
                   </div>
@@ -222,8 +222,8 @@
                         <textarea [(ngModel)]="m.messageBody" style="height: 100px" required matInput placeholder="Body" autocomplete="new-password"></textarea>
                       </mat-form-field>
                       <div>
-                        <button class="inline-block" mat-flat-button color="primary" (click)="activateReply(m)"><i class="fa fa-close"></i>&nbsp;Cancel</button>
-                        <button class="inline-block margin-left-10" mat-flat-button color="warn" (click)="sendReply(m)"><i class="fa fa-send-o"></i>&nbsp;Send</button>
+                        <button class="inline-block" mat-flat-button color="primary" (click)="activateReply(m)"><i class="fa fa-close"></i>&nbsp;<span class="inline-block">Cancel</span></button>
+                        <button class="inline-block margin-left-10" mat-flat-button color="warn" (click)="sendReply(m)"><i class="fa fa-send-o"></i>&nbsp;<span class="inline-block">Send</span></button>
                       </div>
                     </div>
                   </div>
@@ -296,19 +296,17 @@
                   </div>
                 </div>
 
-                <div class="col-md-12" *ngIf="m.isExpanded">
+                <div class="col-md-12 border-top" *ngIf="m.isExpanded">
                   <div class="padding-15">
                     <div class="subject margin-bottom-20">
                       <b>Subject: {{m.messageDTOs[0].subject + '(' + moment(m.meetingDate).format('DD/MM/YYYY') + ' ' + gs.addAMorPMtoTime(m.meetingTime) + ')'}}</b>
                     </div>
-                    <div [ngClass]="tu.fromUserId == userId ? 'right-m' : 'left-m'" class="thread-unit margin-bottom-20" *ngFor="let tu of m.messageDTOs">
+                    <div [ngClass]="tu.fromUserId == userId ? 'right-m' : 'left-m'" class="thread-unit margin-bottom-20 border-bottom" *ngFor="let tu of m.messageDTOs">
                       <div class="title font-10">
                         <i>{{tu.fromUserName}}</i>
                       </div>
                       <div class="message">
-                        {{tu.body}}<br>
-                        Meeting Date: {{moment(m.meetingDate).format('DD/MM/YYYY')}}<br>
-                        Meeting Time: {{gs.convertTimeValuetoTime(m.meetingTime)}}
+                        {{tu.body}}
                       </div>
                     </div>
                   </div>
@@ -323,8 +321,8 @@
                         <textarea [(ngModel)]="m.messageBody" style="height: 100px" required matInput placeholder="Body" autocomplete="new-password"></textarea>
                       </mat-form-field>
                       <div>
-                        <button class="inline-block" mat-flat-button color="primary" (click)="activateReply(m)"><i class="fa fa-close"></i>&nbsp;Cancel</button>
-                        <button class="inline-block margin-left-10" mat-flat-button color="warn" (click)="sendReply(m)"><i class="fa fa-send-o"></i>&nbsp;Send</button>
+                        <button class="inline-block" mat-flat-button color="primary" (click)="activateReply(m)"><i class="fa fa-close"></i>&nbsp;<span class="inline-block">Cancel</span></button>
+                        <button class="inline-block margin-left-10" mat-flat-button color="warn" (click)="sendReply(m)"><i class="fa fa-send-o"></i>&nbsp;<span class="inline-block">Send</span></button>
                       </div>
                     </div>
                   </div>
@@ -391,8 +389,8 @@
                         <textarea [(ngModel)]="m.messageBody" style="height: 100px" required matInput placeholder="Body" autocomplete="new-password"></textarea>
                       </mat-form-field>
                       <div>
-                        <button class="inline-block" mat-flat-button color="primary" (click)="activateReply(m)"><i class="fa fa-close"></i>&nbsp;Cancel</button>
-                        <button class="inline-block margin-left-10" mat-flat-button color="warn" (click)="sendReply(m)"><i class="fa fa-send-o"></i>&nbsp;Send</button>
+                        <button class="inline-block" mat-flat-button color="primary" (click)="activateReply(m)"><i class="fa fa-close"></i>&nbsp;<span class="inline-block">Cancel</span></button>
+                        <button class="inline-block margin-left-10" mat-flat-button color="warn" (click)="sendReply(m)"><i class="fa fa-send-o"></i>&nbsp;<span class="inline-block">Send</span></button>
                       </div>
                     </div>
                   </div>
@@ -511,8 +509,8 @@
                         <textarea [(ngModel)]="m.messageBody" style="height: 100px" required matInput placeholder="Body" autocomplete="new-password"></textarea>
                       </mat-form-field>
                       <div>
-                        <button class="inline-block" mat-flat-button color="primary" (click)="activateReply(m)"><i class="fa fa-close"></i>&nbsp;Cancel</button>
-                        <button class="inline-block margin-left-10" mat-flat-button color="warn" (click)="sendReply(m)"><i class="fa fa-send-o"></i>&nbsp;Send</button>
+                        <button class="inline-block" mat-flat-button color="primary" (click)="activateReply(m)"><i class="fa fa-close"></i>&nbsp;<span class="inline-block">Cancel</span></button>
+                        <button class="inline-block margin-left-10" mat-flat-button color="warn" (click)="sendReply(m)"><i class="fa fa-send-o"></i>&nbsp;<span class="inline-block">Send</span></button>
                       </div>
                     </div>
                   </div>
