@@ -1,4 +1,4 @@
-import { NgModule, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import {CUSTOM_ELEMENTS_SCHEMA, NgModule} from '@angular/core';
 
 import {WitcurveInputComponent} from './witcurve-input/witcurve-input.component';
 import {WitcurveManagerSharedLibsModule} from './shared-libs.module';
@@ -14,65 +14,66 @@ import {RouterModule} from '@angular/router';
 import {NoRecordsComponent} from './exceptional/no-records.component';
 import {ClassDropdownComponent} from './class-dropdown/class-dropdown.component';
 import {SectionsDropdownComponent} from './sections-dropdown/sections-dropdown.component';
-import { MultiSelectDropdownWithFilterComponent } from './multi-select-dropdown-with-filter/multi-select-dropdown-with-filter.component';
+import {MultiSelectDropdownWithFilterComponent} from './multi-select-dropdown-with-filter/multi-select-dropdown-with-filter.component';
 import {DisableControlDirective} from './directives/disable-control.directive';
-import { NgxMatSelectSearchModule } from 'ngx-mat-select-search';
+import {NgxMatSelectSearchModule} from 'ngx-mat-select-search';
 import {BulkActionsComponent} from './bulk-actions/bulk-actions.component';
-import { RecipentsComponent } from './recipents/recipents.component';
-import { RecipentService } from './recipents/recipent.service';
-import { FiltersComponent } from './filters/filters.component';
-import { ConfirmationDialogComponent } from './confirmation-dialog/confirmation-dialog.component';
+import {RecipentsComponent} from './recipents/recipents.component';
+import {RecipentService} from './recipents/recipent.service';
+import {FiltersComponent} from './filters/filters.component';
+import {ConfirmationDialogComponent} from './confirmation-dialog/confirmation-dialog.component';
 
 @NgModule({
-    imports: [
-      WitcurveManagerSharedLibsModule,
-      WitcurveManagerSharedCommonModule,
-      MaterialModule,
-      NgxMatSelectSearchModule,
-      RouterModule,
-      ToastrModule.forRoot(),
-    ],
-    declarations: [
-      WitcurveInputComponent,
-      SectionsSelectComponent,
-      ConfirmPopupComponent,
-      BulkActionsComponent,
-      SelectClassSectionComponent,
-      DisableControlDirective,
-      SelectCSDialog,
-      BreadcrumbComponent,
-      NoRecordsComponent,
-      ClassDropdownComponent,
-      SectionsDropdownComponent,
-      MultiSelectDropdownWithFilterComponent,
-      RecipentsComponent,
-      FiltersComponent,
-      ConfirmationDialogComponent,
-    ],
-    entryComponents: [SelectClassSectionComponent, SelectCSDialog, ConfirmationDialogComponent],
-    providers: [
-      ConfirmPopupService,
-      RecipentService
-    ],
-    exports: [
-      WitcurveManagerSharedCommonModule,
-      WitcurveInputComponent,
-      SectionsSelectComponent,
-      ConfirmPopupComponent,
-      BulkActionsComponent,
-      SelectClassSectionComponent,
-      DisableControlDirective,
-      SelectCSDialog,
-      BreadcrumbComponent,
-      NoRecordsComponent,
-      ClassDropdownComponent,
-      SectionsDropdownComponent,
-      MultiSelectDropdownWithFilterComponent,
-      RecipentsComponent,
-      FiltersComponent,
-      ConfirmationDialogComponent,
-    ],
-    schemas: [CUSTOM_ELEMENTS_SCHEMA]
+  imports: [
+    WitcurveManagerSharedLibsModule,
+    WitcurveManagerSharedCommonModule,
+    MaterialModule,
+    NgxMatSelectSearchModule,
+    RouterModule,
+    ToastrModule.forRoot(),
+  ],
+  declarations: [
+    WitcurveInputComponent,
+    SectionsSelectComponent,
+    ConfirmPopupComponent,
+    BulkActionsComponent,
+    SelectClassSectionComponent,
+    DisableControlDirective,
+    SelectCSDialog,
+    BreadcrumbComponent,
+    NoRecordsComponent,
+    ClassDropdownComponent,
+    SectionsDropdownComponent,
+    MultiSelectDropdownWithFilterComponent,
+    RecipentsComponent,
+    FiltersComponent,
+    ConfirmationDialogComponent,
+  ],
+  entryComponents: [SelectClassSectionComponent, SelectCSDialog, ConfirmationDialogComponent],
+  providers: [
+    ConfirmPopupService,
+    RecipentService
+  ],
+  exports: [
+    WitcurveManagerSharedCommonModule,
+    WitcurveInputComponent,
+    SectionsSelectComponent,
+    ConfirmPopupComponent,
+    BulkActionsComponent,
+    SelectClassSectionComponent,
+    DisableControlDirective,
+    SelectCSDialog,
+    BreadcrumbComponent,
+    NoRecordsComponent,
+    ClassDropdownComponent,
+    SectionsDropdownComponent,
+    MultiSelectDropdownWithFilterComponent,
+    RecipentsComponent,
+    FiltersComponent,
+    ConfirmationDialogComponent,
+  ],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA]
 
 })
-export class WitcurveManagerSharedModule {}
+export class WitcurveManagerSharedModule {
+}

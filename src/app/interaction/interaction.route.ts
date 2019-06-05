@@ -2,7 +2,7 @@ import {Routes} from '@angular/router';
 import {DiaryComponent} from '../proxy/diary/diary.component';
 import {SmsComponent} from './sms/sms.component';
 import {EmailComponent} from './email/email.component';
-import { InteractionGuard } from '../_guards/interaction.guard';
+import {InteractionGuard} from '../_guards/interaction.guard';
 import {StaffInAppMessagesComponent} from './staff-in-app-messages/staff-in-app-messages.component';
 import {SchoolTeacherGuard} from '../_guards/role-auth.guard';
 import {AdminViewForStaffInappComponent} from './admin-view-for-staff-inapp/admin-view-for-staff-inapp.component';

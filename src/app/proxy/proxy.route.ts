@@ -1,13 +1,13 @@
 import {Routes} from '@angular/router';
 import {DiaryComponent} from '../proxy/diary/diary.component';
-import { TestsComponent } from './tests/tests.component';
-import { AttendanceComponent } from './attendance/attendance.component';
-import { AssignmentComponent } from './assignment/assignment.component';
-import { NoticeComponent } from './notice/notice.component';
-import { ListTestsComponent } from './tests/list-tests/list-tests.component';
-import { CreateTestComponent } from './tests/create-test/create-test.component';
-import { CreateAssignmentComponent } from './assignment/create-assignment/create-assignment.component';
-import { ListAssignmentsComponent } from './assignment/list-assignments/list-assignments.component';
+import {TestsComponent} from './tests/tests.component';
+import {AttendanceComponent} from './attendance/attendance.component';
+import {AssignmentComponent} from './assignment/assignment.component';
+import {NoticeComponent} from './notice/notice.component';
+import {ListTestsComponent} from './tests/list-tests/list-tests.component';
+import {CreateTestComponent} from './tests/create-test/create-test.component';
+import {CreateAssignmentComponent} from './assignment/create-assignment/create-assignment.component';
+import {ListAssignmentsComponent} from './assignment/list-assignments/list-assignments.component';
 
 
 const TEST_ROUTES: Routes = [
