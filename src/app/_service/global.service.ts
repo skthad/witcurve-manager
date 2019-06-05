@@ -93,7 +93,7 @@ export class GlobalService {
       const hr = parseInt(time.split(':')[0], 10);
       const min = parseInt(time.split(':')[1], 10);
 
-      return ((hr > 12 ? '0' + (hr - 12) : hr < 10 ? '0' + hr : hr) + ' :' +
+      return ((hr > 12 ? (hr - 12 < 10 ? '0' + (hr - 12) : hr - 12) : (hr < 10 ? '0' + hr : hr)) + ' :' +
         (min < 10 ? '0' + min : min) + (hr < 12 ? ' AM' : ' PM'));
     }
     return '';

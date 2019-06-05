@@ -39,7 +39,7 @@
                   </div>
 
                   <div class="col-md-4">
-                    {{m.messageDTOs[0].subject}}
+                    {{m.messageDTOs[0].subject + '(' + moment(m.meetingDate).format('DD/MM/YYYY') + ' ' + gs.addAMorPMtoTime(m.meetingTime) + ')'}}
                   </div>
 
                   <div class="col-md-4">
@@ -63,16 +63,14 @@
                 <div class="col-md-12 border-top" *ngIf="m.isExpanded">
                   <div class="padding-15">
                     <div class="subject margin-bottom-20">
-                      <b>Subject: {{m.messageDTOs[0].subject}}</b>
+                      <b>Subject: {{m.messageDTOs[0].subject + '(' + moment(m.meetingDate).format('DD/MM/YYYY') + ' ' + gs.addAMorPMtoTime(m.meetingTime) + ')'}}</b>
                     </div>
                     <div [ngClass]="tu.fromUserId == userId ? 'right-m' : 'left-m'" class="thread-unit margin-bottom-20 border-bottom" *ngFor="let tu of m.messageDTOs">
                       <div class="title font-10">
                         <i>{{tu.fromUserName}}</i>
                       </div>
                       <div class="message">
-                        {{tu.body}}<br>
-                        Meeting Date: {{moment(m.meetingDate).format('DD/MM/YYYY')}}<br>
-                        Meeting Time: {{gs.convertTimeValuetoTime(m.meetingTime)}}
+                        {{tu.body}}
                       </div>
                     </div>
                   </div>
@@ -285,7 +283,7 @@
                   </div>
 
                   <div class="col-md-4">
-                    {{m.messageDTOs[0].subject}}
+                    {{m.messageDTOs[0].subject + '(' + moment(m.meetingDate).format('DD/MM/YYYY') + ' ' + gs.addAMorPMtoTime(m.meetingTime) + ')'}}
                   </div>
 
                   <div class="col-md-4">
@@ -301,7 +299,7 @@
                 <div class="col-md-12" *ngIf="m.isExpanded">
                   <div class="padding-15">
                     <div class="subject margin-bottom-20">
-                      <b>Subject: {{m.messageDTOs[0].subject}}</b>
+                      <b>Subject: {{m.messageDTOs[0].subject + '(' + moment(m.meetingDate).format('DD/MM/YYYY') + ' ' + gs.addAMorPMtoTime(m.meetingTime) + ')'}}</b>
                     </div>
                     <div [ngClass]="tu.fromUserId == userId ? 'right-m' : 'left-m'" class="thread-unit margin-bottom-20" *ngFor="let tu of m.messageDTOs">
                       <div class="title font-10">
