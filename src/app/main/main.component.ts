@@ -31,7 +31,6 @@ export class MainComponent implements OnInit {
   resetPasswordForm: FormGroup;
   loading = false;
   submitted = false;
-  canViewDD = false;
   schoolInfoId;
   requestPasswordSubmitted = false;
   resetPasswordSubmitted = false;
@@ -152,12 +151,11 @@ export class MainComponent implements OnInit {
         }
       }
     }
+  }
 
-    const bool = this.globalService.haveCommonElements(this.uc.currentUser.authorities,
-      ['INSTITUTE_ADMIN', 'INSTITUTE_MANAGER', 'SCHOOL_MANAGER']);
-    if (bool) {
-      this.canViewDD = true;
-    }
+  canViewDD() {
+    const bool = ['INSTITUTE_ADMIN', 'INSTITUTE_MANAGER', 'SCHOOL_MANAGER'].includes(this.uc.currentUser.type);
+    return bool;
   }
 
   checkLogin() {
@@ -224,7 +222,6 @@ export class MainComponent implements OnInit {
             this.checkLogin();
             this.globalService.getStandardListForSchoolInfo(true);
             this.authenticationService.isLoading = false;
-            this.uc = user;
           });
         },
         error => {

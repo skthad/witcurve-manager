@@ -134,7 +134,7 @@
       <img *ngIf="attache" [src]="'../../assets/images/top-logo/' + attache + 'logo.png'" alt="Witcurve: Admin App">
     </div>
 
-    <div *ngIf="canViewDD" class="inline-block" style="margin-left: 40px; margin-top: 16px">
+    <div *ngIf="canViewDD()" class="inline-block" style="margin-left: 40px; margin-top: 16px">
       <div *ngIf="uc['currentUser']['type'] === 'SUPER_USER'" class="form-group inline-block"
            style="margin-right: 100px;">
         <label class="bold" for="insti">Institute:</label>
