@@ -4,9 +4,9 @@ import { faFilePdf, faFileExcel, faEnvelope, faComment } from '@fortawesome/free
 @Component({
   selector: 'app-bulk-actions',
   template: `
-    <fa-icon (click)="callToAction('EXCEl')" class="link" title="Import Excel" [icon]="faFileExcel"></fa-icon>&nbsp;&nbsp;
-    <fa-icon (click)="callToAction('MAIL')" class="link" title="School Mail" [icon]="faEnvelope"></fa-icon>&nbsp;&nbsp;
-    <fa-icon (click)="callToAction('MESSAGE')" class="link" title="SMS" [icon]="faComment"></fa-icon>
+    <fa-icon (click)="callToAction('EXCEl')" class="link" matTooltip="Import Excel" [icon]="faFileExcel"></fa-icon>&nbsp;&nbsp;
+    <fa-icon (click)="callToAction('MAIL')" class="link" matTooltip="School Mail" [icon]="faEnvelope"></fa-icon>&nbsp;&nbsp;
+    <fa-icon (click)="callToAction('MESSAGE')" class="link" matTooltip="SMS" [icon]="faComment"></fa-icon>
   `,
 })
 export class BulkActionsComponent {

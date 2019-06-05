@@ -118,7 +118,7 @@
         <mat-card class="hr-card" *ngFor="let staff of staffList">
           <mat-card-header>
             <div class="cursor-pointer" (click)="redirectToProfile(staff)" mat-card-avatar [ngClass]="staff.gender && staff.gender === 'FEMALE' ? 'she-avatar-image' : 'he-avatar-image'"></div>
-            <mat-card-title class="link" (click)="redirectToProfile(staff)" title="{{staff.firstName+' '+staff.lastName}}">{{staff.firstName + ' ' + staff.lastName}}</mat-card-title>
+            <mat-card-title class="link" (click)="redirectToProfile(staff)" matTooltip="{{staff.firstName+' '+staff.lastName}}">{{staff.firstName + ' ' + staff.lastName}}</mat-card-title>
             <mat-card-subtitle>{{staff.staffId}}</mat-card-subtitle>
           </mat-card-header>
           <mat-card-content class="staff-card-content">

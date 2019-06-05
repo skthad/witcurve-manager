@@ -389,10 +389,10 @@
             <span *ngIf="!e.edit">Subject:&nbsp;<strong>{{e.masterSubject}}</strong></span>
           </div>
 
-          <span *ngIf="e.id && e.edit" class="link margin-right-25" title="Update Eligibility" (click)="updateCourse(e, i)"><i title="Update Eligibility" class="fa fa-save"></i></span>
-          <span *ngIf="e.id && !e.edit" class="link margin-right-25" title="Update Eligibility" (click)="e.edit = true;"><i title="Update Eligibility" class="fa fa-pencil"></i></span>
-          <span class="link-red margin-right-25" title="Delete Eligibility" (click)="deleteCourse(e, i)"><i title="Delete Eligibility" class="fa fa-trash"></i></span>
-          <button mat-raised-button *ngIf="!e.id" class="link margin-right-25" title="Add Eligibility" (click)="addCourse(e, i)"><i class="fa fa-plus"></i>&nbsp; Add</button>
+          <span *ngIf="e.id && e.edit" class="link margin-right-25" matTooltip="Update Eligibility" (click)="updateCourse(e, i)"><i class="fa fa-save"></i></span>
+          <span *ngIf="e.id && !e.edit" class="link margin-right-25" matTooltip="Update Eligibility" (click)="e.edit = true;"><i class="fa fa-pencil"></i></span>
+          <span class="link-red margin-right-25" matTooltip="Delete Eligibility" (click)="deleteCourse(e, i)"><i class="fa fa-trash"></i></span>
+          <button mat-raised-button *ngIf="!e.id" class="link margin-right-25" matTooltip="Add Eligibility" (click)="addCourse(e, i)"><i class="fa fa-plus"></i>&nbsp; Add</button>
         </div>
       </div>
     </mat-step>
