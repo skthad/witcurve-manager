@@ -38,8 +38,8 @@
                 <b>Subject: {{m.messageDTOs[0].subject}}</b>
               </div>
               <div [ngClass]="tu.fromUserId == userId ? 'right-m' : 'left-m'" class="thread-unit margin-bottom-20 border-bottom" *ngFor="let tu of m.messageDTOs">
-                <div class="title">
-                  <i>From: {{tu.fromUserName}}</i>
+                <div class="title font-10">
+                  <i>{{tu.fromUserName}}</i>
                 </div>
                 <div class="message">
                   {{tu.body}}
@@ -113,8 +113,8 @@
                 <b>Subject: {{m.messageDTOs[0].subject}}</b>
               </div>
               <div [ngClass]="tu.fromUserId == userId ? 'right-m' : 'left-m'" class="thread-unit margin-bottom-20 border-bottom" *ngFor="let tu of m.messageDTOs">
-                <div class="title">
-                  <i>From: {{tu.fromUserName}}</i>
+                <div class="title font-10">
+                  <i>{{tu.fromUserName}}</i>
                 </div>
                 <div class="message">
                   {{tu.body}}
