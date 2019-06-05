@@ -1,12 +1,12 @@
-<div class="profile-container">
-  <div class="staff-info" *ngIf="staffInfo">
+<div class="profile-container"*ngIf="staffInfo">
+  <div class="staff-info">
     <h3>
       <div mat-card-avatar [ngClass]="staffInfo.gender && staffInfo.gender === 'FEMALE' ? 'she-avatar-image' : 'he-avatar-image'"></div>
       <div>{{staffInfo.firstName + ' ' + staffInfo.lastName}}&nbsp;<span>{{'(' + staffInfo.employeeId + ')'}}</span></div>
       <div class="flex1"></div>
-      <a class="pull-right inline-block" [routerLink]="['/hr_management/edit_staff/' + staffDBId]"><i class="fa fa-pencil"></i></a>
+      <span class="pull-right inline-block font-18 link" [routerLink]="['/hr_management/edit_staff/' + staffDBId]"><i class="fa fa-pencil"></i></span>
       &nbsp;&nbsp;
-      <a class="pull-right inline-block link-red" (click)="openDeleteDialog(staffInfo)"><i class="fa fa-trash link-red"></i></a>
+      <a class="pull-right inline-block font-18 link-red" (click)="openDeleteDialog(staffInfo)"><i class="fa fa-trash link-red"></i></a>
     </h3>
     <div class="minor-info">
       <span>{{staffInfo.schoolInfo.board}}</span>
