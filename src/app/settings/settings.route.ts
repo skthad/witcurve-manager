@@ -6,7 +6,6 @@ import {SchoolSettingsGuard, SettingsGuard} from '../_guards/settings.guard';
 import {GeneralComponent} from './general/general.component';
 import {NotificationsComponent} from './notifications/notifications.component';
 import {AccountSettingsComponent} from './account-settings/account-settings.component';
-import {ErrorComponent} from './error/error.component';
 
 const CHILD_ROUTES: Routes = [
   {
@@ -66,14 +65,7 @@ const CHILD_ROUTES: Routes = [
       pageTitle: 'general_settings.title',
       breadcrumb: 'General Settings'
     }
-  }, {
-    path: 'error',
-    component: ErrorComponent,
-    data: {
-      authorities: [],
-      pageTitle: 'error.title',
-    }
-  }
+  },
 ];
 
 export const SETTINGS: Routes = [
