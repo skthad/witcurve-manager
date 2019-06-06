@@ -19,7 +19,6 @@ import { RecipentService } from './recipent.service';
     }
     .check {
       margin-left: 15px;
-      padding: 10px 15px;
     }
     .cs-container {
       padding: 1rem;

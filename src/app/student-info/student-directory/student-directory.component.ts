@@ -33,6 +33,10 @@ export class StudentDirectoryComponent implements OnInit {
   studentList = [];
   unassignedStudentsList = [];
   messageBody = '';
+  email = {
+    subject: '',
+    body: ''
+  };
   uc;
   roles = [];
   displayedColumns: string[] = ['select', 'admissionId', 'name', 'roll', 'grade', 'dateOfBirth', 'mob'];
@@ -121,8 +125,36 @@ export class StudentDirectoryComponent implements OnInit {
 
       this.messService.postBulkMessage(messObj).subscribe(data => {
         this.toastr.success('Message Sent', 'Success', { closeButton: true });
+        this.messageBody = '';
         this.showSlidePane = false;
         this.sendMessage = false;
+      }, err => {
+        this.toastr.error(err, 'Error', { closeButton: true });
+      });
+    }
+  }
+
+  postBulkMail() {
+    if (this.email.subject.trim() === '') {
+      this.toastr.error('Email Subject is Empty', 'Error', { closeButton: true });
+      return;
+    } else if (this.email.body.trim() === '') {
+      this.toastr.error('Email Body is Empty', 'Error', { closeButton: true });
+      return;
+    } else {
+      const mailObj = {subject: this.email.subject, body: this.email.body};
+      const studentList = [];
+      for (const selS of this.selection['_selected']) {
+        studentList.push(selS.id);
+      }
+      mailObj['studentList'] = studentList.join(',');
+
+      this.messService.postBulkEmail(mailObj).subscribe(() => {
+        this.toastr.success('Email Sent', 'Success', { closeButton: true });
+        this.showSlidePane = false;
+        this.sendMail = false;
+        this.email.subject = '';
+        this.email.body = '';
       }, err => {
         this.toastr.error(err, 'Error', { closeButton: true });
       });

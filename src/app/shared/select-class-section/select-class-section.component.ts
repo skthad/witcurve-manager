@@ -2,32 +2,6 @@ import {Component, EventEmitter, Inject, OnInit, Output, ViewEncapsulation} from
 import {MAT_DIALOG_DATA, MatDialog, MatDialogRef} from '@angular/material';
 import {GlobalService} from '../../_service/global.service';
 
-export const csList = [
-  {
-    'createdBy': 'staff',
-    'createdDate': '2018-12-03T17:12:48.095Z',
-    'lastModifiedBy': 'staff',
-    'id': 1,
-    'grade': 'I',
-    'section': 'A',
-    'classTeacherId': 1,
-    'term': {
-      'createdDate': '2019-01-11T06:07:35.252Z',
-      'lastModifiedDate': '2019-01-11T06:07:35.252Z',
-      'id': 1
-    },
-    'schoolInfo': {
-      'createdDate': '2019-01-11T06:07:35.252Z',
-      'lastModifiedDate': '2019-01-11T06:07:35.252Z',
-      'id': 1,
-      'school': {
-        'createdDate': '2019-01-11T06:07:35.252Z',
-        'lastModifiedDate': '2019-01-11T06:07:35.252Z',
-        'id': 1
-      }
-    }
-  }
-];
 
 @Component({
   selector: 'select-class-section',
@@ -63,6 +37,7 @@ export class SelectClassSectionComponent implements OnInit {
     if (this.dialogRef) return;
     this.dialogRef = this.dialog.open(SelectCSDialog, {
       width: '400px',
+      disableClose: true,
       data: {csFormatted: this.csFormatted}
     });
 

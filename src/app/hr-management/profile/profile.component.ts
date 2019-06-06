@@ -8,6 +8,7 @@ import html2canvas from 'html2canvas';
 import {ToastrService} from 'ngx-toastr';
 import {MatDialog} from '@angular/material';
 import {ConfirmationDialogComponent} from '../../shared/confirmation-dialog/confirmation-dialog.component';
+import { faFilePdf } from '@fortawesome/free-solid-svg-icons';
 
 @Component({
   selector: 'staff-profile',
@@ -26,6 +27,7 @@ export class ProfileComponent {
   staffInfo;
   responsibilities;
   fullAttendance;
+  faFilePdf = faFilePdf;
 
   inbox = {
     MEETING_REQUEST: {},

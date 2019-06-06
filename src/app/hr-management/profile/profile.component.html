@@ -251,7 +251,7 @@
           &nbsp;Payroll
         </ng-template>
         <div class="padding-15">
-          <div class="padding-10"><i matTooltip="Print as PDF" class="link fa fa-file-pdf-o pull-right" (click)="printPayrolAsPDF()"></i></div>
+          <div class="padding-10"><fa-icon (click)="printPayrolAsPDF()" class="link pull-right" matTooltip="Print Payroll" [icon]="faFilePdf"></fa-icon></div>
 
           <div id="print-pdf">
             <div class="pdf-heading row">

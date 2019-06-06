@@ -13,7 +13,7 @@ export class EmailComponent implements OnInit {
   selectStudents = false;
   messageBody = '';
   csFormatted = [];
-  title = '';
+  subject = '';
   constructor(private toastr: ToastrService, private messService: MessageService) { }
 
   ngOnInit() {
@@ -41,14 +41,14 @@ export class EmailComponent implements OnInit {
     if (this.selectStudents && !this.staffs && sg.length === 0) {
       this.toastr.error('Select Recipients', 'Error', { closeButton: true });
       return;
-    } else if (!this.title || this.title.trim() === '') {
-      this.toastr.error('Please add title', 'Error', { closeButton: true });
+    } else if (!this.subject || this.subject.trim() === '') {
+      this.toastr.error('Please add a subject', 'Error', { closeButton: true });
       return;
-    }else if (this.messageBody.trim() === '') {
+    } else if (this.messageBody.trim() === '') {
       this.toastr.error('Message Body is Empty', 'Error', { closeButton: true });
       return;
     } else {
-      messObj['title'] = this.title;
+      messObj['subject'] = this.subject;
       messObj['body'] = this.messageBody;
       if (this.allStudents) {
         messObj['studentList'] = '-1';
@@ -58,6 +58,12 @@ export class EmailComponent implements OnInit {
       if (this.staffs) {
         messObj['staffList'] = '-1';
       }
+
+      this.messService.postBulkEmail(messObj).subscribe(() => {
+        this.toastr.success('Email Sent', 'Success', { closeButton: true });
+      }, err => {
+        this.toastr.error(err, 'Error', { closeButton: true });
+      });
     }
   }
 }
