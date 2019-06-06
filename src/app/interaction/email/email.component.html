@@ -2,15 +2,15 @@
   <app-recipent (filterChanged)="recipentChanged($event)"></app-recipent>
   <div class="title">
     <mat-form-field class="email-title">
-      <input matInput placeholder="Subject" [(ngModel)]="title">
+      <input required matInput placeholder="Subject" [(ngModel)]="subject">
     </mat-form-field>
   </div>
 
   <div class="message">
     <mat-form-field class="email-text">
-      <textarea [(ngModel)]="messageBody" class="message" matInput #message placeholder="Message"></textarea>
+      <textarea required [(ngModel)]="messageBody" class="message" matInput #message placeholder="Message"></textarea>
     </mat-form-field>
     <br>
-    <button (click)="postBulkEmail()" mat-raised-button>Post Message</button>
+    <button class="inline-block" mat-flat-button color="warn" (click)="postBulkEmail()"><i class="fa fa-send-o"></i>&nbsp;<span class="inline-block">Send Email</span></button>
   </div>
 </div>

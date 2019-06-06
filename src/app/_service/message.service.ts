@@ -17,6 +17,11 @@ export class MessageService {
     return this.http.post<any>(`${environment.apiUrl}/api/send-sms/school-info/${schoolInfoId}`, obj);
   }
 
+  postBulkEmail(obj) {
+    const schoolInfoId = localStorage.getItem('schoolInfoId');
+    return this.http.post<any>(`${environment.apiUrl}/api/send-mail/school-info/${schoolInfoId}`, obj);
+  }
+
   createNotice(obj) {
     return this.http.post<any>(`${environment.apiUrl}/api/events`, obj);
   }
