@@ -2,13 +2,13 @@
   <app-recipent (filterChanged)="recipentChanged($event)"></app-recipent>
   <div class="message">
     <mat-form-field class="sms-text">
-      <textarea [(ngModel)]="messageBody" class="message" matInput #message maxlength="160" placeholder="Message"></textarea>
+      <textarea required [(ngModel)]="messageBody" class="message" matInput #message maxlength="160" placeholder="Message"></textarea>
       <mat-hint align="end">{{message.value.length}} / 160</mat-hint>
     </mat-form-field>
 
     <br>
 
-    <button (click)="postBulkMessage()" mat-raised-button>Post Message</button>
+    <button class="inline-block margin-left-10" mat-flat-button color="warn" (click)="postBulkMessage()"><i class="fa fa-send-o"></i>&nbsp;<span class="inline-block">Send SMS</span></button>
   </div>
 
 </div>
