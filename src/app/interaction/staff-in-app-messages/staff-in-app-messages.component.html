@@ -65,9 +65,9 @@
                     <div class="subject margin-bottom-20">
                       <b>Subject: {{m.messageDTOs[0].subject + '(' + moment(m.meetingDate).format('DD/MM/YYYY') + ' ' + gs.addAMorPMtoTime(m.meetingTime) + ')'}}</b>
                     </div>
-                    <div [ngClass]="tu.fromUserId == userId ? 'right-m' : 'left-m'" class="thread-unit margin-bottom-20 border-bottom" *ngFor="let tu of m.messageDTOs">
+                    <div [ngClass]="tu.fromUserId == userId ? 'right-m' : 'left-m'" class="thread-unit margin-bottom-20" *ngFor="let tu of m.messageDTOs">
                       <div class="title font-10">
-                        <i>{{tu.fromUserName}}</i>
+                        <strong>{{tu.fromUserName}}</strong>
                       </div>
                       <div class="message">
                         {{tu.body}}
@@ -134,9 +134,9 @@
                     <div class="subject margin-bottom-20">
                       <b>Subject: {{m.messageDTOs[0].subject}}</b>
                     </div>
-                    <div [ngClass]="tu.fromUserId == userId ? 'right-m' : 'left-m'" class="thread-unit margin-bottom-20 border-bottom" *ngFor="let tu of m.messageDTOs">
+                    <div [ngClass]="tu.fromUserId == userId ? 'right-m' : 'left-m'" class="thread-unit margin-bottom-20" *ngFor="let tu of m.messageDTOs">
                       <div class="title font-10">
-                        <i>{{tu.fromUserName}}</i>
+                        <strong>{{tu.fromUserName}}</strong>
                       </div>
                       <div class="message">
                         {{tu.body}}
@@ -202,9 +202,9 @@
                     <div class="subject margin-bottom-20">
                       <b>Subject: {{m.messageDTOs[0].subject}}</b>
                     </div>
-                    <div [ngClass]="tu.fromUserId == userId ? 'right-m' : 'left-m'" class="thread-unit margin-bottom-20 border-bottom" *ngFor="let tu of m.messageDTOs">
+                    <div [ngClass]="tu.fromUserId == userId ? 'right-m' : 'left-m'" class="thread-unit margin-bottom-20" *ngFor="let tu of m.messageDTOs">
                       <div class="title font-10">
-                        <i>{{tu.fromUserName}}</i>
+                        <strong>{{tu.fromUserName}}</strong>
                       </div>
                       <div class="message">
                         {{tu.body}}
@@ -301,9 +301,9 @@
                     <div class="subject margin-bottom-20">
                       <b>Subject: {{m.messageDTOs[0].subject + '(' + moment(m.meetingDate).format('DD/MM/YYYY') + ' ' + gs.addAMorPMtoTime(m.meetingTime) + ')'}}</b>
                     </div>
-                    <div [ngClass]="tu.fromUserId == userId ? 'right-m' : 'left-m'" class="thread-unit margin-bottom-20 border-bottom" *ngFor="let tu of m.messageDTOs">
+                    <div [ngClass]="tu.fromUserId == userId ? 'right-m' : 'left-m'" class="thread-unit margin-bottom-20" *ngFor="let tu of m.messageDTOs">
                       <div class="title font-10">
-                        <i>{{tu.fromUserName}}</i>
+                        <strong>{{tu.fromUserName}}</strong>
                       </div>
                       <div class="message">
                         {{tu.body}}
@@ -369,9 +369,9 @@
                     <div class="subject margin-bottom-20">
                       <b>Subject: {{m.messageDTOs[0].subject}}</b>
                     </div>
-                    <div [ngClass]="tu.fromUserId == userId ? 'right-m' : 'left-m'" class="thread-unit margin-bottom-20 border-bottom" *ngFor="let tu of m.messageDTOs">
+                    <div [ngClass]="tu.fromUserId == userId ? 'right-m' : 'left-m'" class="thread-unit margin-bottom-20" *ngFor="let tu of m.messageDTOs">
                       <div class="title font-10">
-                        <i>{{tu.fromUserName}}</i>
+                        <strong>{{tu.fromUserName}}</strong>
                       </div>
                       <div class="message">
                         {{tu.body}}
@@ -437,9 +437,9 @@
                     <div class="subject margin-bottom-20">
                       <b>Subject: {{m.messageDTOs[0].subject}}</b>
                     </div>
-                    <div [ngClass]="tu.fromUserId == userId ? 'right-m' : 'left-m'" class="thread-unit margin-bottom-20 border-bottom" *ngFor="let tu of m.messageDTOs">
+                    <div [ngClass]="tu.fromUserId == userId ? 'right-m' : 'left-m'" class="thread-unit margin-bottom-20" *ngFor="let tu of m.messageDTOs">
                       <div class="title font-10">
-                        <i>{{tu.fromUserName}}</i>
+                        <strong>{{tu.fromUserName}}</strong>
                       </div>
                       <div class="message">
                         {{tu.body}}
@@ -489,9 +489,9 @@
                     <div class="subject margin-bottom-20">
                       <b>Subject: {{m.messageDTOs[0].subject}}</b>
                     </div>
-                    <div [ngClass]="tu.fromUserId == userId ? 'right-m' : 'left-m'" class="thread-unit margin-bottom-20 border-bottom" *ngFor="let tu of m.messageDTOs">
+                    <div [ngClass]="tu.fromUserId == userId ? 'right-m' : 'left-m'" class="thread-unit margin-bottom-20" *ngFor="let tu of m.messageDTOs">
                       <div class="title font-10">
-                        <i>{{tu.fromUserName}}</i>
+                        <strong>{{tu.fromUserName}}</strong>
                       </div>
                       <div class="message">
                         {{tu.body}}
