@@ -73,7 +73,7 @@ export class StaffAttendanceComponent implements OnInit {
       this.fetchFresh();
       this.isTodayHoliday = this.staffService.isTodayHoliday();
     } else {
-      this.toastr.error('No Access to view Staff Attendance', 'Error', { closeButton: true });
+      this.toastr.error('No access to view Staff Attendance', 'Error', { closeButton: true });
       this.router.navigate([`/`]);
     }
   }

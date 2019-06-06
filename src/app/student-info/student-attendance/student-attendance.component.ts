@@ -36,7 +36,7 @@ export class StudentAttendanceComponent implements OnInit {
     if (!this.uc) {
       this.router.navigate(['/']);
     } else if (!this.authoritiesService.canViewStudentAttendance()) {
-      this.toastr.error('No Access to view Student Attendance', 'Error', { closeButton: true });
+      this.toastr.error('No access to view Student Attendance', 'Error', { closeButton: true });
       this.router.navigate(['/']);
     } else {
       this.schoolInfoId = localStorage.getItem('schoolInfoId');
