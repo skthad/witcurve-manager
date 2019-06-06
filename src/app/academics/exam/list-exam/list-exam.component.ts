@@ -148,10 +148,6 @@ export class ListExamComponent implements OnInit, OnDestroy {
     return new Date().getTime() < new Date(exam.startDate).getTime();
   }
 
-  showPublishButton(exam) {
-    return exam.status === 'DRAFT' && this.isExamDateAfterToday(exam);
-  }
-
   editExam(grade, examId) {
     this.router.navigate(['/academics/exam/create'], {queryParams : {edit: true, examId: examId}});
   }

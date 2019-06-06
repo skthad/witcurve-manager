@@ -140,7 +140,7 @@ export class AuthoritiesService {
     return false;
   }
 
-  isClassTeacher(standardId) {
+  isClassTeacherForStandard(standardId) {
     let isClassTeacher = false;
     if (this.isTeachingStaff()) {
       for (const staffStandard of this.uc.staffStandards) {
@@ -151,6 +151,32 @@ export class AuthoritiesService {
       }
     }
     return isClassTeacher;
+  }
+
+  isClassTeacher() {
+    let isClassTeacher = false;
+    if (this.isTeachingStaff()) {
+      for (const staffStandard of this.uc.staffStandards) {
+        if (staffStandard.classTeacherId === this.uc.currentUser.staffDTO.id) {
+          isClassTeacher = true;
+          break;
+        }
+      }
+    }
+    return isClassTeacher;
+  }
+
+  getClassTeacherStandard(teacherId) {
+    let standard = null;
+    if (this.isTeachingStaff()) {
+      for (const staffStandard of this.uc.staffStandards) {
+        if (staffStandard.classTeacherId === teacherId) {
+          standard = staffStandard;
+          break;
+        }
+      }
+    }
+    return standard;
   }
 
   hasCurriculumSetupFullAccess() {

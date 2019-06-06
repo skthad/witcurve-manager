@@ -411,7 +411,7 @@
                 <a [routerLink]="['/proxy/diary']" class="side-nav-details" routerLinkActive="active">
                   &nbsp;Diary
                 </a>
-                <a [routerLink]="['/proxy/attendance']" class="side-nav-details" routerLinkActive="active">
+                <a [routerLink]="['/proxy/attendance']" class="side-nav-details" routerLinkActive="active" *ngIf="showAttendance()">
                   &nbsp;Attendance
                 </a>
               </mat-expansion-panel>

@@ -40,12 +40,17 @@
           <div class="clearfix"></div>
         </mat-card-content>
         <div class="exam-footer-view" *ngIf="exam.status !== 'RESULTS_DECLARED'">
-          <button mat-raised-button color="primary" (click)="goToMarks(exam.grade, exam.id)" *ngIf="exam.status === 'PUBLISHED'" >View / Add Marks</button>
-          <button mat-raised-button color="primary" (click)="editExam(exam.grade, exam.id)" *ngIf="exam.status === 'DRAFT'">Edit Exam</button>
+          <button mat-raised-button color="primary" (click)="goToMarks(exam.grade, exam.id)"
+                  *ngIf="exam.status === 'PUBLISHED' && !isExamDateAfterToday(exam)">View / Add Marks</button>
+          <button mat-raised-button color="primary" (click)="editExam(exam.grade, exam.id)"
+                  *ngIf="exam.status === 'DRAFT'">Edit Exam</button>
+          <button mat-raised-button color="primary" (click)="editExam(exam.grade, exam.id)"
+                  *ngIf="exam.status === 'PUBLISHED'">View Exam</button>
           <button mat-raised-button color="primary" (click)="publishExam(exam.id, exam.name)"
-                  *ngIf="showPublishButton(exam)">
+                  *ngIf="exam.status === 'DRAFT' && isExamDateAfterToday(exam)">
             Publish Exam</button>
-          <button mat-raised-button color="warn" (click)="showDeleteExamPopup(exam.id, exam.name)" *ngIf="exam.status === 'DRAFT'">Delete Exam</button>
+          <button mat-raised-button color="warn" (click)="showDeleteExamPopup(exam.id, exam.name)"
+                  *ngIf="exam.status === 'DRAFT'">Delete Exam</button>
         </div>
       </mat-card>
       <div class="pagination-div">
