@@ -84,12 +84,19 @@ export class ListExamComponent implements OnInit, OnDestroy {
     const startDate= moment(this.startDate).format('YYYY-MM-DD');
     const endDate= moment(this.endDate).format('YYYY-MM-DD');
     const schoolInfo = this.schoolInfoId;
-    this.examService.getExamsBySchoolInfo(schoolInfo, startDate, endDate, this.page, this.size).subscribe((data) => {
+    let request = null;
+
+    if (this.userContext.currentUser.type !== 'TEACHING_STAFF') {
+      request = this.examService.getExamsBySchoolInfo(schoolInfo, startDate, endDate, this.page, this.size);
+    } else {
+      request = this.examService.getExamsBySchoolInfoAndStatuses(schoolInfo, startDate, endDate, this.page, this.size, ['PUBLISHED']);
+    }
+    request.subscribe((data) => {
       this.totalElements = data.totalElements;
       this.examsData = data.content;
       this.showcard = true;
     }, error => {
-      this.toastr.error(error, 'Error', { closeButton: true });
+      this.toastr.error(error, 'Error', {closeButton: true});
     });
   }
 

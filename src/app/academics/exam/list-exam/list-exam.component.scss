@@ -1,6 +1,6 @@
 $draft: #f75f07 !default;
 $published: #ebf948 !default;
-$results_declared: #00a3ef !default;
+$test_conducted: #00a3ef !default;
 
 .exam-container {
   width: 1000px;
@@ -22,8 +22,8 @@ $results_declared: #00a3ef !default;
   background-color: $published;
 }
 
-.results-declared-background {
-  background-color: $results_declared;
+.test-conducted-background {
+  background-color: $test_conducted;
 }
 
 .exam-header {
