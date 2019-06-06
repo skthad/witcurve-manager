@@ -1,5 +1,5 @@
 import {Component, EventEmitter, Output} from '@angular/core';
-import { faFilePdf, faFileExcel, faEnvelope, faComment } from '@fortawesome/free-solid-svg-icons';
+import { faFileExcel, faEnvelope, faComment } from '@fortawesome/free-solid-svg-icons';
 
 @Component({
   selector: 'app-bulk-actions',
@@ -10,7 +10,6 @@ import { faFilePdf, faFileExcel, faEnvelope, faComment } from '@fortawesome/free
   `,
 })
 export class BulkActionsComponent {
-  faFilePdf = faFilePdf;
   faFileExcel = faFileExcel;
   faEnvelope = faEnvelope;
   faComment = faComment;
