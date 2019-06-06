@@ -140,6 +140,19 @@ export class AuthoritiesService {
     return false;
   }
 
+  isClassTeacher(standardId) {
+    let isClassTeacher = false;
+    if (this.isTeachingStaff()) {
+      for (const staffStandard of this.uc.staffStandards) {
+        if (standardId === staffStandard.id && staffStandard.classTeacherId === this.uc.currentUser.staffDTO.id) {
+          isClassTeacher = true;
+          break;
+        }
+      }
+    }
+    return isClassTeacher;
+  }
+
   hasCurriculumSetupFullAccess() {
     return this.globalService.haveCommonElements(this.currentUserPermissions,
       this.globalConstantsService.getCurriculumSetupFullAccessRoles());

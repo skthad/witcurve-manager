@@ -32,10 +32,13 @@ export class AttendanceComponent implements OnInit {
   schoolInfoId;
   subscriptionList: Subscription[] = [];
   isEdit = false;
+  canTakeAttendance = false;
+  isTeachingStaff = false;
 
   constructor(private authenticationService: AuthenticationService,
               private studentService: StudentService,
               private toastr: ToastrService,
+              private authoritiesService: AuthoritiesService,
               private router: Router) {
     this.userContext = this.authenticationService.getUserContext();
   }
@@ -45,6 +48,7 @@ export class AttendanceComponent implements OnInit {
       this.router.navigate(['/']);
     } else {
       this.schoolInfoId = localStorage.getItem('schoolInfoId');
+      this.isTeachingStaff = this.userContext.currentUser.type === 'TEACHING_STAFF';
     }
   }
 
@@ -57,6 +61,11 @@ export class AttendanceComponent implements OnInit {
     this.standardId = $event;
     if (this.standardId) {
       this.setUpTakeAttendance();
+      if (this.isTeachingStaff && this.authoritiesService.isClassTeacher(this.standardId)) {
+        this.canTakeAttendance = true;
+      } else {
+        this.canTakeAttendance = this.authoritiesService.canTakeStudentAttendance();
+      }
     }
   }
 

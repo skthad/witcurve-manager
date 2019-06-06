@@ -85,10 +85,12 @@ export class SectionTimetableComponent implements OnInit {
       this.timeTableList = [];
       for (const dt of data) {
         const stTime = this.globalService.convertTimeValuetoTime(dt.start);
+        const stTimeWithMedirian = this.globalService.addAMorPMtoTime(stTime);
         const endTime = this.globalService.addDurationToTime(stTime, dt.duration);
+        const endTimeWithMedirian = this.globalService.addAMorPMtoTime(endTime);
         const timeTable = {
           startTime: dt.start,
-          label: `${stTime} - ${endTime}`,
+          label: `${stTimeWithMedirian} - ${endTimeWithMedirian}`,
           gsdId: dt.id,
           recess: dt.recess,
           details: {},

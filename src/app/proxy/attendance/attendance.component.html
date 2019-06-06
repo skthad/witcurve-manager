@@ -16,8 +16,10 @@
       <th>Admission ID</th>
       <th>
         MARK ATTENDANCE &nbsp;
-        <a (click)="isEdit = true;" *ngIf="!isEdit"><i class="fa fa-pencil"></i></a>
-        <a (click)="saveAllAttendance()" *ngIf="isEdit"><i class="fa fa-save"></i></a>
+        <span *ngIf="canTakeAttendance">
+          <a (click)="isEdit = true;" *ngIf="!isEdit"><i class="fa fa-pencil"></i></a>
+          <a (click)="saveAllAttendance()" *ngIf="isEdit"><i class="fa fa-save"></i></a>
+        </span>
       </th>
     </tr>
     </thead>
