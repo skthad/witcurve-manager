@@ -7,7 +7,7 @@
 
       <div>
         <mat-form-field>
-          <input matInput (keyup)="applyFilter($event.target.value)" placeholder="Filter">
+          <input matInput (keyup)="applyFilter($event.target['value'])" placeholder="Filter">
         </mat-form-field>
 
         <div class="pull-right padding-10 background-w margin-top-5">
@@ -96,14 +96,16 @@
           <h3>Send SMS </h3>
           <div>Recipients : {{selection['_selected'].length}} Selected.</div>
           <div class="message">
-            <mat-form-field class="sms-text">
+            <mat-form-field appearance="outline" class="sms-text">
+              <mat-label>Message</mat-label>
               <textarea [(ngModel)]="messageBody" class="message" matInput #message maxlength="160" placeholder="Message"></textarea>
               <mat-hint align="end">{{message.value.length}} / 160</mat-hint>
             </mat-form-field>
+          </div>
 
-            <br>
-
-            <button (click)="postBulkMessage()" mat-raised-button>Post Message</button>
+          <div mat-dialog-actions class="margin-top-15 margin-bottom-15">
+            <button class="inline-block" mat-flat-button color="primary" (click)="showSlidePane = false"><i class="fa fa-close"></i>&nbsp;<span class="inline-block">Cancel</span></button>
+            <button class="inline-block margin-left-10" mat-flat-button color="warn" (click)="postBulkMessage()"><i class="fa fa-send-o"></i>&nbsp;<span class="inline-block">Send</span></button>
           </div>
 
         </div>
@@ -114,17 +116,20 @@
           <br/>
           <div class="message">
             <mat-form-field class="sms-text">
-              <input class="message" matInput placeholder="Subject">
+              <input [(ngModel)]="email.subject" class="message" matInput placeholder="Subject">
             </mat-form-field>
             <br>
           </div>
           <div class="message">
-            <mat-form-field class="sms-text">
-              <textarea class="message" matInput placeholder="Message"></textarea>
+            <mat-form-field appearance="outline" class="sms-text">
+              <mat-label>Email Body</mat-label>
+              <textarea [(ngModel)]="email.body" class="message" matInput placeholder="Email Body"></textarea>
             </mat-form-field>
-            <br>
+          </div>
 
-            <button mat-raised-button>Send</button>
+          <div mat-dialog-actions class="margin-top-15 margin-bottom-15">
+            <button class="inline-block" mat-flat-button color="primary" (click)="showSlidePane = false"><i class="fa fa-close"></i>&nbsp;<span class="inline-block">Cancel</span></button>
+            <button class="inline-block margin-left-10" mat-flat-button color="warn" (click)="postBulkMail()"><i class="fa fa-send-o"></i>&nbsp;<span class="inline-block">Send</span></button>
           </div>
 
         </div>
