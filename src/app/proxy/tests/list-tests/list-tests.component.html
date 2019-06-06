@@ -84,11 +84,6 @@
   </ng-container>
 </div>
 <div class="add-edit-test-div" *ngIf="showAddEditTest">
-  <div>
-    <span (click)="showAddEditTest = false" class="link witcurve-blue">
-      <i class="fa fa-backward" aria-hidden="true"></i>&nbsp;&nbsp;All Tests
-    </span>
-  </div>
   <div class="input-marks-test-div text-center" *ngIf="selectedTest.status === 'upcoming'">
     "You will be able to input marks after the test date"
   </div>
@@ -99,7 +94,7 @@
           (click)="showStudents()">Enter Marks</span>
   </div>
   <div class="date-test-div">
-    <b>Date:</b>&nbsp; {{selectedTest.date}}
+    <b>Date:</b>&nbsp; {{getDatesLabel(selectedTest)}}
     <div class="edit-date-div float-right" *ngIf="selectedTest.status === 'upcoming'">
       <span class="witcurve-blue pointer">Edit</span>
     </div>
@@ -123,6 +118,7 @@
   <div class="open-test-buttons-div">
     <button mat-raised-button color="primary" (click)="editTest(selectedTest)">Edit</button>
     <button mat-raised-button color="warn" (click)="deleteTest(selectedTest)">Delete</button>
+    <button mat-raised-button (click)="showAddEditTest = false">Back</button>
   </div>
 </div>
 <div *ngIf="showMarks && studentsData && studentsData.length > 0">

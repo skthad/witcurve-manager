@@ -85,7 +85,8 @@ export class AttendanceComponent implements OnInit {
           }
         }
         if (!st.isSaved) {
-          st.attendance = null;
+          /***By default value will be present***/
+          st.attendance = 'PRESENT';
           st.eventId = null;
           st.isSaved = false;
         }
