@@ -8,10 +8,6 @@
   <ng-template matStepLabel>Exams List</ng-template>
   <div class="exam-cards-main">
     <div *ngIf="showcard && totalElements > 0">
-      <div class="pagination-div">
-        <ngb-pagination [collectionSize]="totalElements" [(page)]="page"
-                        [(pageSize)]="size" [maxSize]="5" [boundaryLinks]="true" (pageChange)="pageChanged()"></ngb-pagination>
-      </div>
       <mat-card class="example-card exam-list" *ngFor="let exam of examsData">
         <mat-card-header class="exam-header">
           <mat-card-title>
@@ -52,10 +48,11 @@
           <button mat-raised-button color="warn" (click)="showDeleteExamPopup(exam.id, exam.name)" *ngIf="exam.status === 'DRAFT'">Delete Exam</button>
         </div>
       </mat-card>
-
       <div class="pagination-div">
-        <ngb-pagination [collectionSize]="totalElements" [(page)]="page"
-                        [(pageSize)]="size" [maxSize]="5" [boundaryLinks]="true" (pageChange)="pageChanged()"></ngb-pagination>
+        <mat-paginator [showFirstLastButtons]="true" [length]="totalElements"
+                       [pageSize]="size"
+                       (page)="pageChanged($event)">
+        </mat-paginator>
       </div>
     </div>
   </div>

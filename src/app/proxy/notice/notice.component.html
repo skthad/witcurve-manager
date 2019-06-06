@@ -94,9 +94,6 @@
     </ng-container>
   </div>
   <div class="notice-details-div" *ngIf="totalElements > 0">
-    <div class="pagination-div">
-      <ngb-pagination [collectionSize]="totalElements" [(page)]="page" [(pageSize)]="size" [maxSize]="5" [boundaryLinks]="true" (pageChange)="pageChanged()"></ngb-pagination>
-    </div>
     <mat-card class="notice-card notice-div" *ngFor="let notice of noticeData">
       <mat-card-header>
         <mat-card-title>{{ notice.name }}</mat-card-title>
@@ -125,7 +122,10 @@
       </mat-card-actions>
     </mat-card>
     <div class="pagination-div">
-      <ngb-pagination [collectionSize]="totalElements" [(page)]="page" [(pageSize)]="size" [maxSize]="5" [boundaryLinks]="true" (pageChange)="pageChanged()"></ngb-pagination>
+      <mat-paginator [showFirstLastButtons]="true" [length]="totalElements"
+                     [pageSize]="size"
+                     (page)="pageChanged($event)">
+      </mat-paginator>
     </div>
   </div>
 </div>

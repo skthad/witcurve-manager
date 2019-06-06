@@ -43,10 +43,6 @@
           <mat-option [value]="'DONE'">Done</mat-option>
         </mat-select>
       </mat-form-field>
-
-      <div class="pagination-div inline-block" *ngIf="totalElements && totalElements > 0">
-        <ngb-pagination [collectionSize]="totalElements" [(page)]="page" [(pageSize)]="size" [maxSize]="5" [boundaryLinks]="true" (pageChange)="pageChanged()"></ngb-pagination>
-      </div>
       <div class="float-right" *ngIf="hasCourseTeacher">
         <button mat-raised-button class="add-test-btn witcurve-black-background" (click)="navigateToCreateTest()">Add Test</button>
       </div>
@@ -75,8 +71,11 @@
         </mat-card-content>
       </mat-card>
     </ng-container>
-    <div class="pagination-div pagination-div-2" *ngIf="totalElements && totalElements > 0">
-      <ngb-pagination [collectionSize]="totalElements" [(page)]="page" [(pageSize)]="size" [maxSize]="5" [boundaryLinks]="true" (pageChange)="pageChanged()"></ngb-pagination>
+    <div class="pagination-div pagination-div-2">
+      <mat-paginator [showFirstLastButtons]="true" [length]="totalElements"
+                     [pageSize]="size"
+                     (page)="pageChanged($event)">
+      </mat-paginator>
     </div>
     <ng-container *ngIf="!testsData || testsData.length === 0">
       No Tests Available for these standard/course

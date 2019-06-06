@@ -29,11 +29,8 @@ export class ListExamComponent implements OnInit, OnDestroy {
   examStatuses = ['DRAFT', 'PUBLISHED', 'CLOSED'];
   subscriptionList: Subscription[] = [];
   totalElements = 0;
-  page = 1;
+  page = 0;
   size = 5;
-  dataSource: MatTableDataSource<any>;
-  @ViewChild(MatPaginator) paginator: MatPaginator;
-  @ViewChild(MatSort) sort: MatSort;
 
   constructor(private router: Router,
               public dialog: MatDialog,
@@ -87,20 +84,20 @@ export class ListExamComponent implements OnInit, OnDestroy {
     const startDate= moment(this.startDate).format('YYYY-MM-DD');
     const endDate= moment(this.endDate).format('YYYY-MM-DD');
     const schoolInfo = this.schoolInfoId;
-    this.examService.getExamsBySchoolInfo(schoolInfo, startDate, endDate, this.page - 1, this.size).subscribe((data) => {
+    this.examService.getExamsBySchoolInfo(schoolInfo, startDate, endDate, this.page, this.size).subscribe((data) => {
       this.totalElements = data.totalElements;
       this.examsData = data.content;
       this.showcard = true;
-      this.dataSource = new MatTableDataSource(data.content);
-      this.dataSource.paginator = this.paginator;
-      this.dataSource.sort = this.sort;
     }, error => {
       this.toastr.error(error, 'Error', { closeButton: true });
     });
   }
 
-  pageChanged() {
-    this.getExams();
+  pageChanged($e) {
+    if ($e) {
+      this.page = $e.pageIndex;
+      this.getExams();
+    }
   }
 
   goToMarks(grade, examId) {
