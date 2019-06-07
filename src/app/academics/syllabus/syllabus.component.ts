@@ -36,6 +36,7 @@ export class SyllabusComponent implements OnInit, OnDestroy {
   standardId;
   roles = [];
   isCurriculumSetupManager;
+  isTeachingStaff;
   hasCurriculumSetupFullAccess;
   staffStandards = [];
   courseList = [];
@@ -61,6 +62,7 @@ export class SyllabusComponent implements OnInit, OnDestroy {
       this.schoolInfoId = localStorage.getItem('schoolInfoId');
       this.roles = this.uc.currentUser.authorities;
       this.isCurriculumSetupManager = this.authoritiesService.isCurriculumSetupManager();
+      this.isTeachingStaff = this.authoritiesService.isTeachingStaff();
       this.hasCurriculumSetupFullAccess = this.authoritiesService.hasCurriculumSetupFullAccess();
       this.staffStandards = this.uc.staffStandards;
     }
