@@ -32,6 +32,8 @@ export class ListExamComponent implements OnInit, OnDestroy {
   totalElements = 0;
   page = 0;
   size = 5;
+  isTeachingStaff = false;
+  staffGrades = [];
 
   constructor(private router: Router,
               public dialog: MatDialog,
@@ -59,6 +61,16 @@ export class ListExamComponent implements OnInit, OnDestroy {
           }
         }),
       );
+      this.isTeachingStaff = this.userContext.currentUser.type === 'TEACHING_STAFF';
+      this.staffGrades = [];
+      if (this.userContext.staffStandards) {
+        for (const st of this.userContext.staffStandards) {
+          if (!this.staffGrades.includes(st.grade)) {
+            this.staffGrades.push(st.grade);
+          }
+        }
+      }
+
       this.schoolInfoId = localStorage.getItem('schoolInfoId');
       this.showcard = false;
       this.startDate = new Date(this.userContext.currentSessionStartDate);
@@ -166,7 +178,10 @@ export class ListExamComponent implements OnInit, OnDestroy {
       width: '800px',
       data: {
         exam,
-        isView
+        isView,
+        isTeachingStaff: this.isTeachingStaff,
+        staffGrades: this.staffGrades,
+        standardCourseMap: this.userContext.standardCourseMap
       }
     });
 
@@ -175,6 +190,13 @@ export class ListExamComponent implements OnInit, OnDestroy {
         console.log('Marks Posted');
       }
     });
+  }
+
+  hideSyllabusButton(exam) {
+    if (!this.isTeachingStaff) {
+      return false;
+    }
+    return !this.globalService.haveCommonElements(exam.grades, this.staffGrades);
   }
 
   ngOnDestroy() {

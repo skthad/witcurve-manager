@@ -5,6 +5,7 @@ import { ExamService } from '../../../../_service/exam.service';
 import { SyllabusService } from '../../../../_service/syllabus.service';
 import { forkJoin } from 'rxjs';
 import { SettingsService } from '../../../../_service/settings.service';
+import { GlobalService } from '../../../../_service/global.service';
 
 @Component({
   selector: 'exam-syllabus-dialog',
@@ -68,6 +69,9 @@ export class ExamSyllabusDialog {
     topics: [],
     description: ''
   }
+  isTeachingStaff = false;
+  /***Courses that teacher has access***/
+  teacherCourseIds = [];
 
   constructor(
     public dialogRef: MatDialogRef<ExamSyllabusDialog>,
@@ -75,15 +79,30 @@ export class ExamSyllabusDialog {
     private examService: ExamService,
     private syllabusService: SyllabusService,
     private settingsService: SettingsService,
+    private globalService: GlobalService,
     @Inject(MAT_DIALOG_DATA) public data: any) {
 
   }
 
   ngOnInit() {
     this.isView = this.data.isView;
+    this.isTeachingStaff = this.data.isTeachingStaff;
     this.exam = this.data.exam;
     this.examId = this.exam.id;
-    this.examGrades = this.exam.grades;
+    if (this.isTeachingStaff) {
+      this.examGrades = this.globalService.returnCommonElementsFromArrays(this.exam.grades, this.data.staffGrades);
+      for (const standardId of Object.keys(this.data.standardCourseMap)) {
+        const standardCourse = this.data.standardCourseMap[standardId];
+        for (const course of standardCourse) {
+          if (!this.teacherCourseIds.includes(course.id)) {
+            this.teacherCourseIds.push(course.id)
+          }
+        }
+
+      }
+    } else {
+      this.examGrades = this.exam.grades;
+    }
     this.getExamCourseDetails();
   }
 
@@ -97,21 +116,33 @@ export class ExamSyllabusDialog {
       res => {
         if (res) {
           for (const ecd of res) {
-            const masterSubject = ecd.course.masterSubject.trim();
-            if (!this.examMasterSubject.includes(masterSubject)) {
-              this.examMasterSubject.push(masterSubject);
+            if (this.gradesWithMasterSubjects[ecd.gsd.grade]) {
+              const masterSubject = ecd.course.masterSubject.trim();
+              if (!this.examMasterSubject.includes(masterSubject)) {
+                /***If admin all masterSubjects are added***/
+                if (!this.isTeachingStaff) {
+                  this.examMasterSubject.push(masterSubject);
+                } else {
+                  /***If teachers checking masterSubjects from teacher standardMap***/
+                  if (this.teacherCourseIds.includes(ecd.course.id)) {
+                    this.examMasterSubject.push(masterSubject);
+                  }
+                }
+              }
+              if (!this.isTeachingStaff || (this.isTeachingStaff && this.teacherCourseIds.includes(ecd.course.id))) {
+                if (!this.gradesWithMasterSubjects[ecd.gsd.grade][masterSubject]) {
+                  this.gradesWithMasterSubjects[ecd.gsd.grade][masterSubject] = [];
+                }
+                this.gradesWithMasterSubjects[ecd.gsd.grade][masterSubject].push(
+                  {
+                    course: {...ecd.course},
+                    ecdId: ecd.id,
+                    gsd: {...ecd.gsd},
+                    description: ecd.description,
+                    courseContentAttached: ecd.courseContentAttached
+                  });
+              }
             }
-            if (!this.gradesWithMasterSubjects[ecd.gsd.grade][masterSubject]) {
-              this.gradesWithMasterSubjects[ecd.gsd.grade][masterSubject] = [];
-            }
-            this.gradesWithMasterSubjects[ecd.gsd.grade][masterSubject].push(
-              {
-                course: {...ecd.course},
-                ecdId: ecd.id,
-                gsd: {...ecd.gsd},
-                description: ecd.description,
-                courseContentAttached: ecd.courseContentAttached
-              });
           }
         }
       },

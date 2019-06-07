@@ -13,8 +13,10 @@
           <td>{{grade}}</td>
           <td *ngFor="let masterSubject of examMasterSubject" style="padding: 0">
             <ng-container *ngIf="gradesWithMasterSubjects[grade][masterSubject]">
-              <div class="grade-course-div" *ngFor="let courseObj of gradesWithMasterSubjects[grade][masterSubject]">
-                <span (click)="openCourseDetails(courseObj)">
+              <div class="grade-course-div link" *ngFor="let courseObj of gradesWithMasterSubjects[grade][masterSubject]"
+                   [ngClass]="courseObj.courseContentAttached ? 'green-border': 'red-border'"
+                   (click)="openCourseDetails(courseObj)">
+                <span>
                   {{courseObj.course.courseCode}}
                 </span>
                 <i *ngIf="courseObj.courseContentAttached"
