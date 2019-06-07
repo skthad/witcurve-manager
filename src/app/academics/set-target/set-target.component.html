@@ -1,74 +1,71 @@
 <div class="set-target">
-  <div class="row">
-    <div class="col-3">
-      <div class="class-section-dropdown-divs">
-        <div class="class-dropdown-div">
-          <class-dropdown (classChanged)="changeClass($event)"></class-dropdown>
-        </div>
-      </div>
-    </div>
-    <div class="col-3" *ngIf="grade">
-      <div class="class-select">
-        <mat-form-field>
-          <mat-select [(ngModel)]="selectedCourse" matInput placeholder="Select Course"
-                      (selectionChange)="onCourseChange(selectedCourse)" required>
-<!--            <mat-option>None</mat-option>-->
-            <div class="multiple-options" *ngFor="let course of courseList">
-              <mat-option [value]="course">{{course.masterSubject}}</mat-option>
-            </div>
-          </mat-select>
-        </mat-form-field>
-      </div>
+  <!-- dropdown for course selection -->
+  <div class="class-section-dropdown-divs">
+    <div class="class-dropdown-div">
+      <class-dropdown (classChanged)="changeClass($event)"></class-dropdown>
     </div>
   </div>
-  <div class="col-md-10">
-    <div *ngIf="!grade">Please select a class to proceed</div>
-    <div *ngIf="grade && !selectedCourse">Please select a course to proceed</div>
-    <div *ngIf="selectedCourse && !selectedCourse.contentPublished">The course has not been published yet, please contact your administrator.</div>
-    <div *ngIf="selectedCourse && selectedCourse.contentPublished">
-      <h3>
-        {{selectedCourse.masterSubject + '(' + selectedCourse.courseCode + ')'}}
-      </h3>
-      <div class="content-details">
-        <mat-accordion>
-          <div class="content-unit" *ngFor="let cont of modifiedCC">
-            <mat-expansion-panel>
-              <mat-expansion-panel-header>
-                <mat-panel-title *ngIf="cont.parent.contentName" >
-                  <span *ngIf="cont.parent.index" class="m-r-5">{{cont.parent.index}})  </span> <span>{{cont.parent.contentName}}</span>
-                </mat-panel-title>
-                <!--<i (click)="saveTopic(cont.parent)" class="fa fa-save font-16 link"
-                   matTooltip="save/update"></i>&nbsp;&nbsp;&nbsp;-->
-              </mat-expansion-panel-header>
-              <div *ngIf="cont.children.length > 0">
-                <mat-accordion>
-                  <div class="children-unit" *ngFor="let ch of cont.children, let i = index;">
-                    <mat-card>
-                      <div class="row">
-                        <div class="col-3">
-                            <mat-card-subtitle class="witcurve-black">{{ch.index}}) {{ch.contentName}}</mat-card-subtitle>
+
+  <!-- course side nav bar -->
+  <div class="row" *ngIf="courseList.length > 0">
+    <div class="col-md-2">
+      <div class="list-group">
+        <div class="course-side-nav">Courses</div>
+        <a *ngFor="let course of courseList" class="font-12 list-group-item list-group-item-action"
+           [ngClass]="selectedCourse && selectedCourse.id == course.id ? 'active' : ''"
+           (click)="onCourseChange($event, course)">{{course.masterSubject + '(' + course.courseCode + ')'}}</a>
+      </div>
+    </div>
+
+      <div class="col-md-10">
+        <div *ngIf="!grade">Please select a class to proceed</div>
+        <div *ngIf="grade && !selectedCourse">Please select a course to proceed</div>
+        <div *ngIf="selectedCourse && !selectedCourse.contentPublished">The course has not been published yet, please contact your administrator.</div>
+        <div *ngIf="selectedCourse && selectedCourse.contentPublished">
+        <h3>
+          {{selectedCourse.masterSubject + '(' + selectedCourse.courseCode + ')'}}
+        </h3>
+        <div class="content-details">
+          <mat-accordion>
+            <div class="content-unit" *ngFor="let cont of modifiedCC">
+              <mat-expansion-panel>
+                <mat-expansion-panel-header>
+                  <mat-panel-title *ngIf="cont.parent.contentName" >
+                    <span *ngIf="cont.parent.index" class="m-r-5">{{cont.parent.index}})  </span> <span>{{cont.parent.contentName}}</span>
+                  </mat-panel-title>
+                  <!--<i (click)="saveTopic(cont.parent)" class="fa fa-save font-16 link"
+                     matTooltip="save/update"></i>&nbsp;&nbsp;&nbsp;-->
+                </mat-expansion-panel-header>
+                <div *ngIf="cont.children.length > 0">
+                  <mat-accordion>
+                    <div class="children-unit" *ngFor="let ch of cont.children, let i = index;">
+                      <mat-card>
+                        <div class="row">
+                          <div class="col-3">
+                              <mat-card-subtitle class="witcurve-black">{{ch.index}}) {{ch.contentName}}</mat-card-subtitle>
+                          </div>
+                          <div class="col-9 text-right">
+                            <mat-form-field class="title">
+  <!--                            (dateChange)="fetchFresh()" [max]="maxDate"-->
+                              <input matInput placeholder="Target Date" [(ngModel)]="ch.targetDate" [matDatepicker]="picker">
+                              <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                              <mat-datepicker #picker></mat-datepicker>
+                            </mat-form-field>
+                            <mat-form-field class="title">
+                              <input matInput placeholder="Target Periods" [(ngModel)]="ch.targetPeriods">
+                            </mat-form-field>
+                            <i (click)="saveSubTopic(cont, ch)" class="fa fa-save font-16 link"
+                               matTooltip="save/update"></i>&nbsp;&nbsp;
+                          </div>
                         </div>
-                        <div class="col-9 text-right">
-                          <mat-form-field class="title">
-<!--                            (dateChange)="fetchFresh()" [max]="maxDate"-->
-                            <input matInput placeholder="Target Date" [(ngModel)]="ch.targetDate" [matDatepicker]="picker">
-                            <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
-                            <mat-datepicker #picker></mat-datepicker>
-                          </mat-form-field>
-                          <mat-form-field class="title">
-                            <input matInput placeholder="Target Periods" [(ngModel)]="ch.targetPeriods">
-                          </mat-form-field>
-                          <i (click)="saveSubTopic(cont, ch)" class="fa fa-save font-16 link"
-                             matTooltip="save/update"></i>&nbsp;&nbsp;
-                        </div>
-                      </div>
-                    </mat-card>
-                  </div>
-                </mat-accordion>
-              </div>
-            </mat-expansion-panel>
-          </div>
-        </mat-accordion>
+                      </mat-card>
+                    </div>
+                  </mat-accordion>
+                </div>
+              </mat-expansion-panel>
+            </div>
+          </mat-accordion>
+        </div>
       </div>
     </div>
   </div>

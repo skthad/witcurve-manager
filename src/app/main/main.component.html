@@ -307,7 +307,7 @@
                 <a [routerLink]="['/academics/results']" class="side-nav-details" routerLinkActive="active">
                   &nbsp;Results
                 </a>
-                <a [routerLink]="['/academics/set_target']" class="side-nav-details" routerLinkActive="active">
+                <a *ngIf="authoritiesService.isCurriculumSetupManager()" [routerLink]="['/academics/set_target']" class="side-nav-details" routerLinkActive="active">
                   &nbsp;Set Target
                 </a>
                 <a [routerLink]="['/academics/track_target']" class="side-nav-details" routerLinkActive="active">

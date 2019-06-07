@@ -9,6 +9,7 @@ import * as moment from 'moment';
 import {GlobalService} from '../../_service/global.service';
 import {forkJoin, Observable} from 'rxjs';
 import {StaffService} from '../../_service/staff.service';
+import {AuthoritiesService} from '../../_service/authorities.service';
 
 @Component({
   selector: 'app-track-target',
@@ -19,6 +20,7 @@ export class TrackTargetComponent implements OnInit, OnDestroy {
 
   constructor(private syllabusService: SyllabusService,
               private authService: AuthenticationService,
+              private authoritiesService: AuthoritiesService,
               private subjectService: SubjectService,
               private router: Router,
               private globalService: GlobalService,
@@ -34,7 +36,7 @@ export class TrackTargetComponent implements OnInit, OnDestroy {
   selectedCourse;
   courseContentRaw = [];
   modifiedCC = [];
-  standardList;
+  standardList = [];
 
   subscriptionList = [];
 
@@ -52,42 +54,65 @@ export class TrackTargetComponent implements OnInit, OnDestroy {
   }
 
   setStandardIdList() {
+
+    if (this.authoritiesService.isTeachingStaff()) {
+      const standards  = this.uc.staffStandards.filter((staffStandard) => staffStandard.grade === this.grade);
+      for (const standard of standards) {
+        if (this.uc.standardCourseMap[standard.id].some((course) => course.id === this.selectedCourse.id)) {
+         this.standardList.push(standard);
+        }
+      }
+      this.addStandardsToColumn();
+    } else {
+      this.subscriptionList.push(
+        this.globalService.getStandardListForSchoolInfo().subscribe((response: any[]) => {
+          this.standardList = response.filter((standard) => standard.grade === this.grade);
+          this.addStandardsToColumn();
+        })
+      );
+    }
+  }
+
+  addStandardsToColumn() {
+    this.displayedColumns = ['index', 'targetPeriod', 'targetDate'];
+    for (const standard of this.standardList) {
+      this.displayedColumns.push(standard.section);
+    }
+  }
+
+  changeClass($event) {
+    this.grade = $event;
+    this.selectedCourse = undefined;
     this.subscriptionList.push(
-      this.globalService.getStandardListForSchoolInfo().subscribe((response: any[]) => {
-        this.standardList = response.filter((standard) => standard.grade === this.grade);
-        for (const standard of this.standardList) {
-          this.displayedColumns.push(standard.section);
+      this.syllabusService.getCoursesBySchoolInfoIdandGrade(this.grade).subscribe(courses => {
+        this.courseList = courses;
+        if (this.authoritiesService.isTeachingStaff()) {
+          const staffCourse = this.uc.standardCourseMap;
+          this.courseList = this.courseList.filter((course) => {
+            // tslint:disable-next-line:forin
+            for (const key in staffCourse) {
+              for (const cr of staffCourse[key]) {
+                if (cr.id === course.id) {
+                  return true;
+                }
+              }
+            }
+          });
         }
       })
     );
   }
 
-  changeClass($event) {
-    this.grade = $event;
-    this.syllabusService.getCoursesBySchoolInfoIdandGrade(this.grade).subscribe(courses => {
-      this.courseList = courses;
-      if (this.uc.currentUser.type === 'TEACHING_STAFF') {
-        const staffCourse = this.uc.standardCourseMap;
-        this.courseList = this.courseList.filter((course) => {
-          for (const key of staffCourse) {
-            for (const cr of staffCourse[key]) {
-              if (cr.id === course.id) {
-                return true;
-              }
-            }
-          }
-        });
-      }
-    });
-    this.setStandardIdList();
-  }
-
-  onCourseChange($event) {
+  onCourseChange($event, course) {
+  this.selectedCourse = course;
+  this.setStandardIdList();
+  this.subscriptionList.push(
     this.syllabusService.getCourseContentByCourseId(this.selectedCourse.id).subscribe(courseContent => {
       this.courseContentRaw = courseContent;
       this.modifyCC();
       this.populateTable();
-    });
+    })
+  );
   }
 
 
