@@ -55,8 +55,8 @@ export class SetTargetComponent implements OnInit, OnDestroy {
     });
   }
 
-  onCourseChange($event) {
-    console.log(this.selectedCourse);
+  onCourseChange($event, course) {
+    this.selectedCourse = course;
     this.syllabusService.getCourseContentByCourseId(this.selectedCourse.id).subscribe(courseContent => {
       this.courseContentRaw = courseContent;
       this.modifyCC();
