@@ -1,7 +1,7 @@
 <div *ngIf="exam">
   <h3><b>{{exam.name}}</b></h3>
   <div class="courses-matrix-div" *ngIf="!isCourseDetails">
-    <table class="table table-bordered">
+    <table class="table table-bordered" cellspacing="0">
       <thead>
       <tr>
         <th>Grade</th>
@@ -11,19 +11,17 @@
       <tbody>
         <tr *ngFor="let grade of examGrades">
           <td>{{grade}}</td>
-          <td *ngFor="let masterSubject of examMasterSubject" style="padding: 0">
+          <td *ngFor="let masterSubject of examMasterSubject" style="padding: 0; vertical-align: middle;">
             <ng-container *ngIf="gradesWithMasterSubjects[grade][masterSubject]">
               <div class="grade-course-div link" *ngFor="let courseObj of gradesWithMasterSubjects[grade][masterSubject]"
-                   [ngClass]="courseObj.courseContentAttached ? 'green-border': 'red-border'"
+                   [ngClass]="courseObj.courseContentAttached ? 'green-background': 'red-background'"
                    (click)="openCourseDetails(courseObj)">
                 <span>
                   {{courseObj.course.courseCode}}
                 </span>
-                <i *ngIf="courseObj.courseContentAttached"
-                   class="already-added-syllabus fa fa-check-circle" style="color: #79d979; font-size: 13px;" aria-hidden="true"></i>
               </div>
             </ng-container>
-            <ng-container *ngIf="gradesWithMasterSubjects[grade][masterSubject]">
+            <ng-container *ngIf="!gradesWithMasterSubjects[grade][masterSubject]">
               <div class="grade-course-empty-div">
 
               </div>

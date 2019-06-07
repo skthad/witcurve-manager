@@ -35,6 +35,17 @@ import { GlobalService } from '../../../../_service/global.service';
       margin-right: 5px;
       margin-bottom: 5px;
     }
+    th {
+      text-align: center;
+    }
+    td {
+      text-align: center;
+      padding: 0;
+      vertical-align: middle;
+    }
+    .grade-course-empty-div {
+      background-color: #efefef;
+    }
   `]
 })
 export class ExamSyllabusDialog {
