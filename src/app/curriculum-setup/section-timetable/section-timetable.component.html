@@ -26,7 +26,11 @@
             </thead>
             <tbody>
             <tr *ngFor="let timeTable of timeTableList; let $timeTableIndex = index;">
-                <td class="label-td">{{ timeTable.label }}</td>
+                <td class="label-td" style="padding-left: 10px;vertical-align: middle;">
+                  <div style="width: 160px;">
+                    {{ timeTable.label }}
+                  </div>
+                </td>
                 <ng-container *ngIf="!timeTable.recess" >
                   <ng-container *ngFor="let day of daysOfWeek; let $dayIndex = index;">
                     <td  class="create-course-td">

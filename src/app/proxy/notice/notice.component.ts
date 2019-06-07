@@ -2,7 +2,6 @@ import { Component, OnDestroy, OnInit, ViewChild, ChangeDetectorRef } from '@ang
 import { StaffService } from '../../_service/staff.service';
 import { Subscription } from 'rxjs';
 import { AuthenticationService } from '../../_service/auth.service';
-import { MatPaginator, MatTableDataSource, MatSort } from '@angular/material';
 import * as moment from 'moment';
 import { ToastrService } from 'ngx-toastr';
 import { MessageService } from '../../_service/message.service';
@@ -43,7 +42,7 @@ export class NoticeComponent implements OnInit, OnDestroy {
   tagsValueBy='id';
 
   totalElements = 0;
-  page = 1;
+  page = 0;
   size = 5;
 
   noticeData = [];
@@ -59,9 +58,6 @@ export class NoticeComponent implements OnInit, OnDestroy {
   };
 
   displayedColumns: string[] = ['title', 'description', 'date', 'postedBy', 'noticeTo'];
-  dataSource: MatTableDataSource<any>;
-  @ViewChild(MatPaginator) paginator: MatPaginator;
-  @ViewChild(MatSort) sort: MatSort;
 
   subscriptionList: Subscription[] = [];
 
@@ -159,19 +155,19 @@ export class NoticeComponent implements OnInit, OnDestroy {
       const endDate = moment(this.selectedEndDate).format('YYYY-MM-DD');
       const keywords = this.selectedFilters['tags'] ? this.selectedFilters['tags'].join() : '';
       const standardIds = this.selectedSections.join();
-      this.staffService.getNotices(this.userId, this.schoolInfoId, startDate, endDate, keywords, standardIds, this.page - 1, this.size)
+      this.staffService.getNotices(this.userId, this.schoolInfoId, startDate, endDate, keywords, standardIds, this.page, this.size)
         .subscribe((data) => {
           this.totalElements = data.totalElements;
           this.noticeData = data.content;
-          this.dataSource = new MatTableDataSource(data.content);
-          this.dataSource.paginator = this.paginator;
-          this.dataSource.sort = this.sort;
         });
     }
   }
 
-  pageChanged() {
-    this.getNotices();
+  pageChanged($e) {
+    if ($e) {
+      this.page = $e.pageIndex;
+      this.getNotices();
+    }
   }
 
   getAllTags() {

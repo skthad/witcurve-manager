@@ -1,4 +1,4 @@
-<div class="class-section-dropdown-divs">
+<div class="class-section-dropdown-divs" *ngIf="!isTeachingStaff">
   <div class="class-dropdown-div">
     <class-dropdown (classChanged)="changeClass($event)"></class-dropdown>
   </div>
@@ -6,6 +6,13 @@
     <sections-dropdown *ngIf="grade" [selectedSection]="standardId"
                        [selectedGrade]="grade" (sectionChanged)="sectionChanged($event)"></sections-dropdown>
   </div>
+</div>
+<div class="class-section-dropdown-divs" *ngIf="isTeachingStaff">
+  <h2>
+    <b>
+      {{classTeacherStandard.grade}} {{classTeacherStandard.section}}
+    </b>
+  </h2>
 </div>
 <div class="att-take margin-top-10" *ngIf="standardId">
   <table class="table table-striped">
@@ -16,8 +23,9 @@
       <th>Admission ID</th>
       <th>
         MARK ATTENDANCE &nbsp;
-        <a (click)="isEdit = true;" *ngIf="!isEdit"><i class="fa fa-pencil"></i></a>
-        <a (click)="saveAllAttendance()" *ngIf="isEdit"><i class="fa fa-save"></i></a>
+        <span>
+          <a (click)="saveAllAttendance()"><i class="fa fa-save"></i></a>
+        </span>
       </th>
     </tr>
     </thead>
@@ -27,10 +35,7 @@
       <td>{{i + 1}}</td>
       <td>{{st.firstName + ' ' + st.lastName}}</td>
       <td>{{st.admissionId}}</td>
-      <td *ngIf="!isEdit">
-        {{st.attendance}}
-      </td>
-      <td *ngIf="isEdit">
+      <td>
         <select [(ngModel)]="st.attendance">
           <option [value]="type.value" *ngFor="let type of attTypes">{{type.name}}</option>
         </select>

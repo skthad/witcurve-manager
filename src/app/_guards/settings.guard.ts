@@ -23,7 +23,7 @@ export class SettingsGuard implements CanActivate {
       // check if route is restricted by role
       if (!currentUser.currentUser ||
         !this.authoritiesService.isConfigManager()) {
-        this.toastr.error('No Access for Settings', 'Error', { closeButton: true });
+        this.toastr.error('No access for Settings', 'Error', { closeButton: true });
 
         // role not authorised so redirect to home page
         this.router.navigate(['/']);
@@ -54,7 +54,7 @@ export class InstiSettingsGuard implements CanActivate {
       // check if route is restricted by role
       if (!currentUser.currentUser ||
         currentUser.currentUser.type !== 'SUPER_USER') {
-        this.toastr.error('No Access for Institute Settings', 'Error', { closeButton: true });
+        this.toastr.error('No access for Institute Settings', 'Error', { closeButton: true });
 
         // role not authorised so redirect to home page
         this.router.navigate(['/']);
@@ -85,7 +85,7 @@ export class SchoolSettingsGuard implements CanActivate {
       // check if route is restricted by role
       if (!currentUser.currentUser ||
         (currentUser.currentUser.type !== 'SUPER_USER' && currentUser.currentUser.type !== 'SCHOOL_MANAGER')) {
-        this.toastr.error('No Access for School Settings', 'Error', { closeButton: true });
+        this.toastr.error('No access for School Settings', 'Error', { closeButton: true });
 
         // role not authorised so redirect to home page
         this.router.navigate(['/']);

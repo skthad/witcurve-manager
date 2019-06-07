@@ -24,7 +24,7 @@ export class AcademicsGuard implements CanActivate {
       // check if route is restricted by role
       if (!currentUser.currentUser ||
         !this.authoritiesService.isAcademicManager()) {
-        this.toastr.error('No Access for Academics', 'Error', {closeButton: true});
+        this.toastr.error('No access for Academics', 'Error', {closeButton: true});
         // role not authorised so redirect to home page
         this.router.navigate(['/']);
         return false;

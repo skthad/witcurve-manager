@@ -31,11 +31,14 @@ export class AttendanceComponent implements OnInit {
   staffStandards = [];
   schoolInfoId;
   subscriptionList: Subscription[] = [];
-  isEdit = false;
+  isTeachingStaff = false;
+  isClassTeacher = false;
+  classTeacherStandard = null;
 
   constructor(private authenticationService: AuthenticationService,
               private studentService: StudentService,
               private toastr: ToastrService,
+              private authoritiesService: AuthoritiesService,
               private router: Router) {
     this.userContext = this.authenticationService.getUserContext();
   }
@@ -45,6 +48,18 @@ export class AttendanceComponent implements OnInit {
       this.router.navigate(['/']);
     } else {
       this.schoolInfoId = localStorage.getItem('schoolInfoId');
+      this.isTeachingStaff = this.userContext.currentUser.type === 'TEACHING_STAFF';
+      this.isClassTeacher = this.authoritiesService.isClassTeacher();
+      if (this.isTeachingStaff) {
+        if (this.isClassTeacher) {
+          this.classTeacherStandard = this.authoritiesService.getClassTeacherStandard(this.userContext.currentUser.staffDTO.id);
+          this.grade = this.classTeacherStandard.grade;
+          this.sectionChanged(this.classTeacherStandard.id);
+        } else {
+          this.toastr.error('No access for take attendance', 'Error', { closeButton: true });
+          this.router.navigate([`/`]);
+        }
+      }
     }
   }
 
@@ -76,7 +91,8 @@ export class AttendanceComponent implements OnInit {
           }
         }
         if (!st.isSaved) {
-          st.attendance = null;
+          /***By default value will be present***/
+          st.attendance = 'PRESENT';
           st.eventId = null;
           st.isSaved = false;
         }
@@ -125,7 +141,7 @@ export class AttendanceComponent implements OnInit {
       forkJoin(
         requests
       ).subscribe(([r1, r2]) => {
-        this.isEdit = false;
+        this.toastr.success('Successfully added/updated attendance', 'Success', { closeButton: true });
         const res = hasNewAttendance ? r1: [];
         for (const st of this.studentList) {
           for (const stud of res) {
@@ -139,50 +155,6 @@ export class AttendanceComponent implements OnInit {
       }, error => {
         console.log(error);
         this.toastr.error(error, 'Error', { closeButton: true });
-      });
-    } else {
-      this.isEdit = false;
-    }
-  }
-
-  saveAtt(stud) {
-    if (stud.attendance && !stud.eventId) {
-      const attObj = [{
-        'name': 'Attendance',
-        'description': null,
-        'type': 'ATTENDANCE',
-        'date': moment().format('YYYY-MM-DD'),
-        'eventStartTime': null,
-        'eventEndTime': null,
-        'studentId': stud.id,
-        'standardId': this.standardId,
-        'grade': null,
-        'attendanceType': stud.attendance,
-        'schoolInfoId': null
-      }];
-
-      this.studentService.takeAttendance(attObj).subscribe(data => {
-        stud.eventId = data[0].id;
-        stud.isSaved = true;
-      });
-    } else {
-      const attObj = [{
-        'id': stud.eventId,
-        'name': 'Attendance',
-        'description': null,
-        'type': 'ATTENDANCE',
-        'date': moment().format('YYYY-MM-DD'),
-        'eventStartTime': null,
-        'eventEndTime': null,
-        'studentId': stud.id,
-        'standardId': this.standardId,
-        'grade': null,
-        'attendanceType': stud.attendance,
-        'schoolInfoId': null
-      }];
-
-      this.studentService.updateAttendance(attObj).subscribe(data => {
-        stud.isSaved = true;
       });
     }
   }

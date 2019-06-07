@@ -24,7 +24,7 @@ export class CurriculumSetupGuard implements CanActivate {
       // check if route is restricted by role
       if (!currentUser.currentUser ||
         !this.authoritiesService.isCurriculumSetupManager()) {
-        this.toastr.error('No Access for Curriculum Setup', 'Error', {closeButton: true});
+        this.toastr.error('No access for Curriculum Setup', 'Error', {closeButton: true});
         // role not authorised so redirect to home page
         this.router.navigate(['/']);
         return false;

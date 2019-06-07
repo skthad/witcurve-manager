@@ -1,9 +1,9 @@
 import {Routes} from '@angular/router';
 import {StaffAttendanceComponent} from './staff-attendance/staff-attendance.component';
-import {CurriculumSetupGuard} from '../_guards/curriculum-setup.guard';
 import {StudentPerformanceComponent} from './student-performance/student-performance.component';
 import {StaffPerformanceComponent} from './staff-performance/staff-performance.component';
 import {StudentAttendanceComponent} from './student-attendance/student-attendance.component';
+import { AnalyticsGuard } from '../_guards/analytics.guard';
 
 const CHILD_ROUTES: Routes = [
   {
@@ -48,7 +48,7 @@ const CHILD_ROUTES: Routes = [
 export const ANALYTICS: Routes = [
   {
     path: 'analytics',
-    canActivate: [CurriculumSetupGuard],
+    canActivate: [AnalyticsGuard],
     data: {
       authorities: [],
       pageTitle: 'analytics.title',

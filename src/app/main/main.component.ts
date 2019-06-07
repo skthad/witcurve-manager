@@ -313,6 +313,17 @@ export class MainComponent implements OnInit {
     this.router.navigate(['/'], {queryParams: {context: 'request-password-sent'}});
   }
 
+  showAttendance() {
+    if (this.uc.currentUser.type === 'TEACHING_STAFF') {
+      if (this.authoritiesService.isClassTeacher()) {
+        return this.authoritiesService.canTakeStudentAttendance();
+      } else {
+        return false;
+      }
+    }
+    return this.authoritiesService.canTakeStudentAttendance();
+  }
+
 }
 
 export class NavLinks {

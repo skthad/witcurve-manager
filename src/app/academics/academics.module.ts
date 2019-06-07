@@ -13,6 +13,7 @@ import {MatSlideToggleModule} from '@angular/material/slide-toggle';
 import {MatButtonModule} from '@angular/material/button';
 import {MatTableModule} from '@angular/material/table';
 import {MatSelectModule} from '@angular/material/select';
+import {MatPaginatorModule} from '@angular/material/paginator';
 import {MatButtonToggleModule} from '@angular/material/button-toggle';
 import {MatCardModule} from '@angular/material/card';
 import {ExamComponent} from './exam/exam.component';
@@ -49,6 +50,7 @@ import {TrackTargetComponent} from './track-target/track-target.component';
     MatSelectModule,
     MatDialogModule,
     MatButtonModule,
+    MatPaginatorModule,
     RouterModule.forChild([...ACADEMICS_ROUTE])
   ],
   providers: [SyllabusService, StaffService,

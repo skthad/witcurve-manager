@@ -15,6 +15,10 @@ export class ExamService {
         return this.http.get<any>(`${environment.apiUrl}/api/exams/school-info/${examData.schoolInfo}/grades/${examData.grade}?startDate=${examData.startDate}&endDate=${examData.endDate}`);
     }
 
+  getExamsBySchoolInfoAndStatuses(schoolInfoId, startDate, endDate, page, size, status: any[]) {
+        return this.http.get<any>(`${environment.apiUrl}/api/exams/school-info/${schoolInfoId}?fromDate=${startDate}&endDate=${endDate}&page=${page}&size=${size}&statusList=${status}`);
+    }
+
     getExamCourseDetailsByGradeAndExamId(grade, examId) {
         return this.http.get<any>(`${environment.apiUrl}/api/exam-course-details/grades/${grade}/exams/${examId}`);
     }

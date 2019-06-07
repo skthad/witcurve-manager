@@ -10,7 +10,7 @@ import { GlobalService } from '../../../_service/global.service';
 import { ToastrService } from 'ngx-toastr';
 import { ConfirmPopupService } from '../../../shared/confirm-popup/confirm-popup.service';
 import { SettingsService } from '../../../_service/settings.service';
-import { MatDialog, MatPaginator, MatSort, MatTableDataSource } from '@angular/material';
+import { MatDialog } from '@angular/material';
 import { TestAssignmentMarksDialog } from '../../test-assignment-marks-dialog/test-assignment-marks-dialog';
 import { StandardService } from '../../../_service/standard.service';
 
@@ -39,11 +39,8 @@ export class ListAssignmentsComponent  implements OnInit, OnDestroy {
   assignmentCourseContents: any[];
   subscriptionList: Subscription[] = [];
   totalElements = 0;
-  page = 1;
+  page = 0;
   size = 5;
-  dataSource: MatTableDataSource<any>;
-  @ViewChild(MatPaginator) paginator: MatPaginator;
-  @ViewChild(MatSort) sort: MatSort;
   isTeachingStaff = false;
   /***Used only when isTeachingStaff is true***/
   courseTeachersList = [];
@@ -134,13 +131,10 @@ export class ListAssignmentsComponent  implements OnInit, OnDestroy {
   }
 
   courseChanged() {
-    this.staffService.getAssignmentsForStandardAndCourseInDateRangeAndPage(this.standardId, this.selectedCourse.id, this.startDate, this.endDate, this.page - 1, this.size).subscribe((data) => {
+    this.staffService.getAssignmentsForStandardAndCourseInDateRangeAndPage(this.standardId, this.selectedCourse.id, this.startDate, this.endDate, this.page, this.size).subscribe((data) => {
       this.assignmentsData = data.content;
       this.hasCourseTeacher = true;
       this.totalElements = data.totalElements;
-      this.dataSource = new MatTableDataSource(data.content);
-      this.dataSource.paginator = this.paginator;
-      this.dataSource.sort = this.sort;
     }, error => {
         this.assignmentsData = [];
         this.hasCourseTeacher = false;
@@ -174,8 +168,11 @@ export class ListAssignmentsComponent  implements OnInit, OnDestroy {
     })
   }
 
-  pageChanged() {
-    this.courseChanged();
+  pageChanged($e) {
+    if ($e) {
+      this.page = $e.pageIndex;
+      this.courseChanged();
+    }
   }
 
   cancelSaveMarks() {

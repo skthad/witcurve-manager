@@ -140,6 +140,45 @@ export class AuthoritiesService {
     return false;
   }
 
+  isClassTeacherForStandard(standardId) {
+    let isClassTeacher = false;
+    if (this.isTeachingStaff()) {
+      for (const staffStandard of this.uc.staffStandards) {
+        if (standardId === staffStandard.id && staffStandard.classTeacherId === this.uc.currentUser.staffDTO.id) {
+          isClassTeacher = true;
+          break;
+        }
+      }
+    }
+    return isClassTeacher;
+  }
+
+  isClassTeacher() {
+    let isClassTeacher = false;
+    if (this.isTeachingStaff()) {
+      for (const staffStandard of this.uc.staffStandards) {
+        if (staffStandard.classTeacherId === this.uc.currentUser.staffDTO.id) {
+          isClassTeacher = true;
+          break;
+        }
+      }
+    }
+    return isClassTeacher;
+  }
+
+  getClassTeacherStandard(teacherId) {
+    let standard = null;
+    if (this.isTeachingStaff()) {
+      for (const staffStandard of this.uc.staffStandards) {
+        if (staffStandard.classTeacherId === teacherId) {
+          standard = staffStandard;
+          break;
+        }
+      }
+    }
+    return standard;
+  }
+
   hasCurriculumSetupFullAccess() {
     return this.globalService.haveCommonElements(this.currentUserPermissions,
       this.globalConstantsService.getCurriculumSetupFullAccessRoles());
