@@ -118,6 +118,10 @@
               {{notice.standardName ? notice.standardName : "All Students"}}
             </span>
           </div>
+          <div class="d-inline-block float-right" style="position: relative; top: -13px;">
+            <button mat-raised-button color="warn" (click)="deleteNotice(notice)"
+                    style="width: 150px;">Delete</button>
+          </div>
         </div>
       </mat-card-actions>
     </mat-card>
@@ -143,3 +147,4 @@
     [classTeacherStandardName]="classTeacherStandardName"
   ></app-post-notice>
 </div>
+<app-confirm-popup></app-confirm-popup>
