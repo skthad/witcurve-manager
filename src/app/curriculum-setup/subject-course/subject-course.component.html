@@ -55,6 +55,7 @@
                      [matAutocomplete]="auto" formControlName='masterSubject'
                      [disabled]="true">
               <mat-error *ngIf="subjectCourseForm.get('masterSubject').errors">Master Subject is Required</mat-error>
+              <mat-hint>Enter atleast 4 characters</mat-hint>
             </mat-form-field>
 
             <mat-autocomplete #auto="matAutocomplete" [displayWith]="displayFn" (optionSelected)="onSelectionChanged($event)">

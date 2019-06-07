@@ -31,6 +31,7 @@ import {TimeTableComponent} from './time-table/time-table.component';
 import {StaffService} from '../_service/staff.service';
 import {SetTargetComponent} from './set-target/set-target.component';
 import {TrackTargetComponent} from './track-target/track-target.component';
+import { ExamSyllabusDialog } from './exam/list-exam/exam-syllabus/exam-syllabus-dialog';
 
 @NgModule({
   imports: [
@@ -69,9 +70,10 @@ import {TrackTargetComponent} from './track-target/track-target.component';
     TimeTableComponent,
     SetTargetComponent,
     TrackTargetComponent,
-    CourseAllocationDialog
+    CourseAllocationDialog,
+    ExamSyllabusDialog,
   ],
-  entryComponents: [CourseAllocationDialog],
+  entryComponents: [CourseAllocationDialog, ExamSyllabusDialog],
   exports: [FormsModule, ReactiveFormsModule],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })

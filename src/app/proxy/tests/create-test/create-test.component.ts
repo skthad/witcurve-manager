@@ -79,6 +79,7 @@ export class CreateTestComponent implements OnInit, OnDestroy {
       this.syllabusService.getCourse(this.courseId).subscribe((data) => {
         this.course = data;
       })
+      /***Means it is edit***/
       if (this.eventId) {
        this.isEdit = true;
        this.settingsService.getEvent(this.eventId).subscribe((data) => {

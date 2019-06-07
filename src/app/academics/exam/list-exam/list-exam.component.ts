@@ -11,6 +11,7 @@ import { Subscription } from 'rxjs';
 import { ConfirmPopupService } from '../../../shared/confirm-popup/confirm-popup.service';
 import { ToastrService } from 'ngx-toastr';
 import { MatPaginator, MatSort, MatTableDataSource } from '@angular/material';
+import { ExamSyllabusDialog } from './exam-syllabus/exam-syllabus-dialog';
 
 @Component({
   selector: 'app-list-exam',
@@ -52,7 +53,7 @@ export class ListExamComponent implements OnInit, OnDestroy {
       this.subscriptionList.push(
         this.confirmPopupService.confirmDelete.subscribe((data) => {
           if (data.isPublishExam) {
-            this.confirmPublishExam(data.id)
+            this.confirmPublishExam(data.id);
           } else {
             this.deleteExam(data.id);
           }
@@ -72,7 +73,7 @@ export class ListExamComponent implements OnInit, OnDestroy {
 
   showDeleteExamPopup(id, name) {
     /*** send the object that you want to get in return after confirming delete in confirmPopupService here as data***/
-    this.confirmPopupService.showPopup.emit({data: {id: id, popupType: "deleteExam"}, deleteMessage: `exam: ${name}`,
+    this.confirmPopupService.showPopup.emit({data: {id: id, popupType: 'deleteExam'}, deleteMessage: `exam: ${name}`,
       popUpHeader: 'Are you sure?'});
   }
 
@@ -157,6 +158,23 @@ export class ListExamComponent implements OnInit, OnDestroy {
 
   editExam(grade, examId) {
     this.router.navigate(['/academics/exam/create'], {queryParams : {edit: true, examId: examId}});
+  }
+
+  addSyllabus(exam, isView = false) {
+    const dialogRef = this.dialog.open(ExamSyllabusDialog, {
+      disableClose: true,
+      width: '800px',
+      data: {
+        exam,
+        isView
+      }
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        console.log('Marks Posted');
+      }
+    });
   }
 
   ngOnDestroy() {
