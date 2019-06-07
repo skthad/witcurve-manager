@@ -10,7 +10,7 @@
   <div class="row" *ngIf="courseList.length > 0">
     <div class="col-md-2">
       <div class="list-group">
-        <div class="grey">Courses</div>
+        <div class="course-side-nav">Courses</div>
         <a *ngFor="let course of courseList" class="font-12 list-group-item list-group-item-action"
           [ngClass]="selectedCourse && selectedCourse.id == course.id ? 'active' : ''"
           (click)="selectcourse($event, course)">{{course.masterSubject + '(' + course.courseCode + ')'}}</a>
