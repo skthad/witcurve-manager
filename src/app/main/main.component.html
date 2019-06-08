@@ -371,7 +371,7 @@
                 </mat-expansion-panel-header>
                 <a *ngIf="authoritiesService.isTeachingStaff()" [routerLink]="['/interaction/staff_in_app']"
                    class="side-nav-details" routerLinkActive="active">
-                  &nbsp;In App Message
+                  &nbsp;My Mail
                 </a>
                 <a *ngIf="!authoritiesService.isTeachingStaff()" [routerLink]="['/interaction/admin_in_app']"
                    class="side-nav-details" routerLinkActive="active">
