@@ -25,6 +25,14 @@ export class SettingsService {
     return this.http.post<any>(`${environment.apiUrl}/api/event-content/events/${eventId}`, courseContents);
   }
 
+  linkCourseContenttoEcd(courseContents, ecdId) {
+    return this.http.post<any>(`${environment.apiUrl}/api/event-content/ecd/${ecdId}`, courseContents);
+  }
+
+  unlinkCourseContentsByEcdId(ecdId) {
+    return this.http.delete<any>(`${environment.apiUrl}/api/event-content/ecd/${ecdId}`);
+  }
+
   getConfigSettingsForSchoolByTypes(schoolId, types) {
     return this.http.get<any>(`${environment.apiUrl}/api/config-settings/schools/${schoolId}?configTypes=${types}`);
   }

@@ -49,6 +49,12 @@
             Publish Exam</button>
           <button mat-raised-button color="primary" (click)="goToMarks(exam.grade, exam.id)"
                   *ngIf="exam.status === 'PUBLISHED' && !isExamDateAfterToday(exam)">View / Add Marks</button>
+          <button mat-raised-button color="primary" (click)="addSyllabus(exam)"
+                  *ngIf="exam.status === 'PUBLISHED' && isExamDateAfterToday(exam)"
+          [ngClass]="hideSyllabusButton(exam) ? 'visibility-hidden': ''">Add Syllabus</button>
+          <button mat-raised-button color="primary" (click)="addSyllabus(exam, true)"
+                  *ngIf="exam.status === 'PUBLISHED' && !isExamDateAfterToday(exam)"
+                  [ngClass]="hideSyllabusButton(exam) ? 'visibility-hidden': ''">View Syllabus</button>
           <button mat-raised-button color="warn" (click)="showDeleteExamPopup(exam.id, exam.name)"
                   *ngIf="exam.status === 'DRAFT'">Delete Exam</button>
         </div>

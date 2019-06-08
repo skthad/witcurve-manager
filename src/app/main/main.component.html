@@ -301,11 +301,11 @@
                 <a [routerLink]="['/academics/syllabus']" class="side-nav-details" routerLinkActive="active">
                   &nbsp;Syllabus
                 </a>
-                <a [routerLink]="['/academics/results']" class="side-nav-details" routerLinkActive="active">
-                  &nbsp;Results
-                </a>
                 <a [routerLink]="['/academics/exam']" class="side-nav-details" routerLinkActive="active">
                   &nbsp;Exam
+                </a>
+                <a [routerLink]="['/academics/results']" class="side-nav-details" routerLinkActive="active">
+                  &nbsp;Results
                 </a>
                 <a *ngIf="authoritiesService.isCurriculumSetupManager()" [routerLink]="['/academics/set_target']" class="side-nav-details" routerLinkActive="active">
                   &nbsp;Set Target

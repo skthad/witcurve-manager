@@ -12,6 +12,8 @@ import { FormBuilder, FormGroup } from '@angular/forms';
 import { RecipentService } from '../../shared/recipents/recipent.service';
 import { StudentService } from '../../_service/student.service';
 import { Router } from '@angular/router';
+import { ConfirmPopupService } from '../../shared/confirm-popup/confirm-popup.service';
+import { SettingsService } from '../../_service/settings.service';
 
 @Component({
   selector: 'app-notice',
@@ -76,8 +78,11 @@ export class NoticeComponent implements OnInit, OnDestroy {
               private globalService: GlobalService,
               private staffService: StaffService,
               private messService: MessageService,
+              private settingsService: SettingsService,
+              private toastr: ToastrService,
               private authoritiesService: AuthoritiesService,
               private cdRef: ChangeDetectorRef,
+              private confirmPopupService: ConfirmPopupService,
               private fb: FormBuilder,
               private router: Router) {}
 
@@ -95,6 +100,11 @@ export class NoticeComponent implements OnInit, OnDestroy {
         })
       });
       this.initialSetup();
+      this.subscriptionList.push(
+        this.confirmPopupService.confirmDelete.subscribe((data) => {
+          this.confirmDelete(data.id);
+        }),
+      );
       this.userId = this.userContext.currentUser.id;
       this.schoolInfoId = localStorage.getItem('schoolInfoId');
       this.isTeachingStaff = this.userContext.currentUser.type === 'TEACHING_STAFF';
@@ -298,6 +308,23 @@ export class NoticeComponent implements OnInit, OnDestroy {
     }
     this.page = 1;
     this.getNotices();
+  }
+
+  confirmDelete(id) {
+    this.settingsService.deleteEvent(id).subscribe((data) => {
+      this.page = 1;
+      this.toastr.success('Successfully deleted notice', 'Success', { closeButton: true });
+      this.getNotices();
+    }, error => {
+      console.log(error);
+      this.toastr.error(error, 'Error', { closeButton: true });
+    });
+  }
+
+  deleteNotice(notice) {
+    /*** send the object that you want to get in return after confirming delete in confirmPopupService here as data***/
+    this.confirmPopupService.showPopup.emit({data: {id: notice.id, popupType: 'deleteNotice'}, deleteMessage: `notice ${notice.name}`,
+      popUpHeader: 'Are you sure?'});
   }
 
   ngAfterViewChecked()
