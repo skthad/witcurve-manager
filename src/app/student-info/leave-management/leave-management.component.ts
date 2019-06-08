@@ -14,7 +14,7 @@ import * as moment from 'moment';
 export class LeaveManagementComponent implements OnInit {
   leaveRequests: any;
   keys = Object.keys;
-
+  isTeachingStaff = false;
   grade;
   uc;
   schoolInfoId;
@@ -22,9 +22,6 @@ export class LeaveManagementComponent implements OnInit {
   selectedTab = 0;
   approvedLR = [];
   declinedLR = [];
-  roles = [];
-  isAdmin;
-  staffStandards = [];
   moment = moment;
 
   constructor(private studentService: StudentService,
@@ -37,10 +34,22 @@ export class LeaveManagementComponent implements OnInit {
     if (!this.uc) {
       this.router.navigate(['/']);
     } else {
-      this.schoolInfoId = localStorage.getItem('schoolInfoId');;
-      this.roles = this.uc.currentUser.authorities;
-      this.isAdmin = this.roles.indexOf('ROLE_ADMIN') !== -1;
-      this.staffStandards = this.uc.staffStandards;
+      this.schoolInfoId = localStorage.getItem('schoolInfoId');
+      const userType = this.uc.currentUser.type;
+      this.isTeachingStaff = userType === 'TEACHING_STAFF' ? true : false;
+      if (this.isTeachingStaff) {
+        const staffStandards = this.uc.staffStandards;
+        const staffId = this.uc.currentUser.staffDTO.id;
+        for (const ss of staffStandards) {
+          if (staffId === ss.classTeacherId) {
+            this.standardId = ss.id;
+            break;
+          }
+        }
+        if (this.standardId) {
+          this.fetchLL();
+        }
+      }
     }
   }
 
@@ -101,11 +110,13 @@ export class LeaveManagementComponent implements OnInit {
       this.studentService.getAllApprovedStudentLeaveLettersforStandard(this.standardId),
       this.studentService.getAllDeclinedStudentLeaveLettersforStandard(this.standardId),
     ).subscribe(([r1, r2]) => {
+      // tslint:disable-next-line:forin
       for (const key in r1) {
         for (const al of r1[key]) {
           this.approvedLR.push(al);
         }
       }
+      // tslint:disable-next-line:forin
       for (const key in r2) {
         for (const dl of r2[key]) {
           this.declinedLR.push(dl);
