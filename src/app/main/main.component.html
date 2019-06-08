@@ -307,7 +307,8 @@
                 <a [routerLink]="['/academics/results']" class="side-nav-details" routerLinkActive="active">
                   &nbsp;Results
                 </a>
-                <a *ngIf="authoritiesService.isCurriculumSetupManager()" [routerLink]="['/academics/set_target']" class="side-nav-details" routerLinkActive="active">
+                <a *ngIf="authoritiesService.isCurriculumSetupManager() && !authoritiesService.isTeachingStaff()"
+                   [routerLink]="['/academics/set_target']" class="side-nav-details" routerLinkActive="active">
                   &nbsp;Set Target
                 </a>
                 <a [routerLink]="['/academics/track_target']" class="side-nav-details" routerLinkActive="active">
@@ -375,7 +376,7 @@
                 </a>
                 <a *ngIf="!authoritiesService.isTeachingStaff()" [routerLink]="['/interaction/admin_in_app']"
                    class="side-nav-details" routerLinkActive="active">
-                  &nbsp;In App Message
+                  &nbsp;My Mail
                 </a>
                 <a *ngIf="!authoritiesService.isTeachingStaff()" [routerLink]="['/interaction/staff_messages']"
                    class="side-nav-details" routerLinkActive="active">
@@ -399,7 +400,7 @@
                   <mat-panel-title>
                     <div>
                       <img alt="H" class="sidebar-icon" src="../../assets/images/icons/proxy.png">
-                      <span class="expanded-nav-titles witcurve-blue">Proxy</span>
+                      <span class="expanded-nav-titles witcurve-blue">My Tasks</span>
                     </div>
                   </mat-panel-title>
                 </mat-expansion-panel-header>

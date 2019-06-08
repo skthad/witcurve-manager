@@ -1,7 +1,7 @@
 <div class="exam-container">
 
   <div class="add-exam-btn">
-    <button mat-stroked-button (click)="goToExamCreation()"><i class="fa fa-plus" aria-hidden="true"></i> &nbsp;&nbsp;
+    <button mat-stroked-button (click)="goToExamCreation()" *ngIf="!isTeachingStaff"><i class="fa fa-plus" aria-hidden="true"></i> &nbsp;&nbsp;
       ADD NEW EXAM</button>
   </div>
   <hr>

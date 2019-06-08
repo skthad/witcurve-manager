@@ -109,6 +109,11 @@ export class CreateExamsComponent implements OnInit, OnDestroy {
     if (!this.userContext) {
       this.router.navigate(['/']);
     } else {
+      if (this.userContext.currentUser.type === 'TEACHING_STAFF') {
+        this.toastr.error(`You can't add/edit exam`, 'Error', { closeButton: true });
+        this.router.navigate(['/academics/exam']);
+        return;
+      }
       this.subscriptionList.push(
         this.confirmPopupService.confirmDelete.subscribe((data) => {
           if (data.isPublishExam) {
