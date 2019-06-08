@@ -47,7 +47,10 @@
             <th>Employee Name</th>
             <th>Employee ID</th>
             <th>Role</th>
-            <th>Mark Attendance</th>
+            <th>
+              Mark Attendance&nbsp;
+              <span class="link" (click)="saveAllAttendance()"><i class="fa fa-save"></i></span>
+            </th>
           </tr>
           </thead>
 
@@ -58,19 +61,9 @@
             <td>{{staff.employeeId}}</td>
             <td>{{staff.type.split('_').join(' ')}}</td>
             <td>
-              <div *ngIf="staff.isSaved" class="width-150">
-                {{staff.attendance.split('_').join(' ')}}
-                &nbsp;
-                <a (click)="staff.isSaved = false;" class="pull-right"><i class="fa fa-pencil"></i></a>
-              </div>
-
-              <div *ngIf="!staff.isSaved" class="width-150">
-                <select [(ngModel)]="staff.attendance">
-                  <option [value]="type.value" *ngFor="let type of attTypes">{{type.name}}</option>
-                </select>
-                &nbsp;
-                <a (click)="saveAtt(staff)" class="pull-right"><i class="fa fa-save"></i></a>
-              </div>
+              <select [(ngModel)]="staff.attendance">
+                <option [value]="type.value" *ngFor="let type of attTypes">{{type.name}}</option>
+              </select>
             </td>
           </tr>
           </tbody>

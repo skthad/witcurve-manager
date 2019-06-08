@@ -140,6 +140,34 @@ export class AuthoritiesService {
     return false;
   }
 
+  isBoardAdmin() {
+    if (this.uc.currentUser.type === 'SCHOOL_BOARD_MANAGER') {
+      return true;
+    }
+    return false;
+  }
+
+  isSchoolAdmin() {
+    if (this.uc.currentUser.type === 'SCHOOL_MANAGER') {
+      return true;
+    }
+    return false;
+  }
+
+  isInstiAdmin() {
+    if (this.uc.currentUser.type === 'INSTITUTE_MANAGER') {
+      return true;
+    }
+    return false;
+  }
+
+  isSuperAdmin() {
+    if (this.uc.currentUser.type === 'SUPER_USER') {
+      return true;
+    }
+    return false;
+  }
+
   isClassTeacherForStandard(standardId) {
     let isClassTeacher = false;
     if (this.isTeachingStaff()) {

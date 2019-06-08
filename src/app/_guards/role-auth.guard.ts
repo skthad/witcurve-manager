@@ -63,3 +63,35 @@ export class SchoolTeacherGuard implements CanActivate {
     return false;
   }
 }
+
+@Injectable()
+export class AdminAnyGuard implements CanActivate {
+  constructor(
+    private router: Router,
+    private authenticationService: AuthenticationService,
+    private toastr: ToastrService,
+  ) {}
+
+  canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot) {
+    const currentUser = this.authenticationService.getUserContext();
+    if (currentUser) {
+      // check if route is restricted by role
+      if (!currentUser.currentUser ||
+        (currentUser.currentUser.type !== 'SCHOOL_BOARD_MANAGER' && currentUser.currentUser.type !== 'SCHOOL_MANAGER' &&
+          currentUser.currentUser.type !== 'INSTITUTE_MANAGER' && currentUser.currentUser.type !== 'SUPER_USER')) {
+        this.toastr.error('Rights Reserved for Admin', 'Error', { closeButton: true });
+
+        // role not authorised so redirect to home page
+        this.router.navigate(['/']);
+        return false;
+      }
+
+      // authorised so return true
+      return true;
+    }
+
+    // not logged in so redirect to login page with the return url
+    this.authenticationService.logout();
+    return false;
+  }
+}
