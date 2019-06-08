@@ -24,6 +24,7 @@
         <div *ngIf="grade && !selectedCourse">Please select a course to proceed</div>
         <div *ngIf="selectedCourse && !selectedCourse.contentPublished">The course has not been published yet, please contact your administrator.</div>
 
+        <div *ngIf="selectedCourse && selectedCourse.contentPublished && buildingTable">Please wait ...</div>
         <table *ngIf="selectedCourse && selectedCourse.contentPublished && (dataSource.length > 0)"
                mat-table [dataSource]="dataSource" class="mat-elevation-z3">
 

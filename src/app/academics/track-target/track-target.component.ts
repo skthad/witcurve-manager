@@ -30,6 +30,8 @@ export class TrackTargetComponent implements OnInit, OnDestroy {
   displayedColumns: string[] = ['index', 'targetPeriod', 'targetDate'];
   dataSource = [];
 
+
+  buildingTable;
   uc;
   grade;
   courseList = [];
@@ -37,9 +39,7 @@ export class TrackTargetComponent implements OnInit, OnDestroy {
   courseContentRaw = [];
   modifiedCC = [];
   standardList = [];
-
   subscriptionList = [];
-
   currentDate;
 
   ngOnInit() {
@@ -54,7 +54,7 @@ export class TrackTargetComponent implements OnInit, OnDestroy {
   }
 
   setStandardIdList() {
-
+    this.standardList = [];
     if (this.authoritiesService.isTeachingStaff()) {
       const standards  = this.uc.staffStandards.filter((staffStandard) => staffStandard.grade === this.grade);
       for (const standard of standards) {
@@ -137,11 +137,12 @@ export class TrackTargetComponent implements OnInit, OnDestroy {
   }
 
   populateTable() {
+    this.buildingTable = true;
     this.dataSource = [];
     this.getDailyUpdatesForStandards().subscribe((responseList) => {
       let dailyUpdates = [];
       for (const response of responseList) {
-        dailyUpdates = dailyUpdates.concat(response);
+        dailyUpdates = dailyUpdates.concat(response ? response.content : []);
       }
 
       for (const topic of this.modifiedCC) {
@@ -166,7 +167,8 @@ export class TrackTargetComponent implements OnInit, OnDestroy {
             this.dataSource.push(row);
           }
       }
-      console.log(this.dataSource);
+
+      this.buildingTable = false;
     });
   }
 
