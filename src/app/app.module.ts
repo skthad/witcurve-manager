@@ -37,7 +37,7 @@ import {WitcurveAnalyticsModule} from './analytics/analytics.module';
 import { WitcurveManagerHomeModule } from './home/home.module';
 import {APP_DATE_FORMATS, AppDateAdapter} from './_adaptor/date.adaptor';
 import { DateAdapter, MAT_DATE_FORMATS } from '@angular/material';
-import {SchoolTeacherGuard} from './_guards/role-auth.guard';
+import {AdminAnyGuard, SchoolTeacherGuard} from './_guards/role-auth.guard';
 import { AnalyticsGuard } from './_guards/analytics.guard';
 
 const LoaderServices = [HTTPListener, HTTPStatus];
@@ -85,6 +85,7 @@ const LoaderServices = [HTTPListener, HTTPStatus];
     InstiSettingsGuard,
     SchoolSettingsGuard,
     SchoolTeacherGuard,
+    AdminAnyGuard,
     AnalyticsGuard,
     { provide: HTTP_INTERCEPTORS, useClass: HTTPListener, multi: true },
     { provide: HTTP_INTERCEPTORS, useClass: JwtInterceptor, multi: true },
