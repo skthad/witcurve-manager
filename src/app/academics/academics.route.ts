@@ -10,6 +10,8 @@ import {CreateExamsComponent} from './exam/create-exam/create-exams.component';
 import {TimeTableComponent} from './time-table/time-table.component';
 import {SetTargetComponent} from './set-target/set-target.component';
 import {TrackTargetComponent} from './track-target/track-target.component';
+import {AdminAnyGuard, SchoolTeacherGuard} from '../_guards/role-auth.guard';
+import {AdminStaffTimeTableComponent} from './admin-staff-time-table/admin-staff-time-table.component';
 
 const EXAM_CHILD_ROUTES: Routes = [{
   path: '',
@@ -89,9 +91,18 @@ const CHILD_ROUTES: Routes = [{
   }, {
     path: 'time_table',
     component: TimeTableComponent,
+    canActivate: [SchoolTeacherGuard],
     data: {
       authorities: [],
       breadcrumb: 'Time Table'
+    }
+  }, {
+    path: 'staff_time_table',
+    component: AdminStaffTimeTableComponent,
+    canActivate: [AdminAnyGuard],
+    data: {
+      authorities: [],
+      breadcrumb: 'Staff Time Table'
     }
   },
 ];

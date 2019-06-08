@@ -1,5 +1,5 @@
 <div class="leave-management">
-  <div class="class-section-dropdown-divs">
+  <div class="class-section-dropdown-divs" *ngIf="!isTeachingStaff">
     <div class="class-dropdown-div">
       <class-dropdown (classChanged)="changeClass($event)"></class-dropdown>
     </div>
@@ -7,6 +7,10 @@
       <sections-dropdown *ngIf="grade" [selectedSection]="standardId"
                          [selectedGrade]="grade" (sectionChanged)="sectionChanged($event)"></sections-dropdown>
     </div>
+  </div>
+
+  <div *ngIf="isTeachingStaff && !standardId" class="no-rec">
+    This Page is Only for Administrators and Class Teachers.
   </div>
 
   <div class="leave-management" *ngIf="standardId">

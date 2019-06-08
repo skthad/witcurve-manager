@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import {Component, Input, OnInit} from '@angular/core';
 import {ToastrService} from 'ngx-toastr';
 import {GlobalService} from '../../_service/global.service';
 import {AuthoritiesService} from '../../_service/authorities.service';
@@ -14,7 +14,7 @@ import {StaffService} from '../../_service/staff.service';
 export class TimeTableComponent implements OnInit {
   uc;
   schoolInfoId;
-  staffId;
+  @Input() staffId;
   slotCourseDetails = [];
   daysOfWeek = ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY'];
   constructor(private toastr: ToastrService,
@@ -28,11 +28,10 @@ export class TimeTableComponent implements OnInit {
     this.uc = this.authenticationService.getUserContext();
     if (!this.uc) {
       this.router.navigate(['/']);
-    } else if (this.uc.currentUser.type !== 'TEACHING_STAFF') {
-      this.toastr.error('No Access', 'Error', {closeButton: true});
-      this.router.navigate(['/']);
     } else {
-      this.staffId = this.uc.currentUser.staffDTO.id;
+      if (!this.staffId) {
+        this.staffId = this.uc.currentUser.staffDTO.id;
+      }
       this.staffService.getTeacherSlotCourseDetail(this.staffId).subscribe(scd => {
         for (const day of this.daysOfWeek) {
           const dayObj = {
