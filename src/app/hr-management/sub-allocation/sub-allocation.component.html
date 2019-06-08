@@ -1,0 +1,60 @@
+<div class="sub-allocation">
+  <h3>Substitute Teacher</h3>
+
+  <div class="disabled-el" *ngIf="isTodayHoliday">
+    Today is a Holiday.
+  </div>
+
+  <div class="margin-top-15">
+    <div class="row">
+      <div class="col-md-2">
+        <div class="list-group">
+          <div class="grey">Absentees</div>
+          <a *ngFor="let ab of absentees" class="font-12 list-group-item list-group-item-action"
+             [ngClass]="selectedAbsentee && selectedAbsentee.staffId == ab.staffId ? 'active' : ''" (click)="selectAbsentee($event, ab)">{{ab.staffName}}</a>
+        </div>
+      </div>
+
+      <div class="col-md-10">
+        <div *ngIf="!selectedAbsentee">
+          No Staff Selected
+        </div>
+
+        <div *ngIf="selectedAbsentee">
+          <h3>{{selectedAbsentee.staffName}}</h3>
+          <div class="slot-details">
+            <div *ngIf="slotCourseDetails.length === 0">
+              No Slot Course Details Present for Selected Staff for today.
+            </div>
+
+            <div *ngIf="slotCourseDetails.length !== 0">
+              <div class="sub-dd flex" *ngFor="let scd of slotCourseDetails">
+                <div>
+                  <p class="margin-bottom-5 bold">{{scd.period.courseTeacher.standard.grade + '-' + scd.period.courseTeacher.standard.section + '(' + scd.period.courseTeacher.course.courseCode +')'}}</p>
+                  <p class="font-12">{{moment(scd.period.gsd.start, 'HHmm').format('hh:mm A') + ' - ' + moment(scd.period.gsd.start, 'HHmm').add(scd.period.gsd.duration, 'minutes').format('hh:mm A')}}</p>
+                </div>
+                <div class="flex1 margin-left-25">
+                  <div>
+                    <mat-form-field *ngIf="scd.edit">
+                      <mat-select [(ngModel)]="scd.subsel" placeholder="Substitute Teacher">
+                        <mat-option value="{{t.id}}" *ngFor="let t of scd.substitutes">
+                          {{t.firstName + ' ' + t.lastName}}
+                        </mat-option>
+                      </mat-select>
+                    </mat-form-field>
+
+                    <span *ngIf="scd.selectedSub && !scd.edit">{{scd.selectedSub.teacher.firstName + ' ' + scd.selectedSub.teacher.lastName}}</span>
+                    <button mat-flat-button *ngIf="!scd.selectedSub && !scd.edit" (click)="getSubOptions(scd)">Assign Substitute</button>
+                    &nbsp;&nbsp;
+                    <i *ngIf="scd.selectedSub && !scd.edit" (click)="getSubOptions(scd)" class="fa fa-pencil link"></i>
+                    <i *ngIf="scd.edit" (click)="staffSelected(scd)" class="fa fa-save link"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

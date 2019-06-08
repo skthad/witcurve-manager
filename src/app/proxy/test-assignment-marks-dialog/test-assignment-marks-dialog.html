@@ -1,0 +1,46 @@
+<div  style="overflow-y: auto; height: 95vh;">
+  <h2><b>{{testName}}</b></h2>
+  <div *ngIf="!isLoading" class="student-list">
+    <table class="table table-striped table-bordered">
+      <thead>
+      <tr>
+        <th>Roll No</th>
+        <th>Name</th>
+        <th style="width: 175px;">{{courseLabel}}</th>
+      </tr>
+      </thead>
+      <tbody>
+        <ng-container *ngIf="studentList && studentList.length > 0">
+          <tr *ngFor="let student of studentList">
+            <td>
+              {{student.rollNo}}
+            </td>
+            <td>
+              {{student.firstName}} {{student.middleName ? student.middleName : '' }}
+              {{student.lastName}}
+            </td>
+            <td class="test-assignment-mark-td" style="text-align: center; padding: 0">
+              <mat-form-field style="width: 50px; height: 30px; position: relative; top: -10px;">
+                <input matInput type="number" class="test-assignment-marks" [min]="0" [max]="fullMarks"
+                  [(ngModel)]="studentIdsWithMarks[student.id].marks" />
+              </mat-form-field>
+            </td>
+          </tr>
+        </ng-container>
+        <ng-container *ngIf="!studentList || studentList.length === 0">
+          <tr>
+            <td [attr.colspan]="3" class="text-center">No students available for this standard</td>
+          </tr>
+        </ng-container>
+      </tbody>
+    </table>
+  </div>
+  <div *ngIf="!isLoading" mat-dialog-actions style="display: flex; justify-content: space-between; margin-bottom: 15px; padding-right: 10px;">
+    <button mat-raised-button (click)="saveMarks()" color="primary">Save</button>
+    <button mat-stroked-button (click)="onCancelClick()" style="border: 2px solid;">Cancel</button>
+  </div>
+  <div *ngIf="isLoading">
+    <img class="ui-loader"
+         src="../../../../assets/images/witcurve-loader-1.gif"/>
+  </div>
+</div>

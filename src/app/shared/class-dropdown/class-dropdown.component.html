@@ -1,0 +1,10 @@
+<mat-form-field>
+  <mat-select *ngIf="!multiple" placeholder="Select Class" [(value)]="selectedClass" (selectionChange)="classSelected()">
+    <mat-option [value]="null"></mat-option>
+    <mat-option *ngFor="let grade of gradesList" [value]="grade">{{grade}}</mat-option>
+  </mat-select>
+  <mat-select *ngIf="multiple" placeholder="Select Classes" [(ngModel)]="selectedClasses" multiple
+              (selectionChange)="classSelected()">
+    <mat-option *ngFor="let grade of gradesList" [value]="grade">{{grade}}</mat-option>
+  </mat-select>
+</mat-form-field>

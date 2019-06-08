@@ -1,0 +1,190 @@
+$upcoming-test: #f75f07 !default;
+$input-draft: #ebf948 !default;
+$input-marks: #00a3ef !default;
+$test-done: #1cbf03 !default;
+
+.courses-div {
+  max-width: 150px;
+  display: inline-block;
+  margin-left: 30px;
+}
+.full-width {
+  width: 300px;
+}
+.dot {
+  height: 10px;
+  width: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.upcoming-test-background {
+  background-color: $upcoming-test;
+}
+
+.input-draft-test-background {
+  background-color: $input-draft;
+}
+
+.input-marks-test-background {
+  background-color: $input-marks;
+}
+
+.done-test-background {
+  background-color: $test-done;
+}
+
+.all-tests-header {
+  max-width: 800px;
+  margin: auto;
+  .add-test-btn {
+    width: 100px;
+    color: #ffffff;
+  }
+}
+
+.pagination-div-2 {
+  max-width: 800px;
+  margin: auto;
+}
+
+.test-card {
+  max-width: 800px;
+  margin: auto;
+  padding: 10px 25px;
+  margin-bottom: 10px;
+
+  .test-time-details {
+    margin-bottom: 15px;
+  }
+  .test-description {
+    margin-bottom: 10px;
+  }
+  .test-syllabus {
+    margin-bottom: 10px;
+  }
+  .test-open-btn-div {
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    .open-btn {
+      border: 2px solid;
+    }
+    button {
+      width: 130px;
+      font-weight: bold;
+    }
+  }
+  .test-options-btn {
+    position: relative;
+    .test-options-popup {
+      position: absolute;
+      top: 5px;
+      right: 10px;
+      width: 80px;
+      background-color: #fff;
+    }
+  }
+}
+
+.add-edit-test-div {
+  width: 750px;
+  margin: auto;
+  .input-marks-btn {
+    cursor: pointer;
+  }
+  .input-marks-test-div, .status-test-div, .date-test-div,
+  .description-test-div, .topics-test-div {
+    padding: 10px 25px;
+    background-color: #ffffff;
+    margin-bottom: 10px;
+  }
+  .save-test-div {
+    text-align: center;
+    padding: 10px 25px;
+    margin-bottom: 10px;
+    .delete-btn-background {
+      background-color: #f75f07;
+    }
+    button {
+      color: #ffffff;
+    }
+  }
+  .open-test-buttons-div {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+  }
+  .dot {
+    margin-right: 5px;
+  }
+  .standard-name {
+    float: right;
+  }
+  .content-name {
+    border: 1px solid black;
+    border-radius: 20px;
+    padding: 5px 7px;
+    margin-right: 5px;
+  }
+}
+
+.students-marks-div {
+  width: 500px;
+  margin: auto;
+  .students-marks-div-header {
+    background-color: #efefef;
+    border: 1px solid lightgrey;
+    padding: 7px;
+  }
+  .students-mark-div {
+    background-color: #ffffff;
+    padding: 7px;
+  }
+  .roll-number {
+    width: 80px;
+  }
+  .name-of-student {
+    width: 300px;
+  }
+  .student-marks {
+    width: 80px;
+    input {
+      width: 75px;
+    }
+  }
+  .marks-btns-div {
+    margin-top: 20px;
+    padding: 5px 25px;
+    display: flex;
+    justify-content: space-between;
+  }
+}
+
+.create-test-div {
+  width: 750px;
+  margin: auto;
+  background-color: #ffffff;
+  padding: 15px;
+
+  .test-desc-input {
+    width: 100%;
+  }
+
+  .topics-test-div {
+    margin-bottom: 15px;
+  }
+  .course-content-label {
+    border: 1px solid black;
+    border-radius: 20px;
+    padding: 5px 7px;
+    margin-right: 5px;
+  }
+  .edit-test-topics-div {
+    margin-top: 10px;
+  }
+  .edit-save-test-div {
+    display: flex;
+    justify-content: space-between;
+  }
+}

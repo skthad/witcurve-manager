@@ -1,0 +1,163 @@
+import { Component, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
+import { SelectClassSectionComponent } from '../select-class-section/select-class-section.component';
+import { MatTableDataSource } from '@angular/material';
+import { Subscription } from 'rxjs';
+import { RecipentService } from './recipent.service';
+
+@Component({
+  selector: 'app-recipent',
+  templateUrl: './recipents.component.html',
+  styles: [
+    `.background-w, .cs-container, .message {
+      width: 60%;
+      margin: 10px auto;
+      text-align: left;
+      background-color: #ffffff;
+    }
+    .background-w {
+      padding: 10px 20px;
+    }
+    .check {
+      margin-left: 15px;
+      padding: 10px 15px;
+    }
+    .cs-container {
+      padding: 1rem;
+      border: 1px solid #dddddd;
+      border-radius: 0.5rem;
+    }`
+  ]
+})
+export class RecipentsComponent implements OnInit, OnDestroy {
+  staffs = false;
+  allStudents = false;
+  selectStudents = false;
+  csFormatted = [];
+  classTeacherStandardOptionChecked = false;
+  @ViewChild(SelectClassSectionComponent) selectClassSectionComponent: SelectClassSectionComponent;
+  @Output() filterChanged = new EventEmitter();
+  subscriptionList: Subscription[] = [];
+
+  @Input() hasStaffNoticeFullAccess = true;
+  @Input() hasAllStudentNoticeFullAccess = true;
+  @Input() hasStudentNoticeFullAccess = true;
+  @Input() isClassTeacher = false;
+  @Input() isNoticePage = false;
+  @Input() classTeacherStandardId;
+  @Input() classTeacherStandardName;
+
+  constructor(private recipentService: RecipentService) {}
+  ngOnInit() {
+    this.subscriptionList.push(this.recipentService.recipentUpdated.subscribe(() => {
+      this.setInitialData();
+    }));
+  }
+
+  setInitialData() {
+    this.staffs = false;
+    this.allStudents = false;
+    this.selectStudents = false;
+    this.csFormatted = [];
+    this.selectClassSectionComponent.setAllUnselected();
+  }
+
+  classesSelected(ev) {
+    this.csFormatted = ev;
+    this.filterChanged.emit({
+      type: 'csFormatted',
+      value: this.csFormatted
+    });
+    if (this.isAnySelectedSection()) {
+      this.selectStudents = true;
+      this.filterChanged.emit({
+        type: 'selectStudents',
+        value: this.selectStudents
+      })
+    } else {
+      this.selectStudents = false;
+      this.filterChanged.emit({
+        type: 'selectStudents',
+        value: this.selectStudents
+      })
+    }
+  }
+
+  standardSelectedByClassTeacher() {
+    const csFormatted = [{
+      sections: [{
+        stdId: this.classTeacherStandardId,
+        isSelected: this.classTeacherStandardOptionChecked
+      }],
+    }];
+    this.filterChanged.emit({
+      type: 'csFormatted',
+      value: csFormatted
+    })
+    this.filterChanged.emit({
+      type: 'selectStudents',
+      value: this.classTeacherStandardOptionChecked
+    })
+    this.classTeacherStandardOptionChecked = false;
+  }
+
+  unitCsUnChecked(s) {
+    s.isSelected = false;
+    this.classesSelected(this.csFormatted);
+  }
+
+
+  isAnySelectedSection() {
+    for (const std of this.csFormatted) {
+      for (const sec of std.sections) {
+        if (sec.isSelected) {
+          return true;
+        }
+      }
+    }
+    return false;
+  }
+
+  selectClassClick(e) {
+    e.preventDefault();
+    this.allStudents = false;
+  }
+
+  staffChanged() {
+    if (this.isNoticePage) {
+      this.allStudents = false;
+    }
+    this.filterChanged.emit({
+      type: 'staffs',
+      value: this.staffs
+    })
+  }
+
+  allStudentsChecked() {
+    this.selectStudents = false;
+    if (this.isNoticePage) {
+      this.staffs = false;
+    }
+    this.filterChanged.emit({
+      type: 'allStudents',
+      value: this.allStudents
+    })
+  }
+
+  selectStudentsChecked() {
+    if (this.selectStudents) {
+      this.allStudents = false;
+      this.selectClassSectionComponent.openDialog();
+    } else {
+      this.setInitialData();
+    }
+    this.filterChanged.emit({
+      type: 'selectStudents',
+      value: this.selectStudents
+    })
+  }
+
+  ngOnDestroy() {
+    this.subscriptionList.forEach((s) => s.unsubscribe());
+    this.subscriptionList = [];
+  }
+}

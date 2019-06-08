@@ -1,0 +1,50 @@
+<div class="import-student">
+  <div class="instructions">
+    <h3>Instructions:</h3>
+    <ul>
+      <li>
+        You can download the student import template from the link provided below in this page.
+      </li>
+
+      <li>
+        All columns that are marked with * are required fields which should be entered. <span (click)="openDialog()" class="link-s">Click here</span> to know the details of each columns and what values can be entered.
+      </li>
+
+      <li>
+        None of the fields can have value over 255 characters.
+      </li>
+
+      <li>
+        After an successful import, you will be shown both success count and error count. If error count is more than 0, an error file will be download, which will contains list of all the records which cannot be read because of some error, you can find the reason for the error in column “Error Message”. After correcting the records you can use the same file for import again.
+      </li>
+      <li>
+        <b>Note:</b> This import function only supports csv files(comma separated). So when you are saving this file from any spreadsheet software, please save it as csv file.
+      </li>
+      <li>
+        If you have more confusion or if you face any problem which you cannot resolve, please feel free to contact us at <a class="link-s" href="mailto:contact@witcurve.com">contact@witcurve.com</a>
+      </li>
+    </ul>
+    <span class="link-s">
+      <a href="../../../assets/Student_Import_Template.csv">
+        <i class="fa fa-download"></i>&nbsp;
+        Download Student Import Template CSV
+      </a>
+    </span>
+  </div>
+
+  <div class="error-div" *ngIf="showError">
+    <h3>
+      <i class="fa fa-warning"></i>&nbsp;Issues With Row Numbers:
+    </h3>
+    <div class="margin-top-5" *ngFor="let key of error | keys">
+      {{'Row ' + key.key + ': ' + key.value}}
+    </div>
+  </div>
+
+  <div class="import margin-top-20">
+    <input [(ngModel)]="studentImpFile" accept=".csv" class="btn btn-dark btn-lg" type="file" (change)="updateFile($event)" placeholder="Upload file">&nbsp;&nbsp;
+    <button mat-raised-button (click)="uploadFile()">Upload</button>
+  </div>
+
+  <a id="dwnldLnk" style="display:none;"></a>
+</div>

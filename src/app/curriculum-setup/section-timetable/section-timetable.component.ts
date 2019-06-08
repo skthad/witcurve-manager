@@ -1,5 +1,13 @@
-import {Component, HostListener, OnInit, ViewChild} from '@angular/core';
-import {timeTableData} from './section-timetable-data';
+import {Component, HostListener, OnInit} from '@angular/core';
+import {StandardService} from '../../_service/standard.service';
+import {Observable} from 'rxjs/Observable';
+import { forkJoin, Subscription } from 'rxjs';
+import {ToastrService} from 'ngx-toastr';
+import {GlobalService} from '../../_service/global.service';
+import { ConfirmPopupService } from '../../shared/confirm-popup/confirm-popup.service';
+import { AuthoritiesService } from '../../_service/authorities.service';
+import { AuthenticationService } from '../../_service/auth.service';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'app-section-timetable',
@@ -7,35 +15,230 @@ import {timeTableData} from './section-timetable-data';
     styleUrls: ['./section-timetable.scss']
 })
 export class SectionTimetableComponent implements OnInit {
-    timeTableData = timeTableData;
+    timeTableList = [];
     activatedPeriod;
+    userContext;
     activatedPeriodCopy;
+    /*{courseId: {teacherObj: {courseTeacherId: id, teacherdetails}, courseCode: sdas, etc}*/
+    courseTeacher = {};
+    standardCourseTeachersObj = [];
+    grade;
+    standardId;
+    daysOfWeek = ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY'];
+    activatedPeriodCourseTeacherOptions = [];
+    showNoDataMsg = false;
+    /***This is to show the course teacher popup***/
+    selectedCourseTeacherIndex;
+    userAccessHasWrite;
+    subscriptionList: Subscription[] = [];
 
-    constructor() {}
+    constructor(private toastr: ToastrService,
+                private standardService: StandardService,
+                private globalService: GlobalService,
+                private authoritiesService: AuthoritiesService,
+                private authenticationService: AuthenticationService,
+                private router: Router) {}
 
-    ngOnInit() {}
-
-    @HostListener('document:click', ['$event'])
-    clickedOutside() {
-        if (this.activatedPeriod) {
-            const index = this.activatedPeriod.timeTableDataIndex;
-            const day = this.activatedPeriod.day;
-
-            /*course*/
-            this.timeTableData[index].details[day].courseId = this.activatedPeriodCopy.courseId;
-            this.timeTableData[index].details[day].courseEdit = false;
-            /*teacher*/
-            this.timeTableData[index].details[day].teacherId = this.activatedPeriodCopy.teacherId;
-            this.timeTableData[index].details[day].teacherEdit = false;
-        }
+    ngOnInit() {
+      this.userContext = this.authenticationService.getUserContext();
+      if (!this.userContext) {
+        this.router.navigate(['/']);
+      } else {
+        this.userAccessHasWrite = this.authoritiesService.hasCurriculumSetupFullAccess();
+      }
     }
 
-    sendDetailsForToolTip(timeTableDataIndex, day) {
+    setInitialValues() {
+      this.standardCourseTeachersObj = [];
+      this.courseTeacher = {};
+      this.showNoDataMsg = false;
+      this.selectedCourseTeacherIndex = null;
+    }
+
+    changeClass($event) {
+      this.grade = $event;
+      this.setInitialValues();
+      this.standardId = null;
+    }
+
+    sectionChanged($event) {
+      this.standardId = $event;
+      this.setInitialValues();
+      if (this.standardId) {
+        this.requestDataFromMultipleSources().subscribe(responseList => {
+          this.updateTimetableList(responseList[0]);
+          this.standardCourseTeachersObj = responseList[1];
+          this.updateCourseTeacherList(responseList[1]);
+          this.updateCourseTeacherDetailsInTimetableList(responseList[2]);
+        });
+      }
+    }
+
+    requestDataFromMultipleSources(): Observable<any[]> {
+      const response1 = this.standardService.getActiveGSDsByStandardId(this.standardId);
+      const response2 = this.standardService.getCourseTeacherByStandardId(this.standardId);
+      const response3 = this.standardService.getSCDByStandardId(this.standardId);
+      return forkJoin([response1, response2, response3]);
+    }
+
+    updateTimetableList(data) {
+      this.timeTableList = [];
+      for (const dt of data) {
+        const stTime = this.globalService.convertTimeValuetoTime(dt.start);
+        const endTime = this.globalService.addDurationToTime(stTime, dt.duration);
+        const timeTable = {
+          startTime: dt.start,
+          label: `${stTime} - ${endTime}`,
+          gsdId: dt.id,
+          recess: dt.recess,
+          details: {},
+        };
+        if (!dt.recess) {
+          for (const dayOfWeek of this.daysOfWeek) {
+            timeTable['details'][dayOfWeek] = {
+              'courseId': null,
+              'courseCode': null,
+              'teacherId': null,
+              'teacherName': null,
+              'courseEdit': false,
+              'teacherEdit': false,
+              'gsdId': dt.id,
+            };
+          }
+        }
+        this.timeTableList.push(timeTable);
+      }
+      this.showNoDataMsg = true;
+    }
+
+    updateCourseTeacherDetailsInTimetableList(scdData) {
+      // this.timeTableList = [];
+      for (const scd of scdData) {
+        for (const timeTable of this.timeTableList) {
+          if (scd.gsd && scd.gsd.id === timeTable.gsdId) {
+            const courseTeacherObj = this.getCourseTeacherById(scd.courseTeacher.id);
+            timeTable.courseTeacherId = courseTeacherObj.id;
+            timeTable['details'][scd.dayOfWeek] = {
+              'courseId': (courseTeacherObj && courseTeacherObj.course) ? courseTeacherObj.course.id : null,
+              'courseCode': (courseTeacherObj && courseTeacherObj.course) ? courseTeacherObj.course.courseCode : null,
+              'masterSubject': (courseTeacherObj && courseTeacherObj.course) ? courseTeacherObj.course.masterSubject : null,
+              'teacherId': (courseTeacherObj && courseTeacherObj.teacher) ? courseTeacherObj.teacher.id : null,
+              'teacherName': (courseTeacherObj && courseTeacherObj.teacher) ?
+                `${courseTeacherObj.teacher.firstName}  
+                ${courseTeacherObj.teacher.middleName ? courseTeacherObj.teacher.middleName : ''} 
+                ${courseTeacherObj.teacher.lastName}` : '',
+              'courseEdit': false,
+              'teacherEdit': false,
+              'gsdId': scd.gsd.id,
+              'scdId': scd.id,
+              'courseTeacherId': courseTeacherObj.id,
+            };
+            break;
+          }
+        }
+      }
+    }
+
+    getCourseTeacherById(courseTeacherId) {
+      for (const courseTeacher of this.standardCourseTeachersObj) {
+        if (courseTeacherId === courseTeacher.id) {
+          return courseTeacher;
+        }
+      }
+    }
+
+    updateCourseTeacherList(data) {
+      for (const ct of data) {
+        if (!this.courseTeacher[ct.course.id]) {
+          this.courseTeacher[ct.course.id] = {};
+          this.courseTeacher[ct.course.id]['courseCode'] = ct.course.courseCode;
+          this.courseTeacher[ct.course.id]['masterSubject'] = ct.course.masterSubject;
+          this.courseTeacher[ct.course.id]['teachers'] = [];
+        }
+        const teacherObj = {
+          id: ct.teacher.id,
+          firstName: ct.teacher.firstName,
+          middleName: ct.teacher.middleName,
+          lastName: ct.teacher.lastName,
+          courseTeacherId: ct.id
+        };
+        this.courseTeacher[ct.course.id]['teachers'].push(teacherObj);
+      }
+    }
+
+    @HostListener('document:click', ['$event.target'])
+    clickedOutside(targetElem) {
+      if (this.activatedPeriod) {
+          const period = this.activatedPeriod.period;
+          const day = this.activatedPeriod.day;
+
+          /*course*/
+          // this.timeTableList[activePeriodIndex].details[day].courseId = this.activatedPeriodCopy.courseId;
+          // this.timeTableList[activePeriodIndex].details[day].courseEdit = false;
+          // /*teacher*/
+          // this.timeTableList[activePeriodIndex].details[day].teacherId = this.activatedPeriodCopy.teacherId;
+          // this.timeTableList[activePeriodIndex].details[day].teacherEdit = false;
+      }
+    }
+
+    sendDetailsForToolTip(timeTable, day, timeTableIndex) {
+      if (this.userAccessHasWrite) {
         this.activatedPeriod = {};
-        this.activatedPeriod = Object.assign({}, this.timeTableData[timeTableDataIndex].details[day]);
-        this.activatedPeriod.timeTableDataIndex = timeTableDataIndex;
+        this.activatedPeriod = Object.assign({}, timeTable.details[day]);
+        this.activatedPeriod.period = timeTable.startTime;
         this.activatedPeriod.day = day;
+        if (!this.selectedCourseTeacherIndex) {
+          this.selectedCourseTeacherIndex = day + '-' + timeTableIndex;
+        } else {
+          const existingDay = this.selectedCourseTeacherIndex.split('-')[0];
+          const existingTimeTableIndex = this.selectedCourseTeacherIndex.split('-')[1];
+          if (existingDay === day && +existingTimeTableIndex === timeTableIndex) {
+            this.selectedCourseTeacherIndex = null;
+          } else {
+            this.selectedCourseTeacherIndex = day + '-' + timeTableIndex;
+          }
+        }
+        if (this.selectedCourseTeacherIndex) {
+          this.getTeacherOptions();
+        }
         this.activatedPeriodCopy = Object.assign({}, this.activatedPeriod);
+      }
+    }
+
+    cancelSaveCourseTeacher(e) {
+      e.stopPropagation();
+      this.selectedCourseTeacherIndex = null;
+    }
+
+    getTeacherOptions() {
+      this.activatedPeriodCourseTeacherOptions = [];
+      this.standardService.getCourseTeacherSuggestions(this.activatedPeriod.gsdId, this.activatedPeriod.day).subscribe((data) => {
+        for (const ct of data) {
+          if (!this.activatedPeriodCourseTeacherOptions[ct.course.id]) {
+            this.activatedPeriodCourseTeacherOptions[ct.course.id] = {};
+            this.activatedPeriodCourseTeacherOptions[ct.course.id]['courseCode'] = ct.course.courseCode;
+            this.activatedPeriodCourseTeacherOptions[ct.course.id]['masterSubject'] = ct.course.masterSubject;
+            this.activatedPeriodCourseTeacherOptions[ct.course.id]['teachers'] = [];
+          }
+          const teacherObj = {
+            id: ct.teacher.id,
+            firstName: ct.teacher.firstName,
+            middleName: ct.teacher.middleName,
+            lastName: ct.teacher.lastName,
+            courseTeacherId: ct.id
+          };
+          this.activatedPeriodCourseTeacherOptions[ct.course.id]['teachers'].push(teacherObj);
+        }
+      })
+    }
+
+    isCourseAndTeacherAvailable(timeTable, day) {
+      const details = timeTable.details[day];
+        if ((details.courseId || details.courseId === 0) && (details.teacherId || details.teacherId === 0)) {
+          return true;
+        } else {
+          return false;
+        }
     }
 
     getKeysFromObj(obj) {
@@ -47,12 +250,75 @@ export class SectionTimetableComponent implements OnInit {
         $event.stopPropagation();
     }
 
+    updateCourseTeacherDetails() {
+      this.standardService.getSCDByStandardId(this.standardId).subscribe(data => {
+        this.updateCourseTeacherDetailsInTimetableList(data);
+      });
+    }
+
+    activatedPeriodClassChanged() {
+        this.activatedPeriod.teacherId = null;
+    }
+
+    getCourseTeacherIdFromActivatedPeriod() {
+      if (this.activatedPeriod.courseId) {
+        for (const teacher of this.activatedPeriodCourseTeacherOptions[this.activatedPeriod.courseId].teachers) {
+          if (teacher.id === parseInt(this.activatedPeriod.teacherId)) {
+            return teacher.courseTeacherId;
+          }
+        }
+      }
+    }
+
     saveSectionDetails($event) {
         $event.preventDefault();
         $event.stopPropagation();
-
+        this.selectedCourseTeacherIndex = null;
+        if (!this.activatedPeriod.courseId) {
+          this.toastr.error('Please select course', 'Error', { closeButton: true });
+          return;
+        }
+        if (!this.activatedPeriod.teacherId) {
+          this.toastr.error('Please select teacher', 'Error', { closeButton: true });
+          return;
+        }
         this.activatedPeriodCopy = Object.assign({}, this.activatedPeriod);
-
-        document.getElementById('monday-header').click();
+        if (!this.activatedPeriod.scdId) {
+          const scd = {
+            gsd: {
+              id: this.activatedPeriod.gsdId
+            },
+            dayOfWeek: this.activatedPeriod.day,
+            courseTeacher: {
+              id: this.getCourseTeacherIdFromActivatedPeriod()
+            }
+          };
+          this.standardService.createSCD(scd).subscribe((data) => {
+            this.updateCourseTeacherDetails();
+            this.toastr.success('Added course and teacher for this slot', 'Success', { closeButton: true });
+          }, error => {
+            console.log(error);
+            this.toastr.error(error, 'Error', { closeButton: true });
+          });
+        } else {
+          const scd = {
+            gsd: {
+              id: this.activatedPeriod.gsdId
+            },
+            dayOfWeek: this.activatedPeriod.day,
+            courseTeacher: {
+              id: this.getCourseTeacherIdFromActivatedPeriod()
+            },
+            id: this.activatedPeriod.scdId,
+          };
+          this.standardService.updateSCD(scd).subscribe((data) => {
+            this.updateCourseTeacherDetails();
+            this.toastr.success('Added Course, Teacher', 'Success', { closeButton: true });
+          }, error => {
+            console.log(error);
+            this.toastr.error(error, 'Error', { closeButton: true });
+          });
+        }
+        document.getElementById('timetable-th-0').click();
     }
 }

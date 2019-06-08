@@ -1,0 +1,155 @@
+<div class="tab-container" *ngIf="inbox">
+  <mat-tab-group mat-stretch-tabs #tabGroup>
+    <mat-tab>
+      <ng-template mat-tab-label>
+        <i class="fa fa-inbox"></i>
+        &nbsp;Received&nbsp;<small>{{'(' + totalInboxCount() + '/' + inbox['totalElements'] + ')'}}</small>
+      </ng-template>
+      <div class="padding-15">
+        <div class="no-rec" *ngIf="!inbox['totalElements']">No Records</div>
+        <div class="message-container" *ngFor="let m of inbox['content']; let index;">
+          <div class="row" [ngClass]="isUnread(m)">
+            <div class="col-md-4">
+              <span class="link" (click)="showDetail(m)">
+                {{'From: ' + (m.messageDTOs[0].fromUserId != userId ? m.messageDTOs[0].fromUserName : m.messageDTOs[0].toUserName)}}
+                <small>{{'(' + m.userType + ')'}}</small>&nbsp;
+                <i *ngIf="!m.isExpanded" class="fa fa-angle-down font-18" ></i>
+                <i *ngIf="m.isExpanded" class="fa fa-angle-up font-18"></i>
+              </span>
+            </div>
+
+            <div class="col-md-4">
+              <div>
+                {{m.messageDTOs[0].subject}}
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              {{ moment(m.createdDate).format('DD/MM/YYYY hh:mmA')}}
+              <div class="pull-right">
+                <i (click)="deleteThread(m)" class="fa fa-trash link-red"></i>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-12 border-top" *ngIf="m.isExpanded">
+            <div class="padding-15">
+              <div class="subject margin-bottom-20">
+                <b>Subject: {{m.messageDTOs[0].subject}}</b>
+              </div>
+              <div class="thread-unit margin-bottom-20 border-bottom" *ngFor="let tu of m.messageDTOs">
+                <div class="title">
+                  <i>From: {{tu.fromUserName}}</i>
+                </div>
+                <div class="message">
+                  {{tu.body}}
+                </div>
+              </div>
+            </div>
+
+            <div class="margin-top-15">
+              <div class="link" (click)="activateReply(m)" *ngIf="!m.replyActive">
+                <i class="fa fa-reply"></i>&nbsp;Reply
+              </div>
+              <div *ngIf="m.replyActive">
+                <mat-form-field appearance="outline" class="width-98">
+                  <mat-label>Message Body</mat-label>
+                  <textarea [(ngModel)]="m.messageBody" style="height: 100px" required matInput placeholder="Body" autocomplete="new-password"></textarea>
+                </mat-form-field>
+                <div>
+                  <button class="inline-block" mat-flat-button color="primary" (click)="activateReply(m)"><i class="fa fa-close"></i>&nbsp;Cancel</button>
+                  <button class="inline-block margin-left-10" mat-flat-button color="warn" (click)="sendReply(m)"><i class="fa fa-send-o"></i>&nbsp;Send</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="margin-top-10">
+          <mat-paginator [length]="inbox['totalElements']"
+                         [pageSize]="20"
+                         [pageSizeOptions]="pageSizeOptions"
+                         (page)="changePage($event)">
+          </mat-paginator>
+        </div>
+      </div>
+    </mat-tab>
+
+    <mat-tab>
+      <ng-template mat-tab-label>
+        <i class="fa fa-send"></i>
+        &nbsp;Sent
+      </ng-template>
+      <div class="padding-15">
+        <div class="no-rec" *ngIf="!outbox['totalElements']">No Records</div>
+        <div class="message-container" *ngFor="let m of outbox['content']; let index;">
+          <div class="row" [ngClass]="isUnread(m)">
+            <div class="col-md-4">
+              <span class="link" (click)="showDetail(m)">
+                {{'To: ' + (m.messageDTOs[0].fromUserId != userId ? m.messageDTOs[0].fromUserName : m.messageDTOs[0].toUserName)}}
+                <small>{{'(' + m.userType + ')'}}</small>&nbsp;
+                <i *ngIf="!m.isExpanded" class="fa fa-angle-down font-18" ></i>
+                <i *ngIf="m.isExpanded" class="fa fa-angle-up font-18"></i>
+              </span>
+            </div>
+
+            <div class="col-md-4">
+              <div>
+                {{m.messageDTOs[0].subject}}
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              {{ moment(m.createdDate).format('DD/MM/YYYY hh:mmA')}}
+              <div class="pull-right">
+                <i (click)="deleteThread(m)" class="fa fa-trash link-red"></i>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-12 border-top" *ngIf="m.isExpanded">
+            <div class="padding-15">
+              <div class="subject margin-bottom-20">
+                <b>Subject: {{m.messageDTOs[0].subject}}</b>
+              </div>
+              <div class="thread-unit margin-bottom-20 border-bottom" *ngFor="let tu of m.messageDTOs">
+                <div class="title">
+                  <i>From: {{tu.fromUserName}}</i>
+                </div>
+                <div class="message">
+                  {{tu.body}}
+                </div>
+              </div>
+            </div>
+
+            <div class="margin-top-15">
+              <div class="link" (click)="activateReply(m)" *ngIf="!m.replyActive">
+                <i class="fa fa-reply"></i>&nbsp;Reply
+              </div>
+              <div *ngIf="m.replyActive">
+                <mat-form-field appearance="outline" class="width-98">
+                  <mat-label>Message Body</mat-label>
+                  <textarea [(ngModel)]="m.messageBody" style="height: 100px" required matInput placeholder="Body" autocomplete="new-password"></textarea>
+                </mat-form-field>
+                <div>
+                  <button class="inline-block" mat-flat-button color="primary" (click)="activateReply(m)"><i class="fa fa-close"></i>&nbsp;Cancel</button>
+                  <button class="inline-block margin-left-10" mat-flat-button color="warn" (click)="sendReply(m)"><i class="fa fa-send-o"></i>&nbsp;Send</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="margin-top-10">
+          <mat-paginator [length]="outbox['totalElements']"
+                         [pageSize]="20"
+                         [pageSizeOptions]="pageSizeOptions"
+                         (page)="changePageOutbox($event)">
+          </mat-paginator>
+        </div>
+      </div>
+    </mat-tab>
+  </mat-tab-group>
+
+  <a class="float" (click)="showComposeModal()">
+    <i class="fa fa-envelope my-float"></i>
+  </a>
+</div>

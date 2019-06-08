@@ -1,0 +1,176 @@
+import {Component, OnInit, ViewChild} from '@angular/core';
+import {MatPaginator, MatSort, MatTableDataSource} from '@angular/material';
+import {StaffService} from '../../_service/staff.service';
+import {Router} from '@angular/router';
+import {ExcelService} from '../../_service/excel.service';
+import {SelectionModel} from '@angular/cdk/collections';
+import {ToastrService} from 'ngx-toastr';
+import {animate, style, transition, trigger} from '@angular/animations';
+import {MessageService} from '../../_service/message.service';
+
+@Component({
+  selector: 'app-staff-directory',
+  templateUrl: './staff-directory.component.html',
+  styleUrls: ['./staff-directory.component.scss'],
+  animations: [
+    trigger('slideInOut', [
+      transition(':enter', [
+        style({transform: 'translateX(100%)'}),
+        animate('250ms ease-in', style({transform: 'translateX(0%)'}))
+      ]),
+      transition(':leave', [
+        animate('250ms ease-in', style({transform: 'translateX(100%)'}))
+      ])
+    ])
+  ]
+})
+export class StaffDirectoryComponent implements OnInit {
+  staffList = [];
+  staffListForTable = [];
+  showSlidePane = false;
+  sendMessage = false;
+  sendMail = false;
+  messageBody = '';
+  displayedColumns: string[] = ['select', 'employeeId', 'name', 'mob', 'subjects'];
+  dataSource: MatTableDataSource<any>;
+  @ViewChild(MatPaginator) paginator: MatPaginator;
+  @ViewChild(MatSort) sort: MatSort;
+  selection = new SelectionModel<any>(true, []);
+
+  constructor(private staffService: StaffService, private router: Router,
+              private excelService: ExcelService,
+              private toastr: ToastrService, private messService: MessageService) {}
+
+  ngOnInit() {
+    this.staffService.getStaffListBySchoolInfoId()
+      .subscribe((data) => {
+        for (const staff of data) {
+          this.staffListForTable.push({
+            id: staff.id,
+            name: staff.firstName + ' ' + staff.lastName,
+            employeeId: staff.employeeId,
+            subjects: staff.subjects,
+            primaryPhone: staff.primaryPhone
+          });
+        }
+        this.staffList = data;
+        this.dataSource = new MatTableDataSource(this.staffListForTable);
+        this.dataSource.paginator = this.paginator;
+        this.dataSource.sort = this.sort;
+      });
+  }
+
+  /** Whether the number of selected elements matches the total number of rows. */
+  isAllSelected() {
+    const numSelected = this.selection.selected.length;
+    const numRows = this.dataSource.data.length;
+    return numSelected === numRows;
+  }
+
+  /** Selects all rows if they are not all selected; otherwise clear selection. */
+  masterToggle() {
+    this.isAllSelected() ?
+      this.selection.clear() :
+      this.dataSource.data.forEach(row => this.selection.select(row));
+  }
+
+  applyFilter(filterValue: string) {
+    this.dataSource.filter = filterValue.trim().toLowerCase();
+
+    if (this.dataSource.paginator) {
+      this.dataSource.paginator.firstPage();
+    }
+  }
+
+  bulkAction($event) {
+    if (!this.selection['_selected']) {
+      this.toastr.error('Select Staff to Proceed', 'Error', { closeButton: true });
+      return;
+    }
+    if ($event === 'EXCEl') {
+      this.exportAsExcel();
+    } else if ($event === 'MESSAGE') {
+      this.sendMail = false;
+      this.sendMessage = true;
+      this.showSlidePane = true;
+    } else if ($event === 'MAIL') {
+      this.sendMessage = false;
+      this.sendMail = true;
+      this.showSlidePane = true;
+    }
+  }
+
+  postBulkMessage() {
+    if (this.messageBody.trim() === '') {
+      this.toastr.error('Message Body is Empty', 'Error', { closeButton: true });
+      return;
+    } else {
+      const messObj = {body: this.messageBody};
+      const staffList = [];
+      for (const selS of this.selection['_selected']) {
+        staffList.push(selS.id);
+      }
+      messObj['staffList'] = staffList.join(',');
+
+      this.messService.postBulkMessage(messObj).subscribe(data => {
+        this.toastr.success('Message Sent', 'Success', { closeButton: true });
+        this.showSlidePane = false;
+        this.sendMessage = false;
+      }, err => {
+        this.toastr.error(err, 'Error', { closeButton: true });
+      });
+    }
+  }
+
+  isSelected(staff) {
+    for (const s of this.selection['_selected']) {
+      if (staff.id === s.id) {
+        return true;
+      }
+    }
+
+    return false;
+  }
+
+  exportAsExcel() {
+    const exportJson = [];
+    for (const staff of this.staffList) {
+      if (this.isSelected(staff)) {
+        exportJson.push({
+          'Employee Id': staff.employeeId,
+          'User Name': staff.userName,
+          'First Name': staff.firstName,
+          'Middle Name': staff.middleName,
+          'Last Name': staff.lastName,
+          'DOB': staff.dateOfBirth,
+          'Gender': staff.gender,
+          'Primary Phone': staff.primaryPhone,
+          'Joining Date': staff.joiningDate,
+          'Secondary Phone': staff.secondaryPhone,
+          'Address line1': staff.address1,
+          'Address line2': staff.address2,
+          'City': staff.city,
+          'District': staff.district,
+          'Pincode': staff.pincode,
+          'State': staff.state,
+          'Country': staff.country,
+        });
+      }
+    }
+
+    this.excelService.exportAsExcelFile(exportJson, 'Employee');
+  }
+
+  setBG(bg) {
+    if (bg) {
+      const temp = bg.split('_');
+      return (temp[0] + (temp[1] === 'POSITIVE' ? '+' : '-'));
+    } else {
+      return '';
+    }
+  }
+
+  redirectToProfile(row) {
+    this.router.navigate([`/hr_management/staff_directory/${row.id}`]);
+  }
+}

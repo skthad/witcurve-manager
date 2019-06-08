@@ -1,11 +1,20 @@
 @import '../../theme';
-
+.mat-elevation-z10 {
+  box-shadow: none;
+}
 .sidenav-container {
     position: absolute;
     top: 0;
     bottom: 0;
     left: 0;
     right: 0;
+    background-color: #efefef;
+
+  .sidebar-icon {
+    width: 28px;
+    position: relative;
+    top: -4px;
+  }
 }
 
 .main-nav {
@@ -51,10 +60,29 @@ mat-toolbar {
   color: wheat !important;
 }
 
+.logo {
+  height: inherit;
+  padding: 8px 0;
+  img {
+    height: 100%;
+  }
+}
+
+.greetings {
+  font-size: 1.4rem;
+}
+
 .solo-link {
   height: 4.8rem;
   display: flex !important;
+  justify-content: start;
   align-items: center;
+  a {
+    padding: 0 !important;
+  }
+  a:hover {
+    background-color: transparent !important;
+  }
 }
 
 .mat-expansion-panel-header {
@@ -92,6 +120,24 @@ mat-toolbar {
   .fa {
     font-size: 1.6rem;
   }
+
+  ul {
+    background-color: #171923;
+  }
+}
+
+.no-school {
+  padding: 200px;
+  font-size: 32px;
+  text-align: center;
+  z-index: 111;
+  position: absolute;
+  width: 100%;
+  top: 65px;
+  height: calc(100vh - 65px);
+  background-color: #333333;
+  color: #ffffff;
+  opacity: 0.8;
 }
 
 .collapsed-side-nav .nav-list.bottom-links {
@@ -262,4 +308,90 @@ mat-toolbar {
 // Navigation Sidebar end
 
 
+// Login Console Start
 
+.login-main {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  align-items: center;
+}
+
+.login-widget{
+  //padding: 15px 30px;
+  //background-color: #efefef;
+  width: 350px;
+  margin: auto;
+}
+
+.login-header {
+  //border-bottom: 1px solid #dddddd;
+  //padding-bottom: 5px;
+  margin-bottom: 50px;
+  text-align: center;
+}
+
+.login-image-container, .login-widget-container {
+  width: 50%;
+  text-align: center;
+}
+
+.login-image-container {
+  background-color: #EEEEEE;
+  height: 100%;
+}
+
+.login-button {
+  font-size: 1.4rem;
+  padding: 5px 30px;
+  margin-top: 30px;
+  background-color: black;
+  border-color: black;
+}
+
+.login-input {
+  width: 100%;
+}
+
+.helper {
+  display: inline-block;
+  height: 100%;
+  vertical-align: middle;
+}
+
+.login-footer {
+  text-align: center;
+  position: absolute;
+  width: 50%;
+  bottom: 5px;
+  a {
+    font-size: 1.1rem;
+    color: black;
+    text-decoration: underline;
+    padding: 5px;
+  }
+}
+
+.invalid-feedback {
+  display: block;
+}
+
+.form-control {
+  display: inline-block;
+}
+
+label{
+  font-size: 14px;
+  color: #333333;
+  margin-right: 5px;
+}
+
+.school-logo {
+  border-radius: 400px;
+  width: 400px;
+  height: 400px;
+  vertical-align: middle;
+}
+
+// Login Console End

@@ -1,0 +1,81 @@
+<div class="staff-attendance">
+  <mat-tab-group mat-stretch-tabs (selectedTabChange)="tabChanged($event)">
+    <mat-tab>
+      <ng-template mat-tab-label>
+        Attendance Report
+      </ng-template>
+      <div class="att-report margin-top-10">
+        <div>
+          <mat-form-field class="example-full-width">
+            <input matInput [(ngModel)]="selectedDate" (dateChange)="fetchFresh()" [max]="maxDate" [matDatepicker]="picker" placeholder="Choose a date">
+            <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+          </mat-form-field>
+        </div>
+        <table class="table table-hover" *ngIf="rawAttendance">
+          <thead>
+          <tr>
+            <th>NAME</th>
+            <th *ngFor="let d of dateHeader" class="date-h text-center">{{d.display}}</th>
+          </tr>
+          </thead>
+
+          <tbody>
+          <tr *ngFor="let att of prevAttendance" class="t-row">
+            <td><span class="link" (click)="goToProfile(att.id)">{{att.firstName + ' ' + att.lastName}}</span></td>
+            <td *ngFor="let d of dateHeader" class="date-h text-center">
+              <div class="chip-att" [ngClass]="findAttForDate(d, att.id) == 'P' ? 'present' : 'absent'" *ngIf="findAttForDate(d, att.id)">{{findAttForDate(d, att.id)}}</div>
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </mat-tab>
+
+    <mat-tab [disabled]="!canTakeStaffAttendance()">
+      <ng-template mat-tab-label>
+        Take Attendance
+      </ng-template>
+      <div class="att-take margin-top-10">
+        <div class="disabled-el" *ngIf="isTodayHoliday">
+          Today is a Holiday.
+        </div>
+        <table class="table table-striped">
+          <thead>
+          <tr>
+            <th>#</th>
+            <th>Employee Name</th>
+            <th>Employee ID</th>
+            <th>Role</th>
+            <th>Mark Attendance</th>
+          </tr>
+          </thead>
+
+          <tbody>
+          <tr *ngFor="let staff of staffList; let i = index">
+            <td>{{i + 1}}</td>
+            <td><span class="link" (click)="goToProfile(staff)">{{staff.firstName + ' ' + staff.lastName}}</span></td>
+            <td>{{staff.employeeId}}</td>
+            <td>{{staff.type.split('_').join(' ')}}</td>
+            <td>
+              <div *ngIf="staff.isSaved" class="width-150">
+                {{staff.attendance.split('_').join(' ')}}
+                &nbsp;
+                <a (click)="staff.isSaved = false;" class="pull-right"><i class="fa fa-pencil"></i></a>
+              </div>
+
+              <div *ngIf="!staff.isSaved" class="width-150">
+                <select [(ngModel)]="staff.attendance">
+                  <option [value]="type.value" *ngFor="let type of attTypes">{{type.name}}</option>
+                </select>
+                &nbsp;
+                <a (click)="saveAtt(staff)" class="pull-right"><i class="fa fa-save"></i></a>
+              </div>
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </mat-tab>
+  </mat-tab-group>
+</div>

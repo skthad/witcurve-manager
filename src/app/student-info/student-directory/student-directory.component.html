@@ -1,0 +1,179 @@
+<div class="wrapper">
+  <mat-tab-group mat-stretch-tabs (selectedTabChange)="tabChanged($event)" #tabGroup>
+    <mat-tab class="margin-top-10">
+      <ng-template mat-tab-label>
+        &nbsp;Students
+      </ng-template>
+
+      <div>
+        <mat-form-field>
+          <input matInput (keyup)="applyFilter($event.target.value)" placeholder="Filter">
+        </mat-form-field>
+
+        <div class="pull-right padding-10 background-w margin-top-5">
+          <app-bulk-actions (actionCalled)="bulkAction($event)"></app-bulk-actions>
+        </div>
+      </div>
+
+      <div class="class-section-dropdown-divs" *ngIf="isStudentManager">
+        <div class="class-dropdown-div">
+          <class-dropdown (classChanged)="changeClass($event)"></class-dropdown>
+        </div>
+        <div class="section-dropdown-div">
+          <sections-dropdown *ngIf="grade" [selectedSection]="standardId"
+                             [selectedGrade]="grade" (sectionChanged)="sectionChanged($event)"></sections-dropdown>
+        </div>
+      </div>
+
+      <div class="mat-elevation-z8">
+        <table class="directory" mat-table [dataSource]="dataSource" matSort>
+
+          <!-- Checkbox Column -->
+          <ng-container matColumnDef="select" cdkColumnDef="select">
+            <th mat-header-cell *matHeaderCellDef>
+              <mat-checkbox (change)="$event ? masterToggle() : null"
+                            [checked]="selection.hasValue() && isAllSelected()"
+                            [indeterminate]="selection.hasValue() && !isAllSelected()">
+              </mat-checkbox>
+            </th>
+            <td mat-cell *matCellDef="let row">
+              <mat-checkbox (click)="$event.stopPropagation()"
+                            (change)="$event ? selection.toggle(row) : null"
+                            [checked]="selection.isSelected(row)">
+              </mat-checkbox>
+            </td>
+          </ng-container>
+
+          <!-- Name Column -->
+          <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header="name"> Name </th>
+            <td mat-cell *matCellDef="let row"> {{row.name}} </td>
+          </ng-container>
+
+          <!-- Admission Id Column -->
+          <ng-container matColumnDef="admissionId">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header="admissionId"> Admission Id </th>
+            <td class="link" mat-cell *matCellDef="let row" (click)="redirectToProfile(row)"> {{row.admissionId}} </td>
+          </ng-container>
+
+          <!-- Grade Column -->
+          <ng-container matColumnDef="grade">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header="grade"> Class </th>
+            <td mat-cell *matCellDef="let row"> {{row.grade}} </td>
+          </ng-container>
+
+          <!-- DOB Column -->
+          <ng-container matColumnDef="dateOfBirth">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header="sortDate"> DOB </th>
+            <td mat-cell *matCellDef="let row"> {{row.dateOfBirth}} </td>
+          </ng-container>
+
+          <!-- Mobile Column -->
+          <ng-container matColumnDef="mob">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header="phone"> Mobile </th>
+            <td mat-cell *matCellDef="let row"> {{row.phone}} </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;">
+          </tr>
+        </table>
+
+        <mat-paginator #paginator [pageSizeOptions]="[10, 25, 50, 100]"></mat-paginator>
+      </div>
+
+      <div *ngIf="showSlidePane" class="slide-in-out" [@slideInOut]>
+        <div><i class="fa fa-close pull-right link" (click)="showSlidePane = false"></i></div>
+        <div class="clear"></div>
+
+        <div class="content" *ngIf="sendMessage">
+          <h3>Send SMS </h3>
+          <div>Recipients : {{selection['_selected'].length}} Selected.</div>
+          <div class="message">
+            <mat-form-field class="sms-text">
+              <textarea [(ngModel)]="messageBody" class="message" matInput #message maxlength="160" placeholder="Message"></textarea>
+              <mat-hint align="end">{{message.value.length}} / 160</mat-hint>
+            </mat-form-field>
+
+            <br>
+
+            <button (click)="postBulkMessage()" mat-raised-button>Post Message</button>
+          </div>
+
+        </div>
+
+        <div class="content" *ngIf="sendMail">
+          <h3>Send Mail </h3>
+          <div>Recipients : {{selection['_selected'].length}} Selected.</div>
+          <br/>
+          <div class="message">
+            <mat-form-field class="sms-text">
+              <input class="message" matInput placeholder="Subject">
+            </mat-form-field>
+            <br>
+          </div>
+          <div class="message">
+            <mat-form-field class="sms-text">
+              <textarea class="message" matInput placeholder="Message"></textarea>
+            </mat-form-field>
+            <br>
+
+            <button mat-raised-button>Send</button>
+          </div>
+
+        </div>
+      </div>
+    </mat-tab>
+
+    <mat-tab class="margin-top-10" [disabled]="!isStudentManager">
+      <ng-template mat-tab-label>
+        &nbsp;Unassigned Students
+      </ng-template>
+
+      <mat-form-field>
+        <input matInput (keyup)="applyFilterU($event.target.value)" placeholder="Filter">
+      </mat-form-field>
+
+      <div class="mat-elevation-z8">
+        <table class="directory" mat-table [dataSource]="datasrc">
+
+          <!-- Name Column -->
+          <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef> Name </th>
+            <td mat-cell *matCellDef="let row"> {{row.name}} </td>
+          </ng-container>
+
+          <!-- Admission Id Column -->
+          <ng-container matColumnDef="admissionId">
+            <th mat-header-cell *matHeaderCellDef> Admission Id </th>
+            <td mat-cell *matCellDef="let row"> {{row.admissionId}} </td>
+          </ng-container>
+
+          <!-- DOB Column -->
+          <ng-container matColumnDef="dateOfBirth">
+            <th mat-header-cell *matHeaderCellDef> DOB </th>
+            <td mat-cell *matCellDef="let row"> {{row.dateOfBirth}} </td>
+          </ng-container>
+
+          <!-- Mobile Column -->
+          <ng-container matColumnDef="mob">
+            <th mat-header-cell *matHeaderCellDef> Mobile </th>
+            <td mat-cell *matCellDef="let row"> {{row.phone}} </td>
+          </ng-container>
+
+          <!-- Action Column -->
+          <ng-container matColumnDef="action">
+            <th mat-header-cell *matHeaderCellDef> Action </th>
+            <td mat-cell *matCellDef="let row">
+              <mat-icon (click)="openAssignDialog(row)" class="link" title="Assign student to standard">assignment_ind</mat-icon>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedCol; sticky: true"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedCol;">
+          </tr>
+        </table>
+      </div>
+    </mat-tab>
+  </mat-tab-group>
+</div>

@@ -1,0 +1,149 @@
+<div class="wrapper">
+  <mat-tab-group mat-stretch-tabs>
+    <mat-tab>
+      <ng-template mat-tab-label>
+        <i class="fa fa-list-ul"></i>
+        &nbsp;List View
+      </ng-template>
+
+      <div class="filter-div">
+        <mat-form-field>
+          <input matInput (keyup)="applyFilter($event.target.value)" placeholder="Filter">
+        </mat-form-field>
+
+        <div class="pull-right padding-10 background-w margin-top-5">
+          <app-bulk-actions (actionCalled)="bulkAction($event)"></app-bulk-actions>
+        </div>
+      </div>
+
+      <div class="mat-elevation-z8">
+        <table class="directory" mat-table [dataSource]="dataSource" matSort>
+
+          <!-- Checkbox Column -->
+          <ng-container matColumnDef="select" cdkColumnDef="select">
+            <th mat-header-cell *matHeaderCellDef>
+              <mat-checkbox (change)="$event ? masterToggle() : null"
+                            [checked]="selection.hasValue() && isAllSelected()"
+                            [indeterminate]="selection.hasValue() && !isAllSelected()">
+              </mat-checkbox>
+            </th>
+            <td mat-cell *matCellDef="let row">
+              <mat-checkbox (click)="$event.stopPropagation()"
+                            (change)="$event ? selection.toggle(row) : null"
+                            [checked]="selection.isSelected(row)">
+              </mat-checkbox>
+            </td>
+          </ng-container>
+
+          <!-- Name Column -->
+          <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header="name"> Name </th>
+            <td mat-cell *matCellDef="let row"> {{row.name}} </td>
+          </ng-container>
+
+          <!-- Staff Id Column -->
+          <ng-container matColumnDef="employeeId">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header="employeeId"> Employee Id </th>
+            <td class="link" mat-cell *matCellDef="let row" (click)="redirectToProfile(row)"> {{row.employeeId}} </td>
+          </ng-container>
+
+          <!-- Mobile Column -->
+          <ng-container matColumnDef="mob">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header="primaryPhone"> Mobile </th>
+            <td mat-cell *matCellDef="let row"> {{row.primaryPhone}} </td>
+          </ng-container>
+
+          <!-- Course Column -->
+          <ng-container matColumnDef="subjects">
+            <th mat-header-cell *matHeaderCellDef> Subjects </th>
+            <td mat-cell class="cursor-pointer" *matCellDef="let row"> {{row.subjects?.join(', ')}} </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
+          <tr mat-row class="tr-row" *matRowDef="let row; columns: displayedColumns;">
+          </tr>
+        </table>
+
+        <mat-paginator [pageSizeOptions]="[10, 25, 50, 100]"></mat-paginator>
+      </div>
+      <div *ngIf="showSlidePane" class="slide-in-out" [@slideInOut]>
+        <div><i class="fa fa-close pull-right link" (click)="showSlidePane = false"></i></div>
+        <div class="clear"></div>
+
+        <div class="content" *ngIf="sendMessage">
+          <h3>Send SMS </h3>
+          <div>Recipients : {{selection['_selected'].length}} Selected.</div>
+          <div class="message">
+            <mat-form-field class="sms-text">
+              <textarea [(ngModel)]="messageBody" class="message" matInput #message maxlength="160" placeholder="Message"></textarea>
+              <mat-hint align="end">{{message.value.length}} / 160</mat-hint>
+            </mat-form-field>
+
+            <br>
+
+            <button (click)="postBulkMessage()" mat-raised-button>Post Message</button>
+          </div>
+
+        </div>
+
+        <div class="content" *ngIf="sendMail">
+          <h3>Send Mail </h3>
+          <div>Recipients : {{selection['_selected'].length}} Selected.</div>
+          <br/>
+          <div class="message">
+            <mat-form-field class="sms-text">
+              <input class="message" matInput placeholder="Subject">
+            </mat-form-field>
+            <br>
+          </div>
+          <div class="message">
+            <mat-form-field class="sms-text">
+              <textarea class="message" matInput placeholder="Message"></textarea>
+            </mat-form-field>
+            <br>
+
+            <button mat-raised-button>Send</button>
+          </div>
+
+        </div>
+      </div>
+    </mat-tab>
+
+    <mat-tab>
+      <ng-template mat-tab-label>
+        <i class="fa fa-th-large"></i>
+        &nbsp;Grid View
+      </ng-template>
+      <div class="grid-view">
+        <mat-card class="hr-card" *ngFor="let staff of staffList">
+          <mat-card-header>
+            <div class="cursor-pointer" (click)="redirectToProfile(staff)" mat-card-avatar [ngClass]="staff.gender && staff.gender === 'FEMALE' ? 'she-avatar-image' : 'he-avatar-image'"></div>
+            <mat-card-title class="link" (click)="redirectToProfile(staff)" title="{{staff.firstName+' '+staff.lastName}}">{{staff.firstName + ' ' + staff.lastName}}</mat-card-title>
+            <mat-card-subtitle>{{staff.staffId}}</mat-card-subtitle>
+          </mat-card-header>
+          <mat-card-content class="staff-card-content">
+            <div>{{staff.schoolInfo.board}}</div>
+            <div>
+              <i class="fa fa-phone" aria-hidden="true"></i>
+              &nbsp;+91-{{staff.primaryPhone}}
+            </div>
+            <div class="back-grey">
+              <span class="border-right">
+                <span class="grey">{{staff.gender}}&nbsp;&nbsp;</span>
+                <span *ngIf="staff.gender === 'MALE'" class="fa fa-male"></span>
+                <span *ngIf="staff.gender !== 'MALE'" class="fa fa-female"></span>
+              </span>
+
+              <span class="border-right">
+                <span class="grey">Blood Group&nbsp;&nbsp;</span>
+                <span class="bold">{{setBG(staff.bloodGroup)}}</span>
+              </span>
+            </div>
+
+            <span class="tag-look" *ngFor="let c of staff.courses">{{c}}</span>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </mat-tab>
+  </mat-tab-group>
+</div>

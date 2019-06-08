@@ -1,0 +1,65 @@
+<div class="filter-date-div filter-div">
+  <div class="filter-heading">
+    <span>Dates</span>
+    <!--<i *ngIf="!showDateFilter" class="fa fa-chevron-circle-down float-right" aria-hidden="true" (click)="changeFilterView('showDateFilter', true)"></i>-->
+    <!--<i *ngIf="showDateFilter" class="fa fa-chevron-circle-up float-right" aria-hidden="true" (click)="changeFilterView('showDateFilter', false)"></i>-->
+  </div>
+  <div class="filter-date-body filter-div-body">
+    <div>
+      <mat-form-field class="input-fields">
+        <input matInput [(ngModel)]="selectedStartDate" (dateChange)="changeDate('StartDate')"
+               [min]="minDate" [max]="selectedEndDate" [matDatepicker]="picker1" placeholder="Start Date">
+        <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
+        <mat-datepicker #picker1></mat-datepicker>
+      </mat-form-field>
+    </div>
+    <div>
+      <mat-form-field class="input-fields">
+        <input matInput [(ngModel)]="selectedEndDate" (dateChange)="changeDate('EndDate')"
+               [min]="selectedStartDate" [max]="maxDate" [matDatepicker]="picker2" placeholder="End Date">
+        <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
+        <mat-datepicker #picker2></mat-datepicker>
+      </mat-form-field>
+    </div>
+  </div>
+</div>
+<div class="filter-tags-div filter-div">
+  <div class="filter-heading">
+    <span>Tags</span>
+    <!--<i *ngIf="!showTagsFilter" class="fa fa-chevron-circle-down float-right" aria-hidden="true" (click)="changeFilterView('showTagsFilter', true)"></i>-->
+    <!--<i *ngIf="showTagsFilter" class="fa fa-chevron-circle-up float-right" aria-hidden="true" (click)="changeFilterView('showTagsFilter', false)"></i>-->
+  </div>
+  <div class="filter-tags-body filter-div-body">
+    <app-multi-select-dropdown-with-filter
+      class="input-fields"
+      (selectionChanged)="tagsChanged($event)"
+      [options]="tagsData"
+      [placeholder]="'Select Tags'"
+    ></app-multi-select-dropdown-with-filter>
+  </div>
+</div>
+<div class="filter-subjects-div filter-div">
+  <div class="filter-heading">
+    <span>Class/Section</span>
+    <!--<i *ngIf="!showClassFilter" class="fa fa-chevron-circle-down float-right" aria-hidden="true" (click)="changeFilterView('showClassFilter', true)"></i>-->
+    <!--<i *ngIf="showClassFilter" class="fa fa-chevron-circle-up float-right" aria-hidden="true" (click)="changeFilterView('showClassFilter', false)"></i>-->
+  </div>
+  <div class="filter-subjects-body filter-div-body">
+    <div>
+      <class-dropdown
+        (classesChanged)="classOrSectionChanged('selectedClasses', $event)"
+        [multiple]="true"
+        [selectedClasses]="selectedClasses"
+      ></class-dropdown>
+    </div>
+    <div>
+      <sections-dropdown
+        [multipleGrades]="true"
+        [selectedGrades]="selectedClasses"
+        [selectedSections]="selectedSections"
+        (sectionsChanged)="classOrSectionChanged('selectedSections', $event)"
+      >
+      </sections-dropdown>
+    </div>
+  </div>
+</div>

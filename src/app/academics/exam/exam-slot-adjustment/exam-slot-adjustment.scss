@@ -1,0 +1,49 @@
+.start-time, .end-time {
+  width: 140px;
+  display: inline-block;
+}
+.start-time {
+  border-right: 1px solid lightgrey;
+}
+.end-time {
+  padding-left: 5px;
+}
+.error-text {
+  color: red;
+}
+.not-applicable-text {
+  color: #f77204;
+}
+.duration {
+  margin-top: 5px;
+  font-weight: bold;
+}
+.class-name {
+  vertical-align: middle;
+}
+.slot-adjustment {
+  td {
+    vertical-align: middle;
+  }
+}
+.slot-td {
+  padding: 0;
+}
+.slots-wrapper {
+  position: relative;
+  height: 100%;
+  padding: 20px 0;
+  padding-bottom: 0;
+  .slot-checkbox {
+    position: absolute;
+    right: 2px;
+    top: -12px;
+    width: 23px;
+  }
+}
+.witcurve-checkbox {
+  width: 23px;
+  label {
+    background: #027ce0;
+  }
+}

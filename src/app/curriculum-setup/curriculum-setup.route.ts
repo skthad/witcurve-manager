@@ -1,9 +1,10 @@
 import { Routes } from '@angular/router';
-import {TimeTableComponent} from './time-table/time-table.component';
 import {AssignFacultyComponent} from './assign-faculty/assign-faculty.component';
-import {ADD_SUBJECT_COURSE_ROUTES} from './subject-course/subject-course.route';
-import {ADD_CLASS_SECTION_ROUTES} from './add-class-section/add-class-section.route';
-import {ADD_SECTION_TIMETABLE_ROUTES} from './section-timetable/section-timetable.route';
+import {SetupTimeTableComponent} from './setup-time-table/setup-time-table.component';
+import {AddClassSectionComponent} from './add-class-section/add-class-section.component';
+import {SubjectCourseComponent} from './subject-course/subject-course.component';
+import {SectionTimetableComponent} from './section-timetable/section-timetable.component';
+import { CurriculumSetupGuard } from '../_guards/curriculum-setup.guard';
 
 const CHILD_ROUTES: Routes = [
     {
@@ -11,31 +12,56 @@ const CHILD_ROUTES: Routes = [
         redirectTo: 'add_class_section',
         pathMatch: 'full'
     }, {
-        path: 'time_table',
-        component: TimeTableComponent,
+      path: 'add_class_section',
+      component: AddClassSectionComponent,
+      data: {
+        authorities: [],
+        pageTitle: 'add_class_section.title',
+        breadcrumb: 'Add Class Section'
+      },
+    }, {
+      path: 'setup_time_table',
+      component: SetupTimeTableComponent,
+      data: {
+        authorities: [],
+        pageTitle: 'setup_time_table.title',
+        breadcrumb: 'Setup Time Table'
+      }
+    }, {
+        path: 'add_subject_course',
+        component: SubjectCourseComponent,
         data: {
-            authorities: [],
-            pageTitle: 'time_table.title'
+          authorities: [],
+          pageTitle: 'subject_course.title',
+          breadcrumb: 'Add Subject Course'
         }
     }, {
         path: 'assign_faculty',
         component: AssignFacultyComponent,
         data: {
             authorities: [],
-            pageTitle: 'assign_faculty.title'
+            pageTitle: 'assign_faculty.title',
+            breadcrumb: 'Assign Faculty'
         }
+    }, {
+      path: 'section_timetable',
+      component: SectionTimetableComponent,
+      data: {
+        authorities: [],
+        pageTitle: 'section_timetable.title',
+        breadcrumb: 'Section Timetable'
+      }
     },
-    ADD_CLASS_SECTION_ROUTES,
-    ADD_SUBJECT_COURSE_ROUTES,
-    ADD_SECTION_TIMETABLE_ROUTES
 ];
 
 export const CURRICULUM_SETUP_ROUTES: Routes = [
     {
         path: 'curriculum_setup',
-        data: {
+      canActivate: [CurriculumSetupGuard],
+      data: {
             authorities: [],
-            pageTitle: 'curriculum_setup.title'
+            pageTitle: 'curriculum_setup.title',
+          breadcrumb: 'Curriculum Setup'
         },
         children: CHILD_ROUTES
     }

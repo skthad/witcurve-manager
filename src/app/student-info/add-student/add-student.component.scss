@@ -1,0 +1,44 @@
+.col-num-3 {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  .field {
+    width: 30%;
+  }
+}
+
+.col-num-2 {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  .field {
+    width: 48%;
+  }
+}
+
+.col-num-5 {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  .field {
+    width: 18%;
+  }
+}
+h5{
+  font-size: 20px;
+}
+.form-section{
+  padding: 20px 40px;
+  background: white;
+  margin: 10px 0 30px;
+  border-radius: 10px;
+  .mat-form-field-infix {
+    padding: 10px 0;
+  }
+}
+.width-98 {
+  width: 98%;
+}
+.width-49 {
+  width: 47.5%;
+}

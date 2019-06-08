@@ -1,0 +1,74 @@
+<div class="post-notice-container" *ngIf="hasStaffNoticeFullAccess || hasStudentNoticeFullAccess || hasAllStudentNoticeFullAccess">
+  <app-recipent
+    [hasStaffNoticeFullAccess]="hasStaffNoticeFullAccess"
+    [hasStudentNoticeFullAccess]="hasStudentNoticeFullAccess"
+    [hasAllStudentNoticeFullAccess]="hasAllStudentNoticeFullAccess"
+    [isClassTeacher]="isClassTeacher"
+    [classTeacherStandardId]="classTeacherStandardId"
+    [classTeacherStandardName]="classTeacherStandardName"
+    [isNoticePage]="true"
+    (filterChanged)="recipentChanged($event)"
+  ></app-recipent>
+  <div class="notice-body">
+    <mat-form-field>
+      <input matInput type="text"
+             placeholder="Title" [(ngModel)]="title">
+    </mat-form-field>
+    <div class="notice-div">
+      <mat-form-field class="notice-text">
+        <textarea [(ngModel)]="noticeBody" class="notice" matInput #notice maxlength="300" placeholder="Notice"></textarea>
+        <mat-hint align="end">{{notice.value.length}} / 300</mat-hint>
+      </mat-form-field>
+    </div>
+    <div class="row">
+      <div class="col-sm-12 col-md-6">
+        <mat-form-field>
+          <input matInput type="text"
+                 placeholder="Signature" [(ngModel)]="signature">
+        </mat-form-field>
+      </div>
+      <div class="col-sm-12 col-md-6">
+        <div class="tags-div">
+          <form class="master-subject-form" [formGroup]='tagForm'>
+            <mat-form-field>
+              <input matInput placeholder="Tags"
+                     [matAutocomplete]="auto" formControlName='keyword'>
+            </mat-form-field>
+            <mat-autocomplete #auto="matAutocomplete" [displayWith]="displayFn" (optionSelected)="onTagSelectionChanged($event)">
+              <mat-option *ngFor="let tg of existingTags" [value]="tg">
+                <span>{{ tg }}</span>
+              </mat-option>
+            </mat-autocomplete>
+          </form>
+          <!--<mat-form-field>-->
+            <!--<input matInput type="text"-->
+                   <!--placeholder="Enter Tag" [(ngModel)]="tag">-->
+          <!--</mat-form-field>-->
+          <span class="fa fa-plus" *ngIf="isNewTag" (click)="clickAddTag()"> Add</span>
+
+          <!--<div class="add-tag-text">(*also press 'Enter' after typing to add tag)</div>-->
+        </div>
+        <div class="" *ngIf="tags && tags.length > 0">
+          <b>Tags : </b>
+          <div class="inline-block" *ngFor="let tag of tags">
+            <div class="unit-tag">
+              {{tag}}
+              <span class="fa fa-close tag-d" (click)="removeTag(tag)"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-12 col-md-6">
+        <mat-checkbox class="example-margin" [(ngModel)]="sendAsSMS">Send as SMS</mat-checkbox>
+        <mat-checkbox class="example-margin margin-left-25" [(ngModel)]="sendAsEmail">Send as Email</mat-checkbox>
+      </div>
+
+    </div>
+
+
+    <br>
+    <button (click)="postNotice()" mat-raised-button>Post Notice</button>
+  </div>
+
+</div>

@@ -1,0 +1,122 @@
+<div class="syllabus">
+<!-- dropdown for course selection -->
+  <div class="class-section-dropdown-divs" *ngIf="isCurriculumSetupManager">
+    <div class="class-dropdown-div">
+      <class-dropdown (classChanged)="changeClass($event)"></class-dropdown>
+    </div>
+  </div>
+
+  <!-- course side nav bar -->
+  <div class="row" *ngIf="courseList.length > 0">
+    <div class="col-md-2">
+      <div class="list-group">
+        <div class="grey">Courses</div>
+        <a *ngFor="let course of courseList" class="font-12 list-group-item list-group-item-action"
+          [ngClass]="selectedCourse && selectedCourse.id == course.id ? 'active' : ''"
+          (click)="selectcourse($event, course)">{{course.masterSubject + '(' + course.courseCode + ')'}}</a>
+      </div>
+    </div>
+
+    <!-- syllabus view -->
+    <div class="col-md-10">
+      <div *ngIf="!selectedCourse">Please Select a course to Proceed</div>
+      <div *ngIf="selectedCourse">
+
+        <!-- master subject header -->
+        <h3>
+          {{selectedCourse.masterSubject + '(' + selectedCourse.courseCode + ')'}}
+          <ng-container *ngIf="hasCurriculumSetupFullAccess">
+            <button *ngIf="!selectedCourse.contentPublished" mat-stroked-button style="margin-left: 20px;" (click)="updatePublishStatus(true)">Publish</button>
+            <button *ngIf="selectedCourse.contentPublished" mat-stroked-button style="margin-left: 20px;" (click)="updatePublishStatus(false)">Unpublish</button>
+          </ng-container>
+          <span *ngIf="!selectedCourse.contentPublished" (click)="newTopic()" class="link pull-right"><i class="fa fa-plus font-16"></i>&nbsp;New Topic</span>
+        </h3>
+        <div class="content-details">
+          <mat-accordion>
+
+            <!-- parent content details -->
+            <div class="content-unit" *ngFor="let cont of modifiedCC, let topicIndex = index;">
+              <mat-expansion-panel  [expanded]="cont.parent.isEdit">
+
+                <!-- parent content header-->
+                <mat-expansion-panel-header>
+                  <mat-panel-title class="align-items-center">
+                    <span *ngIf="cont.parent.index" class="m-r-5">{{cont.parent.index}}) </span>
+                    <mat-form-field class="title" [floatLabel]="'never'" *ngIf="cont.parent.isEdit">
+                      <input matInput placeholder="Title" [(ngModel)]="cont.parent.contentName" (click)="$event.stopPropagation();"
+                             (keydown)="handleSpaceBar($event)">
+                    </mat-form-field>
+                    <span *ngIf="!cont.parent.isEdit">{{cont.parent.contentName}}</span>
+                  </mat-panel-title>
+
+                  <!-- parent content edit-->
+                  <mat-panel-description class="justify-content-end align-items-center">
+                    Number of sub topics : {{cont.children.length}}
+                    <div *ngIf="!selectedCourse.contentPublished">&nbsp;
+                      <i (click)="saveTopic(cont.parent);$event.stopPropagation();" [class]="'fa font-16 link ' + (cont.parent.isEdit ? 'fa-save' : 'fa-pencil')"
+                         title="save/update"></i>&nbsp;&nbsp;
+                      <i (click)="deleteTopic(cont.parent, topicIndex);$event.stopPropagation();" class="fa fa-trash font-16 link-red"
+                         title="delete"></i>
+                    </div>
+                  </mat-panel-description>
+                </mat-expansion-panel-header>
+
+                <!-- parent content description-->
+                <mat-form-field class="desc">
+                  <input matInput placeholder="Description" [(ngModel)]="cont.parent.description" [disabled]="selectedCourse.contentPublished || !cont.parent.isEdit">
+                </mat-form-field>
+                <div *ngIf="cont.children.length > 0">
+                    <mat-accordion>
+
+                      <!-- child content details-->
+                      <div class="children-unit" *ngFor="let ch of cont.children, let i = index;">
+                        <mat-expansion-panel [expanded]="ch.isEdit">
+
+                          <!-- child content header-->
+                          <mat-expansion-panel-header>
+                            <mat-panel-title class="align-items-center">
+                              <span *ngIf="ch.contentName" class="m-r-5">{{ch.index}}) </span>
+                              <mat-form-field class="title" [floatLabel]="'never'" *ngIf="ch.isEdit">
+                                <input matInput placeholder="Title" [(ngModel)]="ch.contentName" (click)="$event.stopPropagation();"
+                                       (keydown)="handleSpaceBar($event)">
+                              </mat-form-field>
+                              <span *ngIf="ch.contentName && !ch.isEdit">{{ch.contentName}}</span>
+                            </mat-panel-title>
+                            <!-- child content edit/delete-->
+                            <mat-panel-description *ngIf="!selectedCourse.contentPublished" class="justify-content-end align-items-center">
+                              <i (click)="saveSubTopic(cont, ch);$event.stopPropagation();" [class]="'fa font-16 link ' + (ch.isEdit ? 'fa-save' : 'fa-pencil')"
+                                 title="save/update"></i>&nbsp;&nbsp;
+<!--                              <i (click)="deleteSubTopic(cont, ch, i)" class="fa fa-trash font-16 link-red"
+                                 title="delete"></i>&nbsp;&nbsp;-->
+                            </mat-panel-description>
+                          </mat-expansion-panel-header>
+
+                          <!-- child content description-->
+                          <mat-form-field class="desc">
+                            <input matInput placeholder="Description" [(ngModel)]="ch.description" [disabled]="selectedCourse.contentPublished || !ch.isEdit">
+                          </mat-form-field>
+                        </mat-expansion-panel>
+                      </div>
+                  </mat-accordion>
+                </div>
+
+                <!-- no child content text-->
+                <div class=" padding-15" *ngIf="cont.children.length === 0">
+                  No Available Children
+                </div>
+
+                <!-- add child-->
+                <div *ngIf="!selectedCourse.contentPublished && cont.parent.id" class="text-center">
+                <button mat-flat-button color="primary" class="add-topic" (click)="newSubTopic(cont)">
+                  <span>Add Subtopic</span>
+                </button>
+                </div>
+              </mat-expansion-panel>
+            </div>
+          </mat-accordion>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<app-confirm-popup></app-confirm-popup>

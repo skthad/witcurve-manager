@@ -1,0 +1,12 @@
+.ajax-loader {
+  position: absolute;
+  background-color: rgba(150, 150, 150, 0.4);
+  width: 100vw;
+  height: 100vh;
+  z-index: 9999;
+  justify-content: center;
+  align-items: center;
+  i {
+    color: #60c0fe !important;
+  }
+}

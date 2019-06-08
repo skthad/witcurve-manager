@@ -1,0 +1,82 @@
+<div class="mark-holiday">
+  <div class="row margin-top-20">
+    <div class="col-md-6 height-100 overflow-auto">
+      <h3>Holidays & School Events:</h3>
+      <div *ngFor="let h of holidayList; let i = index" class="margin-bottom-20 margin-top-20 holiday">
+        <h4>
+          <b>{{h.name}}&nbsp;</b><small>({{moment(h.date).format('DD/MM/YYYY')}}</small>
+          <small *ngIf="h.endDate">{{' - ' + moment(h.endDate).format('DD/MM/YYYY')}})</small>
+          <small *ngIf="!h.endDate">)</small>
+          <span class="link-red pull-right" (click)="deleteHoliday(h, i)"><i class="fa fa-trash"></i></span>
+        </h4>
+        <div>{{'Event Type: ' + h.type.split('_').join(' ')}}</div>
+        <div>{{'Description: ' + h.description}}</div>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <h3>Add New&nbsp;{{eventType == 'HOLIDAY' ? 'Holiday' : 'School Event'}}:</h3>
+      <div class="create">
+        <mat-form-field appearance="outline" class="width-49">
+          <mat-label>Type</mat-label>
+          <mat-select required placeholder="Type" [(ngModel)]="eventType">
+            <mat-option value="HOLIDAY">
+              Holiday
+            </mat-option>
+            <mat-option value="SCHOOL_EVENT">
+              School Event
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <div *ngIf="eventType == 'HOLIDAY'" class="entry">
+          <div class="row">
+            <div class="col-md-6">
+              <mat-form-field class="width-98">
+                <input required matInput placeholder="Holiday Name" [(ngModel)]="holidayName">
+              </mat-form-field>
+            </div>
+            <div class="col-md-6">
+              <mat-form-field class="width-98 pull-right">
+                <input required matInput placeholder="Description" [(ngModel)]="holidayDesc">
+              </mat-form-field>
+            </div>
+          </div>
+          <div class="text-center">
+            <label>Select Date/Date Range:</label>
+            <br><br>
+            <ngx-daterangepicker-material [locale]="{applyLabel: 'Mark Holiday', format: 'YYYY-MM-DD'}" (choosedDate)="choosedDate($event)">
+            </ngx-daterangepicker-material>
+          </div>
+        </div>
+
+        <div *ngIf="eventType == 'SCHOOL_EVENT'" class="entry">
+          <div class="row">
+            <div class="col-md-6">
+              <mat-form-field class="width-98">
+                <input required matInput placeholder="Event Name" [(ngModel)]="evName">
+              </mat-form-field>
+            </div>
+            <div class="col-md-6">
+              <mat-form-field class="width-98 pull-right">
+                <input required matInput placeholder="Description" [(ngModel)]="evDesc">
+              </mat-form-field>
+            </div>
+          </div>
+
+          <div>
+            <mat-form-field class="width-49">
+              <input required matInput [(ngModel)]="eventDate" [matDatepicker]="picker1" placeholder="Event Date" autocomplete="new-password">
+              <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
+              <mat-datepicker #picker1></mat-datepicker>
+            </mat-form-field>
+          </div>
+
+          <div class="margin-top-20">
+            <button (click)="createEvent()" mat-flat-button color="warn">Submit</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

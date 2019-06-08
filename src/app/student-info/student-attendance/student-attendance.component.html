@@ -1,0 +1,41 @@
+<div class="student-attendance">
+  <div class="class-section-dropdown-divs">
+    <div class="class-dropdown-div">
+      <class-dropdown (classChanged)="changeClass($event)"></class-dropdown>
+    </div>
+    <div class="section-dropdown-div">
+      <sections-dropdown *ngIf="grade" [selectedSection]="standardId"
+                         [selectedGrade]="grade" (sectionChanged)="sectionChanged($event)"></sections-dropdown>
+    </div>
+  </div>
+
+  <div>
+    Attendance Report
+  </div>
+  <div class="att-report margin-top-10" *ngIf="standardId">
+    <div>
+      <mat-form-field class="example-full-width">
+        <input matInput [(ngModel)]="selectedDate" (dateChange)="fetchFresh()" [min]="minDate" [max]="maxDate" [matDatepicker]="picker" placeholder="Choose a date">
+        <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+      </mat-form-field>
+    </div>
+    <table class="table table-hover" *ngIf="rawAttendance">
+      <thead>
+      <tr>
+        <th>NAME</th>
+        <th *ngFor="let d of dateHeader" class="date-h">{{d.display}}</th>
+      </tr>
+      </thead>
+
+      <tbody>
+      <tr *ngFor="let att of prevAttendance">
+        <td>{{att.firstName + ' ' + att.lastName}}</td>
+        <td *ngFor="let d of dateHeader" class="date-h text-center">
+          <div class="chip-att" [ngClass]="findAttForDate(d, att.id) == 'P' ? 'present' : 'absent'" *ngIf="findAttForDate(d, att.id)">{{findAttForDate(d, att.id)}}</div>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -3,15 +3,56 @@ import { RouterModule } from '@angular/router';
 import {WitcurveManagerSharedModule} from '../shared';
 import {CURRICULUM_SETUP_ROUTES} from './curriculum-setup.route';
 import {AssignFacultyComponent} from './assign-faculty/assign-faculty.component';
-import {TimeTableComponent} from './time-table/time-table.component';
 import {SubjectCourseComponent} from './subject-course/subject-course.component';
 import {AddClassSectionComponent} from './add-class-section/add-class-section.component';
 import {SectionTimetableComponent} from './section-timetable/section-timetable.component';
+import {SetupTimeTableComponent, CloneToOthersDialogComponent} from './setup-time-table/setup-time-table.component';
+import {MaterialModule} from '../material.module';
+import {StandardService} from '../_service/standard.service';
+import {
+  MatInputModule,
+  MatAutocompleteModule,
+  MatButtonModule,
+  MatFormFieldModule,
+  MatProgressSpinnerModule,
+} from '@angular/material';
+import {
+  MatDialogModule,
+  MatDialogRef,
+  MAT_DIALOG_DATA,
+} from '@angular/material/dialog';
+import {FormsModule, ReactiveFormsModule} from '@angular/forms';
+import {SetupTimeTablePreviewComponent} from './setup-time-table/setup-time-table-preview/setup-time-table-preview.component';
+import {SetupTimeTableFormComponent} from './setup-time-table/setup-time-table-form/setup-time-table-form.component';
 
 @NgModule({
-    imports: [WitcurveManagerSharedModule, RouterModule.forChild([...CURRICULUM_SETUP_ROUTES])],
-    declarations: [AddClassSectionComponent, TimeTableComponent, AssignFacultyComponent, SectionTimetableComponent, SubjectCourseComponent],
-    providers: [],
+    imports: [
+      WitcurveManagerSharedModule,
+      RouterModule.forChild([...CURRICULUM_SETUP_ROUTES]),
+      FormsModule,
+      ReactiveFormsModule,
+      MaterialModule,
+      MatInputModule,
+      MatAutocompleteModule,
+      MatFormFieldModule,
+      MatButtonModule,
+      MatProgressSpinnerModule,
+      MatDialogModule,
+    ],
+    declarations: [
+      AddClassSectionComponent,
+      AssignFacultyComponent,
+      SectionTimetableComponent,
+      SubjectCourseComponent,
+      SetupTimeTableComponent,
+      SetupTimeTablePreviewComponent,
+      SetupTimeTableFormComponent,
+      CloneToOthersDialogComponent,
+    ],
+    providers: [StandardService,
+      {provide: MatDialogRef, useValue: {}},
+      { provide: MAT_DIALOG_DATA, useValue: {} },],
+    entryComponents: [CloneToOthersDialogComponent],
     schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 export class WitcurveCurriculumSetupModule {}

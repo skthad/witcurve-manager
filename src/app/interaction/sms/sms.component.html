@@ -1,0 +1,14 @@
+<div class="sms-container">
+  <app-recipent (filterChanged)="recipentChanged($event)"></app-recipent>
+  <div class="message">
+    <mat-form-field class="sms-text">
+      <textarea [(ngModel)]="messageBody" class="message" matInput #message maxlength="160" placeholder="Message"></textarea>
+      <mat-hint align="end">{{message.value.length}} / 160</mat-hint>
+    </mat-form-field>
+
+    <br>
+
+    <button (click)="postBulkMessage()" mat-raised-button>Post Message</button>
+  </div>
+
+</div>

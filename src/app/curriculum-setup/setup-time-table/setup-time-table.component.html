@@ -1,0 +1,93 @@
+<div>
+  <!--<select-class-section></select-class-section>-->
+  <div class="class-section-dropdown-divs">
+    <div class="class-dropdown-div">
+      <class-dropdown (classChanged)="changeClass($event)"></class-dropdown>
+    </div>
+    <div class="section-dropdown-div">
+      <sections-dropdown *ngIf="grade"
+                         [selectedSection]="standardId"
+                         [selectedGrade]="grade"
+                         (sectionChanged)="sectionChanged($event)">
+      </sections-dropdown>
+    </div>
+    <p *ngIf="!grade">
+      * Select class to proceed further
+    </p>
+    <p *ngIf="!standardId && grade">
+      * Select section to proceed further
+    </p>
+  </div>
+  <div class="setup-tt-form" *ngIf="grade && standardId">
+    <div *ngIf="!gsdAlreadyExist && userAccessHasWrite">
+      <div class="margin-bottom-20">
+        <mat-radio-group [(ngModel)]="neworCloneTimeTable">
+          <mat-radio-button value="clone" style="margin-right: 20px;">Clone Time Table</mat-radio-button>
+          <mat-radio-button value="newTable">New Time Table</mat-radio-button>
+        </mat-radio-group>
+      </div>
+      <div *ngIf="neworCloneTimeTable === 'clone'">
+        <!--clone class and section dropdown-->
+        <div class="class-section-dropdown-divs">
+          <div class="class-dropdown-div">
+            <class-dropdown
+              [isCustomGradesList]="true"
+              [gradesList]="slotAssignedGrades"
+              (classChanged)="cloneClassChanged($event)"
+            >
+            </class-dropdown>
+          </div>
+          <div class="section-dropdown-div">
+            <sections-dropdown *ngIf="grade"
+                               [selectedSection]="selectedCloneStandardId"
+                               [selectedGrade]="selectedCloneGrade"
+                               (sectionChanged)="cloneSectionChanged($event)"
+                               [isCustomSections]="true"
+                               [sectionsData]="slotAssignedStandards"
+            >
+            </sections-dropdown>
+          </div>
+          <p *ngIf="!selectedCloneGrade || !selectedCloneStandardId">
+            * Select class and section from which you want to clone
+          </p>
+        </div>
+        <div *ngIf="selectedCloneStandardId">
+          <app-setup-time-table-form
+            [standardId]="selectedCloneStandardId"
+            (savePreviewEmitter)="savePreview($event)"
+            [data]="cloneGsdData">
+          </app-setup-time-table-form>
+        </div>
+      </div>
+      <div *ngIf="neworCloneTimeTable === 'newTable'">
+        <app-setup-time-table-form
+          [standardId]="standardId"
+          (savePreviewEmitter)="savePreview($event)"
+          [data]="[]">
+        </app-setup-time-table-form>
+      </div>
+    </div>
+    <div *ngIf="!gsdAlreadyExist && !userAccessHasWrite">
+      Timetable is not set for this standard
+    </div>
+    <div *ngIf="gsdAlreadyExist">
+      <app-setup-time-table-form
+        [gsdAlreadyExist]="true"
+        [standardId]="standardId"
+        [data]="gsdData"
+        [userAccessHasWrite]="userAccessHasWrite"
+        (deactivatePreviewEmitter)="deactivatePreview()"
+      >
+      </app-setup-time-table-form>
+    </div>
+  </div>
+</div>
+<div *ngIf="showCloneToOthersPopup">
+  <app-clone-to-others-dialog
+    [slotUnAssignedStandards]="slotUnAssignedStandards"
+    [slotUnAssignedGrades]="slotUnAssignedGrades"
+  >
+  </app-clone-to-others-dialog>
+</div>
+
+

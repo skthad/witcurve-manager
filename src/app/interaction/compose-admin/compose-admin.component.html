@@ -1,0 +1,38 @@
+<div mat-dialog-title=""><i class="fa fa-pencil-square-o"></i>&nbsp;Compose</div>
+<div mat-dialog-content>
+  <mat-radio-group [(ngModel)]="messageTo" aria-label="Message to:">
+    <mat-radio-button class="margin-top-10 margin-bottom-10" value="staff" checked="true">Teacher</mat-radio-button>
+    <mat-radio-button class="margin-top-10 margin-bottom-10 margin-left-20" value="parent">Parent</mat-radio-button>
+  </mat-radio-group>
+
+  <mat-form-field *ngIf="messageTo != 'parent'" appearance="outline" class="width-98">
+    <mat-label>Select Staff</mat-label>
+    <mat-select required [(value)]="selectedStaff" placeholder="Select Standard">
+      <mat-option [value]="s" *ngFor="let s of staffList">
+        {{s.firstName + '-' + s.lastName + '(' + s.employeeId + ')'}}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field *ngIf="messageTo == 'parent'" appearance="outline" class="width-98">
+    <mat-label>Select Student</mat-label>
+    <mat-select required [(value)]="selectedStudent" placeholder="Select Student">
+      <mat-option [value]="s" *ngFor="let s of studentList">
+        {{s.student.firstName + '-' + s.student.lastName + '(' + s.student.admissionId + ')'}}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field class="width-98">
+    <input [(ngModel)]="messageSubject" required matInput placeholder="Subject" autocomplete="new-password">
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="width-98">
+    <mat-label>Message Body</mat-label>
+    <textarea [(ngModel)]="messageBody" style="height: 100px" required matInput placeholder="Body" autocomplete="new-password"></textarea>
+  </mat-form-field>
+</div>
+<div mat-dialog-actions class="margin-top-15 margin-bottom-15">
+  <button class="inline-block" mat-flat-button color="primary" (click)="onNoClick()"><i class="fa fa-close"></i>&nbsp;Cancel</button>
+  <button class="inline-block margin-left-10" mat-flat-button color="warn" (click)="sendMessage()"><i class="fa fa-send-o"></i>&nbsp;Send</button>
+</div>

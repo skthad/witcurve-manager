@@ -1,0 +1,145 @@
+<div *ngIf="!postNotice" class="all-notices-container">
+  <button class="btn btn-primary" style="font-size: 18px"
+          *ngIf="hasStaffNoticeFullAccess || (hasStudentNoticeFullAccess && isClassTeacher) || hasAllStudentNoticeFullAccess"
+          (click)="changePostNotice(true)">
+    Post Notice
+  </button>
+
+  <div class="filter-notice-div">
+    <div class="filter-date-div filter-div">
+      <div class="filter-heading">
+        <span>Dates</span>
+      </div>
+      <div class="filter-date-body filter-div-body">
+        <div>
+          <mat-form-field class="input-fields">
+            <input matInput [(ngModel)]="selectedStartDate" (dateChange)="changeDate('StartDate')"
+                   [min]="minDate" [max]="selectedEndDate" [matDatepicker]="picker1" placeholder="Start Date">
+            <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
+            <mat-datepicker #picker1></mat-datepicker>
+          </mat-form-field>
+        </div>
+        <div>
+          <mat-form-field class="input-fields">
+            <input matInput [(ngModel)]="selectedEndDate" (dateChange)="changeDate('EndDate')"
+                   [min]="selectedStartDate" [max]="maxDate" [matDatepicker]="picker2" placeholder="End Date">
+            <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
+            <mat-datepicker #picker2></mat-datepicker>
+          </mat-form-field>
+        </div>
+      </div>
+    </div>
+    <div class="filter-tags-div filter-div">
+      <div class="filter-heading">
+        <span>Tags</span>
+      </div>
+      <div class="filter-tags-body filter-div-body">
+        <form class="master-subject-form" [formGroup]='tagForm'>
+          <mat-form-field>
+            <input matInput placeholder="Tags"
+                   [matAutocomplete]="auto" formControlName='keyword'>
+          </mat-form-field>
+          <mat-autocomplete #auto="matAutocomplete" [displayWith]="displayFn" (optionSelected)="tagsChanged($event)">
+            <mat-option *ngFor="let tg of existingTags" [value]="tg">
+              <span>{{ tg }}</span>
+            </mat-option>
+          </mat-autocomplete>
+        </form>
+      </div>
+    </div>
+    <div class="filter-subjects-div filter-div" *ngIf="!isTeachingStaff">
+      <div class="filter-heading">
+        <span>Class/Section</span>
+      </div>
+      <div class="filter-subjects-body filter-div-body">
+        <div>
+          <class-dropdown
+            (classesChanged)="filterChanged('selectedClasses', $event)"
+            [multiple]="true"
+            [selectedClasses]="selectedClasses"
+          ></class-dropdown>
+        </div>
+        <div>
+          <sections-dropdown
+            [multipleGrades]="true"
+            [selectedGrades]="selectedClasses"
+            [selectedSections]="selectedSections"
+            (sectionsChanged)="filterChanged('selectedSections', $event)"
+            [isAllSectionsSelectedBasedOnClass]="true"
+          >
+          </sections-dropdown>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="selected-filters-container" *ngIf="getSelectedFiltersKeys().length > 0">
+    <ng-container *ngFor="let filterType of getSelectedFiltersKeys()">
+      <ng-container *ngIf="!isArray(selectedFilters[filterType])">
+        <div class="single-filter-tag">
+          {{ filterTagNames[filterType] }}: {{ getFilterValueText(selectedFilters[filterType], 'date') }}
+          <span class="fa fa-close tag-d pointer"></span>
+        </div>
+      </ng-container>
+      <ng-container *ngIf="isArray(selectedFilters[filterType])">
+        <div class="d-inline-block" *ngIf="selectedFilters[filterType].length > 0">
+          {{ filterTagNames[filterType] }} :
+          <ng-container *ngFor="let filter of selectedFilters[filterType]">
+              <div class="single-filter-tag">
+                {{ getFilterValueText(filter, filterTagNames[filterType]) }}
+                <span class="fa fa-close tag-d pointer" (click)="removeTag(filter, filterType)"></span>
+              </div>
+          </ng-container>
+        </div>
+      </ng-container>
+    </ng-container>
+  </div>
+  <div class="notice-details-div" *ngIf="totalElements > 0">
+    <div class="pagination-div">
+      <ngb-pagination [collectionSize]="totalElements" [(page)]="page" [(pageSize)]="size" [maxSize]="5" [boundaryLinks]="true" (pageChange)="pageChanged()"></ngb-pagination>
+    </div>
+    <mat-card class="notice-card notice-div" *ngFor="let notice of noticeData">
+      <mat-card-header>
+        <mat-card-title>{{ notice.name }}</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <p>
+          {{ notice.description }}
+        </p>
+      </mat-card-content>
+      <mat-card-actions>
+        <div class="notice-footer">
+          <div class="d-inline-block">
+            Posted On : {{ moment(notice.date).format('DD/MM/YYYY') }}
+          </div>
+          <span class="footer-pipe"> | </span>
+          <div class="d-inline-block">
+            {{ notice.signature }} to
+            <span *ngIf="notice.type === 'STAFF_NOTICE'">
+              All Staff
+            </span>
+            <span *ngIf="notice.type === 'NOTICE'">
+              {{notice.standardName ? notice.standardName : "All Students"}}
+            </span>
+          </div>
+        </div>
+      </mat-card-actions>
+    </mat-card>
+    <div class="pagination-div">
+      <ngb-pagination [collectionSize]="totalElements" [(page)]="page" [(pageSize)]="size" [maxSize]="5" [boundaryLinks]="true" (pageChange)="pageChanged()"></ngb-pagination>
+    </div>
+  </div>
+</div>
+<div *ngIf="postNotice">
+  <button class="btn btn-primary" style="font-size: 18px"
+          (click)="changePostNotice(false)">
+    All Notices
+  </button>
+  <app-post-notice
+    [hasStaffNoticeFullAccess]="hasStaffNoticeFullAccess"
+    [hasStudentNoticeFullAccess]="hasStudentNoticeFullAccess"
+    [hasAllStudentNoticeFullAccess]="hasAllStudentNoticeFullAccess"
+    [isClassTeacher]="isClassTeacher"
+    [classTeacherStandardId]="classTeacherStandardId"
+    [classTeacherStandardName]="classTeacherStandardName"
+  ></app-post-notice>
+</div>

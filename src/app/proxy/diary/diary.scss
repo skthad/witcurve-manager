@@ -1,0 +1,115 @@
+.diary-div {
+  max-width: 1250px;
+  margin: auto;
+
+  .list-group {
+    height: 500px;
+    overflow-y: auto;
+  }
+
+  .header-teacher-name {
+    font-weight: bold;
+  }
+
+  .teachers-div {
+    max-width: 250px;
+    margin-right: 70px;
+    margin-top: 20px;
+
+    .teachers-names-div {
+      max-height: 500px;
+      overflow-y: auto;
+    }
+
+    .teacher-div {
+      border: 1px solid #171923;
+      padding: 10px;
+      cursor: pointer;
+    }
+
+    .active-teacher {
+      background-color: #60C0FE;
+    }
+  }
+
+  .diary-details-div {
+    vertical-align: top;
+    margin-top: 20px;
+    width: 800px;
+    margin: auto;
+    .diary-card {
+      margin-bottom: 10px;
+    }
+    .diary-detail-div {
+      margin-bottom: 15px;
+    }
+    .diary-header {
+      position: relative;
+      .diary-time {
+        position: absolute;
+        top: 5px;
+        right: 5px;
+      }
+    }
+
+    .diary-footer-view {
+      text-align: center;
+    }
+    .standard-details {
+      background-color: #f0f0f0;
+      width: 100px;
+      padding: 5px 10px 5px 15px;
+      border: 1px solid #171923;
+      height: 60px;
+      vertical-align:top;
+      text-align: center;
+      padding-top: 15px;
+    }
+    .period-time {
+      background-color: #f0f0f0;
+      padding: 3px 10px 10px 5px;
+      border: 1px solid #171923;
+      height: 60px;
+      vertical-align:top;
+    }
+    .diary-input {
+      border-top: 1px solid #171923;
+    }
+    .diary-submit {
+      height: 60px;
+      border: 1px solid #171923;
+      padding: 12px 10px 5px 15px;
+      background-color: #f0f0f0;
+    }
+    .syllabus-div {
+      overflow-x: auto;
+      white-space: nowrap;
+      width: 90%;
+    }
+    .syllabus-div::-webkit-scrollbar {
+      height: 10px
+    }
+    .syllabus-label {
+      display: inline-block;
+      padding: 3px 7px;
+      border: 1px solid grey;
+      margin-right: 5px;
+      border-radius: 20px;
+      margin-bottom: 5px;
+    }
+    .syllabus-label:hover {
+      color: black;
+    }
+    .not-allowed {
+      cursor: not-allowed;
+    }
+    .selected-syllabus {
+      background-color: green;
+    }
+
+    .invalid-submit {
+      cursor: not-allowed;
+    }
+  }
+}
+

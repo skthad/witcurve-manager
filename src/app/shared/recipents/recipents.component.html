@@ -1,0 +1,46 @@
+<div class="background-w">
+  <div class="inline-block">Recipients:</div>
+  <div class="inline-block check" *ngIf="hasStaffNoticeFullAccess">
+    <mat-checkbox class="example-margin" [(ngModel)]="staffs" (change)="staffChanged()">
+      Only Staff
+    </mat-checkbox>
+  </div>
+  <div class="inline-block margin-left-15" *ngIf="hasAllStudentNoticeFullAccess || (hasStudentNoticeFullAccess && !isNoticePage)">
+    <mat-checkbox class="example-margin" [(ngModel)]="allStudents" (change)="allStudentsChecked()">
+      <ng-container *ngIf="isNoticePage">All Staff & Students</ng-container>
+      <ng-container *ngIf="!isNoticePage">All Students</ng-container>
+    </mat-checkbox>
+  </div>
+  <div class="inline-block margin-left-15" *ngIf="hasAllStudentNoticeFullAccess || (hasStudentNoticeFullAccess && !isNoticePage)">
+    <mat-checkbox class="example-margin section-wise-button" [(ngModel)]="selectStudents" (change)="selectStudentsChecked()">
+      <div (click)="selectClassClick($event)">
+        <select-class-section (selectedClass)="classesSelected($event)"></select-class-section>
+      </div>
+    </mat-checkbox>
+  </div>
+  <div class="inline-block margin-left-15" *ngIf="isClassTeacher && hasStudentNoticeFullAccess && isNoticePage">
+    <mat-checkbox class="example-margin" [(ngModel)]="classTeacherStandardOptionChecked" (change)="standardSelectedByClassTeacher()">
+      {{classTeacherStandardName}}
+    </mat-checkbox>
+  </div>
+</div>
+
+<div class="cs-container" *ngIf="selectStudents">
+  <ng-container *ngIf="csFormatted">
+    To:
+    <div class="inline-block" *ngFor="let std of csFormatted">
+      <ng-container *ngFor="let s of std.sections">
+        <div class="unit-c-s" *ngIf="s.isSelected">
+          {{std.grade + ' ' +s.section}}
+          <span class="fa fa-close tag-d" (click)="unitCsUnChecked(s)"></span>
+        </div>
+      </ng-container>
+    </div>
+  </ng-container>
+  <ng-container *ngIf="!csFormatted || csFormatted.length === 0">
+    <div>
+      please select a section
+    </div>
+  </ng-container>
+
+</div>
