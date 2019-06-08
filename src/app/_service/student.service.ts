@@ -47,6 +47,16 @@ export class StudentService {
     return this.http.get<any>(`${environment.apiUrl}/api/student-standard/staff/${staffId}`);
   }
 
+  getStudentStandardByGradeAndStaffId(staffId, grade) {
+    const schoolInfoId = localStorage.getItem('schoolInfoId');
+    return this.http.get(`${environment.apiUrl}/api/student-standard/staff/${staffId}?grade=${grade}`);
+  }
+
+  getStudentStandardByStandardAndStaffId(staffId, standardId) {
+    const schoolInfoId = localStorage.getItem('schoolInfoId');
+    return this.http.get(`${environment.apiUrl}/apistudent-standard/staff/${staffId}?standardId=${standardId}`);
+  }
+
   getStudentAttendanceForfullYearById(id) {
     const toDate = moment().format('YYYY-MM-DD');
     const fromDate = moment().subtract(396, 'days').format('YYYY-MM-DD');

@@ -10,7 +10,7 @@
           <input matInput (keyup)="applyFilter($event.target['value'])" placeholder="Filter">
         </mat-form-field>
 
-        <div class="pull-right padding-10 background-w margin-top-5">
+        <div class="pull-right padding-10 margin-top-5">
           <app-bulk-actions (actionCalled)="bulkAction($event)"></app-bulk-actions>
         </div>
       </div>
@@ -136,13 +136,13 @@
       </div>
     </mat-tab>
 
-    <mat-tab class="margin-top-10" [disabled]="!isStudentManager">
+    <mat-tab class="margin-top-10" [disabled]="!isStudentManager || isTeachingStaff">
       <ng-template mat-tab-label>
         &nbsp;Unassigned Students
       </ng-template>
 
       <mat-form-field>
-        <input matInput (keyup)="applyFilterU($event.target.value)" placeholder="Filter">
+        <input matInput (keyup)="applyFilterU($event.target['value'])" placeholder="Filter">
       </mat-form-field>
 
       <div class="mat-elevation-z8">
