@@ -32,7 +32,7 @@ export class RecipentsComponent implements OnInit, OnDestroy {
   allStudents = false;
   selectStudents = false;
   csFormatted = [];
-  classTeacherStandardOptionChecked = false;
+  classTeacherStandardOptionChecked = true;
   @ViewChild(SelectClassSectionComponent) selectClassSectionComponent: SelectClassSectionComponent;
   @Output() filterChanged = new EventEmitter();
   subscriptionList: Subscription[] = [];
@@ -50,6 +50,9 @@ export class RecipentsComponent implements OnInit, OnDestroy {
     this.subscriptionList.push(this.recipentService.recipentUpdated.subscribe(() => {
       this.setInitialData();
     }));
+    if (this.isClassTeacher && this.hasStudentNoticeFullAccess && this.isNoticePage) {
+      this.standardSelectedByClassTeacher();
+    }
   }
 
   setInitialData() {

@@ -120,6 +120,9 @@ export class NoticeComponent implements OnInit, OnDestroy {
       }
       //
       this.autoPopulateTags();
+      if (this.isTeachingStaff) {
+        this.getNotices();
+      }
     }
   }
 
