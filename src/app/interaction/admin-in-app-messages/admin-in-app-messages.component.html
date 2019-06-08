@@ -25,7 +25,7 @@
             </div>
 
             <div class="col-md-4">
-              {{ moment(m.createdDate).format('DD/MM/YYYY hh:mmA')}}
+              {{getMessageDate(m, 'inbox')}}
               <div class="pull-right">
                 <i (click)="deleteThread(m)" class="fa fa-trash link-red"></i>
               </div>
@@ -100,7 +100,7 @@
             </div>
 
             <div class="col-md-4">
-              {{ moment(m.createdDate).format('DD/MM/YYYY hh:mmA')}}
+              {{getMessageDate(m, 'outbox')}}
               <div class="pull-right">
                 <i (click)="deleteThread(m)" class="fa fa-trash link-red"></i>
               </div>
