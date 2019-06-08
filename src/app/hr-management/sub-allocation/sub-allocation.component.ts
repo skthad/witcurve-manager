@@ -54,7 +54,7 @@ export class SubAllocationComponent implements OnInit {
 
   getSubOptions(scd) {
     console.log(scd, this.selectedAbsentee);
-    this.staffService.getSubstituteSuggestions(scd.period.gsd.id, this.selectedAbsentee.staffId).subscribe(subs => {
+    this.staffService.getSubstituteSuggestions(scd.period.id).subscribe(subs => {
       scd.substitutes = subs;
       scd.edit = true;
     });
