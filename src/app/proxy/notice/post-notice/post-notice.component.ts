@@ -38,6 +38,7 @@ export class PostNoticeComponent implements OnInit, OnDestroy {
 
   sendAsSMS = false;
   sendAsEmail = false;
+  userContext;
 
   constructor(private toastr: ToastrService,
               private messService: MessageService,
@@ -46,10 +47,8 @@ export class PostNoticeComponent implements OnInit, OnDestroy {
               private fb: FormBuilder) { }
 
   ngOnInit() {
-    this.subscriptionList.push(this.authenticationService.getUserContextObservable().subscribe((data) => {
-      // this.schoolInfoId = data.currentAcademicSession.schoolInfo.id;
-      this.schoolInfoId = localStorage.getItem('schoolInfoId');
-    }));
+    this.userContext = this.authenticationService.getUserContext();
+    this.schoolInfoId = localStorage.getItem('schoolInfoId');
     this.autoPopulateTags();
   }
 
