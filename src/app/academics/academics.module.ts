@@ -32,6 +32,8 @@ import {StaffService} from '../_service/staff.service';
 import {SetTargetComponent} from './set-target/set-target.component';
 import {TrackTargetComponent} from './track-target/track-target.component';
 import { ExamSyllabusDialog } from './exam/list-exam/exam-syllabus/exam-syllabus-dialog';
+import { AdminStaffTimeTableComponent } from './admin-staff-time-table/admin-staff-time-table.component';
+import {MaterialModule} from '../material.module';
 
 @NgModule({
   imports: [
@@ -39,6 +41,7 @@ import { ExamSyllabusDialog } from './exam/list-exam/exam-syllabus/exam-syllabus
     MatStepperModule,
     ReactiveFormsModule,
     FormsModule,
+    MaterialModule,
     MatInputModule,
     MatDividerModule,
     MatListModule,
@@ -72,6 +75,7 @@ import { ExamSyllabusDialog } from './exam/list-exam/exam-syllabus/exam-syllabus
     TrackTargetComponent,
     CourseAllocationDialog,
     ExamSyllabusDialog,
+    AdminStaffTimeTableComponent,
   ],
   entryComponents: [CourseAllocationDialog, ExamSyllabusDialog],
   exports: [FormsModule, ReactiveFormsModule],

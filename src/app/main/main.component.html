@@ -317,6 +317,10 @@
                    class="side-nav-details" routerLinkActive="active">
                   &nbsp;Time Table
                 </a>
+                <a *ngIf="!authoritiesService.isTeachingStaff()" [routerLink]="['/academics/staff_time_table']"
+                   class="side-nav-details" routerLinkActive="active">
+                  &nbsp;Staff Time Table
+                </a>
               </mat-expansion-panel>
             </mat-accordion>
           </li>

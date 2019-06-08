@@ -4,8 +4,6 @@ import {AuthenticationService} from '../../_service/auth.service';
 import {Router} from '@angular/router';
 import {ToastrService} from 'ngx-toastr';
 import {FormControl} from '@angular/forms';
-import {Observable} from 'rxjs';
-import {map, startWith} from 'rxjs/operators';
 
 export interface Staff {
   id: number;
@@ -24,13 +22,12 @@ export class AdminViewForStaffInappComponent implements OnInit {
   schoolInfoId;
   staffList: Staff[] = [];
   selectedStaff;
-  staffUserId;
   stateCtrl = new FormControl();
   filteredStaffs;
 
   constructor(private staffService: StaffService,
               private authService: AuthenticationService,
-              private router: Router, private toastr: ToastrService, ) { }
+              private router: Router ) { }
 
   ngOnInit() {
     this.uc = this.authService.getUserContext();
@@ -63,7 +60,6 @@ export class AdminViewForStaffInappComponent implements OnInit {
 
   staffSelected(staff, ev) {
     if (ev.source.selected) {
-      console.log(staff);
       this.selectedStaff = null;
       setTimeout(() => {
         this.selectedStaff = staff;
