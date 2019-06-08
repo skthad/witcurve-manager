@@ -43,11 +43,11 @@
                   </div>
 
                   <div class="col-md-4">
-                    <div class="inline-block" [ngClass]="m.status.toLowerCase()" *ngIf="m.status != 'PENDING'">
+                    <div class="inline-block" [ngClass]="m.status.toLowerCase()" *ngIf="m.status != 'PENDING' || m.toUserId != userId">
                       {{m.status}}
                     </div>
 
-                    <div class="inline-block" [ngClass]="m.status.toLowerCase()" *ngIf="m.status == 'PENDING'">
+                    <div class="inline-block" [ngClass]="m.status.toLowerCase()" *ngIf="m.status == 'PENDING' && m.toUserId == userId">
                       <button mat-flat-button color="primary" (click)="approveRequest(m)">Approve</button>
                       <button class="margin-left-10" mat-flat-button color="warn" (click)="declineRequest(m)">Decline</button>
                     </div>
