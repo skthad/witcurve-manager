@@ -48,6 +48,7 @@ export class StudentDirectoryComponent implements OnInit {
   sendMessage = false;
   sendMail = false;
   grade;
+  isTeachingStaff = false;
   standardId;
   schoolInfoId;
   isStudentManager;
@@ -63,14 +64,15 @@ export class StudentDirectoryComponent implements OnInit {
 
   constructor(private studentService: StudentService, private router: Router, private authService: AuthenticationService,
               public dialog: MatDialog, private excelService: ExcelService, private toastr: ToastrService,
-              private messService: MessageService, private authoritesService: AuthoritiesService) {
-    this.uc = this.authService.getUserContext();
-  }
+              private messService: MessageService, private authoritesService: AuthoritiesService) {}
 
   ngOnInit() {
+    this.uc = this.authService.getUserContext();
     if (!this.uc) {
       this.router.navigate(['/']);
     } else {
+      const userType = this.uc.currentUser.type;
+      this.isTeachingStaff = userType === 'TEACHING_STAFF' ? true : false;
       this.isStudentManager = this.authoritesService.isStudentManager();
       this.canViewAllStudents = this.authoritesService.canViewAllStudents();
       this.schoolInfoId = localStorage.getItem('schoolInfoId');
@@ -162,9 +164,7 @@ export class StudentDirectoryComponent implements OnInit {
   }
 
   getStudentStandardList() {
-    const userType = this.uc.currentUser.type;
-
-    if (userType !== 'TEACHING_STAFF') {
+    if (!this.isTeachingStaff) {
       this.studentList = [];
       this.studentService.getStudentStandardListBySchoolInfoId()
         .subscribe((studList) => {
@@ -277,25 +277,47 @@ export class StudentDirectoryComponent implements OnInit {
     this.grade = $event;
     this.standardId = null;
     if (this.grade) {
-      this.studentList = [];
-      this.studentService.getStudentStandardByGrade(this.grade).subscribe(studList => {
-        this.studentListRaw = studList;
-        for (const stud of this.studentListRaw) {
-          this.studentList.push({
-            id: stud.student.id,
-            name: stud.student.firstName + ' ' + stud.student.lastName,
-            admissionId: stud.student.admissionId,
-            dateOfBirth: this.moment(stud.student.dateOfBirth).format('DD/MM/YYYY'),
-            sortDate: this.moment(stud.student.dateOfBirth).format('YYYY/MM/DD'),
-            phone: stud.student.registeredMobileNumber,
-            grade: stud.standard.grade + '-' + stud.standard.section,
-            roll: stud.rollNo,
-          });
-        }
-        this.dataSource = new MatTableDataSource(this.studentList);
-        this.dataSource.paginator = this.paginator;
-        this.dataSource.sort = this.sort;
-      });
+      if (this.isTeachingStaff) {
+        this.studentList = [];
+        this.studentService.getStudentStandardByGradeAndStaffId(this.uc.currentUser.staffDTO.id, this.grade).subscribe(studList => {
+          this.studentListRaw = studList;
+          for (const stud of this.studentListRaw) {
+            this.studentList.push({
+              id: stud.student.id,
+              name: stud.student.firstName + ' ' + stud.student.lastName,
+              admissionId: stud.student.admissionId,
+              dateOfBirth: this.moment(stud.student.dateOfBirth).format('DD/MM/YYYY'),
+              sortDate: this.moment(stud.student.dateOfBirth).format('YYYY/MM/DD'),
+              phone: stud.student.registeredMobileNumber,
+              grade: stud.standard.grade + '-' + stud.standard.section,
+              roll: stud.rollNo,
+            });
+          }
+          this.dataSource = new MatTableDataSource(this.studentList);
+          this.dataSource.paginator = this.paginator;
+          this.dataSource.sort = this.sort;
+        });
+      } else {
+        this.studentList = [];
+        this.studentService.getStudentStandardByGrade(this.grade).subscribe(studList => {
+          this.studentListRaw = studList;
+          for (const stud of this.studentListRaw) {
+            this.studentList.push({
+              id: stud.student.id,
+              name: stud.student.firstName + ' ' + stud.student.lastName,
+              admissionId: stud.student.admissionId,
+              dateOfBirth: this.moment(stud.student.dateOfBirth).format('DD/MM/YYYY'),
+              sortDate: this.moment(stud.student.dateOfBirth).format('YYYY/MM/DD'),
+              phone: stud.student.registeredMobileNumber,
+              grade: stud.standard.grade + '-' + stud.standard.section,
+              roll: stud.rollNo,
+            });
+          }
+          this.dataSource = new MatTableDataSource(this.studentList);
+          this.dataSource.paginator = this.paginator;
+          this.dataSource.sort = this.sort;
+        });
+      }
     } else {
       this.getStudentStandardList();
     }
