@@ -195,7 +195,7 @@
               </a>
             </div>
           </li>
-          <li *ngIf="true">
+          <li *ngIf="!authoritiesService.isTeachingStaff()">
             <mat-accordion>
               <mat-expansion-panel [expanded]="false">
                 <mat-expansion-panel-header>
