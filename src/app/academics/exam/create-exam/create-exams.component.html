@@ -246,7 +246,7 @@
           <tr *ngIf="viewExamDateswithNumberOfSlots[date]['slot1']">
             <td [attr.rowspan]="viewExamDateswithNumberOfSlots[date]['slot1'] && viewExamDateswithNumberOfSlots[date]['slot2'] ? 2: 1"
               style="vertical-align: middle;">
-              {{getDateLabel(date)}}
+              {{getDate(date)}}
             </td>
             <td style="vertical-align: middle;">{{viewExamDateswithNumberOfSlots[date]['slot1']['label']}}</td>
             <td *ngFor="let cl of viewExamClasses" style="vertical-align: middle;">
