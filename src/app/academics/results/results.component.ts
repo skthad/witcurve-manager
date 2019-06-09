@@ -9,6 +9,7 @@ import { AuthenticationService } from '../../_service/auth.service';
 import { Router } from '@angular/router';
 import { GlobalService } from '../../_service/global.service';
 import { ToastrService } from 'ngx-toastr';
+import { ResultsDialog } from './results-dialog/results-dialog';
 
 @Component({
   selector: 'app-results',
@@ -55,7 +56,7 @@ export class ResultsComponent implements OnInit {
       this.schoolInfoId = localStorage.getItem('schoolInfoId');
       this.showcard = false;
       this.startDate = new Date(this.userContext.currentSessionStartDate);
-      this.endDate = new Date(this.userContext.currentSessionEndDate);
+      this.endDate = new Date();
       this.getExams();
     }
   }
@@ -82,6 +83,26 @@ export class ResultsComponent implements OnInit {
 
   isExamDateAfterToday(exam) {
     return new Date().getTime() < new Date(exam.startDate).getTime();
+  }
+
+  viewOrAddMarks(exam) {
+    const dialogRef = this.dialog.open(ResultsDialog, {
+      disableClose: true,
+      width: '800px',
+      data: {
+        exam,
+        isTeachingStaff: this.isTeachingStaff,
+        staffGrades: this.staffGrades,
+        standardCourseMap: this.userContext.standardCourseMap,
+        staffStandards: this.userContext.staffStandards
+      }
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        console.log('Marks Posted');
+      }
+    });
   }
 
   formatDate(date) {

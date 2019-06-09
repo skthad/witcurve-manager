@@ -54,6 +54,10 @@ export class ExamService {
         return this.http.get<any>(`${environment.apiUrl}/api/student-marks/exams/${examId}?standardId=${stdId}`);
     }
 
+    getStudentMarksByExamIdEcdIdAndStandardId(examId, ecdId, stdId) {
+        return this.http.get<any>(`${environment.apiUrl}/api/student-marks/exams/${examId}?ecdId=${ecdId}standardId=${stdId}`);
+    }
+
     getStudentMarksByEventId(eventId) {
         return this.http.get<any>(`${environment.apiUrl}/api/student-marks/events/${eventId}`);
     }
@@ -113,12 +117,12 @@ export class ExamService {
         return this.http.delete<any>(`${environment.apiUrl}/api/exam-course-details?ecdIds=${ecdIds}`);
     }
 
-    // api/exams/1004?status=DRAFT
-    updateExamStatus(examId, status) {
-        return this.http.put<any>(`${environment.apiUrl}/api/exams/${examId}?status=${status}`, {});
-    }
+  // api/exams/1004?status=DRAFT
+  updateExamStatus(examId, status) {
+      return this.http.put<any>(`${environment.apiUrl}/api/exams/${examId}?status=${status}`, {});
+  }
 
   publishExamMarksForSlotsByGradeAndExamId(grade, examId) {
-    return this.http.put<any>(`${environment.apiUrl}/api//general-slot-details/exam/publish-marks?grades=${grade}I&examId=${examId}`, {});
+    return this.http.patch<any>(`${environment.apiUrl}/api/general-slot-details/exam/publish-marks?grade=${grade}&examId=${examId}`, {});
   }
 }
