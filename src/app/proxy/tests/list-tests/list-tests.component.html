@@ -65,7 +65,7 @@
             <button mat-raised-button color="primary" (click)="editTest(test)" *ngIf="isTestDateAfterToday(test)">Edit</button>
             <button mat-raised-button color="primary" (click)="addMarks(test)" *ngIf="!isTestDateAfterToday(test)">View/Add marks</button>
             <button mat-stroked-button (click)="showSelectedTest(test)" class="open-btn">View</button>
-            <button mat-raised-button color="warn" (click)="deleteTest(test)">Delete</button>
+            <button mat-raised-button color="warn" (click)="deleteTest(test)" *ngIf="isTestDateAfterToday(test)">Delete</button>
           </div>
           <div class="clearfix"></div>
         </mat-card-content>
@@ -106,7 +106,7 @@
   </div>
   <div class="status-test-div">
     <b>Full Marks:</b>
-    <span class="standard-name">&nbsp;({{selectedTest.fullMarks}})</span>
+    <span class="">&nbsp;{{selectedTest.fullMarks}}</span>
   </div>
   <div class="topics-test-div">
     <b style="margin-bottom: 5px;">Topics:</b>
@@ -115,8 +115,8 @@
     </p>
   </div>
   <div class="open-test-buttons-div">
-    <button mat-raised-button color="primary" (click)="editTest(selectedTest)">Edit</button>
-    <button mat-raised-button color="warn" (click)="deleteTest(selectedTest)">Delete</button>
+    <button mat-raised-button color="primary" (click)="editTest(selectedTest)" *ngIf="isTestDateAfterToday(selectedTest)">Edit</button>
+    <button mat-raised-button color="warn" (click)="deleteTest(selectedTest)" *ngIf="isTestDateAfterToday(selectedTest)">Delete</button>
     <button mat-raised-button (click)="showAddEditTest = false">Back</button>
   </div>
 </div>
