@@ -12,6 +12,7 @@ import { ConfirmPopupService } from '../../../shared/confirm-popup/confirm-popup
 import { ToastrService } from 'ngx-toastr';
 import { MatPaginator, MatSort, MatTableDataSource } from '@angular/material';
 import { ExamSyllabusDialog } from './exam-syllabus/exam-syllabus-dialog';
+import { ResultsDialog } from '../../results/results-dialog/results-dialog';
 
 @Component({
   selector: 'app-list-exam',
@@ -120,8 +121,25 @@ export class ListExamComponent implements OnInit, OnDestroy {
     }
   }
 
-  goToMarks(grade, examId) {
-    this.router.navigate(['/academics/exam/marks'], {queryParams: {examId: examId, grade: grade}});
+  viewOrAddMarks(exam) {
+    const dialogRef = this.dialog.open(ResultsDialog, {
+      disableClose: true,
+      width: '800px',
+      data: {
+        exam,
+        isTeachingStaff: this.isTeachingStaff,
+        staffGrades: this.staffGrades,
+        standardCourseMap: this.userContext.standardCourseMap,
+        staffStandards: this.userContext.staffStandards
+      }
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        console.log('Marks Posted');
+      }
+    });
+    // this.router.navigate(['/academics/exam/marks'], {queryParams: {examId: examId, grade: grade}});
   }
 
   onChange(event): void {
