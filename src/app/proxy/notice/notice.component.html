@@ -135,10 +135,6 @@
   </div>
 </div>
 <div *ngIf="postNotice">
-  <button class="btn btn-primary" style="font-size: 18px"
-          (click)="changePostNotice(false)">
-    All Notices
-  </button>
   <app-post-notice
     [hasStaffNoticeFullAccess]="hasStaffNoticeFullAccess"
     [hasStudentNoticeFullAccess]="hasStudentNoticeFullAccess"
@@ -146,6 +142,7 @@
     [isClassTeacher]="isClassTeacher"
     [classTeacherStandardId]="classTeacherStandardId"
     [classTeacherStandardName]="classTeacherStandardName"
+    (hidePostNotice)="changePostNotice(false)"
   ></app-post-notice>
 </div>
 <app-confirm-popup></app-confirm-popup>

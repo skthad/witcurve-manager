@@ -1,4 +1,4 @@
-import { Component, Input, OnDestroy, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core';
 import { ToastrService } from 'ngx-toastr';
 import { MessageService } from '../../../_service/message.service';
 import { Subscription, forkJoin } from 'rxjs';
@@ -33,6 +33,7 @@ export class PostNoticeComponent implements OnInit, OnDestroy {
   @Input() isClassTeacher = false;
   @Input() classTeacherStandardId;
   @Input() classTeacherStandardName;
+  @Output() hidePostNotice = new EventEmitter();
 
   subscriptionList: Subscription[] = [];
 
@@ -221,17 +222,24 @@ export class PostNoticeComponent implements OnInit, OnDestroy {
         }
       }
 
-      const requests = [];
+      const requests = [this.messService.createNotice(notices)];
 
-      requests.push(this.messService.createNotice(notices));
-
+      const msgObj = {
+        body: this.noticeBody,
+      };
+      if (this.allStudents) {
+        msgObj['studentList'] = '-1';
+      } else if (sg.length !== 0) {
+        msgObj['standardList'] = sg.join(',');
+      }
+      if (this.staffs) {
+        msgObj['staffList'] = '-1';
+      }
       if (this.sendAsSMS) {
-        //TODO change it based on msgObj
-        requests.push(this.messService.postBulkMessage(notices));
+        requests.push(this.messService.postBulkMessage(msgObj));
       }
       if (this.sendAsEmail) {
-        //TODO change it based on emailObj
-        requests.push(this.messService.postBulkMessage(notices));
+        requests.push(this.messService.postBulkEmail(msgObj));
       }
       this.postNotices(requests);
     }
@@ -245,6 +253,10 @@ export class PostNoticeComponent implements OnInit, OnDestroy {
     }, (err) => {
       this.toastr.error(err, 'Error', { closeButton: true });
     });
+  }
+
+  hideNotice() {
+    this.hidePostNotice.emit();
   }
 
   ngOnDestroy() {
