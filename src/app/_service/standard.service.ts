@@ -53,6 +53,10 @@ export class StandardService {
     return this.http.put<any>(`${environment.apiUrl}/api/slot-course-details`, scd);
   }
 
+  deleteSCD(id) {
+    return this.http.delete<any>(`${environment.apiUrl}/api/slot-course-details/${id}`);
+  }
+
   getCourseTeacherByStandardId(standardId) {
     return this.http.get<any>(`${environment.apiUrl}/api/course-teacher/standards/${standardId}`);
   }
