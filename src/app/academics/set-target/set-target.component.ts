@@ -4,6 +4,7 @@ import {AuthenticationService} from '../../_service/auth.service';
 import {Router} from '@angular/router';
 import {ToastrService} from 'ngx-toastr';
 import {SubjectService} from '../../_service/subject.service';
+import {AuthoritiesService} from '../../_service/authorities.service';
 
 import * as moment from 'moment';
 
@@ -23,6 +24,7 @@ export class SetTargetComponent implements OnInit, OnDestroy {
 
   constructor(private syllabusService: SyllabusService,
               private authService: AuthenticationService,
+              private authoritiesService: AuthoritiesService,
               private subjectService: SubjectService,
               private router: Router,
               private toastr: ToastrService) { }
@@ -30,6 +32,9 @@ export class SetTargetComponent implements OnInit, OnDestroy {
   ngOnInit() {
     this.uc = this.authService.getUserContext();
     if (!this.uc) {
+      this.router.navigate(['/']);
+    } else if (this.authoritiesService.isTeachingStaff()) {
+      this.toastr.error('Teacher does not have access to Set Target', 'Error', { closeButton: true });
       this.router.navigate(['/']);
     }
   }
