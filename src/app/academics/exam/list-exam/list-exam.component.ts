@@ -101,9 +101,9 @@ export class ListExamComponent implements OnInit, OnDestroy {
     let request = null;
 
     if (this.userContext.currentUser.type !== 'TEACHING_STAFF') {
-      request = this.examService.getExamsBySchoolInfo(schoolInfo, startDate, endDate, this.page - 1, this.size);
+      request = this.examService.getExamsBySchoolInfo(schoolInfo, startDate, endDate, this.page, this.size);
     } else {
-      request = this.examService.getExamsBySchoolInfoAndStatuses(schoolInfo, startDate, endDate, this.page - 1, this.size, ['PUBLISHED']);
+      request = this.examService.getExamsBySchoolInfoAndStatuses(schoolInfo, startDate, endDate, this.page, this.size, ['PUBLISHED']);
     }
     request.subscribe((data) => {
       this.totalElements = data.totalElements;
@@ -150,7 +150,7 @@ export class ListExamComponent implements OnInit, OnDestroy {
   deleteExam(examId) {
     this.examService.deleteExamById(examId).subscribe(
       res => {
-        this.page = 1;
+        this.page = 0;
         this.getExams();
       }, err => {
         this.toastr.error(err, 'Error', { closeButton: true });
@@ -168,7 +168,7 @@ export class ListExamComponent implements OnInit, OnDestroy {
 
   confirmPublishExam(id) {
     this.examService.updateExamStatus(id, 'PUBLISHED').subscribe(res => {
-      this.page = 1;
+      this.page = 0;
       this.getExams();
     }, err => {
       this.toastr.error(err, 'Error', { closeButton: true });

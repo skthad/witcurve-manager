@@ -65,7 +65,7 @@ export class ResultsComponent implements OnInit {
     const startDate= moment(this.startDate).format('YYYY-MM-DD');
     const endDate= moment(this.endDate).format('YYYY-MM-DD');
     const schoolInfo = this.schoolInfoId;
-    this.examService.getExamsBySchoolInfoAndStatuses(schoolInfo, startDate, endDate, this.page - 1, this.size, ['PUBLISHED']).subscribe((data) => {
+    this.examService.getExamsBySchoolInfoAndStatuses(schoolInfo, startDate, endDate, this.page, this.size, ['PUBLISHED']).subscribe((data) => {
       this.totalElements = data.totalElements;
       this.examsData = data.content;
       this.showcard = true;

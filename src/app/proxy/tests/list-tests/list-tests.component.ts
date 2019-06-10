@@ -132,7 +132,7 @@ export class ListTestsComponent  implements OnInit, OnDestroy {
   }
 
   courseChanged() {
-    this.staffService.getTestsForStandardAndCourseInDateRangeAndPage(this.standardId, this.selectedCourse.id, this.startDate, this.endDate, this.page - 1, this.size).subscribe((data) => {
+    this.staffService.getTestsForStandardAndCourseInDateRangeAndPage(this.standardId, this.selectedCourse.id, this.startDate, this.endDate, this.page, this.size).subscribe((data) => {
       this.testsData = data.content;
       this.hasCourseTeacher = true;
       this.totalElements = data.totalElements;
