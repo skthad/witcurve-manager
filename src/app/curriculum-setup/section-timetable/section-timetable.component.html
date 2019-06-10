@@ -60,6 +60,7 @@
                                   <!--<option value="{{null}}"></option>-->
                                   <option *ngFor="let ct of getKeysFromObj(activatedPeriodCourseTeacherOptions)" value="{{ct}}">
                                     {{activatedPeriodCourseTeacherOptions[ct].courseCode}}
+                                    ({{activatedPeriodCourseTeacherOptions[ct].masterSubject}})
                                   </option>
                               </select>
                                             <!--<i class="fa fa-save" (click)="saveCourse()"></i>-->

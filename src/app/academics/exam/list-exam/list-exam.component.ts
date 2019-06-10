@@ -210,7 +210,7 @@ export class ListExamComponent implements OnInit, OnDestroy {
     });
   }
 
-  hideSyllabusButton(exam) {
+  buttonHideBasedOnteacher(exam) {
     if (!this.isTeachingStaff) {
       return false;
     }

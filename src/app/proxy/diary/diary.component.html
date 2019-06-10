@@ -60,10 +60,10 @@
                 <div class="clearfix"></div>
               </mat-card-content>
               <div class="diary-footer-view">
-                <button  mat-raised-button color="primary"
+                <button  mat-raised-button class="btn-primary padding-sides-45"
                          [ngClass]="!diary.selectedCourseContents || diary.selectedCourseContents.length === 0 ? 'invalid-submit': ''"
                          *ngIf="diary.isNew" (click)="submitDiary(diary)">SUBMIT</button>
-                <button  mat-raised-button color="primary"
+                <button  mat-raised-button class="btn-primary padding-sides-45"
                          [ngClass]="!diary.selectedCourseContents || diary.selectedCourseContents.length === 0 ? 'invalid-submit': ''"
                          *ngIf="!diary.isNew" [ngClass]="!diary.isEditable ? 'visibility-hidden' : ''"
                         (click)="submitDiary(diary)">UPDATE</button>

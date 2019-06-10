@@ -316,7 +316,7 @@
                 </a>
                 <a *ngIf="authoritiesService.isTeachingStaff()" [routerLink]="['/academics/time_table']"
                    class="side-nav-details" routerLinkActive="active">
-                  &nbsp;Time Table
+                  &nbsp;My Time Table
                 </a>
                 <a *ngIf="!authoritiesService.isTeachingStaff()" [routerLink]="['/academics/staff_time_table']"
                    class="side-nav-details" routerLinkActive="active">
