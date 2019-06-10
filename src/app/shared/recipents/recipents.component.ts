@@ -9,7 +9,7 @@ import { RecipentService } from './recipent.service';
   templateUrl: './recipents.component.html',
   styles: [
     `.background-w, .cs-container, .message {
-      width: 60%;
+      width: 800px;
       margin: 10px auto;
       text-align: left;
       background-color: #ffffff;

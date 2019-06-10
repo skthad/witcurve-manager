@@ -34,6 +34,7 @@ import {TrackTargetComponent} from './track-target/track-target.component';
 import { ExamSyllabusDialog } from './exam/list-exam/exam-syllabus/exam-syllabus-dialog';
 import { AdminStaffTimeTableComponent } from './admin-staff-time-table/admin-staff-time-table.component';
 import {MaterialModule} from '../material.module';
+import { ResultsDialog } from './results/results-dialog/results-dialog';
 
 @NgModule({
   imports: [
@@ -75,9 +76,10 @@ import {MaterialModule} from '../material.module';
     TrackTargetComponent,
     CourseAllocationDialog,
     ExamSyllabusDialog,
+    ResultsDialog,
     AdminStaffTimeTableComponent,
   ],
-  entryComponents: [CourseAllocationDialog, ExamSyllabusDialog],
+  entryComponents: [CourseAllocationDialog, ExamSyllabusDialog, ResultsDialog],
   exports: [FormsModule, ReactiveFormsModule],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })

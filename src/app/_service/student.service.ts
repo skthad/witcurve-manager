@@ -8,9 +8,11 @@ import * as moment from 'moment';
 @Injectable()
 export class StudentService {
   uc;
+  schoolInfoId;
 
   constructor(private http: HttpClient, private authService: AuthenticationService) {
     this.uc = authService.getUserContext();
+    this.schoolInfoId = localStorage.getItem('schoolInfoId');
   }
 
   getStudentInfoById(id) {
@@ -102,11 +104,11 @@ export class StudentService {
   }
 
   takeAttendance(attData) {
-    return this.http.post<any>(`${environment.apiUrl}/api/events`, attData);
+    return this.http.post<any>(`${environment.apiUrl}/api/events?schoolInfoId=${this.schoolInfoId}`, attData);
   }
 
   updateAttendance(attData) {
-    return this.http.put<any>(`${environment.apiUrl}/api/events`, attData);
+    return this.http.put<any>(`${environment.apiUrl}/api/events?schoolInfoId=${this.schoolInfoId}`, attData);
   }
 
   getAllPendingStudentLeaveLettersforStandard(standardId) {

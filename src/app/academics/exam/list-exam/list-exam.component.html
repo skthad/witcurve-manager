@@ -1,14 +1,15 @@
 <div class="exam-container">
 
-  <div class="add-exam-btn">
-    <button mat-stroked-button (click)="goToExamCreation()" *ngIf="!isTeachingStaff"><i class="fa fa-plus" aria-hidden="true"></i> &nbsp;&nbsp;
+  <div class="add-exam-btn" style="text-align: right;">
+    <button mat-stroked-button class="btn-primary padding-sides-20"
+            (click)="goToExamCreation()" *ngIf="!isTeachingStaff"><i class="fa fa-plus" aria-hidden="true"></i> &nbsp;&nbsp;
       ADD NEW EXAM</button>
   </div>
   <hr>
   <ng-template matStepLabel>Exams List</ng-template>
   <div class="exam-cards-main">
     <div *ngIf="showcard && totalElements > 0">
-      <mat-card class="example-card exam-list" *ngFor="let exam of examsData">
+      <mat-card class="exam-card exam-list" *ngFor="let exam of examsData">
         <mat-card-header class="exam-header">
           <mat-card-title>
             {{exam.name}}
@@ -40,23 +41,26 @@
           <div class="clearfix"></div>
         </mat-card-content>
         <div class="exam-footer-view" *ngIf="exam.status !== 'RESULTS_DECLARED'">
-          <button mat-raised-button color="primary" (click)="editExam(exam.grade, exam.id)"
-                  *ngIf="exam.status === 'DRAFT'">Edit Exam</button>
-          <button mat-raised-button color="primary" (click)="editExam(exam.grade, exam.id)"
-                  *ngIf="exam.status === 'PUBLISHED'">View Exam</button>
-          <button mat-raised-button color="primary" (click)="publishExam(exam.id, exam.name)"
+          <button mat-raised-button class="btn-primary-border padding-sides-45 primary-btn-blue" (click)="editExam(exam.grade, exam.id)"
+                  *ngIf="exam.status === 'DRAFT'">Edit</button>
+          <button mat-raised-button class="btn-primary-border padding-sides-45 primary-btn-blue" (click)="editExam(exam.grade, exam.id)"
+                  *ngIf="exam.status === 'PUBLISHED'">View</button>
+
+          <button mat-raised-button class="green-background padding-sides-45" (click)="publishExam(exam.id, exam.name)"
                   *ngIf="exam.status === 'DRAFT' && isExamDateAfterToday(exam)">
-            Publish Exam</button>
-          <button mat-raised-button color="primary" (click)="goToMarks(exam.grade, exam.id)"
+            Publish</button>
+          <button mat-raised-button class="btn-primary" (click)="viewOrAddMarks(exam)"
                   *ngIf="exam.status === 'PUBLISHED' && !isExamDateAfterToday(exam)">View / Add Marks</button>
-          <button mat-raised-button color="primary" (click)="addSyllabus(exam)"
+
+          <button mat-raised-button class="btn-primary-border primary-btn-blue" (click)="addSyllabus(exam)"
                   *ngIf="exam.status === 'PUBLISHED' && isExamDateAfterToday(exam)"
           [ngClass]="hideSyllabusButton(exam) ? 'visibility-hidden': ''">Add Syllabus</button>
-          <button mat-raised-button color="primary" (click)="addSyllabus(exam, true)"
+          <button mat-raised-button class="btn-primary-border primary-btn-blue" (click)="addSyllabus(exam, true)"
                   *ngIf="exam.status === 'PUBLISHED' && !isExamDateAfterToday(exam)"
                   [ngClass]="hideSyllabusButton(exam) ? 'visibility-hidden': ''">View Syllabus</button>
-          <button mat-raised-button color="warn" (click)="showDeleteExamPopup(exam.id, exam.name)"
-                  *ngIf="exam.status === 'DRAFT'">Delete Exam</button>
+
+          <button mat-raised-button color="primary" class="padding-sides-45" (click)="showDeleteExamPopup(exam.id, exam.name)"
+                  *ngIf="exam.status === 'DRAFT'">Delete</button>
         </div>
       </mat-card>
       <div class="pagination-div">

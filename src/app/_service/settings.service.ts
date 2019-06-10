@@ -14,11 +14,11 @@ export class SettingsService {
   }
 
   createEvent(evObj) {
-    return this.http.post<any>(`${environment.apiUrl}/api/events`, evObj);
+    return this.http.post<any>(`${environment.apiUrl}/api/events?schoolInfoId=${this.schoolInfoId}`, evObj);
   }
 
   updateEvent(evObj) {
-    return this.http.put<any>(`${environment.apiUrl}/api/events`, evObj);
+    return this.http.put<any>(`${environment.apiUrl}/api/events?schoolInfoId=${this.schoolInfoId}`, evObj);
   }
 
   linkCourseContent(courseContents, eventId) {

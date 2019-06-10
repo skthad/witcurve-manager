@@ -68,9 +68,12 @@ $test_conducted: #00a3ef !default;
 }
 .ex-sub{ float: right; width: 240px;}
 .exam-footer-view {
-  display: flex;
-  justify-content: space-between;
+  //display: flex;
+  //justify-content: space-between;
   padding:10px;
+  button {
+    margin-right: 15px;
+  }
 }
 .first-form {
     .dates-wrapper {

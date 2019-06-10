@@ -1,10 +1,4 @@
 <div *ngIf="!postNotice" class="all-notices-container">
-  <button class="btn btn-primary" style="font-size: 18px"
-          *ngIf="hasStaffNoticeFullAccess || (hasStudentNoticeFullAccess && isClassTeacher) || hasAllStudentNoticeFullAccess"
-          (click)="changePostNotice(true)">
-    Post Notice
-  </button>
-
   <div class="filter-notice-div">
     <div class="filter-date-div filter-div">
       <div class="filter-heading">
@@ -93,6 +87,13 @@
       </ng-container>
     </ng-container>
   </div>
+  <div class="text-center">
+    <button class="btn btn-primary margin-top-15" style="font-size: 18px; padding: 7px 45px;"
+            *ngIf="hasStaffNoticeFullAccess || (hasStudentNoticeFullAccess && isClassTeacher) || hasAllStudentNoticeFullAccess"
+            (click)="changePostNotice(true)">
+      Post Notice
+    </button>
+  </div>
   <div class="notice-details-div" *ngIf="totalElements > 0">
     <mat-card class="notice-card notice-div" *ngFor="let notice of noticeData">
       <mat-card-header>
@@ -119,7 +120,7 @@
             </span>
           </div>
           <div class="d-inline-block float-right" style="position: relative; top: -13px;">
-            <button mat-raised-button color="warn" (click)="deleteNotice(notice)"
+            <button mat-raised-button color="primary" (click)="deleteNotice(notice)"
                     style="width: 150px;">Delete</button>
           </div>
         </div>
@@ -134,10 +135,6 @@
   </div>
 </div>
 <div *ngIf="postNotice">
-  <button class="btn btn-primary" style="font-size: 18px"
-          (click)="changePostNotice(false)">
-    All Notices
-  </button>
   <app-post-notice
     [hasStaffNoticeFullAccess]="hasStaffNoticeFullAccess"
     [hasStudentNoticeFullAccess]="hasStudentNoticeFullAccess"
@@ -145,6 +142,7 @@
     [isClassTeacher]="isClassTeacher"
     [classTeacherStandardId]="classTeacherStandardId"
     [classTeacherStandardName]="classTeacherStandardName"
+    (hidePostNotice)="changePostNotice(false)"
   ></app-post-notice>
 </div>
 <app-confirm-popup></app-confirm-popup>

@@ -4,140 +4,111 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 import * as moment from 'moment';
 import { ExamService } from 'src/app/_service/exam.service';
-import { MatTableDataSource, MatSort } from '@angular/material';
+import { MatTableDataSource, MatSort, MatDialog } from '@angular/material';
 import { AuthenticationService } from '../../_service/auth.service';
 import { Router } from '@angular/router';
 import { GlobalService } from '../../_service/global.service';
+import { ToastrService } from 'ngx-toastr';
+import { ResultsDialog } from './results-dialog/results-dialog';
 
 @Component({
   selector: 'app-results',
   templateUrl: './results.component.html',
-  styleUrls: ['./results.component.scss']
+  styleUrls: ['../exam/list-exam/list-exam.component.scss', './results.component.scss']
 })
 export class ResultsComponent implements OnInit {
-  baseClassList = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VII', 'IX', 'X', 'XI', 'XII', 'LKG', 'UKG', 'NURSERY'];
-  schoolClassList: any[];
-  examsData: any;
-  showcard: boolean;
-  firstFormGroup: FormGroup;
-  startDate: any;
-  endDate: any;
-  stdListResponseBody: any;
-  sectionsList: any;
-  selectedGrade: any;
-  marksData: any;
-  marksResultData: any;
-  tableData: any = 1;
-  dataSource: MatTableDataSource<any>;
-  displayedColumns: any;
-  uc: any;
-  schoolInfoId: any;
-  selectedExamId: any;
-  selectedSectionId: any;
+  userContext: any;
+  schoolInfoId;
+  showcard;
+  startDate;
+  endDate;
 
-  constructor(private standardService: StandardService,
-              private _formBuilder: FormBuilder,
-              private examService: ExamService,
-              private studentService: StudentService,
+  examsData = [];
+
+  totalElements = 0;
+  page = 0;
+  size = 5;
+
+  isTeachingStaff = false;
+  staffGrades = [];
+
+  constructor(private authenticationService: AuthenticationService,
               private router: Router,
-              private globalService: GlobalService,
-              private authService: AuthenticationService) {
-      this.uc = authService.getUserContext();
-      this.startDate = this.uc.currentSessionStartDate;
-    this.endDate = this.uc.currentSessionEndDate;
-    this.schoolInfoId = localStorage.getItem('schoolInfoId');
-     }
-    @ViewChild(MatSort) sort: MatSort;
+              private examService: ExamService,
+              private toastr: ToastrService,
+              public dialog: MatDialog) {
+  }
+
   ngOnInit() {
-    this.getStandardList();
-    this.firstFormGroup = this._formBuilder.group({
-      examName: ['', Validators.required],
-      // startDate: [this.startDate, Validators.required],
-      // endDate: [this.endDate, Validators.required],
-      selectedGrade: ['', Validators.required]
-    });
-  }
-
-  getStandardList() {
-    this.globalService.getStandardListForSchoolInfo().subscribe((res) => {
-      this.stdListResponseBody = res;
-      this.schoolClassList = [];
-      this.stdListResponseBody.forEach(element => {
-        if (this.baseClassList.indexOf(element.grade) !== -1) {
-          this.schoolClassList.push(element.grade);
+    this.userContext = this.authenticationService.getUserContext();
+    if (!this.userContext) {
+      this.router.navigate(['/']);
+    } else {
+      this.isTeachingStaff = this.userContext.currentUser.type === 'TEACHING_STAFF';
+      if (this.userContext.staffStandards) {
+        for (const st of this.userContext.staffStandards) {
+          if (!this.staffGrades.includes(st.grade)) {
+            this.staffGrades.push(st.grade);
+          }
         }
-      });
-      const x = (names) => names.filter((v, i) => names.indexOf(v) === i);
-      const unique = x(this.schoolClassList);
-      this.schoolClassList = unique;
-    });
-  }
+      }
 
-  onChange(event): void {
-    this.examsData = null;
-    this.showcard = false;
-    this.selectedGrade = event.value;
+      this.schoolInfoId = localStorage.getItem('schoolInfoId');
+      this.showcard = false;
+      this.startDate = new Date(this.userContext.currentSessionStartDate);
+      this.endDate = new Date();
+      this.getExams();
+    }
   }
 
   getExams() {
-    if (this.firstFormGroup.value.selectedGrade) {
-      const schoolInfo = {
-        startDate: moment(this.startDate).format('YYYY-MM-DD'),
-        endDate: moment(this.endDate).format('YYYY-MM-DD'),
-        schoolInfo:   this.schoolInfoId,
-        grade: this.firstFormGroup.value.selectedGrade
-      };
-      this.examService.getExamsBySchoolInfoAndGrade(schoolInfo).subscribe((data) => {
-        this.examsData = data;
-        this.showcard = true;
-      });
+    const startDate= moment(this.startDate).format('YYYY-MM-DD');
+    const endDate= moment(this.endDate).format('YYYY-MM-DD');
+    const schoolInfo = this.schoolInfoId;
+    this.examService.getExamsBySchoolInfoAndStatuses(schoolInfo, startDate, endDate, this.page, this.size, ['PUBLISHED']).subscribe((data) => {
+      this.totalElements = data.totalElements;
+      this.examsData = data.content;
+      this.showcard = true;
+    }, error => {
+      this.toastr.error(error, 'Error', {closeButton: true});
+    });
+  }
+
+  pageChanged($e) {
+    if ($e) {
+      this.page = $e.pageIndex;
+      this.getExams();
     }
-    this.globalService.getStandardListForSchoolInfo().subscribe((res) => {
-      if (res) {
-        this.sectionsList = res.filter(standard => standard.grade === this.selectedGrade);
+  }
+
+  isExamDateAfterToday(exam) {
+    return new Date().getTime() < new Date(exam.startDate).getTime();
+  }
+
+  viewOrAddMarks(exam) {
+    const dialogRef = this.dialog.open(ResultsDialog, {
+      disableClose: true,
+      width: '800px',
+      data: {
+        exam,
+        isTeachingStaff: this.isTeachingStaff,
+        staffGrades: this.staffGrades,
+        standardCourseMap: this.userContext.standardCourseMap,
+        staffStandards: this.userContext.staffStandards
+      }
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        console.log('Marks Posted');
       }
     });
   }
 
-  showResults(examId, sectionId) {
-    this.selectedExamId = examId;
-    this.selectedSectionId = sectionId;
-    this.tableData = null;
-    this.examService.getStudentMarksByExamIdAndStandardId(examId, sectionId).subscribe((res) => {
-      this.marksResultData = res;
-      const resultsObjArray = [];
-      this.studentService.getStudentByStandardId(sectionId).subscribe(studentList => {
-        this.marksResultData.forEach(element1 => {
-          const index = resultsObjArray.findIndex(e => e.studentId === element1.studentId);
-          const index2 = studentList.findIndex(e => e.id === element1.studentId);
-          const studentName = studentList[index2].firstName + studentList[index2].lastName;
-          const rollNo = studentList[index2].rollNo;
-          const examName = element1.examCourseDetailsDTO.course.masterSubject;
-          if (index === -1) {
-            resultsObjArray.push({
-              studentId: element1.studentId,
-              RollNumber : rollNo,
-              Name: studentName,
-              [examName]: element1.marks
-            });
-          } else {
-            resultsObjArray[index][examName] = element1.marks;
-          }
-      });
-      if (resultsObjArray.length > 0) {
-        const coloumnNames = Object.keys(resultsObjArray[0]);
-        this.displayedColumns = coloumnNames.slice(1);
-        this.dataSource = new MatTableDataSource(resultsObjArray);
-        this.tableData = resultsObjArray;
-      }
-      });
-    });
-
-  }
-
-  editScores() {
-    if (this.selectedExamId && this.selectedGrade) {
-      this.router.navigate(['/academics/exam/marks'], {queryParams: {examId: this.selectedExamId}});
+  formatDate(date) {
+    if (date) {
+      return moment(date).format('MMM Do, YYYY');
     }
+    return '';
   }
 }

@@ -728,7 +728,7 @@ export class CreateExamsComponent implements OnInit, OnDestroy {
   }
 
   getDate(date) {
-    return moment(date).format('Do MMM YYYY, dddd');
+    return moment(date).format('MMM Do YYYY, dddd');
   }
 
   getFormattedDate(date) {

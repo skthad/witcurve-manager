@@ -65,7 +65,7 @@
             <button mat-raised-button color="primary" (click)="editAssignment(assignment)" *ngIf="isAssignmentDateAfterToday(assignment)">Edit</button>
             <button mat-raised-button color="primary" (click)="addMarks(assignment)" *ngIf="!isAssignmentDateAfterToday(assignment)">View/Add marks</button>
             <button mat-stroked-button (click)="showSelectedAssignment(assignment)" class="open-btn">View</button>
-            <button mat-raised-button color="warn" (click)="deleteAssignment(assignment)">Delete</button>
+            <button mat-raised-button color="warn" (click)="deleteAssignment(assignment)" *ngIf="isAssignmentDateAfterToday(assignment)">Delete</button>
           </div>
           <div class="clearfix"></div>
         </mat-card-content>
@@ -116,8 +116,9 @@
     </p>
   </div>
   <div class="open-assignment-buttons-div">
-    <button mat-raised-button color="primary" (click)="editAssignment(selectedAssignment)">Edit</button>
-    <button mat-raised-button color="warn" (click)="deleteAssignment(selectedAssignment)">Delete</button>
+    <button mat-raised-button color="primary" (click)="editAssignment(selectedAssignment)" *ngIf="isAssignmentDateAfterToday(selectedAssignment)">Edit</button>
+    <button mat-raised-button color="warn" (click)="deleteAssignment(selectedAssignment)" *ngIf="isAssignmentDateAfterToday(selectedAssignment)">Delete</button>
+    <button mat-raised-button (click)="showAddEditAssignment = false">Back</button>
   </div>
 </div>
 <div *ngIf="showMarks && studentsData && studentsData.length > 0">
