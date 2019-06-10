@@ -26,6 +26,7 @@ export class SectionTimetableComponent implements OnInit {
     standardId;
     daysOfWeek = ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY'];
     activatedPeriodCourseTeacherOptions = [];
+    activatedPeriodCourseIds = [];
     showNoDataMsg = false;
     /***This is to show the course teacher popup***/
     selectedCourseTeacherIndex;
@@ -219,9 +220,11 @@ export class SectionTimetableComponent implements OnInit {
 
     getTeacherOptions() {
       this.activatedPeriodCourseTeacherOptions = [];
+      this.activatedPeriodCourseIds = [];
       this.standardService.getCourseTeacherSuggestions(this.activatedPeriod.gsdId, this.activatedPeriod.day).subscribe((data) => {
         for (const ct of data) {
           if (!this.activatedPeriodCourseTeacherOptions[ct.course.id]) {
+            this.activatedPeriodCourseIds.push(ct.course.id);
             this.activatedPeriodCourseTeacherOptions[ct.course.id] = {};
             this.activatedPeriodCourseTeacherOptions[ct.course.id]['courseCode'] = ct.course.courseCode;
             this.activatedPeriodCourseTeacherOptions[ct.course.id]['masterSubject'] = ct.course.masterSubject;
