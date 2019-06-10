@@ -109,11 +109,6 @@ export class CreateExamsComponent implements OnInit, OnDestroy {
     if (!this.userContext) {
       this.router.navigate(['/']);
     } else {
-      if (this.userContext.currentUser.type === 'TEACHING_STAFF') {
-        this.toastr.error(`You can't add/edit exam`, 'Error', { closeButton: true });
-        this.router.navigate(['/academics/exam']);
-        return;
-      }
       this.subscriptionList.push(
         this.confirmPopupService.confirmDelete.subscribe((data) => {
           if (data.isPublishExam) {
@@ -146,9 +141,26 @@ export class CreateExamsComponent implements OnInit, OnDestroy {
             this.endDate = res.endDate;
             if (res.status !== 'DRAFT') {
               this.isExamPublished = true;
-              this.viewExamClasses = res.grades;
+              if (this.userContext.currentUser.type === 'TEACHING_STAFF') {
+                const staffGrades = [];
+                if (this.userContext.staffStandards) {
+                  for (const st of this.userContext.staffStandards) {
+                    if (!staffGrades.includes(st.grade)) {
+                      staffGrades.push(st.grade);
+                    }
+                  }
+                }
+                this.viewExamClasses = this.globalService.returnCommonElementsFromArrays(staffGrades, res.grades);
+              } else {
+                this.viewExamClasses = res.grades;
+              }
               this.getExamCourseDetails(true);
             } else {
+              if (this.userContext.currentUser.type === 'TEACHING_STAFF') {
+                this.toastr.error(`You can't add/edit exam`, 'Error', { closeButton: true });
+                this.router.navigate(['/academics/exam']);
+                return;
+              }
               this.isExamPublished = false;
               this.createFirstFormGroup();
               this.getExamSlotsData();

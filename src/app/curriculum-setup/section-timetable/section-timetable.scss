@@ -49,6 +49,15 @@ tbody {
   }
 }
 
+.create-course-td {
+  position: relative;
+  .delete-scd-div {
+    position: absolute;
+    top: 2px;
+    right: 5px;
+    z-index: 99;
+  }
+}
 .scd-div {
   position: relative;
   .course-teacher-div {
@@ -59,8 +68,7 @@ tbody {
     top: -105px;
     left: -80px;
     background-color: white;
-    z-index: 99;
-
+    z-index: 101;
     .course-details-div {
       border-bottom: 1px solid black;
     }

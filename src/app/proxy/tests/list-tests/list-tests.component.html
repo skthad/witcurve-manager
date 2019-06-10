@@ -44,7 +44,7 @@
         </mat-select>
       </mat-form-field>
       <div class="float-right" *ngIf="hasCourseTeacher">
-        <button mat-raised-button class="add-test-btn witcurve-black-background" (click)="navigateToCreateTest()">Add Test</button>
+        <button mat-raised-button class="btn-primary padding-sides-45" (click)="navigateToCreateTest()">Add Test</button>
       </div>
     </div>
     <ng-container *ngIf="testsData && testsData.length > 0">
@@ -62,10 +62,10 @@
             {{test.description}}
           </div>
           <div class="test-open-btn-div margin-top-25">
-            <button mat-raised-button color="primary" (click)="editTest(test)" *ngIf="isTestDateAfterToday(test)">Edit</button>
-            <button mat-raised-button color="primary" (click)="addMarks(test)" *ngIf="!isTestDateAfterToday(test)">View/Add marks</button>
-            <button mat-stroked-button (click)="showSelectedTest(test)" class="open-btn">View</button>
-            <button mat-raised-button color="warn" (click)="deleteTest(test)" *ngIf="isTestDateAfterToday(test)">Delete</button>
+            <button mat-raised-button class="btn-primary padding-sides-45" (click)="editTest(test)" *ngIf="isTestDateAfterToday(test)">Edit</button>
+            <button mat-raised-button class="btn-primary padding-sides-20" (click)="addMarks(test)" *ngIf="!isTestDateAfterToday(test)">View/Add marks</button>
+            <button mat-stroked-button (click)="showSelectedTest(test)" class="open-btn btn-primary-border padding-sides-20  primary-btn-blue">View</button>
+            <button mat-raised-button color="primary" (click)="deleteTest(test)" *ngIf="isTestDateAfterToday(test)">Delete</button>
           </div>
           <div class="clearfix"></div>
         </mat-card-content>
@@ -115,9 +115,9 @@
     </p>
   </div>
   <div class="open-test-buttons-div">
-    <button mat-raised-button color="primary" (click)="editTest(selectedTest)" *ngIf="isTestDateAfterToday(selectedTest)">Edit</button>
-    <button mat-raised-button color="warn" (click)="deleteTest(selectedTest)" *ngIf="isTestDateAfterToday(selectedTest)">Delete</button>
-    <button mat-raised-button (click)="showAddEditTest = false">Back</button>
+    <button mat-raised-button class="btn-primary padding-sides-45" (click)="editTest(selectedTest)" *ngIf="isTestDateAfterToday(selectedTest)">Edit</button>
+    <button mat-raised-button color="primary" class="padding-sides-45" (click)="deleteTest(selectedTest)" *ngIf="isTestDateAfterToday(selectedTest)">Delete</button>
+    <button mat-raised-button class="btn-primary-border padding-sides-45 primary-btn-blue" (click)="showAddEditTest = false">Back</button>
   </div>
 </div>
 <div *ngIf="showMarks && studentsData && studentsData.length > 0">

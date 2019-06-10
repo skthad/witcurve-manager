@@ -24,7 +24,8 @@
       <th>
         MARK ATTENDANCE &nbsp;
         <span>
-          <a (click)="saveAllAttendance()"><i class="fa fa-save"></i></a>
+          <a (click)="saveAllAttendance()" *ngIf="!isAttendanceAlreadyTaken || isEdit"><i class="fa fa-save"></i></a>
+          <a (click)="editAttendance()" *ngIf="isAttendanceAlreadyTaken && !isEdit"><i class="fa fa-pencil"></i></a>
         </span>
       </th>
     </tr>
@@ -36,9 +37,14 @@
       <td>{{st.firstName + ' ' + st.lastName}}</td>
       <td>{{st.admissionId}}</td>
       <td>
-        <select [(ngModel)]="st.attendance">
-          <option [value]="type.value" *ngFor="let type of attTypes">{{type.name}}</option>
-        </select>
+        <ng-container *ngIf="isEdit">
+          <select [(ngModel)]="st.attendance">
+            <option [value]="type.value" *ngFor="let type of attTypes">{{type.name}}</option>
+          </select>
+        </ng-container>
+        <ng-container *ngIf="!isEdit">
+          {{st.attendance}}
+        </ng-container>
       </td>
     </tr>
     </tbody>

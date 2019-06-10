@@ -50,14 +50,14 @@
                   *ngIf="exam.status === 'DRAFT' && isExamDateAfterToday(exam)">
             Publish</button>
           <button mat-raised-button class="btn-primary" (click)="viewOrAddMarks(exam)"
-                  *ngIf="exam.status === 'PUBLISHED' && !isExamDateAfterToday(exam)">View / Add Marks</button>
+                  *ngIf="exam.status === 'PUBLISHED' && !isExamDateAfterToday(exam) && !buttonHideBasedOnteacher(exam)">View / Add Marks</button>
 
           <button mat-raised-button class="btn-primary-border primary-btn-blue" (click)="addSyllabus(exam)"
                   *ngIf="exam.status === 'PUBLISHED' && isExamDateAfterToday(exam)"
-          [ngClass]="hideSyllabusButton(exam) ? 'visibility-hidden': ''">Add Syllabus</button>
+          [ngClass]="buttonHideBasedOnteacher(exam) ? 'visibility-hidden': ''">Add Syllabus</button>
           <button mat-raised-button class="btn-primary-border primary-btn-blue" (click)="addSyllabus(exam, true)"
                   *ngIf="exam.status === 'PUBLISHED' && !isExamDateAfterToday(exam)"
-                  [ngClass]="hideSyllabusButton(exam) ? 'visibility-hidden': ''">View Syllabus</button>
+                  [ngClass]="buttonHideBasedOnteacher(exam) ? 'visibility-hidden': ''">View Syllabus</button>
 
           <button mat-raised-button color="primary" class="padding-sides-45" (click)="showDeleteExamPopup(exam.id, exam.name)"
                   *ngIf="exam.status === 'DRAFT'">Delete</button>

@@ -127,7 +127,7 @@ export class ListAssignmentsComponent  implements OnInit, OnDestroy {
   setInitialValues() {
     this.selectedCourse = null;
     this.totalElements = 0;
-    this.page = 1;
+    this.page = 0;
   }
 
   courseChanged() {
