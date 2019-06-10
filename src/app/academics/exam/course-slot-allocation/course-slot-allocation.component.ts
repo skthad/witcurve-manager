@@ -26,12 +26,15 @@ export class CourseSlotAllocationComponent implements OnChanges {
   dateArray = [];
   nonSelectedCourses = [];
   selectedCourseIds = [];
+  userContext: any;
 
   constructor(private subjectService: SubjectService,
               private globalService: GlobalService,
+              private authenticationService: AuthenticationService,
               private toastr: ToastrService) {}
 
   ngOnInit() {
+    this.userContext = this.authenticationService.getUserContext();
     this.updateInitialDatesSlotsObject();
     this.gradeChanged();
     this.updateDatesArray();
@@ -127,31 +130,46 @@ export class CourseSlotAllocationComponent implements OnChanges {
     }
   }
 
+  isDateInBetweenHolidays(date) {
+    const holidayList = this.userContext.holidayList;
+    for (const holiday of holidayList) {
+      console.log()
+      if((new Date(holiday.date).getTime() <= new Date(date).getTime() && new Date(holiday.endDate).getTime() >= new Date(date).getTime())) {
+        console.log(date);
+        return true;
+      }
+    }
+    return false;
+  }
+
   updateDateSlots(slotData) {
     const dateSlots = [];
     const grade = slotData.id;
     this.dateArray.forEach((date) => {
+      const isHoliday = this.isDateInBetweenHolidays(date);
       if (this.dateSlotsObj[grade].isSlotOneAviable) {
         const key = date + slotData.slots[0].gsdId;
         if (this.initialDateSlotsObj[key]) {
           dateSlots.push({
             ...this.initialDateSlotsObj[key],
-            formattedDate: moment(date).format('MMM Do, YYYY'),
+            formattedDate: moment(date).format('MMM Do, YYYY, dddd'),
             startTime: this.getFormattedTime(slotData.slots[0].startTime),
             endTime: this.getFormattedTime(slotData.slots[0].endTime),
             num: 1,
             gsdId: slotData.slots[0].gsdId,
+            isHoliday,
           });
         } else {
           dateSlots.push({
             course: {},
             date: date,
-            formattedDate: moment(date).format('MMM Do, YYYY'),
+            formattedDate: moment(date).format('MMM Do, YYYY, dddd'),
             startTime: this.getFormattedTime(slotData.slots[0].startTime),
             endTime: this.getFormattedTime(slotData.slots[0].endTime),
             num: 1,
             fullMarks: null,
             gsdId: slotData.slots[0].gsdId,
+            isHoliday
           })
         }
       }
@@ -160,22 +178,24 @@ export class CourseSlotAllocationComponent implements OnChanges {
         if (this.initialDateSlotsObj[key]) {
           dateSlots.push({
             ...this.initialDateSlotsObj[key],
-            formattedDate: moment(date).format('MMM Do, YYYY'),
+            formattedDate: moment(date).format('MMM Do, YYYY, dddd'),
             startTime: this.getFormattedTime(slotData.slots[1].startTime),
             endTime: this.getFormattedTime(slotData.slots[1].endTime),
             num: 1,
             gsdId: slotData.slots[1].gsdId,
+            isHoliday,
           });
         } else {
           dateSlots.push({
             course: {},
             date: date,
-            formattedDate: moment(date).format('MMM Do, YYYY'),
+            formattedDate: moment(date).format('MMM Do, YYYY, dddd'),
             startTime: this.getFormattedTime(slotData.slots[1].startTime),
             endTime: this.getFormattedTime(slotData.slots[1].endTime),
             num: 2,
             fullMarks: null,
             gsdId: slotData.slots[1].gsdId,
+            isHoliday,
           })
         }
       }
