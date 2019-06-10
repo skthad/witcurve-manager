@@ -370,10 +370,6 @@
                     </div>
                   </mat-panel-title>
                 </mat-expansion-panel-header>
-                <a *ngIf="authoritiesService.isTeachingStaff()" [routerLink]="['/interaction/staff_in_app']"
-                   class="side-nav-details" routerLinkActive="active">
-                  &nbsp;My Mail
-                </a>
                 <a *ngIf="!authoritiesService.isTeachingStaff()" [routerLink]="['/interaction/admin_in_app']"
                    class="side-nav-details" routerLinkActive="active">
                   &nbsp;My Mail
@@ -400,7 +396,8 @@
                   <mat-panel-title>
                     <div>
                       <img alt="H" class="sidebar-icon" src="../../assets/images/icons/proxy.png">
-                      <span class="expanded-nav-titles witcurve-blue">My Tasks</span>
+                      <span class="expanded-nav-titles witcurve-blue" *ngIf="authoritiesService.isTeachingStaff()">My Tasks</span>
+                      <span class="expanded-nav-titles witcurve-blue" *ngIf="!authoritiesService.isTeachingStaff()">Proxy</span>
                     </div>
                   </mat-panel-title>
                 </mat-expansion-panel-header>
@@ -415,6 +412,10 @@
                 </a>
                 <a [routerLink]="['/proxy/diary']" class="side-nav-details" routerLinkActive="active">
                   &nbsp;Diary
+                </a>
+                <a *ngIf="authoritiesService.isTeachingStaff()" [routerLink]="['/interaction/staff_in_app']"
+                   class="side-nav-details" routerLinkActive="active">
+                  &nbsp;My Mail
                 </a>
                 <a [routerLink]="['/proxy/attendance']" class="side-nav-details" routerLinkActive="active" *ngIf="showAttendance()">
                   &nbsp;Attendance

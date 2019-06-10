@@ -168,7 +168,7 @@ export class NoticeComponent implements OnInit, OnDestroy {
       const endDate = moment(this.selectedEndDate).format('YYYY-MM-DD');
       const keywords = this.selectedFilters['tags'] ? this.selectedFilters['tags'].join() : '';
       const standardIds = this.selectedSections.join();
-      this.staffService.getNotices(this.userId, this.schoolInfoId, startDate, endDate, keywords, standardIds, this.page, this.size)
+      this.staffService.getNotices(this.userId, this.schoolInfoId, startDate, endDate, keywords, standardIds, this.page - 1, this.size)
         .subscribe((data) => {
           this.totalElements = data.totalElements;
           this.noticeData = data.content;

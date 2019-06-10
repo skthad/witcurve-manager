@@ -34,6 +34,8 @@ export class AttendanceComponent implements OnInit {
   isTeachingStaff = false;
   isClassTeacher = false;
   classTeacherStandard = null;
+  isAttendanceAlreadyTaken = true;
+  isEdit = false;
 
   constructor(private authenticationService: AuthenticationService,
               private studentService: StudentService,
@@ -77,6 +79,8 @@ export class AttendanceComponent implements OnInit {
 
   setUpTakeAttendance() {
     this.studentList = [];
+    this.isAttendanceAlreadyTaken = true;
+    this.isEdit = false;
     forkJoin(
       this.studentService.getStudentByStandardId(this.standardId),
       this.studentService.getTodaysAttendanceByClassId(this.standardId)
@@ -91,13 +95,22 @@ export class AttendanceComponent implements OnInit {
           }
         }
         if (!st.isSaved) {
-          /***By default value will be present***/
+          /***Means attendance is not taken, By default value will be present***/
           st.attendance = 'PRESENT';
           st.eventId = null;
           st.isSaved = false;
+          this.isAttendanceAlreadyTaken = false;
+          this.isEdit = true;
         }
       }
+    }, err => {
+      this.toastr.error(err, 'Error', { closeButton: true });
     });
+  }
+
+  editAttendance() {
+    this.isEdit = true;
+    this.isAttendanceAlreadyTaken = true;
   }
 
   saveAllAttendance() {
@@ -141,6 +154,8 @@ export class AttendanceComponent implements OnInit {
       forkJoin(
         requests
       ).subscribe(([r1, r2]) => {
+        this.isAttendanceAlreadyTaken = true;
+        this.isEdit = false;
         this.toastr.success('Successfully added/updated attendance', 'Success', { closeButton: true });
         const res = hasNewAttendance ? r1: [];
         for (const st of this.studentList) {
