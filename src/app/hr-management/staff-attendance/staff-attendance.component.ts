@@ -23,14 +23,17 @@ export class StaffAttendanceComponent implements OnInit {
   staffList;
   attTypes = [
     {
-      name: 'PRESENT',
+      name: 'Present',
       value: 'PRESENT',
     }, {
-      name: 'ABSENT',
+      name: 'Absent',
       value: 'ABSENT',
     }, {
-      name: 'HALF DAY',
-      value: 'HALF_DAY',
+      name: 'Grace',
+      value: 'GRACE',
+    }, {
+      name: 'Late',
+      value: 'LATE',
     }
   ];
 
@@ -73,7 +76,7 @@ export class StaffAttendanceComponent implements OnInit {
       this.fetchFresh();
       this.isTodayHoliday = this.staffService.isTodayHoliday();
     } else {
-      this.toastr.error('No Access to view Staff Attendance', 'Error', { closeButton: true });
+      this.toastr.error('No access to view Staff Attendance', 'Error', { closeButton: true });
       this.router.navigate([`/`]);
     }
   }
@@ -133,49 +136,61 @@ export class StaffAttendanceComponent implements OnInit {
     this.router.navigate([`/hr_management/staff_directory/${staff.id}`]);
   }
 
-  saveAtt(staff) {
-    if (staff.attendance && !staff.eventId) {
-      const attObj = [{
-        'name': 'Attendance',
-        'description': null,
-        'type': 'ATTENDANCE',
-        'date': moment().format('YYYY-MM-DD'),
-        'eventStartTime': null,
-        'eventEndTime': null,
-        'staffId': staff.id,
-        'grade': null,
-        'attendanceType': staff.attendance,
-        'schoolInfoId': null
-      }];
+  saveAllAttendance() {
+    const attPostList = [];
+    const attPutList = [];
+    for (const staff of this.staffList) {
+      if (staff.eventId) {
+        attPutList.push({
+          'id': staff.eventId,
+          'name': 'Attendance',
+          'description': null,
+          'type': 'ATTENDANCE',
+          'date': moment().format('YYYY-MM-DD'),
+          'eventStartTime': null,
+          'eventEndTime': null,
+          'staffId': staff.id,
+          'grade': null,
+          'attendanceType': staff.attendance,
+          'schoolInfoId': null
+        });
+      } else {
+        attPostList.push({
+          'name': 'Attendance',
+          'description': null,
+          'type': 'ATTENDANCE',
+          'date': moment().format('YYYY-MM-DD'),
+          'eventStartTime': null,
+          'eventEndTime': null,
+          'staffId': staff.id,
+          'grade': null,
+          'attendanceType': staff.attendance,
+          'schoolInfoId': null
+        });
+      }
+    }
 
-      this.staffService.takeAttendance(attObj).subscribe(data => {
-        staff.eventId = data[0].id;
-        staff.isSaved = true;
+    if (attPostList.length > 0 && attPutList.length > 0) {
+      forkJoin(
+        this.staffService.takeAttendance(attPostList),
+        this.staffService.updateAttendance(attPutList)
+      ).subscribe(([r1, r2]) => {
+        this.toastr.success('Attendance Marked', 'Success', {closeButton: true});
       }, err => {
         this.toastr.error(err, 'Error', { closeButton: true });
       });
-    } else if (staff.attendance) {
-      const attObj = [{
-        'id': staff.eventId,
-        'name': 'Attendance',
-        'description': null,
-        'type': 'ATTENDANCE',
-        'date': moment().format('YYYY-MM-DD'),
-        'eventStartTime': null,
-        'eventEndTime': null,
-        'staffId': staff.id,
-        'grade': null,
-        'attendanceType': staff.attendance,
-        'schoolInfoId': null
-      }];
-
-      this.staffService.updateAttendance(attObj).subscribe(data => {
-        staff.isSaved = true;
+    } else if (attPostList.length === 0) {
+      this.staffService.updateAttendance(attPutList).subscribe(data => {
+        this.toastr.success('Attendance Marked', 'Success', {closeButton: true});
       }, err => {
         this.toastr.error(err, 'Error', { closeButton: true });
       });
     } else {
-      this.toastr.error(`Select Attendance value`, 'Error', { closeButton: true });
+      this.staffService.takeAttendance(attPostList).subscribe(data => {
+        this.toastr.success('Attendance Marked', 'Success', {closeButton: true});
+      }, err => {
+        this.toastr.error(err, 'Error', { closeButton: true });
+      });
     }
   }
 

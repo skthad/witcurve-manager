@@ -28,16 +28,26 @@ export class GlobalService {
 
   /*Will return grade + section name from standardId*/
   getStandardNameFromStandardId(standardId) {
-    let standardName = "";
+    let standardName = '';
     if (standardId && this.standardList) {
       this.standardList.forEach((standard) => {
         if (standard.id === standardId) {
           standardName = standard.grade + ' ' + standard.section;
           return standardName;
         }
-      })
+      });
     }
     return standardName;
+  }
+
+  showErrorDiv() {
+    setTimeout(() => {
+      window['foundError'] = true;
+    }, 0);
+  }
+
+  hideErrorDiv() {
+    window['foundError'] = true;
   }
 
   /*Convert 1200 to 12:00*/
@@ -83,7 +93,7 @@ export class GlobalService {
       const hr = parseInt(time.split(':')[0], 10);
       const min = parseInt(time.split(':')[1], 10);
 
-      return ((hr > 12 ? '0' + (hr - 12) : hr < 10 ? '0' + hr : hr) + ' :' +
+      return ((hr > 12 ? (hr - 12 < 10 ? '0' + (hr - 12) : hr - 12) : (hr < 10 ? '0' + hr : hr)) + ' :' +
         (min < 10 ? '0' + min : min) + (hr < 12 ? ' AM' : ' PM'));
     }
     return '';

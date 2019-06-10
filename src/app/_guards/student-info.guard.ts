@@ -20,7 +20,7 @@ export class StudentInfoGuard implements CanActivate {
       // check if route is restricted by role
       if (!currentUser.currentUser ||
         !this.authoritiesService.isStudentManager()) {
-        this.toastr.error('No Access for Student Directory', 'Error', {closeButton: true});
+        this.toastr.error('No access for Student Directory', 'Error', {closeButton: true});
         // role not authorised so redirect to home page
         this.router.navigate(['/']);
         return false;
@@ -51,7 +51,7 @@ export class StudentAddEditGuard implements CanActivate {
       // check if route is restricted by role
       if (!currentUser.currentUser ||
         !this.authoritiesService.canAddEditStudent()) {
-        this.toastr.error('No Access for Student Directory', 'Error', {closeButton: true});
+        this.toastr.error('No access for Student Directory', 'Error', {closeButton: true});
         // role not authorised so redirect to home page
         this.router.navigate(['/']);
         return false;

@@ -8,9 +8,11 @@ import * as moment from 'moment';
 @Injectable()
 export class StudentService {
   uc;
+  schoolInfoId;
 
   constructor(private http: HttpClient, private authService: AuthenticationService) {
     this.uc = authService.getUserContext();
+    this.schoolInfoId = localStorage.getItem('schoolInfoId');
   }
 
   getStudentInfoById(id) {
@@ -45,6 +47,16 @@ export class StudentService {
 
   getStudentStandardListByStaffId(staffId) {
     return this.http.get<any>(`${environment.apiUrl}/api/student-standard/staff/${staffId}`);
+  }
+
+  getStudentStandardByGradeAndStaffId(staffId, grade) {
+    const schoolInfoId = localStorage.getItem('schoolInfoId');
+    return this.http.get(`${environment.apiUrl}/api/student-standard/staff/${staffId}?grade=${grade}`);
+  }
+
+  getStudentStandardByStandardAndStaffId(staffId, standardId) {
+    const schoolInfoId = localStorage.getItem('schoolInfoId');
+    return this.http.get(`${environment.apiUrl}/apistudent-standard/staff/${staffId}?standardId=${standardId}`);
   }
 
   getStudentAttendanceForfullYearById(id) {
@@ -92,11 +104,11 @@ export class StudentService {
   }
 
   takeAttendance(attData) {
-    return this.http.post<any>(`${environment.apiUrl}/api/events`, attData);
+    return this.http.post<any>(`${environment.apiUrl}/api/events?schoolInfoId=${this.schoolInfoId}`, attData);
   }
 
   updateAttendance(attData) {
-    return this.http.put<any>(`${environment.apiUrl}/api/events`, attData);
+    return this.http.put<any>(`${environment.apiUrl}/api/events?schoolInfoId=${this.schoolInfoId}`, attData);
   }
 
   getAllPendingStudentLeaveLettersforStandard(standardId) {

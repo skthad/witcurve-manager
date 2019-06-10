@@ -76,7 +76,7 @@
         </ng-container>
         <ng-container matColumnDef="actions">
           <th mat-header-cell *matHeaderCellDef> Assign/Unassign </th>
-          <td mat-cell *matCellDef="let row">
+          <td mat-cell *matCellDef="let row" class="text-center">
             <input *ngIf="row.teacher && userAccessHasWrite" type="checkbox" class="switch-checkbox"
                    (click)="confirmChangeActiveStatusOrcreateNewCourseTeacher($event, row)" [checked]="row.active">
           </td>
@@ -93,6 +93,7 @@
 <app-confirm-popup></app-confirm-popup>
 <div [ngClass]="!showAddStaffMsg && standardCourseTeachersObj && standardCourseTeachersObj.length > 0 ? '' : 'visibility-hidden'">
   <mat-paginator
+    [showFirstLastButtons]="true"
     #paginator
     [pageSizeOptions]="[10, 25, 50, 100]"
     (page)="pageChanged($event)"

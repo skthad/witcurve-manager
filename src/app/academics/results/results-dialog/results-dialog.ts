@@ -1,0 +1,303 @@
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material';
+import { ToastrService } from 'ngx-toastr';
+import { ExamService } from '../../../_service/exam.service';
+import { SyllabusService } from '../../../_service/syllabus.service';
+import { SettingsService } from '../../../_service/settings.service';
+import { GlobalService } from '../../../_service/global.service';
+import { Component, Inject } from '@angular/core';
+import { forkJoin, Subscription } from 'rxjs';
+import { StudentService } from 'src/app/_service/student.service';
+import { ConfirmPopupService } from '../../../shared/confirm-popup/confirm-popup.service';
+
+@Component({
+  selector: 'results-dialog',
+  templateUrl: 'results-dialog.html',
+  styles: [`
+    .exam-grades-div .header {
+      padding: 10px;
+    }
+    .grade-course-div {
+      padding: 5px;
+      position: relative;
+    }
+    .already-added-syllabus {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      border-bottom: 1px solid #efefef;
+    }
+    .edit-exam-topics-div {
+      margin-top: 10px;
+      margin-bottom: 10px;
+    }
+    .course-content-label {
+      border: 1px solid black;
+      border-radius: 20px;
+      padding: 5px 7px;
+      margin-right: 5px;
+      margin-bottom: 5px;
+    }
+    th {
+      text-align: center;
+    }
+    td {
+      text-align: center;
+      padding: 0;
+      vertical-align: middle;
+    }
+    .grade-course-empty-div {
+      background-color: #efefef;
+    }
+  `]
+})
+export class ResultsDialog {
+  exam;
+  isView;
+  examId;
+  examGrades = [];
+  /***All the master subjects in exam***/
+  examMasterSubject = [];
+  standardsList = [];
+  selectedGradeStandards = [];
+
+  /***Master subjects with courses for a grade***/
+  /***
+   {
+      III: {Mathematics: [{course: courseObj1, ecdId: id}, {course: courseObj2, ecdId: id2}]}
+   }
+   ***/
+  gradesWithMasterSubjects = {};
+  isLoading = false;
+  isGradeDetails = false;
+  selectedFullMarks = 0;
+  selectedCourseLabel = '';
+  selectedCourse = '';
+  selectedMasterSubject = '';
+  selectedGrade = '';
+  selectedStandardId = '';
+  selectedEcdId = '';
+  isMarksEdit = false;
+
+  isStudentsAvailable = false;
+  studentList = [];
+  studentIdsWithMarksAndCourses = {};
+
+  isTeachingStaff = false;
+  /***Courses that teacher has access***/
+  teacherCourseIds = [];
+  subscriptionList: Subscription[] = [];
+
+  constructor(
+    public dialogRef: MatDialogRef<ResultsDialog>,
+    private toastr: ToastrService,
+    private examService: ExamService,
+    private syllabusService: SyllabusService,
+    private settingsService: SettingsService,
+    private globalService: GlobalService,
+    private studentService: StudentService,
+    private confirmPopupService: ConfirmPopupService,
+    @Inject(MAT_DIALOG_DATA) public data: any) {
+
+  }
+
+  ngOnInit() {
+    this.isView = this.data.isView;
+    this.isTeachingStaff = this.data.isTeachingStaff;
+    this.exam = this.data.exam;
+    this.examId = this.exam.id;
+    if (this.isTeachingStaff) {
+      this.examGrades = this.globalService.returnCommonElementsFromArrays(this.exam.grades, this.data.staffGrades);
+      for (const standardId of Object.keys(this.data.standardCourseMap)) {
+        const standardCourse = this.data.standardCourseMap[standardId];
+        for (const course of standardCourse) {
+          if (!this.teacherCourseIds.includes(course.id)) {
+            this.teacherCourseIds.push(course.id);
+          }
+        }
+      }
+      this.standardsList = this.data.staffStandards;
+    } else {
+      this.examGrades = this.exam.grades;
+      this.globalService.getStandardListForSchoolInfo().subscribe((standardsList) => {
+        this.standardsList = standardsList;
+      });
+      this.subscriptionList.push(
+        this.confirmPopupService.confirmDelete.subscribe((data) => {
+          this.confirmPublishExamMarks(data.id)
+        }),
+      );
+    }
+    this.getExamCourseDetails();
+  }
+
+  publishExamMarks(grade) {
+    /*** send the object that you want to get in return after confirming delete in confirmPopupService here as data***/
+    this.confirmPopupService.showPopup.emit(
+      {data: {id: grade},
+        completeMessage: `Do you want to publish marks for ${this.exam.name}`,
+        popUpHeader: 'Publish Marks'});
+  }
+
+  confirmPublishExamMarks(grade) {
+    this.examService.publishExamMarksForSlotsByGradeAndExamId(grade, this.examId).subscribe(res => {
+      this.toastr.success(`Exam marks published for grade: ${grade}`, 'Success', { closeButton: true });
+    }, err => {
+      this.toastr.error(err, 'Error', { closeButton: true });
+    });
+  }
+
+  getExamCourseDetails() {
+    this.examMasterSubject = [];
+    for (const grade of this.examGrades) {
+      this.gradesWithMasterSubjects[grade] = {};
+    }
+    this.examService.getExamCourseDetailsByExamId(this.examId).subscribe(
+      res => {
+        if (res) {
+          for (const ecd of res) {
+            if (this.gradesWithMasterSubjects[ecd.gsd.grade]) {
+              const masterSubject = ecd.course.masterSubject.trim();
+              if (!this.examMasterSubject.includes(masterSubject)) {
+                /***If admin all masterSubjects are added***/
+                if (!this.isTeachingStaff) {
+                  this.examMasterSubject.push(masterSubject);
+                } else {
+                  /***If teachers checking masterSubjects from teacher standardMap***/
+                  if (this.teacherCourseIds.includes(ecd.course.id)) {
+                    this.examMasterSubject.push(masterSubject);
+                  }
+                }
+              }
+              if (!this.isTeachingStaff || (this.isTeachingStaff && this.teacherCourseIds.includes(ecd.course.id))) {
+                if (!this.gradesWithMasterSubjects[ecd.gsd.grade][masterSubject]) {
+                  this.gradesWithMasterSubjects[ecd.gsd.grade][masterSubject] = [];
+                }
+                this.gradesWithMasterSubjects[ecd.gsd.grade][masterSubject].push(
+                  {
+                    course: {...ecd.course},
+                    ecdId: ecd.id,
+                    fullMarks: ecd.fullMarks,
+                    gsd: {...ecd.gsd},
+                    description: ecd.description,
+                    doesStudentMarksExist: ecd.doesStudentMarksExist
+                  });
+              }
+            }
+          }
+        }
+      },
+      err => {
+        this.toastr.error(err, 'Error', { closeButton: true });
+      });
+  }
+
+  openGradeDetails(courseObj) {
+    this.isGradeDetails = true;
+    this.selectedGrade = courseObj.gsd.grade;
+    this.selectedEcdId = courseObj.ecdId;
+    this.selectedFullMarks = courseObj.fullMarks;
+    this.selectedCourseLabel = `${courseObj.course.courseCode} (${courseObj.course.masterSubject})`;
+    this.selectedCourse = courseObj.course.courseCode;
+    this.selectedMasterSubject = courseObj.course.masterSubject;
+    this.updateSectionsList();
+  }
+
+  updateSectionsList() {
+    this.selectedGradeStandards = this.standardsList.filter(standard => standard.grade === this.selectedGrade);
+  }
+
+  selectedStandard(sectionId) {
+    this.selectedStandardId = sectionId;
+    this.isLoading = true;
+    this.isMarksEdit = false;
+    this.populateStudentList();
+  }
+
+  populateStudentList() {
+    this.isStudentsAvailable = false;
+    this.studentList = [];
+    this.studentIdsWithMarksAndCourses = {};
+    const requests = [this.studentService.getStudentByStandardId(this.selectedStandardId)];
+    requests.push(this.examService.getStudentMarksByExamIdEcdIdAndStandardId(this.examId, this.selectedEcdId, this.selectedStandardId));
+    forkJoin(requests).subscribe(([res1, res2]) => {
+      if (res1) {
+        this.isStudentsAvailable = res1.length == 0 ? true : false;
+        this.studentList = res1;
+        for (const student of this.studentList) {
+          this.studentIdsWithMarksAndCourses[student.id] = {
+            student: student,
+          };
+        }
+      } else {
+        this.isStudentsAvailable = false;
+      }
+      if (res2) {
+        for (const d of res2) {
+          this.studentIdsWithMarksAndCourses[d.studentId].marks = d.marks;
+          this.studentIdsWithMarksAndCourses[d.studentId].studentMarksId = d.id;
+        }
+      }
+      this.isLoading = false;
+    }, err => {
+      this.toastr.error(err, 'Error', { closeButton: true });
+      this.closeGradeDetails();
+    });
+  }
+
+  saveCourseMarks() {
+    const studentsMarksObj = [];
+    const students = Object.keys(this.studentIdsWithMarksAndCourses);
+    const fullMarks = this.selectedFullMarks;
+    let hasError = false;
+    for (const studentId of students) {
+      const studentMarksObj = this.getStudentMarksObj(studentId);
+      if (studentMarksObj) {
+        if (studentMarksObj.marks <= fullMarks) {
+          studentsMarksObj.push(studentMarksObj);
+        } else {
+          this.toastr.error(`Maximum marks for ${this.selectedCourseLabel} is ${fullMarks}`, 'Error', { closeButton: true });
+          hasError = true;
+          break;
+        }
+      }
+    }
+    if (!hasError && studentsMarksObj.length > 0) {
+      this.examService.createStudentMarksForExam(studentsMarksObj, this.selectedEcdId).subscribe((res) => {
+        this.isMarksEdit = false;
+      }, err => {
+        this.toastr.error(err, 'Error', { closeButton: true });
+      });
+    }
+  }
+
+  getStudentMarksObj(studentId) {
+    if (this.studentIdsWithMarksAndCourses[studentId].marks ||
+      this.studentIdsWithMarksAndCourses[studentId].marks === 0) {
+      return {
+        studentId: studentId,
+        marks: this.studentIdsWithMarksAndCourses[studentId].marks,
+        examCourseDetailsDTO: {
+          id: this.selectedEcdId
+        },
+        id: this.studentIdsWithMarksAndCourses[studentId].studentMarksId,
+      }
+    }
+    return null;
+  }
+
+  closeGradeDetails() {
+    this.isGradeDetails = false;
+    this.isLoading = false;
+    this.selectedGrade = '';
+    this.selectedEcdId = '';
+    this.selectedCourseLabel = '';
+    this.selectedFullMarks = 0;
+    this.selectedCourse = '';
+    this.selectedMasterSubject = '';
+    this.selectedStandardId = '';
+  }
+
+  onCancelClick(): void {
+    this.dialogRef.close();
+  }
+}

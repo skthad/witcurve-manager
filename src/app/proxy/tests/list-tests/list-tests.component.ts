@@ -10,7 +10,7 @@ import { GlobalService } from '../../../_service/global.service';
 import { ToastrService } from 'ngx-toastr';
 import { ConfirmPopupService } from '../../../shared/confirm-popup/confirm-popup.service';
 import { SettingsService } from '../../../_service/settings.service';
-import { MAT_DIALOG_DATA, MatDialog, MatDialogRef, MatPaginator, MatSort, MatTableDataSource } from '@angular/material';
+import { MAT_DIALOG_DATA, MatDialog, MatDialogRef } from '@angular/material';
 import { CourseSlotAllocationComponent } from '../../../academics/exam/course-slot-allocation/course-slot-allocation.component';
 import { ExamService } from '../../../_service/exam.service';
 import { TestAssignmentMarksDialog } from '../../test-assignment-marks-dialog/test-assignment-marks-dialog';
@@ -40,11 +40,8 @@ export class ListTestsComponent  implements OnInit, OnDestroy {
   testCourseContents: any[];
   subscriptionList: Subscription[] = [];
   totalElements = 0;
-  page = 1;
+  page = 0;
   size = 5;
-  dataSource: MatTableDataSource<any>;
-  @ViewChild(MatPaginator) paginator: MatPaginator;
-  @ViewChild(MatSort) sort: MatSort;
   isTeachingStaff = false;
   /***Used only when isTeachingStaff is true***/
   courseTeachersList = [];
@@ -131,17 +128,14 @@ export class ListTestsComponent  implements OnInit, OnDestroy {
   setInitialValues() {
     this.selectedCourse = null;
     this.totalElements = 0;
-    this.page = 1;
+    this.page = 0;
   }
 
   courseChanged() {
-    this.staffService.getTestsForStandardAndCourseInDateRangeAndPage(this.standardId, this.selectedCourse.id, this.startDate, this.endDate, this.page - 1, this.size).subscribe((data) => {
+    this.staffService.getTestsForStandardAndCourseInDateRangeAndPage(this.standardId, this.selectedCourse.id, this.startDate, this.endDate, this.page, this.size).subscribe((data) => {
       this.testsData = data.content;
       this.hasCourseTeacher = true;
       this.totalElements = data.totalElements;
-      this.dataSource = new MatTableDataSource(data.content);
-      this.dataSource.paginator = this.paginator;
-      this.dataSource.sort = this.sort;
     }, error => {
         this.testsData = [];
         this.hasCourseTeacher = false;
@@ -188,8 +182,11 @@ export class ListTestsComponent  implements OnInit, OnDestroy {
     });
   }
 
-  pageChanged() {
-    this.courseChanged();
+  pageChanged($e) {
+    if ($e) {
+      this.page = $e.pageIndex;
+      this.courseChanged();
+    }
   }
 
   cancelSaveMarks() {

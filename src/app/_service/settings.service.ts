@@ -14,15 +14,23 @@ export class SettingsService {
   }
 
   createEvent(evObj) {
-    return this.http.post<any>(`${environment.apiUrl}/api/events`, evObj);
+    return this.http.post<any>(`${environment.apiUrl}/api/events?schoolInfoId=${this.schoolInfoId}`, evObj);
   }
 
   updateEvent(evObj) {
-    return this.http.put<any>(`${environment.apiUrl}/api/events`, evObj);
+    return this.http.put<any>(`${environment.apiUrl}/api/events?schoolInfoId=${this.schoolInfoId}`, evObj);
   }
 
   linkCourseContent(courseContents, eventId) {
     return this.http.post<any>(`${environment.apiUrl}/api/event-content/events/${eventId}`, courseContents);
+  }
+
+  linkCourseContenttoEcd(courseContents, ecdId) {
+    return this.http.post<any>(`${environment.apiUrl}/api/event-content/ecd/${ecdId}`, courseContents);
+  }
+
+  unlinkCourseContentsByEcdId(ecdId) {
+    return this.http.delete<any>(`${environment.apiUrl}/api/event-content/ecd/${ecdId}`);
   }
 
   getConfigSettingsForSchoolByTypes(schoolId, types) {

@@ -23,7 +23,7 @@ export class HrManagementGuard implements CanActivate {
       // check if route is restricted by role
       if (!currentUser.currentUser ||
         !this.authoritiesService.isHrManagementManager()) {
-        this.toastr.error('No Access for HR Management', 'Error', { closeButton: true });
+        this.toastr.error('No access for HR Management', 'Error', { closeButton: true });
 
         // role not authorised so redirect to home page
         this.router.navigate(['/']);

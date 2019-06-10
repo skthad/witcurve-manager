@@ -7,6 +7,10 @@
   width: 60% !important;
 }
 
+.font-10 {
+  font-size: 10px !important;
+}
+
 .font-11 {
   font-size: 11px;
 }
@@ -37,6 +41,11 @@
 
 .font-24 {
   font-size: 24px;
+}
+
+.subject {
+  font-size: 16px;
+  text-align: center;
 }
 
 .bold{
@@ -155,6 +164,14 @@
   padding-left: 10px;
 }
 
+.padding-sides-20 {
+  padding: 0 20px !important;
+}
+
+.padding-sides-45 {
+  padding: 0 45px !important;
+}
+
 .mato-4 {
   margin-top: 4px;
 }
@@ -264,8 +281,9 @@ a.nav-link:hover {
 }
 
 .nav-pills .nav-link.active, .nav-pills .show>.nav-link {
-  background: #60C0FE !important;
-  color: #ffffff !important;
+  background: transparent !important;
+  color: #60C0FE !important;
+  border: 2px solid #60C0FE !important;
 }
 
 .cursor-pointer {
@@ -373,4 +391,21 @@ a.nav-link:hover {
   padding: 60px 0;
   font-size: 22px;
   background: #FFFFFF;
+}
+.thread-unit {
+  margin: 20px auto;
+}
+.right-m {
+  text-align: right;
+  padding-left: 30%;
+}
+.left-m {
+  padding-right: 30%;
+}
+
+.course-side-nav {
+  border: 1px solid rgba(0, 0, 0, 0.125);
+  padding: 7px 12.5px;
+  border-top-right-radius: 5px;
+  border-top-left-radius: 5px;
 }

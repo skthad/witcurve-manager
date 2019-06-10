@@ -43,7 +43,7 @@
           <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
           <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
         </table>
-        <mat-paginator #paginator [pageSizeOptions]="[10, 25, 50, 100]"></mat-paginator>
+        <mat-paginator [showFirstLastButtons]="true" #paginator [pageSizeOptions]="[10, 25, 50, 100]"></mat-paginator>
       </div>
 
       <div class="edit-section d-inline-block" *ngIf="userAccessHasWrite">
@@ -55,6 +55,7 @@
                      [matAutocomplete]="auto" formControlName='masterSubject'
                      [disabled]="true">
               <mat-error *ngIf="subjectCourseForm.get('masterSubject').errors">Master Subject is Required</mat-error>
+              <mat-hint>Enter atleast 4 characters</mat-hint>
             </mat-form-field>
 
             <mat-autocomplete #auto="matAutocomplete" [displayWith]="displayFn" (optionSelected)="onSelectionChanged($event)">

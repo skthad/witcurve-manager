@@ -1,19 +1,20 @@
 <div *ngIf="!isLoggedIn" class="login-main">
   <div class="login-image-container">
     <span class="helper"></span>
-    <img *ngIf="!attache" class="school-logo" src="../../assets/images/school-logo/witcurve.jpg" alt="School Logo">
-    <img *ngIf="attache" class="school-logo" [src]="'../../assets/images/login-logo/' + attache + 'login-logo.png'" alt="School Logo">
+    <img *ngIf="!attache" alt="School Logo" class="school-logo" src="../../assets/images/school-logo/witcurve.jpg">
+    <img *ngIf="attache" [src]="'../../assets/images/login-logo/' + attache + 'login-logo.png'" alt="School Logo"
+         class="school-logo">
   </div>
   <div class="login-widget-container">
     <div *ngIf="context === ''">
-      <h1 *ngIf="!schoolName" class="login-header" >Witcurve International School</h1>
-      <h1 *ngIf="schoolName" class="login-header" >{{schoolName}}</h1>
+      <h1 *ngIf="!schoolName" class="login-header">Witcurve International School</h1>
+      <h1 *ngIf="schoolName" class="login-header">{{schoolName}}</h1>
       <div class="login-widget">
-        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        <form (ngSubmit)="onSubmit()" [formGroup]="loginForm">
           <div class="form-group">
             <mat-form-field class="login-input">
-              <input matInput type="text" placeholder="Username" formControlName="username"
-                     class="form-control" [ngClass]="{ 'is-invalid': submitted && f.username.errors }">
+              <input [ngClass]="{ 'is-invalid': submitted && f.username.errors }" class="form-control" formControlName="username" matInput
+                     placeholder="Username" type="text">
             </mat-form-field>
             <div *ngIf="submitted && f.username.errors" class="invalid-feedback">
               <div *ngIf="f.username.errors.required">Username is required</div>
@@ -21,8 +22,8 @@
           </div>
           <div class="form-group">
             <mat-form-field class="login-input">
-              <input matInput type="password" placeholder="Password" formControlName="password"
-                     class="form-control" [ngClass]="{ 'is-invalid': submitted && f.password.errors }" >
+              <input [ngClass]="{ 'is-invalid': submitted && f.password.errors }" class="form-control" formControlName="password" matInput
+                     placeholder="Password" type="password">
             </mat-form-field>
             <div *ngIf="submitted && f.password.errors" class="invalid-feedback">
               <div *ngIf="f.password.errors.required">Password is required</div>
@@ -30,29 +31,31 @@
           </div>
           <div style="height: 30px">
             <div class="float-left">
-              <mat-checkbox >Remember me</mat-checkbox>
+              <mat-checkbox>Remember me</mat-checkbox>
             </div>
             <div class="float-right">
-              <span style="text-decoration: underline;cursor: pointer;" (click)="navigateToResetPassword()">Forgot Password</span>
+              <span (click)="navigateToResetPassword()" style="text-decoration: underline;cursor: pointer;">Forgot Password</span>
             </div>
           </div>
           <div class="form-group text-center">
             <button [disabled]="loading" class="btn btn-primary login-button">Login</button>
-            <img *ngIf="loading" src="data:image/gif;base64,R0lGODlhEAAQAPIAAP///wAAAMLCwkJCQgAAAGJiYoKCgpKSkiH/C05FVFNDQVBFMi4wAwEAAAAh/hpDcmVhdGVkIHdpdGggYWpheGxvYWQuaW5mbwAh+QQJCgAAACwAAAAAEAAQAAADMwi63P4wyklrE2MIOggZnAdOmGYJRbExwroUmcG2LmDEwnHQLVsYOd2mBzkYDAdKa+dIAAAh+QQJCgAAACwAAAAAEAAQAAADNAi63P5OjCEgG4QMu7DmikRxQlFUYDEZIGBMRVsaqHwctXXf7WEYB4Ag1xjihkMZsiUkKhIAIfkECQoAAAAsAAAAABAAEAAAAzYIujIjK8pByJDMlFYvBoVjHA70GU7xSUJhmKtwHPAKzLO9HMaoKwJZ7Rf8AYPDDzKpZBqfvwQAIfkECQoAAAAsAAAAABAAEAAAAzMIumIlK8oyhpHsnFZfhYumCYUhDAQxRIdhHBGqRoKw0R8DYlJd8z0fMDgsGo/IpHI5TAAAIfkECQoAAAAsAAAAABAAEAAAAzIIunInK0rnZBTwGPNMgQwmdsNgXGJUlIWEuR5oWUIpz8pAEAMe6TwfwyYsGo/IpFKSAAAh+QQJCgAAACwAAAAAEAAQAAADMwi6IMKQORfjdOe82p4wGccc4CEuQradylesojEMBgsUc2G7sDX3lQGBMLAJibufbSlKAAAh+QQJCgAAACwAAAAAEAAQAAADMgi63P7wCRHZnFVdmgHu2nFwlWCI3WGc3TSWhUFGxTAUkGCbtgENBMJAEJsxgMLWzpEAACH5BAkKAAAALAAAAAAQABAAAAMyCLrc/jDKSatlQtScKdceCAjDII7HcQ4EMTCpyrCuUBjCYRgHVtqlAiB1YhiCnlsRkAAAOwAAAAAAAAAAAA==" />
+            <img *ngIf="loading"
+                 src="data:image/gif;base64,R0lGODlhEAAQAPIAAP///wAAAMLCwkJCQgAAAGJiYoKCgpKSkiH/C05FVFNDQVBFMi4wAwEAAAAh/hpDcmVhdGVkIHdpdGggYWpheGxvYWQuaW5mbwAh+QQJCgAAACwAAAAAEAAQAAADMwi63P4wyklrE2MIOggZnAdOmGYJRbExwroUmcG2LmDEwnHQLVsYOd2mBzkYDAdKa+dIAAAh+QQJCgAAACwAAAAAEAAQAAADNAi63P5OjCEgG4QMu7DmikRxQlFUYDEZIGBMRVsaqHwctXXf7WEYB4Ag1xjihkMZsiUkKhIAIfkECQoAAAAsAAAAABAAEAAAAzYIujIjK8pByJDMlFYvBoVjHA70GU7xSUJhmKtwHPAKzLO9HMaoKwJZ7Rf8AYPDDzKpZBqfvwQAIfkECQoAAAAsAAAAABAAEAAAAzMIumIlK8oyhpHsnFZfhYumCYUhDAQxRIdhHBGqRoKw0R8DYlJd8z0fMDgsGo/IpHI5TAAAIfkECQoAAAAsAAAAABAAEAAAAzIIunInK0rnZBTwGPNMgQwmdsNgXGJUlIWEuR5oWUIpz8pAEAMe6TwfwyYsGo/IpFKSAAAh+QQJCgAAACwAAAAAEAAQAAADMwi6IMKQORfjdOe82p4wGccc4CEuQradylesojEMBgsUc2G7sDX3lQGBMLAJibufbSlKAAAh+QQJCgAAACwAAAAAEAAQAAADMgi63P7wCRHZnFVdmgHu2nFwlWCI3WGc3TSWhUFGxTAUkGCbtgENBMJAEJsxgMLWzpEAACH5BAkKAAAALAAAAAAQABAAAAMyCLrc/jDKSatlQtScKdceCAjDII7HcQ4EMTCpyrCuUBjCYRgHVtqlAiB1YhiCnlsRkAAAOwAAAAAAAAAAAA=="/>
           </div>
         </form>
       </div>
     </div>
 
     <div *ngIf="context !== ''">
-      <h1 class="login-header" >Reset Password</h1>
+      <h1 class="login-header">Reset Password</h1>
       <div class="login-widget">
         <div *ngIf="context === 'request-password'">
-          <form [formGroup]="requestPasswordForm" (ngSubmit)="onRequestPasswordSubmit()">
+          <form (ngSubmit)="onRequestPasswordSubmit()" [formGroup]="requestPasswordForm">
             <div class="form-group">
               <mat-form-field class="login-input">
-                <input matInput type="text" placeholder="Username" formControlName="username"
-                       class="form-control" [ngClass]="{ 'is-invalid': requestPasswordSubmitted && requestPasswordF.username.errors }">
+                <input [ngClass]="{ 'is-invalid': requestPasswordSubmitted && requestPasswordF.username.errors }" class="form-control" formControlName="username" matInput
+                       placeholder="Username"
+                       type="text">
               </mat-form-field>
               <div *ngIf="requestPasswordSubmitted && requestPasswordF.username.errors" class="invalid-feedback">
                 <div *ngIf="requestPasswordF.username.errors.required">Username is required</div>
@@ -60,12 +63,14 @@
             </div>
             <div class="form-group text-center">
               <button [disabled]="loading" class="btn btn-primary login-button">Reset Password</button>
-              <img *ngIf="loading" src="data:image/gif;base64,R0lGODlhEAAQAPIAAP///wAAAMLCwkJCQgAAAGJiYoKCgpKSkiH/C05FVFNDQVBFMi4wAwEAAAAh/hpDcmVhdGVkIHdpdGggYWpheGxvYWQuaW5mbwAh+QQJCgAAACwAAAAAEAAQAAADMwi63P4wyklrE2MIOggZnAdOmGYJRbExwroUmcG2LmDEwnHQLVsYOd2mBzkYDAdKa+dIAAAh+QQJCgAAACwAAAAAEAAQAAADNAi63P5OjCEgG4QMu7DmikRxQlFUYDEZIGBMRVsaqHwctXXf7WEYB4Ag1xjihkMZsiUkKhIAIfkECQoAAAAsAAAAABAAEAAAAzYIujIjK8pByJDMlFYvBoVjHA70GU7xSUJhmKtwHPAKzLO9HMaoKwJZ7Rf8AYPDDzKpZBqfvwQAIfkECQoAAAAsAAAAABAAEAAAAzMIumIlK8oyhpHsnFZfhYumCYUhDAQxRIdhHBGqRoKw0R8DYlJd8z0fMDgsGo/IpHI5TAAAIfkECQoAAAAsAAAAABAAEAAAAzIIunInK0rnZBTwGPNMgQwmdsNgXGJUlIWEuR5oWUIpz8pAEAMe6TwfwyYsGo/IpFKSAAAh+QQJCgAAACwAAAAAEAAQAAADMwi6IMKQORfjdOe82p4wGccc4CEuQradylesojEMBgsUc2G7sDX3lQGBMLAJibufbSlKAAAh+QQJCgAAACwAAAAAEAAQAAADMgi63P7wCRHZnFVdmgHu2nFwlWCI3WGc3TSWhUFGxTAUkGCbtgENBMJAEJsxgMLWzpEAACH5BAkKAAAALAAAAAAQABAAAAMyCLrc/jDKSatlQtScKdceCAjDII7HcQ4EMTCpyrCuUBjCYRgHVtqlAiB1YhiCnlsRkAAAOwAAAAAAAAAAAA==" />
+              <img *ngIf="loading"
+                   src="data:image/gif;base64,R0lGODlhEAAQAPIAAP///wAAAMLCwkJCQgAAAGJiYoKCgpKSkiH/C05FVFNDQVBFMi4wAwEAAAAh/hpDcmVhdGVkIHdpdGggYWpheGxvYWQuaW5mbwAh+QQJCgAAACwAAAAAEAAQAAADMwi63P4wyklrE2MIOggZnAdOmGYJRbExwroUmcG2LmDEwnHQLVsYOd2mBzkYDAdKa+dIAAAh+QQJCgAAACwAAAAAEAAQAAADNAi63P5OjCEgG4QMu7DmikRxQlFUYDEZIGBMRVsaqHwctXXf7WEYB4Ag1xjihkMZsiUkKhIAIfkECQoAAAAsAAAAABAAEAAAAzYIujIjK8pByJDMlFYvBoVjHA70GU7xSUJhmKtwHPAKzLO9HMaoKwJZ7Rf8AYPDDzKpZBqfvwQAIfkECQoAAAAsAAAAABAAEAAAAzMIumIlK8oyhpHsnFZfhYumCYUhDAQxRIdhHBGqRoKw0R8DYlJd8z0fMDgsGo/IpHI5TAAAIfkECQoAAAAsAAAAABAAEAAAAzIIunInK0rnZBTwGPNMgQwmdsNgXGJUlIWEuR5oWUIpz8pAEAMe6TwfwyYsGo/IpFKSAAAh+QQJCgAAACwAAAAAEAAQAAADMwi6IMKQORfjdOe82p4wGccc4CEuQradylesojEMBgsUc2G7sDX3lQGBMLAJibufbSlKAAAh+QQJCgAAACwAAAAAEAAQAAADMgi63P7wCRHZnFVdmgHu2nFwlWCI3WGc3TSWhUFGxTAUkGCbtgENBMJAEJsxgMLWzpEAACH5BAkKAAAALAAAAAAQABAAAAMyCLrc/jDKSatlQtScKdceCAjDII7HcQ4EMTCpyrCuUBjCYRgHVtqlAiB1YhiCnlsRkAAAOwAAAAAAAAAAAA=="/>
             </div>
           </form>
         </div>
         <div *ngIf="context === 'request-password-sent'">
-          <span>We have sent a password reset link to <span style="text-decoration: underline">{{ this.passwordResetEmail }}</span>,
+          <span>We have sent a password reset link to <span
+            style="text-decoration: underline">{{ this.passwordResetEmail }}</span>,
             please check your inbox.</span>
         </div>
         <div *ngIf="context === 'request-password' || context === 'request-password-sent'"
@@ -75,11 +80,12 @@
           </span>
         </div>
         <div *ngIf="context === 'reset-password'">
-          <form [formGroup]="resetPasswordForm" (ngSubmit)="onResetPasswordSubmit()">
+          <form (ngSubmit)="onResetPasswordSubmit()" [formGroup]="resetPasswordForm">
             <div class="form-group">
               <mat-form-field class="login-input">
-                <input matInput type="password" placeholder="New Password" formControlName="password"
-                       class="form-control" [ngClass]="{ 'is-invalid': resetPasswordSubmitted && resetPasswordF.password.errors }">
+                <input [ngClass]="{ 'is-invalid': resetPasswordSubmitted && resetPasswordF.password.errors }" class="form-control" formControlName="password" matInput
+                       placeholder="New Password"
+                       type="password">
               </mat-form-field>
               <div *ngIf="resetPasswordSubmitted && resetPasswordF.password.errors" class="invalid-feedback">
                 <div *ngIf="resetPasswordF.password.errors.required">Password is required</div>
@@ -87,19 +93,23 @@
             </div>
             <div class="form-group">
               <mat-form-field class="login-input">
-                <input matInput type="password" placeholder="Re-enter Password" formControlName="confirmPassword"
-                       class="form-control" [ngClass]="{ 'is-invalid': resetPasswordSubmitted && resetPasswordF.confirmPassword.errors }">
+                <input [ngClass]="{ 'is-invalid': resetPasswordSubmitted && resetPasswordF.confirmPassword.errors }" class="form-control" formControlName="confirmPassword" matInput
+                       placeholder="Re-enter Password"
+                       type="password">
               </mat-form-field>
               <div *ngIf="resetPasswordSubmitted && resetPasswordF.confirmPassword.errors" class="invalid-feedback">
                 <div *ngIf="resetPasswordF.confirmPassword.errors.required">Confirm Password is required</div>
               </div>
               <div *ngIf="resetPasswordSubmitted && !resetPasswordF.confirmPassword.errors" class="invalid-feedback">
-                <div *ngIf="resetPasswordForm.value.password !== resetPasswordForm.value.confirmPassword">Confirm Password does not match the password!</div>
+                <div *ngIf="resetPasswordForm.value.password !== resetPasswordForm.value.confirmPassword">Confirm
+                  Password does not match the password!
+                </div>
               </div>
             </div>
             <div class="form-group text-center">
               <button [disabled]="loading" class="btn btn-primary login-button">Submit</button>
-              <img *ngIf="loading" src="data:image/gif;base64,R0lGODlhEAAQAPIAAP///wAAAMLCwkJCQgAAAGJiYoKCgpKSkiH/C05FVFNDQVBFMi4wAwEAAAAh/hpDcmVhdGVkIHdpdGggYWpheGxvYWQuaW5mbwAh+QQJCgAAACwAAAAAEAAQAAADMwi63P4wyklrE2MIOggZnAdOmGYJRbExwroUmcG2LmDEwnHQLVsYOd2mBzkYDAdKa+dIAAAh+QQJCgAAACwAAAAAEAAQAAADNAi63P5OjCEgG4QMu7DmikRxQlFUYDEZIGBMRVsaqHwctXXf7WEYB4Ag1xjihkMZsiUkKhIAIfkECQoAAAAsAAAAABAAEAAAAzYIujIjK8pByJDMlFYvBoVjHA70GU7xSUJhmKtwHPAKzLO9HMaoKwJZ7Rf8AYPDDzKpZBqfvwQAIfkECQoAAAAsAAAAABAAEAAAAzMIumIlK8oyhpHsnFZfhYumCYUhDAQxRIdhHBGqRoKw0R8DYlJd8z0fMDgsGo/IpHI5TAAAIfkECQoAAAAsAAAAABAAEAAAAzIIunInK0rnZBTwGPNMgQwmdsNgXGJUlIWEuR5oWUIpz8pAEAMe6TwfwyYsGo/IpFKSAAAh+QQJCgAAACwAAAAAEAAQAAADMwi6IMKQORfjdOe82p4wGccc4CEuQradylesojEMBgsUc2G7sDX3lQGBMLAJibufbSlKAAAh+QQJCgAAACwAAAAAEAAQAAADMgi63P7wCRHZnFVdmgHu2nFwlWCI3WGc3TSWhUFGxTAUkGCbtgENBMJAEJsxgMLWzpEAACH5BAkKAAAALAAAAAAQABAAAAMyCLrc/jDKSatlQtScKdceCAjDII7HcQ4EMTCpyrCuUBjCYRgHVtqlAiB1YhiCnlsRkAAAOwAAAAAAAAAAAA==" />
+              <img *ngIf="loading"
+                   src="data:image/gif;base64,R0lGODlhEAAQAPIAAP///wAAAMLCwkJCQgAAAGJiYoKCgpKSkiH/C05FVFNDQVBFMi4wAwEAAAAh/hpDcmVhdGVkIHdpdGggYWpheGxvYWQuaW5mbwAh+QQJCgAAACwAAAAAEAAQAAADMwi63P4wyklrE2MIOggZnAdOmGYJRbExwroUmcG2LmDEwnHQLVsYOd2mBzkYDAdKa+dIAAAh+QQJCgAAACwAAAAAEAAQAAADNAi63P5OjCEgG4QMu7DmikRxQlFUYDEZIGBMRVsaqHwctXXf7WEYB4Ag1xjihkMZsiUkKhIAIfkECQoAAAAsAAAAABAAEAAAAzYIujIjK8pByJDMlFYvBoVjHA70GU7xSUJhmKtwHPAKzLO9HMaoKwJZ7Rf8AYPDDzKpZBqfvwQAIfkECQoAAAAsAAAAABAAEAAAAzMIumIlK8oyhpHsnFZfhYumCYUhDAQxRIdhHBGqRoKw0R8DYlJd8z0fMDgsGo/IpHI5TAAAIfkECQoAAAAsAAAAABAAEAAAAzIIunInK0rnZBTwGPNMgQwmdsNgXGJUlIWEuR5oWUIpz8pAEAMe6TwfwyYsGo/IpFKSAAAh+QQJCgAAACwAAAAAEAAQAAADMwi6IMKQORfjdOe82p4wGccc4CEuQradylesojEMBgsUc2G7sDX3lQGBMLAJibufbSlKAAAh+QQJCgAAACwAAAAAEAAQAAADMgi63P7wCRHZnFVdmgHu2nFwlWCI3WGc3TSWhUFGxTAUkGCbtgENBMJAEJsxgMLWzpEAACH5BAkKAAAALAAAAAAQABAAAAMyCLrc/jDKSatlQtScKdceCAjDII7HcQ4EMTCpyrCuUBjCYRgHVtqlAiB1YhiCnlsRkAAAOwAAAAAAAAAAAA=="/>
             </div>
           </form>
         </div>
@@ -114,35 +124,41 @@
 </div>
 
 <div *ngIf="isLoggedIn">
-  <mat-toolbar color="white" class="main-nav mat-elevation-z4">
+  <mat-toolbar class="main-nav mat-elevation-z4" color="white">
 
-    <button mat-icon-button (click)="start.toggle()" class="icon-padding">
+    <button (click)="start.toggle()" class="icon-padding" mat-icon-button>
       <mat-icon aria-hidden="true">menu</mat-icon>
     </button>
-    <div id="logo" class="logo cursor-pointer" routerLink="/">
-      <img *ngIf="!attache" src="../../assets/images/WC_Logo.svg" alt="Witcurve: Admin App">
+    <div class="logo cursor-pointer" id="logo" routerLink="/">
+      <img *ngIf="!attache" alt="Witcurve: Admin App" src="../../assets/images/WC_Logo.svg">
       <img *ngIf="attache" [src]="'../../assets/images/top-logo/' + attache + 'logo.png'" alt="Witcurve: Admin App">
     </div>
 
-    <div *ngIf="canViewDD" class="inline-block" style="margin-left: 40px; margin-top: 16px">
-      <div class="form-group inline-block" *ngIf="uc['currentUser']['type'] === 'SUPER_USER'" style="margin-right: 100px;">
+    <div *ngIf="canViewDD()" class="inline-block" style="margin-left: 40px; margin-top: 16px">
+      <div *ngIf="uc['currentUser']['type'] === 'SUPER_USER'" class="form-group inline-block"
+           style="margin-right: 100px;">
         <label class="bold" for="insti">Institute:</label>
-        <select (ngModelChange)="selectInstitute($event)" class="form-control" id="insti" [(ngModel)]="selectedInstitute">
-          <option *ngFor="let insti of keys(institutes)" [ngValue]="institutes[insti]">{{institutes[insti].name}}</option>
+        <select (ngModelChange)="selectInstitute($event)" [(ngModel)]="selectedInstitute" class="form-control"
+                id="insti">
+          <option *ngFor="let insti of keys(institutes)"
+                  [ngValue]="institutes[insti]">{{institutes[insti].name}}</option>
         </select>
       </div>
 
-      <div class="form-group inline-block" *ngIf="selectedInstitute" style="margin-right: 100px;">
+      <div *ngIf="selectedInstitute" class="form-group inline-block" style="margin-right: 100px;">
         <label class="bold" for="branch">Branch:</label>
-        <select (ngModelChange)="selectBranch($event)" class="form-control" id="branch" [(ngModel)]="selectedBranch">
-          <option *ngFor="let insti of keys(selectedInstitute.schoolMap)" [ngValue]="selectedInstitute.schoolMap[insti]">{{selectedInstitute.schoolMap[insti].name}}</option>
+        <select (ngModelChange)="selectBranch($event)" [(ngModel)]="selectedBranch" class="form-control" id="branch">
+          <option *ngFor="let insti of keys(selectedInstitute.schoolMap)"
+                  [ngValue]="selectedInstitute.schoolMap[insti]">{{selectedInstitute.schoolMap[insti].name}}</option>
         </select>
       </div>
 
-      <div class="form-group inline-block" *ngIf="selectedBranch">
+      <div *ngIf="selectedBranch" class="form-group inline-block">
         <label class="bold" for="school-info">School Board:</label>
-        <select (ngModelChange)="selectSchool($event)" class="form-control" id="school-info" [(ngModel)]="selectedSchool">
-          <option *ngFor="let insti of keys(selectedBranch?.schoolInfos)" [ngValue]="selectedBranch?.schoolInfos[insti]">{{selectedBranch?.schoolInfos[insti]?.board + ' | ' + selectedBranch?.schoolInfos[insti]?.medium}}</option>
+        <select (ngModelChange)="selectSchool($event)" [(ngModel)]="selectedSchool" class="form-control"
+                id="school-info">
+          <option *ngFor="let insti of keys(selectedBranch?.schoolInfos)"
+                  [ngValue]="selectedBranch?.schoolInfos[insti]">{{selectedBranch?.schoolInfos[insti]?.board + ' | ' + selectedBranch?.schoolInfos[insti]?.medium}}</option>
         </select>
       </div>
     </div>
@@ -150,277 +166,303 @@
     <!-- This fills the remaining space of the current row -->
     <span class="fill-remaining-space"></span>
 
-    <span class="greetings" *ngIf="uc">
+    <span *ngIf="uc" class="greetings">
       {{'Welcome ' + uc.currentUser.firstName}}
     </span>
 
     <mat-menu #appMenu="matMenu">
-      <button mat-menu-item (click)="goToAccount()">Account</button>
-      <button mat-menu-item (click)="logout()">Logout</button>
+      <button (click)="goToAccount()" mat-menu-item>Account</button>
+      <button (click)="logout()" mat-menu-item>Logout</button>
     </mat-menu>
 
-    <button mat-icon-button [matMenuTriggerFor]="appMenu">
+    <button [matMenuTriggerFor]="appMenu" mat-icon-button>
       <mat-icon>account_box</mat-icon>
     </button>
   </mat-toolbar>
 
   <mat-sidenav-container class="sidenav-container">
 
-    <mat-sidenav class="mat-elevation-z10 background-dark" #start [opened]="open" fixedTopGap="64" [mode]="mode" fixedInViewport="true"
+    <mat-sidenav #start [mode]="mode" [opened]="open" class="mat-elevation-z10 background-dark" fixedInViewport="true"
+                 fixedTopGap="64"
                  style="width:240px;">
-        <div class="expanded-side-nav">
-          <ul class="nav-list">
-            <li>
-              <div class="solo-link" >
-                <a [routerLink]="['/']">
-                  <img class="sidebar-icon" src="../../assets/images/icons/home.png" alt="H">
-                  <span class="expanded-nav-titles witcurve-blue">Home</span>
+      <div class="expanded-side-nav">
+        <ul class="nav-list">
+          <li>
+            <div class="solo-link">
+              <a [routerLink]="['/']">
+                <img alt="H" class="sidebar-icon" src="../../assets/images/icons/home.png">
+                <span class="expanded-nav-titles witcurve-blue">Home</span>
+              </a>
+            </div>
+          </li>
+          <li *ngIf="!authoritiesService.isTeachingStaff()">
+            <mat-accordion>
+              <mat-expansion-panel [expanded]="false">
+                <mat-expansion-panel-header>
+                  <mat-panel-title>
+                    <div>
+                      <img alt="H" class="sidebar-icon" src="../../assets/images/icons/analytics.png">
+                      <span class="expanded-nav-titles witcurve-blue">Analytics</span></div>
+                  </mat-panel-title>
+                </mat-expansion-panel-header>
+                <a [routerLink]="['/analytics/staff_attendance']" class="side-nav-details" routerLinkActive="active">
+                  &nbsp;Staff Attendance
                 </a>
-              </div>
-            </li>
-            <li *ngIf="true">
-              <mat-accordion>
-                <mat-expansion-panel [expanded]="false">
-                  <mat-expansion-panel-header>
-                    <mat-panel-title>
-                      <div>
-                        <img class="sidebar-icon" src="../../assets/images/icons/analytics.png" alt="H">
-                        <span class="expanded-nav-titles witcurve-blue">Analytics</span></div>
-                    </mat-panel-title>
-                  </mat-expansion-panel-header>
-                  <a class="side-nav-details" [routerLink]="['/analytics/staff_attendance']" routerLinkActive="active">
-                    &nbsp;Staff Attendance
-                  </a>
-                  <a class="side-nav-details" [routerLink]="['/analytics/student_attendance']" routerLinkActive="active">
-                    &nbsp;Student Attendance
-                  </a>
-                  <a class="side-nav-details" [routerLink]="['/analytics/staff_performance']" routerLinkActive="active">
-                    &nbsp;Staff Performance
-                  </a>
-                  <a class="side-nav-details" [routerLink]="['/analytics/student_performance']" routerLinkActive="active">
-                    &nbsp;Student Performance
-                  </a>
-                </mat-expansion-panel>
-              </mat-accordion>
-            </li>
-            <li *ngIf="authoritiesService.isHrManagementManager()">
-              <mat-accordion>
-                <mat-expansion-panel [expanded]="true">
-                  <mat-expansion-panel-header>
-                    <mat-panel-title>
-                      <div>
-                        <img class="sidebar-icon" src="../../assets/images/icons/hr.png" alt="H">
-                        <span class="expanded-nav-titles witcurve-blue">HR Management</span></div>
-                    </mat-panel-title>
-                  </mat-expansion-panel-header>
-                  <a class="side-nav-details" [routerLink]="['/hr_management/staff_directory']" routerLinkActive="active">
-                    &nbsp;Staff Directory
-                  </a>
-                  <a class="side-nav-details" [routerLink]="['/hr_management/staff_attendance']" routerLinkActive="active">
-                    &nbsp;Staff Attendance
-                  </a>
-                  <a class="side-nav-details" [routerLink]="['/hr_management/leave_management']" routerLinkActive="active">
-                    &nbsp;Leave Management
-                  </a>
-                  <a class="side-nav-details" [routerLink]="['/hr_management/sub_allocation']" routerLinkActive="active">
-                    &nbsp;Substitute Allocation
-                  </a>
-                  <a class="side-nav-details" [routerLink]="['/hr_management/staff_payroll']" routerLinkActive="active">
-                    &nbsp;Payroll
-                  </a>
-                  <a class="side-nav-details" [routerLink]="['/hr_management/add_staff']" routerLinkActive="active">
-                    &nbsp;Add New Staff
-                  </a>
-                  <a class="side-nav-details" [routerLink]="['/hr_management/import']" routerLinkActive="active">
-                    &nbsp;Bulk Staff Import
-                  </a>
-                </mat-expansion-panel>
-              </mat-accordion>
-            </li>
-            <li *ngIf="authoritiesService.isStudentManager()">
-              <mat-accordion>
-                <mat-expansion-panel>
-                  <mat-expansion-panel-header>
-                    <mat-panel-title>
-                      <div>
-                        <img class="sidebar-icon" src="../../assets/images/icons/student.png" alt="H">
-                        <span class="expanded-nav-titles witcurve-blue">Student Information</span></div>
-                    </mat-panel-title>
-                  </mat-expansion-panel-header>
-                  <a class="side-nav-details" [routerLink]="['/student_info/student_directory']" routerLinkActive="active">
-                    &nbsp;Student Directory
-                  </a>
-                  <a class="side-nav-details" [routerLink]="['/student_info/student_attendance']" routerLinkActive="active">
-                    &nbsp;Student Attendance
-                  </a>
-                  <a class="side-nav-details" [routerLink]="['/student_info/leave_management']" routerLinkActive="active">
-                    &nbsp;Leave Management
-                  </a>
-                  <a *ngIf="authoritiesService.canAddEditStudent()" class="side-nav-details" [routerLink]="['/student_info/add_student']" routerLinkActive="active">
-                    &nbsp;Add Student
-                  </a>
-                  <a *ngIf="authoritiesService.canAddEditStudent()" class="side-nav-details" [routerLink]="['/student_info/import']" routerLinkActive="active">
-                    &nbsp;Bulk Student Import
-                  </a>
-                </mat-expansion-panel>
-              </mat-accordion>
-            </li>
-            <li *ngIf="authoritiesService.isAcademicManager()">
-              <mat-accordion>
-                <mat-expansion-panel>
-                  <mat-expansion-panel-header>
-                    <mat-panel-title>
-                      <div>
-                        <img class="sidebar-icon" src="../../assets/images/icons/academics.png" alt="H">
-                        <span class="expanded-nav-titles witcurve-blue">Academics</span></div>
-                    </mat-panel-title>
-                  </mat-expansion-panel-header>
-                  <a class="side-nav-details" [routerLink]="['/academics/syllabus']" routerLinkActive="active">
-                    &nbsp;Syllabus
-                  </a>
-                  <a class="side-nav-details" [routerLink]="['/academics/results']" routerLinkActive="active">
-                    &nbsp;Results
-                  </a>
-                  <a class="side-nav-details" [routerLink]="['/academics/exam']" routerLinkActive="active">
-                    &nbsp;Exam
-                  </a>
-                  <a class="side-nav-details" [routerLink]="['/academics/set_target']" routerLinkActive="active">
-                    &nbsp;Set Target
-                  </a>
-                  <a class="side-nav-details" [routerLink]="['/academics/track_target']" routerLinkActive="active">
-                    &nbsp;Track Target
-                  </a>
-                  <a *ngIf="authoritiesService.isTeachingStaff()" class="side-nav-details" [routerLink]="['/academics/time_table']" routerLinkActive="active">
-                    &nbsp;Time Table
-                  </a>
-                </mat-expansion-panel>
-              </mat-accordion>
-            </li>
-            <li *ngIf="authoritiesService.isCurriculumSetupManager()">
-              <mat-accordion>
-                <mat-expansion-panel>
-                  <mat-expansion-panel-header>
-                    <mat-panel-title>
-                      <div>
-                        <img class="sidebar-icon" src="../../assets/images/icons/curriculum.png" alt="H">
-                        <span class="expanded-nav-titles witcurve-blue">Curriculum Setup</span>
-                      </div>
-                    </mat-panel-title>
-                  </mat-expansion-panel-header>
-                  <a class="side-nav-details" [routerLink]="['/curriculum_setup/add_class_section']" routerLinkActive="active">
-                    &nbsp;Add Class/Section
-                  </a>
-                  <a class="side-nav-details" [routerLink]="['/curriculum_setup/add_subject_course']" routerLinkActive="active">
-                    &nbsp;Assign Subject/Course
-                  </a>
-                  <a class="side-nav-details" [routerLink]="['/curriculum_setup/assign_faculty']" routerLinkActive="active">
-                    &nbsp;Assign Faculty
-                  </a>
-                  <a class="side-nav-details" [routerLink]="['/curriculum_setup/setup_time_table']" routerLinkActive="active">
-                    &nbsp;Setup Timetable
-                  </a>
-                  <a class="side-nav-details" [routerLink]="['/curriculum_setup/section_timetable']" routerLinkActive="active">
-                    &nbsp;Map Timetable
-                  </a>
-                </mat-expansion-panel>
-              </mat-accordion>
-            </li>
-            <li *ngIf="authoritiesService.isInteractionManager()">
-              <mat-accordion>
-                <mat-expansion-panel>
-                  <mat-expansion-panel-header>
-                    <mat-panel-title>
-                      <div>
-                        <img class="sidebar-icon" src="../../assets/images/icons/interaction.png" alt="H">
-                        <span class="expanded-nav-titles witcurve-blue">Interaction</span>
-                      </div>
-                    </mat-panel-title>
-                  </mat-expansion-panel-header>
-                  <a *ngIf="authoritiesService.isTeachingStaff()" class="side-nav-details" [routerLink]="['/interaction/staff_in_app']" routerLinkActive="active">
-                    &nbsp;In App Message
-                  </a>
-                  <a *ngIf="!authoritiesService.isTeachingStaff()" class="side-nav-details" [routerLink]="['/interaction/admin_in_app']" routerLinkActive="active">
-                    &nbsp;In App Message
-                  </a>
-                  <a *ngIf="!authoritiesService.isTeachingStaff()" class="side-nav-details" [routerLink]="['/interaction/staff_messages']" routerLinkActive="active">
-                    &nbsp;Staff Message
-                  </a>
-                  <a class="side-nav-details" [routerLink]="['/interaction/email']" routerLinkActive="active">
-                    &nbsp;Email
-                  </a>
-                  <a *ngIf="authoritiesService.hasSMSAccess()"
-                     class="side-nav-details" [routerLink]="['/interaction/sms']" routerLinkActive="active">
-                    &nbsp;SMS
-                  </a>
-                </mat-expansion-panel>
-              </mat-accordion>
-            </li>
-            <li>
-              <mat-accordion>
-                <mat-expansion-panel>
-                  <mat-expansion-panel-header>
-                    <mat-panel-title>
-                      <div>
-                        <img class="sidebar-icon" src="../../assets/images/icons/proxy.png" alt="H">
-                        <span class="expanded-nav-titles witcurve-blue">Proxy</span>
-                      </div>
-                    </mat-panel-title>
-                  </mat-expansion-panel-header>
-                  <a class="side-nav-details" [routerLink]="['/proxy/notice']" routerLinkActive="active">
-                    &nbsp;Notice
-                  </a>
-                  <a class="side-nav-details" [routerLink]="['/proxy/tests']" routerLinkActive="active">
-                    &nbsp;Tests
-                  </a>
-                  <a class="side-nav-details" [routerLink]="['/proxy/assignments']" routerLinkActive="active">
-                    &nbsp;Assignments
-                  </a>
-                  <a class="side-nav-details" [routerLink]="['/proxy/diary']" routerLinkActive="active">
-                    &nbsp;Diary
-                  </a>
-                  <a class="side-nav-details" [routerLink]="['/proxy/attendance']" routerLinkActive="active">
-                    &nbsp;Attendance
-                  </a>
-                </mat-expansion-panel>
-              </mat-accordion>
-            </li>
-            <li>
-              <mat-accordion *ngIf="authoritiesService.isConfigManager()">
-                <mat-expansion-panel>
-                  <mat-expansion-panel-header>
-                    <mat-panel-title>
-                      <div>
-                        <img class="sidebar-icon" src="../../assets/images/icons/settings.png" alt="H">
-                        <span class="expanded-nav-titles witcurve-blue">Settings</span>
-                      </div>
-                    </mat-panel-title>
-                  </mat-expansion-panel-header>
-                  <a class="side-nav-details" [routerLink]="['/settings/general_settings']" routerLinkActive="active">
-                    &nbsp;General Settings
-                  </a>
-                  <a class="side-nav-details" [routerLink]="['/settings/define_grades']" routerLinkActive="active">
-                    &nbsp;Define Grades
-                  </a>
-                  <a class="side-nav-details" [routerLink]="['/settings/payroll_cycle']" routerLinkActive="active">
-                    &nbsp;Payroll Cycle
-                  </a>
-                  <a class="side-nav-details" [routerLink]="['/settings/notifications']" routerLinkActive="active">
-                    &nbsp;Notification
-                  </a>
-                  <a class="side-nav-details" [routerLink]="['/settings/mark_events']" routerLinkActive="active">
-                    &nbsp;Mark Events
-                  </a>
-                </mat-expansion-panel>
-              </mat-accordion>
-            </li>
-          </ul>
+                <a [routerLink]="['/analytics/student_attendance']" class="side-nav-details" routerLinkActive="active">
+                  &nbsp;Student Attendance
+                </a>
+                <a [routerLink]="['/analytics/staff_performance']" class="side-nav-details" routerLinkActive="active">
+                  &nbsp;Staff Performance
+                </a>
+                <a [routerLink]="['/analytics/student_performance']" class="side-nav-details" routerLinkActive="active">
+                  &nbsp;Student Performance
+                </a>
+              </mat-expansion-panel>
+            </mat-accordion>
+          </li>
+          <li *ngIf="authoritiesService.isHrManagementManager()">
+            <mat-accordion>
+              <mat-expansion-panel [expanded]="true">
+                <mat-expansion-panel-header>
+                  <mat-panel-title>
+                    <div>
+                      <img alt="H" class="sidebar-icon" src="../../assets/images/icons/hr.png">
+                      <span class="expanded-nav-titles witcurve-blue">HR Management</span></div>
+                  </mat-panel-title>
+                </mat-expansion-panel-header>
+                <a [routerLink]="['/hr_management/staff_directory']" class="side-nav-details" routerLinkActive="active">
+                  &nbsp;Staff Directory
+                </a>
+                <a [routerLink]="['/hr_management/staff_attendance']" class="side-nav-details"
+                   routerLinkActive="active">
+                  &nbsp;Staff Attendance
+                </a>
+                <a [routerLink]="['/hr_management/leave_management']" class="side-nav-details"
+                   routerLinkActive="active">
+                  &nbsp;Leave Management
+                </a>
+                <a [routerLink]="['/hr_management/sub_allocation']" class="side-nav-details" routerLinkActive="active">
+                  &nbsp;Substitute Allocation
+                </a>
+                <a [routerLink]="['/hr_management/staff_payroll']" class="side-nav-details" routerLinkActive="active">
+                  &nbsp;Payroll
+                </a>
+                <a [routerLink]="['/hr_management/add_staff']" class="side-nav-details" routerLinkActive="active">
+                  &nbsp;Add New Staff
+                </a>
+                <a [routerLink]="['/hr_management/import']" class="side-nav-details" routerLinkActive="active">
+                  &nbsp;Bulk Staff Import
+                </a>
+              </mat-expansion-panel>
+            </mat-accordion>
+          </li>
+          <li *ngIf="authoritiesService.isStudentManager()">
+            <mat-accordion>
+              <mat-expansion-panel>
+                <mat-expansion-panel-header>
+                  <mat-panel-title>
+                    <div>
+                      <img alt="H" class="sidebar-icon" src="../../assets/images/icons/student.png">
+                      <span class="expanded-nav-titles witcurve-blue">Student Information</span></div>
+                  </mat-panel-title>
+                </mat-expansion-panel-header>
+                <a [routerLink]="['/student_info/student_directory']" class="side-nav-details"
+                   routerLinkActive="active">
+                  &nbsp;Student Directory
+                </a>
+                <a [routerLink]="['/student_info/student_attendance']" class="side-nav-details"
+                   routerLinkActive="active">
+                  &nbsp;Student Attendance
+                </a>
+                <a [routerLink]="['/student_info/leave_management']" class="side-nav-details" routerLinkActive="active">
+                  &nbsp;Leave Management
+                </a>
+                <a *ngIf="authoritiesService.canAddEditStudent()" [routerLink]="['/student_info/add_student']"
+                   class="side-nav-details" routerLinkActive="active">
+                  &nbsp;Add Student
+                </a>
+                <a *ngIf="authoritiesService.canAddEditStudent()" [routerLink]="['/student_info/import']"
+                   class="side-nav-details" routerLinkActive="active">
+                  &nbsp;Bulk Student Import
+                </a>
+              </mat-expansion-panel>
+            </mat-accordion>
+          </li>
+          <li *ngIf="authoritiesService.isAcademicManager()">
+            <mat-accordion>
+              <mat-expansion-panel>
+                <mat-expansion-panel-header>
+                  <mat-panel-title>
+                    <div>
+                      <img alt="H" class="sidebar-icon" src="../../assets/images/icons/academics.png">
+                      <span class="expanded-nav-titles witcurve-blue">Academics</span></div>
+                  </mat-panel-title>
+                </mat-expansion-panel-header>
+                <a [routerLink]="['/academics/syllabus']" class="side-nav-details" routerLinkActive="active">
+                  &nbsp;Syllabus
+                </a>
+                <a [routerLink]="['/academics/exam']" class="side-nav-details" routerLinkActive="active">
+                  &nbsp;Exam
+                </a>
+                <a [routerLink]="['/academics/results']" class="side-nav-details" routerLinkActive="active">
+                  &nbsp;Results
+                </a>
+                <a *ngIf="authoritiesService.isCurriculumSetupManager() && !authoritiesService.isTeachingStaff()"
+                   [routerLink]="['/academics/set_target']" class="side-nav-details" routerLinkActive="active">
+                  &nbsp;Set Target
+                </a>
+                <a [routerLink]="['/academics/track_target']" class="side-nav-details" routerLinkActive="active">
+                  &nbsp;Track Target
+                </a>
+                <a *ngIf="authoritiesService.isTeachingStaff()" [routerLink]="['/academics/time_table']"
+                   class="side-nav-details" routerLinkActive="active">
+                  &nbsp;My Time Table
+                </a>
+                <a *ngIf="!authoritiesService.isTeachingStaff()" [routerLink]="['/academics/staff_time_table']"
+                   class="side-nav-details" routerLinkActive="active">
+                  &nbsp;Staff Time Table
+                </a>
+              </mat-expansion-panel>
+            </mat-accordion>
+          </li>
+          <li *ngIf="authoritiesService.isCurriculumSetupManager()">
+            <mat-accordion>
+              <mat-expansion-panel>
+                <mat-expansion-panel-header>
+                  <mat-panel-title>
+                    <div>
+                      <img alt="H" class="sidebar-icon" src="../../assets/images/icons/curriculum.png">
+                      <span class="expanded-nav-titles witcurve-blue">Curriculum Setup</span>
+                    </div>
+                  </mat-panel-title>
+                </mat-expansion-panel-header>
+                <a [routerLink]="['/curriculum_setup/add_class_section']" class="side-nav-details"
+                   routerLinkActive="active">
+                  &nbsp;Add Class/Section
+                </a>
+                <a [routerLink]="['/curriculum_setup/add_subject_course']" class="side-nav-details"
+                   routerLinkActive="active">
+                  &nbsp;Assign Subject/Course
+                </a>
+                <a [routerLink]="['/curriculum_setup/assign_faculty']" class="side-nav-details"
+                   routerLinkActive="active">
+                  &nbsp;Assign Faculty
+                </a>
+                <a [routerLink]="['/curriculum_setup/setup_time_table']" class="side-nav-details"
+                   routerLinkActive="active">
+                  &nbsp;Setup Timetable
+                </a>
+                <a [routerLink]="['/curriculum_setup/section_timetable']" class="side-nav-details"
+                   routerLinkActive="active">
+                  &nbsp;Map Timetable
+                </a>
+              </mat-expansion-panel>
+            </mat-accordion>
+          </li>
+          <li *ngIf="authoritiesService.isInteractionManager()">
+            <mat-accordion>
+              <mat-expansion-panel>
+                <mat-expansion-panel-header>
+                  <mat-panel-title>
+                    <div>
+                      <img alt="H" class="sidebar-icon" src="../../assets/images/icons/interaction.png">
+                      <span class="expanded-nav-titles witcurve-blue">Interaction</span>
+                    </div>
+                  </mat-panel-title>
+                </mat-expansion-panel-header>
+                <a *ngIf="authoritiesService.isTeachingStaff()" [routerLink]="['/interaction/staff_in_app']"
+                   class="side-nav-details" routerLinkActive="active">
+                  &nbsp;My Mail
+                </a>
+                <a *ngIf="!authoritiesService.isTeachingStaff()" [routerLink]="['/interaction/admin_in_app']"
+                   class="side-nav-details" routerLinkActive="active">
+                  &nbsp;My Mail
+                </a>
+                <a *ngIf="!authoritiesService.isTeachingStaff()" [routerLink]="['/interaction/staff_messages']"
+                   class="side-nav-details" routerLinkActive="active">
+                  &nbsp;Staff Message
+                </a>
+                <a *ngIf="!authoritiesService.isTeachingStaff()" [routerLink]="['/interaction/email']"
+                   class="side-nav-details" routerLinkActive="active">
+                  &nbsp;Email
+                </a>
+                <a *ngIf="!authoritiesService.isTeachingStaff()"
+                   [routerLink]="['/interaction/sms']" class="side-nav-details" routerLinkActive="active">
+                  &nbsp;SMS
+                </a>
+              </mat-expansion-panel>
+            </mat-accordion>
+          </li>
+          <li>
+            <mat-accordion>
+              <mat-expansion-panel>
+                <mat-expansion-panel-header>
+                  <mat-panel-title>
+                    <div>
+                      <img alt="H" class="sidebar-icon" src="../../assets/images/icons/proxy.png">
+                      <span class="expanded-nav-titles witcurve-blue" *ngIf="authoritiesService.isTeachingStaff()">My Tasks</span>
+                      <span class="expanded-nav-titles witcurve-blue" *ngIf="!authoritiesService.isTeachingStaff()">Proxy</span>
+                    </div>
+                  </mat-panel-title>
+                </mat-expansion-panel-header>
+                <a [routerLink]="['/proxy/notice']" class="side-nav-details" routerLinkActive="active">
+                  &nbsp;Notice
+                </a>
+                <a [routerLink]="['/proxy/tests']" class="side-nav-details" routerLinkActive="active">
+                  &nbsp;Tests
+                </a>
+                <a [routerLink]="['/proxy/assignments']" class="side-nav-details" routerLinkActive="active">
+                  &nbsp;Assignments
+                </a>
+                <a [routerLink]="['/proxy/diary']" class="side-nav-details" routerLinkActive="active">
+                  &nbsp;Diary
+                </a>
+                <a [routerLink]="['/proxy/attendance']" class="side-nav-details" routerLinkActive="active" *ngIf="showAttendance()">
+                  &nbsp;Attendance
+                </a>
+              </mat-expansion-panel>
+            </mat-accordion>
+          </li>
+          <li>
+            <mat-accordion *ngIf="authoritiesService.isConfigManager()">
+              <mat-expansion-panel>
+                <mat-expansion-panel-header>
+                  <mat-panel-title>
+                    <div>
+                      <img alt="H" class="sidebar-icon" src="../../assets/images/icons/settings.png">
+                      <span class="expanded-nav-titles witcurve-blue">Settings</span>
+                    </div>
+                  </mat-panel-title>
+                </mat-expansion-panel-header>
+                <a [routerLink]="['/settings/general_settings']" class="side-nav-details" routerLinkActive="active">
+                  &nbsp;General Settings
+                </a>
+                <a [routerLink]="['/settings/define_grades']" class="side-nav-details" routerLinkActive="active">
+                  &nbsp;Define Grades
+                </a>
+                <a [routerLink]="['/settings/payroll_cycle']" class="side-nav-details" routerLinkActive="active">
+                  &nbsp;Payroll Cycle
+                </a>
+                <a *ngIf="authoritiesService.isSchoolAdmin()" [routerLink]="['/settings/notifications']" class="side-nav-details" routerLinkActive="active">
+                  &nbsp;Notification
+                </a>
+                <a [routerLink]="['/settings/mark_events']" class="side-nav-details" routerLinkActive="active">
+                  &nbsp;Mark Events
+                </a>
+              </mat-expansion-panel>
+            </mat-accordion>
+          </li>
+        </ul>
 
-        </div>
+      </div>
 
     </mat-sidenav>
 
     <mat-sidenav-content style="margin-top:64px; padding: 0 0 0 20px;">
-      <div style="margin: 10px;">
+      <div style="margin: 10px; position: relative;">
+        <div *ngIf="foundError()" class="error-main">
+          <div>Oops! something went wrong<br>Please try after some time</div>
+        </div>
         <div>
           <app-breadcrumb></app-breadcrumb>
         </div>
@@ -431,12 +473,12 @@
 
   </mat-sidenav-container>
 
-  <div class="no-school" *ngIf="!selectedSchool">
+  <div *ngIf="!selectedSchool" class="no-school">
     Select School Board to Proceed.
   </div>
 
 
-  <mat-menu x-position="before" #menu="matMenu">
+  <mat-menu #menu="matMenu" x-position="before">
     <button mat-menu-item routerLink="/profile">
       <mat-icon aria-hidden="true">settings</mat-icon>
       Settings

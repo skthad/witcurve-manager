@@ -45,7 +45,7 @@ export class AddStudentComponent implements OnInit {
         }
       });
     } else {
-      this.toastr.error('No Access to edit Student Info', 'Error', { closeButton: true });
+      this.toastr.error('No access to edit Student Info', 'Error', { closeButton: true });
       this.router.navigate([`/`]);
     }
   }

@@ -249,6 +249,13 @@ export class CreateAssignmentComponent implements OnInit, OnDestroy {
     });
   }
 
+  isAssignmentDateAfterToday(assignment) {
+    if (assignment) {
+      return new Date().getTime() < new Date(assignment.date).getTime();
+    }
+    return false;
+  }
+
   ngOnDestroy() {
     this.subscriptionList.forEach((s) => s.unsubscribe());
     this.subscriptionList = [];

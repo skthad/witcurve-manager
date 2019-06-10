@@ -113,3 +113,27 @@ mat-button-toggle.cdk-mouse-focused {
     z-index: 2000;
   }
 }
+
+.exam-basic-details {
+  background-color: #ffffff;
+  padding: 30px;
+}
+
+.exam-course-details {
+  background-color: #ffffff;
+  padding: 10px;
+  .exam-ecd-detail {
+    display: flex;
+    justify-content: space-around;
+    padding: 10px;
+  }
+  .exam-ecd-grade {
+    width: 150px;
+  }
+  .exam-ecd-slot {
+    width: 200px;
+  }
+  .exam-ecd-course {
+    width: 200px;
+  }
+}

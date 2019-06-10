@@ -37,7 +37,8 @@ export class SectionTimetableComponent implements OnInit {
                 private globalService: GlobalService,
                 private authoritiesService: AuthoritiesService,
                 private authenticationService: AuthenticationService,
-                private router: Router) {}
+                private router: Router,
+                private confirmPopupService: ConfirmPopupService) {}
 
     ngOnInit() {
       this.userContext = this.authenticationService.getUserContext();
@@ -45,6 +46,10 @@ export class SectionTimetableComponent implements OnInit {
         this.router.navigate(['/']);
       } else {
         this.userAccessHasWrite = this.authoritiesService.hasCurriculumSetupFullAccess();
+
+        this.subscriptionList.push(this.confirmPopupService.confirmDelete.subscribe((id) => {
+          this.confirmDeleteSCD(id);
+        }));
       }
     }
 
@@ -85,10 +90,12 @@ export class SectionTimetableComponent implements OnInit {
       this.timeTableList = [];
       for (const dt of data) {
         const stTime = this.globalService.convertTimeValuetoTime(dt.start);
+        const stTimeWithMedirian = this.globalService.addAMorPMtoTime(stTime);
         const endTime = this.globalService.addDurationToTime(stTime, dt.duration);
+        const endTimeWithMedirian = this.globalService.addAMorPMtoTime(endTime);
         const timeTable = {
           startTime: dt.start,
-          label: `${stTime} - ${endTime}`,
+          label: `${stTimeWithMedirian} - ${endTimeWithMedirian}`,
           gsdId: dt.id,
           recess: dt.recess,
           details: {},
@@ -268,6 +275,25 @@ export class SectionTimetableComponent implements OnInit {
           }
         }
       }
+    }
+
+    deleteScd(scd) {
+      /*** send the object that you want to get in return after confirming delete in confirmPopupService here as data***/
+      this.confirmPopupService.showPopup.emit({
+        data: scd.scdId,
+        popUpHeader: 'Delete',
+        completeMessage: `Are you Sure? Do you want to delete assignment: ${scd.courseCode} and ${scd.teacherName}`
+      });
+    }
+
+    confirmDeleteSCD(id) {
+      this.standardService.deleteSCD(id).subscribe((data) => {
+        this.updateCourseTeacherDetails();
+        this.toastr.success('Sucessfully deleted', 'Success', { closeButton: true });
+      }, error => {
+        console.log(error);
+        this.toastr.error(error, 'Error', { closeButton: true });
+      });
     }
 
     saveSectionDetails($event) {

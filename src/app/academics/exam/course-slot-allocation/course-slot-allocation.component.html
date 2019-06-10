@@ -12,7 +12,10 @@
       <tbody>
       <ng-container *ngIf="selectedGrade">
         <tr *ngFor="let slot of dateSlotsObj[selectedGrade].dateSlots">
-          <td>{{ slot.formattedDate  }}</td>
+          <td>
+            <div class="text-center">{{ slot.formattedDate }}</div>
+            <div *ngIf="slot.isHoliday"  class="text-center" style="font-size: 12px;">(Holiday)</div>
+          </td>
           <td>
             <span *ngIf="slot.num === 1">First Slot</span>
             <span *ngIf="slot.num === 2">Second Slot</span>

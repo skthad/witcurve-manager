@@ -19,7 +19,7 @@
 
 .main-nav {
     position: fixed;
-    top: 0px;
+    top: 0;
     left: 0;
     width: 100%  !important;
     z-index: 5;
@@ -62,9 +62,23 @@ mat-toolbar {
 
 .logo {
   height: inherit;
-  padding: 8px 0;
+  padding: 12px 0;
   img {
     height: 100%;
+  }
+}
+
+.error-main {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #f8f8f8;
+  z-index: 22;
+  div {
+    width: 400px;
+    text-align: center;
+    font-size: 18px;
+    margin: 200px auto;
   }
 }
 

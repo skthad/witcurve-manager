@@ -1,73 +1,48 @@
-<div class="wrapper">
-    <form [formGroup]="firstFormGroup" class="first-form" #form1>
-    <div class="col-num-3">
-      <div class="class-select">
-        <mat-form-field>
-          <mat-select formControlName="selectedGrade" matInput placeholder="Select Grade"
-            (selectionChange)="onChange($event)" required>
-            <mat-option>None</mat-option>
-            <div class="multiple-options" *ngFor="let class of schoolClassList">
-              <mat-option [value]="class">{{class}}</mat-option>
+<div class="results-container">
+  <div class="exam-cards-main">
+    <div *ngIf="showcard && totalElements > 0">
+      <mat-card class="example-card exam-list" *ngFor="let exam of examsData">
+        <mat-card-header class="exam-header">
+          <mat-card-title>
+            {{exam.name}}
+          </mat-card-title>
+          <div class="status-div">
+            <ng-container *ngIf="exam.status === ('PUBLISHED' || 'RESULTS_DECLARED') && !isExamDateAfterToday(exam)">
+              <span class="dot test-conducted-background"></span>
+              TEST CONDUCTED
+            </ng-container>
+            <ng-container *ngIf="exam.status !== 'PUBLISHED' || isExamDateAfterToday(exam)">
+              <span class="dot {{exam.status.toLowerCase()}}-background"></span>
+              {{exam.status.replace('_', " ")}}
+            </ng-container>
+
+          </div>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="exam-content">
+            <div>{{formatDate(exam.startDate)}} &nbsp;-&nbsp; {{formatDate(exam.endDate)}}</div>
+            <hr>
+            <div *ngIf="exam.grades">Classes applicable:
+              <span *ngFor="let grade of exam.grades; let $i = index;">{{grade}}
+                <span *ngIf="$i !== exam.grades.length - 1">, </span>
+              </span>
             </div>
-          </mat-select>
-        </mat-form-field>
-      </div>
-    </div>
-    <!-- <div class="col-num-3">
-      <div class="dates-wrapper">
-        <mat-form-field class="name">
-          <input matInput formControlName="startDate" [matDatepicker]="picker1"
-            matInput placeholder="Start date">
-          <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
-          <mat-datepicker #picker1></mat-datepicker>
-        </mat-form-field>
-        <mat-form-field class="name">
-          <input matInput formControlName="endDate" [matDatepicker]="picker2" matInput
-            placeholder="End date">
-          <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
-          <mat-datepicker #picker2></mat-datepicker>
-        </mat-form-field>
-      </div>
-    </div> -->
-
-    <div class="ex-sub">
-      <button mat-stroked-button (click)="getExams()">Submit</button>
-    </div>
-  </form>
-</div>
-
-<div class="exams-wraper" *ngIf="examsData" >
-  <div class="cards-wrapper"> 
-    <div class="card-wrapper" *ngFor="let exam of examsData">
-      <mat-card>
-        <div class="exam-name">Exam Name : {{exam.name}}</div>
-        <mat-card-actions >
-          <div class="sections-wrapper">
-            <div class="btn-wrapper"  *ngFor="let section of sectionsList">
-                <button mat-stroked-button (click)="showResults(exam.id, section.id)" >Section : {{selectedGrade}} {{section.section}}</button>
+            <div *ngIf="!exam.grades">No class added
             </div>
           </div>
-        </mat-card-actions>
+          <div class="clearfix"></div>
+        </mat-card-content>
+        <div class="exam-footer-view" *ngIf="exam.status !== 'RESULTS_DECLARED'">
+          <button mat-raised-button color="primary" (click)="viewOrAddMarks(exam)"
+                  *ngIf="exam.status === 'PUBLISHED' && !isExamDateAfterToday(exam)">View / Add Marks</button>
+        </div>
       </mat-card>
+      <div class="pagination-div">
+        <mat-paginator [showFirstLastButtons]="true" [length]="totalElements"
+                       [pageSize]="size"
+                       (page)="pageChanged($event)">
+        </mat-paginator>
+      </div>
     </div>
   </div>
-</div>
-
-
-<div class="table-wrapper" *ngIf="tableData && tableData != 1" >
-    <div class="edit-marks">
-        <button mat-stroked-button (click)="editScores()" >Add / Edit Scores</button>
-      </div>
-    <table mat-table [dataSource]="dataSource" matSort class="mat-elevation-z8">
-      <ng-container *ngFor="let disCol of displayedColumns; let colIndex = index" matColumnDef="{{disCol}}">
-          <mat-header-cell *matHeaderCellDef mat-sort-header>{{disCol}}</mat-header-cell>
-          <mat-cell *matCellDef="let element "> {{element[disCol]}}
-          </mat-cell>
-      </ng-container>
-        <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
-        <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
-      </table>
-</div>
-<div class="no-data" *ngIf="!tableData" >
-  <p>No Data Availabale</p>
 </div>

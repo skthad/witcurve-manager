@@ -8,13 +8,14 @@ import html2canvas from 'html2canvas';
 import {ToastrService} from 'ngx-toastr';
 import {MatDialog} from '@angular/material';
 import {ConfirmationDialogComponent} from '../../shared/confirmation-dialog/confirmation-dialog.component';
+import { faFilePdf } from '@fortawesome/free-solid-svg-icons';
 
 @Component({
   selector: 'staff-profile',
   templateUrl: './profile.component.html',
   styleUrls: ['./profile.component.scss']
 })
-export class ProfileComponent implements AfterViewInit {
+export class ProfileComponent {
   @ViewChild('tabGroup') tabGroup;
 
   staffDBId;
@@ -26,6 +27,7 @@ export class ProfileComponent implements AfterViewInit {
   staffInfo;
   responsibilities;
   fullAttendance;
+  faFilePdf = faFilePdf;
 
   inbox = {
     MEETING_REQUEST: {},
@@ -53,10 +55,6 @@ export class ProfileComponent implements AfterViewInit {
     if (ev.index === 2) {
       this.setUpActivityLogs();
     }
-  }
-
-  ngAfterViewInit() {
-    console.log('afterViewInit => ', this.tabGroup.selectedIndex);
   }
 
   setUpActivityLogs() {

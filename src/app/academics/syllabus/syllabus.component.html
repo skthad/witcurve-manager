@@ -1,6 +1,6 @@
 <div class="syllabus">
 <!-- dropdown for course selection -->
-  <div class="class-section-dropdown-divs" *ngIf="isCurriculumSetupManager">
+  <div class="class-section-dropdown-divs" *ngIf="isCurriculumSetupManager || isTeachingStaff">
     <div class="class-dropdown-div">
       <class-dropdown (classChanged)="changeClass($event)"></class-dropdown>
     </div>
@@ -10,7 +10,7 @@
   <div class="row" *ngIf="courseList.length > 0">
     <div class="col-md-2">
       <div class="list-group">
-        <div class="grey">Courses</div>
+        <div class="course-side-nav">Courses</div>
         <a *ngFor="let course of courseList" class="font-12 list-group-item list-group-item-action"
           [ngClass]="selectedCourse && selectedCourse.id == course.id ? 'active' : ''"
           (click)="selectcourse($event, course)">{{course.masterSubject + '(' + course.courseCode + ')'}}</a>
@@ -54,9 +54,9 @@
                     Number of sub topics : {{cont.children.length}}
                     <div *ngIf="!selectedCourse.contentPublished">&nbsp;
                       <i (click)="saveTopic(cont.parent);$event.stopPropagation();" [class]="'fa font-16 link ' + (cont.parent.isEdit ? 'fa-save' : 'fa-pencil')"
-                         title="save/update"></i>&nbsp;&nbsp;
+                         matTooltip="save/update"></i>&nbsp;&nbsp;
                       <i (click)="deleteTopic(cont.parent, topicIndex);$event.stopPropagation();" class="fa fa-trash font-16 link-red"
-                         title="delete"></i>
+                         matTooltip="delete"></i>
                     </div>
                   </mat-panel-description>
                 </mat-expansion-panel-header>
@@ -85,9 +85,9 @@
                             <!-- child content edit/delete-->
                             <mat-panel-description *ngIf="!selectedCourse.contentPublished" class="justify-content-end align-items-center">
                               <i (click)="saveSubTopic(cont, ch);$event.stopPropagation();" [class]="'fa font-16 link ' + (ch.isEdit ? 'fa-save' : 'fa-pencil')"
-                                 title="save/update"></i>&nbsp;&nbsp;
+                                 matTooltip="save/update"></i>&nbsp;&nbsp;
 <!--                              <i (click)="deleteSubTopic(cont, ch, i)" class="fa fa-trash font-16 link-red"
-                                 title="delete"></i>&nbsp;&nbsp;-->
+                                 matTooltip="delete"></i>&nbsp;&nbsp;-->
                             </mat-panel-description>
                           </mat-expansion-panel-header>
 

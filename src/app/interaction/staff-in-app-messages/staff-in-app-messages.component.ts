@@ -71,6 +71,22 @@ export class StaffInAppMessagesComponent implements OnInit {
     });
   }
 
+  getMessageDate(m, type) {
+    if (type === 'inbox') {
+      if (this.userId === m.fromUserId) {
+        return moment(m.toUserLastMessageDate).format('DD/MM/YYYY hh:mmA');
+      } else {
+        return moment(m.fromUserLastMessageDate).format('DD/MM/YYYY hh:mmA');
+      }
+    } else {
+      if (this.userId === m.fromUserId) {
+        return moment(m.fromUserLastMessageDate).format('DD/MM/YYYY hh:mmA');
+      } else {
+        return moment(m.toUserLastMessageDate).format('DD/MM/YYYY hh:mmA');
+      }
+    }
+  }
+
   setUpActivityLogs() {
     forkJoin(
       this.staffService.getActivityLogUserId(this.userId, 'inbox', 'MEETING_REQUEST', this.mrip),

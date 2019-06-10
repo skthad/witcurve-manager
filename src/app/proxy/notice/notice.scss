@@ -97,10 +97,6 @@ $lines-to-show: 3;
 
   .pagination-div {
     height: 55px;
-    ngb-pagination {
-      //position: absolute;
-      //right: 14px;
-    }
   }
 
   table {
@@ -177,7 +173,7 @@ $lines-to-show: 3;
 
 .post-notice-container {
   .notice-body {
-    width: 60%;
+    width: 800px;
     padding: 10px;
     margin: 10px auto;
     background-color: #ffffff;
@@ -227,10 +223,13 @@ $lines-to-show: 3;
 }
 .selected-filters-container {
   padding: 1rem;
-  margin-bottom: 2.5rem;
   background-color: #ffffff;
   border-radius: 0.5rem;
+  min-width: 585px;
+  max-width: 850px;
+  margin: auto;
   margin-top: 20px;
+  margin-bottom: 2.5rem;
 
   .single-filter-tag {
     display: inline-block;

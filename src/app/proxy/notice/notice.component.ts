@@ -2,7 +2,6 @@ import { Component, OnDestroy, OnInit, ViewChild, ChangeDetectorRef } from '@ang
 import { StaffService } from '../../_service/staff.service';
 import { Subscription } from 'rxjs';
 import { AuthenticationService } from '../../_service/auth.service';
-import { MatPaginator, MatTableDataSource, MatSort } from '@angular/material';
 import * as moment from 'moment';
 import { ToastrService } from 'ngx-toastr';
 import { MessageService } from '../../_service/message.service';
@@ -13,6 +12,8 @@ import { FormBuilder, FormGroup } from '@angular/forms';
 import { RecipentService } from '../../shared/recipents/recipent.service';
 import { StudentService } from '../../_service/student.service';
 import { Router } from '@angular/router';
+import { ConfirmPopupService } from '../../shared/confirm-popup/confirm-popup.service';
+import { SettingsService } from '../../_service/settings.service';
 
 @Component({
   selector: 'app-notice',
@@ -43,7 +44,7 @@ export class NoticeComponent implements OnInit, OnDestroy {
   tagsValueBy='id';
 
   totalElements = 0;
-  page = 1;
+  page = 0;
   size = 5;
 
   noticeData = [];
@@ -59,9 +60,6 @@ export class NoticeComponent implements OnInit, OnDestroy {
   };
 
   displayedColumns: string[] = ['title', 'description', 'date', 'postedBy', 'noticeTo'];
-  dataSource: MatTableDataSource<any>;
-  @ViewChild(MatPaginator) paginator: MatPaginator;
-  @ViewChild(MatSort) sort: MatSort;
 
   subscriptionList: Subscription[] = [];
 
@@ -80,8 +78,11 @@ export class NoticeComponent implements OnInit, OnDestroy {
               private globalService: GlobalService,
               private staffService: StaffService,
               private messService: MessageService,
+              private settingsService: SettingsService,
+              private toastr: ToastrService,
               private authoritiesService: AuthoritiesService,
               private cdRef: ChangeDetectorRef,
+              private confirmPopupService: ConfirmPopupService,
               private fb: FormBuilder,
               private router: Router) {}
 
@@ -99,6 +100,11 @@ export class NoticeComponent implements OnInit, OnDestroy {
         })
       });
       this.initialSetup();
+      this.subscriptionList.push(
+        this.confirmPopupService.confirmDelete.subscribe((data) => {
+          this.confirmDelete(data.id);
+        }),
+      );
       this.userId = this.userContext.currentUser.id;
       this.schoolInfoId = localStorage.getItem('schoolInfoId');
       this.isTeachingStaff = this.userContext.currentUser.type === 'TEACHING_STAFF';
@@ -114,6 +120,9 @@ export class NoticeComponent implements OnInit, OnDestroy {
       }
       //
       this.autoPopulateTags();
+      if (this.isTeachingStaff) {
+        this.getNotices();
+      }
     }
   }
 
@@ -159,19 +168,19 @@ export class NoticeComponent implements OnInit, OnDestroy {
       const endDate = moment(this.selectedEndDate).format('YYYY-MM-DD');
       const keywords = this.selectedFilters['tags'] ? this.selectedFilters['tags'].join() : '';
       const standardIds = this.selectedSections.join();
-      this.staffService.getNotices(this.userId, this.schoolInfoId, startDate, endDate, keywords, standardIds, this.page - 1, this.size)
+      this.staffService.getNotices(this.userId, this.schoolInfoId, startDate, endDate, keywords, standardIds, this.page, this.size)
         .subscribe((data) => {
           this.totalElements = data.totalElements;
           this.noticeData = data.content;
-          this.dataSource = new MatTableDataSource(data.content);
-          this.dataSource.paginator = this.paginator;
-          this.dataSource.sort = this.sort;
         });
     }
   }
 
-  pageChanged() {
-    this.getNotices();
+  pageChanged($e) {
+    if ($e) {
+      this.page = $e.pageIndex;
+      this.getNotices();
+    }
   }
 
   getAllTags() {
@@ -220,7 +229,7 @@ export class NoticeComponent implements OnInit, OnDestroy {
   }
 
   changeDate(dateType) {
-    this.page = 1;
+    this.page = 0;
     this.getNotices();
     // this.selectedFilters[`filter${dateType}`] = this[`selected${dateType}`];
   }
@@ -247,7 +256,7 @@ export class NoticeComponent implements OnInit, OnDestroy {
       delete this.selectedFilters['tags'];
     }
     this.autoPopulateTags();
-    this.page = 1;
+    this.page = 0;
     this.getNotices();
   }
 
@@ -267,14 +276,14 @@ export class NoticeComponent implements OnInit, OnDestroy {
       }
     }
     if (type !== 'selectedClasses') {
-      this.page = 1;
+      this.page = 0;
       this.getNotices();
     }
   }
 
   changePostNotice(val) {
     if (!val) {
-      this.page = 1;
+      this.page = 0;
       this.getNotices();
       // this.getAllTags();
       this.autoPopulateTags();
@@ -300,8 +309,25 @@ export class NoticeComponent implements OnInit, OnDestroy {
         delete this.selectedFilters['tags'];
       }
     }
-    this.page = 1;
+    this.page = 0;
     this.getNotices();
+  }
+
+  confirmDelete(id) {
+    this.settingsService.deleteEvent(id).subscribe((data) => {
+      this.page = 0;
+      this.toastr.success('Successfully deleted notice', 'Success', { closeButton: true });
+      this.getNotices();
+    }, error => {
+      console.log(error);
+      this.toastr.error(error, 'Error', { closeButton: true });
+    });
+  }
+
+  deleteNotice(notice) {
+    /*** send the object that you want to get in return after confirming delete in confirmPopupService here as data***/
+    this.confirmPopupService.showPopup.emit({data: {id: notice.id, popupType: 'deleteNotice'}, deleteMessage: `notice ${notice.name}`,
+      popUpHeader: 'Are you sure?'});
   }
 
   ngAfterViewChecked()

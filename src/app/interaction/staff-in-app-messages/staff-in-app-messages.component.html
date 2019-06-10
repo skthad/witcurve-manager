@@ -39,15 +39,15 @@
                   </div>
 
                   <div class="col-md-4">
-                    {{m.messageDTOs[0].subject}}
+                    {{m.messageDTOs[0].subject + '(' + moment(m.meetingDate).format('DD/MM/YYYY') + ' ' + gs.addAMorPMtoTime(m.meetingTime) + ')'}}
                   </div>
 
                   <div class="col-md-4">
-                    <div class="inline-block" [ngClass]="m.status.toLowerCase()" *ngIf="m.status != 'PENDING'">
+                    <div class="inline-block" [ngClass]="m.status.toLowerCase()" *ngIf="m.status != 'PENDING' || m.toUserId != userId">
                       {{m.status}}
                     </div>
 
-                    <div class="inline-block" [ngClass]="m.status.toLowerCase()" *ngIf="m.status == 'PENDING'">
+                    <div class="inline-block" [ngClass]="m.status.toLowerCase()" *ngIf="m.status == 'PENDING' && m.toUserId == userId">
                       <button mat-flat-button color="primary" (click)="approveRequest(m)">Approve</button>
                       <button class="margin-left-10" mat-flat-button color="warn" (click)="declineRequest(m)">Decline</button>
                     </div>
@@ -63,16 +63,14 @@
                 <div class="col-md-12 border-top" *ngIf="m.isExpanded">
                   <div class="padding-15">
                     <div class="subject margin-bottom-20">
-                      <b>Subject: {{m.messageDTOs[0].subject}}</b>
+                      <b>Subject: {{m.messageDTOs[0].subject + '(' + moment(m.meetingDate).format('DD/MM/YYYY') + ' ' + gs.addAMorPMtoTime(m.meetingTime) + ')'}}</b>
                     </div>
-                    <div class="thread-unit margin-bottom-20 border-bottom" *ngFor="let tu of m.messageDTOs">
-                      <div class="title">
-                        <i>From: {{tu.fromUserName}}</i>
+                    <div [ngClass]="tu.fromUserId == userId ? 'right-m' : 'left-m'" class="thread-unit margin-bottom-20" *ngFor="let tu of m.messageDTOs">
+                      <div class="title font-10">
+                        <strong>{{tu.fromUserName}}</strong>
                       </div>
                       <div class="message">
-                        {{tu.body}}<br>
-                        Meeting Date: {{moment(m.meetingDate).format('DD/MM/YYYY')}}<br>
-                        Meeting Time: {{gs.convertTimeValuetoTime(m.meetingTime)}}
+                        {{tu.body}}
                       </div>
                     </div>
                   </div>
@@ -87,8 +85,8 @@
                         <textarea [(ngModel)]="m.messageBody" style="height: 100px" required matInput placeholder="Body" autocomplete="new-password"></textarea>
                       </mat-form-field>
                       <div>
-                        <button class="inline-block" mat-flat-button color="primary" (click)="activateReply(m)"><i class="fa fa-close"></i>&nbsp;Cancel</button>
-                        <button class="inline-block margin-left-10" mat-flat-button color="warn" (click)="sendReply(m)"><i class="fa fa-send-o"></i>&nbsp;Send</button>
+                        <button class="inline-block" mat-flat-button color="primary" (click)="activateReply(m)"><i class="fa fa-close"></i>&nbsp;<span class="inline-block">Cancel</span></button>
+                        <button class="inline-block margin-left-10" mat-flat-button color="warn" (click)="sendReply(m)"><i class="fa fa-send-o"></i>&nbsp;<span class="inline-block">Send</span></button>
                       </div>
                     </div>
                   </div>
@@ -96,7 +94,7 @@
               </div>
 
               <div class="margin-top-10">
-                <mat-paginator [length]="inbox['MEETING_REQUEST']['totalElements']"
+                <mat-paginator [showFirstLastButtons]="true" [length]="inbox['MEETING_REQUEST']['totalElements']"
                                [pageSize]="20"
                                [pageSizeOptions]="pageSizeOptions"
                                (page)="changePage($event, 'inbox', 'MEETING_REQUEST')">
@@ -124,7 +122,7 @@
                   </div>
 
                   <div class="col-md-4">
-                    {{ moment(m.createdDate).format('DD/MM/YYYY hh:mmA')}}
+                    {{getMessageDate(m, 'inbox')}}
                     <div class="pull-right">
                       <i *ngIf="isAdmin" (click)="deleteThread(m)" class="fa fa-trash link-red"></i>
                     </div>
@@ -136,9 +134,9 @@
                     <div class="subject margin-bottom-20">
                       <b>Subject: {{m.messageDTOs[0].subject}}</b>
                     </div>
-                    <div class="thread-unit margin-bottom-20 border-bottom" *ngFor="let tu of m.messageDTOs">
-                      <div class="title">
-                        <i>From: {{tu.fromUserName}}</i>
+                    <div [ngClass]="tu.fromUserId == userId ? 'right-m' : 'left-m'" class="thread-unit margin-bottom-20" *ngFor="let tu of m.messageDTOs">
+                      <div class="title font-10">
+                        <strong>{{tu.fromUserName}}</strong>
                       </div>
                       <div class="message">
                         {{tu.body}}
@@ -156,15 +154,15 @@
                         <textarea [(ngModel)]="m.messageBody" style="height: 100px" required matInput placeholder="Body" autocomplete="new-password"></textarea>
                       </mat-form-field>
                       <div>
-                        <button class="inline-block" mat-flat-button color="primary" (click)="activateReply(m)"><i class="fa fa-close"></i>&nbsp;Cancel</button>
-                        <button class="inline-block margin-left-10" mat-flat-button color="warn" (click)="sendReply(m)"><i class="fa fa-send-o"></i>&nbsp;Send</button>
+                        <button class="inline-block" mat-flat-button color="primary" (click)="activateReply(m)"><i class="fa fa-close"></i>&nbsp;<span class="inline-block">Cancel</span></button>
+                        <button class="inline-block margin-left-10" mat-flat-button color="warn" (click)="sendReply(m)"><i class="fa fa-send-o"></i>&nbsp;<span class="inline-block">Send</span></button>
                       </div>
                     </div>
                   </div>
                 </div>
               </div>
               <div class="margin-top-10">
-                <mat-paginator [length]="inbox['PERSONAL']['totalElements']"
+                <mat-paginator [showFirstLastButtons]="true" [length]="inbox['PERSONAL']['totalElements']"
                                [pageSize]="20"
                                [pageSizeOptions]="pageSizeOptions"
                                (page)="changePage($event, 'inbox', 'PERSONAL')">
@@ -192,7 +190,7 @@
                   </div>
 
                   <div class="col-md-4">
-                    {{ moment(m.createdDate).format('DD/MM/YYYY hh:mmA')}}
+                    {{getMessageDate(m, 'inbox')}}
                     <div class="pull-right">
                       <i *ngIf="isAdmin" (click)="deleteThread(m)" class="fa fa-trash link-red"></i>
                     </div>
@@ -204,9 +202,9 @@
                     <div class="subject margin-bottom-20">
                       <b>Subject: {{m.messageDTOs[0].subject}}</b>
                     </div>
-                    <div class="thread-unit margin-bottom-20 border-bottom" *ngFor="let tu of m.messageDTOs">
-                      <div class="title">
-                        <i>From: {{tu.fromUserName}}</i>
+                    <div [ngClass]="tu.fromUserId == userId ? 'right-m' : 'left-m'" class="thread-unit margin-bottom-20" *ngFor="let tu of m.messageDTOs">
+                      <div class="title font-10">
+                        <strong>{{tu.fromUserName}}</strong>
                       </div>
                       <div class="message">
                         {{tu.body}}
@@ -224,15 +222,15 @@
                         <textarea [(ngModel)]="m.messageBody" style="height: 100px" required matInput placeholder="Body" autocomplete="new-password"></textarea>
                       </mat-form-field>
                       <div>
-                        <button class="inline-block" mat-flat-button color="primary" (click)="activateReply(m)"><i class="fa fa-close"></i>&nbsp;Cancel</button>
-                        <button class="inline-block margin-left-10" mat-flat-button color="warn" (click)="sendReply(m)"><i class="fa fa-send-o"></i>&nbsp;Send</button>
+                        <button class="inline-block" mat-flat-button color="primary" (click)="activateReply(m)"><i class="fa fa-close"></i>&nbsp;<span class="inline-block">Cancel</span></button>
+                        <button class="inline-block margin-left-10" mat-flat-button color="warn" (click)="sendReply(m)"><i class="fa fa-send-o"></i>&nbsp;<span class="inline-block">Send</span></button>
                       </div>
                     </div>
                   </div>
                 </div>
               </div>
               <div class="margin-top-10">
-                <mat-paginator [length]="inbox['ADMIN']['totalElements']"
+                <mat-paginator [showFirstLastButtons]="true" [length]="inbox['ADMIN']['totalElements']"
                                [pageSize]="20"
                                [pageSizeOptions]="pageSizeOptions"
                                (page)="changePage($event, 'inbox', 'ADMIN')">
@@ -285,7 +283,7 @@
                   </div>
 
                   <div class="col-md-4">
-                    {{m.messageDTOs[0].subject}}
+                    {{m.messageDTOs[0].subject + '(' + moment(m.meetingDate).format('DD/MM/YYYY') + ' ' + gs.addAMorPMtoTime(m.meetingTime) + ')'}}
                   </div>
 
                   <div class="col-md-4">
@@ -298,19 +296,17 @@
                   </div>
                 </div>
 
-                <div class="col-md-12" *ngIf="m.isExpanded">
+                <div class="col-md-12 border-top" *ngIf="m.isExpanded">
                   <div class="padding-15">
                     <div class="subject margin-bottom-20">
-                      <b>Subject: {{m.messageDTOs[0].subject}}</b>
+                      <b>Subject: {{m.messageDTOs[0].subject + '(' + moment(m.meetingDate).format('DD/MM/YYYY') + ' ' + gs.addAMorPMtoTime(m.meetingTime) + ')'}}</b>
                     </div>
-                    <div class="thread-unit margin-bottom-20" *ngFor="let tu of m.messageDTOs">
-                      <div class="title">
-                        <i>From: {{tu.fromUserName}}</i>
+                    <div [ngClass]="tu.fromUserId == userId ? 'right-m' : 'left-m'" class="thread-unit margin-bottom-20" *ngFor="let tu of m.messageDTOs">
+                      <div class="title font-10">
+                        <strong>{{tu.fromUserName}}</strong>
                       </div>
                       <div class="message">
-                        {{tu.body}}<br>
-                        Meeting Date: {{moment(m.meetingDate).format('DD/MM/YYYY')}}<br>
-                        Meeting Time: {{gs.convertTimeValuetoTime(m.meetingTime)}}
+                        {{tu.body}}
                       </div>
                     </div>
                   </div>
@@ -325,15 +321,15 @@
                         <textarea [(ngModel)]="m.messageBody" style="height: 100px" required matInput placeholder="Body" autocomplete="new-password"></textarea>
                       </mat-form-field>
                       <div>
-                        <button class="inline-block" mat-flat-button color="primary" (click)="activateReply(m)"><i class="fa fa-close"></i>&nbsp;Cancel</button>
-                        <button class="inline-block margin-left-10" mat-flat-button color="warn" (click)="sendReply(m)"><i class="fa fa-send-o"></i>&nbsp;Send</button>
+                        <button class="inline-block" mat-flat-button color="primary" (click)="activateReply(m)"><i class="fa fa-close"></i>&nbsp;<span class="inline-block">Cancel</span></button>
+                        <button class="inline-block margin-left-10" mat-flat-button color="warn" (click)="sendReply(m)"><i class="fa fa-send-o"></i>&nbsp;<span class="inline-block">Send</span></button>
                       </div>
                     </div>
                   </div>
                 </div>
               </div>
               <div class="margin-top-10">
-                <mat-paginator [length]="outbox['MEETING_REQUEST']['totalElements']"
+                <mat-paginator [showFirstLastButtons]="true" [length]="outbox['MEETING_REQUEST']['totalElements']"
                                [pageSize]="20"
                                [pageSizeOptions]="pageSizeOptions"
                                (page)="changePage($event, 'outbox', 'MEETING_REQUEST')">
@@ -361,7 +357,7 @@
                   </div>
 
                   <div class="col-md-4">
-                    {{ moment(m.createdDate).format('DD/MM/YYYY hh:mmA')}}
+                    {{getMessageDate(m, 'outbox')}}
                     <div class="pull-right">
                       <i *ngIf="isAdmin" (click)="deleteThread(m)" class="fa fa-trash link-red"></i>
                     </div>
@@ -373,9 +369,9 @@
                     <div class="subject margin-bottom-20">
                       <b>Subject: {{m.messageDTOs[0].subject}}</b>
                     </div>
-                    <div class="thread-unit margin-bottom-20 border-bottom" *ngFor="let tu of m.messageDTOs">
-                      <div class="title">
-                        <i>From: {{tu.fromUserName}}</i>
+                    <div [ngClass]="tu.fromUserId == userId ? 'right-m' : 'left-m'" class="thread-unit margin-bottom-20" *ngFor="let tu of m.messageDTOs">
+                      <div class="title font-10">
+                        <strong>{{tu.fromUserName}}</strong>
                       </div>
                       <div class="message">
                         {{tu.body}}
@@ -393,15 +389,15 @@
                         <textarea [(ngModel)]="m.messageBody" style="height: 100px" required matInput placeholder="Body" autocomplete="new-password"></textarea>
                       </mat-form-field>
                       <div>
-                        <button class="inline-block" mat-flat-button color="primary" (click)="activateReply(m)"><i class="fa fa-close"></i>&nbsp;Cancel</button>
-                        <button class="inline-block margin-left-10" mat-flat-button color="warn" (click)="sendReply(m)"><i class="fa fa-send-o"></i>&nbsp;Send</button>
+                        <button class="inline-block" mat-flat-button color="primary" (click)="activateReply(m)"><i class="fa fa-close"></i>&nbsp;<span class="inline-block">Cancel</span></button>
+                        <button class="inline-block margin-left-10" mat-flat-button color="warn" (click)="sendReply(m)"><i class="fa fa-send-o"></i>&nbsp;<span class="inline-block">Send</span></button>
                       </div>
                     </div>
                   </div>
                 </div>
               </div>
               <div class="margin-top-10">
-                <mat-paginator [length]="outbox['PERSONAL']['totalElements']"
+                <mat-paginator [showFirstLastButtons]="true" [length]="outbox['PERSONAL']['totalElements']"
                                [pageSize]="20"
                                [pageSizeOptions]="pageSizeOptions"
                                (page)="changePage($event, 'outbox', 'PERSONAL')">
@@ -441,9 +437,9 @@
                     <div class="subject margin-bottom-20">
                       <b>Subject: {{m.messageDTOs[0].subject}}</b>
                     </div>
-                    <div class="thread-unit margin-bottom-20 border-bottom" *ngFor="let tu of m.messageDTOs">
-                      <div class="title">
-                        <i>From: {{tu.fromUserName}}</i>
+                    <div [ngClass]="tu.fromUserId == userId ? 'right-m' : 'left-m'" class="thread-unit margin-bottom-20" *ngFor="let tu of m.messageDTOs">
+                      <div class="title font-10">
+                        <strong>{{tu.fromUserName}}</strong>
                       </div>
                       <div class="message">
                         {{tu.body}}
@@ -453,7 +449,7 @@
                 </div>
               </div>
               <div class="margin-top-10">
-                <mat-paginator [length]="outbox['SUBJECT_NOTE']['totalElements']"
+                <mat-paginator [showFirstLastButtons]="true" [length]="outbox['SUBJECT_NOTE']['totalElements']"
                                [pageSize]="20"
                                [pageSizeOptions]="pageSizeOptions"
                                (page)="changePage($event, 'outbox', 'SUBJECT_NOTE')">
@@ -481,7 +477,7 @@
                   </div>
 
                   <div class="col-md-4">
-                    {{ moment(m.createdDate).format('DD/MM/YYYY hh:mmA')}}
+                    {{getMessageDate(m, 'outbox')}}
                     <div class="pull-right">
                       <i *ngIf="isAdmin" (click)="deleteThread(m)" class="fa fa-trash link-red"></i>
                     </div>
@@ -493,9 +489,9 @@
                     <div class="subject margin-bottom-20">
                       <b>Subject: {{m.messageDTOs[0].subject}}</b>
                     </div>
-                    <div class="thread-unit margin-bottom-20 border-bottom" *ngFor="let tu of m.messageDTOs">
-                      <div class="title">
-                        <i>From: {{tu.fromUserName}}</i>
+                    <div [ngClass]="tu.fromUserId == userId ? 'right-m' : 'left-m'" class="thread-unit margin-bottom-20" *ngFor="let tu of m.messageDTOs">
+                      <div class="title font-10">
+                        <strong>{{tu.fromUserName}}</strong>
                       </div>
                       <div class="message">
                         {{tu.body}}
@@ -513,15 +509,15 @@
                         <textarea [(ngModel)]="m.messageBody" style="height: 100px" required matInput placeholder="Body" autocomplete="new-password"></textarea>
                       </mat-form-field>
                       <div>
-                        <button class="inline-block" mat-flat-button color="primary" (click)="activateReply(m)"><i class="fa fa-close"></i>&nbsp;Cancel</button>
-                        <button class="inline-block margin-left-10" mat-flat-button color="warn" (click)="sendReply(m)"><i class="fa fa-send-o"></i>&nbsp;Send</button>
+                        <button class="inline-block" mat-flat-button color="primary" (click)="activateReply(m)"><i class="fa fa-close"></i>&nbsp;<span class="inline-block">Cancel</span></button>
+                        <button class="inline-block margin-left-10" mat-flat-button color="warn" (click)="sendReply(m)"><i class="fa fa-send-o"></i>&nbsp;<span class="inline-block">Send</span></button>
                       </div>
                     </div>
                   </div>
                 </div>
               </div>
               <div class="margin-top-10">
-                <mat-paginator [length]="outbox['ADMIN']['totalElements']"
+                <mat-paginator [showFirstLastButtons]="true" [length]="outbox['ADMIN']['totalElements']"
                                [pageSize]="20"
                                [pageSizeOptions]="pageSizeOptions"
                                (page)="changePage($event, 'outbox', 'ADMIN')">

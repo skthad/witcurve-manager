@@ -44,7 +44,7 @@ export class AdminInAppMessagesComponent implements OnInit {
     if (!this.uc) {
       this.router.navigate(['/']);
     } else {
-      this.userId = this.uc.currentUser.id;
+      this.userId = this.getAdminUserId();
       this.setUpActivityLogs();
       this.staffService.getStaffListBySchoolInfoId().subscribe(sl => {
         this.staffList = sl;
@@ -52,6 +52,43 @@ export class AdminInAppMessagesComponent implements OnInit {
       this.studentService.getStudentStandardListBySchoolInfoId().subscribe(stl => {
         this.studentList = stl;
       });
+    }
+  }
+
+  getAdminUserId() {
+    const institutes = this.uc.instituteMap;
+    const instiMap = institutes;
+    if (this.schoolInfoId) {
+      // tslint:disable-next-line:forin
+      for (const i in instiMap) {
+        // tslint:disable-next-line:forin
+        for (const j in instiMap[i].schoolMap) {
+          for (const schInfo of instiMap[i].schoolMap[j].schoolInfos) {
+            // tslint:disable-next-line:triple-equals
+            if (schInfo.id == this.schoolInfoId) {
+              return schInfo.mainSchoolInfoUserId;
+            }
+          }
+        }
+      }
+    }
+
+    return null;
+  }
+
+  getMessageDate(m, type) {
+    if (type === 'inbox') {
+      if (this.userId === m.fromUserId) {
+        return moment(m.toUserLastMessageDate).format('DD/MM/YYYY hh:mmA');
+      } else {
+        return moment(m.fromUserLastMessageDate).format('DD/MM/YYYY hh:mmA');
+      }
+    } else {
+      if (this.userId === m.fromUserId) {
+        return moment(m.fromUserLastMessageDate).format('DD/MM/YYYY hh:mmA');
+      } else {
+        return moment(m.toUserLastMessageDate).format('DD/MM/YYYY hh:mmA');
+      }
     }
   }
 

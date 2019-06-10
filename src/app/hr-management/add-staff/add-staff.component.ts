@@ -31,7 +31,7 @@ export class AddStaffComponent implements OnInit {
               private authoritiesService: AuthoritiesService,
               public dialog: MatDialog) {
     if (!this.authoritiesService.canAddEditStaff()) {
-      this.toastr.error('No Access to edit Staff Info', 'Error', { closeButton: true });
+      this.toastr.error('No access to edit Staff Info', 'Error', { closeButton: true });
       this.router.navigate([`/`]);
     } else {
       this.route.params.subscribe(params => {

@@ -59,16 +59,18 @@
         </div>
       </div>
 
-      <div class="col-sm-12 col-md-6">
+      <div class="col-sm-12 col-md-6" *ngIf="userContext.currentUser.type !== 'TEACHING_STAFF'">
         <mat-checkbox class="example-margin" [(ngModel)]="sendAsSMS">Send as SMS</mat-checkbox>
         <mat-checkbox class="example-margin margin-left-25" [(ngModel)]="sendAsEmail">Send as Email</mat-checkbox>
       </div>
 
     </div>
 
-
     <br>
-    <button (click)="postNotice()" mat-raised-button>Post Notice</button>
+    <div mat-dialog-actions style="display: flex; justify-content: space-between;">
+      <button (click)="postNotice()" mat-raised-button class="btn-primary padding-sides-20">Post Notice</button>
+      <button (click)="hideNotice()" mat-raised-button class="btn-primary-border padding-sides-20">Back</button>
+    </div>
   </div>
 
 </div>

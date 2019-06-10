@@ -54,7 +54,7 @@ export class SmsComponent implements OnInit {
       if (this.staffs) {
         messObj['staffList'] = '-1';
       }
-
+      console.log(messObj);
       this.messService.postBulkMessage(messObj).subscribe(data => {
         this.toastr.success('Message Sent', 'Success', { closeButton: true });
       }, err => {

@@ -11,6 +11,8 @@ import { Subscription } from 'rxjs';
 import { ConfirmPopupService } from '../../../shared/confirm-popup/confirm-popup.service';
 import { ToastrService } from 'ngx-toastr';
 import { MatPaginator, MatSort, MatTableDataSource } from '@angular/material';
+import { ExamSyllabusDialog } from './exam-syllabus/exam-syllabus-dialog';
+import { ResultsDialog } from '../../results/results-dialog/results-dialog';
 
 @Component({
   selector: 'app-list-exam',
@@ -29,11 +31,10 @@ export class ListExamComponent implements OnInit, OnDestroy {
   examStatuses = ['DRAFT', 'PUBLISHED', 'CLOSED'];
   subscriptionList: Subscription[] = [];
   totalElements = 0;
-  page = 1;
+  page = 0;
   size = 5;
-  dataSource: MatTableDataSource<any>;
-  @ViewChild(MatPaginator) paginator: MatPaginator;
-  @ViewChild(MatSort) sort: MatSort;
+  isTeachingStaff = false;
+  staffGrades = [];
 
   constructor(private router: Router,
               public dialog: MatDialog,
@@ -55,12 +56,22 @@ export class ListExamComponent implements OnInit, OnDestroy {
       this.subscriptionList.push(
         this.confirmPopupService.confirmDelete.subscribe((data) => {
           if (data.isPublishExam) {
-            this.confirmPublishExam(data.id)
+            this.confirmPublishExam(data.id);
           } else {
             this.deleteExam(data.id);
           }
         }),
       );
+      this.isTeachingStaff = this.userContext.currentUser.type === 'TEACHING_STAFF';
+      this.staffGrades = [];
+      if (this.userContext.staffStandards) {
+        for (const st of this.userContext.staffStandards) {
+          if (!this.staffGrades.includes(st.grade)) {
+            this.staffGrades.push(st.grade);
+          }
+        }
+      }
+
       this.schoolInfoId = localStorage.getItem('schoolInfoId');
       this.showcard = false;
       this.startDate = new Date(this.userContext.currentSessionStartDate);
@@ -75,7 +86,7 @@ export class ListExamComponent implements OnInit, OnDestroy {
 
   showDeleteExamPopup(id, name) {
     /*** send the object that you want to get in return after confirming delete in confirmPopupService here as data***/
-    this.confirmPopupService.showPopup.emit({data: {id: id, popupType: "deleteExam"}, deleteMessage: `exam: ${name}`,
+    this.confirmPopupService.showPopup.emit({data: {id: id, popupType: 'deleteExam'}, deleteMessage: `exam: ${name}`,
       popUpHeader: 'Are you sure?'});
   }
 
@@ -87,24 +98,48 @@ export class ListExamComponent implements OnInit, OnDestroy {
     const startDate= moment(this.startDate).format('YYYY-MM-DD');
     const endDate= moment(this.endDate).format('YYYY-MM-DD');
     const schoolInfo = this.schoolInfoId;
-    this.examService.getExamsBySchoolInfo(schoolInfo, startDate, endDate, this.page - 1, this.size).subscribe((data) => {
+    let request = null;
+
+    if (this.userContext.currentUser.type !== 'TEACHING_STAFF') {
+      request = this.examService.getExamsBySchoolInfo(schoolInfo, startDate, endDate, this.page, this.size);
+    } else {
+      request = this.examService.getExamsBySchoolInfoAndStatuses(schoolInfo, startDate, endDate, this.page, this.size, ['PUBLISHED']);
+    }
+    request.subscribe((data) => {
       this.totalElements = data.totalElements;
       this.examsData = data.content;
       this.showcard = true;
-      this.dataSource = new MatTableDataSource(data.content);
-      this.dataSource.paginator = this.paginator;
-      this.dataSource.sort = this.sort;
     }, error => {
-      this.toastr.error(error, 'Error', { closeButton: true });
+      this.toastr.error(error, 'Error', {closeButton: true});
     });
   }
 
-  pageChanged() {
-    this.getExams();
+  pageChanged($e) {
+    if ($e) {
+      this.page = $e.pageIndex;
+      this.getExams();
+    }
   }
 
-  goToMarks(grade, examId) {
-    this.router.navigate(['/academics/exam/marks'], {queryParams: {examId: examId, grade: grade}});
+  viewOrAddMarks(exam) {
+    const dialogRef = this.dialog.open(ResultsDialog, {
+      disableClose: true,
+      width: '800px',
+      data: {
+        exam,
+        isTeachingStaff: this.isTeachingStaff,
+        staffGrades: this.staffGrades,
+        standardCourseMap: this.userContext.standardCourseMap,
+        staffStandards: this.userContext.staffStandards
+      }
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        console.log('Marks Posted');
+      }
+    });
+    // this.router.navigate(['/academics/exam/marks'], {queryParams: {examId: examId, grade: grade}});
   }
 
   onChange(event): void {
@@ -115,7 +150,7 @@ export class ListExamComponent implements OnInit, OnDestroy {
   deleteExam(examId) {
     this.examService.deleteExamById(examId).subscribe(
       res => {
-        this.page = 1;
+        this.page = 0;
         this.getExams();
       }, err => {
         this.toastr.error(err, 'Error', { closeButton: true });
@@ -133,7 +168,7 @@ export class ListExamComponent implements OnInit, OnDestroy {
 
   confirmPublishExam(id) {
     this.examService.updateExamStatus(id, 'PUBLISHED').subscribe(res => {
-      this.page = 1;
+      this.page = 0;
       this.getExams();
     }, err => {
       this.toastr.error(err, 'Error', { closeButton: true });
@@ -151,12 +186,35 @@ export class ListExamComponent implements OnInit, OnDestroy {
     return new Date().getTime() < new Date(exam.startDate).getTime();
   }
 
-  showPublishButton(exam) {
-    return exam.status === 'DRAFT' && this.isExamDateAfterToday(exam);
-  }
-
   editExam(grade, examId) {
     this.router.navigate(['/academics/exam/create'], {queryParams : {edit: true, examId: examId}});
+  }
+
+  addSyllabus(exam, isView = false) {
+    const dialogRef = this.dialog.open(ExamSyllabusDialog, {
+      disableClose: true,
+      width: '800px',
+      data: {
+        exam,
+        isView,
+        isTeachingStaff: this.isTeachingStaff,
+        staffGrades: this.staffGrades,
+        standardCourseMap: this.userContext.standardCourseMap
+      }
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        console.log('Marks Posted');
+      }
+    });
+  }
+
+  buttonHideBasedOnteacher(exam) {
+    if (!this.isTeachingStaff) {
+      return false;
+    }
+    return !this.globalService.haveCommonElements(exam.grades, this.staffGrades);
   }
 
   ngOnDestroy() {

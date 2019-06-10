@@ -155,7 +155,7 @@ export class SubjectCourseComponent implements OnInit, OnDestroy {
   addNewMasterSubject() {
     const masterSubject = this.subjectCourseForm.get('masterSubject').value;
     /*** send the object that you want to get in return after confirming delete in confirmPopupService here as data***/
-    this.confirmPopupService.showPopup.emit({data: {masterSubject: masterSubject, popupType: "newMasterSubject"},
+    this.confirmPopupService.showPopup.emit({data: {masterSubject: masterSubject.trim(), popupType: "newMasterSubject"},
       completeMessage: `Do you want to add ${masterSubject} as Master Subject?`, popUpHeader: 'Add Master Subject'});
   }
 

@@ -14,9 +14,20 @@
       </div>
       <div class="col-md-10">
         <div class="diary-details-div d-inline-block">
-          <h3 class="header-teacher-name" *ngIf="selectedStaff">{{selectedStaff.firstName}} {{selectedStaff.middleName ? selectedStaff.middleName : '' }}
-            {{selectedStaff.lastName}}
-          </h3>
+          <div>
+            <h3 class="header-teacher-name inline-block" *ngIf="selectedStaff">{{selectedStaff.firstName}} {{selectedStaff.middleName ? selectedStaff.middleName : '' }}
+              {{selectedStaff.lastName}}
+            </h3>
+            <div *ngIf="selectedStaff" class="inline-block margin-left-25">
+              <mat-form-field class="example-full-width">
+                <input matInput [(ngModel)]="selectedDate" (dateChange)="updatedDiaryData()" [min]="minDate" [max]="maxDate"
+                       [matDatepicker]="picker" placeholder="Choose a date">
+                <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                <mat-datepicker #picker></mat-datepicker>
+              </mat-form-field>
+            </div>
+          </div>
+
           <p *ngIf="!selectedStaff && !isStaff">
             Please select a teacher
           </p>
@@ -33,37 +44,45 @@
               <mat-card-content>
                 <div class="diary-content">
                   <div class="diary-description">
-                    <mat-form-field style="width: 400px;">
+                    <mat-form-field style="width: 400px;" *ngIf="isToday">
                       <input matInput maxlength="255" #description placeholder="Description" [(ngModel)]="diary.description">
                       <mat-hint align="end">{{description.value.length}} / 255</mat-hint>
                     </mat-form-field>
+                    <div *ngIf="!isToday" class="margin-bottom-5">
+                      <b>Description: &nbsp;</b>{{diary.description}}
+                    </div>
                   </div>
                   <div class="diary-syallabus">
+                    <b *ngIf="!isToday">Topics: &nbsp;</b>
                     <div *ngIf="tagsDataWithCourseId[diary.courseId] && tagsDataWithCourseId[diary.courseId].length > 0">
                       <div class="syllabus-div">
                         <ng-container *ngFor="let tag of tagsDataWithCourseId[diary.courseId]">
-                          <div class="syllabus-label"
+                          <div class="syllabus-label" *ngIf="isToday"
                            [ngClass]="diary.selectedCourseContents && diary.selectedCourseContents.includes(tag.id) ? 'selected-syllabus link':
                               (!diary.selectedCourseContents || diary.selectedCourseContents.length < 3 ? 'link': 'not-allowed')"
                            (click)="selectSyllabus(diary, tag.courseContent)"
                             [attr.title]="tag.courseContent.contentName">
                               {{tag.label}}
                           </div>
+                          <div class="syllabus-label" *ngIf="!isToday && diary.selectedCourseContents && diary.selectedCourseContents.includes(tag.id)"
+                            [attr.title]="tag.courseContent.contentName">
+                              {{tag.label}}
+                          </div>
                         </ng-container>
                       </div>
                     </div>
-                    <div *ngIf="!tagsDataWithCourseId[diary.courseId] || tagsDataWithCourseId[diary.courseId].length === 0">
+                    <div *ngIf="isToday && (!tagsDataWithCourseId[diary.courseId] || tagsDataWithCourseId[diary.courseId].length === 0)">
                       Please add course content
                     </div>
                   </div>
                 </div>
                 <div class="clearfix"></div>
               </mat-card-content>
-              <div class="diary-footer-view">
-                <button  mat-raised-button color="primary"
+              <div class="diary-footer-view" *ngIf="isToday">
+                <button  mat-raised-button class="btn-primary padding-sides-45"
                          [ngClass]="!diary.selectedCourseContents || diary.selectedCourseContents.length === 0 ? 'invalid-submit': ''"
                          *ngIf="diary.isNew" (click)="submitDiary(diary)">SUBMIT</button>
-                <button  mat-raised-button color="primary"
+                <button  mat-raised-button class="btn-primary padding-sides-45"
                          [ngClass]="!diary.selectedCourseContents || diary.selectedCourseContents.length === 0 ? 'invalid-submit': ''"
                          *ngIf="!diary.isNew" [ngClass]="!diary.isEditable ? 'visibility-hidden' : ''"
                         (click)="submitDiary(diary)">UPDATE</button>

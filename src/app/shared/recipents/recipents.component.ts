@@ -9,7 +9,7 @@ import { RecipentService } from './recipent.service';
   templateUrl: './recipents.component.html',
   styles: [
     `.background-w, .cs-container, .message {
-      width: 60%;
+      width: 800px;
       margin: 10px auto;
       text-align: left;
       background-color: #ffffff;
@@ -19,7 +19,6 @@ import { RecipentService } from './recipent.service';
     }
     .check {
       margin-left: 15px;
-      padding: 10px 15px;
     }
     .cs-container {
       padding: 1rem;
@@ -33,7 +32,7 @@ export class RecipentsComponent implements OnInit, OnDestroy {
   allStudents = false;
   selectStudents = false;
   csFormatted = [];
-  classTeacherStandardOptionChecked = false;
+  classTeacherStandardOptionChecked = true;
   @ViewChild(SelectClassSectionComponent) selectClassSectionComponent: SelectClassSectionComponent;
   @Output() filterChanged = new EventEmitter();
   subscriptionList: Subscription[] = [];
@@ -51,6 +50,9 @@ export class RecipentsComponent implements OnInit, OnDestroy {
     this.subscriptionList.push(this.recipentService.recipentUpdated.subscribe(() => {
       this.setInitialData();
     }));
+    if (this.isClassTeacher && this.hasStudentNoticeFullAccess && this.isNoticePage) {
+      this.standardSelectedByClassTeacher();
+    }
   }
 
   setInitialData() {

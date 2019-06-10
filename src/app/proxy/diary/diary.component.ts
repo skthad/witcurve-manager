@@ -33,6 +33,10 @@ export class DiaryComponent implements OnInit {
   tagsDataWithCourseId = {};
   courseContentObj = {};
   subscriptionList: Subscription[] = [];
+  selectedDate = new Date();
+  minDate;
+  maxDate = new Date();
+  isToday = true;
 
   days = ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY', 'SUNDAY'];
 
@@ -51,6 +55,7 @@ export class DiaryComponent implements OnInit {
       this.router.navigate(['/']);
     } else {
       this.schoolInfoId = localStorage.getItem('schoolInfoId');
+      this.minDate = new Date(this.userContext.currentSessionStartDate);
       if (this.userContext.currentUser.type !== 'TEACHING_STAFF') {
         this.isStaff = false;
         this.staffService.getStaffListBySchoolInfoId().subscribe((data) => {
@@ -64,7 +69,7 @@ export class DiaryComponent implements OnInit {
   }
 
   requestDataFromMultipleSources(): Observable<any[]> {
-    const response1 = this.staffServece.getAllEventsOnGivenDateForSaff(this.selectedStaff.id, moment().format('YYYY-MM-DD'));
+    const response1 = this.staffServece.getAllEventsOnGivenDateForSaff(this.selectedStaff.id, moment(this.selectedDate).format('YYYY-MM-DD'));
     const response2 = this.staffServece.getScdByTeacher(this.selectedStaff.id);
     return forkJoin([response1, response2]);
   }
@@ -106,19 +111,22 @@ export class DiaryComponent implements OnInit {
   }
 
   selectSyllabus(diary, selectedCourse) {
-    if (!diary.selectedCourseContents) {
-      diary.selectedCourseContents = [selectedCourse.id];
-    } else if (diary.selectedCourseContents) {
-      if (diary.selectedCourseContents.includes(selectedCourse.id)) {
-        const index = diary.selectedCourseContents.indexOf(selectedCourse.id);
-        diary.selectedCourseContents.splice(index, 1);
-      } else if (diary.selectedCourseContents.length < 3) {
-        diary.selectedCourseContents.push(selectedCourse.id);
+    if (this.isToday) {
+      if (!diary.selectedCourseContents) {
+        diary.selectedCourseContents = [selectedCourse.id];
+      } else if (diary.selectedCourseContents) {
+        if (diary.selectedCourseContents.includes(selectedCourse.id)) {
+          const index = diary.selectedCourseContents.indexOf(selectedCourse.id);
+          diary.selectedCourseContents.splice(index, 1);
+        } else if (diary.selectedCourseContents.length < 3) {
+          diary.selectedCourseContents.push(selectedCourse.id);
+        }
       }
     }
   }
 
   updatedDiaryData() {
+    this.isToday =  moment(this.selectedDate).format('YYYY-MM-DD') ===  moment().format('YYYY-MM-DD');
     this.diaryData = [];
     this.isStaffChanged = false;
     this.scdCourses = [];
@@ -259,7 +267,6 @@ export class DiaryComponent implements OnInit {
       event['id'] = diaryData.id;
       this.staffService.updateEvents([event]).subscribe((data) => {
         const courseContents = this.getCourseContentData(diaryData.selectedCourseContents, data[0].id);
-        console.log(courseContents);
         this.settingsService.linkCourseContent(courseContents, data[0].id).subscribe((d) => {
           this.toastr.success('Diary Updated', 'Success', { closeButton: true });
           this.updatedDiaryData();

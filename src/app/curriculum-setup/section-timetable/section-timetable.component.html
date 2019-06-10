@@ -26,14 +26,21 @@
             </thead>
             <tbody>
             <tr *ngFor="let timeTable of timeTableList; let $timeTableIndex = index;">
-                <td class="label-td">{{ timeTable.label }}</td>
+                <td class="label-td" style="padding-left: 10px;vertical-align: middle;">
+                  <div style="width: 160px;">
+                    {{ timeTable.label }}
+                  </div>
+                </td>
                 <ng-container *ngIf="!timeTable.recess" >
                   <ng-container *ngFor="let day of daysOfWeek; let $dayIndex = index;">
                     <td  class="create-course-td">
+                      <div class="delete-scd-div" *ngIf="timeTable.details[day].scdId">
+                        <i class="fa fa-trash pointer" (click)="deleteScd(timeTable.details[day])" style="font-size: 14px;"></i>
+                      </div>
                       <div class="scd-div" (click)="sendDetailsForToolTip(timeTable, day, $timeTableIndex)">
                         <div *ngIf="!isCourseAndTeacherAvailable(timeTable, day) && userAccessHasWrite" class="course-teacher-fa-td">
                           <i class="fa fa-plus-circle"></i>
-                        </div>
+                      </div>
                         <div *ngIf="isCourseAndTeacherAvailable(timeTable, day)" class="course-teacher-td"
                              [ngClass]="userAccessHasWrite ? 'pointer' : ''">
                           <div>
@@ -56,6 +63,7 @@
                                   <!--<option value="{{null}}"></option>-->
                                   <option *ngFor="let ct of getKeysFromObj(activatedPeriodCourseTeacherOptions)" value="{{ct}}">
                                     {{activatedPeriodCourseTeacherOptions[ct].courseCode}}
+                                    ({{activatedPeriodCourseTeacherOptions[ct].masterSubject}})
                                   </option>
                               </select>
                                             <!--<i class="fa fa-save" (click)="saveCourse()"></i>-->
@@ -104,3 +112,4 @@
         </table>
     </div>
 </div>
+<app-confirm-popup></app-confirm-popup>

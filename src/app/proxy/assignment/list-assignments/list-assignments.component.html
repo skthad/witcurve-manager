@@ -43,12 +43,8 @@
           <mat-option [value]="'DONE'">Done</mat-option>
         </mat-select>
       </mat-form-field>
-
-      <div class="pagination-div inline-block" *ngIf="totalElements && totalElements > 0">
-        <ngb-pagination [collectionSize]="totalElements" [(page)]="page" [(pageSize)]="size" [maxSize]="5" [boundaryLinks]="true" (pageChange)="pageChanged()"></ngb-pagination>
-      </div>
       <div class="float-right" *ngIf="hasCourseTeacher">
-        <button mat-raised-button class="add-assignment-btn witcurve-black-background" (click)="navigateToCreateAssignment()">Add Assignment</button>
+        <button mat-raised-button class="btn-primary padding-sides-45" (click)="navigateToCreateAssignment()">Add Assignment</button>
       </div>
     </div>
     <ng-container *ngIf="assignmentsData && assignmentsData.length > 0">
@@ -66,17 +62,20 @@
             {{assignment.description}}
           </div>
           <div class="assignment-open-btn-div margin-top-25">
-            <button mat-raised-button color="primary" (click)="editAssignment(assignment)" *ngIf="isAssignmentDateAfterToday(assignment)">Edit</button>
-            <button mat-raised-button color="primary" (click)="addMarks(assignment)" *ngIf="!isAssignmentDateAfterToday(assignment)">View/Add marks</button>
-            <button mat-stroked-button (click)="showSelectedAssignment(assignment)" class="open-btn">View</button>
-            <button mat-raised-button color="warn" (click)="deleteAssignment(assignment)">Delete</button>
+            <button mat-raised-button class="btn-primary padding-sides-45"  (click)="editAssignment(assignment)" *ngIf="isAssignmentDateAfterToday(assignment)">Edit</button>
+            <button mat-raised-button class="btn-primary padding-sides-20" (click)="addMarks(assignment)" *ngIf="!isAssignmentDateAfterToday(assignment)">View/Add marks</button>
+            <button mat-stroked-button (click)="showSelectedAssignment(assignment)" class="open-btn btn-primary-border padding-sides-20  primary-btn-blue">View</button>
+            <button mat-raised-button color="primary" (click)="deleteAssignment(assignment)" *ngIf="isAssignmentDateAfterToday(assignment)">Delete</button>
           </div>
           <div class="clearfix"></div>
         </mat-card-content>
       </mat-card>
     </ng-container>
-    <div class="pagination-div pagination-div-2" *ngIf="totalElements && totalElements > 0">
-      <ngb-pagination [collectionSize]="totalElements" [(page)]="page" [(pageSize)]="size" [maxSize]="5" [boundaryLinks]="true" (pageChange)="pageChanged()"></ngb-pagination>
+    <div class="pagination-div pagination-div-2">
+      <mat-paginator [showFirstLastButtons]="true" [length]="totalElements"
+                     [pageSize]="size"
+                     (page)="pageChanged($event)">
+      </mat-paginator>
     </div>
     <ng-container *ngIf="!assignmentsData || assignmentsData.length === 0">
       No Assignments Available for these standard/course
@@ -117,8 +116,9 @@
     </p>
   </div>
   <div class="open-assignment-buttons-div">
-    <button mat-raised-button color="primary" (click)="editAssignment(selectedAssignment)">Edit</button>
-    <button mat-raised-button color="warn" (click)="deleteAssignment(selectedAssignment)">Delete</button>
+    <button mat-raised-button class="btn-primary padding-sides-45" (click)="editAssignment(selectedAssignment)" *ngIf="isAssignmentDateAfterToday(selectedAssignment)">Edit</button>
+    <button mat-raised-button color="primary" class="padding-sides-45" (click)="deleteAssignment(selectedAssignment)" *ngIf="isAssignmentDateAfterToday(selectedAssignment)">Delete</button>
+    <button mat-raised-button class="btn-primary-border padding-sides-45 primary-btn-blue" (click)="showAddEditAssignment = false">Back</button>
   </div>
 </div>
 <div *ngIf="showMarks && studentsData && studentsData.length > 0">

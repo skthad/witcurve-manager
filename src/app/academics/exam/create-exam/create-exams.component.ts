@@ -82,6 +82,12 @@ export class CreateExamsComponent implements OnInit, OnDestroy {
   examGradeStatus = {};
   @ViewChild(ExamSlotAdjustmentComponent) examSlotAdjustmentComp: ExamSlotAdjustmentComponent ;
   @ViewChild('stepper') stepper: MatStepper;
+  isExamPublished = false;
+
+  viewExamDateswithNumberOfSlots = {};
+  /***Contains list of classes in that exam***/
+  viewExamClasses = [];
+  viewExamDates = [];
 
   subscriptionList: Subscription[] = [];
 
@@ -128,20 +134,39 @@ export class CreateExamsComponent implements OnInit, OnDestroy {
           this.selectedGrade = this.route.snapshot.queryParamMap.get('grade');
           this.examId = this.route.snapshot.queryParamMap.get('examId');
           this.examService.getExamById(this.examId).subscribe(res => {
-            if (res.status !== 'DRAFT') {
-              this.toastr.error(`Exam ${res.name} can't be edited`, 'Error', { closeButton: true });
-              this.router.navigate(['/academics/exam'], {queryParams : {edit: false}});
-              return;
-            }
             this.firstFormResponse = res;
             this.examId = res.id;
             this.examName = res.name;
             this.startDate = res.startDate;
             this.endDate = res.endDate;
-            this.createFirstFormGroup();
-            this.getExamSlotsData();
-            this.getExamCourseDetails();
-            this.displayOne = true;
+            if (res.status !== 'DRAFT') {
+              this.isExamPublished = true;
+              if (this.userContext.currentUser.type === 'TEACHING_STAFF') {
+                const staffGrades = [];
+                if (this.userContext.staffStandards) {
+                  for (const st of this.userContext.staffStandards) {
+                    if (!staffGrades.includes(st.grade)) {
+                      staffGrades.push(st.grade);
+                    }
+                  }
+                }
+                this.viewExamClasses = this.globalService.returnCommonElementsFromArrays(staffGrades, res.grades);
+              } else {
+                this.viewExamClasses = res.grades;
+              }
+              this.getExamCourseDetails(true);
+            } else {
+              if (this.userContext.currentUser.type === 'TEACHING_STAFF') {
+                this.toastr.error(`You can't add/edit exam`, 'Error', { closeButton: true });
+                this.router.navigate(['/academics/exam']);
+                return;
+              }
+              this.isExamPublished = false;
+              this.createFirstFormGroup();
+              this.getExamSlotsData();
+              this.getExamCourseDetails();
+              this.displayOne = true;
+            }
           });
 
         } else {
@@ -155,6 +180,11 @@ export class CreateExamsComponent implements OnInit, OnDestroy {
       });
 
     }
+  }
+
+  getDateLabel(date) {
+    const d = moment(date).format('MMM Do, YYYY');
+    return d;
   }
 
   updateSlot(gsd, slotNum) {
@@ -392,17 +422,59 @@ export class CreateExamsComponent implements OnInit, OnDestroy {
       });
   }
 
-  getExamCourseDetails() {
+  getSlotLabel(gsd) {
+    const stTime = this.globalService.convertTimeValuetoTime(gsd.start);
+    const stTimeWithMedirian = this.globalService.addAMorPMtoTime(stTime);
+    const endTime = this.globalService.addDurationToTime(stTime, gsd.duration);
+    const endTimeWithMedirian = this.globalService.addAMorPMtoTime(endTime);
+    return `${stTimeWithMedirian} - ${endTimeWithMedirian}`;
+  }
+
+  updateViewExamCourseDetails(data) {
+    for (const res of data) {
+      if (!this.viewExamDateswithNumberOfSlots[res.date]) {
+        this.viewExamDateswithNumberOfSlots[res.date] = {};
+      }
+      if (!this.viewExamDates.includes(res.date)) {
+        this.viewExamDates.push(res.date);
+      }
+      const obj = {
+        gsd: res.gsd,
+        course: res.course
+      };
+      if (res.gsd.slotOrder === 1) {
+        if (!this.viewExamDateswithNumberOfSlots[res.date]['slot1']) {
+          this.viewExamDateswithNumberOfSlots[res.date]['slot1'] = {};
+          this.viewExamDateswithNumberOfSlots[res.date]['slot1']['label'] = this.getSlotLabel(res.gsd);
+        }
+        this.viewExamDateswithNumberOfSlots[res.date]['slot1'][res.gsd.grade] = obj;
+      } else {
+        if (!this.viewExamDateswithNumberOfSlots[res.date]['slot2']) {
+          this.viewExamDateswithNumberOfSlots[res.date]['slot2'] = {};
+          this.viewExamDateswithNumberOfSlots[res.date]['slot2']['label'] = this.getSlotLabel(res.gsd);
+        }
+        this.viewExamDateswithNumberOfSlots[res.date]['slot2'][res.gsd.grade] = obj;
+      }
+    }
+    this.viewExamDates.sort((a,b) => {return new Date(a).getTime() - new Date(b).getTime()});
+  }
+
+  getExamCourseDetails(isView = false) {
     this.examService.getExamCourseDetailsByExamId(this.examId).subscribe(
       res => {
         if (res) {
           this.initialDateSlots = res;
-          for (const data of res) {
-            if (data.course) {
-              this.examGradeStatus[data.course.grade] = true;
+          console.log(res);
+          if (isView) {
+            this.updateViewExamCourseDetails(res);
+          } else {
+            for (const data of res) {
+              if (data.course) {
+                this.examGradeStatus[data.course.grade] = true;
+              }
             }
+            this.displayThree = true;
           }
-          this.displayThree = true;
         }
       },
       err => {
@@ -668,7 +740,7 @@ export class CreateExamsComponent implements OnInit, OnDestroy {
   }
 
   getDate(date) {
-    return moment(date).format('Do MMM YYYY, dddd');
+    return moment(date).format('MMM Do YYYY, dddd');
   }
 
   getFormattedDate(date) {

@@ -2,9 +2,9 @@ import {Routes} from '@angular/router';
 import {DiaryComponent} from '../proxy/diary/diary.component';
 import {SmsComponent} from './sms/sms.component';
 import {EmailComponent} from './email/email.component';
-import { InteractionGuard } from '../_guards/interaction.guard';
+import {InteractionGuard} from '../_guards/interaction.guard';
 import {StaffInAppMessagesComponent} from './staff-in-app-messages/staff-in-app-messages.component';
-import {SchoolTeacherGuard} from '../_guards/role-auth.guard';
+import {AdminAnyGuard, SchoolTeacherGuard} from '../_guards/role-auth.guard';
 import {AdminViewForStaffInappComponent} from './admin-view-for-staff-inapp/admin-view-for-staff-inapp.component';
 import {AdminInAppMessagesComponent} from './admin-in-app-messages/admin-in-app-messages.component';
 
@@ -30,14 +30,18 @@ const CHILD_ROUTES: Routes = [
         userType: 'TEACHING_STAFF',
         canLoad: false,
       }],
-      pageTitle: 'sma.title',
+      pageTitle: 'sms.title',
       breadcrumb: 'SMS',
     }
   }, {
     path: 'email',
     component: EmailComponent,
+    canActivate: [InteractionGuard],
     data: {
-      authorities: [],
+      authorities: [{
+        userType: 'TEACHING_STAFF',
+        canLoad: false,
+      }],
       pageTitle: 'email.title',
       breadcrumb: 'Email'
     }
@@ -53,7 +57,7 @@ const CHILD_ROUTES: Routes = [
   }, {
     path: 'admin_in_app',
     component: AdminInAppMessagesComponent,
-    canActivate: [],
+    canActivate: [AdminAnyGuard],
     data: {
       authorities: [],
       pageTitle: 'admin_in_app.title',

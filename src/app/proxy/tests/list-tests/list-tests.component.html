@@ -43,12 +43,8 @@
           <mat-option [value]="'DONE'">Done</mat-option>
         </mat-select>
       </mat-form-field>
-
-      <div class="pagination-div inline-block" *ngIf="totalElements && totalElements > 0">
-        <ngb-pagination [collectionSize]="totalElements" [(page)]="page" [(pageSize)]="size" [maxSize]="5" [boundaryLinks]="true" (pageChange)="pageChanged()"></ngb-pagination>
-      </div>
       <div class="float-right" *ngIf="hasCourseTeacher">
-        <button mat-raised-button class="add-test-btn witcurve-black-background" (click)="navigateToCreateTest()">Add Test</button>
+        <button mat-raised-button class="btn-primary padding-sides-45" (click)="navigateToCreateTest()">Add Test</button>
       </div>
     </div>
     <ng-container *ngIf="testsData && testsData.length > 0">
@@ -66,17 +62,20 @@
             {{test.description}}
           </div>
           <div class="test-open-btn-div margin-top-25">
-            <button mat-raised-button color="primary" (click)="editTest(test)" *ngIf="isTestDateAfterToday(test)">Edit</button>
-            <button mat-raised-button color="primary" (click)="addMarks(test)" *ngIf="!isTestDateAfterToday(test)">View/Add marks</button>
-            <button mat-stroked-button (click)="showSelectedTest(test)" class="open-btn">View</button>
-            <button mat-raised-button color="warn" (click)="deleteTest(test)">Delete</button>
+            <button mat-raised-button class="btn-primary padding-sides-45" (click)="editTest(test)" *ngIf="isTestDateAfterToday(test)">Edit</button>
+            <button mat-raised-button class="btn-primary padding-sides-20" (click)="addMarks(test)" *ngIf="!isTestDateAfterToday(test)">View/Add marks</button>
+            <button mat-stroked-button (click)="showSelectedTest(test)" class="open-btn btn-primary-border padding-sides-20  primary-btn-blue">View</button>
+            <button mat-raised-button color="primary" (click)="deleteTest(test)" *ngIf="isTestDateAfterToday(test)">Delete</button>
           </div>
           <div class="clearfix"></div>
         </mat-card-content>
       </mat-card>
     </ng-container>
-    <div class="pagination-div pagination-div-2" *ngIf="totalElements && totalElements > 0">
-      <ngb-pagination [collectionSize]="totalElements" [(page)]="page" [(pageSize)]="size" [maxSize]="5" [boundaryLinks]="true" (pageChange)="pageChanged()"></ngb-pagination>
+    <div class="pagination-div pagination-div-2">
+      <mat-paginator [showFirstLastButtons]="true" [length]="totalElements"
+                     [pageSize]="size"
+                     (page)="pageChanged($event)">
+      </mat-paginator>
     </div>
     <ng-container *ngIf="!testsData || testsData.length === 0">
       No Tests Available for these standard/course
@@ -84,11 +83,6 @@
   </ng-container>
 </div>
 <div class="add-edit-test-div" *ngIf="showAddEditTest">
-  <div>
-    <span (click)="showAddEditTest = false" class="link witcurve-blue">
-      <i class="fa fa-backward" aria-hidden="true"></i>&nbsp;&nbsp;All Tests
-    </span>
-  </div>
   <div class="input-marks-test-div text-center" *ngIf="selectedTest.status === 'upcoming'">
     "You will be able to input marks after the test date"
   </div>
@@ -99,7 +93,7 @@
           (click)="showStudents()">Enter Marks</span>
   </div>
   <div class="date-test-div">
-    <b>Date:</b>&nbsp; {{selectedTest.date}}
+    <b>Date:</b>&nbsp; {{getDatesLabel(selectedTest)}}
     <div class="edit-date-div float-right" *ngIf="selectedTest.status === 'upcoming'">
       <span class="witcurve-blue pointer">Edit</span>
     </div>
@@ -112,7 +106,7 @@
   </div>
   <div class="status-test-div">
     <b>Full Marks:</b>
-    <span class="standard-name">&nbsp;({{selectedTest.fullMarks}})</span>
+    <span class="">&nbsp;{{selectedTest.fullMarks}}</span>
   </div>
   <div class="topics-test-div">
     <b style="margin-bottom: 5px;">Topics:</b>
@@ -121,8 +115,9 @@
     </p>
   </div>
   <div class="open-test-buttons-div">
-    <button mat-raised-button color="primary" (click)="editTest(selectedTest)">Edit</button>
-    <button mat-raised-button color="warn" (click)="deleteTest(selectedTest)">Delete</button>
+    <button mat-raised-button class="btn-primary padding-sides-45" (click)="editTest(selectedTest)" *ngIf="isTestDateAfterToday(selectedTest)">Edit</button>
+    <button mat-raised-button color="primary" class="padding-sides-45" (click)="deleteTest(selectedTest)" *ngIf="isTestDateAfterToday(selectedTest)">Delete</button>
+    <button mat-raised-button class="btn-primary-border padding-sides-45 primary-btn-blue" (click)="showAddEditTest = false">Back</button>
   </div>
 </div>
 <div *ngIf="showMarks && studentsData && studentsData.length > 0">
