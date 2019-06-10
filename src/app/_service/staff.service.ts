@@ -75,6 +75,15 @@ export class StaffService {
     return this.http.get<any>(`${environment.apiUrl}/api/leave-application?fromDate=${this.uc.currentSessionStartDate}&toDate=${this.uc.currentSessionEndDate}&staffId=${id}`);
   }
 
+  getLeaveCount(fromDate, toDate) {
+    fromDate = moment(fromDate).format('YYYY-MM-DD');
+    toDate = moment(toDate).format('YYYY-MM-DD');
+    const schoolInfoId = localStorage.getItem('schoolInfoId');
+    const isSaturdayWorking = false; // change latter
+    return this.http.get<any>(`${environment.apiUrl}/api/leave-application/leave-count/?` +
+      `fromDate=${fromDate}&toDate=${toDate}&schoolInfoId=${schoolInfoId}&isSaturdayWorking=${isSaturdayWorking}`);
+  }
+
   getAttendanceForSchoolInfo(date) {
     const toDate = moment(date).format('YYYY-MM-DD');
     const fromDate = moment(date).subtract(14, 'days').format('YYYY-MM-DD');
@@ -104,6 +113,33 @@ export class StaffService {
     return this.http.put<any>(`${environment.apiUrl}/api/events?schoolInfoId=${this.schoolInfoId}`, attData);
   }
 
+  getStaffLeaveLetters() {
+    const uc = this.authService.getUserContext();
+    const toDate = moment(this.uc.currentSessionEndDate).format('YYYY-MM-DD');
+    const fromDate = moment(this.uc.currentSessionStartDate).format('YYYY-MM-DD');
+    const staffId = uc.currentUser.staffDTO.id;
+
+    return this.http
+      .get(`${environment.apiUrl}/api/leave-application?fromDate=${fromDate}&toDate=${toDate}&staffId=${staffId}`);
+  }
+
+  submitStaffLeaveApplication(fromDate, toDate, reason, description) {
+    const uc = this.authService.getUserContext();
+    const schoolInfoId = localStorage.getItem('schoolInfoId');
+    const requestBody = {
+      appliedStaffId: uc.currentUser.staffDTO.id,
+      fromLeaveDate: moment(fromDate).format('YYYY-MM-DD'),
+      toLeaveDate: moment(toDate).format('YYYY-MM-DD'),
+      type: 'STAFF',
+      reason: reason,
+      description: description,
+      schoolInfoId: schoolInfoId
+    };
+
+    return this.http
+      .post(`${environment.apiUrl}/api/leave-application`, requestBody);
+  }
+
   getAllPendingStaffLeaveLetters() {
     const uc = this.authService.getUserContext();
     const toDate = moment(this.uc.currentSessionEndDate).format('YYYY-MM-DD');
@@ -112,16 +148,6 @@ export class StaffService {
 
     return this.http
       .get(`${environment.apiUrl}/api/leave-application?fromDate=${fromDate}&toDate=${toDate}&schoolInfoId=${schoolInfoId}&status=PENDING`);
-  }
-
-  getAllApprovedStaffLeaveLetters() {
-    const uc = this.authService.getUserContext();
-    const toDate = moment(this.uc.currentSessionEndDate).format('YYYY-MM-DD');
-    const fromDate = moment(this.uc.currentSessionStartDate).format('YYYY-MM-DD');
-    const schoolInfoId = localStorage.getItem('schoolInfoId');
-
-    return this.http
-      .get(`${environment.apiUrl}/api/leave-application?fromDate=${fromDate}&toDate=${toDate}&schoolInfoId=${schoolInfoId}&status=APPROVED`);
   }
 
   getAllDeclinedStaffLeaveLetters() {

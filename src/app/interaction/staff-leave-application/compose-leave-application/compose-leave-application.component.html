@@ -1,0 +1,57 @@
+<div class="compose-leave-application">
+    <div class="row">
+      <div class="col-md-6">
+        <mat-form-field class="input-fields">
+          <input matInput [(ngModel)]="fromDate" (dateChange)="onDateChange('From')"
+                 [max]="toDate" [matDatepicker]="picker1" placeholder="From">
+          <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
+          <mat-datepicker #picker1></mat-datepicker>
+        </mat-form-field>
+      </div>
+      <div class="col-md-6">
+        <mat-form-field class="input-fields">
+          <input matInput [(ngModel)]="toDate" (dateChange)="onDateChange('To')"
+                 [min]="fromDate" [matDatepicker]="picker2" placeholder="To">
+          <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
+          <mat-datepicker #picker2></mat-datepicker>
+        </mat-form-field>
+      </div>
+    </div>
+
+    <p class="input-fields" *ngIf="leaveCount">
+        Applying leave for a total of {{ leaveCount }} working days.
+    </p>
+
+    <ng-container *ngIf="fromDate && toDate">
+      <mat-form-field >
+        <mat-select placeholder="Reason" [(ngModel)]="reason" >
+          <mat-option value="HEALTH_ISSUES">Health Issues</mat-option>
+          <mat-option value="OUTING">Outing</mat-option>
+          <mat-option value="OCCASION">Occasion</mat-option>
+          <mat-option value="OTHER">Other</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <p>
+        Dear Mr/Mrs Administrator,<br><br>
+        I want to bring to your notice that I will be on leave on
+        {{ moment(fromDate).format('DD MMMM') }} to {{ moment(toDate).format('DD MMMM') }}
+        because of "{{reason}}".
+      </p>
+
+      <mat-form-field class="description">
+        <textarea matInput placeholder="Description" [(ngModel)]="description"></textarea>
+      </mat-form-field>
+
+      <p class="margin-top-15">
+        Thanking You,<br>
+        {{this.uc.currentUser.staffDTO.firstName}} {{this.uc.currentUser.staffDTO.lastName}}
+      </p>
+
+      <div mat-dialog-actions class="margin-top-15 margin-bottom-15">
+        <button class="inline-block" mat-flat-button color="primary" (click)="onCancelClick()"><span class="inline-block">Cancel</span></button>
+        <button class="inline-block margin-left-10" mat-flat-button color="primary" (click)="onSubmitClick()"><span class="inline-block">Submit</span></button>
+      </div>
+    </ng-container>
+
+</div>

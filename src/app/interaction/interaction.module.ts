@@ -10,6 +10,8 @@ import {AdminViewForStaffInappComponent} from './admin-view-for-staff-inapp/admi
 import {ComposeInAmComponent} from './compose-in-am/compose-in-am.component';
 import {AdminInAppMessagesComponent} from './admin-in-app-messages/admin-in-app-messages.component';
 import {ComposeAdminComponent} from './compose-admin/compose-admin.component';
+import { StaffLeaveApplicationComponent } from './staff-leave-application/staff-leave-application.component';
+import { ComposeLeaveApplicationComponent } from './staff-leave-application/compose-leave-application/compose-leave-application.component';
 
 @NgModule({
   imports: [
@@ -25,8 +27,10 @@ import {ComposeAdminComponent} from './compose-admin/compose-admin.component';
     ComposeInAmComponent,
     AdminInAppMessagesComponent,
     ComposeAdminComponent,
+    StaffLeaveApplicationComponent,
+    ComposeLeaveApplicationComponent,
   ],
-  entryComponents: [ComposeInAmComponent, ComposeAdminComponent],
+  entryComponents: [ComposeInAmComponent, ComposeAdminComponent, ComposeLeaveApplicationComponent],
   providers: [],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
