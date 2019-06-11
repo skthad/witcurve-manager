@@ -19,6 +19,7 @@ export class StaffAttendanceComponent implements OnInit {
   dateHeader = [];
   keys = Object.keys;
   isTodayHoliday: Boolean = false;
+  isTAEdit = false;
 
   staffList;
   attTypes = [
@@ -45,6 +46,7 @@ export class StaffAttendanceComponent implements OnInit {
       this.staffService.getStaffListBySchoolInfoId(),
       this.staffService.getTodaysAttendance()
     ).subscribe(([r1, r2]) => {
+      this.isTAEdit = false;
       this.staffList = r1;
       for (const st of this.staffList) {
         for (const key in r2) {
@@ -58,6 +60,7 @@ export class StaffAttendanceComponent implements OnInit {
           st.attendance = 'PRESENT';
           st.eventId = null;
           st.isSaved = false;
+          this.isTAEdit = true;
         }
       }
     });
@@ -91,8 +94,10 @@ export class StaffAttendanceComponent implements OnInit {
         staff.attendance = {};
       }
 
+      // tslint:disable-next-line:forin
       for (const key in r1) {
         for (const staff of r2) {
+          // tslint:disable-next-line:triple-equals
           if (key == staff.id) {
             staff.attendance = r1[key];
             break;
@@ -119,7 +124,6 @@ export class StaffAttendanceComponent implements OnInit {
   canTakeStaffAttendance() {
     return this.authoritiesService.canTakeStaffAttendance();
   }
-  
   findAttForDate(d, i) {
     if (this.rawAttendance[i]) {
       for (const dp of this.rawAttendance[i]) {
@@ -134,6 +138,14 @@ export class StaffAttendanceComponent implements OnInit {
 
   goToProfile(staff) {
     this.router.navigate([`/hr_management/staff_directory/${staff.id}`]);
+  }
+
+  getAttendanceText(attVal) {
+    for (const att of this.attTypes) {
+      if (attVal === att.value) {
+        return att.name;
+      }
+    }
   }
 
   saveAllAttendance() {
@@ -176,18 +188,21 @@ export class StaffAttendanceComponent implements OnInit {
         this.staffService.updateAttendance(attPutList)
       ).subscribe(([r1, r2]) => {
         this.toastr.success('Attendance Marked', 'Success', {closeButton: true});
+        this.isTAEdit = false;
       }, err => {
         this.toastr.error(err, 'Error', { closeButton: true });
       });
     } else if (attPostList.length === 0) {
       this.staffService.updateAttendance(attPutList).subscribe(data => {
         this.toastr.success('Attendance Marked', 'Success', {closeButton: true});
+        this.isTAEdit = false;
       }, err => {
         this.toastr.error(err, 'Error', { closeButton: true });
       });
     } else {
       this.staffService.takeAttendance(attPostList).subscribe(data => {
         this.toastr.success('Attendance Marked', 'Success', {closeButton: true});
+        this.isTAEdit = false;
       }, err => {
         this.toastr.error(err, 'Error', { closeButton: true });
       });
