@@ -47,10 +47,9 @@
       </div>
     </div>
 
-    <button mat-raised-button color="primary" *ngIf="breaks.length < numPeriod - 1" (click)="addBreak()" class="margin-right-25">Add Break</button>
-
-    <button mat-raised-button color="primary" (click)="showPreview()" class="margin-right-25">Show Preview</button>
-    <button mat-raised-button color="primary" (click)="savePreview()">Save Timetable</button>
+    <button mat-raised-button  class="btn-primary" *ngIf="breaks.length < numPeriod - 1" (click)="addBreak()">Add Break</button>
+    <button mat-raised-button class="btn-primary-border primary-btn-blue margin-left-10" (click)="showPreview()">Show Preview</button>
+    <button mat-raised-button class="btn-primary margin-left-10" (click)="savePreview()">Save Timetable</button>
   </div>
 </div>
 <div class="preview" *ngIf="viewPreview">
