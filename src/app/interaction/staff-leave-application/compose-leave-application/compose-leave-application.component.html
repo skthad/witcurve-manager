@@ -22,7 +22,7 @@
         Applying leave for a total of {{ leaveCount }} working days.
     </p>
 
-    <ng-container *ngIf="fromDate && toDate">
+    <ng-container *ngIf="fromDate && toDate && leaveCount">
       <mat-form-field >
         <mat-select placeholder="Reason" [(ngModel)]="reason" >
           <mat-option value="HEALTH_ISSUES">Health Issues</mat-option>
@@ -54,4 +54,8 @@
       </div>
     </ng-container>
 
+  <div *ngIf="!leaveCount" mat-dialog-actions class="margin-top-15 margin-bottom-15">
+    <button *ngIf="fromDate && toDate && datesSelected" class="inline-block && margin-right-10-important" mat-flat-button color="primary" (click)="onCancelClick()"><span class="inline-block">Cancel</span></button>
+    <button *ngIf="fromDate && toDate" class="inline-block" mat-flat-button color="primary" (click)="datesSelected = true; onDateChange()"><span class="inline-block">Continue</span></button>
+  </div>
 </div>
