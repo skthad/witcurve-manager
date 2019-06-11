@@ -150,6 +150,16 @@ export class StaffService {
       .get(`${environment.apiUrl}/api/leave-application?fromDate=${fromDate}&toDate=${toDate}&schoolInfoId=${schoolInfoId}&status=PENDING`);
   }
 
+  getAllApprovedStaffLeaveLetters() {
+    const uc = this.authService.getUserContext();
+    const toDate = moment(this.uc.currentSessionEndDate).format('YYYY-MM-DD');
+    const fromDate = moment(this.uc.currentSessionStartDate).format('YYYY-MM-DD');
+    const schoolInfoId = localStorage.getItem('schoolInfoId');
+
+    return this.http
+      .get(`${environment.apiUrl}/api/leave-application?fromDate=${fromDate}&toDate=${toDate}&schoolInfoId=${schoolInfoId}&status=APPROVED`);
+  }
+
   getAllDeclinedStaffLeaveLetters() {
     const uc = this.authService.getUserContext();
     const toDate = moment(this.uc.currentSessionEndDate).format('YYYY-MM-DD');
