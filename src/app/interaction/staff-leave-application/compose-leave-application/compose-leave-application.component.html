@@ -3,7 +3,7 @@
       <div class="col-md-6">
         <mat-form-field class="input-fields">
           <input matInput [(ngModel)]="fromDate" (dateChange)="onDateChange('From')"
-                 [max]="toDate" [matDatepicker]="picker1" placeholder="From">
+                 [max]="toDate" [matDatepicker]="picker1" placeholder="From(DD/MM/YYYY)">
           <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
           <mat-datepicker #picker1></mat-datepicker>
         </mat-form-field>
@@ -11,7 +11,7 @@
       <div class="col-md-6">
         <mat-form-field class="input-fields">
           <input matInput [(ngModel)]="toDate" (dateChange)="onDateChange('To')"
-                 [min]="fromDate" [matDatepicker]="picker2" placeholder="To">
+                 [min]="fromDate" [matDatepicker]="picker2" placeholder="To(DD/MM/YYYY)">
           <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
           <mat-datepicker #picker2></mat-datepicker>
         </mat-form-field>

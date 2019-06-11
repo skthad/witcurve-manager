@@ -19,13 +19,13 @@
           <div class="dates-wrapper">
             <mat-form-field>
               <input matInput [min]="minDate" [max]="getMaxStartDate()"
-                     formControlName="startDate" [matDatepicker]="picker1" placeholder="Start date">
+                     formControlName="startDate" [matDatepicker]="picker1" placeholder="Start date(DD/MM/YYYY)">
               <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
               <mat-datepicker #picker1></mat-datepicker>
             </mat-form-field>
             <mat-form-field>
               <input matInput [min]="getMinEndDate()" [max]="maxDate" formControlName="endDate"
-                     [matDatepicker]="picker2" placeholder="End date">
+                     [matDatepicker]="picker2" placeholder="End date(DD/MM/YYYY)">
               <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
               <mat-datepicker #picker2></mat-datepicker>
             </mat-form-field>

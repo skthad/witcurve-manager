@@ -8,7 +8,7 @@
         <div>
           <mat-form-field class="input-fields">
             <input matInput [(ngModel)]="selectedStartDate" (dateChange)="changeDate('StartDate')"
-                   [min]="minDate" [max]="selectedEndDate" [matDatepicker]="picker1" placeholder="Start Date">
+                   [min]="minDate" [max]="selectedEndDate" [matDatepicker]="picker1" placeholder="Start Date(DD/MM/YYYY)">
             <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
             <mat-datepicker #picker1></mat-datepicker>
           </mat-form-field>
@@ -16,7 +16,7 @@
         <div>
           <mat-form-field class="input-fields">
             <input matInput [(ngModel)]="selectedEndDate" (dateChange)="changeDate('EndDate')"
-                   [min]="selectedStartDate" [max]="maxDate" [matDatepicker]="picker2" placeholder="End Date">
+                   [min]="selectedStartDate" [max]="maxDate" [matDatepicker]="picker2" placeholder="End Date(DD/MM/YYYY)">
             <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
             <mat-datepicker #picker2></mat-datepicker>
           </mat-form-field>
