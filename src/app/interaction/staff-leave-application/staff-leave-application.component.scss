@@ -1,0 +1,18 @@
+.status {
+  width: 130px;
+  padding: 3px;
+  text-align: center;
+  border-radius: 15px;
+}
+
+.pending {
+  background-color: #f48e06;
+}
+
+.acknowledged {
+  background-color: #00c86e;
+}
+
+.declined {
+  background-color: #f14040;
+}
