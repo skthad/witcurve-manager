@@ -86,8 +86,8 @@
                             <mat-panel-description *ngIf="!selectedCourse.contentPublished" class="justify-content-end align-items-center">
                               <i (click)="saveSubTopic(cont, ch);$event.stopPropagation();" [class]="'fa font-16 link ' + (ch.isEdit ? 'fa-save' : 'fa-pencil')"
                                  matTooltip="save/update"></i>&nbsp;&nbsp;
-<!--                              <i (click)="deleteSubTopic(cont, ch, i)" class="fa fa-trash font-16 link-red"
-                                 matTooltip="delete"></i>&nbsp;&nbsp;-->
+                              <i *ngIf="!ch.id" (click)="deleteSubTopic(cont, ch, i)" class="fa fa-trash font-16 link-red"
+                                 matTooltip="delete"></i>&nbsp;&nbsp;
                             </mat-panel-description>
                           </mat-expansion-panel-header>
 
@@ -101,7 +101,7 @@
                 </div>
 
                 <!-- no child content text-->
-                <div class=" padding-15" *ngIf="cont.children.length === 0">
+                <div class=" padding-15" *ngIf="cont.parent.id && cont.children.length === 0">
                   No Available Children
                 </div>
 

@@ -174,6 +174,12 @@ export class SyllabusComponent implements OnInit, OnDestroy {
 
   saveSubTopic(topic, subtopic) {
     if (subtopic.isEdit) {
+
+      if (!subtopic.contentName) {
+        this.toastr.error('Title is Required', 'Error', { closeButton: true });
+        return;
+      }
+
       if (!subtopic.id) {
         const mco = this.getMaxContentOrderSubtopic(topic);
         subtopic.contentOrder = mco;
@@ -224,6 +230,12 @@ export class SyllabusComponent implements OnInit, OnDestroy {
 
   saveTopic(topic) {
     if (topic.isEdit) {
+
+      if (!topic.contentName) {
+        this.toastr.error('Title is Required', 'Error', { closeButton: true });
+        return;
+      }
+
       if (!topic.id) {
         const mco = this.getMaxCOntentOrder();
         topic.contentOrder = mco;
