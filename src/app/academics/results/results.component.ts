@@ -36,6 +36,7 @@ export class ResultsComponent implements OnInit {
               private router: Router,
               private examService: ExamService,
               private toastr: ToastrService,
+              private globalService: GlobalService,
               public dialog: MatDialog) {
   }
 
@@ -103,6 +104,13 @@ export class ResultsComponent implements OnInit {
         console.log('Marks Posted');
       }
     });
+  }
+
+  buttonHideBasedOnteacher(exam) {
+    if (!this.isTeachingStaff) {
+      return false;
+    }
+    return !this.globalService.haveCommonElements(exam.grades, this.staffGrades);
   }
 
   formatDate(date) {

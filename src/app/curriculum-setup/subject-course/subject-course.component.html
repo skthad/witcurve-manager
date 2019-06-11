@@ -77,9 +77,9 @@
             </mat-form-field>
           </form>
           <div class="margin-top-40 text-center">
-            <button *ngIf="course.id" type="submit" class="link" mat-raised-button (click)="saveSectionDetails()">UPDATE</button>
-            <button *ngIf="!course.id" type="submit" class="link" mat-raised-button (click)="saveSectionDetails()">ADD</button>
-            <button class="link" style="margin-left: 15px;" (click)="cancelSectionDetails()" mat-raised-button>CANCEL</button>
+            <button  mat-raised-button class="btn-primary" *ngIf="course.id" type="submit" (click)="saveSectionDetails()">UPDATE</button>
+            <button  mat-raised-button *ngIf="!course.id" type="submit" class="btn-primary" (click)="saveSectionDetails()">ADD</button>
+            <button class="btn-primary-border primary-btn-blue" style="margin-left: 15px;" (click)="cancelSectionDetails()" mat-raised-button>CANCEL</button>
           </div>
         </div>
         <!--<div class="edit-section-inputs">-->
