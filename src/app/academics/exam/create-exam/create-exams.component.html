@@ -32,8 +32,8 @@
           </div>
           <br/>
           <div class="footer-button">
-            <button mat-raised-button color="primary" (click)="firstStepSubmit();">Save</button>
-            <button mat-raised-button color="primary" (click)="stepper.next();">Next</button>
+            <button mat-raised-button class="btn-primary padding-sides-20" (click)="firstStepSubmit();">Save</button>
+            <button mat-raised-button class="btn-primary-border padding-sides-20 primary-btn-blue" (click)="stepper.next();">Next</button>
           </div>
         </form>
       </mat-step>
@@ -164,8 +164,8 @@
             [slotsData]="slotsData"
           ></app-exam-slot-adjustment>
           <div class="footer-button">
-            <button mat-raised-button color="primary" (click)="secondStepSubmit(null);">Save</button>
-            <button mat-raised-button color="primary" (click)="stepper.next();">Next</button>
+            <button mat-raised-button class="btn-primary padding-sides-20" (click)="secondStepSubmit(null);">Save</button>
+            <button mat-raised-button class="btn-primary-border padding-sides-20 primary-btn-blue" (click)="stepper.next();">Next</button>
           </div>
         </form>
       </mat-step>
@@ -204,7 +204,7 @@
           </div>
           <div class="footer-submit text-center margin-top-20">
             <!--<button mat-raised-button color="primary">Save</button>-->
-            <button mat-raised-button color="primary" style="margin-left: 25px;"
+            <button mat-raised-button class="green-background" style="margin-left: 25px;"
                     (click)="publishExam(examId, examName)">Publish
             </button>
           </div>
