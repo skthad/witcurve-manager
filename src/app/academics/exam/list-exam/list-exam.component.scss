@@ -49,6 +49,22 @@ $test_conducted: #00a3ef !default;
 .exam-list mat-card-header{  background-color: #f0f0f0;}
 .exam-list mat-card-content{ padding: 15px; margin-bottom: 0;}
 
+.exam-card {
+  border-right: 20px solid;
+}
+
+.conduncted-border {
+  border-color: #FCD76B;
+}
+
+.published-border {
+  border-color: #77BEFF;
+}
+
+.draft-border {
+  border-color: #EF885C;
+}
+
 .col-num-3, .col-num-2, .col-num-5 {
     display: flex;
     justify-content: space-between;
@@ -61,6 +77,17 @@ $test_conducted: #00a3ef !default;
     display: inline-block;
     position: relative;
     text-align: left;
+}
+.exam-mat-content {
+  position: relative;
+}
+.exam-status-img {
+  position: absolute;
+  top: -30px;
+  right: 20px;
+  img {
+    width: 175px;
+  }
 }
 .exam-content {
     float: left;

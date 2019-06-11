@@ -33,8 +33,8 @@
           <div class="clearfix"></div>
         </mat-card-content>
         <div class="exam-footer-view" *ngIf="exam.status !== 'RESULTS_DECLARED'">
-          <button mat-raised-button color="primary" (click)="viewOrAddMarks(exam)"
-                  *ngIf="exam.status === 'PUBLISHED' && !isExamDateAfterToday(exam)">View / Add Marks</button>
+          <button mat-raised-button class="btn-primary" (click)="viewOrAddMarks(exam)"
+                  *ngIf="exam.status === 'PUBLISHED' && !isExamDateAfterToday(exam) && !buttonHideBasedOnteacher(exam)">View / Add Marks</button>
         </div>
       </mat-card>
       <div class="pagination-div">

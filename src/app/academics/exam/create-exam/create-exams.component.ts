@@ -33,14 +33,14 @@ export class CreateExamsComponent implements OnInit, OnDestroy {
   isLinear = false;
   firstFormGroup: FormGroup;
   secondFormGroup: FormGroup;
-  minDate = new Date(2000, 0, 1);
-  maxDate = new Date(2020, 0, 1);
+  minDate;
+  maxDate;
   forenoonAmPm = 'AM';
   forenoonAmPmChange: any;
   displayedColumns: string[] = ['date', 'name', 'weight', 'symbol'];
   thirdFormGroup: FormGroup;
   selectedDate: any;
-  baseClassList = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VII', 'IX', 'X', 'XI', 'XII', 'LKG', 'UKG'];
+  baseClassList = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'LKG', 'UKG', 'NURSERY'];
   schoolClassList: any[] = [];
   /***Based on slots selected this object will be updated***/
   activeSchoolClassList: any[] = [];

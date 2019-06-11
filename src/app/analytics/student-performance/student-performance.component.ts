@@ -25,7 +25,7 @@ export class StudentPerformanceComponent implements OnInit {
 
   chart = chartWithAverageLine;
   formGroup: FormGroup;
-  baseClassList = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VII', 'IX', 'X', 'XI', 'XII', 'LKG', 'UKG'];
+  baseClassList = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VII', 'IX', 'X', 'XI', 'XII', 'LKG', 'UKG', 'NURSERY'];
   schoolClassList: any[] = [];
   startDate: any;
   endDate: any;

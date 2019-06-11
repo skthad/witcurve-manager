@@ -4,7 +4,7 @@ import { ExamService } from '../../../_service/exam.service';
 import { SyllabusService } from '../../../_service/syllabus.service';
 import { SettingsService } from '../../../_service/settings.service';
 import { GlobalService } from '../../../_service/global.service';
-import { Component, Inject } from '@angular/core';
+import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { forkJoin, Subscription } from 'rxjs';
 import { StudentService } from 'src/app/_service/student.service';
 import { ConfirmPopupService } from '../../../shared/confirm-popup/confirm-popup.service';
@@ -50,7 +50,7 @@ import { ConfirmPopupService } from '../../../shared/confirm-popup/confirm-popup
     }
   `]
 })
-export class ResultsDialog {
+export class ResultsDialog implements OnInit, OnDestroy {
   exam;
   isView;
   examId;
@@ -299,5 +299,10 @@ export class ResultsDialog {
 
   onCancelClick(): void {
     this.dialogRef.close();
+  }
+
+  ngOnDestroy() {
+    this.subscriptionList.forEach((s) => s.unsubscribe());
+    this.subscriptionList = [];
   }
 }
