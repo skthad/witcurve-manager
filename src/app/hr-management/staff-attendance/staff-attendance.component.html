@@ -65,7 +65,7 @@
               <select *ngIf="isTAEdit" [(ngModel)]="staff.attendance">
                 <option [value]="type.value" *ngFor="let type of attTypes">{{type.name}}</option>
               </select>
-              <span *ngIf="!isTAEdit">{{staff.attendance}}</span>
+              <span *ngIf="!isTAEdit">{{getAttendanceText(staff.attendance)}}</span>
             </td>
           </tr>
           </tbody>

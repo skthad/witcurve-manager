@@ -94,8 +94,10 @@ export class StaffAttendanceComponent implements OnInit {
         staff.attendance = {};
       }
 
+      // tslint:disable-next-line:forin
       for (const key in r1) {
         for (const staff of r2) {
+          // tslint:disable-next-line:triple-equals
           if (key == staff.id) {
             staff.attendance = r1[key];
             break;
@@ -136,6 +138,14 @@ export class StaffAttendanceComponent implements OnInit {
 
   goToProfile(staff) {
     this.router.navigate([`/hr_management/staff_directory/${staff.id}`]);
+  }
+
+  getAttendanceText(attVal) {
+    for (const att of this.attTypes) {
+      if (attVal === att.value) {
+        return att.name;
+      }
+    }
   }
 
   saveAllAttendance() {
