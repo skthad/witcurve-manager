@@ -23,6 +23,8 @@ export class ComposeLeaveApplicationComponent implements OnInit, OnDestroy {
   description;
   leaveCount;
 
+  datesSelected;
+
   constructor(private dialogRef: MatDialogRef<ComposeLeaveApplicationComponent>,
               private authService: AuthenticationService,
               private router: Router,
@@ -51,8 +53,8 @@ export class ComposeLeaveApplicationComponent implements OnInit, OnDestroy {
     );
   }
 
-  onDateChange(dateType: string): void {
-    if (this.fromDate && this.toDate) {
+  onDateChange(dateType?: string): void {
+    if (this.fromDate && this.toDate && this.datesSelected) {
       this.subscriptionList.push(
         this.staffService.getLeaveCount(this.fromDate, this.toDate).subscribe((res) => {
           this.leaveCount = res;
