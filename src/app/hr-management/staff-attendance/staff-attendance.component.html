@@ -49,7 +49,8 @@
             <th>Role</th>
             <th>
               Mark Attendance&nbsp;
-              <span class="link" (click)="saveAllAttendance()"><i class="fa fa-save"></i></span>
+              <span class="link" *ngIf="isTAEdit" (click)="saveAllAttendance()"><i class="fa fa-save"></i></span>
+              <span class="link" *ngIf="!isTAEdit" (click)="isTAEdit = true;"><i class="fa fa-pencil"></i></span>
             </th>
           </tr>
           </thead>
@@ -61,9 +62,10 @@
             <td>{{staff.employeeId}}</td>
             <td>{{staff.type.split('_').join(' ')}}</td>
             <td>
-              <select [(ngModel)]="staff.attendance">
+              <select *ngIf="isTAEdit" [(ngModel)]="staff.attendance">
                 <option [value]="type.value" *ngFor="let type of attTypes">{{type.name}}</option>
               </select>
+              <span *ngIf="!isTAEdit">{{staff.attendance}}</span>
             </td>
           </tr>
           </tbody>
