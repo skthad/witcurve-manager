@@ -115,7 +115,7 @@ export class AdminInAppMessagesComponent implements OnInit {
 
   showComposeModal() {
     const dialogRef = this.dialog.open(ComposeAdminComponent, {
-      width: '400px',
+      width: '450px',
       disableClose: true,
       data: {staffList: this.staffList, studentList: this.studentList}
     });

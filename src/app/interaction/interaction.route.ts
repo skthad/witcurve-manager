@@ -7,6 +7,7 @@ import {StaffInAppMessagesComponent} from './staff-in-app-messages/staff-in-app-
 import {AdminAnyGuard, SchoolTeacherGuard} from '../_guards/role-auth.guard';
 import {AdminViewForStaffInappComponent} from './admin-view-for-staff-inapp/admin-view-for-staff-inapp.component';
 import {AdminInAppMessagesComponent} from './admin-in-app-messages/admin-in-app-messages.component';
+import {StaffLeaveApplicationComponent} from './staff-leave-application/staff-leave-application.component';
 
 const CHILD_ROUTES: Routes = [
   {
@@ -53,6 +54,14 @@ const CHILD_ROUTES: Routes = [
       authorities: [],
       pageTitle: 'staff_in_app.title',
       breadcrumb: 'In App Message'
+    }
+  }, {    path: 'staff_leave_application',
+    component: StaffLeaveApplicationComponent,
+    canActivate: [SchoolTeacherGuard],
+    data: {
+      authorities: [],
+      pageTitle: 'staff_leave_application.title',
+      breadcrumb: 'Leave Application'
     }
   }, {
     path: 'admin_in_app',

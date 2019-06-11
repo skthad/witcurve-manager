@@ -374,6 +374,10 @@
                    class="side-nav-details" routerLinkActive="active">
                   &nbsp;My Mail
                 </a>
+                <a *ngIf="authoritiesService.isTeachingStaff()" [routerLink]="['/interaction/staff_leave_application']"
+                   class="side-nav-details" routerLinkActive="active">
+                  &nbsp;Leave Application
+                </a>
                 <a *ngIf="!authoritiesService.isTeachingStaff()" [routerLink]="['/interaction/admin_in_app']"
                    class="side-nav-details" routerLinkActive="active">
                   &nbsp;My Mail

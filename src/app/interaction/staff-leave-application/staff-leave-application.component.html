@@ -1,0 +1,39 @@
+<div class="staff-leave-application">
+  <button mat-raised-button class="btn-primary padding-sides-20" color="primary" (click)="showComposeModal()">Write New</button>
+
+  <div *ngIf="leaveRequests">
+    <div class="leave-req text-center margin-top-15" *ngFor="let ll of keys(leaveRequests)">
+      <div class="margin-bottom-10" *ngFor="let leave of leaveRequests[ll]; let first = first;">
+        <mat-expansion-panel [expanded]="first">
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              {{moment(leave.fromLeaveDate).format('DD/MM/YYYY')}}
+            </mat-panel-title>
+            <!-- parent content edit-->
+            <mat-panel-description class="justify-content-end align-items-center">
+              <span class="status pending" *ngIf="leave.status  === 'PENDING'"> Pending</span>
+              <span class="status acknowledged" *ngIf="leave.status  === 'APPROVED'"> Acknowledged</span>
+              <span class="status declined" *ngIf="leave.status  === 'DECLINED'"> Declined</span>
+            </mat-panel-description>
+            <!--<i (click)="saveTopic(cont.parent)" class="fa fa-save font-16 link"
+               matTooltip="save/update"></i>&nbsp;&nbsp;&nbsp;-->
+          </mat-expansion-panel-header>
+          <mat-accordion>
+            <p class="text-left">
+              Date: {{moment(leave.fromLeaveDate).format('DD/MM/YYYY')}}<br>
+              Dear Teacher/Admin,<br>
+              Sub:  Leave application of {{ leave.staffName }}<br><br>
+              Reason for Leave: {{ leave.reason.split('_').join(' ') }}<br><br>
+              This is to inform you that my ward {{ leave.staffName }} cannot attend classes due to {{ leave.reason.split('_').join(' ') }}.<br><br>
+              {{leave.description ? leave.description : 'Description N/A'}}<br><br>
+              You are kindly requested to approve the leave for a period of {{ leave.numLeaveDays }} days from {{ moment(leave.fromLeaveDate).format('DD/MM/YYYY') }} to {{ moment(leave.toLeaveDate).format('DD/MM/YYYY') }}.<br><br>
+              Thank you.<br>
+              {{ leave.staffName }}<br>
+            </p>
+          </mat-accordion>
+        </mat-expansion-panel>
+      </div>
+    </div>
+  </div>
+
+</div>
