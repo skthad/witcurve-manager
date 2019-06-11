@@ -120,6 +120,33 @@ Generic styles
   color: #FFFFFF;
 }
 
+/**=====================================================================
+custom tooltip styles
+=====================================================================*/
+.tooltip-elem[data-title]:hover:after {
+  opacity: 1;
+  transition: all 0.1s ease 0.5s;
+  visibility: visible;
+}
+.tooltip-elem[data-title]:after {
+  content: attr(data-title);
+  background-color: #efefef;
+  color: #111;
+  font-size: 13px;
+  position: absolute;
+  padding: 1px 5px 2px 5px;
+  top: 1.8em;
+  left: 20px;
+  width: 250px;
+  padding: 5px;
+  box-shadow: 1px 1px 3px #222222;
+  opacity: 0;
+  z-index: 99;
+  visibility: hidden;
+}
+.tooltip-elem[data-title] {
+  position: relative;
+}
 /* ==========================================================================
 make sure browsers use the pointer cursor for anchors, even with no href
 ========================================================================== */
