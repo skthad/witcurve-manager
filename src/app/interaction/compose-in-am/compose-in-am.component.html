@@ -21,7 +21,7 @@
   <div class="row" *ngIf="messageType == 'MEETING_REQUEST'">
     <div class="col-md-6">
       <mat-form-field class="width-98">
-        <input required matInput [(ngModel)]="meetingDate" [matDatepicker]="picker1" [min]="currentDate" placeholder="Meeting Date" autocomplete="new-password">
+        <input required matInput [(ngModel)]="meetingDate" [matDatepicker]="picker1" [min]="currentDate" placeholder="Meeting Date(DD/MM/YYYY)" autocomplete="new-password">
         <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
         <mat-datepicker #picker1></mat-datepicker>
       </mat-form-field>

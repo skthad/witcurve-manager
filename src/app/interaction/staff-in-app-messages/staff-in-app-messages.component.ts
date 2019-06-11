@@ -146,7 +146,7 @@ export class StaffInAppMessagesComponent implements OnInit {
 
   showComposeModal() {
     const dialogRef = this.dialog.open(ComposeInAmComponent, {
-      width: '400px',
+      width: '450px',
       disableClose: true,
     });
 
