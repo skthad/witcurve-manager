@@ -45,7 +45,7 @@
           </ng-container>
 
           <ng-container *ngFor="let standard of standardList" matColumnDef="{{ standard.section }}" >
-            <th mat-header-cell *matHeaderCellDef> {{ standard.section }} </th>
+            <th mat-header-cell *matHeaderCellDef> Section {{ standard.section }} </th>
             <td mat-cell *matCellDef="let element" [style.color]="element.isPastDate ? 'grey' : ''"> {{ element[standard.section] }} </td>
           </ng-container>
 
