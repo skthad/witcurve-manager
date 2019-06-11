@@ -47,8 +47,7 @@
                        class="course-teacher-fa-td" (click)="sendDetailsForToolTip(timeTable, day, $timeTableIndex)">
                     <i class="fa fa-plus-circle"></i>
                   </div>
-                  <div *ngIf="isCourseAndTeacherAvailable(timeTable, day)" class="course-teacher-td"
-                       [ngClass]="userAccessHasWrite ? 'pointer' : ''">
+                  <div *ngIf="isCourseAndTeacherAvailable(timeTable, day)" class="course-teacher-td">
                     <div>
                       {{ timeTable.details[day].masterSubject }}
                     </div>
