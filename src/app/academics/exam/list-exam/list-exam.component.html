@@ -33,7 +33,7 @@
           <div class="clearfix"></div>
           <div class="exam-status-img">
             <ng-container *ngIf="exam.status === ('PUBLISHED' || 'RESULTS_DECLARED') && !isExamDateAfterToday(exam)">
-              <img src="../../../../assets/images/exam-conducted.png"/>
+              <img src="../../../../assets/images/conducted.png"/>
             </ng-container>
             <ng-container *ngIf="exam.status === 'PUBLISHED' && isExamDateAfterToday(exam)">
               <img src="../../../../assets/images/published.png"/>

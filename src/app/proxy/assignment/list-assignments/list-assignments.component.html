@@ -48,11 +48,12 @@
       </div>
     </div>
     <ng-container *ngIf="assignmentsData && assignmentsData.length > 0">
-      <mat-card class="assignment-card" *ngFor="let assignment of assignmentsData;let $i = index">
+      <mat-card class="assignment-card" *ngFor="let assignment of assignmentsData;let $i = index"
+                [ngClass]="isAssignmentDateAfterToday(assignment) ? 'published-border' : 'conduncted-border'">
         <mat-card-content>
           <div class="assignment-time-details">
-            {{assignment.name}}
-            <div class="float-right assignment-options-btn">
+            <b>{{assignment.name}}</b>&nbsp;&nbsp;
+            <div class="inline-block">
               <span style="padding-right: 15px;">
                 {{getDatesLabel(assignment)}}
               </span>
@@ -64,10 +65,18 @@
           <div class="assignment-open-btn-div margin-top-25">
             <button mat-raised-button class="btn-primary padding-sides-45"  (click)="editAssignment(assignment)" *ngIf="isAssignmentDateAfterToday(assignment)">Edit</button>
             <button mat-raised-button class="btn-primary padding-sides-20" (click)="addMarks(assignment)" *ngIf="!isAssignmentDateAfterToday(assignment)">View/Add marks</button>
-            <button mat-stroked-button (click)="showSelectedAssignment(assignment)" class="open-btn btn-primary-border padding-sides-20  primary-btn-blue">View</button>
-            <button mat-raised-button color="primary" (click)="deleteAssignment(assignment)" *ngIf="isAssignmentDateAfterToday(assignment)">Delete</button>
+            <button mat-stroked-button (click)="showSelectedAssignment(assignment)" class="open-btn btn-primary-border padding-sides-45 primary-btn-blue">View</button>
+            <button mat-raised-button color="primary" class="padding-sides-45" (click)="deleteAssignment(assignment)" *ngIf="isAssignmentDateAfterToday(assignment)">Delete</button>
           </div>
           <div class="clearfix"></div>
+          <div class="assignment-status-img">
+            <ng-container *ngIf="!isAssignmentDateAfterToday(assignment)">
+              <img src="../../../../assets/images/conducted.png"/>
+            </ng-container>
+            <ng-container *ngIf="isAssignmentDateAfterToday(assignment)">
+              <img src="../../../../assets/images/published.png"/>
+            </ng-container>
+          </div>
         </mat-card-content>
       </mat-card>
     </ng-container>
