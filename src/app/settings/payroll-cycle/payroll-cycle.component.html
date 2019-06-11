@@ -6,16 +6,16 @@
       </div>
       <div class="col-md-3">
         <mat-form-field appearance="outline" class="width-98 pull-right">
-          <mat-label>Start Date</mat-label>
-          <input (dateChange)="updateCalcs($event, pp, 'st', j)" [max]="pp.de" matInput [matDatepicker]="i" placeholder="Start Date" [attr.id]="dtPicker1 + i" [(ngModel)]="pp.ds">
+          <mat-label>Start Date(DD/MM/YYYY)</mat-label>
+          <input (dateChange)="updateCalcs($event, pp, 'st', j)" [max]="pp.de" matInput [matDatepicker]="i" placeholder="Start Date(DD/MM/YYYY)" [attr.id]="dtPicker1 + i" [(ngModel)]="pp.ds">
           <mat-datepicker-toggle matSuffix [for]="i"></mat-datepicker-toggle>
           <mat-datepicker #i></mat-datepicker>
         </mat-form-field>
       </div>
       <div class="col-md-3">
         <mat-form-field appearance="outline" class="width-98 pull-right">
-          <mat-label>End Date</mat-label>
-          <input (dateChange)="updateCalcs($event, pp, 'nd', j)" [min]="pp.ds" matInput [matDatepicker]="ii" placeholder="End Date" [attr.id]="dtPicker2 + i" [(ngModel)]="pp.de">
+          <mat-label>End Date(DD/MM/YYYY)</mat-label>
+          <input (dateChange)="updateCalcs($event, pp, 'nd', j)" [min]="pp.ds" matInput [matDatepicker]="ii" placeholder="End Date(DD/MM/YYYY)" [attr.id]="dtPicker2 + i" [(ngModel)]="pp.de">
           <mat-datepicker-toggle matSuffix [for]="ii"></mat-datepicker-toggle>
           <mat-datepicker #ii></mat-datepicker>
         </mat-form-field>

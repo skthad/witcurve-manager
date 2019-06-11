@@ -48,11 +48,12 @@
       </div>
     </div>
     <ng-container *ngIf="testsData && testsData.length > 0">
-      <mat-card class="test-card" *ngFor="let test of testsData;let $i = index">
+      <mat-card class="test-card" *ngFor="let test of testsData;let $i = index"
+      [ngClass]="isTestDateAfterToday(test) ? 'published-border' : 'conduncted-border'">
         <mat-card-content>
           <div class="test-time-details">
-            {{test.name}}
-            <div class="float-right test-options-btn">
+            <b>{{test.name}}</b>&nbsp;&nbsp;
+            <div class="inline-block">
               <span style="padding-right: 15px;">
                 {{getDatesLabel(test)}}
               </span>
@@ -64,10 +65,18 @@
           <div class="test-open-btn-div margin-top-25">
             <button mat-raised-button class="btn-primary padding-sides-45" (click)="editTest(test)" *ngIf="isTestDateAfterToday(test)">Edit</button>
             <button mat-raised-button class="btn-primary padding-sides-20" (click)="addMarks(test)" *ngIf="!isTestDateAfterToday(test)">View/Add marks</button>
-            <button mat-stroked-button (click)="showSelectedTest(test)" class="open-btn btn-primary-border padding-sides-20  primary-btn-blue">View</button>
-            <button mat-raised-button color="primary" (click)="deleteTest(test)" *ngIf="isTestDateAfterToday(test)">Delete</button>
+            <button mat-stroked-button (click)="showSelectedTest(test)" class="open-btn btn-primary-border padding-sides-45 primary-btn-blue">View</button>
+            <button mat-raised-button color="primary" class="padding-sides-45" (click)="deleteTest(test)" *ngIf="isTestDateAfterToday(test)">Delete</button>
           </div>
           <div class="clearfix"></div>
+          <div class="text-status-img">
+            <ng-container *ngIf="!isTestDateAfterToday(test)">
+              <img src="../../../../assets/images/conducted.png"/>
+            </ng-container>
+            <ng-container *ngIf="isTestDateAfterToday(test)">
+              <img src="../../../../assets/images/published.png"/>
+            </ng-container>
+          </div>
         </mat-card-content>
       </mat-card>
     </ng-container>

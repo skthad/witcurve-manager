@@ -13,8 +13,8 @@
 
         <div class="col-md-6">
           <mat-form-field appearance="outline" class="width-98 pull-right">
-            <mat-label>Date of Admission</mat-label>
-            <input required [disableControl]="formType === 'edit'" matInput formControlName="admissionDate" [matDatepicker]="picker2" [max]="currentDate" placeholder="Date of Admission">
+            <mat-label>Date of Admission(DD/MM/YYYY)</mat-label>
+            <input required [disableControl]="formType === 'edit'" matInput formControlName="admissionDate" [matDatepicker]="picker2" [max]="currentDate" placeholder="Date of Admission(DD/MM/YYYY)">
             <mat-error *ngIf="studentFormGroup.get('admissionDate').errors">{{getErrorMessage('admissionDate')}}</mat-error>
             <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
             <mat-datepicker #picker2></mat-datepicker>
@@ -105,7 +105,7 @@
 
         <div class="col-md-6">
           <mat-form-field class="width-98 pull-right">
-            <input required matInput formControlName="dateOfBirth" [matDatepicker]="picker1" [max]="currentDate" placeholder="DOB">
+            <input required matInput formControlName="dateOfBirth" [matDatepicker]="picker1" [max]="currentDate" placeholder="DOB(DD/MM/YYYY)">
             <mat-error *ngIf="studentFormGroup.get('dateOfBirth').errors">{{getErrorMessage('dateOfBirth')}}</mat-error>
             <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
             <mat-datepicker #picker1></mat-datepicker>

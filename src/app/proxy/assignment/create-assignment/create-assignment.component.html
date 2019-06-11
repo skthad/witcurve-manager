@@ -18,7 +18,7 @@
         <b>Date:</b>&nbsp;
         <mat-form-field class="input-fields">
           <input matInput [(ngModel)]="assignment.date" [min]="minDate"
-                 [max]="maxDate" [matDatepicker]="picker1" placeholder="" (dateChange)="dateChanged()">
+                 [max]="maxDate" [matDatepicker]="picker1" placeholder="Date(DD/MM/YYYY)" (dateChange)="dateChanged()">
           <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
           <mat-datepicker #picker1></mat-datepicker>
         </mat-form-field>

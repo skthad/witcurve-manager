@@ -55,7 +55,7 @@
                      [matAutocomplete]="auto" formControlName='masterSubject'
                      [disabled]="true">
               <mat-error *ngIf="subjectCourseForm.get('masterSubject').errors">Master Subject is Required</mat-error>
-              <mat-hint>Enter atleast 4 characters</mat-hint>
+              <mat-hint *ngIf="!this.course['masterSubjectDiasbled']">Enter atleast 4 characters</mat-hint>
             </mat-form-field>
 
             <mat-autocomplete #auto="matAutocomplete" [displayWith]="displayFn" (optionSelected)="onSelectionChanged($event)">
@@ -63,8 +63,6 @@
                 <span>{{ subject.name }}</span>
               </mat-option>
             </mat-autocomplete>
-            <!--<witcurve-input [displayName]="'Course Code*'" [model]="course?.courseCode"-->
-            <!--(inputChanged)="changeInput($event, 'courseCode')"></witcurve-input>-->
             <mat-form-field>
               <input matInput type="text"
                      placeholder="Course Code" value="" formControlName='courseCode'>
@@ -76,10 +74,24 @@
                      placeholder="Description" value="" formControlName='description'>
             </mat-form-field>
           </form>
+          <div class="margin-top-10 padding-left-15">
+            <div>
+              <span class="tooltip-elem" [attr.data-title]="'Select this checkbox if you want teachers assigned to this course be ' +
+                           'available as substitute for subjects where teacher is absent.'">
+              <mat-checkbox class="example-margin" [(ngModel)]="eligibleForSubstitute">Eligible for substitute</mat-checkbox>
+            </span>
+            </div>
+            <div class="margin-top-10">
+              <span class="tooltip-elem" [attr.data-title]="'Select this checkbox if you want teachers assigned to this course be ' +
+             'available for other standards at the same time slot. Ex: Sports, Music'">
+              <mat-checkbox class="example-margin" [(ngModel)]="omitSlotConflict">Omit slot conflict</mat-checkbox>
+            </span>
+            </div>
+          </div>
           <div class="margin-top-40 text-center">
-            <button *ngIf="course.id" type="submit" class="link" mat-raised-button (click)="saveSectionDetails()">UPDATE</button>
-            <button *ngIf="!course.id" type="submit" class="link" mat-raised-button (click)="saveSectionDetails()">ADD</button>
-            <button class="link" style="margin-left: 15px;" (click)="cancelSectionDetails()" mat-raised-button>CANCEL</button>
+            <button  mat-raised-button class="btn-primary" *ngIf="course.id" type="submit" (click)="saveSectionDetails()">UPDATE</button>
+            <button  mat-raised-button *ngIf="!course.id" type="submit" class="btn-primary" (click)="saveSectionDetails()">ADD</button>
+            <button class="btn-primary-border primary-btn-blue" style="margin-left: 15px;" (click)="cancelSectionDetails()" mat-raised-button>CANCEL</button>
           </div>
         </div>
         <!--<div class="edit-section-inputs">-->

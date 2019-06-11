@@ -109,6 +109,9 @@ export class GlobalConstantsService {
 
   getAllClassesWithIds() {
     return [{
+      label: 'NURSERY',
+      id: 'NURSERY',
+    }, {
       label: 'LKG',
       id: 'LKG',
     }, {
@@ -155,6 +158,7 @@ export class GlobalConstantsService {
 
   getClassWithNames() {
     return {
+      NURSERY: 'NURSERY',
       LKG: 'LKG',
       UKG: 'UKG',
       I: '1st Class',

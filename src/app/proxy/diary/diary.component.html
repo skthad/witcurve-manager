@@ -21,7 +21,7 @@
             <div *ngIf="selectedStaff" class="inline-block margin-left-25">
               <mat-form-field class="example-full-width">
                 <input matInput [(ngModel)]="selectedDate" (dateChange)="updatedDiaryData()" [min]="minDate" [max]="maxDate"
-                       [matDatepicker]="picker" placeholder="Choose a date">
+                       [matDatepicker]="picker" placeholder="Choose a date(DD/MM/YYYY)">
                 <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
                 <mat-datepicker #picker></mat-datepicker>
               </mat-form-field>
@@ -53,9 +53,9 @@
                     </div>
                   </div>
                   <div class="diary-syallabus">
-                    <b *ngIf="!isToday">Topics: &nbsp;</b>
                     <div *ngIf="tagsDataWithCourseId[diary.courseId] && tagsDataWithCourseId[diary.courseId].length > 0">
                       <div class="syllabus-div">
+                        <b *ngIf="!isToday">Topics: &nbsp;</b>
                         <ng-container *ngFor="let tag of tagsDataWithCourseId[diary.courseId]">
                           <div class="syllabus-label" *ngIf="isToday"
                            [ngClass]="diary.selectedCourseContents && diary.selectedCourseContents.includes(tag.id) ? 'selected-syllabus link':
@@ -90,7 +90,7 @@
             </mat-card>
           </ng-container>
           <ng-container *ngIf="!isClassesAvailableForToday && selectedStaff && isStaffChanged">
-            <p class="margin-top-15">No classes available for today</p>
+            <p class="margin-top-15">No updates available for this date</p>
           </ng-container>
           <ng-container *ngIf="selectedStaff && !isStaffChanged">
             <img class="ui-loader" src="../../../assets/images/witcurve-loader-1.gif"/>

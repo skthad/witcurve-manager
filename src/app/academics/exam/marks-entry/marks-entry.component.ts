@@ -1,7 +1,7 @@
 import { StudentService } from './../../../_service/student.service';
 import { StandardService } from 'src/app/_service/standard.service';
 
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { ExamService } from 'src/app/_service/exam.service';
 import { FormGroup, Validators, FormBuilder } from '@angular/forms';
@@ -18,7 +18,7 @@ import { GlobalConstantsService } from '../../../_service/global-constants.servi
   templateUrl: './marks-entry.component.html',
   styleUrls: ['./marks-entry.component.scss']
 })
-export class MarksEntryComponent implements OnInit {
+export class MarksEntryComponent implements OnInit, OnDestroy {
   examSubjects: any[] = [];
   exam: any;
   selectedSubject: any;
@@ -246,5 +246,10 @@ export class MarksEntryComponent implements OnInit {
     //     console.log(res);
     //   });
     // }
+  }
+
+  ngOnDestroy() {
+    this.subscriptionList.forEach((s) => s.unsubscribe());
+    this.subscriptionList = [];
   }
 }
