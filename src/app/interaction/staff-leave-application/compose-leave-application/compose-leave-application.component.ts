@@ -37,6 +37,7 @@ export class ComposeLeaveApplicationComponent implements OnInit, OnDestroy {
   }
 
   onCancelClick(): void {
+    this.ngOnDestroy();
     this.dialogRef.close();
   }
 

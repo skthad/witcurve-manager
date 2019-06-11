@@ -12,7 +12,7 @@
             <!-- parent content edit-->
             <mat-panel-description class="justify-content-end align-items-center">
               <span class="status pending" *ngIf="leave.status  === 'PENDING'"> Pending</span>
-              <span class="status acknowledged" *ngIf="leave.status  === 'APPROVED'"> Acknowledged</span>
+              <span class="status approved" *ngIf="leave.status  === 'APPROVED'"> Approved</span>
               <span class="status declined" *ngIf="leave.status  === 'DECLINED'"> Declined</span>
             </mat-panel-description>
             <!--<i (click)="saveTopic(cont.parent)" class="fa fa-save font-16 link"
