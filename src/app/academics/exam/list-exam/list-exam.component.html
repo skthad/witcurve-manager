@@ -9,24 +9,16 @@
   <ng-template matStepLabel>Exams List</ng-template>
   <div class="exam-cards-main">
     <div *ngIf="showcard && totalElements > 0">
-      <mat-card class="exam-card exam-list" *ngFor="let exam of examsData">
+      <mat-card class="exam-card exam-list" *ngFor="let exam of examsData"
+      [ngClass]="exam.status === ('PUBLISHED' || 'RESULTS_DECLARED') && !isExamDateAfterToday(exam) ? 'conduncted-border':
+      (exam.status === 'PUBLISHED' && isExamDateAfterToday(exam)? 'published-border':
+      (exam.status === 'DRAFT'? 'draft-border': ''))">
         <mat-card-header class="exam-header">
           <mat-card-title>
             {{exam.name}}
           </mat-card-title>
-          <div class="status-div">
-            <ng-container *ngIf="exam.status === ('PUBLISHED' || 'RESULTS_DECLARED') && !isExamDateAfterToday(exam)">
-              <span class="dot test-conducted-background"></span>
-              TEST CONDUCTED
-            </ng-container>
-            <ng-container *ngIf="exam.status !== 'PUBLISHED' || isExamDateAfterToday(exam)">
-              <span class="dot {{exam.status.toLowerCase()}}-background"></span>
-              {{exam.status.replace('_', " ")}}
-            </ng-container>
-
-          </div>
         </mat-card-header>
-        <mat-card-content>
+        <mat-card-content class="exam-mat-content">
           <div class="exam-content">
             <div>{{formatDate(exam.startDate)}} &nbsp;-&nbsp; {{formatDate(exam.endDate)}}</div>
             <hr>
@@ -39,6 +31,17 @@
             </div>
           </div>
           <div class="clearfix"></div>
+          <div class="exam-status-img">
+            <ng-container *ngIf="exam.status === ('PUBLISHED' || 'RESULTS_DECLARED') && !isExamDateAfterToday(exam)">
+              <img src="../../../../assets/images/exam-conducted.png"/>
+            </ng-container>
+            <ng-container *ngIf="exam.status === 'PUBLISHED' && isExamDateAfterToday(exam)">
+              <img src="../../../../assets/images/published.png"/>
+            </ng-container>
+            <ng-container *ngIf="exam.status === 'DRAFT'">
+              <img src="../../../../assets/images/draft.png"/>
+            </ng-container>
+          </div>
         </mat-card-content>
         <div class="exam-footer-view" *ngIf="exam.status !== 'RESULTS_DECLARED'">
           <button mat-raised-button class="btn-primary-border padding-sides-45 primary-btn-blue" (click)="editExam(exam.grade, exam.id)"
