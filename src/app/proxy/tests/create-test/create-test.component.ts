@@ -205,7 +205,7 @@ export class CreateTestComponent implements OnInit, OnDestroy {
       this.toastr.error('Please enter test name', 'Error', { closeButton: true });
       return;
     }
-    if (test && !finalTestObj.description) {
+    if (!test && !finalTestObj.description) {
       this.toastr.error('Please enter description', 'Error', { closeButton: true });
       return;
     }
