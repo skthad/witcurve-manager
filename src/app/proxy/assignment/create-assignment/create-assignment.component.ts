@@ -186,6 +186,10 @@ export class CreateAssignmentComponent implements OnInit, OnDestroy {
       this.toastr.error('Please enter assignment name', 'Error', {closeButton: true});
       return;
     }
+    if (!assignment && !finalAssignmentObj.description) {
+      this.toastr.error('Please enter description', 'Error', {closeButton: true});
+      return;
+    }
     if (!finalAssignmentObj.courseTeacher || !finalAssignmentObj.courseTeacher.id) {
       this.toastr.error('Please select a slot', 'Error', {closeButton: true});
       return;
