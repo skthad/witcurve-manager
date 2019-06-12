@@ -30,10 +30,11 @@
 
       <p class="margin-top-15">
         Dear Admin,<br><br>
-        Sub:  Leave application of {{ staffName }} ({{ staff.employeeId }})<br><br>
-        Reason for Leave:<br><br>
-        This is to inform you that I, {{ staffName }} cannot take classes for {{ leaveCount }} days
-        from {{ moment(fromDate).format('DD MMMM') }} to {{ moment(toDate).format('DD MMMM') }} due to {{ reason.split('_').join(' ') | titlecase }}.<br><br>
+        Subject:  Leave application of {{ staffName }} ({{ staff.employeeId }})<br><br>
+        This is to inform you that I, {{ staffName }} cannot take classes for {{ leaveCount }} {{ leaveCount === 1 ? 'day' : 'days' }}
+        {{ leaveCount === 1  ? 'on ' + moment(fromDate).format('DD/MM/YYYY') : 'from ' + moment(fromDate).format('DD/MM/YYYY') + ' to ' + moment(toDate).format('DD/MM/YYYY') }}
+        due to {{ reason.split('_').join(' ') | titlecase }}.<br><br>
+
       </p>
 
       <mat-form-field class="description">
