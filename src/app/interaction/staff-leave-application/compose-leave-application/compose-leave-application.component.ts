@@ -23,6 +23,7 @@ export class ComposeLeaveApplicationComponent implements OnInit, OnDestroy {
   description;
   leaveCount;
 
+  isCancelled;
   datesSelected;
 
   constructor(private dialogRef: MatDialogRef<ComposeLeaveApplicationComponent>,
@@ -39,18 +40,25 @@ export class ComposeLeaveApplicationComponent implements OnInit, OnDestroy {
   }
 
   onCancelClick(): void {
+    this.isCancelled = true;
     this.dialogRef.close();
   }
 
   onSubmitClick(): void {
-    this.subscriptionList.push(
-      this.staffService.submitStaffLeaveApplication(this.fromDate, this.toDate, this.reason, this.description).subscribe(() => {
-        this.toastr.success('Leave Application submitted', 'Success', { closeButton: true });
-        this.dialogRef.close();
-      }, error => {
-        this.toastr.error(error, 'Error', { closeButton: true });
-      })
-    );
+    if (this.reason) {
+      this.subscriptionList.push(
+        this.staffService.submitStaffLeaveApplication(this.fromDate, this.toDate, this.reason, this.description).subscribe(() => {
+          this.toastr.success('Leave Application submitted', 'Success', { closeButton: true });
+          this.dialogRef.close();
+        }, error => {
+          if (!this.isCancelled) {
+            this.toastr.error(error, 'Error', { closeButton: true });
+          }
+        })
+      );
+    } else {
+      this.toastr.error('Reason is required', 'Error', { closeButton: true });
+    }
   }
 
   onDateChange(dateType?: string): void {
@@ -62,6 +70,9 @@ export class ComposeLeaveApplicationComponent implements OnInit, OnDestroy {
           this.toastr.error(error, 'Error', { closeButton: true });
         })
       );
+    } else {
+      this.leaveCount = undefined;
+      this.datesSelected = false;
     }
   }
 

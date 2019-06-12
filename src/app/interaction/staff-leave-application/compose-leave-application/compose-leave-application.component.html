@@ -55,7 +55,7 @@
     </ng-container>
 
   <div *ngIf="!leaveCount" mat-dialog-actions class="margin-top-15 margin-bottom-15">
-    <button *ngIf="fromDate && toDate && datesSelected" class="inline-block && margin-right-10-important" mat-flat-button color="primary" (click)="onCancelClick()"><span class="inline-block">Cancel</span></button>
+    <button class="inline-block && margin-right-10-important" mat-flat-button color="primary" (click)="onCancelClick()"><span class="inline-block">Cancel</span></button>
     <button *ngIf="fromDate && toDate" class="inline-block" mat-flat-button color="primary" (click)="datesSelected = true; onDateChange()"><span class="inline-block">Continue</span></button>
   </div>
 </div>
