@@ -18,10 +18,6 @@
       </div>
     </div>
 
-    <p class="input-fields" *ngIf="leaveCount">
-        Applying leave for a total of {{ leaveCount }} working days.
-    </p>
-
     <ng-container *ngIf="fromDate && toDate && leaveCount">
       <mat-form-field >
         <mat-select placeholder="Reason" [(ngModel)]="reason" >
@@ -32,11 +28,12 @@
         </mat-select>
       </mat-form-field>
 
-      <p>
-        Dear Mr/Mrs Administrator,<br><br>
-        I want to bring to your notice that I will be on leave on
-        {{ moment(fromDate).format('DD MMMM') }} to {{ moment(toDate).format('DD MMMM') }}
-        because of "{{reason}}".
+      <p class="margin-top-15">
+        Dear Admin,<br><br>
+        Sub:  Leave application of {{ staffName }} ({{ staff.employeeId }})<br><br>
+        Reason for Leave:<br><br>
+        This is to inform you that I, {{ staffName }} cannot take classes for {{ leaveCount }} days
+        from {{ moment(fromDate).format('DD MMMM') }} to {{ moment(toDate).format('DD MMMM') }} due to {{ reason.split('_').join(' ') | titlecase }}.<br><br>
       </p>
 
       <mat-form-field class="description">
@@ -44,8 +41,10 @@
       </mat-form-field>
 
       <p class="margin-top-15">
-        Thanking You,<br>
-        {{this.uc.currentUser.staffDTO.firstName}} {{this.uc.currentUser.staffDTO.lastName}}
+        You are kindly requested to approve my leave for the above mentioned period.<br><br>
+        Thank You,<br>
+        {{ staffName }}<br>
+        {{ staff.employeeId }}<br>
       </p>
 
       <div mat-dialog-actions class="margin-top-15 margin-bottom-15">
