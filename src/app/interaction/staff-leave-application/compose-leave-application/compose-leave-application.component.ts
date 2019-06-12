@@ -23,6 +23,7 @@ export class ComposeLeaveApplicationComponent implements OnInit, OnDestroy {
   description;
   leaveCount;
 
+  isCancelled;
   datesSelected;
 
   constructor(private dialogRef: MatDialogRef<ComposeLeaveApplicationComponent>,
@@ -39,6 +40,7 @@ export class ComposeLeaveApplicationComponent implements OnInit, OnDestroy {
   }
 
   onCancelClick(): void {
+    this.isCancelled = true;
     this.dialogRef.close();
   }
 
@@ -48,7 +50,9 @@ export class ComposeLeaveApplicationComponent implements OnInit, OnDestroy {
         this.toastr.success('Leave Application submitted', 'Success', { closeButton: true });
         this.dialogRef.close();
       }, error => {
-        this.toastr.error(error, 'Error', { closeButton: true });
+        if (!this.isCancelled) {
+          this.toastr.error(error, 'Error', { closeButton: true });
+        }
       })
     );
   }
