@@ -56,7 +56,7 @@
           <button mat-raised-button class="btn-primary" (click)="viewOrAddMarks(exam)"
                   *ngIf="exam.status === 'PUBLISHED' && !isExamDateAfterToday(exam) && !buttonHideBasedOnteacher(exam)">View / Add Marks</button>
 
-          <button mat-raised-button class="btn-primary-border primary-btn-blue" (click)="addSyllabus(exam)"
+          <button mat-raised-button class="btn-primary" (click)="addSyllabus(exam)"
                   *ngIf="exam.status === 'PUBLISHED' && isExamDateAfterToday(exam)"
           [ngClass]="buttonHideBasedOnteacher(exam) ? 'visibility-hidden': ''">Add Syllabus</button>
           <button mat-raised-button class="btn-primary-border primary-btn-blue" (click)="addSyllabus(exam, true)"

@@ -29,6 +29,10 @@
             <button *ngIf="!selectedCourse.contentPublished" mat-stroked-button style="margin-left: 20px;" (click)="updatePublishStatus(true)">Publish</button>
             <button *ngIf="selectedCourse.contentPublished" mat-stroked-button style="margin-left: 20px;" (click)="updatePublishStatus(false)">Unpublish</button>
           </ng-container>
+          <ng-container *ngIf="!hasCurriculumSetupFullAccess">
+            <span *ngIf="selectedCourse.contentPublished" style="margin-left: 20px;">status: <b>Published</b></span>
+            <span *ngIf="!selectedCourse.contentPublished" style="margin-left: 20px;">status: <b>Unpublished</b></span>
+          </ng-container>
           <span *ngIf="!selectedCourse.contentPublished" (click)="newTopic()" class="link pull-right"><i class="fa fa-plus font-16"></i>&nbsp;New Topic</span>
         </h3>
         <div class="content-details">

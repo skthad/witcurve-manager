@@ -23,7 +23,13 @@ export class SyllabusService {
   }
 
   getCourseContentByCourseId(cid) {
-    const admin = this.authoritiesService.isCurriculumSetupManager() ? 'true' : 'false';
+    // const admin = this.authoritiesService.isCurriculumSetupManager() ? 'true' : 'false';
+    const admin = 'true';
+    return this.http.get<any>(`${environment.apiUrl}/api/course-content/courses/${cid}`, {params : {admin}});
+  }
+
+  getAllCourseContentByCourseId(cid) {
+    const admin = 'true';
     return this.http.get<any>(`${environment.apiUrl}/api/course-content/courses/${cid}`, {params : {admin}});
   }
 
