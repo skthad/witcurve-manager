@@ -35,6 +35,8 @@ export class ListExamComponent implements OnInit, OnDestroy {
   size = 5;
   isTeachingStaff = false;
   staffGrades = [];
+  /***Exam ids which staff has elligible to add/view marks***/
+  staffExamIds = [];
 
   constructor(private router: Router,
               public dialog: MatDialog,
@@ -76,6 +78,13 @@ export class ListExamComponent implements OnInit, OnDestroy {
       this.showcard = false;
       this.startDate = new Date(this.userContext.currentSessionStartDate);
       this.endDate = new Date(this.userContext.currentSessionEndDate);
+      if (this.isTeachingStaff) {
+        const startDate= moment(this.startDate).format('YYYY-MM-DD');
+        const endDate= moment(this.endDate).format('YYYY-MM-DD');
+        this.examService.getExamIdsByStaffId(this.userContext.currentUser.staffDTO.id, startDate, endDate).subscribe((data) => {
+          this.staffExamIds = data;
+        })
+      }
       this.getExams();
     }
     this.firstFormGroup = this._formBuilder.group({
@@ -214,7 +223,7 @@ export class ListExamComponent implements OnInit, OnDestroy {
     if (!this.isTeachingStaff) {
       return false;
     }
-    return !this.globalService.haveCommonElements(exam.grades, this.staffGrades);
+    return !this.staffExamIds.includes(exam.id);
   }
 
   ngOnDestroy() {

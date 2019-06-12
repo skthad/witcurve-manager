@@ -31,6 +31,8 @@ export class ResultsComponent implements OnInit {
 
   isTeachingStaff = false;
   staffGrades = [];
+  /***Exam ids which staff has elligible to add/view marks***/
+  staffExamIds = [];
 
   constructor(private authenticationService: AuthenticationService,
               private router: Router,
@@ -59,6 +61,13 @@ export class ResultsComponent implements OnInit {
       this.startDate = new Date(this.userContext.currentSessionStartDate);
       this.endDate = new Date();
       this.getExams();
+      if (this.isTeachingStaff) {
+        const startDate= moment(this.startDate).format('YYYY-MM-DD');
+        const endDate= moment(this.endDate).format('YYYY-MM-DD');
+        this.examService.getExamIdsByStaffId(this.userContext.currentUser.staffDTO.id, startDate, endDate).subscribe((data) => {
+          this.staffExamIds = data;
+        })
+      }
     }
   }
 
@@ -110,7 +119,7 @@ export class ResultsComponent implements OnInit {
     if (!this.isTeachingStaff) {
       return false;
     }
-    return !this.globalService.haveCommonElements(exam.grades, this.staffGrades);
+    return !this.staffExamIds.includes(exam.id);
   }
 
   formatDate(date) {
