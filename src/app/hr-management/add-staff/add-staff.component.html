@@ -282,7 +282,7 @@
       </form>
     </mat-step>
 
-    <mat-step>
+    <mat-step *ngIf="hasPayrollAccess">
       <ng-template matStepLabel>Payroll</ng-template>
       <form [formGroup]="empPayrollFG" class="add-staff-form margin-top-15">
         <h5>Earnings</h5>

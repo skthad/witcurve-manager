@@ -94,7 +94,7 @@ export class SyllabusComponent implements OnInit, OnDestroy {
   selectcourse($event, course) {
     this.selectedCourse = course;
     this.subscriptionList.push(
-      this.syllabusService.getCourseContentByCourseId(course.id).subscribe(courseContent => {
+      this.syllabusService.getAllCourseContentByCourseId(course.id).subscribe(courseContent => {
         this.courseContentRaw = courseContent;
         this.modifyCC();
       })
@@ -150,7 +150,7 @@ export class SyllabusComponent implements OnInit, OnDestroy {
       this.subscriptionList.push(
         this.syllabusService.deleteTopic(topic.id).subscribe(data => {
           this.subscriptionList.push(
-            this.syllabusService.getCourseContentByCourseId(this.selectedCourse.id).subscribe(courseContent => {
+            this.syllabusService.getAllCourseContentByCourseId(this.selectedCourse.id).subscribe(courseContent => {
               this.courseContentRaw = courseContent;
               this.modifyCC();
             })
@@ -174,6 +174,12 @@ export class SyllabusComponent implements OnInit, OnDestroy {
 
   saveSubTopic(topic, subtopic) {
     if (subtopic.isEdit) {
+
+      if (!subtopic.contentName) {
+        this.toastr.error('Title is Required', 'Error', { closeButton: true });
+        return;
+      }
+
       if (!subtopic.id) {
         const mco = this.getMaxContentOrderSubtopic(topic);
         subtopic.contentOrder = mco;
@@ -181,7 +187,7 @@ export class SyllabusComponent implements OnInit, OnDestroy {
       this.subscriptionList.push(
         this.syllabusService.createOrUpdateTopicsForCourse([subtopic], this.selectedCourse.id).subscribe(data => {
           this.subscriptionList.push(
-            this.syllabusService.getCourseContentByCourseId(this.selectedCourse.id).subscribe(courseContent => {
+            this.syllabusService.getAllCourseContentByCourseId(this.selectedCourse.id).subscribe(courseContent => {
               this.courseContentRaw = courseContent;
               this.modifyCC();
             })
@@ -201,7 +207,7 @@ export class SyllabusComponent implements OnInit, OnDestroy {
       this.subscriptionList.push(
         this.syllabusService.deleteTopic(subtopic.id).subscribe(data => {
           this.subscriptionList.push(
-            this.syllabusService.getCourseContentByCourseId(this.selectedCourse.id).subscribe(courseContent => {
+            this.syllabusService.getAllCourseContentByCourseId(this.selectedCourse.id).subscribe(courseContent => {
               this.courseContentRaw = courseContent;
               this.modifyCC();
             })
@@ -224,6 +230,12 @@ export class SyllabusComponent implements OnInit, OnDestroy {
 
   saveTopic(topic) {
     if (topic.isEdit) {
+
+      if (!topic.contentName) {
+        this.toastr.error('Title is Required', 'Error', { closeButton: true });
+        return;
+      }
+
       if (!topic.id) {
         const mco = this.getMaxCOntentOrder();
         topic.contentOrder = mco;
@@ -231,7 +243,7 @@ export class SyllabusComponent implements OnInit, OnDestroy {
       this.subscriptionList.push(
         this.syllabusService.createOrUpdateTopicsForCourse([topic], this.selectedCourse.id).subscribe(data => {
           this.subscriptionList.push(
-            this.syllabusService.getCourseContentByCourseId(this.selectedCourse.id).subscribe(courseContent => {
+            this.syllabusService.getAllCourseContentByCourseId(this.selectedCourse.id).subscribe(courseContent => {
               this.courseContentRaw = courseContent;
               this.modifyCC();
             })

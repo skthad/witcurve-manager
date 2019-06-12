@@ -9,13 +9,14 @@ import {ToastrService} from 'ngx-toastr';
 import {MatDialog} from '@angular/material';
 import {ConfirmationDialogComponent} from '../../shared/confirmation-dialog/confirmation-dialog.component';
 import { faFilePdf } from '@fortawesome/free-solid-svg-icons';
+import { AuthoritiesService } from '../../_service/authorities.service';
 
 @Component({
   selector: 'staff-profile',
   templateUrl: './profile.component.html',
   styleUrls: ['./profile.component.scss']
 })
-export class ProfileComponent {
+export class ProfileComponent implements OnInit{
   @ViewChild('tabGroup') tabGroup;
 
   staffDBId;
@@ -42,13 +43,19 @@ export class ProfileComponent {
   outboxType = 'MEETING_REQUEST';
 
   leaveRequests;
+  hasPayrollAccess = false;
 
   constructor(private staffService: StaffService, private route: ActivatedRoute, private router: Router,
-              private toastr: ToastrService, public dialog: MatDialog) {
+              private toastr: ToastrService, public dialog: MatDialog,
+              private authoritiesService: AuthoritiesService) {
     this.route.params.subscribe(params => {
       this.staffDBId = params.id;
       this.setStaffDetails();
     });
+  }
+
+  ngOnInit() {
+    this.hasPayrollAccess = this.authoritiesService.hasPayrollAccess();
   }
 
   tabChanged(ev) {

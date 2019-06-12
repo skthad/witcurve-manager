@@ -84,6 +84,7 @@ export class ListTestsComponent  implements OnInit, OnDestroy {
       if (this.showAddEditTest) {
         this.showAddEditTest = false;
       }
+      this.courseChanged();
     }, error => {
       console.log(error);
       this.toastr.error(error, 'Error', { closeButton: true });

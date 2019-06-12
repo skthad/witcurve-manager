@@ -30,7 +30,7 @@ export class SubjectCourseComponent implements OnInit, OnDestroy {
   subjectCourseForm: FormGroup;
   newMasterSubject = false;
 
-  displayedColumns: string[] = ['masterSubject', 'courseCode', 'description', 'actions'];
+  displayedColumns: string[] = ['masterSubject', 'courseCode', 'description', 'eligibleForSubstitute', 'omitSlotConflict', 'actions'];
   dataSource: MatTableDataSource<any>;
   @ViewChild(MatPaginator) paginator: MatPaginator;
   @ViewChild(MatSort) sort: MatSort;

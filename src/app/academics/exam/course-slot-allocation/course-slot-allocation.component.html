@@ -35,12 +35,9 @@
               </mat-select>
             </mat-form-field>
           </td>
-          <td *ngIf="slot.fullMarks || slot.fullMarks === 0">
+          <td>
             <input matInput type="number" placeholder="Marks"
                    [min]="0" [(ngModel)]="slot.fullMarks" style="border-bottom: 1px solid grey;"/>
-          </td>
-          <td *ngIf="!slot.fullMarks && slot.fullMarks !== 0">
-            ---
           </td>
         </tr>
       </ng-container>

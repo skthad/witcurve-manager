@@ -205,12 +205,20 @@ export class CreateTestComponent implements OnInit, OnDestroy {
       this.toastr.error('Please enter test name', 'Error', { closeButton: true });
       return;
     }
+    if (!test && !finalTestObj.description) {
+      this.toastr.error('Please enter description', 'Error', { closeButton: true });
+      return;
+    }
     if (!finalTestObj.scd || !finalTestObj.scd.id) {
       this.toastr.error('Please select a slot', 'Error', { closeButton: true });
       return;
     }
     if (!this.isEdit && (!finalTestObj.topics || finalTestObj.topics.length === 0)) {
       this.toastr.error('Please select a topic', 'Error', { closeButton: true });
+      return;
+    }
+    if (!finalTestObj.fullMarks && finalTestObj.fullMarks !== 0) {
+      this.toastr.error('Please enter full marks', 'Error', { closeButton: true });
       return;
     }
     finalTestObj.date = moment(this.test.date).format('YYYY-MM-DD');
@@ -231,7 +239,7 @@ export class CreateTestComponent implements OnInit, OnDestroy {
           })
         }
         this.settingsService.linkCourseContent(courseContents, data[0].id).subscribe((d) => {
-          this.toastr.success('Successfully created test', 'Error', { closeButton: true });
+          this.toastr.success('Successfully created test', 'Success', { closeButton: true });
           this.cancelCreateorEdit();
         }, (err) => {
           this.toastr.error(err, 'Error', { closeButton: true });

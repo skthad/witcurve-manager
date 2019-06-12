@@ -83,6 +83,7 @@ export class ListAssignmentsComponent  implements OnInit, OnDestroy {
       if (this.showAddEditAssignment) {
         this.showAddEditAssignment = false;
       }
+      this.courseChanged();
     }, error => {
       console.log(error);
       this.toastr.error(error, 'Error', { closeButton: true });

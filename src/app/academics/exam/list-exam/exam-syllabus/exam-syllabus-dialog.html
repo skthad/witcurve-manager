@@ -70,9 +70,9 @@
       <div class="topics-exam-div">
         <b>Topics:</b>
         <div class="edit-exam-topics-div" *ngIf="courseContentLabelsForExam">
-        <span *ngFor="let content of courseContentLabelsForExam" class="course-content-label">
+        <div *ngFor="let content of courseContentLabelsForExam" class="course-content-label inline-block">
           {{content}}
-        </span>
+        </div>
         </div>
       </div>
       <div class="description-exam-div">
