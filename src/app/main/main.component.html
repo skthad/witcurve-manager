@@ -244,7 +244,7 @@
                 <a [routerLink]="['/hr_management/sub_allocation']" class="side-nav-details" routerLinkActive="active">
                   &nbsp;Substitute Allocation
                 </a>
-                <a [routerLink]="['/hr_management/staff_payroll']" class="side-nav-details" routerLinkActive="active">
+                <a *ngIf="authoritiesService.hasPayrollAccess()"  [routerLink]="['/hr_management/staff_payroll']" class="side-nav-details" routerLinkActive="active">
                   &nbsp;Payroll
                 </a>
                 <a [routerLink]="['/hr_management/add_staff']" class="side-nav-details" routerLinkActive="active">

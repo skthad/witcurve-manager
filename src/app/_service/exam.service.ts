@@ -55,7 +55,7 @@ export class ExamService {
     }
 
     getStudentMarksByExamIdEcdIdAndStandardId(examId, ecdId, stdId) {
-        return this.http.get<any>(`${environment.apiUrl}/api/student-marks/exams/${examId}?ecdId=${ecdId}standardId=${stdId}`);
+        return this.http.get<any>(`${environment.apiUrl}/api/student-marks/exams/${examId}?ecdId=${ecdId}&standardId=${stdId}`);
     }
 
     getStudentMarksByEventId(eventId) {

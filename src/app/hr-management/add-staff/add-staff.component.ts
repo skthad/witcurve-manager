@@ -22,6 +22,7 @@ export class AddStaffComponent implements OnInit {
   staffEligibilityList = [];
   currentDate = new Date();
   staffPayroll;
+  hasPayrollAccess = false;
 
   constructor(private staffService: StaffService,
               private route: ActivatedRoute,
@@ -43,6 +44,7 @@ export class AddStaffComponent implements OnInit {
             this.initializeForm();
             this.initializePayroll();
           });
+          this.hasPayrollAccess = this.authoritiesService.hasPayrollAccess();
 
           this.staffService.getStaffEligibilityListByStaffId(this.staffDBId).subscribe(eligList => {
             this.staffEligibilityList = eligList;
