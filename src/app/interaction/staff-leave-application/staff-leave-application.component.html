@@ -7,7 +7,7 @@
         <mat-expansion-panel [expanded]="first">
           <mat-expansion-panel-header>
             <mat-panel-title>
-              {{moment(leave.fromLeaveDate).format('DD/MM/YYYY')}}
+              Posted on : {{moment(leave.createdDate).format('DD/MM/YYYY')}}
             </mat-panel-title>
             <!-- parent content edit-->
             <mat-panel-description class="justify-content-end align-items-center">
@@ -20,15 +20,16 @@
           </mat-expansion-panel-header>
           <mat-accordion>
             <p class="text-left">
-              Date: {{moment(leave.fromLeaveDate).format('DD/MM/YYYY')}}<br>
-              Dear Teacher/Admin,<br>
-              Sub:  Leave application of {{ leave.staffName }}<br><br>
-              Reason for Leave: {{ leave.reason.split('_').join(' ') }}<br><br>
-              This is to inform you that my ward {{ leave.staffName }} cannot attend classes due to {{ leave.reason.split('_').join(' ') }}.<br><br>
+              Dear Admin,<br><br>
+              Subject:  Leave application of {{ leave.staffName | titlecase }} ({{ getEmployeeId(leave) }})<br><br>
+              This is to inform you that I, {{ leave.staffName | titlecase}} cannot take classes for {{ leave.numLeaveDays }} {{ leave.numLeaveDays === 1 ? 'day' : 'days' }}
+              {{ leave.numLeaveDays === 1  ? 'on ' + moment(leave.fromLeaveDate).format('DD/MM/YYYY') : 'from ' + moment(leave.fromLeaveDate).format('DD/MM/YYYY') + ' to ' + moment(leave.toLeaveDate).format('DD/MM/YYYY') }}
+              due to {{ leave.reason.split('_').join(' ') | titlecase }}.<br><br>
               {{leave.description ? leave.description : 'Description N/A'}}<br><br>
-              You are kindly requested to approve the leave for a period of {{ leave.numLeaveDays }} days from {{ moment(leave.fromLeaveDate).format('DD/MM/YYYY') }} to {{ moment(leave.toLeaveDate).format('DD/MM/YYYY') }}.<br><br>
-              Thank you.<br>
-              {{ leave.staffName }}<br>
+              You are kindly requested to approve my leave for the above mentioned period.<br><br>
+              Thank you.<br><br>
+              {{ leave.staffName | titlecase }}<br>
+              {{ getEmployeeId(leave) }}<br>
             </p>
           </mat-accordion>
         </mat-expansion-panel>

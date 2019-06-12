@@ -45,6 +45,10 @@ export class StaffLeaveApplicationComponent implements OnInit, OnDestroy {
     });
   }
 
+  getEmployeeId(leave) {
+    return leave.createdBy.replace(leave.schoolInfoId + '-', '') ;
+  }
+
   ngOnDestroy(): void {
     this.subscriptionList.forEach(s => s.unsubscribe());
     this.subscriptionList = [];

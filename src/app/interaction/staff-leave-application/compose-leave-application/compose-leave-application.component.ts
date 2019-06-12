@@ -5,6 +5,7 @@ import * as moment from 'moment';
 import {ToastrService} from 'ngx-toastr';
 import {AuthenticationService} from '../../../_service/auth.service';
 import {Router} from '@angular/router';
+import {TitleCasePipe} from '@angular/common';
 
 @Component({
   selector: 'app-compose-leave-application',
@@ -16,10 +17,11 @@ export class ComposeLeaveApplicationComponent implements OnInit, OnDestroy {
   subscriptionList = [];
 
   uc;
+  staff;
   moment = moment;
   fromDate: Date;
   toDate: Date;
-  reason;
+  reason = '""';
   description;
   leaveCount;
 
@@ -30,13 +32,20 @@ export class ComposeLeaveApplicationComponent implements OnInit, OnDestroy {
               private authService: AuthenticationService,
               private router: Router,
               private staffService: StaffService,
-              private toastr: ToastrService) { }
+              private toastr: ToastrService,
+              private titleCasePipe: TitleCasePipe) { }
 
   ngOnInit() {
     this.uc = this.authService.getUserContext();
     if (!this.uc) {
       this.router.navigate(['/']);
+    } else {
+      this.staff = this.uc.currentUser.staffDTO;
     }
+  }
+
+  get staffName() {
+    return this.titleCasePipe.transform(this.staff.firstName + ' ' + this.staff.lastName);
   }
 
   onCancelClick(): void {
