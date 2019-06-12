@@ -40,8 +40,11 @@ export class TimeTableComponent implements OnInit {
           };
           for (const unit of scd) {
             if (unit.dayOfWeek === day) {
-              unit.st = this.globalService.convertTimeValuetoTime(unit.gsd.start);
-              unit.nd = this.globalService.addDurationToTime(unit.gsd.start, unit.gsd.duration);
+              const start = this.globalService.convertTimeValuetoTime(unit.gsd.start);
+              unit.st = this.globalService.addAMorPMtoTime(start);
+              const endTime = this.globalService.addDurationToTime(unit.gsd.start, unit.gsd.duration);
+              unit.nd = this.globalService.addAMorPMtoTime(endTime);
+
               dayObj.period.push(unit);
             }
           }
