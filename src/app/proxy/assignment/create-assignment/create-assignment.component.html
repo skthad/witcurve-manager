@@ -76,17 +76,17 @@
       </mat-form-field>
     </div>
     <div class="save-assignment-div">
-      <button mat-raised-button color="primary" (click)="saveAssignment()">Save</button>
-      <button mat-raised-button class="float-right" (click)="cancelCreateorEdit()">Cancel</button>
+      <button mat-raised-button class="btn-primary padding-sides-45" (click)="saveAssignment()">Save</button>
+      <button mat-raised-button class="btn-primary-border primary-btn-blue padding-sides-45 float-right" (click)="cancelCreateorEdit()">Cancel</button>
     </div>
   </div>
   <div *ngIf="courseTeachersList.length > 0 && !isLoading && isEdit">
     <div class="topics-assignment-div">
       <b>Topics:</b>
       <div class="edit-assignment-topics-div" *ngIf="courseContentLabelsForEditAssignment">
-        <span *ngFor="let content of courseContentLabelsForEditAssignment" class="course-content-label">
+        <div *ngFor="let content of courseContentLabelsForEditAssignment" class="course-content-label inline-block">
           {{content}}
-        </span>
+        </div>
       </div>
     </div>
     <div>
@@ -103,9 +103,9 @@
     </div>
 
     <div class="edit-save-assignment-div">
-      <button mat-raised-button color="primary" (click)="saveAssignment()">Save</button>
-      <button mat-raised-button color="warn" (click)="deleteAssignment(assignment)" *ngIf="isAssignmentDateAfterToday(assignment)">Delete</button>
-      <button mat-raised-button (click)="cancelCreateorEdit()">Cancel</button>
+      <button mat-raised-button  class="btn-primary padding-sides-45" (click)="saveAssignment()">Save</button>
+      <button mat-raised-button color="primary" class="padding-sides-45" (click)="deleteAssignment(assignment)" *ngIf="isAssignmentDateAfterToday(assignment)">Delete</button>
+      <button mat-raised-button class="btn-primary-border primary-btn-blue  padding-sides-45" (click)="cancelCreateorEdit()">Cancel</button>
     </div>
   </div>
   <div *ngIf="courseTeachersList.length === 0 && !isLoading">

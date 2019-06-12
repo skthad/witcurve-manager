@@ -246,7 +246,7 @@
         </div>
       </mat-tab>
 
-      <mat-tab>
+      <mat-tab *ngIf="hasPayrollAccess">
         <ng-template mat-tab-label>
           &nbsp;Payroll
         </ng-template>

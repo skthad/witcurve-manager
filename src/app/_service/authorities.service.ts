@@ -49,6 +49,14 @@ export class AuthoritiesService {
     );
   }
 
+  hasPayrollAccess() {
+    console.log(this.currentUserPermissions);
+    console.log(this.globalService.haveCommonElements(this.currentUserPermissions, this.globalConstantsService.getStaffPayrollAccessRoles()));
+    return (
+      this.globalService.haveCommonElements(this.currentUserPermissions, this.globalConstantsService.getStaffPayrollAccessRoles())
+    );
+  }
+
   canViewStaffAttendance() {
     return (this.globalService.haveCommonElements(this.currentUserPermissions,
       this.globalConstantsService.getStaffAttendanceFullAccessRoles()) ||

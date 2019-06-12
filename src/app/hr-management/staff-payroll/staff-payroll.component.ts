@@ -6,6 +6,7 @@ import {PayrollService} from '../../_service/payroll.service';
 import {ToastrService} from 'ngx-toastr';
 import {StaffService} from '../../_service/staff.service';
 import {MAT_DIALOG_DATA, MatDialog, MatDialogRef} from '@angular/material';
+import { AuthoritiesService } from '../../_service/authorities.service';
 
 @Component({
   selector: 'app-staff-payroll',
@@ -23,6 +24,7 @@ export class StaffPayrollComponent implements OnInit {
 
   constructor(private authService: AuthenticationService, private router: Router,
               private payrollService: PayrollService, private toastr: ToastrService,
+              private authoritiesService: AuthoritiesService,
               private staffService: StaffService, public dialog: MatDialog) { }
 
   ngOnInit() {
@@ -31,6 +33,11 @@ export class StaffPayrollComponent implements OnInit {
     if (!this.uc) {
       this.router.navigate(['/']);
     } else {
+      if (!this.authoritiesService.hasPayrollAccess()) {
+        this.toastr.error('No access for Payroll', 'Error', {closeButton: true});
+        this.router.navigate(['/hr_management']);
+        return;
+      }
       this.payrollService.getPayrollCyclesForSchoolInfoInTheYear(this.currentYear).subscribe(data => {
         this.payrollCycleInfo = data;
         for (const pp of this.payrollCycleInfo) {
