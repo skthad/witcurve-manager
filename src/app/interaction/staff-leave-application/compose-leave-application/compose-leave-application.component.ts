@@ -72,6 +72,7 @@ export class ComposeLeaveApplicationComponent implements OnInit, OnDestroy {
       );
     } else {
       this.leaveCount = undefined;
+      this.datesSelected = false;
     }
   }
 
