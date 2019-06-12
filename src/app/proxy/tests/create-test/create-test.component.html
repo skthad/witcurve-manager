@@ -57,7 +57,7 @@
         </div>
       </div>
       <div class="col-md-6">
-        <b>Total Marks:</b>&nbsp;&nbsp;
+        <b>Full Marks:</b>&nbsp;&nbsp;
         <mat-form-field>
           <input type="number" required matInput [min]="0" [(ngModel)]="test.fullMarks">
         </mat-form-field>
@@ -71,17 +71,17 @@
       </mat-form-field>
     </div>
     <div class="save-test-div">
-      <button mat-raised-button color="primary" (click)="saveTest()">Save</button>
-      <button mat-raised-button class="float-right" (click)="cancelCreateorEdit()">Cancel</button>
+      <button mat-raised-button class="btn-primary padding-sides-45" (click)="saveTest()">Save</button>
+      <button mat-raised-button  class="btn-primary-border primary-btn-blue  padding-sides-45 float-right" (click)="cancelCreateorEdit()">Cancel</button>
     </div>
   </div>
   <div *ngIf="selectableScds.length > 0 && !isLoading && isEdit">
     <div class="topics-test-div">
       <b>Topics:</b>
       <div class="edit-test-topics-div" *ngIf="courseContentLabelsForEditTest">
-        <span *ngFor="let content of courseContentLabelsForEditTest" class="course-content-label">
+        <div *ngFor="let content of courseContentLabelsForEditTest" class="course-content-label inline-block">
           {{content}}
-        </span>
+        </div>
       </div>
     </div>
     <div>
@@ -98,9 +98,9 @@
     </div>
 
     <div class="edit-save-test-div">
-      <button mat-raised-button color="primary" (click)="saveTest()">Save</button>
-      <button mat-raised-button color="warn" (click)="deleteTest(test)">Delete</button>
-      <button mat-raised-button (click)="cancelCreateorEdit()">Cancel</button>
+      <button mat-raised-button class="btn-primary padding-sides-45" (click)="saveTest()">Save</button>
+      <button mat-raised-button color="primary" class="padding-sides-45" (click)="deleteTest(test)">Delete</button>
+      <button mat-raised-button class="btn-primary-border primary-btn-blue  padding-sides-45" (click)="cancelCreateorEdit()">Cancel</button>
     </div>
   </div>
   <div *ngIf="selectableScds.length === 0 && !isLoading">

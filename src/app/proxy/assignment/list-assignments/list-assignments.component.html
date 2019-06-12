@@ -120,9 +120,9 @@
   </div>
   <div class="topics-assignment-div">
     <b style="margin-bottom: 5px;">Topics:</b>
-    <p>
-      <span *ngFor="let course of assignmentCourseContents" class="content-name">{{course.index}}) {{course.contentName}}</span>
-    </p>
+    <div>
+      <div *ngFor="let course of assignmentCourseContents" class="content-name inline-block">{{course.index}}) {{course.contentName}}</div>
+    </div>
   </div>
   <div class="open-assignment-buttons-div">
     <button mat-raised-button class="btn-primary padding-sides-45" (click)="editAssignment(selectedAssignment)" *ngIf="isAssignmentDateAfterToday(selectedAssignment)">Edit</button>

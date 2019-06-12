@@ -194,6 +194,10 @@ export class CreateAssignmentComponent implements OnInit, OnDestroy {
       this.toastr.error('Please select a topic', 'Error', {closeButton: true});
       return;
     }
+    if (!finalAssignmentObj.fullMarks && finalAssignmentObj.fullMarks !== 0) {
+      this.toastr.error('Please enter full marks', 'Error', { closeButton: true });
+      return;
+    }
     finalAssignmentObj.date = moment(this.assignment.date).format('YYYY-MM-DD');
     finalAssignmentObj.courseTeacher = this.assignment.courseTeacher;
     finalAssignmentObj['type'] = 'ASSIGNMENT';
@@ -211,7 +215,7 @@ export class CreateAssignmentComponent implements OnInit, OnDestroy {
           });
         }
         this.settingsService.linkCourseContent(courseContents, data[0].id).subscribe((d) => {
-          this.toastr.success('Successfully created assignment', 'Error', {closeButton: true});
+          this.toastr.success('Successfully created assignment', 'Success', {closeButton: true});
           this.cancelCreateorEdit();
         }, (err) => {
           this.toastr.error(err, 'Error', {closeButton: true});
