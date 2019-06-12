@@ -50,7 +50,8 @@
                   *ngIf="exam.status === 'PUBLISHED'">View</button>
 
           <button mat-raised-button class="green-background padding-sides-45" (click)="publishExam(exam.id, exam.name)"
-                  *ngIf="exam.status === 'DRAFT' && isExamDateAfterToday(exam)">
+                  *ngIf="exam.status === 'DRAFT' && isExamDateAfterToday(exam)"
+                  matTooltip="Only after publish exam will be visibe to others">
             Publish</button>
           <button mat-raised-button class="btn-primary" (click)="viewOrAddMarks(exam)"
                   *ngIf="exam.status === 'PUBLISHED' && !isExamDateAfterToday(exam) && !buttonHideBasedOnteacher(exam)">View / Add Marks</button>
