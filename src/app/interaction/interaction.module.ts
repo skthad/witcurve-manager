@@ -12,6 +12,7 @@ import {AdminInAppMessagesComponent} from './admin-in-app-messages/admin-in-app-
 import {ComposeAdminComponent} from './compose-admin/compose-admin.component';
 import { StaffLeaveApplicationComponent } from './staff-leave-application/staff-leave-application.component';
 import { ComposeLeaveApplicationComponent } from './staff-leave-application/compose-leave-application/compose-leave-application.component';
+import {TitleCasePipe} from '@angular/common';
 
 @NgModule({
   imports: [
@@ -31,7 +32,7 @@ import { ComposeLeaveApplicationComponent } from './staff-leave-application/comp
     ComposeLeaveApplicationComponent,
   ],
   entryComponents: [ComposeInAmComponent, ComposeAdminComponent, ComposeLeaveApplicationComponent],
-  providers: [],
+  providers: [TitleCasePipe],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 export class WitcurveManagerInteractionModule {
