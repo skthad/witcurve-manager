@@ -31,7 +31,7 @@ export class AccountSettingsComponent implements OnInit, OnDestroy {
   constructor(private toastr: ToastrService,
               private authenticationService: AuthenticationService,
               private staffService: StaffService,
-              private authoritiesService: AuthoritiesService,
+              public authoritiesService: AuthoritiesService,
               private settingService: SettingsService,
               private globalConstantsService: GlobalConstantsService) { }
 
