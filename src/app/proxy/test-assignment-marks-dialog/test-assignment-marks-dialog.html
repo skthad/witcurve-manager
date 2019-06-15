@@ -24,6 +24,7 @@
                 <input matInput type="number" class="test-assignment-marks" [min]="0" [max]="fullMarks"
                   [(ngModel)]="studentIdsWithMarks[student.id].marks" />
               </mat-form-field>
+              <div class="max-marks-error" *ngIf="studentIdsWithMarks[student.id].marks > fullMarks">maximum marks: {{fullMarks}}</div>
             </td>
           </tr>
         </ng-container>
