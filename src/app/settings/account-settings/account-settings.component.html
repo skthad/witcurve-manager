@@ -1,7 +1,7 @@
 <div class="account-settings">
 
   <ng-container *ngIf="authoritiesService.isTeachingStaff() && staff">
-    <h5>Institute&nbsp; <i class="fa fa-pencil link pull-right" (click)="editStaff = !editStaff"></i></h5>
+    <h5>Personal Details&nbsp; <i class="fa fa-pencil link pull-right" (click)="editStaff = !editStaff"></i></h5>
     <div class="form-section">
       <div class="info" *ngIf="!editStaff">
         <div class="row-div">
@@ -10,7 +10,7 @@
         </div>
 
         <div class="row-div">
-          <label class="inline-block">Staff ID:</label>
+          <label class="inline-block">Employee ID:</label>
           <div class="inline-block">{{staff.employeeId}}</div>
         </div>
 
@@ -119,15 +119,15 @@
         <div class="row">
           <div class="col-md-4">
             <mat-form-field appearance="outline" class="width-98">
-              <mat-label>Address 1</mat-label>
-              <input required matInput placeholder="Address 1" [(ngModel)]="staff.address1" autocomplete="doNotAutoComplete">
+              <mat-label>House/Flat No.</mat-label>
+              <input required matInput placeholder="House/Flat No." [(ngModel)]="staff.address1" autocomplete="doNotAutoComplete">
             </mat-form-field>
           </div>
 
           <div class="col-md-4">
             <mat-form-field appearance="outline" class="width-98 ">
-              <mat-label>Address 2</mat-label>
-              <input matInput placeholder="Address 2" [(ngModel)]="staff.address2" autocomplete="doNotAutoComplete">
+              <mat-label>Location</mat-label>
+              <input matInput placeholder="Location" [(ngModel)]="staff.address2" autocomplete="doNotAutoComplete">
             </mat-form-field>
           </div>
 
