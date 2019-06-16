@@ -137,16 +137,22 @@ export class TrackTargetComponent implements OnInit, OnDestroy {
   }
 
   populateTable() {
-    this.buildingTable = true;
-    this.dataSource = [];
-    this.getDailyUpdatesForStandards().subscribe((responseList) => {
-      let dailyUpdates = [];
-      for (const response of responseList) {
-        dailyUpdates = dailyUpdates.concat(response ? response.content : []);
-      }
+    if (this.buildingTable) {
+      this.ngOnDestroy();
+    } else {
+      this.buildingTable = true;
+    }
 
-      for (const topic of this.modifiedCC) {
-        for (const subtopic of topic.children) {
+    this.dataSource = [];
+    this.subscriptionList.push(
+      this.getDailyUpdatesForStandards().subscribe((responseList) => {
+        let dailyUpdates = [];
+        for (const response of responseList) {
+          dailyUpdates = dailyUpdates.concat(response ? response.content : []);
+        }
+
+        for (const topic of this.modifiedCC) {
+          for (const subtopic of topic.children) {
             let targetDate;
             if (subtopic.targetDate) {
               targetDate = moment(subtopic.targetDate, 'YYYY-MM-DD');
@@ -166,10 +172,11 @@ export class TrackTargetComponent implements OnInit, OnDestroy {
             }
             this.dataSource.push(row);
           }
-      }
+        }
 
-      this.buildingTable = false;
-    });
+        this.buildingTable = false;
+      })
+    );
   }
 
   formatDate(date) {
