@@ -7,6 +7,14 @@ import { StudentService } from '../../_service/student.service';
 @Component({
   selector: 'test-assignment-marks-dialog',
   templateUrl: 'test-assignment-marks-dialog.html',
+  styles: [
+    `
+      .max-marks-error {
+        font-size: 10px;
+        color: red;
+      }
+    `
+  ]
 })
 export class TestAssignmentMarksDialog {
   eventId;
