@@ -30,8 +30,6 @@ export class TrackTargetComponent implements OnInit, OnDestroy {
   displayedColumns: string[] = ['index', 'targetPeriod', 'targetDate'];
   dataSource = [];
 
-
-  buildingTable;
   uc;
   grade;
   courseList = [];
@@ -137,16 +135,18 @@ export class TrackTargetComponent implements OnInit, OnDestroy {
   }
 
   populateTable() {
-    this.buildingTable = true;
+    this.ngOnDestroy();
     this.dataSource = [];
-    this.getDailyUpdatesForStandards().subscribe((responseList) => {
-      let dailyUpdates = [];
-      for (const response of responseList) {
-        dailyUpdates = dailyUpdates.concat(response ? response.content : []);
-      }
+    this.subscriptionList.push(
+      this.getDailyUpdatesForStandards().subscribe((responseList) => {
+        const tableData = [];
+        let dailyUpdates = [];
+        for (const response of responseList) {
+          dailyUpdates = dailyUpdates.concat(response ? response.content : []);
+        }
 
-      for (const topic of this.modifiedCC) {
-        for (const subtopic of topic.children) {
+        for (const topic of this.modifiedCC) {
+          for (const subtopic of topic.children) {
             let targetDate;
             if (subtopic.targetDate) {
               targetDate = moment(subtopic.targetDate, 'YYYY-MM-DD');
@@ -164,12 +164,13 @@ export class TrackTargetComponent implements OnInit, OnDestroy {
             for (const standard of this.standardList) {
               row[standard.section] = taggedUpdates.filter((update) => update.standardId === standard.id).length;
             }
-            this.dataSource.push(row);
+            tableData.push(row);
           }
-      }
+        }
 
-      this.buildingTable = false;
-    });
+        this.dataSource = tableData;
+      })
+    );
   }
 
   formatDate(date) {
