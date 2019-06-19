@@ -1,0 +1,27 @@
+<div class="container">
+  <div class="row">
+    <div class="timeline-centered">
+
+      <article class="timeline-entry" *ngFor="let entry of timeline">
+
+        <div class="timeline-entry-inner">
+          <div class="timeline-time"><span>{{entry.date}}</span></div>
+
+          <div class="timeline-icon" [style.background-color]="entry.color">
+            <i class="entypo-feather"></i>
+          </div>
+
+          <div class="timeline-label">
+            <h2>{{entry.title}}</h2>
+          </div>
+        </div>
+
+      </article>
+
+      <!--      hack to extend the line a bit, find something better later    -->
+      <article class="timeline-entry" >
+      </article>
+
+    </div>
+  </div>
+</div>
