@@ -1,3 +1,28 @@
-<div>
-  Home
+<div class="home">
+  <div class="row">
+    <div class="col-md-4 horizontal-block">
+      <div class="class-attendance vertical-block">
+        <h3>Class Attendance</h3>
+      </div>
+      <div class="leave-letters vertical-block">
+        <h3>Leave Letters ({{ leaveLetters.length }})</h3>
+      </div>
+    </div>
+    <div class="col-md-4 horizontal-block">
+      <div class="meetings vertical-block">
+        <h3>Meetings ({{ meetings.length }})</h3>
+      </div>
+      <div class="inbox vertical-block">
+        <h3>Inbox ({{ inbox.length }})</h3>
+      </div>
+      <div class="class-birthday vertical-block">
+        <h3>Class Birthdays <span class="pull-right">{{ birthdays.length }}</span></h3>
+      </div>
+    </div>
+    <div class=" col-md-4 horizontal-block">
+      <div class="upcoming vertical-block">
+        <h3>Upcoming</h3>
+      </div>
+    </div>
+  </div>
 </div>
