@@ -1,8 +1,30 @@
-<div class="home" *ngIf="isTeachingStaff && standardId">
+<div class="home" *ngIf="isTeachingStaff && classTeacherStandardId">
   <div class="row">
     <div class="col-md-4 horizontal-block">
       <div class="class-attendance vertical-block">
         <h3>Class Attendance</h3>
+        <div class="row">
+          <div class="col-md-6 pie-block">
+            <span>{{'X A'}}</span>
+            <google-chart class="inline-block"
+                          [type]="'PieChart'"
+                          [data]="attendanceChart.data"
+                          [columnNames]="attendanceChart.columnNames"
+                          [options]="attendanceChart.options"
+                          [width]="150"
+                          [height]="150">
+
+            </google-chart>
+          </div>
+          <div class="col-md-6">
+            <p class="attendance-numbers">
+              <span style="color: #3664e3">Present {{'1'}}</span><br>
+              <span style="color: #ff5351">Absent {{'1'}}</span><br>
+              <span style="color: #fa9055">Late {{'1'}}</span><br>
+              <span style="color: #2754e3">Total Students {{'1'}}</span>
+            </p>
+          </div>
+        </div>
       </div>
       <div class="leave-letters vertical-block">
         <h3>Leave Letters ({{ leaveRequests.length }})</h3>
@@ -29,8 +51,8 @@
             </div>
 
             <div class="status padding-10">
-              <button mat-flat-button color="primary" (click)="approveRequest(leaveRequests[0])">Approve</button>
-              <button class="margin-left-10" mat-flat-button color="warn" (click)="declineRequest(leaveRequests[0])">Decline</button>
+              <button mat-flat-button color="primary" (click)="approveDeclinedRequest(leaveRequests[0], true)">Approve</button>
+              <button class="margin-left-10" mat-flat-button color="warn" (click)="approveDeclinedRequest(leaveRequests[0], false)">Decline</button>
             </div>
           </div>
         </div>

@@ -17,6 +17,9 @@ h3 {
 
 .class-attendance {
   height: 38vh;
+  .row {
+    font-size: 14px;
+  }
 }
 
 .leave-letters {
@@ -70,5 +73,30 @@ h3 {
   .value {
     width: 60%;
     display: inline-block;
+  }
+}
+
+.pie-block {
+  padding: 10px 30px;
+  span {
+    position: absolute;
+    z-index: 1;
+    padding-left: 10px;
+    font-weight: bold;
+    color: #2754e3;
+  }
+  google-chart {
+    margin-top: 10px;
+  }
+}
+
+.attendance-numbers {
+  padding: 20px 20px 10px;
+  text-align: right;
+
+  span {
+    font-weight: bold;
+    font-size: 16px;
+    line-height: 35px;
   }
 }
