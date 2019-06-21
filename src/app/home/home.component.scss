@@ -1,9 +1,19 @@
 .horizontal-block {
   padding: 10px;
+  min-height: 600px;
+  max-height: 600px;
 }
 
 .vertical-block {
   background-color: white;
+  .content {
+    padding: 15px;
+    height: calc(100% - 50px) ; //subtracting header and padding from available
+    overflow-y: scroll;
+
+    .message-block {
+    }
+  }
 }
 
 h3 {
@@ -16,33 +26,61 @@ h3 {
 }
 
 .class-attendance {
-  height: 38vh;
+  height: 47%;
   .row {
     font-size: 14px;
   }
 }
 
 .leave-letters {
-  height: 38vh;
-  margin-top: 4vh;
+  height: 47%;
+  margin-top: 6%;
 }
 
 .meetings {
-  height: 28vh;
+  height: 42%;
 }
 
 .inbox {
-  height: 36vh;
-  margin-top: 4vh;
+  margin-top: 5%;
+  height: 42%;
+}
+
+.message-thread {
+  font-size: 13px;
+
+  p {
+    margin-bottom: 0px;
+  }
+
+
+  .blue {
+    color: #00a3ef;
+    font-weight: bold;
+  }
+
+  .personal {
+    height: 50%;
+  }
+
+  .admin {
+    height: 50%;
+    border-top: 1px solid grey;
+
+    .inbox-admin {
+      font-size: 12px;
+      color: grey;
+      font-weight: bold;
+    }
+  }
 }
 
 .class-birthday {
-  height: 8vh;
-  margin-top: 4vh;
+  height: 8%;
+  margin-top: 6%;
 
   h3 {
-    height: 8vh;
-    line-height: 5vh;
+    line-height: 35px;
     color: white;
     font-size: 24px;
     background-color: #00a3ef;
@@ -51,27 +89,28 @@ h3 {
 }
 
 .upcoming {
-  height: 80vh;
+  height: 100%;
 }
 
 .action-req {
   text-align: left;
   display: inline-block;
   background-color: #ffffff;
-  width: 40rem;
+  width: 100%;
   margin-bottom: 1rem;
   border-radius: 5px;
+  font-size: 14px;
   .item {
     padding: 10px 15px;
     border-bottom: 1px solid #ddd;
   }
   .label {
     display: inline-block;
-    width: 40%;
+    width: 50%;
     font-weight: bolder;
   }
   .value {
-    width: 60%;
+    width: 50%;
     display: inline-block;
   }
 }
@@ -96,7 +135,12 @@ h3 {
 
   span {
     font-weight: bold;
-    font-size: 16px;
+    font-size: 14px;
     line-height: 35px;
   }
+}
+
+.border-top {
+  margin-top: 10px;
+  border-top: 1px solid grey;
 }

@@ -1,11 +1,13 @@
 <div class="home" *ngIf="isTeachingStaff && classTeacherStandardId">
   <div class="row">
     <div class="col-md-4 horizontal-block">
+
+      <!--   attendance block   -->
       <div class="class-attendance vertical-block">
         <h3>Class Attendance</h3>
-        <div class="row">
-          <div class="col-md-6 pie-block">
-            <span>{{'X A'}}</span>
+        <div class="row" *ngIf="this.attendanceChart.data.length > 0">
+          <div class="col-sm-6 pie-block">
+            <span>{{ attendanceList[0].standard }}</span>
             <google-chart class="inline-block"
                           [type]="'PieChart'"
                           [data]="attendanceChart.data"
@@ -16,20 +18,23 @@
 
             </google-chart>
           </div>
-          <div class="col-md-6">
+          <div class="col-sm-6">
             <p class="attendance-numbers">
-              <span style="color: #3664e3">Present {{'1'}}</span><br>
-              <span style="color: #ff5351">Absent {{'1'}}</span><br>
-              <span style="color: #fa9055">Late {{'1'}}</span><br>
-              <span style="color: #2754e3">Total Students {{'1'}}</span>
+              <span style="color: #3664e3">Present {{attendanceList[0].present}}</span><br>
+              <span style="color: #ff5351">Absent {{attendanceList[0].absent}}</span><br>
+              <span style="color: #fa9055">Half Day {{attendanceList[0].halfDay}}</span><br>
+              <span style="color: #2754e3">Total Students {{attendanceList[0].total}}</span>
             </p>
           </div>
         </div>
+        <app-loader [height]="85" *ngIf="this.attendanceChart.data.length === 0"></app-loader>
       </div>
+
+      <!--   leave letter block   -->
       <div class="leave-letters vertical-block">
-        <h3>Leave Letters ({{ leaveRequests.length }})</h3>
-        <div *ngIf="leaveRequests.length > 0">
-          <div class="action-req">
+        <h3>Leave Letters ({{ leaveRequests ? leaveRequests.length : '' }})</h3>
+        <div *ngIf="leaveRequests">
+          <div class="action-req" *ngIf="leaveRequests.length > 0">
             <div class="item">
               <div class="label">Name of Applicant:</div>
               <div class="value">{{leaveRequests[0].studentName}}</div>
@@ -55,21 +60,83 @@
               <button class="margin-left-10" mat-flat-button color="warn" (click)="approveDeclinedRequest(leaveRequests[0], false)">Decline</button>
             </div>
           </div>
+          <div *ngIf="leaveRequests.length === 0">
+            <p class="text-center">No new leave letters!</p>
+          </div>
         </div>
+        <app-loader [height]="85" *ngIf="!leaveRequests"></app-loader>
       </div>
     </div>
     <div class="col-md-4 horizontal-block">
-      <div class="meetings vertical-block">
-        <h3>Meetings ({{ meetings.length }})</h3>
+
+      <!--   meetings block   -->
+      <div class="meetings message-thread vertical-block">
+        <h3>Meetings ({{ inbox ? inbox.count.MEETING_REQUEST : ''}})</h3>
+        <div class="content" *ngIf="inbox">
+          <div class="personal">
+            <div class="message-block" *ngIf="inbox.count.MEETING_REQUEST !== 0">
+              <div *ngFor="let m of inbox.meetings; index as i;">
+                  <div [class.border-top]="i > 0">
+                    <p><span class="blue">From</span>&nbsp;&nbsp;<span class="bold">{{m.fromUserName}}</span></p>
+                    <p>
+                      {{m.messageDTOs[0].subject}}&nbsp;
+                      <span class="pull-right">({{moment(m.meetingDate).format('DD/MM/YYYY')}}&nbsp;{{globalService.addAMorPMtoTime(m.meetingTime)}})</span>
+                    </p>
+                    <div>
+                      <div class="inline-block margin-top-10">
+                        <button mat-flat-button color="primary" (click)="approveRequest(m)">Approve</button>
+                        <button class="margin-left-10" mat-flat-button color="warn" (click)="declineRequest(m)">Decline</button>
+                      </div>
+                    </div>
+                  </div>
+              </div>
+            </div>
+            <div *ngIf="inbox.count.MEETING_REQUEST === 0">
+              <p class="text-center">No meeting requested!</p>
+            </div>
+          </div>
+        </div>
+        <app-loader [height]="85" *ngIf="!inbox"></app-loader>
       </div>
-      <div class="inbox vertical-block">
-        <h3>Inbox ({{ inbox.length }})</h3>
+
+      <!--   inbox block   -->
+      <div class="inbox message-thread vertical-block">
+        <h3>Inbox ({{ inbox ? (inbox.count.BOARD_ADMIN +  inbox.count.PERSONAL) : '' }})</h3>
+        <div class="content" *ngIf="inbox">
+          <div class="personal">
+            <div class="message-block" *ngIf="inbox.count.PERSONAL !== 0">
+              <div *ngFor="let message of inbox.personal">
+                <p><span class="blue">From</span>&nbsp;&nbsp;<span class="bold">{{message.fromUserName}}</span></p>
+                <p class="margin-left-10"><span class="blue">Subject</span>&nbsp;&nbsp;<span>{{message.subject}}</span></p>
+              </div>
+            </div>
+            <div *ngIf="inbox.count.PERSONAL === 0">
+              <p class="text-center">No new messages!</p>
+            </div>
+          </div>
+          <div class="admin">
+            <div class="message-block" *ngIf="inbox.count.BOARD_ADMIN !== 0">
+              <span class="inbox-admin">Administration</span>
+              <div *ngFor="let message of inbox.admin">
+                <p class="margin-left-10"><span class="blue">Subject</span>&nbsp;&nbsp;<span>{{message.subject}}</span></p>
+              </div>
+            </div>
+            <div *ngIf="inbox.count.BOARD_ADMIN === 0">
+              <p class="text-center">No new messages!</p>
+            </div>
+          </div>
+        </div>
+        <app-loader [height]="85" *ngIf="!inbox"></app-loader>
       </div>
+
+      <!--   birthday block   -->
       <div class="class-birthday vertical-block">
         <h3>Class Birthdays <span class="pull-right">{{ birthdays.length }}</span></h3>
       </div>
     </div>
     <div class=" col-md-4 horizontal-block">
+
+      <!--   upcoming block   -->
       <div class="upcoming vertical-block">
         <h3>Upcoming</h3>
         <app-vertical-timeline></app-vertical-timeline>
