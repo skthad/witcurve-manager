@@ -18,7 +18,7 @@
   <table class="table table-striped">
     <thead>
     <tr>
-      <th>#</th>
+      <th>Roll No.</th>
       <th>NAME</th>
       <th>Admission ID</th>
       <th>
@@ -33,7 +33,7 @@
 
     <tbody>
     <tr *ngFor="let st of studentList; let i = index">
-      <td>{{i + 1}}</td>
+      <td>{{st.rollNo}}</td>
       <td>{{st.firstName + ' ' + st.lastName}}</td>
       <td>{{st.admissionId}}</td>
       <td>
