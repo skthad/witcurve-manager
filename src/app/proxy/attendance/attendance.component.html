@@ -15,7 +15,7 @@
   </h2>
 </div>
 <div class="att-take margin-top-10" *ngIf="standardId">
-  <div class="margin-left-25">
+  <div>
     <mat-form-field class="example-full-width">
       <input matInput [(ngModel)]="selectedDate" (dateChange)="setUpTakeAttendance()" [min]="minDate" [max]="maxDate"
              [matDatepicker]="picker" placeholder="Choose a date(DD/MM/YYYY)">
