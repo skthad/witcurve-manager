@@ -42,43 +42,53 @@
                   <i class="fa fa-pencil pointer" (click)="sendDetailsForToolTip(timeTable, day, $timeTableIndex)"
                      style="font-size: 14px;"></i>
                 </div>
-                <div class="scd-div">
-                  <div *ngIf="!isCourseAndTeacherAvailable(timeTable, day) && userAccessHasWrite"
-                       class="course-teacher-fa-td" (click)="sendDetailsForToolTip(timeTable, day, $timeTableIndex)">
-                    <i class="fa fa-plus-circle"></i>
-                  </div>
-                  <div *ngIf="isCourseAndTeacherAvailable(timeTable, day)" class="course-teacher-td">
-                    <div>
-                      {{ timeTable.details[day].masterSubject }}
-                    </div>
-                    <div>
-                      ({{ timeTable.details[day].courseCode }})
-                    </div>
-                    <div>
-                      {{ timeTable.details[day].teacherName }}
+                <div class="add-scd-div" *ngIf="timeTable.details[day].scdId && userAccessHasWrite">
+                  <i class="fa fa-plus pointer" (click)="sendDetailsForToolTip(timeTable, day, $timeTableIndex, false)"
+                     style="font-size: 14px;"></i>
+                </div>
+                <ng-container *ngIf="!timeTable['details'][day]['courseTeacherObjs'] || timeTable['details'][day]['courseTeacherObjs'].length === 0">
+                  <div class="scd-div">
+                    <div *ngIf="!isCourseAndTeacherAvailable(timeTable, day) && userAccessHasWrite"
+                         class="course-teacher-fa-td" (click)="sendDetailsForToolTip(timeTable, day, $timeTableIndex)">
+                      <i class="fa fa-plus-circle"></i>
                     </div>
                   </div>
-                  <div class="course-teacher-div"
-                       *ngIf="selectedCourseTeacherIndex === day + '-' + $timeTableIndex && userAccessHasWrite"
-                       (click)="clickedOnCourse($event)">
-                    <div class="course-details-div">
-                      <span class="tooltip-detail-title d-inline-block font-weight-bold font-12">COURSE</span>
-                      <span class="d-inline-block">
-                              <select name="course" id="select-course" class="font-11"
-                                      [(ngModel)]="activatedPeriod.courseId" style="width: 200px"
-                                      (change)="activatedPeriodClassChanged()">
-                                  <!--<option value="{{null}}"></option>-->
-                                  <option *ngFor="let ct of activatedPeriodCourseIds" value="{{ct}}">
-                                    {{activatedPeriodCourseTeacherOptions[ct].courseCode}}
-                                    ({{activatedPeriodCourseTeacherOptions[ct].masterSubject}})
-                                  </option>
-                              </select>
-                        <!--<i class="fa fa-save" (click)="saveCourse()"></i>-->
+                </ng-container>
+                <ng-container *ngIf="timeTable['details'][day]['courseTeacherObjs'] && timeTable['details'][day]['courseTeacherObjs'].length > 0">
+                  <ng-container *ngFor="let tDeDay of timeTable['details'][day]['courseTeacherObjs']">
+                  <div class="scd-div">
+                    <div *ngIf="isCourseAndTeacherAvailable(timeTable, day)" class="course-teacher-td">
+                      <div>
+                        {{ timeTable.details[day].masterSubject }}
+                      </div>
+                      <div>
+                        ({{ timeTable.details[day].courseCode }})
+                      </div>
+                      <div>
+                        {{ timeTable.details[day].teacherName }}
+                      </div>
+                    </div>
+                    <div class="course-teacher-div"
+                         *ngIf="selectedCourseTeacherIndex === day + '-' + $timeTableIndex && userAccessHasWrite"
+                         (click)="clickedOnCourse($event)">
+                      <div class="course-details-div">
+                        <span class="tooltip-detail-title d-inline-block font-weight-bold font-12">COURSE</span>
+                        <span class="d-inline-block">
+                        <select name="course" id="select-course" class="font-11"
+                                [(ngModel)]="activatedPeriod.courseId" style="width: 200px"
+                                (change)="activatedPeriodClassChanged()">
+                            <!--<option value="{{null}}"></option>-->
+                            <option *ngFor="let ct of activatedPeriodCourseIds" value="{{ct}}">
+                              {{activatedPeriodCourseTeacherOptions[ct].courseCode}}
+                              ({{activatedPeriodCourseTeacherOptions[ct].masterSubject}})
+                            </option>
+                        </select>
+                          <!--<i class="fa fa-save" (click)="saveCourse()"></i>-->
                           </span>
-                    </div>
-                    <div class="teacher-details-div">
-                      <span class="tooltip-detail-title d-inline-block font-weight-bold font-12">TEACHER</span>
-                      <span class="d-inline-block" *ngIf="activatedPeriodCourseTeacherOptions[activatedPeriod.courseId]">
+                      </div>
+                      <div class="teacher-details-div">
+                        <span class="tooltip-detail-title d-inline-block font-weight-bold font-12">TEACHER</span>
+                        <span class="d-inline-block" *ngIf="activatedPeriodCourseTeacherOptions[activatedPeriod.courseId]">
                               <select name="faculty" id="select-faculty" class="font-11"
                                       [(ngModel)]="activatedPeriod.teacherId" style="width: 200px">
                                 <option value="null"></option>
@@ -89,27 +99,28 @@
                                   {{teacher.lastName}}
                                   </option>
                               </select>
-                        <!--<mat-form-field style="top: -20px;">-->
+                          <!--<mat-form-field style="top: -20px;">-->
                           <!--<mat-select placeholder="" [multiple]="true">-->
-                              <!--<mat-option *ngFor="let teacher of activatedPeriodCourseTeacherOptions[activatedPeriod.courseId].teachers"-->
-                                          <!--[value]="teacher.id">-->
-                                <!--{{teacher.firstName}} {{teacher.middleName ? teacher.middleName : '' }}-->
-                                <!--{{teacher.lastName}}-->
-                              <!--</mat-option>-->
+                          <!--<mat-option *ngFor="let teacher of activatedPeriodCourseTeacherOptions[activatedPeriod.courseId].teachers"-->
+                          <!--[value]="teacher.id">-->
+                          <!--{{teacher.firstName}} {{teacher.middleName ? teacher.middleName : '' }}-->
+                          <!--{{teacher.lastName}}-->
+                          <!--</mat-option>-->
                           <!--</mat-select>-->
-                        <!--</mat-form-field>-->
-                        <!--<i class="fa fa-save" (click)="saveTeacher()"></i>-->
+                          <!--</mat-form-field>-->
+                          <!--<i class="fa fa-save" (click)="saveTeacher()"></i>-->
                             </span>
-                    </div>
-                    <div class="save-btn-div">
-                      <button mat-raised-button class="btn-primary font-11" (click)="saveSectionDetails($event)">SAVE
-                      </button>
-                      <button mat-raised-button class="btn-primary-border primary-btn-blue margin-left-10 font-11"
-                              (click)="cancelSaveCourseTeacher($event)">CANCEL
-                      </button>
+                      </div>
+                      <div class="save-btn-div">
+                        <button mat-raised-button class="btn-primary font-11" (click)="saveSectionDetails($event)">SAVE
+                        </button>
+                        <button mat-raised-button class="btn-primary-border primary-btn-blue margin-left-10 font-11"
+                                (click)="cancelSaveCourseTeacher($event)">CANCEL
+                        </button>
+                      </div>
                     </div>
                   </div>
-                </div>
+                  </ng-container></ng-container>
               </td>
               <!--<td  class="course-teacher-td">-->
               <!--<div class="pointer" triggers="click" [autoClose]="'outside'"-->
