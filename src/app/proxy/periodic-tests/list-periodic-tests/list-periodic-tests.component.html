@@ -1,0 +1,31 @@
+<div class="class-section-dropdown-divs">
+  <div class="class-dropdown-div">
+    <class-dropdown (classChanged)="changeClass($event)"></class-dropdown>
+  </div>
+  <p *ngIf="!grade">
+    * Select class to proceed further
+  </p>
+</div>
+<div class="list-periodic-tests-container">
+  <ng-container *ngIf="grade">
+    <ng-container *ngIf="testsData && testsData.length > 0">
+      <mat-card class="test-card" *ngFor="let test of testsData;let $i = index">
+        <mat-card-content>
+          <div class="test-time-details">
+            <b>{{test.name}}</b>&nbsp;&nbsp;
+          </div>
+          <div class="test-description">
+            {{test.description}}
+          </div>
+          <div class="clearfix"></div>
+        </mat-card-content>
+      </mat-card>
+    </ng-container>
+    <div class="pagination-div pagination-div-2">
+      <mat-paginator [showFirstLastButtons]="true" [length]="totalElements"
+                     [pageSize]="size"
+                     (page)="pageChanged($event)">
+      </mat-paginator>
+    </div>
+  </ng-container>
+</div>
