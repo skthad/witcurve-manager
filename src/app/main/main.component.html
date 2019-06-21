@@ -403,7 +403,8 @@
                 <mat-expansion-panel-header>
                   <mat-panel-title>
                     <div>
-                      <img alt="H" class="sidebar-icon" src="../../assets/images/icons/proxy.png">
+                      <img alt="T" *ngIf="authoritiesService.isTeachingStaff()" class="sidebar-icon" src="../../assets/images/icons/proxy.png">
+                      <i *ngIf="!authoritiesService.isTeachingStaff()" class="fa fa-product-hunt witcurve-blue" aria-hidden="true" style="font-size: 22px;"></i>
                       <span class="expanded-nav-titles witcurve-blue" *ngIf="authoritiesService.isTeachingStaff()">My Tasks</span>
                       <span class="expanded-nav-titles witcurve-blue" *ngIf="!authoritiesService.isTeachingStaff()">Proxy</span>
                     </div>
