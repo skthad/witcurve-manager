@@ -20,7 +20,7 @@ export class CreateTestComponent implements OnInit, OnDestroy {
   test = {
     date: new Date(),
     description: '',
-    name: '',
+    name: 'Test',
     topics: [],
     fullMarks: 100,
     scd: {

@@ -51,7 +51,7 @@ tbody {
 
 .create-course-td {
   position: relative;
-  .delete-scd-div, .edit-scd-div {
+  .delete-scd-div, .edit-scd-div, .add-scd-div {
     position: absolute;
     top: 2px;
     right: 5px;
@@ -59,6 +59,9 @@ tbody {
   }
   .edit-scd-div {
     right: 20px;
+  }
+  .add-scd-div {
+    right: 35px;
   }
 }
 .scd-div {

@@ -107,7 +107,7 @@
           (click)="showStudents()">Enter Marks</span>
   </div>
   <div class="date-assignment-div">
-    <b>Date:</b>&nbsp; {{selectedAssignment.date}}
+    <b>Date:</b>&nbsp; {{getDatesLabel(selectedAssignment)}}
     <div class="edit-date-div float-right" *ngIf="selectedAssignment.status === 'upcoming'">
       <span class="witcurve-blue pointer">Edit</span>
     </div>
@@ -123,6 +123,12 @@
     <div>
       <div *ngFor="let course of assignmentCourseContents" class="content-name inline-block">{{course.index}}) {{course.contentName}}</div>
     </div>
+  </div>
+  <div class="description-assignment-div">
+    <b>Full marks:</b>
+    <p>
+      {{selectedAssignment.fullMarks}}
+    </p>
   </div>
   <div class="open-assignment-buttons-div">
     <button mat-raised-button class="btn-primary padding-sides-45" (click)="editAssignment(selectedAssignment)" *ngIf="isAssignmentDateAfterToday(selectedAssignment)">Edit</button>

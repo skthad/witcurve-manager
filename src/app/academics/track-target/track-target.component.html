@@ -7,6 +7,10 @@
   </div>
 
   <!-- course side nav bar -->
+  <div *ngIf="!courseList || courseList.length === 0">
+    Please select a class to proceed
+  </div>
+
   <div class="row" *ngIf="courseList.length > 0">
     <div class="col-md-2">
       <div class="list-group">
@@ -24,7 +28,9 @@
         <div *ngIf="grade && !selectedCourse">Please select a course to proceed</div>
         <div *ngIf="selectedCourse && !selectedCourse.contentPublished">The course has not been published yet, please contact your administrator.</div>
 
-        <div *ngIf="selectedCourse && selectedCourse.contentPublished && buildingTable">Please wait ...</div>
+        <div *ngIf="selectedCourse && selectedCourse.contentPublished && dataSource.length === 0" class="loader">
+          <img src="../assets/images/witcurve-loader-1.gif" alt="Loading..." style="width: 75px">
+        </div>
         <table *ngIf="selectedCourse && selectedCourse.contentPublished && (dataSource.length > 0)"
                mat-table [dataSource]="dataSource" class="mat-elevation-z3">
 

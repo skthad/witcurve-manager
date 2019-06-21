@@ -26,6 +26,11 @@ export class AttendanceComponent implements OnInit {
       value: 'HALF_DAY',
     }
   ];
+  attendanceOptions = {
+    PRESENT: 'Present',
+    ABSENT: 'Absent',
+    HALF_DAY: 'Half Day',
+  };
   standardId;
   grade;
   staffStandards = [];
@@ -36,6 +41,9 @@ export class AttendanceComponent implements OnInit {
   classTeacherStandard = null;
   isAttendanceAlreadyTaken = true;
   isEdit = false;
+  selectedDate = new Date();
+  minDate;
+  maxDate = new Date();
 
   constructor(private authenticationService: AuthenticationService,
               private studentService: StudentService,
@@ -51,6 +59,7 @@ export class AttendanceComponent implements OnInit {
     } else {
       this.schoolInfoId = localStorage.getItem('schoolInfoId');
       this.isTeachingStaff = this.userContext.currentUser.type === 'TEACHING_STAFF';
+      this.minDate = new Date(this.userContext.currentSessionStartDate);
       this.isClassTeacher = this.authoritiesService.isClassTeacher();
       if (this.isTeachingStaff) {
         if (this.isClassTeacher) {
@@ -83,7 +92,7 @@ export class AttendanceComponent implements OnInit {
     this.isEdit = false;
     forkJoin(
       this.studentService.getStudentByStandardId(this.standardId),
-      this.studentService.getTodaysAttendanceByClassId(this.standardId)
+      this.studentService.getAttendanceByDateClassId(this.selectedDate, this.standardId)
     ).subscribe(([r1, r2]) => {
       this.studentList = r1;
       for (const st of this.studentList) {
@@ -122,7 +131,7 @@ export class AttendanceComponent implements OnInit {
           'name': 'Attendance',
           'description': null,
           'type': 'ATTENDANCE',
-          'date': moment().format('YYYY-MM-DD'),
+          'date': moment(this.selectedDate).format('YYYY-MM-DD'),
           'eventStartTime': null,
           'eventEndTime': null,
           'studentId': stud.id,

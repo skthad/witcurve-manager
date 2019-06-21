@@ -90,6 +90,14 @@ export class StudentService {
     return this.http.get<any>(`${environment.apiUrl}/api/events/attendance?fromDate=${fromDate}&toDate=${toDate}&standardId=${stdId}`);
   }
 
+  getAttendanceByDateClassId(date, stdId) {
+    const uc = this.authService.getUserContext();
+    const scId = uc.currentAcademicSession.schoolInfo.id;
+    const toDate = moment(date).format('YYYY-MM-DD');
+    const fromDate = moment(date).format('YYYY-MM-DD');
+    return this.http.get<any>(`${environment.apiUrl}/api/events/attendance?fromDate=${fromDate}&toDate=${toDate}&standardId=${stdId}`);
+  }
+
   getTodaysAttendanceByClassId(stdId) {
     const uc = this.authService.getUserContext();
     const scId = uc.currentAcademicSession.schoolInfo.id;

@@ -6,7 +6,7 @@ import {SyllabusService} from '../../_service/syllabus.service';
 import {animate, style, transition, trigger} from '@angular/animations';
 import {AuthoritiesService} from '../../_service/authorities.service';
 import {SubjectService} from '../../_service/subject.service';
-import {Subscription} from 'rxjs';
+import {forkJoin, Subscription} from 'rxjs';
 import {ConfirmationDialogComponent} from '../../shared/confirmation-dialog/confirmation-dialog.component';
 import {MatDialog} from '@angular/material';
 
@@ -149,12 +149,7 @@ export class SyllabusComponent implements OnInit, OnDestroy {
     } else {
       this.subscriptionList.push(
         this.syllabusService.deleteTopic(topic.id).subscribe(data => {
-          this.subscriptionList.push(
-            this.syllabusService.getAllCourseContentByCourseId(this.selectedCourse.id).subscribe(courseContent => {
-              this.courseContentRaw = courseContent;
-              this.modifyCC();
-            })
-          );
+          this.getCourseContent();
         }, err => {
           this.toastr.error(err, 'Error', { closeButton: true });
         })
@@ -186,12 +181,7 @@ export class SyllabusComponent implements OnInit, OnDestroy {
       }
       this.subscriptionList.push(
         this.syllabusService.createOrUpdateTopicsForCourse([subtopic], this.selectedCourse.id).subscribe(data => {
-          this.subscriptionList.push(
-            this.syllabusService.getAllCourseContentByCourseId(this.selectedCourse.id).subscribe(courseContent => {
-              this.courseContentRaw = courseContent;
-              this.modifyCC();
-            })
-          );
+          this.getCourseContent();
         }, err => {
           this.toastr.error(err, 'Error', {closeButton: true});
         })
@@ -206,12 +196,7 @@ export class SyllabusComponent implements OnInit, OnDestroy {
     } else {
       this.subscriptionList.push(
         this.syllabusService.deleteTopic(subtopic.id).subscribe(data => {
-          this.subscriptionList.push(
-            this.syllabusService.getAllCourseContentByCourseId(this.selectedCourse.id).subscribe(courseContent => {
-              this.courseContentRaw = courseContent;
-              this.modifyCC();
-            })
-          );
+          this.getCourseContent();
         }, err => {
           this.toastr.error(err, 'Error', { closeButton: true });
         })
@@ -242,18 +227,22 @@ export class SyllabusComponent implements OnInit, OnDestroy {
       }
       this.subscriptionList.push(
         this.syllabusService.createOrUpdateTopicsForCourse([topic], this.selectedCourse.id).subscribe(data => {
-          this.subscriptionList.push(
-            this.syllabusService.getAllCourseContentByCourseId(this.selectedCourse.id).subscribe(courseContent => {
-              this.courseContentRaw = courseContent;
-              this.modifyCC();
-            })
-          );
+          this.getCourseContent();
         }, err => {
           this.toastr.error(err, 'Error', { closeButton: true });
         })
       );
     }
     topic.isEdit = !topic.isEdit;
+  }
+
+  getCourseContent() {
+    this.subscriptionList.push(
+      this.syllabusService.getAllCourseContentByCourseId(this.selectedCourse.id).subscribe(courseContent => {
+        this.courseContentRaw = courseContent;
+        this.modifyCC();
+      })
+    );
   }
 
   updatePublishStatus(publish: boolean) {
@@ -269,18 +258,49 @@ export class SyllabusComponent implements OnInit, OnDestroy {
         });
         dialogRef.afterClosed().subscribe(result => {
           if (result) {
-            this.subscriptionList.push(
-              this.subjectService.updateCourse(course).subscribe(updatedCourse => {
-                this.toastr.success('Course has been ' + (publish ? 'published' : 'unpublished'), 'Success', { closeButton: true });
-                this.selectedCourse = updatedCourse;
-                 const courseIndex = this.courseList.findIndex(c => c.id === this.selectedCourse.id);
-                 this.courseList[courseIndex] = this.selectedCourse;
-              })
-            );
+            const subTopicsToSave = this.createSubtopicIfNoneExists();
+            if (publish && subTopicsToSave.length > 0) {
+              forkJoin(subTopicsToSave).subscribe(() => {
+                this.publishUnPublishCourse(course, publish);
+              });
+            } else {
+              this.publishUnPublishCourse(course, publish);
+            }
           }
         });
       })
     );
+  }
+
+  publishUnPublishCourse(course, publish) {
+    this.subscriptionList.push(
+      this.subjectService.updateCourse(course).subscribe(updatedCourse => {
+        this.toastr.success('Course has been ' + (publish ? 'published' : 'unpublished'), 'Success', { closeButton: true });
+        this.selectedCourse = updatedCourse;
+        const courseIndex = this.courseList.findIndex(c => c.id === this.selectedCourse.id);
+        this.courseList[courseIndex] = this.selectedCourse;
+
+        this.getCourseContent();
+      })
+    );
+  }
+
+  createSubtopicIfNoneExists() {
+    const observables = [];
+      for (const topic of this.modifiedCC) {
+        if (topic.children.length === 0) {
+          const subtopic = {
+            parentContentId: topic.parent.id,
+            contentName: topic.parent.contentName,
+            description: topic.parent.description,
+            contentOrder: 1,
+            courseId: topic.parent.courseId,
+          };
+
+          observables.push(this.syllabusService.createOrUpdateTopicsForCourse([subtopic], this.selectedCourse.id));
+        }
+      }
+      return observables;
   }
 
   handleSpaceBar(event) {

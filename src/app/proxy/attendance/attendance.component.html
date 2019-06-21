@@ -15,10 +15,18 @@
   </h2>
 </div>
 <div class="att-take margin-top-10" *ngIf="standardId">
+  <div>
+    <mat-form-field class="example-full-width">
+      <input matInput [(ngModel)]="selectedDate" (dateChange)="setUpTakeAttendance()" [min]="minDate" [max]="maxDate"
+             [matDatepicker]="picker" placeholder="Choose a date(DD/MM/YYYY)">
+      <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+      <mat-datepicker #picker></mat-datepicker>
+    </mat-form-field>
+  </div>
   <table class="table table-striped">
     <thead>
     <tr>
-      <th>#</th>
+      <th>Roll No.</th>
       <th>NAME</th>
       <th>Admission ID</th>
       <th>
@@ -33,7 +41,7 @@
 
     <tbody>
     <tr *ngFor="let st of studentList; let i = index">
-      <td>{{i + 1}}</td>
+      <td>{{st.rollNo}}</td>
       <td>{{st.firstName + ' ' + st.lastName}}</td>
       <td>{{st.admissionId}}</td>
       <td>
@@ -43,7 +51,7 @@
           </select>
         </ng-container>
         <ng-container *ngIf="!isEdit">
-          {{st.attendance}}
+          {{attendanceOptions[st.attendance]}}
         </ng-container>
       </td>
     </tr>

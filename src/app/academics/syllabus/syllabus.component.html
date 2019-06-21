@@ -7,6 +7,10 @@
   </div>
 
   <!-- course side nav bar -->
+  <div *ngIf="!courseList || courseList.length === 0">
+    Please select a class to proceed
+  </div>
+
   <div class="row" *ngIf="courseList.length > 0">
     <div class="col-md-2">
       <div class="list-group">
@@ -19,7 +23,7 @@
 
     <!-- syllabus view -->
     <div class="col-md-10">
-      <div *ngIf="!selectedCourse">Please Select a course to Proceed</div>
+      <div *ngIf="!selectedCourse">Please select a course to proceed</div>
       <div *ngIf="selectedCourse">
 
         <!-- master subject header -->
