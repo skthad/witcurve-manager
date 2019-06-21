@@ -403,7 +403,8 @@
                 <mat-expansion-panel-header>
                   <mat-panel-title>
                     <div>
-                      <img alt="H" class="sidebar-icon" src="../../assets/images/icons/proxy.png">
+                      <img alt="T" *ngIf="authoritiesService.isTeachingStaff()" class="sidebar-icon" src="../../assets/images/icons/proxy.png">
+                      <i *ngIf="!authoritiesService.isTeachingStaff()" class="fa fa-product-hunt witcurve-blue" aria-hidden="true" style="font-size: 22px;"></i>
                       <span class="expanded-nav-titles witcurve-blue" *ngIf="authoritiesService.isTeachingStaff()">My Tasks</span>
                       <span class="expanded-nav-titles witcurve-blue" *ngIf="!authoritiesService.isTeachingStaff()">Proxy</span>
                     </div>
@@ -415,6 +416,10 @@
                 <a [routerLink]="['/proxy/tests']" class="side-nav-details" routerLinkActive="active">
                   &nbsp;Tests
                 </a>
+                <!--@TODO uncomment when periodic tests is implemented-->
+                <!--<a [routerLink]="['/proxy/periodic-tests']" class="side-nav-details" routerLinkActive="active">-->
+                  <!--&nbsp;Periodic Tests-->
+                <!--</a>-->
                 <a [routerLink]="['/proxy/assignments']" class="side-nav-details" routerLinkActive="active">
                   &nbsp;Assignments
                 </a>

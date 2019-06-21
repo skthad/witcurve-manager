@@ -19,7 +19,7 @@ export class CreateAssignmentComponent implements OnInit, OnDestroy {
   assignment = {
     date: new Date(),
     description: '',
-    name: '',
+    name: 'Assignment',
     topics: [],
     fullMarks: 100,
     courseTeacher: {id: null}

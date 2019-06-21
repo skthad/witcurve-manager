@@ -5,10 +5,10 @@
   </div>
   <div class="assignment-name" *ngIf="!isLoading">
     <b>Name:</b>
-    <mat-form-field *ngIf="!isEdit">
-      <input matInput type="text" [(ngModel)]="assignment.name" placeholder="" />
-    </mat-form-field>
-    <span class="padding-left-10" *ngIf="isEdit">
+    <!--<mat-form-field *ngIf="!isEdit">-->
+      <!--<input matInput type="text" [(ngModel)]="assignment.name" placeholder="" />-->
+    <!--</mat-form-field>-->
+    <span class="padding-left-10">
       {{assignment.name}}
     </span>
   </div>
