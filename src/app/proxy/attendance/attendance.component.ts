@@ -26,6 +26,11 @@ export class AttendanceComponent implements OnInit {
       value: 'HALF_DAY',
     }
   ];
+  attendanceOptions = {
+    PRESENT: 'Present',
+    ABSENT: 'Absent',
+    HALF_DAY: 'Half Day',
+  };
   standardId;
   grade;
   staffStandards = [];
