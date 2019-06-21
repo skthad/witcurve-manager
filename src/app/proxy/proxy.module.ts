@@ -14,6 +14,9 @@ import {ListTestsComponent} from './tests/list-tests/list-tests.component';
 import {CreateAssignmentComponent} from './assignment/create-assignment/create-assignment.component';
 import {ListAssignmentsComponent} from './assignment/list-assignments/list-assignments.component';
 import {TestAssignmentMarksDialog} from './test-assignment-marks-dialog/test-assignment-marks-dialog';
+import { PeriodicTestsComponent } from './periodic-tests/periodic-tests.component';
+import { ListPeriodicTestsComponent } from './periodic-tests/list-periodic-tests/list-periodic-tests.component';
+import { CreatePeriodicTestsComponent } from './periodic-tests/create-periodic-tests/create-periodic-tests.component';
 
 @NgModule({
   imports: [
@@ -33,6 +36,9 @@ import {TestAssignmentMarksDialog} from './test-assignment-marks-dialog/test-ass
     ListAssignmentsComponent,
     CreateAssignmentComponent,
     TestAssignmentMarksDialog,
+    PeriodicTestsComponent,
+    ListPeriodicTestsComponent,
+    CreatePeriodicTestsComponent,
   ],
   entryComponents: [TestAssignmentMarksDialog],
   providers: [],
