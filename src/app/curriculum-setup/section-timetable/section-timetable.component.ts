@@ -34,12 +34,6 @@ export class SectionTimetableComponent implements OnInit, OnDestroy {
   subscriptionList: Subscription[] = [];
   isLoading = false;
 
-  courseObjWithId = {};
-  teacherObjWithId = {};
-  teacherIdWithName = {};
-
-  isAddExtraCourseTeacherToaSlot = false;
-
   constructor(private toastr: ToastrService,
               private standardService: StandardService,
               private globalService: GlobalService,
@@ -68,9 +62,6 @@ export class SectionTimetableComponent implements OnInit, OnDestroy {
     this.courseTeacher = {};
     this.showNoDataMsg = false;
     this.selectedCourseTeacherIndex = null;
-    this.courseObjWithId = {};
-    this.teacherObjWithId = {};
-    this.teacherIdWithName = {};
   }
 
   changeClass($event) {
@@ -102,6 +93,7 @@ export class SectionTimetableComponent implements OnInit, OnDestroy {
   }
 
   updateTimetableList(data) {
+    this.timeTableList = [];
     for (const dt of data) {
       const stTime = this.globalService.convertTimeValuetoTime(dt.start);
       const stTimeWithMedirian = this.globalService.addAMorPMtoTime(stTime);
@@ -121,8 +113,9 @@ export class SectionTimetableComponent implements OnInit, OnDestroy {
             'courseCode': null,
             'teacherId': null,
             'teacherName': null,
+            'courseEdit': false,
+            'teacherEdit': false,
             'gsdId': dt.id,
-            'courseTeacherObjs': [],
           };
         }
       }
@@ -133,49 +126,28 @@ export class SectionTimetableComponent implements OnInit, OnDestroy {
 
   updateCourseTeacherDetailsInTimetableList(scdData) {
     // this.timeTableList = [];
-    this.courseObjWithId = {};
-    this.teacherObjWithId = {};
-    this.teacherIdWithName = {};
     this.isLoading = true;
-
     for (const scd of scdData) {
       for (const timeTable of this.timeTableList) {
         if (scd.gsd && scd.gsd.id === timeTable.gsdId) {
-          // const courseTeacherObj = this.getCourseTeacherById(scd.courseTeacher.id);
-          const courseTeacherObj = scd.courseTeacher;
+          const courseTeacherObj = this.getCourseTeacherById(scd.courseTeacher.id);
           timeTable.courseTeacherId = courseTeacherObj.id;
-          if (courseTeacherObj) {
-            if (courseTeacherObj.course && !this.courseObjWithId[courseTeacherObj.course.id]) {
-              this.courseObjWithId[courseTeacherObj.course.id] = courseTeacherObj.course;
-            }
-            if (courseTeacherObj.teacher && !this.courseObjWithId[courseTeacherObj.teacher.id]) {
-              this.teacherObjWithId[courseTeacherObj.teacher.id] = courseTeacherObj.teacher;
-              this.teacherIdWithName[courseTeacherObj.teacher.id] = courseTeacherObj.teacher;
-            }
-
-            courseTeacherObj.teacherName = `${courseTeacherObj.teacher.firstName}  
-                ${courseTeacherObj.teacher.middleName ? courseTeacherObj.teacher.middleName : ''} 
-                ${courseTeacherObj.teacher.lastName}`;
-
-            timeTable['details'][scd.dayOfWeek] = {
-              'courseId': courseTeacherObj.course.id,
-              'courseCode': courseTeacherObj.course.courseCode,
-              'masterSubject': courseTeacherObj.course.masterSubject,
-              'teacherId': courseTeacherObj.teacher.id,
-              'teacherName': (courseTeacherObj && courseTeacherObj.teacher) ?
-                `${courseTeacherObj.teacher.firstName}  
+          timeTable['details'][scd.dayOfWeek] = {
+            'courseId': (courseTeacherObj && courseTeacherObj.course) ? courseTeacherObj.course.id : null,
+            'courseCode': (courseTeacherObj && courseTeacherObj.course) ? courseTeacherObj.course.courseCode : null,
+            'masterSubject': (courseTeacherObj && courseTeacherObj.course) ? courseTeacherObj.course.masterSubject : null,
+            'teacherId': (courseTeacherObj && courseTeacherObj.teacher) ? courseTeacherObj.teacher.id : null,
+            'teacherName': (courseTeacherObj && courseTeacherObj.teacher) ?
+              `${courseTeacherObj.teacher.firstName}  
                 ${courseTeacherObj.teacher.middleName ? courseTeacherObj.teacher.middleName : ''} 
                 ${courseTeacherObj.teacher.lastName}` : '',
-              'gsdId': scd.gsd.id,
-              'scdId': scd.id,
-              'courseTeacherId': courseTeacherObj.id,
-            };
-            if (!timeTable['details'][scd.dayOfWeek]['courseTeacherObjs']) {
-              timeTable['details'][scd.dayOfWeek]['courseTeacherObjs'] = [{...courseTeacherObj}];
-            }
-            timeTable['details'][scd.dayOfWeek]['courseTeacherObjs'].push(courseTeacherObj);
-            break;
-          }
+            'courseEdit': false,
+            'teacherEdit': false,
+            'gsdId': scd.gsd.id,
+            'scdId': scd.id,
+            'courseTeacherId': courseTeacherObj.id,
+          };
+          break;
         }
       }
     }
@@ -209,9 +181,8 @@ export class SectionTimetableComponent implements OnInit, OnDestroy {
     }
   }
 
-  sendDetailsForToolTip(timeTable, day, timeTableIndex, isEdit = true) {
+  sendDetailsForToolTip(timeTable, day, timeTableIndex) {
     if (this.userAccessHasWrite) {
-      this.isAddExtraCourseTeacherToaSlot = !isEdit;
       this.activatedPeriod = {};
       this.activatedPeriod = Object.assign({}, timeTable.details[day]);
       this.activatedPeriod.period = timeTable.startTime;
@@ -333,7 +304,7 @@ export class SectionTimetableComponent implements OnInit, OnDestroy {
       return;
     }
     this.activatedPeriodCopy = Object.assign({}, this.activatedPeriod);
-    if (!this.activatedPeriod.scdId || this.isAddExtraCourseTeacherToaSlot) {
+    if (!this.activatedPeriod.scdId) {
       const scd = {
         gsd: {
           id: this.activatedPeriod.gsdId
