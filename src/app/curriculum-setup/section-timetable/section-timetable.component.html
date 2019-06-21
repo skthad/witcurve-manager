@@ -79,25 +79,25 @@
                     <div class="teacher-details-div">
                       <span class="tooltip-detail-title d-inline-block font-weight-bold font-12">TEACHER</span>
                       <span class="d-inline-block" *ngIf="activatedPeriodCourseTeacherOptions[activatedPeriod.courseId]">
-                              <!--<select name="faculty" id="select-faculty" class="font-11"-->
-                                      <!--[(ngModel)]="activatedPeriod.teacherId" style="width: 200px">-->
-                                <!--<option value="null"></option>-->
-                                <!--<option-->
-                                  <!--*ngFor="let teacher of activatedPeriodCourseTeacherOptions[activatedPeriod.courseId].teachers"-->
-                                  <!--value="{{teacher.id}}">-->
-                                    <!--{{teacher.firstName}} {{teacher.middleName ? teacher.middleName : '' }}-->
-                                  <!--{{teacher.lastName}}-->
-                                  <!--</option>-->
-                              <!--</select>-->
-                        <mat-form-field style="top: -20px;">
-                          <mat-select placeholder="" [multiple]="true">
-                              <mat-option *ngFor="let teacher of activatedPeriodCourseTeacherOptions[activatedPeriod.courseId].teachers"
-                                          [value]="teacher.id">
-                                {{teacher.firstName}} {{teacher.middleName ? teacher.middleName : '' }}
-                                {{teacher.lastName}}
-                              </mat-option>
-                          </mat-select>
-                        </mat-form-field>
+                              <select name="faculty" id="select-faculty" class="font-11"
+                                      [(ngModel)]="activatedPeriod.teacherId" style="width: 200px">
+                                <option value="null"></option>
+                                <option
+                                  *ngFor="let teacher of activatedPeriodCourseTeacherOptions[activatedPeriod.courseId].teachers"
+                                  value="{{teacher.id}}">
+                                    {{teacher.firstName}} {{teacher.middleName ? teacher.middleName : '' }}
+                                  {{teacher.lastName}}
+                                  </option>
+                              </select>
+                        <!--<mat-form-field style="top: -20px;">-->
+                          <!--<mat-select placeholder="" [multiple]="true">-->
+                              <!--<mat-option *ngFor="let teacher of activatedPeriodCourseTeacherOptions[activatedPeriod.courseId].teachers"-->
+                                          <!--[value]="teacher.id">-->
+                                <!--{{teacher.firstName}} {{teacher.middleName ? teacher.middleName : '' }}-->
+                                <!--{{teacher.lastName}}-->
+                              <!--</mat-option>-->
+                          <!--</mat-select>-->
+                        <!--</mat-form-field>-->
                         <!--<i class="fa fa-save" (click)="saveTeacher()"></i>-->
                             </span>
                     </div>
