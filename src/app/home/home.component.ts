@@ -86,11 +86,11 @@ export class HomeComponent implements OnInit, OnDestroy {
   }
 
   fetchAttendance() {
-    this.attendanceList = [];
     forkJoin(
       this.staffStandards.map(ss => this.studentService.getTodaysAttendanceByClassId(ss.id))
     ).subscribe((response: any[]) => {
       let index = 0;
+      const attendanceList = [];
       for (const standardAttendance of response) {
         const attendance = [];
         for (const studentId of Object.keys(standardAttendance)) {
@@ -106,17 +106,16 @@ export class HomeComponent implements OnInit, OnDestroy {
           halfDay : attendance.filter((a) => a.attendanceType === 'HALF_DAY').length
         };
 
-        this.attendanceList.push(item);
+        attendanceList.push(item);
         index++;
       }
 
+      this.attendanceList = attendanceList;
       this.attendanceChart['data'] = [
         ['Present', this.attendanceList[0].present],
         ['Absent', this.attendanceList[0].absent],
         ['Half Day', this.attendanceList[0].halfDay],
       ];
-
-      console.log(this.attendanceList);
     });
   }
 
