@@ -204,8 +204,11 @@
           </div>
           <div class="footer-submit text-center margin-top-20">
             <!--<button mat-raised-button color="primary">Save</button>-->
-            <button mat-raised-button class="green-background" style="margin-left: 25px;"
-                    (click)="publishExam(examId, examName)" matTooltip="Only after publish exam will be visibe to others">Publish
+            <!--<button mat-raised-button class="green-background" style="margin-left: 25px;"-->
+                    <!--(click)="publishExam(examId, examName)" matTooltip="Only after publish exam will be visibe to others">Publish-->
+            <!--</button>-->
+            <button mat-stroked-button class="btn-primary" (click)="goToAllExams()">
+              ALL EXAMS
             </button>
           </div>
         </div>
