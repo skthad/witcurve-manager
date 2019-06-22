@@ -25,7 +25,7 @@ tbody {
 .table-wrapper {
   width: 100%;
   margin: auto;
-  overflow-x: auto;
+  //overflow-x: auto;
   margin-bottom: 40px;
   padding-top: 72px;
   padding-right: 100px;
@@ -35,8 +35,9 @@ tbody {
 
 .course-teacher-td {
   background-color: #93ef95;
-  height: 100px;
+  min-height: 100px;
   position: relative;
+  min-width: 120px;
 }
 .label-td {
   padding-top: 1.5rem;
@@ -52,7 +53,7 @@ tbody {
 
 .create-course-td {
   position: relative;
-  .delete-scd-div, .edit-scd-div, .add-scd-div {
+  .delete-scd-div, .edit-scd-div {
     position: absolute;
     top: 2px;
     right: 5px;
@@ -62,7 +63,11 @@ tbody {
     right: 20px;
   }
   .add-scd-div {
-    right: 35px;
+    //right: 35px;
+    position: absolute;
+    top: 2px;
+    left: 3px;
+    z-index: 99;
   }
 }
 .scd-div {
@@ -99,4 +104,15 @@ tbody {
       margin-left: 30px;
     }
   }
+}
+
+.scd-div.multiple-in-same-slot {
+  display: flex;
+}
+.course-teacher-td.multiple-in-same-slot-td {
+  border-right: 1px solid #FFFFFF;
+}
+.green-background {
+  background-color: #93ef95;
+  color: black;
 }
