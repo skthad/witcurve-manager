@@ -2,25 +2,23 @@
   <div class="row">
     <div class="timeline-centered">
 
-      <article class="timeline-entry" *ngFor="let entry of timeline">
+      <ng-container *ngFor="let events of eventMap | keyvalue; index as dateIndex">
+        <article class="timeline-entry" *ngFor="let event of events.value; index as i">
+          <div class="timeline-entry-inner">
+            <div class="timeline-time" *ngIf="i === 0"><span>{{events.key}}</span></div>
 
-        <div class="timeline-entry-inner">
-          <div class="timeline-time"><span>{{entry.date}}</span></div>
+            <div class="timeline-icon" [style.background-color]="event.color">
+              <i class="entypo-feather"></i>
+            </div>
 
-          <div class="timeline-icon" [style.background-color]="entry.color">
-            <i class="entypo-feather"></i>
+            <div class="timeline-label">
+              <h2>{{event.title}}</h2>
+            </div>
           </div>
+        </article>
 
-          <div class="timeline-label">
-            <h2>{{entry.title}}</h2>
-          </div>
-        </div>
-
-      </article>
-
-      <!--      hack to extend the line a bit, find something better later    -->
-      <article class="timeline-entry" >
-      </article>
+        <article class="timeline-entry" style="height: 25px"></article>
+      </ng-container>
 
     </div>
   </div>

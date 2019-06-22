@@ -30,7 +30,7 @@ export class HomeComponent implements OnInit, OnDestroy {
   leaveRequests;
   birthdays = [1];
   inbox;
-
+  events;
 
   attendanceChart = {
     data: [],
@@ -71,16 +71,12 @@ export class HomeComponent implements OnInit, OnDestroy {
           }
           count++;
         }
-        // for leave letters
         if (this.classTeacherStandardId) {
           this.fetchLeaveLetters();
         }
-
-        // for attendance
         this.fetchAttendance();
-
-        // for inbox
         this.fetchMeetingsAndInbox();
+        this.fetchUpcomingEvents();
       }
     }
   }
@@ -188,6 +184,12 @@ export class HomeComponent implements OnInit, OnDestroy {
       }
     }
     return list;
+  }
+
+  fetchUpcomingEvents() {
+    this.staffService.getUpcomingEventsForStaff(this.staffId).subscribe(r => {
+      this.events = r;
+    });
   }
 
   ngOnDestroy(): void {
