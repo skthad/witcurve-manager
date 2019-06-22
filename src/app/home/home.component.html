@@ -5,29 +5,59 @@
       <!--   attendance block   -->
       <div class="class-attendance vertical-block">
         <h3>Class Attendance</h3>
-        <div class="row" *ngIf="this.attendanceChart.data.length > 0">
-          <div class="col-sm-6 pie-block">
-            <span>{{ attendanceList[0].standard }}</span>
-            <google-chart class="inline-block"
-                          [type]="'PieChart'"
-                          [data]="attendanceChart.data"
-                          [columnNames]="attendanceChart.columnNames"
-                          [options]="attendanceChart.options"
-                          [width]="150"
-                          [height]="150">
+        <div *ngIf="this.attendanceList">
+          <div class="row">
+            <ng-container *ngIf="attendanceList[0].total !== 0">
+              <div class="col-sm-6 pie-block">
+                <span>{{ attendanceList[0].standard }}</span>
+                <google-chart class="inline-block"
+                              [type]="'PieChart'"
+                              [data]="attendanceChart.data"
+                              [columnNames]="attendanceChart.columnNames"
+                              [options]="attendanceChart.options"
+                              [width]="125"
+                              [height]="125">
 
-            </google-chart>
+                </google-chart>
+              </div>
+              <div class="col-sm-6">
+              <p class="attendance-numbers">
+                <span class="present">Present {{attendanceList[0].present}}</span><br>
+                <span class="absent">Absent {{attendanceList[0].absent}}</span><br>
+                <span class="half-day">Half Day {{attendanceList[0].halfDay}}</span><br>
+                <span class="total">Total Students {{attendanceList[0].total}}</span>
+              </p>
+            </div>
+            </ng-container>
+            <ng-container  *ngIf="attendanceList[0].total === 0">
+              <p class="col-sm-12 text-center grey-bold" style="height: 155px;">
+                <span class="blue">{{attendanceList[0].standard}}</span><br>
+                N/A
+              </p>
+            </ng-container>
           </div>
-          <div class="col-sm-6">
-            <p class="attendance-numbers">
-              <span style="color: #3664e3">Present {{attendanceList[0].present}}</span><br>
-              <span style="color: #ff5351">Absent {{attendanceList[0].absent}}</span><br>
-              <span style="color: #fa9055">Half Day {{attendanceList[0].halfDay}}</span><br>
-              <span style="color: #2754e3">Total Students {{attendanceList[0].total}}</span>
-            </p>
+          <div class="col-sm-12 attendance-bottom-panel">
+            <ng-container *ngFor="let attendance of attendanceList; index as i">
+              <div class="block" *ngIf="i !== 0">
+                <div class="padding-5">
+                  <span class="grey-bold">{{attendance.standard}}</span>
+                </div>
+                <div class="inline-block padding-5 padding-left-15">
+                  <ng-container *ngIf="attendance.total !== 0">
+                    <span class="present">P {{attendance.present}}</span><br>
+                    <span class="absent">A {{attendance.absent}}</span><br>
+                    <span class="total">T {{attendance.total}}</span>
+                  </ng-container>
+                  <ng-container *ngIf="attendance.total === 0">
+                    <span class="grey-bold">N/A</span><br>
+                  </ng-container>
+                </div>
+              </div>
+            </ng-container>
           </div>
         </div>
         <app-loader [height]="85" *ngIf="this.attendanceChart.data.length === 0"></app-loader>
+
       </div>
 
       <!--   leave letter block   -->
