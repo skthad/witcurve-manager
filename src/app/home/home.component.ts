@@ -83,74 +83,82 @@ export class HomeComponent implements OnInit, OnDestroy {
   }
 
   fetchAttendance() {
-    forkJoin(
-      this.staffStandards.map(ss => this.studentService.getTodaysAttendanceByClassId(ss.id))
-    ).subscribe((response: any[]) => {
-      let index = 0;
-      const attendanceList = [];
-      for (const standardAttendance of response) {
-        const attendance = [];
-        for (const studentId of Object.keys(standardAttendance)) {
-          attendance.push(standardAttendance[studentId][0]);
+    this.subscriptionList.push(
+      forkJoin(
+        this.staffStandards.map(ss => this.studentService.getTodaysAttendanceByClassId(ss.id))
+      ).subscribe((response: any[]) => {
+        let index = 0;
+        const attendanceList = [];
+        for (const standardAttendance of response) {
+          const attendance = [];
+          for (const studentId of Object.keys(standardAttendance)) {
+            attendance.push(standardAttendance[studentId][0]);
+          }
+
+          const standard = this.staffStandards[index];
+          const item = {
+            standard: standard.grade + ' ' + standard.section,
+            total : attendance.length,
+            present : attendance.filter((a) => a.attendanceType === 'PRESENT').length,
+            absent : attendance.filter((a) => a.attendanceType === 'ABSENT').length,
+            halfDay : attendance.filter((a) => a.attendanceType === 'HALF_DAY').length
+          };
+
+          attendanceList.push(item);
+          index++;
         }
 
-        const standard = this.staffStandards[index];
-        const item = {
-          standard: standard.grade + ' ' + standard.section,
-          total : attendance.length,
-          present : attendance.filter((a) => a.attendanceType === 'PRESENT').length,
-          absent : attendance.filter((a) => a.attendanceType === 'ABSENT').length,
-          halfDay : attendance.filter((a) => a.attendanceType === 'HALF_DAY').length
-        };
-
-        attendanceList.push(item);
-        index++;
-      }
-
-      this.attendanceList = attendanceList;
-      this.attendanceChart['data'] = [
-        ['Present', this.attendanceList[0].present],
-        ['Absent', this.attendanceList[0].absent],
-        ['Half Day', this.attendanceList[0].halfDay],
-      ];
-    });
+        this.attendanceList = attendanceList;
+        this.attendanceChart['data'] = [
+          ['Present', this.attendanceList[0].present],
+          ['Absent', this.attendanceList[0].absent],
+          ['Half Day', this.attendanceList[0].halfDay],
+        ];
+      })
+    );
   }
 
   fetchLeaveLetters() {
-    this.studentService.getAllPendingStudentLeaveLettersforStandard(this.classTeacherStandardId).subscribe((ll: any[]) => {
-      let leaveRequests = [];
-      for (const studentId of  Object.keys(ll)) {
-        leaveRequests = leaveRequests.concat(ll[studentId]);
-      }
-      this.leaveRequests = leaveRequests;
-    });
+    this.subscriptionList.push(
+      this.studentService.getAllPendingStudentLeaveLettersforStandard(this.classTeacherStandardId).subscribe((ll: any[]) => {
+        let leaveRequests = [];
+        for (const studentId of  Object.keys(ll)) {
+          leaveRequests = leaveRequests.concat(ll[studentId]);
+        }
+        this.leaveRequests = leaveRequests;
+      })
+    );
   }
 
   approveDeclinedRequest(leave, approved) {
     leave.status = approved ? 'APPROVED' : 'DECLINED';
-    this.studentService.approveDeclineLeaveRequest(leave).subscribe(data => {
-      this.toastr.success('Request ' + approved ? 'Approved' : 'Declined', 'Success', { closeButton: true });
-      this.fetchLeaveLetters();
-    }, (err) => {
-      this.toastr.error(err, 'Error', { closeButton: true });
-      leave.status = 'PENDING';
-    });
+    this.subscriptionList.push(
+      this.studentService.approveDeclineLeaveRequest(leave).subscribe(data => {
+        this.toastr.success('Request ' + approved ? 'Approved' : 'Declined', 'Success', { closeButton: true });
+        this.fetchLeaveLetters();
+      }, (err) => {
+        this.toastr.error(err, 'Error', { closeButton: true });
+        leave.status = 'PENDING';
+      })
+    );
   }
 
   fetchMeetingsAndInbox() {
-    forkJoin(
-      this.staffService.getActivityLogUserId(this.userId, 'inbox', 'MEETING_REQUEST', 0),
-      this.staffService.getActivityLogUserId(this.userId, 'inbox', 'PERSONAL', 0),
-      this.staffService.getActivityLogUserId(this.userId, 'inbox', 'PERSONAL&boardAdminMessage=true', 0),
-      this.staffService.getCount(this.userId)
-    ).subscribe(([r1, r2, r3, r4]) => {
-      this.inbox = {
-        meetings: this.getPending(r1),
-        personal: this.getUnread(r2),
-        admin: this.getUnread(r3),
-        count: r4
-      };
-    });
+    this.subscriptionList.push(
+      forkJoin(
+        this.staffService.getActivityLogUserId(this.userId, 'inbox', 'MEETING_REQUEST', 0),
+        this.staffService.getActivityLogUserId(this.userId, 'inbox', 'PERSONAL', 0),
+        this.staffService.getActivityLogUserId(this.userId, 'inbox', 'PERSONAL&boardAdminMessage=true', 0),
+        this.staffService.getCount(this.userId)
+      ).subscribe(([r1, r2, r3, r4]) => {
+        this.inbox = {
+          meetings: this.getPending(r1),
+          personal: this.getUnread(r2),
+          admin: this.getUnread(r3),
+          count: r4
+        };
+      })
+    );
   }
 
   getUnread(r) {
@@ -166,15 +174,19 @@ export class HomeComponent implements OnInit, OnDestroy {
   }
 
   approveRequest(m) {
-    this.staffService.approveMeetingRequest(m.id).subscribe(data => {
-      this.fetchMeetingsAndInbox();
-    });
+    this.subscriptionList.push(
+      this.staffService.approveMeetingRequest(m.id).subscribe(data => {
+        this.fetchMeetingsAndInbox();
+      })
+    );
   }
 
   declineRequest(m) {
-    this.staffService.declineMeetingRequest(m.id).subscribe(data => {
-      this.fetchMeetingsAndInbox();
-    });
+    this.subscriptionList.push(
+      this.staffService.declineMeetingRequest(m.id).subscribe(data => {
+        this.fetchMeetingsAndInbox();
+      })
+    );
   }
 
   getPending(r) {
@@ -188,16 +200,18 @@ export class HomeComponent implements OnInit, OnDestroy {
   }
 
   fetchUpcomingEvents() {
-    this.staffService.getUpcomingEventsForStaff(this.staffId).subscribe(r => {
-      this.events = r.map(event => {
-        return {
-          date: moment(event.date).format('DD/MM/YYYY'),
-          title: this.getEventTitle(event),
-          color: this.getEventColor(event.type),
-          type: event.type
-        };
-      });
-    });
+    this.subscriptionList.push(
+      this.staffService.getUpcomingEventsForStaff(this.staffId).subscribe(r => {
+        this.events = r.map(event => {
+          return {
+            date: moment(event.date).format('DD/MM/YYYY'),
+            title: this.getEventTitle(event),
+            color: this.getEventColor(event.type),
+            type: event.type
+          };
+        });
+      })
+    );
   }
 
   getEventColor(type) {
@@ -222,26 +236,28 @@ export class HomeComponent implements OnInit, OnDestroy {
   }
 
   fetchStudentBirthdays() {
-    forkJoin(
-      this.staffStandards.map(ss => this.studentService.getStudentByStandardId(ss.id))
-    ).subscribe((r: any[]) => {
-      const today = moment(new Date()).format('MM-DD');
-      let birthdayStudents = [];
-      let index = 0;
-      for (const studentList of r) {
-        const standard = this.staffStandards[index];
-        const standardName = standard.grade + ' ' + standard.section;
-        birthdayStudents = birthdayStudents
-          .concat(
-            studentList
-              .filter(s => s.dateOfBirth.indexOf(today) === 5)
-              .map(s => ({...s, standardName}))
-          );
-        index++;
-      }
-      this.birthdayStudents = birthdayStudents;
-      console.log(this.birthdayStudents);
-    });
+    this.subscriptionList.push(
+      forkJoin(
+        this.staffStandards.map(ss => this.studentService.getStudentByStandardId(ss.id))
+      ).subscribe((r: any[]) => {
+        const today = moment(new Date()).format('MM-DD');
+        let birthdayStudents = [];
+        let index = 0;
+        for (const studentList of r) {
+          const standard = this.staffStandards[index];
+          const standardName = standard.grade + ' ' + standard.section;
+          birthdayStudents = birthdayStudents
+            .concat(
+              studentList
+                .filter(s => s.dateOfBirth.indexOf(today) === 5)
+                .map(s => ({...s, standardName}))
+            );
+          index++;
+        }
+        this.birthdayStudents = birthdayStudents;
+        console.log(this.birthdayStudents);
+      })
+    );
   }
 
   ngOnDestroy(): void {
