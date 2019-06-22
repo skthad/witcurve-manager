@@ -1,4 +1,4 @@
-import {Component, OnChanges, OnInit, SimpleChanges} from '@angular/core';
+import {Component, Input, OnChanges, OnInit, SimpleChanges} from '@angular/core';
 
 @Component({
   selector: 'app-vertical-timeline',
@@ -7,32 +7,10 @@ import {Component, OnChanges, OnInit, SimpleChanges} from '@angular/core';
 })
 export class VerticalTimelineComponent implements OnInit, OnChanges {
 
-  constructor() { }
-
-  eventList = [
-    {
-      date: 'Today',
-      title: 'Title',
-      color: '#00a651'
-    },
-    {
-      date: 'Today',
-      title: 'Title',
-      color: '#3181a6'
-    },
-    {
-      date: 'Tomorrow',
-      title: 'Sup',
-      color: '#3181a6'
-    },
-    {
-      date: '22/06/2019',
-      title: 'Sup',
-      color: '#3181a6'
-    }
-  ];
-
+  @Input() eventList;
   eventMap;
+
+  constructor() { }
 
   ngOnInit() {
     this.map();
@@ -50,7 +28,6 @@ export class VerticalTimelineComponent implements OnInit, OnChanges {
       }
       map.get(event.date).push(event);
     }
-    console.log(map);
     this.eventMap = map;
   }
 

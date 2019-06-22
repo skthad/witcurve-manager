@@ -16,6 +16,16 @@
   }
 }
 
+.vertical-block.top {
+  height: 47%;
+}
+
+
+.vertical-block.bottom {
+  height: 47%;
+  margin-top: 6%;
+}
+
 h3 {
   font-weight: bold;
   color: #00a3ef;
@@ -26,31 +36,21 @@ h3 {
 }
 
 .class-attendance {
-  height: 47%;
   .row {
     font-size: 14px;
   }
 }
 
-.leave-letters {
-  height: 47%;
-  margin-top: 6%;
-}
-
-.meetings {
-  height: 42%;
-}
-
-.inbox {
-  margin-top: 5%;
-  height: 42%;
+.attendance-small {
+  display: inline-block;
+  padding: 5px 5px 5px 15px;
 }
 
 .message-thread {
   font-size: 13px;
 
   p {
-    margin-bottom: 0px;
+    margin-bottom: 0;
   }
 
   .personal {
@@ -67,23 +67,6 @@ h3 {
       font-weight: bold;
     }
   }
-}
-
-.class-birthday {
-  height: 8%;
-  margin-top: 6%;
-
-  h3 {
-    line-height: 35px;
-    color: white;
-    font-size: 24px;
-    background-color: #00a3ef;
-    text-align: left;
-  }
-}
-
-.upcoming {
-  height: 100%;
 }
 
 .action-req {
@@ -135,7 +118,8 @@ h3 {
 }
 
 .border-top {
-  margin-top: 10px;
+  margin-top: 5px;
+  padding-top: 5px;
   border-top: 1px solid grey;
 }
 
@@ -179,4 +163,8 @@ h3 {
 .blue {
   color: #00a3ef;
   font-weight: bold;
+}
+
+.class-birthdays {
+  font-size: 14px;
 }

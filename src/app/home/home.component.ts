@@ -28,7 +28,7 @@ export class HomeComponent implements OnInit, OnDestroy {
 
   attendanceList;
   leaveRequests;
-  birthdays = [1];
+  birthdayStudents;
   inbox;
   events;
 
@@ -77,6 +77,7 @@ export class HomeComponent implements OnInit, OnDestroy {
         this.fetchAttendance();
         this.fetchMeetingsAndInbox();
         this.fetchUpcomingEvents();
+        this.fetchStudentBirthdays();
       }
     }
   }
@@ -166,13 +167,13 @@ export class HomeComponent implements OnInit, OnDestroy {
 
   approveRequest(m) {
     this.staffService.approveMeetingRequest(m.id).subscribe(data => {
-      m.status = 'APPROVED';
+      this.fetchMeetingsAndInbox();
     });
   }
 
   declineRequest(m) {
     this.staffService.declineMeetingRequest(m.id).subscribe(data => {
-      m.status = 'DECLINED';
+      this.fetchMeetingsAndInbox();
     });
   }
 
@@ -188,7 +189,58 @@ export class HomeComponent implements OnInit, OnDestroy {
 
   fetchUpcomingEvents() {
     this.staffService.getUpcomingEventsForStaff(this.staffId).subscribe(r => {
-      this.events = r;
+      this.events = r.map(event => {
+        return {
+          date: moment(event.date).format('DD/MM/YYYY'),
+          title: this.getEventTitle(event),
+          color: this.getEventColor(event.type),
+          type: event.type
+        };
+      });
+    });
+  }
+
+  getEventColor(type) {
+    switch (type) {
+      case 'HOLIDAY':
+      case 'SCHOOL_EVENT':
+        return 'red';
+      case 'TEST':
+      case 'ASSIGNMENT':
+        return 'green';
+      default:
+        return 'blue';
+    }
+  }
+
+  getEventTitle(event) {
+    if (event.type === 'ASSIGNMENT' || event.type === 'TEST') {
+      return event.standardName + ', ' + event.name;
+    } else {
+      return event.name;
+    }
+  }
+
+  fetchStudentBirthdays() {
+    forkJoin(
+      this.staffStandards.map(ss => this.studentService.getStudentByStandardId(ss.id))
+    ).subscribe((r: any[]) => {
+      const today = moment(new Date()).format('MM-DD');
+      let birthdayStudents = [];
+      let index = 0;
+      for (const studentList of r) {
+        const standard = this.staffStandards[index];
+        const standardName = standard.grade + ' ' + standard.section;
+        birthdayStudents = birthdayStudents
+          .concat(
+            studentList
+              .filter(s => s.dateOfBirth.indexOf(today) === 5)
+              .map(s => ({...s, standardName}))
+          );
+        index++;
+      }
+      this.birthdayStudents = birthdayStudents;
+      console.log(this.birthdayStudents);
     });
   }
 

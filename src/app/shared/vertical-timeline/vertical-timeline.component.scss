@@ -34,8 +34,10 @@ img
 }
 .timeline-centered {
   position: relative;
-  margin-bottom: 30px;
-  margin-left: 70px;
+  min-width: 360px;
+  padding: 10px;
+  margin-left: -60px;
+  overflow-y: scroll;
 }
 
 .timeline-centered:before, .timeline-centered:after {
