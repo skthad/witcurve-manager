@@ -266,6 +266,11 @@ export class StaffService {
     return this.http.put<any>(`${environment.apiUrl}/api/events`, events);
   }
 
+  getUpcomingEventsForStaff(staffId) {
+    const date = moment(new Date()).format('YYYY-MM-DD');
+    return this.http.get<any>(`${environment.apiUrl}/api/events/staff/${staffId}?eventDate=${date}&type=UPCOMING_EVENTS`);
+  }
+
   getAllEventsOnGivenDateForSaff(staffId, date) {
     return this.http.get<any>(`${environment.apiUrl}/api/events/staff/${staffId}?eventDate=${date}&type=DAY`);
   }

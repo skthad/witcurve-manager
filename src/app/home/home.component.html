@@ -1,3 +1,195 @@
-<div>
-  Home
+<div class="home" *ngIf="isTeachingStaff && classTeacherStandardId">
+  <div class="row">
+    <div class="col-md-4 horizontal-block">
+
+      <!--   attendance block   -->
+      <div class="class-attendance vertical-block top">
+        <h3>Class Attendance</h3>
+        <div *ngIf="this.attendanceList">
+          <div class="row">
+            <ng-container *ngIf="attendanceList[0].total !== 0">
+              <div class="col-sm-6 pie-block">
+                <span>{{ attendanceList[0].standard }}</span>
+                <google-chart class="inline-block"
+                              [type]="'PieChart'"
+                              [data]="attendanceChart.data"
+                              [columnNames]="attendanceChart.columnNames"
+                              [options]="attendanceChart.options"
+                              [width]="125"
+                              [height]="125">
+
+                </google-chart>
+              </div>
+              <div class="col-sm-6">
+              <p class="attendance-numbers">
+                <span class="present">Present {{attendanceList[0].present}}</span><br>
+                <span class="absent">Absent {{attendanceList[0].absent}}</span><br>
+                <span class="half-day">Half Day {{attendanceList[0].halfDay}}</span><br>
+                <span class="total">Total Students {{attendanceList[0].total}}</span>
+              </p>
+            </div>
+            </ng-container>
+            <ng-container  *ngIf="attendanceList[0].total === 0">
+              <p class="col-sm-12 text-center grey-bold" style="height: 155px;">
+                <span class="blue">{{attendanceList[0].standard}}</span><br>
+                N/A
+              </p>
+            </ng-container>
+          </div>
+          <div class="col-sm-12 attendance-bottom-panel">
+            <ng-container *ngFor="let attendance of attendanceList; index as i">
+              <div class="block" *ngIf="i !== 0">
+                <div class="padding-5">
+                  <span class="grey-bold">{{attendance.standard}}</span>
+                </div>
+                <div class="attendance-small">
+                  <ng-container *ngIf="attendance.total !== 0">
+                    <span class="present">P {{attendance.present}}</span><br>
+                    <span class="absent">A {{attendance.absent}}</span><br>
+                    <span class="total">T {{attendance.total}}</span>
+                  </ng-container>
+                  <ng-container *ngIf="attendance.total === 0">
+                    <span class="grey-bold">N/A</span><br>
+                  </ng-container>
+                </div>
+              </div>
+            </ng-container>
+          </div>
+        </div>
+        <app-loader [height]="85" *ngIf="this.attendanceChart.data.length === 0"></app-loader>
+
+      </div>
+
+      <!--   leave letter block   -->
+      <div class="leave-letters vertical-block bottom">
+        <h3>Leave Letters ({{ leaveRequests ? leaveRequests.length : '' }})</h3>
+        <div *ngIf="leaveRequests">
+          <div class="action-req" *ngIf="leaveRequests.length > 0">
+            <div class="item">
+              <div class="label">Name of Applicant:</div>
+              <div class="value">{{leaveRequests[0].studentName}}</div>
+            </div>
+
+            <div class="item">
+              <div class="label">Dates Applied For:</div>
+              <div class="value">{{moment(leaveRequests[0].fromLeaveDate).format('DD/MM/YYYY') + ' - ' + moment(leaveRequests[0].toLeaveDate).format('DD/MM/YYYY')}}</div>
+            </div>
+
+            <div class="item">
+              <div class="label">Reason:</div>
+              <div class="value">{{leaveRequests[0].reason.split('_').join(' ')}}</div>
+            </div>
+
+            <div class="item">
+              <div class="label">Description:</div>
+              <div class="value">{{leaveRequests[0].description ? leaveRequests[0].description : 'N/A'}}</div>
+            </div>
+
+            <div class="status padding-10">
+              <button mat-flat-button color="primary" (click)="approveDeclinedRequest(leaveRequests[0], true)">Approve</button>
+              <button class="margin-left-10" mat-flat-button color="warn" (click)="approveDeclinedRequest(leaveRequests[0], false)">Decline</button>
+            </div>
+          </div>
+          <div *ngIf="leaveRequests.length === 0">
+            <p class="text-center">No new leave letters!</p>
+          </div>
+        </div>
+        <app-loader [height]="85" *ngIf="!leaveRequests"></app-loader>
+      </div>
+    </div>
+    <div class="col-md-4 horizontal-block">
+
+      <!--   meetings block   -->
+      <div class="meetings message-thread vertical-block top">
+        <h3>Meetings ({{ inbox ? inbox.count.MEETING_REQUEST : ''}})</h3>
+        <div class="content" *ngIf="inbox">
+          <div class="message-block" *ngIf="inbox.count.MEETING_REQUEST !== 0">
+            <div *ngFor="let m of inbox.meetings; index as i;">
+                <div [class.border-top]="i > 0">
+                  <p><span class="blue">From</span>&nbsp;&nbsp;<span class="bold">{{m.fromUserName}}</span></p>
+                  <p>
+                    {{m.messageDTOs[0].subject}}&nbsp;
+                    <span class="pull-right">({{moment(m.meetingDate).format('DD/MM/YYYY')}}&nbsp;{{globalService.addAMorPMtoTime(m.meetingTime)}})</span>
+                  </p>
+                  <div>
+                    <div class="inline-block margin-top-10">
+                      <button mat-flat-button color="primary" (click)="approveRequest(m)">Approve</button>
+                      <button class="margin-left-10" mat-flat-button color="warn" (click)="declineRequest(m)">Decline</button>
+                    </div>
+                  </div>
+                </div>
+            </div>
+          </div>
+          <div *ngIf="inbox.count.MEETING_REQUEST === 0">
+            <p class="text-center">No meeting requested!</p>
+          </div>
+        </div>
+        <app-loader [height]="85" *ngIf="!inbox"></app-loader>
+      </div>
+
+      <!--   inbox block   -->
+      <div class="inbox message-thread vertical-block bottom">
+        <h3>Inbox ({{ inbox ? (inbox.count.BOARD_ADMIN +  inbox.count.PERSONAL) : '' }})</h3>
+        <div class="content" *ngIf="inbox">
+          <div class="personal">
+            <div class="message-block" *ngIf="inbox.count.PERSONAL !== 0">
+              <div *ngFor="let message of inbox.personal">
+                <p><span class="blue">From</span>&nbsp;&nbsp;<span class="bold">{{message.fromUserName}}</span></p>
+                <p class="margin-left-10"><span class="blue">Subject</span>&nbsp;&nbsp;<span>{{message.subject}}</span></p>
+              </div>
+            </div>
+            <div *ngIf="inbox.count.PERSONAL === 0">
+              <p class="text-center">No new messages!</p>
+            </div>
+          </div>
+          <div class="admin">
+            <div class="message-block" *ngIf="inbox.count.BOARD_ADMIN !== 0">
+              <span class="inbox-admin">Administration</span>
+              <div *ngFor="let message of inbox.admin">
+                <p class="margin-left-10"><span class="blue">Subject</span>&nbsp;&nbsp;<span>{{message.subject}}</span></p>
+              </div>
+            </div>
+            <div *ngIf="inbox.count.BOARD_ADMIN === 0">
+              <p class="text-center">No new messages!</p>
+            </div>
+          </div>
+        </div>
+        <app-loader [height]="85" *ngIf="!inbox"></app-loader>
+      </div>
+    </div>
+    <div class=" col-md-4 horizontal-block">
+
+      <!--   upcoming block   -->
+      <div class="upcoming vertical-block top">
+        <h3>Upcoming</h3>
+        <app-vertical-timeline *ngIf="events && events.length > 0" [eventList]="events"></app-vertical-timeline>
+        <p class="text-center" *ngIf="events && events.length === 0">No upcoming events!</p>
+        <app-loader *ngIf="!events" [height]="85"></app-loader>
+      </div>
+
+      <!--   birthday block   -->
+      <div class="class-birthdays vertical-block bottom">
+        <h3>Class Birthdays ({{ birthdayStudents ? birthdayStudents.length : ''}})</h3>
+        <div class="content" *ngIf="birthdayStudents">
+          <div class="personal">
+            <div class="message-block" *ngIf="birthdayStudents.length !== 0">
+              <div *ngFor="let s of birthdayStudents; index as i;">
+                <div [class.border-top]="i > 0">
+                  <p>
+                    <span class="grey-bold"></span>&nbsp;&nbsp;<span class="bold">{{s.firstName}}&nbsp;{{s.lastName}}</span>
+                    <span class="pull-right">({{s.standardName}})</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div *ngIf="birthdayStudents.length === 0">
+              <p class="text-center">No birthdays today!</p>
+            </div>
+          </div>
+        </div>
+        <app-loader [height]="85" *ngIf="!birthdayStudents"></app-loader>
+      </div>
+
+    </div>
+  </div>
 </div>
