@@ -4,7 +4,7 @@
 
       <!--   attendance block   -->
       <div class="class-attendance vertical-block top">
-        <h3>Class Attendance</h3>
+        <h3>Attendance Today</h3>
         <div *ngIf="this.attendanceList">
           <div class="row">
             <ng-container *ngIf="attendanceList[0].total !== 0">
@@ -169,7 +169,7 @@
 
       <!--   birthday block   -->
       <div class="class-birthdays vertical-block bottom">
-        <h3>Class Birthdays ({{ birthdayStudents ? birthdayStudents.length : ''}})</h3>
+        <h3>Birthdays Today&nbsp;({{ birthdayStudents ? birthdayStudents.length : ''}})</h3>
         <div class="content" *ngIf="birthdayStudents">
           <div class="personal">
             <div class="message-block" *ngIf="birthdayStudents.length !== 0">
