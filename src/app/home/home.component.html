@@ -162,8 +162,10 @@
       <!--   upcoming block   -->
       <div class="upcoming vertical-block top">
         <h3>Upcoming</h3>
-        <app-vertical-timeline *ngIf="events && events.length > 0" [eventList]="events"></app-vertical-timeline>
-        <p class="text-center" *ngIf="events && events.length === 0">No upcoming events!</p>
+        <div class="content">
+          <app-vertical-timeline *ngIf="events && events.length > 0" [eventList]="events"></app-vertical-timeline>
+          <p class="text-center" *ngIf="events && events.length === 0">No upcoming events!</p>
+        </div>
         <app-loader *ngIf="!events" [height]="85"></app-loader>
       </div>
 
