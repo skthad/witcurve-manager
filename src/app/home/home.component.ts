@@ -35,7 +35,7 @@ export class HomeComponent implements OnInit, OnDestroy {
   attendanceChart = {
     data: [],
     columnNames: ['Field', 'Value'],
-    options:  {colors : ['#fa9055', '#ff5351', '#3664e3'], backgroundColor: '#fafafa', legend: 'none',
+    options:  {colors : ['#fa9055', '#ff5351', '#3664e3'], backgroundColor: 'white', legend: 'none',
       chartArea: {width: '90%', height: '90%'}, enableInteractivity: false, pieSliceText: 'none',
       reverseCategories: true}
   };
@@ -174,6 +174,7 @@ export class HomeComponent implements OnInit, OnDestroy {
   }
 
   approveRequest(m) {
+    this.markRead(m);
     this.subscriptionList.push(
       this.staffService.approveMeetingRequest(m.id).subscribe(data => {
         this.fetchMeetingsAndInbox();
@@ -182,11 +183,22 @@ export class HomeComponent implements OnInit, OnDestroy {
   }
 
   declineRequest(m) {
+    this.markRead(m);
     this.subscriptionList.push(
       this.staffService.declineMeetingRequest(m.id).subscribe(data => {
         this.fetchMeetingsAndInbox();
       })
     );
+  }
+
+  markRead(m) {
+    for (const mess of m.messageDTOs) {
+      if (!mess.read && mess.toUserId === this.userId) {
+        this.staffService.readMessageThread(mess.id).subscribe(data => {
+          mess.read = true;
+        });
+      }
+    }
   }
 
   getPending(r) {
