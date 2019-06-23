@@ -136,12 +136,14 @@ export class StaffInAppMessagesComponent implements OnInit {
     this.staffService.approveMeetingRequest(m.id).subscribe(data => {
       m.status = 'APPROVED';
     });
+    this.markRead(m);
   }
 
   declineRequest(m) {
     this.staffService.declineMeetingRequest(m.id).subscribe(data => {
       m.status = 'DECLINED';
     });
+    this.markRead(m);
   }
 
   showComposeModal() {

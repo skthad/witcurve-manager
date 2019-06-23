@@ -101,7 +101,7 @@
 
       <!--   meetings block   -->
       <div class="meetings message-thread vertical-block top">
-        <h3>Meetings ({{ inbox ? inbox.count.MEETING_REQUEST : ''}})</h3>
+        <h3>Meetings ({{ inbox ? inbox.meetings.length : ''}})</h3>
         <div class="content" *ngIf="inbox">
           <div class="message-block" *ngIf="inbox.count.MEETING_REQUEST !== 0">
             <div *ngFor="let m of inbox.meetings; index as i;">

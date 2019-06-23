@@ -174,6 +174,7 @@ export class HomeComponent implements OnInit, OnDestroy {
   }
 
   approveRequest(m) {
+    this.markRead(m);
     this.subscriptionList.push(
       this.staffService.approveMeetingRequest(m.id).subscribe(data => {
         this.fetchMeetingsAndInbox();
@@ -182,11 +183,22 @@ export class HomeComponent implements OnInit, OnDestroy {
   }
 
   declineRequest(m) {
+    this.markRead(m);
     this.subscriptionList.push(
       this.staffService.declineMeetingRequest(m.id).subscribe(data => {
         this.fetchMeetingsAndInbox();
       })
     );
+  }
+
+  markRead(m) {
+    for (const mess of m.messageDTOs) {
+      if (!mess.read && mess.toUserId === this.userId) {
+        this.staffService.readMessageThread(mess.id).subscribe(data => {
+          mess.read = true;
+        });
+      }
+    }
   }
 
   getPending(r) {
