@@ -35,7 +35,7 @@ export class HomeComponent implements OnInit, OnDestroy {
   attendanceChart = {
     data: [],
     columnNames: ['Field', 'Value'],
-    options:  {colors : ['#fa9055', '#ff5351', '#3664e3'], backgroundColor: '#fafafa', legend: 'none',
+    options:  {colors : ['#fa9055', '#ff5351', '#3664e3'], backgroundColor: 'white', legend: 'none',
       chartArea: {width: '90%', height: '90%'}, enableInteractivity: false, pieSliceText: 'none',
       reverseCategories: true}
   };
