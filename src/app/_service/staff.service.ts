@@ -259,11 +259,11 @@ export class StaffService {
   }
 
   createEvents(events) {
-    return this.http.post<any>(`${environment.apiUrl}/api/events`, events);
+    return this.http.post<any>(`${environment.apiUrl}/api/events?schoolInfoId=${this.schoolInfoId}`, events);
   }
 
   updateEvents(events) {
-    return this.http.put<any>(`${environment.apiUrl}/api/events`, events);
+    return this.http.put<any>(`${environment.apiUrl}/api/events?schoolInfoId=${this.schoolInfoId}`, events);
   }
 
   getAllEventsOnGivenDateForSaff(staffId, date) {
