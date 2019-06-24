@@ -45,11 +45,11 @@
                 <div class="diary-content">
                   <div class="diary-description">
                     <mat-form-field style="width: 400px;" *ngIf="isToday">
-                      <input matInput maxlength="255" #description placeholder="Description" [(ngModel)]="diary.description">
+                      <input matInput maxlength="255" #description placeholder="What happened in today's class" [(ngModel)]="diary.description">
                       <mat-hint align="end">{{description.value.length}} / 255</mat-hint>
                     </mat-form-field>
                     <div *ngIf="!isToday" class="margin-bottom-5">
-                      <b>Description: &nbsp;</b>{{diary.description}}
+                      <b>Diary: &nbsp;</b>{{diary.description}}
                     </div>
                   </div>
                   <div class="diary-syallabus">

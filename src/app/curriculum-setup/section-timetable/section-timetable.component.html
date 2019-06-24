@@ -42,44 +42,43 @@
                      (click)="sendDetailsForToolTip(timeTable.details[day], day, $timeTableIndex, false)"
                      style="font-size: 14px;"></i>
                 </div>
-                <ng-container *ngIf="!timeTable['details'][day]['courseTeacherObjs'] ||
-                timeTable['details'][day]['courseTeacherObjs'].length === 0">
-                  <div class="scd-div">
+                <div class="scd-div" [ngClass]="timeTable['details'][day]['courseTeacherObjs'].length > 1 ? 'multiple-in-same-slot': ''">
+                  <ng-container *ngIf="!timeTable['details'][day]['courseTeacherObjs'] ||
+                  timeTable['details'][day]['courseTeacherObjs'].length === 0">
                     <!------If no course is added this button will appear----->
                     <div *ngIf="!isCourseAndTeacherAvailable(timeTable, day) && userAccessHasWrite"
                          class="course-teacher-fa-td" (click)="sendDetailsForToolTip(timeTable.details[day], day, $timeTableIndex)">
                       <i class="fa fa-plus-circle"></i>
                     </div>
-                  </div>
-                </ng-container>
-                <ng-container *ngIf="timeTable['details'][day]['courseTeacherObjs'] &&
-                timeTable['details'][day]['courseTeacherObjs'].length > 0">
-                  <div class="scd-div" [ngClass]="timeTable['details'][day]['courseTeacherObjs'].length > 1 ? 'multiple-in-same-slot': ''">
-                    <ng-container *ngIf="timeTable['details'][day]['courseTeacherObjs'].length > 0">
-                    <ng-container *ngFor="let tDeDay of timeTable['details'][day]['courseTeacherObjs']">
-                      <div *ngIf="tDeDay && tDeDay.courseTeacherObj" class="course-teacher-td"
-                           [ngClass]="timeTable['details'][day]['courseTeacherObjs'] && timeTable['details'][day]['courseTeacherObjs'].length > 1 ? 'multiple-in-same-slot-td': ''">
-                        <div class="delete-scd-div" *ngIf="timeTable.details[day].scdId && userAccessHasWrite">
-                          <i class="fa fa-trash pointer" (click)="deleteScd(tDeDay.scdId, tDeDay.courseTeacherObj.course.courseCode, tDeDay.teacherName)" style="font-size: 14px;"></i>
-                        </div>
-                        <div class="edit-scd-div" *ngIf="timeTable.details[day].scdId && userAccessHasWrite">
-                          <i class="fa fa-pencil pointer" (click)="sendDetailsForToolTip(tDeDay, day, $timeTableIndex)"
-                             style="font-size: 14px;"></i>
-                        </div>
-                        <div>
-                          {{ tDeDay.courseTeacherObj.course.masterSubject }}
-                        </div>
-                        <div>
-                          ({{ tDeDay.courseTeacherObj.course.courseCode }})
-                        </div>
-                        <div>
-                          {{ tDeDay.teacherName }}
-                        </div>
-                      </div>
-                    </ng-container>
                   </ng-container>
-                    <!---------------This is tooltip after edit or add click----------->
-                    <div class="course-teacher-div"
+                  <ng-container *ngIf="timeTable['details'][day]['courseTeacherObjs'] &&
+                  timeTable['details'][day]['courseTeacherObjs'].length > 0">
+                    <ng-container *ngIf="timeTable['details'][day]['courseTeacherObjs'].length > 0">
+                      <ng-container *ngFor="let tDeDay of timeTable['details'][day]['courseTeacherObjs']">
+                        <div *ngIf="tDeDay && tDeDay.courseTeacherObj" class="course-teacher-td"
+                             [ngClass]="timeTable['details'][day]['courseTeacherObjs'] && timeTable['details'][day]['courseTeacherObjs'].length > 1 ? 'multiple-in-same-slot-td': ''">
+                          <div class="delete-scd-div" *ngIf="timeTable.details[day].scdId && userAccessHasWrite">
+                            <i class="fa fa-trash pointer" (click)="deleteScd(tDeDay.scdId, tDeDay.courseTeacherObj.course.courseCode, tDeDay.teacherName)" style="font-size: 14px;"></i>
+                          </div>
+                          <div class="edit-scd-div" *ngIf="timeTable.details[day].scdId && userAccessHasWrite">
+                            <i class="fa fa-pencil pointer" (click)="sendDetailsForToolTip(tDeDay, day, $timeTableIndex)"
+                               style="font-size: 14px;"></i>
+                          </div>
+                          <div>
+                            {{ tDeDay.courseTeacherObj.course.masterSubject }}
+                          </div>
+                          <div>
+                            ({{ tDeDay.courseTeacherObj.course.courseCode }})
+                          </div>
+                          <div>
+                            {{ tDeDay.teacherName }}
+                          </div>
+                        </div>
+                      </ng-container>
+                    </ng-container>
+                      <!---------------This is tooltip after edit or add click----------->
+                  </ng-container>
+                  <div class="course-teacher-div"
                        *ngIf="selectedCourseTeacherIndex === day + '-' + $timeTableIndex && userAccessHasWrite"
                        (click)="clickedOnCourse($event)">
                     <div class="course-details-div">
@@ -119,8 +118,7 @@
                       </button>
                     </div>
                   </div>
-                  </div>
-                </ng-container>
+                </div>
               </td>
               <!--<td  class="course-teacher-td">-->
               <!--<div class="pointer" triggers="click" [autoClose]="'outside'"-->
