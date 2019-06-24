@@ -7,9 +7,11 @@ import {map, catchError} from 'rxjs/operators';
 @Injectable()
 export class MessageService {
   uc;
+  schoolInfoId;
 
   constructor(private http: HttpClient, private authService: AuthenticationService) {
     this.uc = authService.getUserContext();
+    this.schoolInfoId = localStorage.getItem('schoolInfoId');
   }
 
   postBulkMessage(obj) {
@@ -23,7 +25,7 @@ export class MessageService {
   }
 
   createNotice(obj) {
-    return this.http.post<any>(`${environment.apiUrl}/api/events`, obj);
+    return this.http.post<any>(`${environment.apiUrl}/api/events?schoolInfoId=${this.schoolInfoId}`, obj);
   }
 
   searchKeywords(tag, schoolInfoId) {
