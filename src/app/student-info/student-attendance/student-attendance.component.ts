@@ -76,8 +76,10 @@ export class StudentAttendanceComponent implements OnInit {
         staff.attendance = {};
       }
 
+      // tslint:disable-next-line:forin
       for (const key in r1) {
         for (const stud of r2) {
+          // tslint:disable-next-line:triple-equals
           if (key == stud.id) {
             stud.attendance = r1[key];
             break;
@@ -93,7 +95,7 @@ export class StudentAttendanceComponent implements OnInit {
 
   setHeader() {
     this.dateHeader = [];
-    for (let i = 0; i <= 14; i++) {
+    for (let i = 0; i <= 10; i++) {
       this.dateHeader.push({
         match: moment(this.selectedDate).subtract(i, 'days').format('YYYY-MM-DD'),
         display: moment(this.selectedDate).subtract(i, 'days').format('Do MMM')

@@ -86,7 +86,7 @@ export class StudentService {
     const uc = this.authService.getUserContext();
     const scId = uc.currentAcademicSession.schoolInfo.id;
     const toDate = moment(date).format('YYYY-MM-DD');
-    const fromDate = moment(date).subtract(14, 'days').format('YYYY-MM-DD');
+    const fromDate = moment(date).subtract(10, 'days').format('YYYY-MM-DD');
     return this.http.get<any>(`${environment.apiUrl}/api/events/attendance?fromDate=${fromDate}&toDate=${toDate}&standardId=${stdId}`);
   }
 

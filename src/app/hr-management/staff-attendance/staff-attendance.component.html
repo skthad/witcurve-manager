@@ -15,14 +15,14 @@
         <table class="table table-hover" *ngIf="rawAttendance">
           <thead>
           <tr>
-            <th>NAME</th>
+            <th>Name</th>
             <th *ngFor="let d of dateHeader" class="date-h text-center">{{d.display}}</th>
           </tr>
           </thead>
 
           <tbody>
           <tr *ngFor="let att of prevAttendance" class="t-row">
-            <td><span class="link" (click)="goToProfile(att.id)">{{att.firstName + ' ' + att.lastName}}</span></td>
+            <td><span class="link" (click)="goToProfile(att.id)">{{att.firstName + ' ' + att.lastName}}<small>({{att.employeeId}})</small></span></td>
             <td *ngFor="let d of dateHeader" class="date-h text-center">
               <div class="chip-att" [ngClass]="findAttForDate(d, att.id) == 'P' ? 'present' : 'absent'" *ngIf="findAttForDate(d, att.id)">{{findAttForDate(d, att.id)}}</div>
             </td>
