@@ -76,8 +76,10 @@ export class StudentAttendanceComponent implements OnInit {
         staff.attendance = {};
       }
 
+      // tslint:disable-next-line:forin
       for (const key in r1) {
         for (const stud of r2) {
+          // tslint:disable-next-line:triple-equals
           if (key == stud.id) {
             stud.attendance = r1[key];
             break;
