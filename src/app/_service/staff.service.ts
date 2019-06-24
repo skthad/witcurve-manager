@@ -86,9 +86,10 @@ export class StaffService {
 
   getAttendanceForSchoolInfo(date) {
     const toDate = moment(date).format('YYYY-MM-DD');
-    const fromDate = moment(date).subtract(14, 'days').format('YYYY-MM-DD');
+    const fromDate = moment(date).subtract(10, 'days').format('YYYY-MM-DD');
     const schoolInfoId = localStorage.getItem('schoolInfoId');
-    return this.http.get<any>(`${environment.apiUrl}/api/events/attendance?fromDate=${fromDate}&toDate=${toDate}&schoolInfoId=${schoolInfoId}`);
+    return this.http.get<any>
+    (`${environment.apiUrl}/api/events/attendance?fromDate=${fromDate}&toDate=${toDate}&schoolInfoId=${schoolInfoId}`);
   }
 
   getAttendanceForSchoolInfoInDateRange(stDate, ndDate) {
