@@ -6,12 +6,16 @@
       </button>
     </div>
     <hr>
-    <mat-horizontal-stepper linear #stepper (selectionChange)="stepperChanged($event, stepper)">
+    <mat-horizontal-stepper linear #stepper>
       <mat-step [stepControl]="firstFormGroup" editable="true">
         <form [formGroup]="firstFormGroup" class="first-form" #form1>
           <ng-template matStepLabel>Create Periodic Tests</ng-template>
           <mat-form-field>
             <input matInput placeholder="Name of Test" formControlName="testName" required>
+          </mat-form-field>
+          <br/>
+          <mat-form-field>
+            <input matInput placeholder="Description" formControlName="testDesc" required>
           </mat-form-field>
           <div class="dates-wrapper">
             <p>Select Dates: </p>
@@ -21,13 +25,83 @@
                                (datesSelectedChange)="change($event)"></multi-date-picker>
           </div>
           <br/>
-
+          <div class="selected-dates" *ngIf="selectedDates.length > 0">
+            Selected Dates:
+            <div *ngFor="let selectedDate of selectedDates" class="selected-date">
+              {{moment(selectedDate).format('MMM Do, YYYY')}}
+            </div>
+          </div>
         </form>
+        <div class="footer-button">
+          <button mat-raised-button class="btn-primary-border padding-sides-20 primary-btn-blue float-right"
+                  (click)="firstStepSubmit(stepper)">Next</button>
+        </div>
       </mat-step>
       <mat-step [stepControl]="secondFormGroup" editable="true" class="second-step">
+        <ng-template matStepLabel>Assign grades</ng-template>
+        <table class="table table-hover table-bordered classes-table">
+          <thead>
+          <tr>
+            <th></th>
+            <th>Class</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr *ngFor="let className of classesNames">
+            <td>
+              <div class="witcurve-checkbox">
+                <input type="checkbox" id="checkbox-slot-{{className.id}}"
+                       name="slotCheckboxSlot" (change)="classeSelected(className.id)"
+                       [checked]="periodicTest['classes'] && periodicTest['classes'].includes(className.id)"/>
+                <label for="checkbox-slot-{{className.id}}"></label>
+              </div>
+            </td>
+            <td class="class-name" style="vertical-align: middle;">
+              {{className.label}}
+            </td>
+          </tr>
+          </tbody>
+        </table>
+        <div class="footer-button">
+          <button mat-raised-button class="btn-primary-border padding-sides-20 primary-btn-blue"
+                  (click)="stepper.back();">Back</button>
+          <button mat-raised-button class="btn-primary-border padding-sides-20 primary-btn-blue float-right"
+                  (click)="secondStepSubmit(stepper)">Next</button>
+        </div>
       </mat-step>
       <mat-step [stepControl]="" class="third-step">
+        <ng-template matStepLabel>Assign subjects</ng-template>
+        <div class="third-step-header">
+          <i class="fa fa-check-circle" style="color: #79d979; font-size: 24px;" aria-hidden="true"></i> &nbsp;Subjects
+          Assigned
+          &nbsp;&nbsp;&nbsp;
+          <i class="fa fa-exclamation-circle" style="color: red; font-size: 24px;" aria-hidden="true"></i> &nbsp;Subjects
+          Unassigned
+        </div>
+        <table class="table table-hover table-bordered classes-table">
+          <thead>
+          <tr>
+            <th>Class</th>
+            <th>Status</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr *ngFor="let grade of periodicTest['classes']">
+            <td class="class-name" style="vertical-align: middle;">
+              {{classesIdWithNames[grade]}}
+            </td>
+            <td *ngIf="testGradeStatus[grade]">
+              <i class="fa fa-check-circle link" (click)="selectCourseSlots(grade)"
+                 style="color: #79d979; font-size: 24px;" aria-hidden="true"></i>
+            </td>
+            <td *ngIf="!testGradeStatus[testGradeStatus]">
+              <i class="fa fa-exclamation-circle link" (click)="selectCourseSlots(grade)"
+                 style="color: red; font-size: 24px;" aria-hidden="true"></i>
+            </td>
 
+          </tr>
+          </tbody>
+        </table>
       </mat-step>
     </mat-horizontal-stepper>
   </div>
