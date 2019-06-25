@@ -1,10 +1,35 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-</head>
-<body>
+<div class="create-test-container">
+  <div class="wrapper create-test-wrapper">
+    <div class="all-tests-btn" style="text-align: right;">
+      <button mat-stroked-button class="btn-primary" (click)="goToAllTests()">
+        ALL PERIODIC TESTS
+      </button>
+    </div>
+    <hr>
+    <mat-horizontal-stepper linear #stepper (selectionChange)="stepperChanged($event, stepper)">
+      <mat-step [stepControl]="firstFormGroup" editable="true">
+        <form [formGroup]="firstFormGroup" class="first-form" #form1>
+          <ng-template matStepLabel>Create Periodic Tests</ng-template>
+          <mat-form-field>
+            <input matInput placeholder="Name of Test" formControlName="testName" required>
+          </mat-form-field>
+          <div class="dates-wrapper">
+            <p>Select Dates: </p>
+            <multi-date-picker [datesSelected]="datesSelected"
+                               [minDate]="minDate"
+                               [maxDate]="maxDate"
+                               (datesSelectedChange)="change($event)"></multi-date-picker>
+          </div>
+          <br/>
 
-</body>
-</html>
+        </form>
+      </mat-step>
+      <mat-step [stepControl]="secondFormGroup" editable="true" class="second-step">
+      </mat-step>
+      <mat-step [stepControl]="" class="third-step">
+
+      </mat-step>
+    </mat-horizontal-stepper>
+  </div>
+  <app-confirm-popup></app-confirm-popup>
+</div>
