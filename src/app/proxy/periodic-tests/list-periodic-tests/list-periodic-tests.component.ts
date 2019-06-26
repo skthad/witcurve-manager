@@ -14,7 +14,6 @@ import * as moment from 'moment';
 export class ListPeriodicTestsComponent implements OnInit {
   userContext: any;
   isTeachingStaff = false;
-  grade;
   schoolInfoId;
   startDate;
   endDate;
@@ -42,12 +41,12 @@ export class ListPeriodicTestsComponent implements OnInit {
       this.isTeachingStaff = this.userContext.currentUser.type === 'TEACHING_STAFF';
       this.startDate = moment(new Date(this.userContext.currentSessionStartDate)).format('YYYY-MM-DD');
       this.endDate = moment(this.userContext.currentSessionEndDate).format('YYYY-MM-DD');
+      this.getPeriodicTests();
     }
   }
 
-  changeClass($event) {
-    this.grade = $event;
-    this.getPeriodicTests();
+  goToTestCreation() {
+    this.router.navigate(['/proxy/periodic-tests/create'], {queryParams : {edit: false}});
   }
 
   pageChanged($e) {
@@ -58,7 +57,7 @@ export class ListPeriodicTestsComponent implements OnInit {
   }
 
   getPeriodicTests() {
-    this.staffService.getPeriodicTests(this.schoolInfoId, this.grade, this.startDate, this.endDate, this.page, this.size).subscribe((data) => {
+    this.staffService.getPeriodicTests(this.schoolInfoId, this.startDate, this.endDate, this.page, this.size).subscribe((data) => {
       this.testsData = data['content'];
       this.totalElements = data['totalElements'];
     }, error => {

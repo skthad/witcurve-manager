@@ -639,3 +639,54 @@ app-section-timetable {
     width: 100%;
   }
 }
+
+/*==============================multi date select styles===================*/
+.multi-date-select {
+  .ngb-dp-month {
+    width: 25rem !important;
+  }
+  .ngb-dp-weekday, .ngb-dp-day {
+    width: 3.5rem !important;
+    height: 3.5rem !important;
+  }
+  .ngb-dp-day.disabled {
+    color: #bbbbbb !important;
+
+    span {
+      background-color: transparent !important;
+      color: #bbbbbb !important;
+    }
+    span:hover {
+      background-color: transparent !important;
+      color: #bbbbbb !important;
+    }
+  }
+  .custom-day {
+    text-align: center;
+    padding: 0.185rem 0.25rem;
+    display: inline-block;
+    height: 3.5rem;
+    width: 3.5rem;
+  }
+  .custom-day.range, .custom-day:hover {
+    background-color: rgb(2, 117, 216);
+    color: white;
+  }
+  .custom-day.faded {
+    background-color: rgba(2, 117, 216, 0.5);
+  }
+  .custom-day.selected{
+    background-color: coral;
+  }
+  .multi-date-select-label {
+    font-size: 12px;
+    padding-top: 10px;
+  }
+  .ngb-dp-navigation-select {
+    flex: 1 1 11rem !important;
+    select {
+       height: 2.5rem !important;
+       font-size: 1.4rem !important;
+    }
+  }
+}

@@ -1,13 +1,10 @@
-<div class="class-section-dropdown-divs">
-  <div class="class-dropdown-div">
-    <class-dropdown (classChanged)="changeClass($event)"></class-dropdown>
-  </div>
-  <p *ngIf="!grade">
-    * Select class to proceed further
-  </p>
-</div>
 <div class="list-periodic-tests-container">
-  <ng-container *ngIf="grade">
+  <div class="add-test-btn margin-bottom-15" style="text-align: right;">
+    <button mat-stroked-button class="btn-primary padding-sides-20"
+            (click)="goToTestCreation()" *ngIf="!isTeachingStaff"><i class="fa fa-plus" aria-hidden="true"></i> &nbsp;&nbsp;
+      ADD PERIODIC TEST</button>
+  </div>
+  <ng-container>
     <ng-container *ngIf="testsData && testsData.length > 0">
       <mat-card class="test-card" *ngFor="let test of testsData;let $i = index">
         <mat-card-content>

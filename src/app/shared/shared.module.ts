@@ -24,6 +24,7 @@ import {FiltersComponent} from './filters/filters.component';
 import {ConfirmationDialogComponent} from './confirmation-dialog/confirmation-dialog.component';
 import { VerticalTimelineComponent } from './vertical-timeline/vertical-timeline.component';
 import {LoaderComponent} from './loader/loader.component';
+import { MultiDatePicker } from './multi-select-date-picker/multi-date-picker.component';
 
 @NgModule({
   imports: [
@@ -52,6 +53,7 @@ import {LoaderComponent} from './loader/loader.component';
     ConfirmationDialogComponent,
     VerticalTimelineComponent,
     LoaderComponent,
+    MultiDatePicker,
   ],
   entryComponents: [SelectClassSectionComponent, SelectCSDialog, ConfirmationDialogComponent],
   providers: [
@@ -77,6 +79,7 @@ import {LoaderComponent} from './loader/loader.component';
     ConfirmationDialogComponent,
     VerticalTimelineComponent,
     LoaderComponent,
+    MultiDatePicker,
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 

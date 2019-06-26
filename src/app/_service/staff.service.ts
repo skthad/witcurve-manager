@@ -381,8 +381,8 @@ export class StaffService {
     return this.http.post(serviceUrl, messageBody);
   }
 
-  getPeriodicTests(schoolInfoId, grades, startDate, endDate, page, size) {
-    return this.http.get(`${environment.apiUrl}/api/events/periodic-tests?schoolInfoId=${schoolInfoId}&startDate=${startDate}&endDate=${endDate}&grades=${grades}&page=${page}&size=${size}`);
+  getPeriodicTests(schoolInfoId, startDate, endDate, page, size) {
+    return this.http.get(`${environment.apiUrl}/api/events/periodic-tests?schoolInfoId=${schoolInfoId}&startDate=${startDate}&endDate=${endDate}&page=${page}&size=${size}`);
   }
   /*--staff messages END--*/
 }

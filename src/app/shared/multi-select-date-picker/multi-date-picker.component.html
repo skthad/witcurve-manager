@@ -1,0 +1,21 @@
+<!-- we not use (select)="onDateSelection($event)"-->
+<div class="multi-date-select">
+  <ngb-datepicker #dp  [displayMonths]="1" [dayTemplate]="t" [minDate]="minDate" [maxDate]="maxDate">
+  </ngb-datepicker>
+
+  <ng-template #t let-date="date" let-focused="focused">
+    <!--we use (click) event pass the event and the date-->
+    <span class="custom-day" (click)="onDateSelection($event,date)"
+          [class.focused]="focused"
+          [class.range]="isFrom(date) || isTo(date) || isInside(date) || isHovered(date)"
+          [class.faded]="isHovered(date) || isInside(date)"
+          [class.selected]="isDateSelected(date)"
+          (mouseenter)="hoveredDate = date"
+          (mouseleave)="hoveredDate = null">
+        {{ date.day }}
+  </span>
+  </ng-template>
+  <div class="multi-date-select-label padding-left-10">*If you want to select a range, use Ctrl Key</div>
+
+</div>
+
