@@ -54,7 +54,8 @@
               <div *ngIf="m.replyActive">
                 <mat-form-field appearance="outline" class="width-98">
                   <mat-label>Message Body</mat-label>
-                  <textarea [(ngModel)]="m.messageBody" style="height: 100px" required matInput placeholder="Body" autocomplete="new-password"></textarea>
+                  <textarea #messageIn maxlength="255" [(ngModel)]="m.messageBody" class="reply-ta" required matInput placeholder="Body" autocomplete="new-password"></textarea>
+                  <mat-hint align="end">{{messageIn.value.length}} / 255</mat-hint>
                 </mat-form-field>
                 <div>
                   <button class="inline-block" mat-flat-button color="primary" (click)="activateReply(m)"><i class="fa fa-close"></i>&nbsp;<span class="inline-block">Cancel</span></button>
@@ -129,7 +130,8 @@
               <div *ngIf="m.replyActive">
                 <mat-form-field appearance="outline" class="width-98">
                   <mat-label>Message Body</mat-label>
-                  <textarea [(ngModel)]="m.messageBody" style="height: 100px" required matInput placeholder="Body" autocomplete="new-password"></textarea>
+                  <textarea #messageOut maxlength="255" [(ngModel)]="m.messageBody" class="reply-ta" required matInput placeholder="Body" autocomplete="new-password"></textarea>
+                  <mat-hint align="end">{{messageOut.value.length}} / 255</mat-hint>
                 </mat-form-field>
                 <div>
                   <button class="inline-block" mat-flat-button color="primary" (click)="activateReply(m)"><i class="fa fa-close"></i>&nbsp;<span class="inline-block">Cancel</span></button>
