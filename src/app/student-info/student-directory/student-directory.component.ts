@@ -184,6 +184,10 @@ export class StudentDirectoryComponent implements OnInit {
           this.dataSource = new MatTableDataSource(this.studentList);
           this.dataSource.paginator = this.paginator;
           this.dataSource.sort = this.sort;
+          this.dataSource.filterPredicate = (data, filter) => {
+            const dataStr = data.name.toLowerCase() + data.admissionId.toLowerCase() + data.dateOfBirth + data.phone + data.grade.toLowerCase() + data.roll.toLowerCase();
+            return dataStr.indexOf(filter) !== -1;
+          };
         });
     } else {
       this.studentService.getStudentStandardListByStaffId(this.uc.currentUser.staffDTO.id)
@@ -204,6 +208,10 @@ export class StudentDirectoryComponent implements OnInit {
           this.dataSource = new MatTableDataSource(this.studentList);
           this.dataSource.paginator = this.paginator;
           this.dataSource.sort = this.sort;
+          this.dataSource.filterPredicate = (data, filter) => {
+            const dataStr = data.name.toLowerCase() + data.admissionId.toLowerCase() + data.dateOfBirth + data.phone + data.grade.toLowerCase() + data.roll.toLowerCase();
+            return dataStr.indexOf(filter) !== -1;
+          };
         });
     }
   }
@@ -296,6 +304,10 @@ export class StudentDirectoryComponent implements OnInit {
           this.dataSource = new MatTableDataSource(this.studentList);
           this.dataSource.paginator = this.paginator;
           this.dataSource.sort = this.sort;
+          this.dataSource.filterPredicate = (data, filter) => {
+            const dataStr = data.name.toLowerCase() + data.admissionId.toLowerCase() + data.dateOfBirth + data.phone + data.grade.toLowerCase() + data.roll.toLowerCase();
+            return dataStr.indexOf(filter) !== -1;
+          };
         });
       } else {
         this.studentList = [];
@@ -316,6 +328,10 @@ export class StudentDirectoryComponent implements OnInit {
           this.dataSource = new MatTableDataSource(this.studentList);
           this.dataSource.paginator = this.paginator;
           this.dataSource.sort = this.sort;
+          this.dataSource.filterPredicate = (data, filter) => {
+            const dataStr = data.name.toLowerCase() + data.admissionId.toLowerCase() + data.dateOfBirth + data.phone + data.grade.toLowerCase() + data.roll.toLowerCase();
+            return dataStr.indexOf(filter) !== -1;
+          };
         });
       }
     } else {
@@ -345,6 +361,10 @@ export class StudentDirectoryComponent implements OnInit {
         this.dataSource = new MatTableDataSource(this.studentList);
         this.dataSource.paginator = this.paginator;
         this.dataSource.sort = this.sort;
+        this.dataSource.filterPredicate = (data, filter) => {
+          const dataStr = data.name.toLowerCase() + data.admissionId.toLowerCase() + data.dateOfBirth + data.phone + data.grade.toLowerCase() + data.roll.toLowerCase();
+          return dataStr.indexOf(filter) !== -1;
+        };
       });
     } else {
       this.changeClass(this.grade);
