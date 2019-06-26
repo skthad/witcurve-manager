@@ -209,7 +209,7 @@ export class StudentDirectoryComponent implements OnInit {
           this.dataSource.paginator = this.paginator;
           this.dataSource.sort = this.sort;
           this.dataSource.filterPredicate = (data, filter) => {
-            const dataStr = data.name.toLowerCase() + data.admissionId.toLowerCase() + data.dateOfBirth + data.phone + data.grade.toLowerCase() + data.roll.toLowerCase();
+            const dataStr = data.admissionId.toLowerCase() + data.name.toLowerCase() + data.dateOfBirth + data.grade.toLowerCase() + data.phone + data.roll.toLowerCase();
             return dataStr.indexOf(filter) !== -1;
           };
         });
