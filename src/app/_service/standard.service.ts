@@ -65,6 +65,10 @@ export class StandardService {
     return this.http.get<any>(`${environment.apiUrl}/api/course-teacher/standards/${standardId}/?active=true`);
   }
 
+  getACourseUniqueActiveCoursTeachersByGradeAndSchoolInfoId(schoolInfoId, grade) {
+    return this.http.get<any>(`${environment.apiUrl}/api/course-teacher/grades/${grade}?schoolInfoId=${schoolInfoId}&oneRecordForACourse=true`);
+  }
+
   getCourseTeacherSuggestions(gsdId, dayOfWeek) {
     return this.http.get<any>(`${environment.apiUrl}/api/course-teacher/suggestion?gsdId=${gsdId}&dayOfWeek=${dayOfWeek}`);
   }
