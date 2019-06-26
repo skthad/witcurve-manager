@@ -24,12 +24,13 @@
   </mat-form-field>
 
   <mat-form-field class="width-98">
-    <input [(ngModel)]="messageSubject" required matInput placeholder="Subject" autocomplete="new-password">
+    <input maxlength="255" [(ngModel)]="messageSubject" required matInput placeholder="Subject" autocomplete="new-password">
   </mat-form-field>
 
   <mat-form-field appearance="outline" class="width-98">
     <mat-label>Message Body</mat-label>
-    <textarea [(ngModel)]="messageBody" style="height: 100px" required matInput placeholder="Body" autocomplete="new-password"></textarea>
+    <textarea #message maxlength="255" [(ngModel)]="messageBody" class="compose-ta" required matInput placeholder="Body" autocomplete="new-password"></textarea>
+    <mat-hint align="end">{{message.value.length}} / 255</mat-hint>
   </mat-form-field>
 </div>
 <div mat-dialog-actions class="margin-top-15 margin-bottom-15">
