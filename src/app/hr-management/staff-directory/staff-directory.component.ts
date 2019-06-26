@@ -61,6 +61,11 @@ export class StaffDirectoryComponent implements OnInit {
         this.dataSource = new MatTableDataSource(this.staffListForTable);
         this.dataSource.paginator = this.paginator;
         this.dataSource.sort = this.sort;
+        this.dataSource.filterPredicate = (data, filter) => {
+          const sub = data.subjects ? data.subjects.join('') : '';
+          const dataStr = data.employeeId.toLowerCase() + data.name.toLowerCase() + data.primaryPhone + sub.toLowerCase();
+          return dataStr.indexOf(filter) !== -1;
+        };
       });
   }
 
