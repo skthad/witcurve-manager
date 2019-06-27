@@ -1,5 +1,5 @@
 <div class="create-test-container">
-  <div class="wrapper create-test-wrapper">
+  <div class="wrapper create-test-wrapper" *ngIf="!editMode || (editMode && testDetailsAviabale)">
     <div class="all-tests-btn" style="text-align: right;">
       <button mat-stroked-button class="btn-primary" (click)="goToAllTests()">
         ALL PERIODIC TESTS
@@ -7,15 +7,15 @@
     </div>
     <hr>
     <mat-horizontal-stepper linear #stepper>
-      <mat-step [stepControl]="firstFormGroup" editable="true">
-        <form [formGroup]="firstFormGroup" class="first-form" #form1>
+      <mat-step editable="true">
+        <form class="first-form" #form1>
           <ng-template matStepLabel>Create Periodic Tests</ng-template>
           <mat-form-field>
-            <input matInput placeholder="Name of Test" formControlName="testName" required>
+            <input matInput placeholder="Name of Test" name="name" [(ngModel)]="testName" required>
           </mat-form-field>
           <br/>
           <mat-form-field>
-            <input matInput placeholder="Description" formControlName="testDesc" required>
+            <input matInput placeholder="Description" name="desc" [(ngModel)]="testDesc">
           </mat-form-field>
           <div class="dates-wrapper">
             <p>Select Dates: </p>
@@ -50,21 +50,21 @@
           <tr *ngFor="let className of classesNames">
             <td>
               <div class="witcurve-checkbox">
-                <input type="checkbox" id="checkbox-slot-{{className.id}}"
-                       name="slotCheckboxSlot" (change)="classeSelected(className.id)"
-                       [checked]="periodicTest['classes'] && periodicTest['classes'].includes(className.id)"/>
-                <label for="checkbox-slot-{{className.id}}"></label>
+                <input type="checkbox" id="checkbox-slot-{{className}}"
+                       name="slotCheckboxSlot" (change)="classeSelected(className)"
+                       [checked]="periodicTest['classes'] && periodicTest['classes'].includes(className)"/>
+                <label for="checkbox-slot-{{className}}"></label>
               </div>
             </td>
             <td class="class-name" style="vertical-align: middle;">
-              {{className.label}}
+              {{classesIdWithNames[className]}}
             </td>
           </tr>
           </tbody>
         </table>
         <div class="footer-button">
           <button mat-raised-button class="btn-primary-border padding-sides-20 primary-btn-blue"
-                  (click)="stepper.back();">Back</button>
+                  matStepperPrevious>Back</button>
           <button mat-raised-button class="btn-primary-border padding-sides-20 primary-btn-blue float-right"
                   (click)="secondStepSubmit(stepper)">Next</button>
         </div>
@@ -90,11 +90,11 @@
             <td class="class-name" style="vertical-align: middle;">
               {{classesIdWithNames[grade]}}
             </td>
-            <td *ngIf="testGradeStatus[grade]">
+            <td *ngIf="finalPeriodicTestData[grade] && finalPeriodicTestData[grade]['data'] && finalPeriodicTestData[grade]['data'].length > 0">
               <i class="fa fa-check-circle link" (click)="selectCourseSlots(grade)"
                  style="color: #79d979; font-size: 24px;" aria-hidden="true"></i>
             </td>
-            <td *ngIf="!testGradeStatus[testGradeStatus]">
+            <td *ngIf="!finalPeriodicTestData[grade] || !finalPeriodicTestData[grade]['data'] || finalPeriodicTestData[grade]['data'].length === 0">
               <i class="fa fa-exclamation-circle link" (click)="selectCourseSlots(grade)"
                  style="color: red; font-size: 24px;" aria-hidden="true"></i>
             </td>
@@ -102,8 +102,17 @@
           </tr>
           </tbody>
         </table>
+        <div class="footer-button">
+          <button mat-raised-button class="btn-primary-border padding-sides-20 primary-btn-blue"
+                  matStepperPrevious>Back</button>
+          <button mat-raised-button class="btn-primary padding-sides-20 float-right"
+                  (click)="saveAllData()">Save</button>
+        </div>
       </mat-step>
     </mat-horizontal-stepper>
   </div>
   <app-confirm-popup></app-confirm-popup>
+  <div *ngIf="editMode && !testDetailsAviabale">
+    No data available for this test, please try another one
+  </div>
 </div>

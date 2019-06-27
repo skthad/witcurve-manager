@@ -156,6 +156,10 @@ export class GlobalConstantsService {
     }]
   }
 
+  getBasicClassList() {
+    return ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'LKG', 'UKG', 'NURSERY'];
+  }
+
   getClassWithNames() {
     return {
       NURSERY: 'NURSERY',
