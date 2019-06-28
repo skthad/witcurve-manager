@@ -442,13 +442,13 @@ a.nav-link:hover {
 }
 
 .att-btn.present {
-  background: darkgreen;
+  background: darkgreen !important;
   border-color: darkgreen !important;
   color: #FFFFFF;
 }
 
 .att-btn.absent {
-  background: darkred;
+  background: darkred !important;
   border-color: darkred;
   color: #FFFFFF;
 }
@@ -462,5 +462,20 @@ a.nav-link:hover {
 .att-btn.late, .att-btn.half_day {
   background: orangered;
   border-color: orangered;
+  color: #FFFFFF;
+}
+.save-att {
+  display: inline-block;
+  border: 2px solid #1e67ff;
+  font-weight: normal;
+  border-radius: 5px;
+  font-size: 14px;
+  padding: 4px 0;
+  width: 100px;
+  text-align: center;
+  cursor: pointer;
+}
+.save-att:hover {
+  background: #1e67ff;
   color: #FFFFFF;
 }
