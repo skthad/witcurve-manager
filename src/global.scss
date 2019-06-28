@@ -443,7 +443,7 @@ a.nav-link:hover {
 
 .att-btn.present {
   background: darkgreen;
-  border-color: darkgreen;
+  border-color: darkgreen !important;
   color: #FFFFFF;
 }
 
@@ -459,7 +459,7 @@ a.nav-link:hover {
   color: #FFFFFF;
 }
 
-.att-btn.late {
+.att-btn.late, .att-btn.half_day {
   background: orangered;
   border-color: orangered;
   color: #FFFFFF;
