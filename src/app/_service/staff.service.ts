@@ -384,5 +384,9 @@ export class StaffService {
   getPeriodicTests(schoolInfoId, startDate, endDate, page, size) {
     return this.http.get(`${environment.apiUrl}/api/events/periodic-tests?schoolInfoId=${schoolInfoId}&startDate=${startDate}&endDate=${endDate}&page=${page}&size=${size}`);
   }
+
+  deletePeriodicEventsByBindinigId(bindingId) {
+    return this.http.delete(`${environment.apiUrl}/api/events/periodic-tests/binding/${bindingId}`);
+  }
   /*--staff messages END--*/
 }

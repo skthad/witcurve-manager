@@ -5,6 +5,8 @@ import { AuthoritiesService } from '../../../_service/authorities.service';
 import { StaffService } from '../../../_service/staff.service';
 import { ToastrService } from 'ngx-toastr';
 import * as moment from 'moment';
+import { Subscription } from 'rxjs';
+import { ConfirmPopupService } from '../../../shared/confirm-popup/confirm-popup.service';
 
 @Component({
   selector: 'app-list-periodic-tests',
@@ -17,19 +19,22 @@ export class ListPeriodicTestsComponent implements OnInit {
   schoolInfoId;
   startDate;
   endDate;
+  moment = moment;
 
   totalElements = 0;
   page = 0;
   size = 5;
 
   testsData = [];
+  subscriptionList: Subscription[] = [];
 
   constructor(
     private router: Router,
     private authoritiesService: AuthoritiesService,
     private staffService: StaffService,
     private toastr: ToastrService,
-    private authenticationService: AuthenticationService) {
+    private authenticationService: AuthenticationService,
+    private confirmPopupService: ConfirmPopupService) {
   }
 
   ngOnInit() {
@@ -37,6 +42,11 @@ export class ListPeriodicTestsComponent implements OnInit {
     if (!this.userContext) {
       this.router.navigate(['/']);
     } else {
+      this.subscriptionList.push(
+        this.confirmPopupService.confirmDelete.subscribe((data) => {
+          this.deleteTest(data.id);
+        }),
+      );
       this.schoolInfoId = localStorage.getItem('schoolInfoId');
       this.isTeachingStaff = this.userContext.currentUser.type === 'TEACHING_STAFF';
       this.startDate = moment(new Date(this.userContext.currentSessionStartDate)).format('YYYY-MM-DD');
@@ -64,6 +74,46 @@ export class ListPeriodicTestsComponent implements OnInit {
       this.testsData = [];
       this.toastr.error(error, 'Error', { closeButton: true });
     });
+  }
+
+  isTestFirstDateAfterToday(test) {
+    return new Date().getTime() < new Date(test.dateList[0]).getTime();
+  }
+
+  isTestLastDateAfterToday(test) {
+    return new Date().getTime() < new Date(test.dateList[test.dateList.length - 1]).getTime();
+  }
+
+  editTest(test) {
+    this.router.navigate(['/proxy/periodic-tests/create'], {queryParams : {bindingId: test.bindingId}});
+
+  }
+
+  viewOrAddMarks(test) {
+
+  }
+
+  showDeleteTestPopup(test) {
+    /*** send the object that you want to get in return after confirming delete in confirmPopupService here as data***/
+    this.confirmPopupService.showPopup.emit({data: {id: test.bindingId, popupType: 'deletePeriodicTest'},
+      deleteMessage: `periodic test: ${test.name}`,
+      popUpHeader: 'Are you sure?'});
+  }
+
+  deleteTest(bindingId) {
+    this.staffService.deletePeriodicEventsByBindinigId(bindingId).subscribe(
+      res => {
+        this.page = 0;
+        this.getPeriodicTests();
+      }, err => {
+        this.toastr.error(err, 'Error', { closeButton: true });
+      }
+    );
+  }
+
+  ngOnDestroy() {
+    this.subscriptionList.forEach((s) => s.unsubscribe());
+    this.subscriptionList = [];
   }
 
 }
