@@ -442,13 +442,13 @@ a.nav-link:hover {
 }
 
 .att-btn.present {
-  background: darkgreen;
+  background: darkgreen !important;
   border-color: darkgreen !important;
   color: #FFFFFF;
 }
 
 .att-btn.absent {
-  background: darkred;
+  background: darkred !important;
   border-color: darkred;
   color: #FFFFFF;
 }
