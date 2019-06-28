@@ -428,3 +428,39 @@ a.nav-link:hover {
   height: 100px;
   font-size: 14px !important;
 }
+
+.att-btn {
+  display: inline-block;
+  padding: 4px 0;
+  width: 100px;
+  font-size: 13px;
+  cursor: pointer;
+  margin-right: 10px;
+  text-align: center;
+  border: 2px solid #dddddd;
+  border-radius: 5px;
+}
+
+.att-btn.present {
+  background: darkgreen;
+  border-color: darkgreen;
+  color: #FFFFFF;
+}
+
+.att-btn.absent {
+  background: darkred;
+  border-color: darkred;
+  color: #FFFFFF;
+}
+
+.att-btn.grace {
+  background: yellowgreen;
+  border-color: yellowgreen;
+  color: #FFFFFF;
+}
+
+.att-btn.late {
+  background: orangered;
+  border-color: orangered;
+  color: #FFFFFF;
+}
