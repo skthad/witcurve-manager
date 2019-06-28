@@ -464,3 +464,18 @@ a.nav-link:hover {
   border-color: orangered;
   color: #FFFFFF;
 }
+.save-att {
+  display: inline-block;
+  border: 2px solid #1e67ff;
+  font-weight: normal;
+  border-radius: 5px;
+  font-size: 14px;
+  padding: 4px 0;
+  width: 100px;
+  text-align: center;
+  cursor: pointer;
+}
+.save-att:hover {
+  background: #1e67ff;
+  color: #FFFFFF;
+}
