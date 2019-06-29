@@ -31,6 +31,8 @@ import {AuthoritiesService} from '../../_service/authorities.service';
 export class StudentDirectoryComponent implements OnInit {
   studentListRaw;
   studentList = [];
+  filter = '';
+  filterU = '';
   unassignedStudentsList = [];
   messageBody = '';
   email = {
@@ -380,8 +382,16 @@ export class StudentDirectoryComponent implements OnInit {
   }
 
   tabChanged(ev) {
+    this.filter = '';
+    this.filterU = '';
     if (ev.index === 0) {
-      this.getStudentStandardList();
+      if (this.standardId) {
+        this.sectionChanged(this.standardId);
+      } else if (this.grade) {
+        this.changeClass(this.grade);
+      } else {
+        this.getStudentStandardList();
+      }
     } else {
       this.getUnassignedStudents();
     }
