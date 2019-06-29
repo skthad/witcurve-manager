@@ -14,6 +14,8 @@ export class HomeComponent implements OnInit, OnDestroy {
 
   subscriptionList = [];
 
+  userType;
+
   uc;
   schoolInfoId;
   userId;
@@ -40,27 +42,31 @@ export class HomeComponent implements OnInit, OnDestroy {
       this.userId = this.uc.currentUser.id;
       this.schoolInfoId = localStorage.getItem('schoolInfoId');
       this.isTeachingStaff = this.authoritiesService.isTeachingStaff();
-      this.fetchHomeContent();
 
       if (this.isTeachingStaff) {
+        this.userType = 'TEACHER';
         this.staffStandards = this.uc.staffStandards;
         this.staffId = this.uc.currentUser.staffDTO.id;
-
         let count = 0;
         for (const ss of this.staffStandards) {
           if (this.staffId === ss.classTeacherId) {
+            this.userType = 'CLASS_TEACHER';
             this.classStandard = ss;
             this.staffStandards.splice(0, 0, this.staffStandards.splice(count, 1)[0]);
             break;
           }
           count++;
         }
+      } else {
+        this.userType = 'ADMIN';
       }
+
+      this.fetchHomeContent();
     }
   }
 
   fetchHomeContent() {
-    this.homeService.getHomeContent(this.userId, this.schoolInfoId, false).subscribe(r => {
+    this.homeService.getHomeContent(this.userId, this.schoolInfoId, this.userType === 'ADMIN').subscribe(r => {
       this.homeContent = r;
       this.setUpcomingEvent();
     });
@@ -75,6 +81,10 @@ export class HomeComponent implements OnInit, OnDestroy {
           type: event.type
         };
       });
+  }
+
+  update() {
+    this.fetchHomeContent();
   }
 
   getEventColor(type) {
@@ -96,10 +106,6 @@ export class HomeComponent implements OnInit, OnDestroy {
     } else {
       return event.name;
     }
-  }
-
-  update() {
-    this.fetchHomeContent();
   }
 
   ngOnDestroy(): void {

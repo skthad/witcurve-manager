@@ -30,10 +30,12 @@ export class AttendanceComponent implements OnInit, OnChanges {
   }
 
   setChartData () {
-    this.attendanceChart['data'] = [
-      ['Present', this.classAttendance.PRESENT],
-      ['Absent', this.classAttendance.ABSENT],
-      ['Half Day', this.classAttendance.HALF_DAY],
-    ];
+    if (this.classAttendance) {
+      this.attendanceChart['data'] = [
+        ['Present', this.classAttendance.PRESENT],
+        ['Absent', this.classAttendance.ABSENT],
+        ['Half Day', this.classAttendance.HALF_DAY],
+      ];
+    }
   }
 }

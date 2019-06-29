@@ -1,4 +1,4 @@
-  <div class="row">
+  <div class="row" *ngIf="classStandard">
     <ng-container *ngIf="classAttendance">
       <div class="col-sm-6 pie-block">
         <span>{{classStandard.grade + ' ' + classStandard.section}}</span>

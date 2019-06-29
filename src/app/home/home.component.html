@@ -13,35 +13,63 @@
       </div>
 
       <!--   leave letter block   -->
-      <div class="leave-letters vertical-block bottom">
-        <h3>Leave Letters ({{ homeContent.leaveApplications.length }})</h3>
-        <div class="content">
-          <app-leave-letter [leaveRequests]="homeContent.leaveApplications" (updated)="update()"></app-leave-letter>
+      <ng-container *ngIf="userType === 'CLASS_TEACHER'">
+        <div class="leave-letters vertical-block bottom">
+          <h3>Leave Letters ({{ homeContent.leaveApplications.length }})</h3>
+          <div class="content">
+            <app-leave-letter [leaveRequests]="homeContent.leaveApplications" (updated)="update()"></app-leave-letter>
+          </div>
         </div>
-      </div>
+      </ng-container>
+
+      <!--   birthday for staff who can't see leave letters   -->
+      <ng-container *ngIf="userType === 'TEACHER' || userType === 'ADMIN'">
+        <div class="class-birthdays vertical-block bottom">
+          <h3>Birthdays Today&nbsp;({{ homeContent.birthdayStudents.length }})</h3>
+          <div class="content">
+            <app-birthday [birthdayStudents]="homeContent.birthdayStudents"></app-birthday>
+          </div>
+        </div>
+      </ng-container>
+
     </div>
+
     <div class="col-md-4 horizontal-block">
 
       <!--   meetings block   -->
-      <div class="meetings message-thread vertical-block top">
-        <h3>Meetings ({{ homeContent.inbox.meetings.length }})</h3>
-        <div class="content">
-          <app-meetings [meetings]="homeContent.inbox.meetings" (updated)="update()"></app-meetings>
+      <ng-container *ngIf="userType === 'CLASS_TEACHER' || userType === 'TEACHER'">
+        <div class="meetings message-thread vertical-block top">
+          <h3>Meetings ({{ homeContent.inbox.meetings.length }})</h3>
+          <div class="content">
+            <app-meetings [meetings]="homeContent.inbox.meetings" (updated)="update()"></app-meetings>
+          </div>
         </div>
-      </div>
+      </ng-container>
+
+      <!--   leave letter block   -->
+      <ng-container *ngIf="userType === 'ADMIN'">
+        <div class="leave-letters vertical-block top">
+          <h3>Staff Leave Letters ({{ homeContent.leaveApplications.length }})</h3>
+          <div class="content">
+            <app-leave-letter [leaveRequests]="homeContent.leaveApplications" (updated)="update()"></app-leave-letter>
+          </div>
+        </div>
+      </ng-container>
 
       <!--   inbox block   -->
       <div class="inbox vertical-block bottom">
-        <h3>Inbox ({{ homeContent.inbox.messageFromParent.length +  homeContent.inbox.messageFromAdmin.length }})</h3>
+        <h3>Inbox ({{ homeContent.inbox.messageFromParent.length + (userType === 'ADMIN' ? homeContent.inbox.messageFromStaff.length : homeContent.inbox.messageFromAdmin.length) }})</h3>
         <div class="content">
-          <app-inbox [personal]="homeContent.inbox.messageFromParent" [admin]="homeContent.inbox.messageFromAdmin"></app-inbox>
+          <app-inbox [parent]="homeContent.inbox.messageFromParent"
+                     [admin]="homeContent.inbox.messageFromAdmin"
+                     [staff]="homeContent.inbox.messageFromStaff"></app-inbox>
         </div>
       </div>
     </div>
     <div class=" col-md-4 horizontal-block">
 
       <!--   upcoming block   -->
-      <div class="upcoming vertical-block top">
+      <div class="upcoming vertical-block" [class.top]="userType === 'CLASS_TEACHER'" [class.full]="userType === 'TEACHER' || userType === 'ADMIN'">
         <h3>Upcoming</h3>
         <div class="content">
           <app-vertical-timeline *ngIf="events && events.length > 0" [eventList]="events"></app-vertical-timeline>
@@ -50,12 +78,14 @@
       </div>
 
       <!--   birthday block   -->
-      <div class="class-birthdays vertical-block bottom">
-        <h3>Birthdays Today&nbsp;({{ homeContent.birthdayStudents.length }})</h3>
-        <div class="content">
-          <app-birthday [birthdayStudents]="homeContent.birthdayStudents"></app-birthday>
+      <ng-container *ngIf="userType === 'CLASS_TEACHER'">
+        <div class="class-birthdays vertical-block bottom">
+          <h3>Birthdays Today&nbsp;({{ homeContent.birthdayStudents.length }})</h3>
+          <div class="content">
+            <app-birthday [birthdayStudents]="homeContent.birthdayStudents"></app-birthday>
+          </div>
         </div>
-      </div>
+      </ng-container>
 
     </div>
   </div>

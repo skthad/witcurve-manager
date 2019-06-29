@@ -7,8 +7,9 @@ import {Component, Input, OnInit} from '@angular/core';
 })
 export class InboxComponent implements OnInit {
 
-  @Input() personal;
+  @Input() parent;
   @Input() admin;
+  @Input() staff;
 
   constructor() { }
 
