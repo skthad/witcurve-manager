@@ -167,9 +167,9 @@ export class StudentDirectoryComponent implements OnInit {
 
   getStudentStandardList() {
     if (!this.isTeachingStaff) {
-      this.studentList = [];
       this.studentService.getStudentStandardListBySchoolInfoId()
         .subscribe((studList) => {
+          this.studentList = [];
           this.studentListRaw = studList;
           for (const stud of this.studentListRaw) {
             this.studentList.push({
@@ -194,6 +194,7 @@ export class StudentDirectoryComponent implements OnInit {
     } else {
       this.studentService.getStudentStandardListByStaffId(this.uc.currentUser.staffDTO.id)
         .subscribe((studList) => {
+          this.studentList = [];
           this.studentListRaw = studList;
           for (const stud of this.studentListRaw) {
             this.studentList.push({
@@ -291,6 +292,7 @@ export class StudentDirectoryComponent implements OnInit {
         this.studentList = [];
         this.studentService.getStudentStandardByGradeAndStaffId(this.uc.currentUser.staffDTO.id, this.grade).subscribe(studList => {
           this.studentListRaw = studList;
+          this.studentList = [];
           for (const stud of this.studentListRaw) {
             this.studentList.push({
               id: stud.student.id,
@@ -315,6 +317,7 @@ export class StudentDirectoryComponent implements OnInit {
         this.studentList = [];
         this.studentService.getStudentStandardByGrade(this.grade).subscribe(studList => {
           this.studentListRaw = studList;
+          this.studentList = [];
           for (const stud of this.studentListRaw) {
             this.studentList.push({
               id: stud.student.id,
@@ -337,6 +340,7 @@ export class StudentDirectoryComponent implements OnInit {
         });
       }
     } else {
+      this.studentList = [];
       this.getStudentStandardList();
     }
   }
@@ -348,6 +352,7 @@ export class StudentDirectoryComponent implements OnInit {
       this.studentList = [];
       this.studentService.getStudentStandardByStandard(this.standardId).subscribe(studList => {
         this.studentListRaw = studList;
+        this.studentList = [];
         for (const stud of this.studentListRaw) {
           this.studentList.push({
             id: stud.student.id,
