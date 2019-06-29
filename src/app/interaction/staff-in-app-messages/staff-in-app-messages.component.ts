@@ -191,6 +191,9 @@ export class StaffInAppMessagesComponent implements OnInit {
   }
 
   markRead(m) {
+    if (this.isAdmin) {
+      return;
+    }
     for (const mess of m.messageDTOs) {
       if (!mess.read && mess.toUserId === this.userId) {
         this.staffService.readMessageThread(mess.id).subscribe(data => {
