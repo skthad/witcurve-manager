@@ -1,0 +1,49 @@
+  <div class="row">
+    <ng-container *ngIf="classAttendance">
+      <div class="col-sm-6 pie-block">
+        <span>{{classStandard.grade + ' ' + classStandard.section}}</span>
+        <google-chart class="inline-block"
+                      [type]="'PieChart'"
+                      [data]="attendanceChart.data"
+                      [columnNames]="attendanceChart.columnNames"
+                      [options]="attendanceChart.options"
+                      [width]="125"
+                      [height]="125">
+
+        </google-chart>
+      </div>
+      <div class="col-sm-6">
+        <p class="attendance-numbers">
+          <span class="present">Present {{classAttendance.PRESENT}}</span><br>
+          <span class="absent">Absent {{classAttendance.ABSENT}}</span><br>
+          <span class="half-day">Half Day {{classAttendance.HALF_DAY}}</span><br>
+          <span class="total">Total Students {{classAttendance.PRESENT + classAttendance.ABSENT + classAttendance.HALF_DAY}}</span>
+        </p>
+      </div>
+    </ng-container>
+    <ng-container  *ngIf="!classAttendance">
+      <p class="col-sm-12 text-center grey-bold" style="height: 155px;">
+        <span class="blue">{{classStandard.grade + ' ' + classStandard.section}}</span><br>
+        N/A
+      </p>
+    </ng-container>
+  </div>
+  <div class="col-sm-12 attendance-bottom-panel">
+    <ng-container *ngFor="let attendance of attendanceMap | keyvalue">
+      <div class="block">
+        <div class="padding-5">
+          <span class="grey-bold">{{attendance.key}}</span>
+        </div>
+        <div class="attendance-small">
+          <ng-container *ngIf="attendance.value">
+            <span class="present">P {{attendance.value.PRESENT}}</span><br>
+            <span class="absent">A {{attendance.value.ABSENT}}</span><br>
+            <span class="total">T {{attendance.value.PRESENT + attendance.value.ABSENT + attendance.value.HALF_DAY}}</span>
+          </ng-container>
+          <ng-container *ngIf="!attendance.value">
+            <span class="grey-bold">N/A</span><br>
+          </ng-container>
+        </div>
+      </div>
+    </ng-container>
+  </div>

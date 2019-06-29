@@ -5,6 +5,11 @@ import {MaterialModule} from '../material.module';
 import {HomeComponent} from './home.component';
 import {HOME_ROUTES} from './home.route';
 import {GoogleChartsModule} from 'angular-google-charts';
+import { BirthdayComponent } from './birthday/birthday.component';
+import { InboxComponent } from './inbox/inbox.component';
+import { MeetingsComponent } from './meetings/meetings.component';
+import { LeaveLetterComponent } from './leave-letter/leave-letter.component';
+import { AttendanceComponent } from './attendance/attendance.component';
 
 @NgModule({
   imports: [
@@ -15,6 +20,11 @@ import {GoogleChartsModule} from 'angular-google-charts';
   ],
   declarations: [
     HomeComponent,
+    BirthdayComponent,
+    InboxComponent,
+    MeetingsComponent,
+    LeaveLetterComponent,
+    AttendanceComponent,
   ],
   providers: [],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]

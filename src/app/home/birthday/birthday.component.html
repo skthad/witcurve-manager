@@ -1,0 +1,15 @@
+<div class="personal">
+  <div class="message-block" *ngIf="birthdayStudents.length !== 0">
+    <div *ngFor="let s of birthdayStudents; index as i;">
+      <div [class.border-top]="i > 0">
+        <p>
+          <span class="grey-bold"></span>&nbsp;&nbsp;<span class="bold">{{s.firstName}}&nbsp;{{s.lastName}}</span>
+<!--          <span class="pull-right">({{s.standardName}})</span>-->
+        </p>
+      </div>
+    </div>
+  </div>
+  <div *ngIf="birthdayStudents.length === 0">
+    <p class="text-center">No birthdays today!</p>
+  </div>
+</div>

@@ -1,0 +1,29 @@
+<div class="action-req" *ngIf="leaveRequests.length > 0">
+  <div class="item">
+    <div class="label">Name of Applicant:</div>
+    <div class="value">{{leaveRequests[0].studentName}}</div>
+  </div>
+
+  <div class="item">
+    <div class="label">Dates Applied For:</div>
+    <div class="value">{{moment(leaveRequests[0].fromLeaveDate).format('DD/MM/YYYY') + ' - ' + moment(leaveRequests[0].toLeaveDate).format('DD/MM/YYYY')}}</div>
+  </div>
+
+  <div class="item">
+    <div class="label">Reason:</div>
+    <div class="value">{{leaveRequests[0].reason.split('_').join(' ')}}</div>
+  </div>
+
+  <div class="item">
+    <div class="label">Description:</div>
+    <div class="value">{{leaveRequests[0].description ? leaveRequests[0].description : 'N/A'}}</div>
+  </div>
+
+  <div class="status padding-10">
+    <button mat-flat-button color="primary" (click)="approveDeclinedRequest(leaveRequests[0], true)">Approve</button>
+    <button class="margin-left-10" mat-flat-button color="warn" (click)="approveDeclinedRequest(leaveRequests[0], false)">Decline</button>
+  </div>
+</div>
+<div *ngIf="leaveRequests.length === 0">
+  <p class="text-center">No new leave letters!</p>
+</div>

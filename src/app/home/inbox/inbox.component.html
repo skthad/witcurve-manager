@@ -1,0 +1,24 @@
+<div class="message-thread">
+<div class="personal">
+  <div class="message-block" *ngIf="personal.length !== 0">
+    <div *ngFor="let message of personal">
+      <p><span class="blue">From</span>&nbsp;&nbsp;<span class="bold">{{message.fromUserName}}</span></p>
+      <p class="margin-left-10"><span class="blue">Subject</span>&nbsp;&nbsp;<span>{{message.messageDTOs[0].subject}}</span></p>
+    </div>
+  </div>
+  <div *ngIf="personal.length === 0">
+    <p class="text-center">No new messages!</p>
+  </div>
+</div>
+<div class="admin">
+  <span class="inbox-admin">Administration</span>
+  <div class="message-block" *ngIf="admin.length !== 0">
+    <div *ngFor="let message of admin">
+      <p class="margin-left-10"><span class="blue">Subject</span>&nbsp;&nbsp;<span>{{message.messageDTOs[0].subject}}</span></p>
+    </div>
+  </div>
+  <div *ngIf="admin.length === 0">
+    <p class="text-center">No new messages!</p>
+  </div>
+</div>
+</div>
