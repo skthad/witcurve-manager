@@ -19,7 +19,7 @@ export class CreateAssignmentComponent implements OnInit, OnDestroy {
   assignment = {
     date: new Date(),
     description: '',
-    name: 'Assignment',
+    name: '',
     topics: [],
     fullMarks: 100,
     courseTeacher: {id: null}
@@ -78,6 +78,7 @@ export class CreateAssignmentComponent implements OnInit, OnDestroy {
       });
       this.syllabusService.getCourse(this.courseId).subscribe((data) => {
         this.course = data;
+        this.assignment.name = this.course.masterSubject;
       });
       this.standardService.getActiveCoursTeachersByStandardId(this.standardId).subscribe((courseTeachers) => {
         for (const courseTeacher of courseTeachers) {
