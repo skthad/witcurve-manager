@@ -64,4 +64,12 @@ export class SettingsService {
   changePassword(passObj) {
     return this.http.post(`${environment.apiUrl}/api/account/change-password`, passObj);
   }
+
+  createPeriodicTests(schoolInfoId, body) {
+    return this.http.post(`${environment.apiUrl}/api/events/periodic-tests?schoolInfoId=${schoolInfoId}`, body);
+  }
+
+  getPeriodicTestEventsByBindingId(bindingId) {
+    return this.http.get(`${environment.apiUrl}/api/events/periodic-tests/binding/${bindingId}`);
+  }
 }

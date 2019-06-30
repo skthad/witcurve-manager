@@ -30,10 +30,10 @@
       <th>NAME</th>
       <th>Admission ID</th>
       <th>
-        MARK ATTENDANCE &nbsp;
+        MARK ATTENDANCE &nbsp;&nbsp;
         <span>
-          <a (click)="saveAllAttendance()" *ngIf="!isAttendanceAlreadyTaken || isEdit"><i class="fa fa-save"></i></a>
-          <a (click)="editAttendance()" *ngIf="isAttendanceAlreadyTaken && !isEdit"><i class="fa fa-pencil"></i></a>
+          <span class="save-att" matTooltip="Save Attendance" (click)="saveAllAttendance()"><i class="fa fa-save"></i>&nbsp;Save</span>
+          <!--<a (click)="editAttendance()" *ngIf="isAttendanceAlreadyTaken && !isEdit"><i class="fa fa-pencil"></i></a>-->
         </span>
       </th>
     </tr>
@@ -45,14 +45,15 @@
       <td>{{st.firstName + ' ' + st.lastName}}</td>
       <td>{{st.admissionId}}</td>
       <td>
-        <ng-container *ngIf="isEdit">
+        <span class="att-btn" (click)="st.attendance = at.value" [ngClass]="st.attendance == at.value ? at.value.toLowerCase() : ''" *ngFor="let at of attTypes">{{at.name}}</span>
+        <!--<ng-container *ngIf="isEdit">
           <select [(ngModel)]="st.attendance">
             <option [value]="type.value" *ngFor="let type of attTypes">{{type.name}}</option>
           </select>
         </ng-container>
         <ng-container *ngIf="!isEdit">
           {{attendanceOptions[st.attendance]}}
-        </ng-container>
+        </ng-container>-->
       </td>
     </tr>
     </tbody>

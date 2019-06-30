@@ -1,0 +1,85 @@
+<div class="time-table-wrapper" style="overflow-y: auto; height: 95vh;">
+  <div class="margin-bottom-10">
+    <b>{{selectedGrade}}</b>
+  </div>
+  <div *ngIf="courseTeachersForGrade">
+    <table class="table table-bordered" *ngIf="courseTeachersForGrade.length > 0">
+      <thead>
+      <tr>
+        <th>Date</th>
+        <th>Course</th>
+        <th style="width: 95px;">Full Marks</th>
+      </tr>
+      </thead>
+      <tbody>
+      <ng-container *ngIf="selectedGrade">
+        <ng-container *ngFor="let date of dates">
+          <ng-container *ngFor="let courseTeacherId of periodicSlots[date]['courseTeacherIds'];let $i = index">
+            <tr>
+              <td *ngIf="$i === 0" [attr.rowspan]="periodicSlots[date]['courseTeacherIds'].length" style="vertical-align: middle;">
+                <div>{{ moment(date).format('MMM Do, YYYY, dddd') }}</div>
+                <!--<div *ngIf="slot.isHoliday"  class="text-center" style="font-size: 12px;">(Holiday)</div>-->
+              </td>
+              <ng-container *ngIf="isDateAfterToday(date)">
+                <td>
+                  <mat-form-field>
+                    <mat-select placeholder="Select Courses"
+                                [(ngModel)]="periodicSlots[date]['courseTeacherIds'][$i]"
+                                (selectionChange)="courseChanged(date, $i)">
+                      <ng-container *ngFor="let courseTeacher of courseTeachersForGrade">
+                        <mat-option
+                          *ngIf="courseTeacherId === courseTeacher.id ||
+                      !periodicSlots[date]['courseTeacherIds'].includes(courseTeacher.id)"
+                          [value]="courseTeacher.id">
+                          {{courseTeacher.course.masterSubject + '(' + courseTeacher.course.courseCode + ')'}}</mat-option>
+                      </ng-container>
+                    </mat-select>
+                  </mat-form-field>
+                  <i class="fa fa-trash link-red margin-left-5" [title]="'Delete course'"
+                     (click)="deleteCourseForDate(date, $i)"></i>
+                  <div *ngIf="$i === periodicSlots[date]['courseTeacherIds'].length - 1
+                 && courseTeachersForGrade.length > periodicSlots[date]['courseTeacherIds'].length">
+                    <button (click)="addCourseDropDownForDate(date)" class="btn-primary" mat-raised-button >
+                      Add another course
+                    </button>
+                  </div>
+
+                </td>
+                <td>
+                  <mat-form-field style="width: 95px;">
+                    <input matInput type="number" placeholder="Full Marks"
+                           [min]="0" [(ngModel)]="periodicSlots[date]['fullMarks'][$i]"/>
+                  </mat-form-field>
+                </td>
+              </ng-container>
+              <ng-container *ngIf="!isDateAfterToday(date)">
+                <td>
+                  <span *ngIf="courseTeacher && courseTeacher.course">
+                    {{courseTeacher.course.masterSubject + '(' + courseTeacher.course.courseCode + ')'}}
+                  </span>
+                </td>
+                <td>
+                  <span *ngIf="periodicSlots && periodicSlots[date] && periodicSlots[date]['fullMarks']">
+                    Full Marks: {{periodicSlots[date]['fullMarks'][$i]}}
+                  </span>
+                </td>
+              </ng-container>
+
+            </tr>
+          </ng-container>
+        </ng-container>
+      </ng-container>
+      </tbody>
+    </table>
+
+  </div>
+
+  <div mat-dialog-actions
+       style="display: flex; justify-content: space-between; margin-bottom: 15px; padding-right: 10px;">
+    <button mat-raised-button (click)="saveSlotCourses()" class="btn-primary padding-sides-45" cdkFocusInitial>Save
+    </button>
+    <button mat-stroked-button (click)="onCancelClick()" class="btn-primary-border padding-sides-45 primary-btn-blue"
+            style="border: 2px solid;">Cancel
+    </button>
+  </div>
+</div>

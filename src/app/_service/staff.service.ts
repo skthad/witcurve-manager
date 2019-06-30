@@ -86,9 +86,10 @@ export class StaffService {
 
   getAttendanceForSchoolInfo(date) {
     const toDate = moment(date).format('YYYY-MM-DD');
-    const fromDate = moment(date).subtract(14, 'days').format('YYYY-MM-DD');
+    const fromDate = moment(date).subtract(10, 'days').format('YYYY-MM-DD');
     const schoolInfoId = localStorage.getItem('schoolInfoId');
-    return this.http.get<any>(`${environment.apiUrl}/api/events/attendance?fromDate=${fromDate}&toDate=${toDate}&schoolInfoId=${schoolInfoId}`);
+    return this.http.get<any>
+    (`${environment.apiUrl}/api/events/attendance?fromDate=${fromDate}&toDate=${toDate}&schoolInfoId=${schoolInfoId}`);
   }
 
   getAttendanceForSchoolInfoInDateRange(stDate, ndDate) {
@@ -266,6 +267,11 @@ export class StaffService {
     return this.http.put<any>(`${environment.apiUrl}/api/events?schoolInfoId=${this.schoolInfoId}`, events);
   }
 
+  getUpcomingEventsForStaff(staffId) {
+    const date = moment(new Date()).format('YYYY-MM-DD');
+    return this.http.get<any>(`${environment.apiUrl}/api/events/staff/${staffId}?eventDate=${date}&type=UPCOMING_EVENTS`);
+  }
+
   getAllEventsOnGivenDateForSaff(staffId, date) {
     return this.http.get<any>(`${environment.apiUrl}/api/events/staff/${staffId}?eventDate=${date}&type=DAY`);
   }
@@ -278,12 +284,14 @@ export class StaffService {
     return this.http.get<any>(`${environment.apiUrl}/api/events/standards/${standardId}/courses/${courseId}?eventStart=${startDate}&eventEnd=${endDate}&type=TEST`);
   }
 
-  getTestsForStandardAndCourseInDateRangeAndPage(standardId, courseId, startDate, endDate, page = null, size = null) {
-    return this.http.get<any>(`${environment.apiUrl}/api/events/standards/${standardId}/courses/${courseId}?eventStart=${startDate}&eventEnd=${endDate}&type=TEST&page=${page}&size=${size}`);
+  getTestsForStandardAndCourseInDateRangeAndPage(staffId, standardId, courseId, startDate, endDate, page = null, size = null) {
+    return this.http.get<any>(`${environment.apiUrl}/api/events/standards/${standardId}/courses/${courseId}?`
+      + `&eventStart=${startDate}&eventEnd=${endDate}&type=TEST&page=${page}&size=${size}` + (staffId ? `&staffId=${staffId}` : ``));
   }
 
-  getAssignmentsForStandardAndCourseInDateRangeAndPage(standardId, courseId, startDate, endDate, page = null, size = null) {
-    return this.http.get<any>(`${environment.apiUrl}/api/events/standards/${standardId}/courses/${courseId}?eventStart=${startDate}&eventEnd=${endDate}&type=ASSIGNMENT&page=${page}&size=${size}`);
+  getAssignmentsForStandardAndCourseInDateRangeAndPage(staffId, standardId, courseId, startDate, endDate, page = null, size = null) {
+    return this.http.get<any>(`${environment.apiUrl}/api/events/standards/${standardId}/courses/${courseId}?`
+      + `&eventStart=${startDate}&eventEnd=${endDate}&type=ASSIGNMENT&page=${page}&size=${size}` + (staffId ? `&staffId=${staffId}` : ``));
   }
 
   getDailyUpdatesForStandardAndCourse(standardId, courseId) {
@@ -375,8 +383,12 @@ export class StaffService {
     return this.http.post(serviceUrl, messageBody);
   }
 
-  getPeriodicTests(schoolInfoId, grades, startDate, endDate, page, size) {
-    return this.http.get(`${environment.apiUrl}/api/events/periodic-tests?schoolInfoId=${schoolInfoId}&startDate=${startDate}&endDate=${endDate}&grades=${grades}&page=${page}&size=${size}`);
+  getPeriodicTests(schoolInfoId, startDate, endDate, page, size) {
+    return this.http.get(`${environment.apiUrl}/api/events/periodic-tests?schoolInfoId=${schoolInfoId}&startDate=${startDate}&endDate=${endDate}&page=${page}&size=${size}`);
+  }
+
+  deletePeriodicEventsByBindinigId(bindingId) {
+    return this.http.delete(`${environment.apiUrl}/api/events/periodic-tests/binding/${bindingId}`);
   }
   /*--staff messages END--*/
 }

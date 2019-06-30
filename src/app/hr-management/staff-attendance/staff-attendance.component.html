@@ -15,14 +15,14 @@
         <table class="table table-hover" *ngIf="rawAttendance">
           <thead>
           <tr>
-            <th>NAME</th>
+            <th>Name</th>
             <th *ngFor="let d of dateHeader" class="date-h text-center">{{d.display}}</th>
           </tr>
           </thead>
 
           <tbody>
           <tr *ngFor="let att of prevAttendance" class="t-row">
-            <td><span class="link" (click)="goToProfile(att.id)">{{att.firstName + ' ' + att.lastName}}</span></td>
+            <td><span class="link" (click)="goToProfile(att.id)">{{att.firstName + ' ' + att.lastName}}<small>({{att.employeeId}})</small></span></td>
             <td *ngFor="let d of dateHeader" class="date-h text-center">
               <div class="chip-att" [ngClass]="findAttForDate(d, att.id) == 'P' ? 'present' : 'absent'" *ngIf="findAttForDate(d, att.id)">{{findAttForDate(d, att.id)}}</div>
             </td>
@@ -43,29 +43,27 @@
         <table class="table table-striped table-hover">
           <thead>
           <tr>
-            <th>#</th>
-            <th>Employee Name</th>
             <th>Employee ID</th>
+            <th>Employee Name</th>
             <th>Role</th>
             <th>
-              Mark Attendance&nbsp;
-              <span class="link" *ngIf="isTAEdit" (click)="saveAllAttendance()"><i class="fa fa-save"></i></span>
-              <span class="link" *ngIf="!isTAEdit" (click)="isTAEdit = true;"><i class="fa fa-pencil"></i></span>
+              Mark Attendance&nbsp;&nbsp;
+              <span class="save-att" matTooltip="Save Attendance" (click)="saveAllAttendance()"><i class="fa fa-save"></i>&nbsp;Save</span>
             </th>
           </tr>
           </thead>
 
           <tbody>
           <tr *ngFor="let staff of staffList; let i = index">
-            <td>{{i + 1}}</td>
-            <td><span class="link" (click)="goToProfile(staff)">{{staff.firstName + ' ' + staff.lastName}}</span></td>
             <td>{{staff.employeeId}}</td>
+            <td><span class="link" (click)="goToProfile(staff)">{{staff.firstName + ' ' + staff.lastName}}</span></td>
             <td>{{staff.type.split('_').join(' ')}}</td>
             <td>
-              <select *ngIf="isTAEdit" [(ngModel)]="staff.attendance">
+              <span class="att-btn" (click)="staff.attendance = at.value" [ngClass]="staff.attendance == at.value ? at.name.toLowerCase() : ''" *ngFor="let at of attTypes">{{at.name}}</span>
+              <!--<select *ngIf="isTAEdit" [(ngModel)]="staff.attendance">
                 <option [value]="type.value" *ngFor="let type of attTypes">{{type.name}}</option>
               </select>
-              <span *ngIf="!isTAEdit">{{getAttendanceText(staff.attendance)}}</span>
+              <span *ngIf="!isTAEdit">{{getAttendanceText(staff.attendance)}}</span>-->
             </td>
           </tr>
           </tbody>

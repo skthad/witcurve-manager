@@ -1,0 +1,80 @@
+.horizontal-block {
+  padding: 10px;
+  min-height: 600px;
+  max-height: 600px;
+}
+
+.vertical-block {
+  background-color: white;
+  .content {
+    padding: 15px;
+    height: calc(100% - 40px) ; //subtracting header and padding from available
+    overflow-y: scroll;
+  }
+
+  .attendance-content {
+    height: calc(100% - 40px)
+  }
+}
+
+.vertical-block.top {
+  height: 47%;
+}
+
+.vertical-block.full {
+  height: 98%;
+}
+
+.vertical-block.bottom {
+  height: 47%;
+  margin-top: 6%;
+}
+
+h3 {
+  font-weight: bold;
+  color: #00a3ef;
+  text-align: center;
+  background-color: #ececec;
+  padding: 10px;
+  font-size: 18px;
+  margin-bottom: 0px;
+}
+
+.message-thread {
+  font-size: 13px;
+
+  p {
+    margin-bottom: 0;
+  }
+
+  .parent {
+    height: 50%;
+  }
+
+  .admin {
+    height: 50%;
+    border-top: 1px solid grey;
+
+    .block-label {
+      font-size: 12px;
+      color: grey;
+      font-weight: bold;
+    }
+  }
+}
+
+.border-top {
+  margin-top: 5px;
+  padding-top: 5px;
+  border-top: 1px solid grey;
+}
+
+.class-birthdays {
+  font-size: 14px;
+}
+
+.leave-letters {
+  .content {
+    padding: 2px 15px 0;
+  }
+}

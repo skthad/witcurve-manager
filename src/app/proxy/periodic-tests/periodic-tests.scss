@@ -6,4 +6,18 @@
     padding: 10px 25px;
     margin-bottom: 10px;
   }
+  .selected-date {
+    border: 1px solid black;
+    padding: 5px 10px;
+    display: inline-block;
+    border-radius: 25px;
+    margin-right: 10px;
+    margin-bottom: 7px;
+  }
+  .test-footer-view {
+    display: flex;
+    justify-content: space-between;
+
+  }
 }
+

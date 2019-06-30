@@ -136,12 +136,14 @@ export class StaffInAppMessagesComponent implements OnInit {
     this.staffService.approveMeetingRequest(m.id).subscribe(data => {
       m.status = 'APPROVED';
     });
+    this.markRead(m);
   }
 
   declineRequest(m) {
     this.staffService.declineMeetingRequest(m.id).subscribe(data => {
       m.status = 'DECLINED';
     });
+    this.markRead(m);
   }
 
   showComposeModal() {
@@ -189,6 +191,9 @@ export class StaffInAppMessagesComponent implements OnInit {
   }
 
   markRead(m) {
+    if (this.isAdmin) {
+      return;
+    }
     for (const mess of m.messageDTOs) {
       if (!mess.read && mess.toUserId === this.userId) {
         this.staffService.readMessageThread(mess.id).subscribe(data => {

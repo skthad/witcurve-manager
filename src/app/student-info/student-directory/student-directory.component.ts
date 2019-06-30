@@ -31,6 +31,8 @@ import {AuthoritiesService} from '../../_service/authorities.service';
 export class StudentDirectoryComponent implements OnInit {
   studentListRaw;
   studentList = [];
+  filter = '';
+  filterU = '';
   unassignedStudentsList = [];
   messageBody = '';
   email = {
@@ -165,9 +167,9 @@ export class StudentDirectoryComponent implements OnInit {
 
   getStudentStandardList() {
     if (!this.isTeachingStaff) {
-      this.studentList = [];
       this.studentService.getStudentStandardListBySchoolInfoId()
         .subscribe((studList) => {
+          this.studentList = [];
           this.studentListRaw = studList;
           for (const stud of this.studentListRaw) {
             this.studentList.push({
@@ -184,10 +186,15 @@ export class StudentDirectoryComponent implements OnInit {
           this.dataSource = new MatTableDataSource(this.studentList);
           this.dataSource.paginator = this.paginator;
           this.dataSource.sort = this.sort;
+          this.dataSource.filterPredicate = (data, filter) => {
+            const dataStr = data.admissionId.toLowerCase() + data.name.toLowerCase() + data.dateOfBirth + data.grade.toLowerCase() + data.phone + data.roll.toLowerCase();
+            return dataStr.indexOf(filter) !== -1;
+          };
         });
     } else {
       this.studentService.getStudentStandardListByStaffId(this.uc.currentUser.staffDTO.id)
         .subscribe((studList) => {
+          this.studentList = [];
           this.studentListRaw = studList;
           for (const stud of this.studentListRaw) {
             this.studentList.push({
@@ -204,6 +211,10 @@ export class StudentDirectoryComponent implements OnInit {
           this.dataSource = new MatTableDataSource(this.studentList);
           this.dataSource.paginator = this.paginator;
           this.dataSource.sort = this.sort;
+          this.dataSource.filterPredicate = (data, filter) => {
+            const dataStr = data.admissionId.toLowerCase() + data.name.toLowerCase() + data.dateOfBirth + data.grade.toLowerCase() + data.phone + data.roll.toLowerCase();
+            return dataStr.indexOf(filter) !== -1;
+          };
         });
     }
   }
@@ -281,6 +292,7 @@ export class StudentDirectoryComponent implements OnInit {
         this.studentList = [];
         this.studentService.getStudentStandardByGradeAndStaffId(this.uc.currentUser.staffDTO.id, this.grade).subscribe(studList => {
           this.studentListRaw = studList;
+          this.studentList = [];
           for (const stud of this.studentListRaw) {
             this.studentList.push({
               id: stud.student.id,
@@ -296,11 +308,16 @@ export class StudentDirectoryComponent implements OnInit {
           this.dataSource = new MatTableDataSource(this.studentList);
           this.dataSource.paginator = this.paginator;
           this.dataSource.sort = this.sort;
+          this.dataSource.filterPredicate = (data, filter) => {
+            const dataStr = data.admissionId.toLowerCase() + data.name.toLowerCase() + data.dateOfBirth + data.grade.toLowerCase() + data.phone + data.roll.toLowerCase();
+            return dataStr.indexOf(filter) !== -1;
+          };
         });
       } else {
         this.studentList = [];
         this.studentService.getStudentStandardByGrade(this.grade).subscribe(studList => {
           this.studentListRaw = studList;
+          this.studentList = [];
           for (const stud of this.studentListRaw) {
             this.studentList.push({
               id: stud.student.id,
@@ -316,9 +333,14 @@ export class StudentDirectoryComponent implements OnInit {
           this.dataSource = new MatTableDataSource(this.studentList);
           this.dataSource.paginator = this.paginator;
           this.dataSource.sort = this.sort;
+          this.dataSource.filterPredicate = (data, filter) => {
+            const dataStr = data.admissionId.toLowerCase() + data.name.toLowerCase() + data.dateOfBirth + data.grade.toLowerCase() + data.phone + data.roll.toLowerCase();
+            return dataStr.indexOf(filter) !== -1;
+          };
         });
       }
     } else {
+      this.studentList = [];
       this.getStudentStandardList();
     }
   }
@@ -330,6 +352,7 @@ export class StudentDirectoryComponent implements OnInit {
       this.studentList = [];
       this.studentService.getStudentStandardByStandard(this.standardId).subscribe(studList => {
         this.studentListRaw = studList;
+        this.studentList = [];
         for (const stud of this.studentListRaw) {
           this.studentList.push({
             id: stud.student.id,
@@ -345,6 +368,10 @@ export class StudentDirectoryComponent implements OnInit {
         this.dataSource = new MatTableDataSource(this.studentList);
         this.dataSource.paginator = this.paginator;
         this.dataSource.sort = this.sort;
+        this.dataSource.filterPredicate = (data, filter) => {
+          const dataStr = data.admissionId.toLowerCase() + data.name.toLowerCase() + data.dateOfBirth + data.grade.toLowerCase() + data.phone + data.roll.toLowerCase();
+          return dataStr.indexOf(filter) !== -1;
+        };
       });
     } else {
       this.changeClass(this.grade);
@@ -360,8 +387,16 @@ export class StudentDirectoryComponent implements OnInit {
   }
 
   tabChanged(ev) {
+    this.filter = '';
+    this.filterU = '';
     if (ev.index === 0) {
-      this.getStudentStandardList();
+      if (this.standardId) {
+        this.sectionChanged(this.standardId);
+      } else if (this.grade) {
+        this.changeClass(this.grade);
+      } else {
+        this.getStudentStandardList();
+      }
     } else {
       this.getUnassignedStudents();
     }

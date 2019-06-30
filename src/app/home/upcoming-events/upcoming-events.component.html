@@ -1,0 +1,35 @@
+<div class="container">
+  <div class="row">
+    <div class="timeline-centered">
+
+      <ng-container *ngFor="let typeEventMap of dateEventsMap | keyvalue">
+        <article class="timeline-entry" *ngFor="let events of typeEventMap.value | keyvalue; index as i">
+          <div class="timeline-entry-inner">
+            <div class="timeline-time" *ngIf="i === 0"><span>{{ formatData(typeEventMap.key)}}</span></div>
+
+            <div class="timeline-icon" [class.school-event]="events.key === 'SCHOOL_EVENT'"
+                 [class.holidays]="events.key === 'HOLIDAY'"
+                 [class.assignment]="events.key === 'ASSIGNMENT'"
+                 [class.test]="events.key === 'TEST'"
+                 [class.periodic-test]="events.key === 'PERIODIC_TEST'">
+              <i class="entypo-feather"></i>
+            </div>
+
+            <div class="timeline-label">
+              <h2 class="event-type">{{events.key.replace('_', ' ') | titlecase}}</h2>
+              <div class="event-label">
+                <h5 *ngFor="let event of events.value">
+                  <span *ngIf="events.key === 'SCHOOL_EVENT' || events.key === 'HOLIDAY'"> {{event.name}} </span>
+                  <span *ngIf="events.key === 'ASSIGNMENT' || events.key === 'TEST'"> {{event.standardName}},&nbsp;{{event.name}}</span>
+                  <span *ngIf="events.key === 'PERIODIC_TEST'"> {{event.grade}},&nbsp;{{event.name}}</span>
+                </h5>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </ng-container>
+
+    </div>
+  </div>
+</div>

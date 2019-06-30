@@ -85,10 +85,10 @@
       </div>
     </div>
     <div>
-      <b>Full Marks:</b>
-      <span class="padding-left-10">
-        {{test.fullMarks}}
-      </span>
+      <b>Full Marks:</b>&nbsp;&nbsp;
+      <mat-form-field>
+        <input type="number" required matInput [min]="0" [(ngModel)]="test.fullMarks">
+      </mat-form-field>
     </div>
     <div style="margin: 10px 0">
       <b>Description:</b>

@@ -1,0 +1,32 @@
+<div class="student">
+  <span class="block-label" *ngIf="birthdayStaff">Student</span>
+  <div class="message-block" *ngIf="birthdayStudents.length !== 0">
+    <div *ngFor="let ss of birthdayStudents; index as i;">
+      <div>
+        <p>
+          <span class="grey-bold"></span>&nbsp;&nbsp;<span class="bold">{{ss.student.firstName}}&nbsp;{{ss.student.lastName}}</span>
+          <span class="pull-right">({{ss.standard.grade + ' ' + ss.standard.section}})</span>
+        </p>
+      </div>
+    </div>
+  </div>
+  <div *ngIf="birthdayStudents.length === 0">
+    <p class="text-center">No student birthdays today!</p>
+  </div>
+</div>
+<div *ngIf="birthdayStaff" class="staff border-top">
+  <span class="block-label">Staff</span>
+  <div class="message-block" *ngIf="birthdayStaff.length !== 0">
+    <div *ngFor="let s of birthdayStaff; index as i;">
+      <div>
+        <p>
+          <span class="grey-bold"></span>&nbsp;&nbsp;<span class="bold">{{s.firstName}}&nbsp;{{s.lastName}}</span>
+          <span class="pull-right">({{s.employeeId}})</span>
+        </p>
+      </div>
+    </div>
+  </div>
+  <div *ngIf="birthdayStudents.length === 0">
+    <p class="text-center">No staff birthdays today!</p>
+  </div>
+</div>

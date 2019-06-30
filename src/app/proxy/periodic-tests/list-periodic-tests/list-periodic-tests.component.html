@@ -1,13 +1,10 @@
-<div class="class-section-dropdown-divs">
-  <div class="class-dropdown-div">
-    <class-dropdown (classChanged)="changeClass($event)"></class-dropdown>
-  </div>
-  <p *ngIf="!grade">
-    * Select class to proceed further
-  </p>
-</div>
 <div class="list-periodic-tests-container">
-  <ng-container *ngIf="grade">
+  <div class="add-test-btn margin-bottom-15" style="text-align: right;">
+    <button mat-stroked-button class="btn-primary padding-sides-20"
+            (click)="goToTestCreation()" *ngIf="!isTeachingStaff"><i class="fa fa-plus" aria-hidden="true"></i> &nbsp;&nbsp;
+      ADD PERIODIC TEST</button>
+  </div>
+  <ng-container>
     <ng-container *ngIf="testsData && testsData.length > 0">
       <mat-card class="test-card" *ngFor="let test of testsData;let $i = index">
         <mat-card-content>
@@ -17,8 +14,29 @@
           <div class="test-description">
             {{test.description}}
           </div>
+          <div *ngIf="test.grades" class="margin-top-5">Classes applicable:
+            <span *ngFor="let grade of test.grades; let $i = index;">{{grade}}
+              <span *ngIf="$i !== test.grades.length - 1">, </span>
+              </span>
+          </div>
+          <div *ngIf="!test.grades" class="margin-top-5">No class added</div>
+          <div *ngIf="test.dateList" class="margin-top-5">Selected dates:
+            <div *ngFor="let date of test.dateList" class="selected-date">
+              {{moment(date).format('MMM Do, YYYY')}}
+            </div>
+          </div>
           <div class="clearfix"></div>
         </mat-card-content>
+        <div class="test-footer-view">
+          <button mat-raised-button class="btn-primary-border padding-sides-45 primary-btn-blue"
+                  (click)="editTest(test)"
+                  *ngIf="isTestLastDateAfterToday(test)">Edit</button>
+          <button mat-raised-button class="btn-primary" (click)="viewOrAddMarks(test)"
+                  *ngIf="!isTestFirstDateAfterToday(test)">View / Add Marks</button>
+
+          <button mat-raised-button color="primary" class="padding-sides-45" (click)="showDeleteTestPopup(test)"
+                  *ngIf="isTestFirstDateAfterToday(test)">Delete</button>
+        </div>
       </mat-card>
     </ng-container>
     <div class="pagination-div pagination-div-2">
@@ -29,3 +47,4 @@
     </div>
   </ng-container>
 </div>
+<app-confirm-popup></app-confirm-popup>

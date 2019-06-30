@@ -64,7 +64,7 @@ export class ListTestsComponent  implements OnInit, OnDestroy {
       this.router.navigate(['/']);
     } else {
       this.schoolInfoId = localStorage.getItem('schoolInfoId');
-      this.staffId = this.userContext.currentUser.id;
+      this.staffId = this.userContext.currentUser.staffDTO.id;
       this.startDate = moment(new Date(this.userContext.currentSessionStartDate)).format('YYYY-MM-DD');
       this.endDate = moment(this.userContext.currentSessionEndDate).format('YYYY-MM-DD');
       this.isTeachingStaff = this.userContext.currentUser.type === 'TEACHING_STAFF';
@@ -133,7 +133,7 @@ export class ListTestsComponent  implements OnInit, OnDestroy {
   }
 
   courseChanged() {
-    this.staffService.getTestsForStandardAndCourseInDateRangeAndPage(this.standardId, this.selectedCourse.id, this.startDate, this.endDate, this.page, this.size).subscribe((data) => {
+    this.staffService.getTestsForStandardAndCourseInDateRangeAndPage(this.isTeachingStaff ? this.staffId : null, this.standardId, this.selectedCourse.id, this.startDate, this.endDate, this.page, this.size).subscribe((data) => {
       this.testsData = data.content;
       this.hasCourseTeacher = true;
       this.totalElements = data.totalElements;

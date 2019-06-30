@@ -113,7 +113,7 @@ export class StaffAttendanceComponent implements OnInit {
 
   setHeader() {
     this.dateHeader = [];
-    for (let i = 0; i <= 14; i++) {
+    for (let i = 0; i <= 10; i++) {
       this.dateHeader.push({
         match: moment(this.selectedDate).subtract(i, 'days').format('YYYY-MM-DD'),
         display: moment(this.selectedDate).subtract(i, 'days').format('Do MMM')

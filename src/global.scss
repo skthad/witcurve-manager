@@ -148,6 +148,10 @@
   margin-top: 40px;
 }
 
+.padding-5 {
+  padding: 5px;
+}
+
 .padding-10 {
   padding: 10px;
 }
@@ -423,4 +427,55 @@ a.nav-link:hover {
 .compose-ta {
   height: 100px;
   font-size: 14px !important;
+}
+
+.att-btn {
+  display: inline-block;
+  padding: 4px 0;
+  width: 100px;
+  font-size: 13px;
+  cursor: pointer;
+  margin-right: 10px;
+  text-align: center;
+  border: 2px solid #dddddd;
+  border-radius: 5px;
+}
+
+.att-btn.present {
+  background: darkgreen !important;
+  border-color: darkgreen !important;
+  color: #FFFFFF;
+}
+
+.att-btn.absent {
+  background: darkred !important;
+  border-color: darkred;
+  color: #FFFFFF;
+}
+
+.att-btn.grace {
+  background: yellowgreen;
+  border-color: yellowgreen;
+  color: #FFFFFF;
+}
+
+.att-btn.late, .att-btn.half_day {
+  background: orangered;
+  border-color: orangered;
+  color: #FFFFFF;
+}
+.save-att {
+  display: inline-block;
+  border: 2px solid #1e67ff;
+  font-weight: normal;
+  border-radius: 5px;
+  font-size: 14px;
+  padding: 4px 0;
+  width: 100px;
+  text-align: center;
+  cursor: pointer;
+}
+.save-att:hover {
+  background: #1e67ff;
+  color: #FFFFFF;
 }

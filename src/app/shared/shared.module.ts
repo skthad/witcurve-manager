@@ -22,6 +22,8 @@ import {RecipentsComponent} from './recipents/recipents.component';
 import {RecipentService} from './recipents/recipent.service';
 import {FiltersComponent} from './filters/filters.component';
 import {ConfirmationDialogComponent} from './confirmation-dialog/confirmation-dialog.component';
+import {LoaderComponent} from './loader/loader.component';
+import { MultiDatePicker } from './multi-select-date-picker/multi-date-picker.component';
 
 @NgModule({
   imports: [
@@ -48,6 +50,8 @@ import {ConfirmationDialogComponent} from './confirmation-dialog/confirmation-di
     RecipentsComponent,
     FiltersComponent,
     ConfirmationDialogComponent,
+    LoaderComponent,
+    MultiDatePicker,
   ],
   entryComponents: [SelectClassSectionComponent, SelectCSDialog, ConfirmationDialogComponent],
   providers: [
@@ -71,6 +75,8 @@ import {ConfirmationDialogComponent} from './confirmation-dialog/confirmation-di
     RecipentsComponent,
     FiltersComponent,
     ConfirmationDialogComponent,
+    LoaderComponent,
+    MultiDatePicker,
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 
