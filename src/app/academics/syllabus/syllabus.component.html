@@ -54,7 +54,7 @@
                       <input matInput placeholder="Title" [(ngModel)]="cont.parent.contentName" (click)="$event.stopPropagation();"
                              (keydown)="handleSpaceBar($event)">
                     </mat-form-field>
-                    <span *ngIf="!cont.parent.isEdit">{{cont.parent.contentName}}</span>
+                    <span *ngIf="!cont.parent.isEdit" class="text-wrap" [title]="cont.parent.contentName">{{cont.parent.contentName}}</span>
                   </mat-panel-title>
 
                   <!-- parent content edit-->
@@ -83,12 +83,12 @@
                           <!-- child content header-->
                           <mat-expansion-panel-header>
                             <mat-panel-title class="align-items-center">
-                              <span *ngIf="ch.contentName" class="m-r-5">{{ch.index}}) </span>
+                              <span *ngIf="ch.index" class="m-r-5">{{ch.index}}) </span>
                               <mat-form-field class="title" [floatLabel]="'never'" *ngIf="ch.isEdit">
                                 <input matInput placeholder="Title" [(ngModel)]="ch.contentName" (click)="$event.stopPropagation();"
                                        (keydown)="handleSpaceBar($event)">
                               </mat-form-field>
-                              <span *ngIf="ch.contentName && !ch.isEdit">{{ch.contentName}}</span>
+                              <span *ngIf="ch.contentName && !ch.isEdit" class="text-wrap" [title]="cont.parent.contentName">{{ch.contentName}}</span>
                             </mat-panel-title>
                             <!-- child content edit/delete-->
                             <mat-panel-description *ngIf="!selectedCourse.contentPublished" class="justify-content-end align-items-center">
