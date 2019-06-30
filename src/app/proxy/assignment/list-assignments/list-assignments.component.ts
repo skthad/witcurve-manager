@@ -132,7 +132,7 @@ export class ListAssignmentsComponent  implements OnInit, OnDestroy {
   }
 
   courseChanged() {
-    this.staffService.getAssignmentsForStandardAndCourseInDateRangeAndPage(this.staffId, this.standardId, this.selectedCourse.id, this.startDate, this.endDate, this.page, this.size).subscribe((data) => {
+    this.staffService.getAssignmentsForStandardAndCourseInDateRangeAndPage(this.isTeachingStaff ? this.staffId : null, this.standardId, this.selectedCourse.id, this.startDate, this.endDate, this.page, this.size).subscribe((data) => {
       this.assignmentsData = data.content;
       this.hasCourseTeacher = true;
       this.totalElements = data.totalElements;
