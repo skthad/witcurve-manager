@@ -24,7 +24,6 @@ export class HomeComponent implements OnInit, OnDestroy {
   isTeachingStaff;
   classStandard;
 
-  events;
   homeContent;
 
   moment = moment;
@@ -68,48 +67,15 @@ export class HomeComponent implements OnInit, OnDestroy {
   fetchHomeContent() {
     this.homeService.getHomeContent(this.userId, this.schoolInfoId, this.userType === 'ADMIN').subscribe(r => {
       this.homeContent = r;
-      this.setUpcomingEvent();
     });
-  }
-
-  setUpcomingEvent() {
-      this.events = this.homeContent.upcomingEvents.map(event => {
-        return {
-          date: moment(event.date).format('DD/MM/YYYY'),
-          title: this.getEventTitle(event),
-          color: this.getEventColor(event.type),
-          type: event.type
-        };
-      });
   }
 
   update() {
     this.fetchHomeContent();
   }
 
-  getEventColor(type) {
-    switch (type) {
-      case 'HOLIDAY':
-      case 'SCHOOL_EVENT':
-        return 'red';
-      case 'TEST':
-      case 'ASSIGNMENT':
-        return 'green';
-      default:
-        return 'blue';
-    }
-  }
-
-  getEventTitle(event) {
-    if (event.type === 'ASSIGNMENT' || event.type === 'TEST') {
-      return event.standardName + ', ' + event.name;
-    } else {
-      return event.name;
-    }
-  }
-
   ngOnDestroy(): void {
     this.subscriptionList.forEach((s) => s.unsubscribe());
     this.subscriptionList = [];
   }
-}
+};

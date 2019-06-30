@@ -22,7 +22,6 @@ import {RecipentsComponent} from './recipents/recipents.component';
 import {RecipentService} from './recipents/recipent.service';
 import {FiltersComponent} from './filters/filters.component';
 import {ConfirmationDialogComponent} from './confirmation-dialog/confirmation-dialog.component';
-import { VerticalTimelineComponent } from './vertical-timeline/vertical-timeline.component';
 import {LoaderComponent} from './loader/loader.component';
 import { MultiDatePicker } from './multi-select-date-picker/multi-date-picker.component';
 
@@ -51,7 +50,6 @@ import { MultiDatePicker } from './multi-select-date-picker/multi-date-picker.co
     RecipentsComponent,
     FiltersComponent,
     ConfirmationDialogComponent,
-    VerticalTimelineComponent,
     LoaderComponent,
     MultiDatePicker,
   ],
@@ -77,7 +75,6 @@ import { MultiDatePicker } from './multi-select-date-picker/multi-date-picker.co
     RecipentsComponent,
     FiltersComponent,
     ConfirmationDialogComponent,
-    VerticalTimelineComponent,
     LoaderComponent,
     MultiDatePicker,
   ],

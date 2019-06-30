@@ -1,6 +1,6 @@
 <div class="message-thread">
 <div class="parent">
-  <span class="block-label">Parent</span>
+  <span *ngIf="staff" class="block-label">Parent</span>
   <div class="message-block" *ngIf="parent.length !== 0">
     <div *ngFor="let message of parent">
       <p><span class="blue">From</span>&nbsp;&nbsp;<span class="bold">{{message.fromUserName}}</span></p>

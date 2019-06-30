@@ -8,6 +8,7 @@ import {Component, Input, OnInit} from '@angular/core';
 export class BirthdayComponent implements OnInit {
 
   @Input() birthdayStudents;
+  @Input() birthdayStaff;
 
   constructor() { }
 

@@ -5,8 +5,9 @@
       <!--   attendance block   -->
       <div class="class-attendance vertical-block top">
         <h3>Attendance Today</h3>
-        <div>
-          <app-attendance [classStandard]="classStandard"
+        <div class="attendance-content">
+          <app-attendance [userType]="userType"
+                          [classStandard]="classStandard"
                           [classAttendance]="homeContent.classAttendance"
                           [attendanceMap]="homeContent.attendanceMap"></app-attendance>
         </div>
@@ -27,7 +28,7 @@
         <div class="class-birthdays vertical-block bottom">
           <h3>Birthdays Today&nbsp;({{ homeContent.birthdayStudents.length }})</h3>
           <div class="content">
-            <app-birthday [birthdayStudents]="homeContent.birthdayStudents"></app-birthday>
+            <app-birthday [birthdayStudents]="homeContent.birthdayStudents" [birthdayStaff]="homeContent.birthdayStaff"></app-birthday>
           </div>
         </div>
       </ng-container>
@@ -72,8 +73,8 @@
       <div class="upcoming vertical-block" [class.top]="userType === 'CLASS_TEACHER'" [class.full]="userType === 'TEACHER' || userType === 'ADMIN'">
         <h3>Upcoming</h3>
         <div class="content">
-          <app-vertical-timeline *ngIf="events && events.length > 0" [eventList]="events"></app-vertical-timeline>
-          <p class="text-center" *ngIf="events && events.length === 0">No upcoming events!</p>
+          <app-upcoming-events *ngIf="homeContent.upcomingEvents.length > 0" [eventList]="homeContent.upcomingEvents"></app-upcoming-events>
+          <p class="text-center" *ngIf="homeContent.upcomingEvents.length === 0">No upcoming events!</p>
         </div>
       </div>
 

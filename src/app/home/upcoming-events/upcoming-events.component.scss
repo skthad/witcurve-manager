@@ -182,7 +182,6 @@ img
 }
 
 .timeline-centered .timeline-entry .timeline-entry-inner .timeline-icon {
-  background: #fff;
   color: #737881;
   display: block;
   width: 10px;
@@ -226,4 +225,25 @@ img
 
 .timeline-centered .timeline-entry .timeline-entry-inner .timeline-label h2 {
   font-size: 14px;
+}
+
+// event colors
+.school-event {
+  background-color: #ff1713;
+}
+
+.holidays {
+  background-color: #ffb030;
+}
+
+.assignment, .test {
+  background-color: #138013;
+}
+
+.event-type {
+  font-weight: bold;
+}
+
+.event-label {
+  padding-left: 10px;
 }

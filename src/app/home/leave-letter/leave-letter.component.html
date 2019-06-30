@@ -1,7 +1,7 @@
 <div class="action-req" *ngIf="leaveRequests.length > 0">
   <div class="item">
     <div class="label">Name of Applicant:</div>
-    <div class="value">{{leaveRequests[0].studentName}}</div>
+    <div class="value">{{leaveRequests[0].studentName || leaveRequests[0].staffName}}</div>
   </div>
 
   <div class="item">

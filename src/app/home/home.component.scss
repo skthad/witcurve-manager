@@ -8,8 +8,12 @@
   background-color: white;
   .content {
     padding: 15px;
-    height: calc(100% - 50px) ; //subtracting header and padding from available
+    height: calc(100% - 40px) ; //subtracting header and padding from available
     overflow-y: scroll;
+  }
+
+  .attendance-content {
+    height: calc(100% - 40px)
   }
 }
 
@@ -33,6 +37,7 @@ h3 {
   background-color: #ececec;
   padding: 10px;
   font-size: 18px;
+  margin-bottom: 0px;
 }
 
 .message-thread {

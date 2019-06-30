@@ -1,3 +1,4 @@
+<div *ngIf="userType === 'CLASS_TEACHER'">
   <div class="row" *ngIf="classStandard">
     <ng-container *ngIf="classAttendance">
       <div class="col-sm-6 pie-block">
@@ -28,6 +29,7 @@
       </p>
     </ng-container>
   </div>
+
   <div class="col-sm-12 attendance-bottom-panel">
     <ng-container *ngFor="let attendance of attendanceMap | keyvalue">
       <div class="block">
@@ -47,3 +49,82 @@
       </div>
     </ng-container>
   </div>
+</div>
+
+<div *ngIf="userType === 'TEACHER'" class="teacher">
+  <div class="row">
+    <div class="col-sm-12 teacher-attendance">
+      <ng-container *ngFor="let attendance of attendanceMap | keyvalue; index as i">
+        <div class="block" [class.grid-last-odd]="getIsLastAndOdd(i)">
+          <div class="padding-5">
+            <span class="grey-bold">{{attendance.key}}</span>
+          </div>
+          <div class="attendance-small t text-right">
+            <ng-container *ngIf="attendance.value">
+              <span class="present">Present {{attendance.value.PRESENT}}</span><br>
+              <span class="absent">Absent {{attendance.value.ABSENT}}</span><br>
+              <span class="total">Total {{attendance.value.PRESENT + attendance.value.ABSENT + attendance.value.HALF_DAY}}</span>
+            </ng-container>
+            <ng-container *ngIf="!attendance.value">
+              <span class="grey-bold">N/A</span><br>
+            </ng-container>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="userType === 'ADMIN'">
+  <div class="col-sm-12 attendance-bottom-panel">
+    <mat-tab-group mat-stretch-tabs>
+      <mat-tab label="Staff">
+        <div class="row">
+          <div class="col-sm-6 pie-block">
+            <google-chart class="inline-block"
+                          [type]="'PieChart'"
+                          [data]="staffData"
+                          [columnNames]="attendanceChart.columnNames"
+                          [options]="staffOptions"
+                          [width]="125"
+                          [height]="125">
+
+            </google-chart>
+          </div>
+          <div class="col-sm-6">
+            <p class="attendance-numbers">
+              <span class="present">Present {{staffAttendance.PRESENT}}</span><br>
+              <span class="absent">Absent {{staffAttendance.ABSENT}}</span><br>
+              <span class="grace">Grace {{staffAttendance.GRACE}}</span><br>
+              <span class="late">Late {{staffAttendance.LATE}}</span><br>
+              <span class="total">Total {{staffAttendance.PRESENT + staffAttendance.ABSENT + staffAttendance.GRACE + staffAttendance.LATE}}</span>
+            </p>
+          </div>
+        </div>
+      </mat-tab>
+      <mat-tab label="Student">
+        <div class="row">
+          <div class="col-sm-6 pie-block">
+            <google-chart class="inline-block"
+                          [type]="'PieChart'"
+                          [data]="attendanceChart.data"
+                          [columnNames]="attendanceChart.columnNames"
+                          [options]="attendanceChart.options"
+                          [width]="125"
+                          [height]="125">
+
+            </google-chart>
+          </div>
+          <div class="col-sm-6">
+            <p class="attendance-numbers">
+              <span class="present">Present {{studentAttendance.PRESENT}}</span><br>
+              <span class="absent">Absent {{studentAttendance.ABSENT}}</span><br>
+              <span class="half-day">Half Day {{studentAttendance.HALF_DAY}}</span><br>
+              <span class="total">Total {{studentAttendance.PRESENT + studentAttendance.ABSENT + studentAttendance.HALF_DAY}}</span>
+            </p>
+          </div>
+        </div>
+      </mat-tab>
+    </mat-tab-group>
+  </div>
+</div>
