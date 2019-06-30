@@ -42,23 +42,30 @@ export class AttendanceComponent implements OnInit, OnChanges {
     this.attendanceSize = Object.keys(this.attendanceMap).length;
 
     if (this.userType === 'CLASS_TEACHER') {
-      this.attendanceChart['data'] = [
-        ['Present', this.classAttendance.PRESENT],
-        ['Absent', this.classAttendance.ABSENT],
-        ['Half Day', this.classAttendance.HALF_DAY],
-      ];
+      if (this.classAttendance) {
+
+        this.attendanceChart['data'] = [
+          ['Present', this.classAttendance.PRESENT],
+          ['Absent', this.classAttendance.ABSENT],
+          ['Half Day', this.classAttendance.HALF_DAY],
+        ];
+      }
     } else if (this.userType === 'ADMIN') {
-      this.staffData = [
-        ['Present', this.staffAttendance.PRESENT],
-        ['Absent', this.staffAttendance.ABSENT],
-        ['Grace', this.staffAttendance.GRACE],
-        ['Late', this.staffAttendance.LATE],
-      ];
-      this.attendanceChart['data'] = [
-        ['Present', this.studentAttendance.PRESENT],
-        ['Absent', this.studentAttendance.ABSENT],
-        ['Half Day', this.studentAttendance.HALF_DAY],
-      ];
+      if (this.staffAttendance) {
+        this.staffData = [
+          ['Present', this.staffAttendance.PRESENT],
+          ['Absent', this.staffAttendance.ABSENT],
+          ['Grace', this.staffAttendance.GRACE],
+          ['Late', this.staffAttendance.LATE],
+        ];
+      }
+      if (this.studentAttendance) {
+        this.attendanceChart['data'] = [
+          ['Present', this.studentAttendance.PRESENT],
+          ['Absent', this.studentAttendance.ABSENT],
+          ['Half Day', this.studentAttendance.HALF_DAY],
+        ];
+      }
     }
   }
 

@@ -43,7 +43,7 @@ export class HomeComponent implements OnInit, OnDestroy {
     } else {
       this.userId = this.uc.currentUser.id;
       this.schoolInfoId = localStorage.getItem('schoolInfoId');
-      this.isTeachingStaff = this.authoritiesService.isTeachingStaff();
+      this.isTeachingStaff = (this.uc.currentUser.type === 'TEACHING_STAFF');
 
       if (this.isTeachingStaff) {
         this.userType = 'TEACHER';

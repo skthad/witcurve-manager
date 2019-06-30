@@ -10,7 +10,8 @@
             <div class="timeline-icon" [class.school-event]="events.key === 'SCHOOL_EVENT'"
                  [class.holidays]="events.key === 'HOLIDAY'"
                  [class.assignment]="events.key === 'ASSIGNMENT'"
-                 [class.test]="events.key === 'TEST'">
+                 [class.test]="events.key === 'TEST'"
+                 [class.periodic-test]="events.key === 'PERIODIC_TEST'">
               <i class="entypo-feather"></i>
             </div>
 
@@ -20,6 +21,7 @@
                 <h5 *ngFor="let event of events.value">
                   <span *ngIf="events.key === 'SCHOOL_EVENT' || events.key === 'HOLIDAY'"> {{event.name}} </span>
                   <span *ngIf="events.key === 'ASSIGNMENT' || events.key === 'TEST'"> {{event.standardName}},&nbsp;{{event.name}}</span>
+                  <span *ngIf="events.key === 'PERIODIC_TEST'"> {{event.grade}},&nbsp;{{event.name}}</span>
                 </h5>
               </div>
             </div>
