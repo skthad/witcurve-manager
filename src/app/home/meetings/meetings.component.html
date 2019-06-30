@@ -1,0 +1,22 @@
+<div class="message-thread" *ngIf="meetings">
+  <div *ngIf="meetings.length !== 0">
+    <div *ngFor="let m of meetings; index as i;">
+      <div [class.border-top]="i > 0">
+        <p><span class="blue">From</span>&nbsp;&nbsp;<span class="bold">{{m.fromUserName}}</span></p>
+        <p>
+          {{m.messageDTOs[0].subject}}&nbsp;
+          <span class="pull-right">({{moment(m.meetingDate).format('DD/MM/YYYY')}}&nbsp;{{globalService.addAMorPMtoTime(m.meetingTime)}})</span>
+        </p>
+        <div>
+          <div class="inline-block margin-top-10">
+            <button mat-flat-button color="primary" (click)="approveRequest(m)">Approve</button>
+            <button class="margin-left-10" mat-flat-button color="warn" (click)="declineRequest(m)">Decline</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div *ngIf="meetings.length === 0">
+    <p class="text-center">No meeting requested!</p>
+  </div>
+</div>

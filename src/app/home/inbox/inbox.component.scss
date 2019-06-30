@@ -1,0 +1,44 @@
+.message-thread {
+  height: 100%;
+  font-size: 13px;
+
+  p {
+    margin-bottom: 0;
+  }
+
+  .parent {
+    height: 50%;
+  }
+
+  .admin {
+    height: 50%;
+    border-top: 1px solid grey;
+  }
+}
+
+.block-label {
+  font-size: 12px;
+  color: grey;
+  font-weight: bold;
+}
+
+.message-block {
+  padding-left: 10px;
+  font-size: 12px;
+}
+
+.border-top {
+  margin-top: 5px;
+  padding-top: 5px;
+  border-top: 1px solid grey;
+}
+
+.bold {
+  color: grey;
+  font-weight: bold;
+}
+
+.blue {
+  color: #00a3ef;
+  font-weight: bold;
+}

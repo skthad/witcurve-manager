@@ -1,0 +1,26 @@
+.action-req {
+  text-align: left;
+  display: inline-block;
+  background-color: #ffffff;
+  width: 100%;
+  margin-bottom: 1rem;
+  border-radius: 5px;
+  font-size: 13px;
+  .item {
+    padding: 10px 15px;
+    border-bottom: 1px solid #ddd;
+  }
+  .label {
+    display: inline-block;
+    width: 50%;
+    font-weight: bolder;
+  }
+  .value {
+    width: 50%;
+    display: inline-block;
+  }
+}
+
+button {
+  line-height: 30px;
+}

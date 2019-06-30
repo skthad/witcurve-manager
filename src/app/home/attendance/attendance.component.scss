@@ -1,0 +1,109 @@
+.attendance-numbers {
+  padding: 10px 20px 10px 0;
+  text-align: right;
+
+  span {
+    font-weight: bold;
+    font-size: 14px;
+    line-height: 35px;
+  }
+}
+
+.attendance-bottom-panel {
+  font-size: 11px;
+  font-weight: bold;
+  padding: 0;
+  display: flex;
+}
+
+
+.teacher-attendance {
+  font-size: 13px;
+  font-weight: bold;
+  padding: 0;
+  display: grid;
+  grid-template-columns: auto auto;
+  grid-auto-rows: auto;
+}
+
+.block {
+  border: 1px solid grey;
+  display: inline-flex;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+}
+
+.grid-last-odd {
+  grid-column-start: 1;
+  grid-column-end: 3;
+}
+
+.present {
+  color: #3664e3
+}
+
+.absent {
+  color: #ff5351
+}
+
+.half-day, .grace {
+  color: #fa9055
+}
+
+.late {
+  color: #fa6513
+}
+
+.total {
+  color: #2754e3
+}
+
+.grey-bold {
+  color: grey;
+  font-weight: bold;
+}
+
+.blue {
+  color: #00a3ef;
+  font-weight: bold;
+}
+
+.row {
+  height: 100%;
+  width: 100%;
+  font-size: 14px;
+  margin: 0;
+}
+
+.pie-block {
+  padding: 10px 10px 10px 30px;
+  span {
+    position: absolute;
+    z-index: 1;
+    padding-left: 10px;
+    font-weight: bold;
+    color: #2754e3;
+  }
+  google-chart {
+    margin-top: 10px;
+  }
+}
+
+.attendance-small {
+  display: inline-block;
+  padding: 5px 5px 5px 15px;
+}
+
+.attendance-small.t {
+  min-width: 80px;
+}
+
+mat-tab-group {
+  width: 100%;
+}
+
+.teacher {
+  height: 100%;
+}
