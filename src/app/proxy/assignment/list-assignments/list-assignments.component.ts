@@ -63,7 +63,7 @@ export class ListAssignmentsComponent  implements OnInit, OnDestroy {
       this.router.navigate(['/']);
     } else {
       this.schoolInfoId = localStorage.getItem('schoolInfoId');
-      this.staffId = this.userContext.currentUser.id;
+      this.staffId = this.userContext.currentUser.staffDTO.id;
       this.startDate = moment(new Date(this.userContext.currentSessionStartDate)).format('YYYY-MM-DD');
       this.endDate = moment(this.userContext.currentSessionEndDate).format('YYYY-MM-DD');
       this.isTeachingStaff = this.userContext.currentUser.type === 'TEACHING_STAFF';
