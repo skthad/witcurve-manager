@@ -20,7 +20,7 @@ export class CreateTestComponent implements OnInit, OnDestroy {
   test = {
     date: new Date(),
     description: '',
-    name: 'Test',
+    name: '',
     topics: [],
     fullMarks: 100,
     scd: {
@@ -75,10 +75,11 @@ export class CreateTestComponent implements OnInit, OnDestroy {
       this.isTeachingStaff = this.userContext.currentUser.type === 'TEACHING_STAFF';
       this.globalService.getStandardListForSchoolInfo().subscribe((data) => {
         this.standardName = this.globalService.getStandardNameFromStandardId(parseInt(this.standardId));
-      })
+      });
       this.syllabusService.getCourse(this.courseId).subscribe((data) => {
         this.course = data;
-      })
+        this.test.name = this.course.masterSubject;
+      });
       /***Means it is edit***/
       if (this.eventId) {
        this.isEdit = true;
@@ -87,8 +88,8 @@ export class CreateTestComponent implements OnInit, OnDestroy {
          this.syllabusService.getCourseContentsByCourseForATeacher(this.courseId).subscribe((res) => {
            this.updateCourseContentObj(res);
            this.updateCourseContentLabels(data.courseContentIds);
-         })
-       })
+         });
+       });
         this.subscriptionList.push(this.confirmPopupService.confirmDelete.subscribe((test) => {
           this.removeTest(test);
         }));
