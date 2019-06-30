@@ -286,12 +286,12 @@ export class StaffService {
 
   getTestsForStandardAndCourseInDateRangeAndPage(staffId, standardId, courseId, startDate, endDate, page = null, size = null) {
     return this.http.get<any>(`${environment.apiUrl}/api/events/standards/${standardId}/courses/${courseId}?`
-      + `staffId=${staffId}&eventStart=${startDate}&eventEnd=${endDate}&type=TEST&page=${page}&size=${size}`);
+      + `&eventStart=${startDate}&eventEnd=${endDate}&type=TEST&page=${page}&size=${size}` + (staffId ? `&staffId=${staffId}` : ``));
   }
 
   getAssignmentsForStandardAndCourseInDateRangeAndPage(staffId, standardId, courseId, startDate, endDate, page = null, size = null) {
     return this.http.get<any>(`${environment.apiUrl}/api/events/standards/${standardId}/courses/${courseId}?`
-      + `staffId=${staffId}&eventStart=${startDate}&eventEnd=${endDate}&type=ASSIGNMENT&page=${page}&size=${size}`);
+      + `&eventStart=${startDate}&eventEnd=${endDate}&type=ASSIGNMENT&page=${page}&size=${size}` + (staffId ? `&staffId=${staffId}` : ``));
   }
 
   getDailyUpdatesForStandardAndCourse(standardId, courseId) {
