@@ -79,6 +79,7 @@
   <div class="col-sm-12 attendance-bottom-panel">
     <mat-tab-group mat-stretch-tabs>
       <mat-tab label="Staff">
+        <ng-container *ngIf="staffAttendance">
         <div class="row">
           <div class="col-sm-6 pie-block">
             <google-chart class="inline-block"
@@ -101,9 +102,14 @@
             </p>
           </div>
         </div>
+        </ng-container>
+        <ng-contanier *ngIf="!staffAttendance" >
+          <div class="text-center margin-top-25">N/A</div>
+        </ng-contanier>
       </mat-tab>
       <mat-tab label="Student">
-        <div class="row">
+        <ng-container *ngIf="studentAttendance">
+          <div class="row">
           <div class="col-sm-6 pie-block">
             <google-chart class="inline-block"
                           [type]="'PieChart'"
@@ -124,6 +130,10 @@
             </p>
           </div>
         </div>
+        </ng-container>
+        <ng-contanier *ngIf="!studentAttendance" class="text-center">
+          <div class="text-center margin-top-25">N/A</div>
+        </ng-contanier>
       </mat-tab>
     </mat-tab-group>
   </div>
