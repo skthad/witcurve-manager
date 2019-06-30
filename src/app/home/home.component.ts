@@ -36,7 +36,10 @@ export class HomeComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.uc = this.authService.getUserContext();
     if (!this.uc) {
-      this.router.navigate(['/']);
+      setTimeout(() => {
+        this.ngOnInit();
+      }, 20);
+
     } else {
       this.userId = this.uc.currentUser.id;
       this.schoolInfoId = localStorage.getItem('schoolInfoId');
@@ -78,4 +81,4 @@ export class HomeComponent implements OnInit, OnDestroy {
     this.subscriptionList.forEach((s) => s.unsubscribe());
     this.subscriptionList = [];
   }
-};
+}

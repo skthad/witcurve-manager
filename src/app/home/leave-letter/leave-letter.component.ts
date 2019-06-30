@@ -2,6 +2,7 @@ import {Component, EventEmitter, Input, OnDestroy, OnInit, Output} from '@angula
 import * as moment from 'moment';
 import {StudentService} from '../../_service/student.service';
 import {ToastrService} from 'ngx-toastr';
+import {TitleCasePipe} from '@angular/common';
 
 @Component({
   selector: 'app-leave-letter',
@@ -17,7 +18,8 @@ export class LeaveLetterComponent implements OnInit, OnDestroy {
   @Output() updated = new EventEmitter();
 
   constructor(private studentService: StudentService,
-              private toastr: ToastrService) { }
+              private toastr: ToastrService,
+              private titleCasePipe: TitleCasePipe) { }
 
   ngOnInit() {
   }
@@ -27,7 +29,7 @@ export class LeaveLetterComponent implements OnInit, OnDestroy {
     leave.status = approved ? 'APPROVED' : 'DECLINED';
     this.subscriptionList.push(
       this.studentService.approveDeclineLeaveRequest(leave).subscribe(data => {
-        this.toastr.success('Request ' + approved ? 'Approved' : 'Declined', 'Success', { closeButton: true });
+        this.toastr.success('Request ' + this.titleCasePipe.transform(leave.status), 'Success', { closeButton: true });
         this.updated.emit();
       }, (err) => {
         this.toastr.error(err, 'Error', { closeButton: true });

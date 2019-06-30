@@ -26,7 +26,7 @@
       <!--   birthday for staff who can't see leave letters   -->
       <ng-container *ngIf="userType === 'TEACHER' || userType === 'ADMIN'">
         <div class="class-birthdays vertical-block bottom">
-          <h3>Birthdays Today&nbsp;({{ homeContent.birthdayStudents.length }})</h3>
+          <h3>Birthdays Today&nbsp;({{ homeContent.birthdayStudents.length + ( homeContent.birthdayStaff ? homeContent.birthdayStaff.length : 0 )}})</h3>
           <div class="content">
             <app-birthday [birthdayStudents]="homeContent.birthdayStudents" [birthdayStaff]="homeContent.birthdayStaff"></app-birthday>
           </div>
