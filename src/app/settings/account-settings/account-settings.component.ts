@@ -102,6 +102,7 @@ export class AccountSettingsComponent implements OnInit, OnDestroy {
       this.subscriptionList.push(
         this.staffService.updateStaff(this.staff).subscribe((staff) => {
           this.toastr.success('Staff Profile Updated', 'Success', {closeButton: true});
+          this.editStaff = false;
         }, (error) => {
           this.toastr.error(error, 'Error', {closeButton: true});
         })
