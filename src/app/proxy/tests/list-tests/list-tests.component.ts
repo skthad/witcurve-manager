@@ -64,11 +64,11 @@ export class ListTestsComponent  implements OnInit, OnDestroy {
       this.router.navigate(['/']);
     } else {
       this.schoolInfoId = localStorage.getItem('schoolInfoId');
-      this.staffId = this.userContext.currentUser.staffDTO.id;
       this.startDate = moment(new Date(this.userContext.currentSessionStartDate)).format('YYYY-MM-DD');
       this.endDate = moment(this.userContext.currentSessionEndDate).format('YYYY-MM-DD');
       this.isTeachingStaff = this.userContext.currentUser.type === 'TEACHING_STAFF';
       if (this.isTeachingStaff) {
+        this.staffId = this.userContext.currentUser.staffDTO.id;
         this.staffService.getResponsibilitiesByStaffId(this.userContext.currentUser.staffDTO.id).subscribe((data) => {
           this.courseTeachersList = data;
         })
