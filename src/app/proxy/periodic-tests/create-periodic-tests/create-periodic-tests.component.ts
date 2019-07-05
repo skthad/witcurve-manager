@@ -44,6 +44,7 @@ export class CreatePeriodicTestsComponent implements OnInit {
 
   editMode = false;
   testDetailsAviabale = false;
+  /***This wil be updated for edit mode tests***/
   /***grade: {date: [{courseTeacher: courseTeacher, id: id, fullMarks: num}]}*/
   existingCoursesData = {};
   //@TODO if exisiting class in unselected, have to delete all the tests inside of that class.
@@ -150,12 +151,17 @@ export class CreatePeriodicTestsComponent implements OnInit {
       this.periodicTest['classes'] = [grade];
     } else {
       if (this.periodicTest['classes'].includes(grade)) {
+
         const i = this.periodicTest['classes'].indexOf(grade);
         this.periodicTest['classes'].splice(i, 1);
       } else {
         this.periodicTest['classes'].push(grade);
       }
     }
+  }
+
+  checkForExisitingClasses(className) {
+    // if (this.existingCoursesData[])
   }
 
   change(value) {
