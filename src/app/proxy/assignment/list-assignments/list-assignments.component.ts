@@ -67,7 +67,7 @@ export class ListAssignmentsComponent  implements OnInit, OnDestroy {
       this.endDate = moment(this.userContext.currentSessionEndDate).format('YYYY-MM-DD');
       this.isTeachingStaff = this.userContext.currentUser.type === 'TEACHING_STAFF';
       if (this.isTeachingStaff) {
-        this.staffId = this.userContext.currentUser.staffDTO.id;
+        this.staffId = this.userContext.currentUser.id;
         this.staffService.getResponsibilitiesByStaffId(this.userContext.currentUser.staffDTO.id).subscribe((data) => {
           this.courseTeachersList = data;
         })
