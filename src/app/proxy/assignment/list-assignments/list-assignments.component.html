@@ -80,7 +80,7 @@
         </mat-card-content>
       </mat-card>
     </ng-container>
-    <div class="pagination-div pagination-div-2">
+    <div class="pagination-div pagination-div-2"  *ngIf="totalElements">
       <mat-paginator [showFirstLastButtons]="true" [length]="totalElements"
                      [pageSize]="size"
                      (page)="pageChanged($event)">
