@@ -1,0 +1,141 @@
+<div *ngIf="periodicTest && periodicTest.length > 0"  style="overflow-y: auto; height: 95vh; overflow-x: hidden;">
+  <h3><b>{{periodicTest[0].name}}</b></h3>
+  <div *ngIf="!selectedDate">
+    <p>Please select a date</p>
+    <div *ngIf="test.dateList" class="margin-top-5">
+      <div *ngFor="let date of test.dateList" class="selected-date" (click)="dateSelected(date)">
+        {{moment(date).format('MMM Do, YYYY')}}
+      </div>
+    </div>
+
+
+    <div mat-dialog-actions style="display: flex; justify-content: space-between; margin-bottom: 15px; padding-right: 10px;">
+      <button mat-raised-button class="btn-primary padding-sides-45" style="visibility: hidden">Save</button>
+      <button mat-stroked-button class="btn-primary-border padding-sides-45 primary-btn-blue" (click)="onCancelClick()">Cancel</button>
+    </div>
+  </div>
+  <div *ngIf="selectedDate">
+    <div class="courses-matrix-div" *ngIf="!isGradeDetails">
+      <table class="table table-bordered" cellspacing="0">
+        <thead>
+        <tr>
+          <th>Grade</th>
+          <th *ngFor="let masterSubject of periodicTestMasterSubject">{{masterSubject}}</th>
+          <th *ngIf="!isTeachingStaff">Publish Marks</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr *ngFor="let grade of periodicTestGrades">
+          <td>{{grade}}</td>
+          <td *ngFor="let masterSubject of periodicTestMasterSubject" style="padding: 0; vertical-align: middle;">
+            <ng-container *ngIf="gradesWithMasterSubjects[grade][masterSubject]">
+              <div class="grade-course-div link" *ngFor="let courseObj of gradesWithMasterSubjects[grade][masterSubject]"
+                   [ngClass]="courseObj.doesStudentMarksExist ? 'green-background': 'red-background'"
+                   (click)="openGradeDetails(courseObj)">
+                  <span>
+                    {{courseObj.course.courseCode}}
+                  </span>
+              </div>
+            </ng-container>
+            <ng-container *ngIf="!gradesWithMasterSubjects[grade][masterSubject]">
+              <div class="grade-course-empty-div">
+
+              </div>
+            </ng-container>
+          </td>
+          <td *ngIf="!isTeachingStaff">
+            <span class="link"  (click)="publishExamMarks(grade)">publish</span>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+
+      <div mat-dialog-actions style="display: flex; justify-content: space-between; margin-bottom: 15px; padding-right: 10px;">
+        <button mat-raised-button class="btn-primary padding-sides-45" style="visibility: hidden">Save</button>
+        <button mat-stroked-button class="btn-primary-border padding-sides-45 primary-btn-blue" (click)="selectedDate = ''">Back</button>
+      </div>
+    </div>
+    <div class="exam-grades-div" *ngIf="isGradeDetails">
+    <div class="header">
+      <span><b>{{selectedGrade}}</b></span>
+      <span class="float-right"><b>{{selectedCourseLabel}}</b></span>
+    </div>
+    <div class="row" *ngIf="selectedGradeStandards && selectedGradeStandards.length > 0">
+      <div class="col-md-2">
+        <div class="list-group">
+          <div class="grey" style="font-weight: bold;padding-left: 5px;">{{grade}}</div>
+          <a *ngFor="let section of selectedGradeStandards" class="font-12 list-group-item list-group-item-action"
+             [ngClass]="selectedStandardId && section.id === selectedStandardId ? 'active' : ''"
+             (click)="selectedStandard(section.id)">{{section.section}}</a>
+        </div>
+      </div>
+      <div class="col-md-10">
+        <div class="student-list" *ngIf="selectedStandardId && !isLoading">
+          <table class="table table-striped table-bordered">
+            <thead>
+            <tr>
+              <th>Roll No</th>
+              <th>Name</th>
+              <th>
+                <div class="subject-header">
+                  {{selectedMasterSubject}}&nbsp;&nbsp;
+                  <span *ngIf="isDateAfterToday(selectedDate)">
+                    <i class="fa fa-pencil link" *ngIf="!isMarksEdit" (click)="isMarksEdit = true;"></i>
+                    <i class="fa fa-save link" *ngIf="isMarksEdit" (click)="saveCourseMarks()"></i>
+                  </span>
+                </div>
+                {{selectedCourse}} ({{selectedFullMarks}})
+              </th>
+            </tr>
+            </thead>
+            <tbody>
+            <ng-container *ngIf="studentList && studentList.length > 0 && !isLoading">
+              <tr *ngFor="let student of studentList">
+                <td>
+                  {{student.rollNo}}
+                </td>
+                <td>
+                  {{student.firstName}} {{student.middleName ? student.middleName : '' }}
+                  {{student.lastName}}
+                </td>
+                <td class="course-mark-td">
+                  <ng-container *ngIf="(studentIdsWithMarksAndCourses[student.id].marks ||
+                    studentIdsWithMarksAndCourses[student.id].marks === 0) && !isMarksEdit">
+                    {{studentIdsWithMarksAndCourses[student.id].marks}}
+                  </ng-container>
+                  <ng-container *ngIf="!studentIdsWithMarksAndCourses[student.id].marks && !isMarksEdit">
+                    ---
+                  </ng-container>
+                  <ng-container *ngIf="isMarksEdit">
+                    <input type="number" class="course-marks" [min]="0" [max]="selectedFullMarks"
+                           [(ngModel)]="studentIdsWithMarksAndCourses[student.id].marks" />
+                  </ng-container>
+                </td>
+              </tr>
+            </ng-container>
+            <ng-container *ngIf="!studentList || studentList.length === 0">
+              <tr>
+                <td [attr.colspan]="isTeachingStaff ? 3: 4" class="text-center">No students available for this standard</td>
+              </tr>
+            </ng-container>
+
+            </tbody>
+          </table>
+        </div>
+        <div *ngIf="selectedStandardId && isLoading">
+          <img class="ui-loader"
+               src="../../../../assets/images/witcurve-loader-1.gif"/>
+        </div>
+      </div>
+    </div>
+    <div class="no-kids" *ngIf="isStudentsAvailable" >
+      No Students found in the selected standard and grade
+    </div>
+    <div mat-dialog-actions style="margin-bottom: 15px; padding-right: 10px;" class="float-right">
+      <button mat-stroked-button class="btn-primary-border padding-sides-45 primary-btn-blue" (click)="closeGradeDetails()" style="border: 2px solid;">Back</button>
+    </div>
+  </div>
+  </div>
+
+</div>
+<app-confirm-popup></app-confirm-popup>

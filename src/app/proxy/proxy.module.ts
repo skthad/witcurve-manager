@@ -17,6 +17,7 @@ import {TestAssignmentMarksDialog} from './test-assignment-marks-dialog/test-ass
 import { PeriodicTestsComponent } from './periodic-tests/periodic-tests.component';
 import { ListPeriodicTestsComponent } from './periodic-tests/list-periodic-tests/list-periodic-tests.component';
 import { CreatePeriodicTestsComponent, TestCourseAllocationDialog } from './periodic-tests/create-periodic-tests/create-periodic-tests.component';
+import { PeriodicResultsDialog } from './periodic-tests/periodic-results-dialog/periodic-results-dialog';
 
 @NgModule({
   imports: [
@@ -40,8 +41,9 @@ import { CreatePeriodicTestsComponent, TestCourseAllocationDialog } from './peri
     ListPeriodicTestsComponent,
     CreatePeriodicTestsComponent,
     TestCourseAllocationDialog,
+    PeriodicResultsDialog
   ],
-  entryComponents: [TestAssignmentMarksDialog, TestCourseAllocationDialog],
+  entryComponents: [TestAssignmentMarksDialog, TestCourseAllocationDialog, PeriodicResultsDialog],
   providers: [],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
