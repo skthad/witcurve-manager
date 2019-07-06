@@ -1,4 +1,4 @@
-import {Component, OnInit} from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import {Router} from '@angular/router';
 import {AuthenticationService} from '../../../_service/auth.service';
 import { AuthoritiesService } from '../../../_service/authorities.service';
@@ -13,7 +13,7 @@ import { ConfirmPopupService } from '../../../shared/confirm-popup/confirm-popup
   templateUrl: './list-periodic-tests.component.html',
   styleUrls: ['../periodic-tests.scss'],
 })
-export class ListPeriodicTestsComponent implements OnInit {
+export class ListPeriodicTestsComponent implements OnInit, OnDestroy {
   userContext: any;
   isTeachingStaff = false;
   schoolInfoId;

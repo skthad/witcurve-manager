@@ -6,6 +6,7 @@ import {Observable, of, throwError} from 'rxjs';
 import { environment } from '../../environments/environment';
 import {map, catchError} from 'rxjs/operators';
 import { isNumeric } from 'rxjs/internal-compatibility';
+import * as moment from 'moment';
 
 @Injectable()
 export class GlobalService {
@@ -171,6 +172,12 @@ export class GlobalService {
     return array2.filter((obj) => { return array1.includes(obj); });
   }
 
+  returnUnCommonElementsFromArrays(array1, array2) {
+    return array1.concat(array2.filter((item) => {
+      return !array1.includes(item);
+    }));
+  }
+
   haveCommonElements(array1, array2) {
     if (array1 && array2) {
       const array3 = array2.filter((obj) => { return array1.includes(obj); });
@@ -185,5 +192,9 @@ export class GlobalService {
       array.splice(index, 1);
     }
     return array;
+  }
+
+  isDateAfterToday(date) {
+    return new Date(moment().format('YYYY-MM-DD')).getTime() <= new Date(date).getTime();
   }
 }

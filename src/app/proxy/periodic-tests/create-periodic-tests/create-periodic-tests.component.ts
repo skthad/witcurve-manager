@@ -1,4 +1,4 @@
-import { Component, Inject, OnInit, ViewChild } from '@angular/core';
+import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import {AuthenticationService} from '../../../_service/auth.service';
 import { MAT_DIALOG_DATA, MatDialog, MatDialogRef, MatStepper } from '@angular/material';
@@ -10,13 +10,14 @@ import { ConfirmPopupService } from '../../../shared/confirm-popup/confirm-popup
 import { StandardService } from '../../../_service/standard.service';
 import { SettingsService } from '../../../_service/settings.service';
 import { GlobalService } from '../../../_service/global.service';
+import { forkJoin, Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-create-periodic-tests',
   templateUrl: './create-periodic-tests.component.html',
   styleUrls: ['create-periodic-tests.scss'],
 })
-export class CreatePeriodicTestsComponent implements OnInit {
+export class CreatePeriodicTestsComponent implements OnInit, OnDestroy {
   userContext: any;
   firstFormGroup: FormGroup;
   secondFormGroup: FormGroup;
@@ -47,8 +48,13 @@ export class CreatePeriodicTestsComponent implements OnInit {
   /***This wil be updated for edit mode tests***/
   /***grade: {date: [{courseTeacher: courseTeacher, id: id, fullMarks: num}]}*/
   existingCoursesData = {};
+
+  /***This is used in edit mode, when a exisiting class is unselected***/
+  deletedIdsBasedOnClassUnSelected = [];
   //@TODO if exisiting class in unselected, have to delete all the tests inside of that class.
   finalPeriodicTestData = {};
+
+  subscriptionList: Subscription[] = [];
 
   constructor(
     private router: Router,
@@ -58,7 +64,8 @@ export class CreatePeriodicTestsComponent implements OnInit {
     private globalConstantService: GlobalConstantsService,
     private settingsService: SettingsService,
     private globalService: GlobalService,
-    private dialog: MatDialog) {
+    private dialog: MatDialog,
+    private confirmPopupService: ConfirmPopupService) {
   }
 
   ngOnInit() {
@@ -77,7 +84,14 @@ export class CreatePeriodicTestsComponent implements OnInit {
         if (this.editMode) {
           this.settingsService.getPeriodicTestEventsByBindingId(this.periodicTestBindingId).subscribe((data) => {
             if (data) {
+              this.deletedIdsBasedOnClassUnSelected = [];
               this.updateTestInEditMode(data);
+              /***This popup is shown only in edit mode***/
+              this.subscriptionList.push(
+                this.confirmPopupService.confirmDelete.subscribe((data) => {
+                  this.confirmRemoveClass(data.grade);
+                }),
+              );
             } else {
               this.testDetailsAviabale = false;
             }
@@ -106,6 +120,8 @@ export class CreatePeriodicTestsComponent implements OnInit {
       const dt = test.date;
       if (!this.existingCoursesData[test.grade]) {
         this.existingCoursesData[test.grade] = {};
+        this.finalPeriodicTestData[test.grade] = {};
+        this.finalPeriodicTestData[test.grade]['data'] = [];
       }
       if (!this.existingCoursesData[test.grade][dt]) {
         this.existingCoursesData[test.grade][dt] = [];
@@ -114,6 +130,9 @@ export class CreatePeriodicTestsComponent implements OnInit {
         courseTeacher: test.courseTeacher,
         id: test.id,
         fullMarks: test.fullMarks,
+      })
+      this.finalPeriodicTestData[test.grade]['data'].push({
+        ...test
       })
     }
   }
@@ -151,17 +170,46 @@ export class CreatePeriodicTestsComponent implements OnInit {
       this.periodicTest['classes'] = [grade];
     } else {
       if (this.periodicTest['classes'].includes(grade)) {
-
-        const i = this.periodicTest['classes'].indexOf(grade);
-        this.periodicTest['classes'].splice(i, 1);
+        if (this.existingCoursesData[grade]) {
+          this.showExistingClassesDeletePopup(grade);
+        } else {
+          const i = this.periodicTest['classes'].indexOf(grade);
+          this.periodicTest['classes'].splice(i, 1);
+        }
       } else {
         this.periodicTest['classes'].push(grade);
       }
     }
   }
 
-  checkForExisitingClasses(className) {
-    // if (this.existingCoursesData[])
+  showExistingClassesDeletePopup(grade) {
+    /*** send the object that you want to get in return after confirming delete in confirmPopupService here as data***/
+    this.confirmPopupService.showPopup.emit({data: {grade: grade},
+      completeMessage: `Removing class ${grade} will delete all the exisiting future tests for this grade. Do you want to continue?`,
+      popUpHeader: 'Are you sure?'});
+
+  }
+
+  confirmRemoveClass(grade) {
+    const i = this.periodicTest['classes'].indexOf(grade);
+    this.periodicTest['classes'].splice(i, 1);
+
+    /***Removing all the test ids for this class***/
+    if (this.existingCoursesData[grade]) {
+      for (const dt of Object.keys(this.existingCoursesData[grade])) {
+        if (this.globalService.isDateAfterToday(dt)) {
+          const tests = this.existingCoursesData[grade][dt];
+          for (const test of tests) {
+            if (!this.deletedIdsBasedOnClassUnSelected.includes(test.id)) {
+              this.deletedIdsBasedOnClassUnSelected.push(test.id);
+            }
+          }
+        }
+      }
+    }
+    delete this.existingCoursesData[grade];
+    console.log(this.deletedIdsBasedOnClassUnSelected);
+    delete this.finalPeriodicTestData[grade];
   }
 
   change(value) {
@@ -200,13 +248,35 @@ export class CreatePeriodicTestsComponent implements OnInit {
   }
 
   saveAllData() {
-    //@TODO add delete functionality
     const data = [];
+    const deleteIds = [];
     for (const grade of Object.keys(this.finalPeriodicTestData)) {
       if (this.finalPeriodicTestData[grade]['data']) {
         data.push(...this.finalPeriodicTestData[grade]['data']);
+        if (this.finalPeriodicTestData[grade]['deleteTestIds'] && this.finalPeriodicTestData[grade]['deleteTestIds'].length > 0) {
+          deleteIds.push(...this.finalPeriodicTestData[grade]['deleteTestIds']);
+        }
       }
     }
+
+    console.log(deleteIds)
+    /***Which means a exsiting class is unselected, so removing those ids***/
+    deleteIds.push(...this.deletedIdsBasedOnClassUnSelected);
+
+    console.log(data);
+    console.log(deleteIds);
+    if (deleteIds.length > 0) {
+      this.settingsService.deletePeriodicEventTests(deleteIds).subscribe((res1) => {
+        this.createPeriodicTests(data);
+      }, err => {
+        this.toastr.error(err, 'Error', { closeButton: true });
+      });
+    } else {
+      this.createPeriodicTests(data);
+    }
+  }
+
+  createPeriodicTests(data) {
     this.settingsService.createPeriodicTests(this.schoolInfoId, data).subscribe((res) => {
       // this.updateTestInEditMode(res);
       this.goToAllTests();
@@ -227,8 +297,12 @@ export class CreatePeriodicTestsComponent implements OnInit {
         this.classesNames.push(element.grade);
       }
     });
-    console.log(this.classesNames);
   };
+
+  ngOnDestroy() {
+    this.subscriptionList.forEach((s) => s.unsubscribe());
+    this.subscriptionList = [];
+  }
 
 }
 
@@ -269,6 +343,7 @@ export class TestCourseAllocationDialog {
     this.dates.sort((a,b) => {return new Date(a).getTime() - new Date(b).getTime()});
     this.dates.map((date) => {
       if (!this.existingCoursesData || !this.existingCoursesData[date]) {
+        /***Means a new one***/
         this.periodicSlots[date] = {courseTeacherIds: [null], fullMarks: [null], testIds: [null]}
       } else {
         this.periodicSlots[date] = {};
@@ -331,10 +406,6 @@ export class TestCourseAllocationDialog {
       "type": "PERIODIC_TEST",
       "grade": this.selectedGrade,
       "schoolInfoId": parseInt(this.schoolInfoId),
-      "fullMarks": 100,
-      "courseTeacher": {
-        "id": 1032
-      }
     }
     for (const date of Object.keys(this.periodicSlots)) {
       const courseTeacherIds = this.periodicSlots[date]['courseTeacherIds'];
@@ -365,7 +436,7 @@ export class TestCourseAllocationDialog {
         }
       }
     }
-    console.log(data);
+    // console.log(data);
     return data;
   }
 
