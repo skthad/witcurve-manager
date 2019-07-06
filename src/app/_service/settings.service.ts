@@ -69,6 +69,10 @@ export class SettingsService {
     return this.http.post(`${environment.apiUrl}/api/events/periodic-tests?schoolInfoId=${schoolInfoId}`, body);
   }
 
+  deletePeriodicEventTests(testIds) {
+    return this.http.delete(`${environment.apiUrl}/api/events/periodic-tests/delete?ids=${testIds}`);
+  }
+
   getPeriodicTestEventsByBindingId(bindingId) {
     return this.http.get(`${environment.apiUrl}/api/events/periodic-tests/binding/${bindingId}`);
   }

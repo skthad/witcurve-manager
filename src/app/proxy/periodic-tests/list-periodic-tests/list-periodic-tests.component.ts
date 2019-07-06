@@ -1,4 +1,4 @@
-import {Component, OnInit} from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import {Router} from '@angular/router';
 import {AuthenticationService} from '../../../_service/auth.service';
 import { AuthoritiesService } from '../../../_service/authorities.service';
@@ -7,13 +7,15 @@ import { ToastrService } from 'ngx-toastr';
 import * as moment from 'moment';
 import { Subscription } from 'rxjs';
 import { ConfirmPopupService } from '../../../shared/confirm-popup/confirm-popup.service';
+import { PeriodicResultsDialog } from '../periodic-results-dialog/periodic-results-dialog';
+import { MatDialog } from '@angular/material';
 
 @Component({
   selector: 'app-list-periodic-tests',
   templateUrl: './list-periodic-tests.component.html',
   styleUrls: ['../periodic-tests.scss'],
 })
-export class ListPeriodicTestsComponent implements OnInit {
+export class ListPeriodicTestsComponent implements OnInit, OnDestroy {
   userContext: any;
   isTeachingStaff = false;
   schoolInfoId;
@@ -25,11 +27,14 @@ export class ListPeriodicTestsComponent implements OnInit {
   page = 0;
   size = 5;
 
+  staffGrades = [];
+
   testsData = [];
   subscriptionList: Subscription[] = [];
 
   constructor(
     private router: Router,
+    public dialog: MatDialog,
     private authoritiesService: AuthoritiesService,
     private staffService: StaffService,
     private toastr: ToastrService,
@@ -49,6 +54,14 @@ export class ListPeriodicTestsComponent implements OnInit {
       );
       this.schoolInfoId = localStorage.getItem('schoolInfoId');
       this.isTeachingStaff = this.userContext.currentUser.type === 'TEACHING_STAFF';
+      this.staffGrades = [];
+      if (this.userContext.staffStandards) {
+        for (const st of this.userContext.staffStandards) {
+          if (!this.staffGrades.includes(st.grade)) {
+            this.staffGrades.push(st.grade);
+          }
+        }
+      }
       this.startDate = moment(new Date(this.userContext.currentSessionStartDate)).format('YYYY-MM-DD');
       this.endDate = moment(this.userContext.currentSessionEndDate).format('YYYY-MM-DD');
       this.getPeriodicTests();
@@ -90,7 +103,23 @@ export class ListPeriodicTestsComponent implements OnInit {
   }
 
   viewOrAddMarks(test) {
+    const dialogRef = this.dialog.open(PeriodicResultsDialog, {
+      disableClose: true,
+      width: '800px',
+      data: {
+        test,
+        isTeachingStaff: this.isTeachingStaff,
+        staffGrades: this.staffGrades,
+        standardCourseMap: this.userContext.standardCourseMap,
+        staffStandards: this.userContext.staffStandards
+      }
+    });
 
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        console.log('Marks Posted');
+      }
+    });
   }
 
   showDeleteTestPopup(test) {
