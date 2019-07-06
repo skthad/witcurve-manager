@@ -27,7 +27,7 @@ export class TrackTargetComponent implements OnInit, OnDestroy {
               private staffService: StaffService,
               private toastr: ToastrService) { }
 
-  displayedColumns: string[] = ['index', 'targetPeriod', 'targetDate'];
+  displayedColumns: string[] = ['index', 'title', 'targetPeriod', 'targetDate'];
   dataSource = [];
 
   uc;
@@ -72,7 +72,7 @@ export class TrackTargetComponent implements OnInit, OnDestroy {
   }
 
   addStandardsToColumn() {
-    this.displayedColumns = ['index', 'targetPeriod', 'targetDate'];
+    this.displayedColumns = ['index', 'title', 'targetPeriod', 'targetDate'];
     for (const standard of this.standardList) {
       this.displayedColumns.push(standard.section);
     }
@@ -165,6 +165,7 @@ export class TrackTargetComponent implements OnInit, OnDestroy {
 
             const row = {
               index: subtopic.index,
+              title: subtopic.contentName,
               targetPeriod: subtopic.targetPeriods || 'Not Set',
               targetDate: targetDate ? this.formatDate(targetDate) : 'Not Set',
               isPastDate: targetDate ? (moment(targetDate).isBefore(this.currentDate)) : true
