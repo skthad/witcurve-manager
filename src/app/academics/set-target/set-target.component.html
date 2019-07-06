@@ -30,12 +30,12 @@
           {{selectedCourse.masterSubject + '(' + selectedCourse.courseCode + ')'}}
         </h3>
         <div class="content-details">
-          <mat-accordion>
+<!--          <mat-accordion>-->
             <div class="content-unit" *ngFor="let cont of modifiedCC">
-              <mat-expansion-panel>
+              <mat-expansion-panel disabled expanded>
                 <mat-expansion-panel-header>
                   <mat-panel-title *ngIf="cont.parent.contentName" >
-                    <span *ngIf="cont.parent.index" class="m-r-5">{{cont.parent.index}})  </span> <span>{{cont.parent.contentName}}</span>
+                    <span *ngIf="cont.parent.index" class="m-r-5">{{cont.parent.index}})&nbsp;  </span> <span>{{cont.parent.contentName}}</span>
                   </mat-panel-title>
                   <!--<i (click)="saveTopic(cont.parent)" class="fa fa-save font-16 link"
                      matTooltip="save/update"></i>&nbsp;&nbsp;&nbsp;-->
@@ -68,7 +68,7 @@
                 </div>
               </mat-expansion-panel>
             </div>
-          </mat-accordion>
+<!--          </mat-accordion>-->
         </div>
       </div>
     </div>
