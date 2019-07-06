@@ -208,7 +208,6 @@ export class CreatePeriodicTestsComponent implements OnInit, OnDestroy {
       }
     }
     delete this.existingCoursesData[grade];
-    console.log(this.deletedIdsBasedOnClassUnSelected);
     delete this.finalPeriodicTestData[grade];
   }
 
@@ -259,12 +258,9 @@ export class CreatePeriodicTestsComponent implements OnInit, OnDestroy {
       }
     }
 
-    console.log(deleteIds)
     /***Which means a exsiting class is unselected, so removing those ids***/
     deleteIds.push(...this.deletedIdsBasedOnClassUnSelected);
 
-    console.log(data);
-    console.log(deleteIds);
     if (deleteIds.length > 0) {
       this.settingsService.deletePeriodicEventTests(deleteIds).subscribe((res1) => {
         this.createPeriodicTests(data);
