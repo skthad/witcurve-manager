@@ -1,14 +1,12 @@
 <div *ngIf="periodicTest && periodicTest.length > 0"  style="overflow-y: auto; height: 95vh; overflow-x: hidden;">
   <h3><b>{{periodicTest[0].name}}</b></h3>
   <div *ngIf="!selectedDate">
-    <p>Please select a date</p>
+    <p>Please select a date: </p>
     <div *ngIf="test.dateList" class="margin-top-5">
-      <div *ngFor="let date of test.dateList" class="selected-date" (click)="dateSelected(date)">
+      <div *ngFor="let date of test.dateList" class="selected-date link" (click)="dateSelected(date)">
         {{moment(date).format('MMM Do, YYYY')}}
       </div>
     </div>
-
-
     <div mat-dialog-actions style="display: flex; justify-content: space-between; margin-bottom: 15px; padding-right: 10px;">
       <button mat-raised-button class="btn-primary padding-sides-45" style="visibility: hidden">Save</button>
       <button mat-stroked-button class="btn-primary-border padding-sides-45 primary-btn-blue" (click)="onCancelClick()">Cancel</button>
@@ -38,13 +36,14 @@
               </div>
             </ng-container>
             <ng-container *ngIf="!gradesWithMasterSubjects[grade][masterSubject]">
-              <div class="grade-course-empty-div">
-
+              <div class="grade-course-empty-div" style="padding: 5px;">
+                ---
               </div>
             </ng-container>
           </td>
           <td *ngIf="!isTeachingStaff">
-            <span class="link"  (click)="publishExamMarks(grade)">publish</span>
+            <button mat-raised-button class="green-background padding-sides-20" (click)="publishExamMarks(grade)">
+              Publish</button>
           </td>
         </tr>
         </tbody>
