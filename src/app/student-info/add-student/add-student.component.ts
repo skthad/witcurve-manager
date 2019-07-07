@@ -129,6 +129,24 @@ export class AddStudentComponent implements OnInit {
     this.studentInfo['dateOfBirth'] = moment(this.studentInfo['dateOfBirth']).format('YYYY-MM-DD');
     this.studentInfo['admissionDate'] = moment(this.studentInfo['admissionDate']).format('YYYY-MM-DD');
     this.studentInfo['aadhaarNo'] = this.studentInfo['aadhaarNo'] === '' ? null : this.studentInfo['aadhaarNo'];
+    this.studentInfo['email'] = this.studentInfo['email'] === '' ? null : this.studentInfo['email'];
+    this.studentInfo['fatherName'] = this.studentInfo['fatherName'] === '' ? null : this.studentInfo['fatherName'];
+    this.studentInfo['motherName'] = this.studentInfo['motherName'] === '' ? null : this.studentInfo['motherName'];
+    this.studentInfo['guardianName'] = this.studentInfo['guardianName'] === '' ? null : this.studentInfo['guardianName'];
+    this.studentInfo['bloodGroup'] = this.studentInfo['bloodGroup'] === '' ? null : this.studentInfo['bloodGroup'];
+    this.studentInfo['address2'] = this.studentInfo['address2'] === '' ? null : this.studentInfo['address2'];
+    this.studentInfo['religion'] = this.studentInfo['religion'] === '' ? null : this.studentInfo['religion'];
+    this.studentInfo['motherTongue'] = this.studentInfo['motherTongue'] === '' ? null : this.studentInfo['motherTongue'];
+    this.studentInfo['caste'] = this.studentInfo['caste'] === '' ? null : this.studentInfo['caste'];
+    this.studentInfo['subCaste'] = this.studentInfo['subCaste'] === '' ? null : this.studentInfo['subCaste'];
+    this.studentInfo['subCategory'] = this.studentInfo['subCategory'] === '' ? null : this.studentInfo['subCategory'];
+    this.studentInfo['birthPlace'] = this.studentInfo['birthPlace'] === '' ? null : this.studentInfo['birthPlace'];
+    this.studentInfo['identificationMark1'] = this.studentInfo['identificationMark1'] === '' ? null : this.studentInfo['identificationMark1'];
+    this.studentInfo['identificationMark2'] = this.studentInfo['identificationMark2'] === '' ? null : this.studentInfo['identificationMark2'];
+    this.studentInfo['previousSchoolName'] = this.studentInfo['previousSchoolName'] === '' ? null : this.studentInfo['previousSchoolName'];
+    this.studentInfo['previousSchoolAddress'] = this.studentInfo['previousSchoolAddress'] === '' ? null : this.studentInfo['previousSchoolAddress'];
+    this.studentInfo['previousSchoolStandard'] = this.studentInfo['previousSchoolStandard'] === '' ? null : this.studentInfo['previousSchoolStandard'];
+    
     if (this.studentInfo.alternateMobile1 && this.studentInfo.alternateMobile2) {
       this.studentInfo['alternateMobileNumbers'] = [this.studentInfo.alternateMobile1, this.studentInfo.alternateMobile2];
     } else if (this.studentInfo.alternateMobile1 || this.studentInfo.alternateMobile2) {
