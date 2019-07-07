@@ -37,6 +37,7 @@ export class TrackTargetComponent implements OnInit, OnDestroy {
   courseContentRaw = [];
   modifiedCC = [];
   standardList;
+  staffStandardsForCourse;
   subscriptionList = [];
   currentDate;
   staffId;
@@ -52,10 +53,19 @@ export class TrackTargetComponent implements OnInit, OnDestroy {
     this.currentDate.setHours(0, 0, 0, 0);
   }
 
-  addStandardsToColumn() {
+  setStandardList(availableStandards) {
+    this.standardList = [];
     this.displayedColumns = ['index', 'title', 'targetPeriod', 'targetDate'];
-    for (const standard of this.standardList) {
-      this.displayedColumns.push(standard);
+    if (this.staffId) {
+      for (const standard of this.staffStandardsForCourse) {
+        this.displayedColumns.push(standard.section);
+        this.standardList.push(standard.section);
+      }
+    } else {
+      for (const standard of availableStandards) {
+        this.displayedColumns.push(standard);
+        this.standardList.push(standard);
+      }
     }
   }
 
@@ -65,7 +75,7 @@ export class TrackTargetComponent implements OnInit, OnDestroy {
     this.subscriptionList.push(
       this.syllabusService.getCoursesBySchoolInfoIdandGrade(this.grade).subscribe(courses => {
         this.courseList = courses;
-        if (this.authoritiesService.isTeachingStaff()) {
+        if (this.staffId) {
           const staffCourse = this.uc.standardCourseMap;
           this.courseList = this.courseList.filter((course) => {
             // tslint:disable-next-line:forin
@@ -84,6 +94,17 @@ export class TrackTargetComponent implements OnInit, OnDestroy {
 
   onCourseChange($event, course) {
     this.selectedCourse = course;
+
+    if (this.staffId) {
+      this.staffStandardsForCourse = [];
+      const standards  = this.uc.staffStandards.filter((staffStandard) => staffStandard.grade === this.grade);
+      for (const standard of standards) {
+        if (this.uc.standardCourseMap[standard.id].some((c) => c.id === this.selectedCourse.id)) {
+          this.staffStandardsForCourse.push(standard);
+        }
+      }
+    }
+
     this.populateTable();
   }
 
@@ -123,8 +144,7 @@ export class TrackTargetComponent implements OnInit, OnDestroy {
       this.staffService.getCourseTrackByCourse(this.selectedCourse.id, this.staffId).subscribe((r) => {
         const tableData = [];
         this.courseContentRaw = r.content;
-        this.standardList = Object.keys(r.sectionTopicCountMap);
-        this.addStandardsToColumn();
+        this.setStandardList(Object.keys(r.sectionTopicCountMap));
         this.modifyCC();
 
         for (const topic of this.modifiedCC) {
@@ -141,7 +161,7 @@ export class TrackTargetComponent implements OnInit, OnDestroy {
               isPastDate: targetDate ? (moment(targetDate).isBefore(this.currentDate)) : true
             };
 
-            for (const standard of Object.keys(r.sectionTopicCountMap)) {
+            for (const standard of this.standardList) {
               row[standard] = r.sectionTopicCountMap[standard][subtopic.index];
             }
             tableData.push(row);

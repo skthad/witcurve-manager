@@ -295,7 +295,7 @@ export class StaffService {
   }
 
   getCourseTrackByCourse(courseId, staffId) {
-    return this.http.get<any>(`${environment.apiUrl}/api/courses/${courseId}/track` + (staffId ? `&staffId=${staffId}` : ``));
+    return this.http.get<any>(`${environment.apiUrl}/api/courses/${courseId}/track` + (staffId ? `?staffId=${staffId}` : ``));
   }
 
   getDailyUpdatesForStandardAndCourse(standardId, courseId) {
