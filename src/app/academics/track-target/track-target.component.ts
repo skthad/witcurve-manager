@@ -36,7 +36,7 @@ export class TrackTargetComponent implements OnInit, OnDestroy {
   selectedCourse;
   courseContentRaw = [];
   modifiedCC = [];
-  standardList = [];
+  standardList;
   subscriptionList = [];
   currentDate;
 
@@ -44,37 +44,15 @@ export class TrackTargetComponent implements OnInit, OnDestroy {
     this.uc = this.authService.getUserContext();
     if (!this.uc) {
       this.router.navigate(['/']);
-    } else {
-      this.setStandardIdList();
     }
     this.currentDate = new Date();
     this.currentDate.setHours(0, 0, 0, 0);
   }
 
-  setStandardIdList() {
-    this.standardList = [];
-    if (this.authoritiesService.isTeachingStaff()) {
-      const standards  = this.uc.staffStandards.filter((staffStandard) => staffStandard.grade === this.grade);
-      for (const standard of standards) {
-        if (this.uc.standardCourseMap[standard.id].some((course) => course.id === this.selectedCourse.id)) {
-         this.standardList.push(standard);
-        }
-      }
-      this.addStandardsToColumn();
-    } else {
-      this.subscriptionList.push(
-        this.globalService.getStandardListForSchoolInfo().subscribe((response: any[]) => {
-          this.standardList = response.filter((standard) => standard.grade === this.grade);
-          this.addStandardsToColumn();
-        })
-      );
-    }
-  }
-
   addStandardsToColumn() {
     this.displayedColumns = ['index', 'title', 'targetPeriod', 'targetDate'];
     for (const standard of this.standardList) {
-      this.displayedColumns.push(standard.section);
+      this.displayedColumns.push(standard);
     }
   }
 
@@ -102,15 +80,8 @@ export class TrackTargetComponent implements OnInit, OnDestroy {
   }
 
   onCourseChange($event, course) {
-  this.selectedCourse = course;
-  this.setStandardIdList();
-  this.subscriptionList.push(
-    this.syllabusService.getCourseContentByCourseId(this.selectedCourse.id).subscribe(courseContent => {
-      this.courseContentRaw = courseContent;
-      this.modifyCC();
-      this.populateTable();
-    })
-  );
+    this.selectedCourse = course;
+    this.populateTable();
   }
 
 
@@ -146,12 +117,12 @@ export class TrackTargetComponent implements OnInit, OnDestroy {
     this.ngOnDestroy();
     this.dataSource = [];
     this.subscriptionList.push(
-      this.getDailyUpdatesForStandards().subscribe((responseList) => {
+      this.staffService.getCourseTrackByCourse(this.selectedCourse.id).subscribe((r) => {
         const tableData = [];
-        let dailyUpdates = [];
-        for (const response of responseList) {
-          dailyUpdates = dailyUpdates.concat(response ? response.content : []);
-        }
+        this.courseContentRaw = r.content;
+        this.standardList = Object.keys(r.sectionTopicCountMap);
+        this.addStandardsToColumn();
+        this.modifyCC();
 
         for (const topic of this.modifiedCC) {
           for (const subtopic of topic.children) {
@@ -159,10 +130,6 @@ export class TrackTargetComponent implements OnInit, OnDestroy {
             if (subtopic.targetDate) {
               targetDate = moment(subtopic.targetDate, 'YYYY-MM-DD');
             }
-            // no need to check course as the courseContentId will be for the course only
-            const taggedUpdates = dailyUpdates.filter((dailyUpdate) => dailyUpdate.courseContentIds
-              && dailyUpdate.courseContentIds.indexOf(subtopic.id) > -1);
-
             const row = {
               index: subtopic.index,
               title: subtopic.contentName,
@@ -170,8 +137,9 @@ export class TrackTargetComponent implements OnInit, OnDestroy {
               targetDate: targetDate ? this.formatDate(targetDate) : 'Not Set',
               isPastDate: targetDate ? (moment(targetDate).isBefore(this.currentDate)) : true
             };
-            for (const standard of this.standardList) {
-              row[standard.section] = taggedUpdates.filter((update) => update.standardId === standard.id).length;
+
+            for (const standard of Object.keys(r.sectionTopicCountMap)) {
+              row[standard] = r.sectionTopicCountMap[standard][subtopic.index];
             }
             tableData.push(row);
           }
@@ -184,14 +152,6 @@ export class TrackTargetComponent implements OnInit, OnDestroy {
 
   formatDate(date) {
     return moment(date).format('DD/MM/YYYY');
-  }
-
-  getDailyUpdatesForStandards(): Observable<any[]> {
-    const responseList = [];
-    for (const standard of this.standardList) {
-        responseList.push(this.staffService.getDailyUpdatesForStandardAndCourse(standard.id, this.selectedCourse.id));
-    }
-    return forkJoin(responseList);
   }
 
   ngOnDestroy() {
