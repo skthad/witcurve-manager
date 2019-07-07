@@ -1,4 +1,4 @@
-<div *ngIf="!isLoggedIn" class="login-main">
+<div *ngIf="!authenticationService.isLoggedInCheck()" class="login-main">
   <div class="login-image-container">
     <span class="helper"></span>
     <img *ngIf="!attache" alt="School Logo" class="school-logo" src="../../assets/images/school-logo/witcurve.jpg">
@@ -123,7 +123,7 @@
   </div>
 </div>
 
-<div *ngIf="isLoggedIn">
+<div *ngIf="authenticationService.isLoggedInCheck()">
   <mat-toolbar class="main-nav mat-elevation-z4" color="white">
 
     <button (click)="start.toggle()" class="icon-padding" mat-icon-button>
