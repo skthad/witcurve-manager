@@ -63,50 +63,57 @@
           </tbody>
         </table>
         <div class="footer-button">
-          <button mat-raised-button class="btn-primary-border padding-sides-45 primary-btn-blue"
-                  matStepperPrevious>Back</button>
+          <button mat-raised-button class="btn-primary padding-sides-45"
+                  matStepperPrevious (click)="saveGradesDataForPeriodicTest(null)">Save</button>
           <button mat-raised-button class="btn-primary-border padding-sides-45 primary-btn-blue float-right"
                   (click)="secondStepSubmit(stepper)">Next</button>
         </div>
       </mat-step>
       <mat-step [stepControl]="" class="third-step">
         <ng-template matStepLabel>Assign subjects</ng-template>
-        <div class="third-step-header">
-          <i class="fa fa-check-circle" style="color: #79d979; font-size: 24px;" aria-hidden="true"></i> &nbsp;Subjects
-          Assigned
-          &nbsp;&nbsp;&nbsp;
-          <i class="fa fa-exclamation-circle" style="color: red; font-size: 24px;" aria-hidden="true"></i> &nbsp;Subjects
-          not assigned
-        </div>
-        <table class="table table-hover table-bordered classes-table">
+        <table class="table table-hover table-bordered margin-top-15">
           <thead>
           <tr>
             <th>Class</th>
-            <th>Status</th>
+            <th *ngFor="let grade of periodicTest['classes']" style="position: relative">
+              {{classesIdWithNames[grade]}}
+              <span class="edit-course-fa" style="position: absolute; top: 5px; right: 5px;">
+                  <i class="fa fa-pencil link" [title]="'Edit'" aria-hidden="true" (click)="selectCourseSlots(grade)"></i>
+              </span>
+            </th>
           </tr>
           </thead>
           <tbody>
-          <tr *ngFor="let grade of periodicTest['classes']">
+          <tr *ngFor="let date of selectedDates">
             <td class="class-name" style="vertical-align: middle;">
-              {{classesIdWithNames[grade]}}
+              {{moment(date).format('MMM Do, YYYY')}}
             </td>
-            <td *ngIf="finalPeriodicTestData[grade] && finalPeriodicTestData[grade]['data'] && finalPeriodicTestData[grade]['data'].length > 0">
-              <i class="fa fa-check-circle link" (click)="selectCourseSlots(grade)"
-                 style="color: #79d979; font-size: 24px;" aria-hidden="true"></i>
-            </td>
-            <td *ngIf="!finalPeriodicTestData[grade] || !finalPeriodicTestData[grade]['data'] || finalPeriodicTestData[grade]['data'].length === 0">
-              <i class="fa fa-exclamation-circle link" (click)="selectCourseSlots(grade)"
-                 style="color: red; font-size: 24px;" aria-hidden="true"></i>
-            </td>
+            <ng-container *ngFor="let grade of periodicTest['classes']">
 
+              <ng-container *ngIf="finalPeriodicTestData[grade] && finalPeriodicTestData[grade][date] && finalPeriodicTestData[grade][date].length > 0">
+                <td class="no-padding green-background" style="vertical-align: middle;">
+                  <ng-container *ngFor="let fC of finalPeriodicTestData[grade][date]; let $i = index">
+                    <div *ngIf="fC.courseTeacher && fC.courseTeacher.course" class="course-detail-div padding-5"
+                         [ngClass]="$i === finalPeriodicTestData[grade][date].length - 1 ? 'border-bottom-0' : ''">
+                      <div class="inline-block">{{fC.courseTeacher.course.masterSubject}} </div>
+                      <div class="inline-block">({{fC.courseTeacher.course.courseCode}})</div>
+                    </div>
+                  </ng-container>
+                </td>
+              </ng-container>
+
+              <ng-container *ngIf="!finalPeriodicTestData[grade] || !finalPeriodicTestData[grade][date] || finalPeriodicTestData[grade][date].length === 0">
+                <td class="red-background" style="vertical-align: middle;"></td>
+              </ng-container>
+            </ng-container>
           </tr>
           </tbody>
         </table>
         <div class="footer-button">
           <button mat-raised-button class="btn-primary-border padding-sides-45 primary-btn-blue"
                   matStepperPrevious>Back</button>
-          <button mat-raised-button class="btn-primary padding-sides-45 float-right"
-                  (click)="saveAllData()">Save</button>
+          <button mat-raised-button class="btn-primary padding-sides-45 float-right" style="display: none"
+                  (click)="goToAllTests()">All Tests</button>
         </div>
       </mat-step>
     </mat-horizontal-stepper>
