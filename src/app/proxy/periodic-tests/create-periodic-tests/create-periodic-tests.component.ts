@@ -218,6 +218,7 @@ export class CreatePeriodicTestsComponent implements OnInit, OnDestroy {
       this.selectedDates.push(day.year + '-' + (parseInt(day.month) < 10 ? '0' + parseInt(day.month): parseInt(day.month)) + '-' +
         (parseInt(day.day) < 10 ? '0' + parseInt(day.day): parseInt(day.day)));
     }
+    this.selectedDates.sort((a,b) => {return new Date(a).getTime() - new Date(b).getTime()});
   }
 
   selectCourseSlots(grade) {
