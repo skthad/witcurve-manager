@@ -156,7 +156,7 @@ export class MainComponent implements OnInit {
   canViewDD() {
     let bool = false;
     if (this.uc) {
-      const bool = ['INSTITUTE_ADMIN', 'INSTITUTE_MANAGER', 'SCHOOL_MANAGER'].includes(this.uc.currentUser.type);
+      bool = ['INSTITUTE_ADMIN', 'INSTITUTE_MANAGER', 'SCHOOL_MANAGER'].includes(this.uc.currentUser.type);
     }
 
     return bool;

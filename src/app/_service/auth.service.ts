@@ -37,7 +37,11 @@ export class AuthenticationService {
     localStorage.removeItem('user_context');
     localStorage.removeItem('token_jwt');
     localStorage.removeItem('schoolInfoId');
-    this.isLoggedIn = true;
+    this.isLoggedIn = false;
+  }
+
+  isLoggedInCheck() {
+    return this.isLoggedIn;
   }
 
   setUserContext() {
