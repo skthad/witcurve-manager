@@ -605,7 +605,15 @@ app-section-timetable {
 .csdd {
   text-align: center;
   padding-top: 30px;
-  border-top: 1px solid #dddddd;
+}
+
+.mat-dialog-title {
+  border-bottom: 1px solid #dddddd;
+  padding-bottom: 10px;
+}
+
+.mat-dialog-actions {
+  padding: 10px 0 20px !important;
 }
 
 .class-section-dropdown-divs {

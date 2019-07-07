@@ -2,7 +2,6 @@ import { Component, OnInit } from '@angular/core';
 import {StaffService} from '../../_service/staff.service';
 import {AuthenticationService} from '../../_service/auth.service';
 import {Router} from '@angular/router';
-import {ToastrService} from 'ngx-toastr';
 import {FormControl} from '@angular/forms';
 
 export interface Staff {

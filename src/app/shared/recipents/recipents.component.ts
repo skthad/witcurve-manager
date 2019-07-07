@@ -8,22 +8,23 @@ import { RecipentService } from './recipent.service';
   selector: 'app-recipent',
   templateUrl: './recipents.component.html',
   styles: [
-    `.background-w, .cs-container, .message {
-      width: 800px;
+    `.background-w, .cs-container, .message, .title {
+      width: 60% !important;
       margin: 10px auto;
       text-align: left;
       background-color: #ffffff;
     }
+
     .background-w {
       padding: 10px 20px;
     }
-    .check {
-      margin-left: 15px;
+
+    .example-margin {
+      margin-right: 10px;
     }
-    .cs-container {
-      padding: 1rem;
-      border: 1px solid #dddddd;
-      border-radius: 0.5rem;
+
+    .message, .title {
+      padding: 20px;
     }`
   ]
 })
