@@ -294,8 +294,8 @@ export class StaffService {
       + `&eventStart=${startDate}&eventEnd=${endDate}&type=ASSIGNMENT&page=${page}&size=${size}` + (staffId ? `&staffId=${staffId}` : ``));
   }
 
-  getCourseTrackByCourse(courseId) {
-    return this.http.get<any>(`${environment.apiUrl}/api/courses/${courseId}/track`);
+  getCourseTrackByCourse(courseId, staffId) {
+    return this.http.get<any>(`${environment.apiUrl}/api/courses/${courseId}/track` + (staffId ? `&staffId=${staffId}` : ``));
   }
 
   getDailyUpdatesForStandardAndCourse(standardId, courseId) {
