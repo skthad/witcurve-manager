@@ -30,12 +30,15 @@
           {{selectedCourse.masterSubject + '(' + selectedCourse.courseCode + ')'}}
         </h3>
         <div class="content-details">
-          <mat-accordion>
+<!--          <mat-accordion>-->
             <div class="content-unit" *ngFor="let cont of modifiedCC">
-              <mat-expansion-panel>
+              <mat-expansion-panel disabled expanded>
                 <mat-expansion-panel-header>
                   <mat-panel-title *ngIf="cont.parent.contentName" >
-                    <span *ngIf="cont.parent.index" class="m-r-5">{{cont.parent.index}})  </span> <span>{{cont.parent.contentName}}</span>
+                    <span class="title-span text-wrap" [title]="cont.parent.contentName">
+                      <span *ngIf="cont.parent.index" class="m-r-5">{{cont.parent.index}})&nbsp;  </span>
+                      {{cont.parent.contentName}}
+                    </span>
                   </mat-panel-title>
                   <!--<i (click)="saveTopic(cont.parent)" class="fa fa-save font-16 link"
                      matTooltip="save/update"></i>&nbsp;&nbsp;&nbsp;-->
@@ -46,7 +49,9 @@
                       <mat-card>
                         <div class="row">
                           <div class="col-3">
-                              <mat-card-subtitle class="witcurve-black">{{ch.index}}) {{ch.contentName}}</mat-card-subtitle>
+                            <mat-card-subtitle class="witcurve-black">
+                              <span class="title-span text-wrap" [title]="ch.contentName">{{ch.index}})&nbsp;{{ch.contentName}} </span>
+                            </mat-card-subtitle>
                           </div>
                           <div class="col-9 text-right">
                             <mat-form-field class="title">
@@ -68,7 +73,7 @@
                 </div>
               </mat-expansion-panel>
             </div>
-          </mat-accordion>
+<!--          </mat-accordion>-->
         </div>
       </div>
     </div>

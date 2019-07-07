@@ -40,4 +40,13 @@
       vertical-align: bottom;
     }
   }
+
+  mat-panel-title > span {
+    color: #000;
+  }
+}
+
+.title-span {
+  display: inline-block;
+  max-width: 250px;
 }
