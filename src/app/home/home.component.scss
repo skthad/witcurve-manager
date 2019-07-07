@@ -6,6 +6,7 @@
 
 .vertical-block {
   background-color: white;
+  border: solid 1.3px #afafaf;
   .content {
     padding: 15px;
     height: calc(100% - 40px) ; //subtracting header and padding from available
