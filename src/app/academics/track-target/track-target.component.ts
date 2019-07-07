@@ -39,11 +39,14 @@ export class TrackTargetComponent implements OnInit, OnDestroy {
   standardList;
   subscriptionList = [];
   currentDate;
+  staffId;
 
   ngOnInit() {
     this.uc = this.authService.getUserContext();
     if (!this.uc) {
       this.router.navigate(['/']);
+    } else if (this.uc.currentUser.type === 'TEACHING_STAFF') {
+      this.staffId = this.uc.currentUser.staffDTO.id;
     }
     this.currentDate = new Date();
     this.currentDate.setHours(0, 0, 0, 0);
@@ -117,7 +120,7 @@ export class TrackTargetComponent implements OnInit, OnDestroy {
     this.ngOnDestroy();
     this.dataSource = [];
     this.subscriptionList.push(
-      this.staffService.getCourseTrackByCourse(this.selectedCourse.id).subscribe((r) => {
+      this.staffService.getCourseTrackByCourse(this.selectedCourse.id, this.staffId).subscribe((r) => {
         const tableData = [];
         this.courseContentRaw = r.content;
         this.standardList = Object.keys(r.sectionTopicCountMap);

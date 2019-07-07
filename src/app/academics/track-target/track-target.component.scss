@@ -2,10 +2,6 @@ table {
   width: 100%;
 }
 
-.loader {
-  margin: 0 auto;
-}
-
 @mixin mat-table-columns($columns)
 {
   .mat-column-
