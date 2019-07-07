@@ -49,8 +49,16 @@ export class SettingsService {
     return this.http.delete<any>(`${environment.apiUrl}/api/events/${id}`);
   }
 
+  createConfigSettingsForSchool(schoolId, configData) {
+    return this.http.post<any>(`${environment.apiUrl}/api/config-settings/schools/${schoolId}`, configData);
+  }
+
   updateConfigSettingsForSchool(schoolId, configData) {
     return this.http.put<any>(`${environment.apiUrl}/api/config-settings/schools/${schoolId}`, configData);
+  }
+
+  deleteConfigSettingsById(schoolId, configId) {
+    return this.http.delete(`${environment.apiUrl}/api/config-settings/${configId}/schools/${schoolId}`);
   }
 
   getHolidaysAndSchoolEvents() {
