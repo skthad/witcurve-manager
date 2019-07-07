@@ -189,7 +189,8 @@ export class SyllabusComponent implements OnInit, OnDestroy {
       }
       this.subscriptionList.push(
         this.syllabusService.createOrUpdateTopicsForCourse([subtopic], this.selectedCourse.id).subscribe(data => {
-          this.getCourseContent();
+          subtopic.id = data[0].id;
+          subtopic.index =  topic.parent.index + '.' +  data[0].contentOrder;
         }, err => {
           this.toastr.error(err, 'Error', {closeButton: true});
         })
