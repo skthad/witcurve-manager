@@ -251,8 +251,17 @@ export class PeriodicResultsDialog implements OnInit, OnDestroy {
       }
       if (res2) {
         for (const d of res2) {
-          this.studentIdsWithMarksAndCourses[d.studentId].marks = d.marks;
-          this.studentIdsWithMarksAndCourses[d.studentId].studentMarksId = d.id;
+          if (this.studentIdsWithMarksAndCourses[d.studentId]) {
+            this.studentIdsWithMarksAndCourses[d.studentId].marks = d.marks;
+            this.studentIdsWithMarksAndCourses[d.studentId].studentMarksId = d.id;
+          } else {
+            // this.studentIdsWithMarksAndCourses[d.studentId] = {
+            //   student: d,
+            // };
+            // this.studentIdsWithMarksAndCourses[d.studentId].marks = d.marks;
+            // this.studentIdsWithMarksAndCourses[d.studentId].studentMarksId = d.id;
+          }
+
         }
       }
       this.isLoading = false;
