@@ -157,6 +157,7 @@ export class PeriodicResultsDialog implements OnInit, OnDestroy {
         popUpHeader: 'Publish Marks'});
   }
 
+  //@TODO change this based on periodic test publish
   confirmPublishExamMarks(grade, eventId) {
     this.examService.publishExamMarksForSlotsByGradeAndExamId(grade, eventId).subscribe(res => {
       this.toastr.success(`Exam marks published for grade: ${grade}`, 'Success', { closeButton: true });

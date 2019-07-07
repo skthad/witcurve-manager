@@ -10,6 +10,8 @@ import { Router } from '@angular/router';
 import { GlobalService } from '../../_service/global.service';
 import { ToastrService } from 'ngx-toastr';
 import { ResultsDialog } from './results-dialog/results-dialog';
+import { StaffService } from '../../_service/staff.service';
+import { PeriodicResultsDialog } from '../../proxy/periodic-tests/periodic-results-dialog/periodic-results-dialog';
 
 @Component({
   selector: 'app-results',
@@ -22,6 +24,7 @@ export class ResultsComponent implements OnInit {
   showcard;
   startDate;
   endDate;
+  moment = moment;
 
   examsData = [];
 
@@ -34,9 +37,12 @@ export class ResultsComponent implements OnInit {
   /***Exam ids which staff has elligible to add/view marks***/
   staffExamIds = [];
 
+  testsData = [];
+
   constructor(private authenticationService: AuthenticationService,
               private router: Router,
               private examService: ExamService,
+              private staffService: StaffService,
               private toastr: ToastrService,
               private globalService: GlobalService,
               public dialog: MatDialog) {
@@ -60,14 +66,8 @@ export class ResultsComponent implements OnInit {
       this.showcard = false;
       this.startDate = new Date(this.userContext.currentSessionStartDate);
       this.endDate = new Date();
-      this.getExams();
-      if (this.isTeachingStaff) {
-        const startDate= moment(this.startDate).format('YYYY-MM-DD');
-        const endDate= moment(this.endDate).format('YYYY-MM-DD');
-        this.examService.getExamIdsByStaffId(this.userContext.currentUser.staffDTO.id, startDate, endDate).subscribe((data) => {
-          this.staffExamIds = data;
-        })
-      }
+      /***ngOninit call for getExams on load***/
+      this.tabChanged({index: 0});
     }
   }
 
@@ -84,6 +84,18 @@ export class ResultsComponent implements OnInit {
     });
   }
 
+  getPeriodicTests() {
+    const startDate= moment(this.startDate).format('YYYY-MM-DD');
+    const endDate= moment(this.endDate).format('YYYY-MM-DD');
+    this.staffService.getPeriodicTests(this.schoolInfoId, startDate, endDate, this.page, this.size).subscribe((data) => {
+      this.testsData = data['content'];
+      this.totalElements = data['totalElements'];
+    }, error => {
+      this.testsData = [];
+      this.toastr.error(error, 'Error', { closeButton: true });
+    });
+  }
+
   pageChanged($e) {
     if ($e) {
       this.page = $e.pageIndex;
@@ -95,7 +107,7 @@ export class ResultsComponent implements OnInit {
     return new Date().getTime() < new Date(exam.startDate).getTime();
   }
 
-  viewOrAddMarks(exam) {
+  viewOrAddMarksForExams(exam) {
     const dialogRef = this.dialog.open(ResultsDialog, {
       disableClose: true,
       width: '800px',
@@ -113,6 +125,41 @@ export class ResultsComponent implements OnInit {
         console.log('Marks Posted');
       }
     });
+  }
+
+  viewOrAddMarksForTests(test) {
+    const dialogRef = this.dialog.open(PeriodicResultsDialog, {
+      disableClose: true,
+      width: '800px',
+      data: {
+        test,
+        isTeachingStaff: this.isTeachingStaff,
+        staffGrades: this.staffGrades,
+        standardCourseMap: this.userContext.standardCourseMap,
+        staffStandards: this.userContext.staffStandards
+      }
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        console.log('Marks Posted');
+      }
+    });
+  }
+
+  tabChanged(ev) {
+    if (ev.index === 0) {
+      this.getExams();
+      if (this.isTeachingStaff) {
+        const startDate= moment(this.startDate).format('YYYY-MM-DD');
+        const endDate= moment(this.endDate).format('YYYY-MM-DD');
+        this.examService.getExamIdsByStaffId(this.userContext.currentUser.staffDTO.id, startDate, endDate).subscribe((data) => {
+          this.staffExamIds = data;
+        })
+      }
+    } else {
+      this.getPeriodicTests();
+    }
   }
 
   buttonHideBasedOnteacher(exam) {
