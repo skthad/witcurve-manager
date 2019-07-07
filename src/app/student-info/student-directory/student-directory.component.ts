@@ -11,6 +11,7 @@ import {SelectionModel} from '@angular/cdk/collections';
 import {animate, style, transition, trigger} from '@angular/animations';
 import {MessageService} from '../../_service/message.service';
 import {AuthoritiesService} from '../../_service/authorities.service';
+import {GlobalService} from '../../_service/global.service';
 
 @Component({
   selector: 'app-student-directory',
@@ -41,7 +42,7 @@ export class StudentDirectoryComponent implements OnInit {
   };
   uc;
   roles = [];
-  displayedColumns: string[] = ['select', 'admissionId', 'name', 'roll', 'grade', 'dateOfBirth', 'mob'];
+  displayedColumns: string[] = ['select', 'admissionId', 'name', 'roll', 'grade', 'dateOfBirth', 'mob', 'action'];
   displayedCol: string[] = ['admissionId', 'name', 'dateOfBirth', 'mob', 'action'];
   dataSource: MatTableDataSource<any>;
   datasrc: MatTableDataSource<any>;
@@ -402,6 +403,19 @@ export class StudentDirectoryComponent implements OnInit {
     }
   }
 
+  openChangeCSR(row) {
+    const dialogRef = this.dialog.open(AssignStandardToStudentDialogComponent, {
+      width: '60vw',
+      data: row
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result && result.standard) {
+        this.tabChanged({index: 0});
+      }
+    });
+  }
+
   openAssignDialog(row) {
     const dialogRef = this.dialog.open(AssignStandardToStudentDialogComponent, {
       width: '60vw',
@@ -438,12 +452,32 @@ export class StudentDirectoryComponent implements OnInit {
 export class AssignStandardToStudentDialogComponent {
   grade;
   standardId;
+  section;
   rollNo;
 
   constructor(
     public dialogRef: MatDialogRef<AssignStandardToStudentDialogComponent>,
     @Inject(MAT_DIALOG_DATA) public data, private toastr: ToastrService,
-    private studentService: StudentService) {
+    private studentService: StudentService, private gs: GlobalService) {
+    if (data.roll) {
+      this.rollNo = data.roll;
+      this.grade = data.grade.split('-')[0];
+      this.section = data.grade.split('-')[1];
+      this.setStandard();
+    }
+
+    console.log(data);
+  }
+
+  setStandard () {
+    this.gs.getStandardListForSchoolInfo().subscribe(stdList => {
+      for (const std of stdList) {
+        if (std.grade === this.grade && std.section === this.section) {
+          this.standardId = std.id;
+          break;
+        }
+      }
+    });
   }
 
   changeClass($event) {

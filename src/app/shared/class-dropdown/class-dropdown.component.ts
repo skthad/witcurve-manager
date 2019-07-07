@@ -19,7 +19,6 @@ export class ClassDropdownComponent implements OnInit {
               private authenticationService: AuthenticationService) {}
 
   ngOnInit() {
-    console.log("in class");
     if (!this.isCustomGradesList) {
       this.authenticationService.getUserContextObservable().subscribe((data) => {
         if (data.currentUser.type === 'TEACHING_STAFF') {
