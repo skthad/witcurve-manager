@@ -188,6 +188,15 @@ export class AddStaffComponent implements OnInit {
     this.staffInfo['secondaryPhone'] = this.staffInfo['secondaryPhone'] === '' ? null : this.staffInfo['secondaryPhone'];
     this.staffInfo['aadhaarNo'] = this.staffInfo['aadhaarNo'] === '' ? null : this.staffInfo['aadhaarNo'];
     this.staffInfo['panNo'] = this.staffInfo['panNo'] === '' ? null : this.staffInfo['panNo'];
+    this.staffInfo['middleName'] = this.staffInfo['middleName'] === '' ? null : this.staffInfo['middleName'];
+    this.staffInfo['bloodGroup'] = this.staffInfo['bloodGroup'] === '' ? null : this.staffInfo['bloodGroup'];
+    this.staffInfo['address2'] = this.staffInfo['address2'] === '' ? null : this.staffInfo['address2'];
+    this.staffInfo['highestEducationalQualification'] = this.staffInfo['highestEducationalQualification'] === ''
+      ? null : this.staffInfo['highestEducationalQualification'];
+    this.staffInfo['bankName'] = this.staffInfo['bankName'] === '' ? null : this.staffInfo['bankName'];
+    this.staffInfo['accountName'] = this.staffInfo['accountName'] === '' ? null : this.staffInfo['accountName'];
+    this.staffInfo['accountNumber'] = this.staffInfo['accountNumber'] === '' ? null : this.staffInfo['accountNumber'];
+    this.staffInfo['ifscCode'] = this.staffInfo['ifscCode'] === '' ? null : this.staffInfo['ifscCode'];
 
     if (this.staffDBId && this.employeeFormGroup.valid) {
       this.staffService.updateStaff(this.staffInfo).subscribe(data => {
