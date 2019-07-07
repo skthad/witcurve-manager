@@ -157,6 +157,7 @@ export class PeriodicResultsDialog implements OnInit, OnDestroy {
         popUpHeader: 'Publish Marks'});
   }
 
+  //@TODO change this based on periodic test publish
   confirmPublishExamMarks(grade, eventId) {
     this.examService.publishExamMarksForSlotsByGradeAndExamId(grade, eventId).subscribe(res => {
       this.toastr.success(`Exam marks published for grade: ${grade}`, 'Success', { closeButton: true });
@@ -250,8 +251,17 @@ export class PeriodicResultsDialog implements OnInit, OnDestroy {
       }
       if (res2) {
         for (const d of res2) {
-          this.studentIdsWithMarksAndCourses[d.studentId].marks = d.marks;
-          this.studentIdsWithMarksAndCourses[d.studentId].studentMarksId = d.id;
+          if (this.studentIdsWithMarksAndCourses[d.studentId]) {
+            this.studentIdsWithMarksAndCourses[d.studentId].marks = d.marks;
+            this.studentIdsWithMarksAndCourses[d.studentId].studentMarksId = d.id;
+          } else {
+            // this.studentIdsWithMarksAndCourses[d.studentId] = {
+            //   student: d,
+            // };
+            // this.studentIdsWithMarksAndCourses[d.studentId].marks = d.marks;
+            // this.studentIdsWithMarksAndCourses[d.studentId].studentMarksId = d.id;
+          }
+
         }
       }
       this.isLoading = false;

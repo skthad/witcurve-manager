@@ -23,13 +23,14 @@
             </div>
           </ng-container>
           <ng-container *ngIf="!gradesWithMasterSubjects[grade][masterSubject]">
-            <div class="grade-course-empty-div">
-
+            <div class="grade-course-empty-div" style="padding: 5px;">
+              ---
             </div>
           </ng-container>
         </td>
         <td *ngIf="!isTeachingStaff">
-          <span class="link"  (click)="publishExamMarks(grade)">publish</span>
+          <button mat-raised-button class="green-background padding-sides-20" (click)="publishExamMarks(grade)">
+            Publish</button>
         </td>
       </tr>
       </tbody>
