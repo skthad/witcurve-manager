@@ -140,7 +140,7 @@ export class AuthoritiesService {
   }
 
   isTeachingStaff() {
-    if (this.uc.currentUser.type === 'TEACHING_STAFF') {
+    if (this.uc && this.uc.currentUser.type === 'TEACHING_STAFF') {
       return true;
     }
     return false;
