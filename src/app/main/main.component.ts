@@ -48,7 +48,7 @@ export class MainComponent implements OnInit {
               private formBuilder: FormBuilder,
               private router: Router,
               private toastr: ToastrService,
-              private authenticationService: AuthenticationService,
+              public authenticationService: AuthenticationService,
               private authoritiesService: AuthoritiesService,
               private globalService: GlobalService) {
     window['foundError'] = false;
