@@ -404,6 +404,7 @@ export class StudentDirectoryComponent implements OnInit {
   }
 
   openChangeCSR(row) {
+    row.label = 'Update Standard';
     const dialogRef = this.dialog.open(AssignStandardToStudentDialogComponent, {
       width: '60vw',
       data: row
@@ -417,6 +418,7 @@ export class StudentDirectoryComponent implements OnInit {
   }
 
   openAssignDialog(row) {
+    row.label = 'Set Standard';
     const dialogRef = this.dialog.open(AssignStandardToStudentDialogComponent, {
       width: '60vw',
       data: row
@@ -454,19 +456,19 @@ export class AssignStandardToStudentDialogComponent {
   standardId;
   section;
   rollNo;
+  label;
 
   constructor(
     public dialogRef: MatDialogRef<AssignStandardToStudentDialogComponent>,
     @Inject(MAT_DIALOG_DATA) public data, private toastr: ToastrService,
     private studentService: StudentService, private gs: GlobalService) {
+    this.label = data.label;
     if (data.roll) {
       this.rollNo = data.roll;
       this.grade = data.grade.split('-')[0];
       this.section = data.grade.split('-')[1];
       this.setStandard();
     }
-
-    console.log(data);
   }
 
   setStandard () {
