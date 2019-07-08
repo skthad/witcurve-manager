@@ -63,6 +63,13 @@ export class StaffAttendanceComponent implements OnInit {
           this.isTAEdit = true;
         }
       }
+
+      for (const stu of this.staffList) {
+        if (stu.isSaved) {
+          this.isTAEdit = false;
+          break;
+        }
+      }
     });
   }
 
@@ -188,21 +195,21 @@ export class StaffAttendanceComponent implements OnInit {
         this.staffService.updateAttendance(attPutList)
       ).subscribe(([r1, r2]) => {
         this.toastr.success('Attendance Marked', 'Success', {closeButton: true});
-        this.isTAEdit = false;
+        this.setUpTakeAttendance();
       }, err => {
         this.toastr.error(err, 'Error', { closeButton: true });
       });
     } else if (attPostList.length === 0) {
       this.staffService.updateAttendance(attPutList).subscribe(data => {
         this.toastr.success('Attendance Marked', 'Success', {closeButton: true});
-        this.isTAEdit = false;
+        this.setUpTakeAttendance();
       }, err => {
         this.toastr.error(err, 'Error', { closeButton: true });
       });
     } else {
       this.staffService.takeAttendance(attPostList).subscribe(data => {
         this.toastr.success('Attendance Marked', 'Success', {closeButton: true});
-        this.isTAEdit = false;
+        this.setUpTakeAttendance();
       }, err => {
         this.toastr.error(err, 'Error', { closeButton: true });
       });
