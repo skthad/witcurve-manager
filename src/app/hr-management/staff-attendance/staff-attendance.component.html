@@ -47,8 +47,9 @@
             <th>Employee Name</th>
             <th>Role</th>
             <th>
-              Mark Attendance&nbsp;&nbsp;
-              <span class="save-att" matTooltip="Save Attendance" (click)="saveAllAttendance()"><i class="fa fa-save"></i>&nbsp;Save</span>
+              Attendance&nbsp;&nbsp;
+              <span *ngIf="isTAEdit" class="save-att" matTooltip="Save Attendance" (click)="saveAllAttendance()"><i class="fa fa-save"></i>&nbsp;Save Attendance</span>
+              <span *ngIf="!isTAEdit" class="save-att" matTooltip="Mark Attendance" (click)="isTAEdit = !isTAEdit"><i class="fa fa-pencil"></i>&nbsp;Mark/Edit Attendance</span>
             </th>
           </tr>
           </thead>
@@ -59,7 +60,11 @@
             <td><span class="link" (click)="goToProfile(staff)">{{staff.firstName + ' ' + staff.lastName}}</span></td>
             <td>{{staff.type.split('_').join(' ')}}</td>
             <td>
-              <span class="att-btn" (click)="staff.attendance = at.value" [ngClass]="staff.attendance == at.value ? at.name.toLowerCase() : ''" *ngFor="let at of attTypes">{{at.name}}</span>
+              <ng-container *ngIf="isTAEdit">
+                <span class="att-btn" (click)="staff.attendance = at.value" [ngClass]="staff.attendance == at.value ? at.name.toLowerCase() : ''" *ngFor="let at of attTypes">{{at.name}}</span>
+              </ng-container>
+              <span  class="att-btn" *ngIf="!isTAEdit && (staff.eventId)" [ngClass]="staff.attendance.toLowerCase()">{{getAttendanceText(staff.attendance)}}</span>
+              <span  class="att-btn na-att" *ngIf="!isTAEdit && (!staff.eventId)">N/A</span>
               <!--<select *ngIf="isTAEdit" [(ngModel)]="staff.attendance">
                 <option [value]="type.value" *ngFor="let type of attTypes">{{type.name}}</option>
               </select>

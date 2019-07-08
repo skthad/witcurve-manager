@@ -112,6 +112,13 @@ export class AttendanceComponent implements OnInit {
           this.isEdit = true;
         }
       }
+
+      for (const stu of this.studentList) {
+        if (stu.isSaved) {
+          this.isEdit = false;
+          break;
+        }
+      }
     }, err => {
       this.toastr.error(err, 'Error', { closeButton: true });
     });
@@ -164,6 +171,7 @@ export class AttendanceComponent implements OnInit {
         requests
       ).subscribe(([r1, r2]) => {
         this.isAttendanceAlreadyTaken = true;
+        this.setUpTakeAttendance();
         this.isEdit = false;
         this.toastr.success('Successfully added/updated attendance', 'Success', { closeButton: true });
         const res = hasNewAttendance ? r1: [];
