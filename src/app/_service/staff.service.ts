@@ -22,6 +22,11 @@ export class StaffService {
     return this.http.get<any>(`${environment.apiUrl}/api/staff/school-info/${schoolInfoId}`);
   }
 
+  getDeactivatedStaffBySchoolInfoId() {
+    const schoolInfoId = localStorage.getItem('schoolInfoId');
+    return this.http.get<any>(`${environment.apiUrl}/api/staff/school-info/${schoolInfoId}?activated=false`);
+  }
+
   getStandardListByTeacherId(staffId) {
     return this.http.get<any>(`${environment.apiUrl}/api/standards/teachers/${staffId}`);
   }

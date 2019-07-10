@@ -26,6 +26,7 @@ import {MessageService} from '../../_service/message.service';
 })
 export class StaffDirectoryComponent implements OnInit {
   staffList = [];
+  deactivatedStaffList = [];
   staffListForTable = [];
   showSlidePane = false;
   sendMessage = false;
@@ -36,7 +37,9 @@ export class StaffDirectoryComponent implements OnInit {
     body: ''
   };
   displayedColumns: string[] = ['select', 'employeeId', 'name', 'mob', 'subjects'];
+  displayedColumnsD: string[] = ['employeeId', 'name', 'mob', 'action'];
   dataSource: MatTableDataSource<any>;
+  dataSourceD: MatTableDataSource<any>;
   @ViewChild(MatPaginator) paginator: MatPaginator;
   @ViewChild(MatSort) sort: MatSort;
   selection = new SelectionModel<any>(true, []);
@@ -46,8 +49,14 @@ export class StaffDirectoryComponent implements OnInit {
               private toastr: ToastrService, private messService: MessageService) {}
 
   ngOnInit() {
+    this.getStaffList();
+  }
+
+  getStaffList() {
     this.staffService.getStaffListBySchoolInfoId()
       .subscribe((data) => {
+        this.staffListForTable = [];
+        this.staffList = [];
         for (const staff of data) {
           this.staffListForTable.push({
             id: staff.id,
@@ -69,6 +78,32 @@ export class StaffDirectoryComponent implements OnInit {
       });
   }
 
+  tabChanged(ev) {
+    if (ev.index === 2) {
+      this.getDeactivatedStaffList();
+    } else {
+      this.getStaffList();
+    }
+  }
+
+  getDeactivatedStaffList() {
+    this.deactivatedStaffList = [];
+    this.staffService.getDeactivatedStaffBySchoolInfoId().subscribe(dsl => {
+      this.deactivatedStaffList = [];
+      for (const staff of dsl) {
+        this.deactivatedStaffList.push({
+          id: staff.id,
+          name: staff.firstName + ' ' + staff.lastName,
+          employeeId: staff.employeeId,
+          subjects: staff.subjects,
+          primaryPhone: staff.primaryPhone
+        });
+      }
+
+      this.dataSourceD = new MatTableDataSource(this.deactivatedStaffList);
+    });
+  }
+
   /** Whether the number of selected elements matches the total number of rows. */
   isAllSelected() {
     const numSelected = this.selection.selected.length;
@@ -88,6 +123,14 @@ export class StaffDirectoryComponent implements OnInit {
 
     if (this.dataSource.paginator) {
       this.dataSource.paginator.firstPage();
+    }
+  }
+
+  applyFilterD(filterValue: string) {
+    this.dataSourceD.filter = filterValue.trim().toLowerCase();
+
+    if (this.dataSourceD.paginator) {
+      this.dataSourceD.paginator.firstPage();
     }
   }
 
