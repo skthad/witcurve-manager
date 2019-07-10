@@ -37,7 +37,7 @@
                   </mat-form-field>
                   <i class="fa fa-trash link-red margin-left-5" [title]="'Delete course'"
                      (click)="deleteCourseForDate(date, $i)"></i>
-                  <div *ngIf="$i === periodicSlots[date]['courseTeacherIds'].length - 1
+                  <div *ngIf="$i === periodicSlots[date]['courseTeacherIds'].length - 1 && !periodicSlots[date]['courseTeacherIds'].includes(null)
                  && courseTeachersForGrade.length > periodicSlots[date]['courseTeacherIds'].length">
                     <button (click)="addCourseDropDownForDate(date)" class="btn-primary" mat-raised-button >
                       Add another course
