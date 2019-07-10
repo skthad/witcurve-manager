@@ -34,7 +34,9 @@ export class StudentDirectoryComponent implements OnInit {
   studentList = [];
   filter = '';
   filterU = '';
+  filterD = '';
   unassignedStudentsList = [];
+  deactivatedStudentsList = [];
   messageBody = '';
   email = {
     subject: '',
@@ -44,8 +46,10 @@ export class StudentDirectoryComponent implements OnInit {
   roles = [];
   displayedColumns: string[] = ['select', 'admissionId', 'name', 'roll', 'grade', 'dateOfBirth', 'mob', 'action'];
   displayedCol: string[] = ['admissionId', 'name', 'dateOfBirth', 'mob', 'action'];
+  displayedColD: string[] = ['admissionId', 'name', 'dateOfBirth', 'mob', 'action'];
   dataSource: MatTableDataSource<any>;
   datasrc: MatTableDataSource<any>;
+  dataSrcD: MatTableDataSource<any>;
   selection = new SelectionModel<any>(true, []);
   showSlidePane = false;
   sendMessage = false;
@@ -188,7 +192,8 @@ export class StudentDirectoryComponent implements OnInit {
           this.dataSource.paginator = this.paginator;
           this.dataSource.sort = this.sort;
           this.dataSource.filterPredicate = (data, filter) => {
-            const dataStr = data.admissionId.toLowerCase() + data.name.toLowerCase() + data.dateOfBirth + data.grade.toLowerCase() + data.phone + data.roll.toLowerCase();
+            const dataStr = data.admissionId.toLowerCase() + data.name.toLowerCase()
+              + data.dateOfBirth + data.grade.toLowerCase() + data.phone + data.roll.toLowerCase();
             return dataStr.indexOf(filter) !== -1;
           };
         });
@@ -213,11 +218,32 @@ export class StudentDirectoryComponent implements OnInit {
           this.dataSource.paginator = this.paginator;
           this.dataSource.sort = this.sort;
           this.dataSource.filterPredicate = (data, filter) => {
-            const dataStr = data.admissionId.toLowerCase() + data.name.toLowerCase() + data.dateOfBirth + data.grade.toLowerCase() + data.phone + data.roll.toLowerCase();
+            const dataStr = data.admissionId.toLowerCase() + data.name.toLowerCase()
+              + data.dateOfBirth + data.grade.toLowerCase() + data.phone + data.roll.toLowerCase();
             return dataStr.indexOf(filter) !== -1;
           };
         });
     }
+  }
+
+  getDeactivatedStudents() {
+    this.deactivatedStudentsList = [];
+    this.studentService.getDeactivatedStudentsBySchooInfolId().subscribe(dsl => {
+      this.deactivatedStudentsList = [];
+      // @ts-ignore
+      for (const stud of dsl) {
+        this.deactivatedStudentsList.push({
+          id: stud.id,
+          name: stud.firstName + ' ' + stud.lastName,
+          admissionId: stud.admissionId,
+          dateOfBirth: this.moment(stud.dateOfBirth).format('DD/MM/YYYY'),
+          sortDate: this.moment(stud.dateOfBirth).format('YYYY/MM/DD'),
+          phone: stud.registeredMobileNumber,
+        });
+      }
+
+      this.dataSrcD = new MatTableDataSource(this.deactivatedStudentsList);
+    });
   }
 
   getUnassignedStudents() {
@@ -310,7 +336,8 @@ export class StudentDirectoryComponent implements OnInit {
           this.dataSource.paginator = this.paginator;
           this.dataSource.sort = this.sort;
           this.dataSource.filterPredicate = (data, filter) => {
-            const dataStr = data.admissionId.toLowerCase() + data.name.toLowerCase() + data.dateOfBirth + data.grade.toLowerCase() + data.phone + data.roll.toLowerCase();
+            const dataStr = data.admissionId.toLowerCase() + data.name.toLowerCase()
+              + data.dateOfBirth + data.grade.toLowerCase() + data.phone + data.roll.toLowerCase();
             return dataStr.indexOf(filter) !== -1;
           };
         });
@@ -387,6 +414,14 @@ export class StudentDirectoryComponent implements OnInit {
     }
   }
 
+  applyFilterD(filterValue: string) {
+    this.dataSrcD.filter = filterValue.trim().toLowerCase();
+
+    if (this.dataSrcD.paginator) {
+      this.dataSrcD.paginator.firstPage();
+    }
+  }
+
   tabChanged(ev) {
     this.filter = '';
     this.filterU = '';
@@ -398,8 +433,10 @@ export class StudentDirectoryComponent implements OnInit {
       } else {
         this.getStudentStandardList();
       }
-    } else {
+    } else if (ev.index === 1) {
       this.getUnassignedStudents();
+    } else {
+      this.getDeactivatedStudents();
     }
   }
 

@@ -55,8 +55,12 @@ export class StudentService {
   }
 
   getStudentStandardByStandardAndStaffId(staffId, standardId) {
+    return this.http.get(`${environment.apiUrl}/api/student-standard/staff/${staffId}?standardId=${standardId}`);
+  }
+
+  getDeactivatedStudentsBySchooInfolId() {
     const schoolInfoId = localStorage.getItem('schoolInfoId');
-    return this.http.get(`${environment.apiUrl}/apistudent-standard/staff/${staffId}?standardId=${standardId}`);
+    return this.http.get(`${environment.apiUrl}/api/students/school-info/${schoolInfoId}?activated=false`);
   }
 
   getStudentAttendanceForfullYearById(id) {
