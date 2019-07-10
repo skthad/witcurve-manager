@@ -33,6 +33,8 @@
           </div>
         </form>
         <div class="footer-button">
+          <button mat-raised-button class="btn-primary-border padding-sides-45 primary-btn-blue visibility-hidden"
+                  matStepperPrevious>Back</button>
           <button mat-raised-button class="btn-primary-border padding-sides-45 primary-btn-blue float-right"
                   (click)="firstStepSubmit(stepper)">Next</button>
         </div>
@@ -63,8 +65,10 @@
           </tbody>
         </table>
         <div class="footer-button">
+          <button mat-raised-button class="btn-primary-border padding-sides-45 primary-btn-blue"
+                  matStepperPrevious>Back</button>
           <button mat-raised-button class="btn-primary padding-sides-45"
-                  matStepperPrevious (click)="saveGradesDataForPeriodicTest(null)">Save</button>
+                  matStepperPrevious (click)="saveGradesDataForPeriodicTest(stepper, true)">Save</button>
           <button mat-raised-button class="btn-primary-border padding-sides-45 primary-btn-blue float-right"
                   (click)="secondStepSubmit(stepper)">Next</button>
         </div>
@@ -89,8 +93,9 @@
               {{moment(date).format('MMM Do, YYYY')}}
             </td>
             <ng-container *ngFor="let grade of periodicTest['classes']">
-
-              <ng-container *ngIf="finalPeriodicTestData[grade] && finalPeriodicTestData[grade][date] && finalPeriodicTestData[grade][date].length > 0">
+              <ng-container *ngIf="finalPeriodicTestData[grade] &&
+              finalPeriodicTestData[grade][date] && finalPeriodicTestData[grade][date].length > 0 &&
+              finalPeriodicTestData[grade][date][0].courseTeacher">
                 <td class="no-padding green-background" style="vertical-align: middle;">
                   <ng-container *ngFor="let fC of finalPeriodicTestData[grade][date]; let $i = index">
                     <div *ngIf="fC.courseTeacher && fC.courseTeacher.course" class="course-detail-div padding-5"
@@ -102,7 +107,9 @@
                 </td>
               </ng-container>
 
-              <ng-container *ngIf="!finalPeriodicTestData[grade] || !finalPeriodicTestData[grade][date] || finalPeriodicTestData[grade][date].length === 0">
+              <ng-container *ngIf="!finalPeriodicTestData[grade] ||
+              !finalPeriodicTestData[grade][date] || finalPeriodicTestData[grade][date].length === 0 ||
+              !finalPeriodicTestData[grade][date][0].courseTeacher">
                 <td class="red-background" style="vertical-align: middle;"></td>
               </ng-container>
             </ng-container>

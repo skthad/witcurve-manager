@@ -24,3 +24,9 @@
 .table-bordered td, .table-bordered th {
   border: 3px solid #dee2e6;
 }
+
+.footer-button {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
