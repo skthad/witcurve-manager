@@ -35,6 +35,10 @@ export class StudentService {
     return this.http.delete(`${environment.apiUrl}/api/students/${id}`);
   }
 
+  reActivateStudentById(id) {
+    return this.http.patch(`${environment.apiUrl}/api/students/${id}/activate`, {});
+  }
+
   getStudentStandardListBySchoolInfoId() {
     const schoolInfoId = localStorage.getItem('schoolInfoId');
     return this.http.get<any>(`${environment.apiUrl}/api/student-standard/school-info/${schoolInfoId}`);
