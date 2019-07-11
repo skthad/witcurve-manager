@@ -1,15 +1,33 @@
 <div mat-dialog-title>
-  <div mat-card-avatar class="he-avatar-image"></div>
-  <div class="inline-block" style="vertical-align: top;">{{pcd.name}}</div>
+  <!--<div mat-card-avatar class="he-avatar-image"></div>-->
+  <div class="inline-block" style="vertical-align: top;">{{pcd.payrollDetails.staff.firstName + ' ' + pcd.payrollDetails.staff.lastName}}</div>
 </div>
 <div mat-dialog-content>
   <div class="cont-wrap">
     <div class="payable">
       <div class="head">
         Payable Days
+        <span class="pull-right blue">
+          {{pcd.onTimeDays + pcd.graceDays + pcd.lateDays + pcd.nonWorkingDays}}
+        </span>
       </div>
       <div class="content">
-        alllooowww
+        <div class="margin-bottom-5">
+          Non Working Days
+          <span class="pull-right">{{pcd.nonWorkingDays}}</span>
+        </div>
+        <div class="margin-bottom-5">
+          On Time
+          <span class="pull-right">{{pcd.onTimeDays}}</span>
+        </div>
+        <div class="margin-bottom-5">
+          Grace
+          <span class="pull-right">{{pcd.graceDays}}</span>
+        </div>
+        <div class="margin-bottom-5">
+          Late
+          <span class="pull-right">{{pcd.lateDays}}</span>
+        </div>
       </div>
     </div>
 

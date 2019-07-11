@@ -20,8 +20,8 @@ export class StaffPayrollComponent implements OnInit {
   uc;
   schoolInfoId;
   staffList;
-  selectedPayroll;
-  staffListWithAttendance;
+  selectedPayrollCycle;
+  staffPayrollList;
   moment = moment;
 
   constructor(private authService: AuthenticationService, private router: Router,
@@ -45,75 +45,20 @@ export class StaffPayrollComponent implements OnInit {
         for (const pp of this.payrollCycleInfo) {
           const currentDate = new Date();
           if (this.moment(currentDate).format('MMMM').toUpperCase() === pp.month) {
-            this.selectedPayroll = pp;
+            this.selectedPayrollCycle = pp;
+            break;
           }
         }
-        this.getStaffAttendance();
+        this.getAllStaffPayroll();
       });
     }
   }
 
-  getStaffAttendance() {
-    forkJoin(
-      this.staffService.getStaffListBySchoolInfoId(),
-      this.staffService.getAttendanceForSchoolInfoInDateRange(this.selectedPayroll.cycleStart, this.selectedPayroll.cycleEnd)
-    ).subscribe(([r1, r2]) => {
-      this.staffList = r1;
-      for (const st of this.staffList) {
-        st.present = 0;
-        st.absent = 0;
-        st.grace = 0;
-        st.late = 0;
-        for (const key in r2) {
-          if (key === '' + st.id) {
-            for (const att of r2[key]) {
-              switch (att.attendanceType) {
-                case 'PRESENT':
-                  st.present++;
-                  break;
-                case 'ABSENT':
-                  st.absent++;
-                  break;
-                case 'GRACE':
-                  st.grace++;
-                  break;
-                case 'LATE':
-                  st.late++;
-                  break;
-              }
-            }
-          }
-        }
-      }
-    });
-    /*this.staffService.getAttendanceForSchoolInfoInDateRange(this.selectedPayroll.cycleStart, this.selectedPayroll.cycleEnd)
+  getAllStaffPayroll() {
+    this.staffService.getPayrollForAllStaffsBySchoolInfoId(this.selectedPayrollCycle.id)
       .subscribe(data => {
-        this.formatAttendanceForPayroll(data);
-      });*/
-  }
-
-  formatAttendanceForPayroll(data) {
-    const dataArray = [];
-    for (const key in data) {
-      const dp = data[key];
-      const obj = {
-        name: dp[0].staffName,
-        staffId: dp[0].staffId,
-        noOfAbsent: 0,
-        noOfPresent: 0,
-      };
-
-      for (const d of dp) {
-        if (d.attendanceType === 'ABSENT') {
-          obj.noOfAbsent++;
-        } else {
-          obj.noOfPresent++;
-        }
-      }
-
-      dataArray.push(obj);
-    }
-    this.staffListWithAttendance = dataArray;
+        this.staffPayrollList = data;
+      });
   }
 
   openPayrollDialog(pcd) {

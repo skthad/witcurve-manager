@@ -107,7 +107,6 @@ export class StaffService {
   }
 
   getTodaysAttendance() {
-    const uc = this.authService.getUserContext();
     const toDate = moment().format('YYYY-MM-DD');
     const fromDate = moment().format('YYYY-MM-DD');
     const schoolInfoId = localStorage.getItem('schoolInfoId');
@@ -121,6 +120,11 @@ export class StaffService {
 
   updateAttendance(attData) {
     return this.http.put<any>(`${environment.apiUrl}/api/events?schoolInfoId=${this.schoolInfoId}`, attData);
+  }
+
+  getPayrollForAllStaffsBySchoolInfoId(payrollId) {
+    const schoolInfoId = localStorage.getItem('schoolInfoId');
+    return this.http.get(`${environment.apiUrl}/api/payrolls/school-info/${schoolInfoId}/payroll-cycle/${payrollId}`);
   }
 
   getStaffLeaveLetters() {
