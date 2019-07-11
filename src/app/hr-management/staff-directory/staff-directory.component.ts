@@ -1,5 +1,5 @@
 import {Component, OnInit, ViewChild} from '@angular/core';
-import {MatPaginator, MatSort, MatTableDataSource} from '@angular/material';
+import {MatDialog, MatPaginator, MatSort, MatTableDataSource} from '@angular/material';
 import {StaffService} from '../../_service/staff.service';
 import {Router} from '@angular/router';
 import {ExcelService} from '../../_service/excel.service';
@@ -7,6 +7,7 @@ import {SelectionModel} from '@angular/cdk/collections';
 import {ToastrService} from 'ngx-toastr';
 import {animate, style, transition, trigger} from '@angular/animations';
 import {MessageService} from '../../_service/message.service';
+import {ConfirmationDialogComponent} from '../../shared/confirmation-dialog/confirmation-dialog.component';
 
 @Component({
   selector: 'app-staff-directory',
@@ -46,7 +47,8 @@ export class StaffDirectoryComponent implements OnInit {
 
   constructor(private staffService: StaffService, private router: Router,
               private excelService: ExcelService,
-              private toastr: ToastrService, private messService: MessageService) {}
+              private toastr: ToastrService, private messService: MessageService,
+              public dialog: MatDialog) {}
 
   ngOnInit() {
     this.getStaffList();
@@ -79,11 +81,29 @@ export class StaffDirectoryComponent implements OnInit {
   }
 
   tabChanged(ev) {
-    if (ev.index === 2) {
+    if (ev.index === 1) {
       this.getDeactivatedStaffList();
     } else {
       this.getStaffList();
     }
+  }
+
+  reActivateStaff(row) {
+    console.log(row);
+    const dialogRef = this.dialog.open(ConfirmationDialogComponent, {
+      width: '400px',
+      data: 'Do you confirm reactivating staff named ' + row.name,
+    });
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        this.staffService.reActivateStaffById(row.id).subscribe(data => {
+          this.toastr.success('Student Reactivated', 'Success', {closeButton: true});
+          this.getDeactivatedStaffList();
+        }, err => {
+          this.toastr.error(err, 'Error', {closeButton: true});
+        });
+      }
+    });
   }
 
   getDeactivatedStaffList() {

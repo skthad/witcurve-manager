@@ -12,6 +12,7 @@ import {animate, style, transition, trigger} from '@angular/animations';
 import {MessageService} from '../../_service/message.service';
 import {AuthoritiesService} from '../../_service/authorities.service';
 import {GlobalService} from '../../_service/global.service';
+import {ConfirmationDialogComponent} from '../../shared/confirmation-dialog/confirmation-dialog.component';
 
 @Component({
   selector: 'app-student-directory',
@@ -450,6 +451,24 @@ export class StudentDirectoryComponent implements OnInit {
     dialogRef.afterClosed().subscribe(result => {
       if (result && result.standard) {
         this.tabChanged({index: 0});
+      }
+    });
+  }
+
+  reActivateStudent(row) {
+    console.log(row);
+    const dialogRef = this.dialog.open(ConfirmationDialogComponent, {
+      width: '400px',
+      data: 'Do you confirm reactivating student named ' + row.name,
+    });
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        this.studentService.reActivateStudentById(row.id).subscribe(data => {
+          this.toastr.success('Student Reactivated', 'Success', {closeButton: true});
+          this.getDeactivatedStudents();
+        }, err => {
+          this.toastr.error(err, 'Error', {closeButton: true});
+        });
       }
     });
   }

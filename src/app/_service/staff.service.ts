@@ -43,6 +43,10 @@ export class StaffService {
     return this.http.delete(`${environment.apiUrl}/api/staff/${id}`);
   }
 
+  reActivateStaffById(id) {
+    return this.http.patch(`${environment.apiUrl}/api/staff/${id}/activate`, {});
+  }
+
   getStaffAttendanceForfullYearById(id) {
     const toDate = moment().format('YYYY-MM-DD');
     const fromDate = moment().subtract(396, 'days').format('YYYY-MM-DD');
