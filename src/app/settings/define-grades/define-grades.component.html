@@ -11,7 +11,7 @@
         </mat-option>
       </mat-select>
     </mat-form-field>&nbsp;&nbsp;
-    <span (click)="addRow()" class="pull-right link"><i class="fa fa-plus"></i>&nbsp;Add</span>
+    <span matTooltip="Add New Grade" (click)="addRow()" class="pull-right link"><i class="fa fa-plus"></i>&nbsp;Add</span>
   </div>
 
   <div class="g-scale">
@@ -29,12 +29,13 @@
         </mat-form-field>
       </div>
       <div class="col-md-2">
-        <i class="fa fa-trash link-red grade-trash pull-right" (click)="deleteRow(i)"></i>
+        <i matTooltip="Delete" class="fa fa-trash link-red grade-trash pull-right" (click)="deleteRow(i)"></i>
+        <i matTooltip="Save" class="fa fa-save link grade-trash pull-right margin-right-10" (click)="saveRow(i)"></i>
       </div>
     </div>
   </div>
 
-  <div class="text-center margin-top-20">
+  <!--<div class="text-center margin-top-20">
     <button mat-raised-button color="primary" (click)="saveGradeDefinition()">Submit</button>
-  </div>
+  </div>-->
 </div>
