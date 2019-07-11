@@ -7,6 +7,7 @@ import {ToastrService} from 'ngx-toastr';
 import {StaffService} from '../../_service/staff.service';
 import {MAT_DIALOG_DATA, MatDialog, MatDialogRef} from '@angular/material';
 import { AuthoritiesService } from '../../_service/authorities.service';
+import {forkJoin} from 'rxjs';
 
 @Component({
   selector: 'app-staff-payroll',
@@ -18,6 +19,7 @@ export class StaffPayrollComponent implements OnInit {
   payrollCycleInfo;
   uc;
   schoolInfoId;
+  staffList;
   selectedPayroll;
   staffListWithAttendance;
   moment = moment;
@@ -52,10 +54,42 @@ export class StaffPayrollComponent implements OnInit {
   }
 
   getStaffAttendance() {
-    this.staffService.getAttendanceForSchoolInfoInDateRange(this.selectedPayroll.cycleStart, this.selectedPayroll.cycleEnd)
+    forkJoin(
+      this.staffService.getStaffListBySchoolInfoId(),
+      this.staffService.getAttendanceForSchoolInfoInDateRange(this.selectedPayroll.cycleStart, this.selectedPayroll.cycleEnd)
+    ).subscribe(([r1, r2]) => {
+      this.staffList = r1;
+      for (const st of this.staffList) {
+        st.present = 0;
+        st.absent = 0;
+        st.grace = 0;
+        st.late = 0;
+        for (const key in r2) {
+          if (key === '' + st.id) {
+            for (const att of r2[key]) {
+              switch (att.attendanceType) {
+                case 'PRESENT':
+                  st.present++;
+                  break;
+                case 'ABSENT':
+                  st.absent++;
+                  break;
+                case 'GRACE':
+                  st.grace++;
+                  break;
+                case 'LATE':
+                  st.late++;
+                  break;
+              }
+            }
+          }
+        }
+      }
+    });
+    /*this.staffService.getAttendanceForSchoolInfoInDateRange(this.selectedPayroll.cycleStart, this.selectedPayroll.cycleEnd)
       .subscribe(data => {
         this.formatAttendanceForPayroll(data);
-      });
+      });*/
   }
 
   formatAttendanceForPayroll(data) {
