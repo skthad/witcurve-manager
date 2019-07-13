@@ -25,6 +25,10 @@ export class SettingsService {
     return this.http.post<any>(`${environment.apiUrl}/api/event-content/events/${eventId}`, courseContents);
   }
 
+  unlinkCourseContent(eventId) {
+    return this.http.delete<any>(`${environment.apiUrl}/api/event-content/events/${eventId}`);
+  }
+
   linkCourseContenttoEcd(courseContents, ecdId) {
     return this.http.post<any>(`${environment.apiUrl}/api/event-content/ecd/${ecdId}`, courseContents);
   }

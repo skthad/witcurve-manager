@@ -173,7 +173,6 @@ export class CreateTestComponent implements OnInit, OnDestroy {
         }
       }
     }
-    console.log(this.allCourseContents);
   }
 
   getParentCourseLabel(parentContentId) {

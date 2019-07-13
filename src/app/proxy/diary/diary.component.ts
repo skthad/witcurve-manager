@@ -134,7 +134,6 @@ export class DiaryComponent implements OnInit {
     this.scdCourses = [];
     this.requestDataFromMultipleSources().subscribe(responseList => {
       this.isClassesAvailableForToday = false;
-      console.log(responseList);
       const courseContentRequests = [];
       const eventIds = [];
       if (this.isToday) {
@@ -286,9 +285,6 @@ export class DiaryComponent implements OnInit {
   }
 
   submitDiary(diaryData) {
-    if (!diaryData.selectedCourseContents || diaryData.selectedCourseContents.length === 0) {
-      return;
-    }
     if (!diaryData.description || diaryData.description === '') {
       this.toastr.error('Please add description', 'Error', { closeButton: true });
       return;
@@ -306,26 +302,40 @@ export class DiaryComponent implements OnInit {
     };
     if (diaryData.isNew) {
       this.staffService.createEvents([event]).subscribe((data) => {
-        const courseContents = this.getCourseContentData(diaryData.selectedCourseContents, data[0].id);
-        this.settingsService.linkCourseContent(courseContents, data[0].id).subscribe((d) => {
+        if (diaryData.selectedCourseContents && diaryData.selectedCourseContents.length > 0) {
+          const courseContents = this.getCourseContentData(diaryData.selectedCourseContents, data[0].id);
+          this.settingsService.linkCourseContent(courseContents, data[0].id).subscribe((d) => {
+            this.toastr.success('Diary Added', 'Success', { closeButton: true });
+            this.updatedDiaryData();
+          }, (err) => {
+            this.toastr.error(err, 'Error', { closeButton: true });
+          });
+        } else {
           this.toastr.success('Diary Added', 'Success', { closeButton: true });
           this.updatedDiaryData();
-        }, (err) => {
-          this.toastr.error(err, 'Error', { closeButton: true });
-        });
+        }
       }, (err) => {
         this.toastr.error(err, 'Error', { closeButton: true });
       });
     } else {
       event['id'] = diaryData.id;
       this.staffService.updateEvents([event]).subscribe((data) => {
-        const courseContents = this.getCourseContentData(diaryData.selectedCourseContents, data[0].id);
-        this.settingsService.linkCourseContent(courseContents, data[0].id).subscribe((d) => {
-          this.toastr.success('Diary Updated', 'Success', { closeButton: true });
-          this.updatedDiaryData();
-        }, (err) => {
-          this.toastr.error(err, 'Error', { closeButton: true });
-        });
+        if (diaryData.selectedCourseContents && diaryData.selectedCourseContents.length > 0) {
+          const courseContents = this.getCourseContentData(diaryData.selectedCourseContents, data[0].id);
+          this.settingsService.linkCourseContent(courseContents, data[0].id).subscribe((d) => {
+            this.toastr.success('Diary Updated', 'Success', {closeButton: true});
+            this.updatedDiaryData();
+          }, (err) => {
+            this.toastr.error(err, 'Error', {closeButton: true});
+          });
+        } else {
+          this.settingsService.unlinkCourseContent(data[0].id).subscribe((d) => {
+            this.toastr.success('Diary Updated', 'Success', {closeButton: true});
+            this.updatedDiaryData();
+          }, (err) => {
+            this.toastr.error(err, 'Error', {closeButton: true});
+          });
+        }
       }, (err) => {
         this.toastr.error(err, 'Error', { closeButton: true });
       });

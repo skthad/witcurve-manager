@@ -15,7 +15,7 @@
   <div class="row" *ngIf="!isLoading">
     <div class="col-md-6">
       <div class="date-assignment-div">
-        <b>Date:</b>&nbsp;
+        <b>Submission  Date:</b>&nbsp;
         <mat-form-field class="input-fields">
           <input matInput [(ngModel)]="assignment.date" [min]="minDate"
                  [max]="maxDate" [matDatepicker]="picker1" placeholder="Date(DD/MM/YYYY)" (dateChange)="dateChanged()">
