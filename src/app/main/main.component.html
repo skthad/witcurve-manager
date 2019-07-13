@@ -304,8 +304,8 @@
                 <a [routerLink]="['/academics/exam']" class="side-nav-details" routerLinkActive="active">
                   &nbsp;Exam
                 </a>
-                <a [routerLink]="['/academics/results']" class="side-nav-details" routerLinkActive="active">
-                  &nbsp;Results
+                <a [routerLink]="['/academics/periodic-tests']" class="side-nav-details" routerLinkActive="active">
+                  &nbsp;Periodic Tests
                 </a>
                 <a *ngIf="authoritiesService.isCurriculumSetupManager() && !authoritiesService.isTeachingStaff()"
                    [routerLink]="['/academics/set_target']" class="side-nav-details" routerLinkActive="active">
@@ -416,12 +416,11 @@
                 <a [routerLink]="['/proxy/tests']" class="side-nav-details" routerLinkActive="active">
                   &nbsp;Tests
                 </a>
-                <!--@TODO uncomment when periodic tests is implemented-->
-                <a [routerLink]="['/proxy/periodic-tests']" class="side-nav-details" routerLinkActive="active">
-                  &nbsp;Periodic Tests
-                </a>
                 <a [routerLink]="['/proxy/assignments']" class="side-nav-details" routerLinkActive="active">
                   &nbsp;Assignments
+                </a>
+                <a [routerLink]="['/proxy/results']" class="side-nav-details" routerLinkActive="active">
+                  &nbsp;Results
                 </a>
                 <a [routerLink]="['/proxy/diary']" class="side-nav-details" routerLinkActive="active">
                   &nbsp;Diary

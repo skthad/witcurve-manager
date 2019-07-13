@@ -7,7 +7,7 @@ import { ToastrService } from 'ngx-toastr';
 import * as moment from 'moment';
 import { Subscription } from 'rxjs';
 import { ConfirmPopupService } from '../../../shared/confirm-popup/confirm-popup.service';
-import { PeriodicResultsDialog } from '../periodic-results-dialog/periodic-results-dialog';
+import { PeriodicResultsDialogComponent } from '../periodic-results-dialog/periodic-results-dialog.component';
 import { MatDialog } from '@angular/material';
 
 @Component({
@@ -69,7 +69,7 @@ export class ListPeriodicTestsComponent implements OnInit, OnDestroy {
   }
 
   goToTestCreation() {
-    this.router.navigate(['/proxy/periodic-tests/create'], {queryParams : {edit: false}});
+    this.router.navigate(['/academics/periodic-tests/create'], {queryParams : {edit: false}});
   }
 
   pageChanged($e) {
@@ -98,12 +98,12 @@ export class ListPeriodicTestsComponent implements OnInit, OnDestroy {
   }
 
   editTest(test) {
-    this.router.navigate(['/proxy/periodic-tests/create'], {queryParams : {bindingId: test.bindingId}});
+    this.router.navigate(['/academics/periodic-tests/create'], {queryParams : {bindingId: test.bindingId}});
 
   }
 
   viewOrAddMarks(test) {
-    const dialogRef = this.dialog.open(PeriodicResultsDialog, {
+    const dialogRef = this.dialog.open(PeriodicResultsDialogComponent, {
       disableClose: true,
       width: '800px',
       data: {

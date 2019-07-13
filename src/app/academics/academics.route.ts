@@ -2,7 +2,6 @@ import {Routes} from '@angular/router';
 import {AcademicsComponent} from './academics.component';
 import {MarksEntryComponent} from './exam/marks-entry/marks-entry.component';
 import {SyllabusComponent} from './syllabus/syllabus.component';
-import {ResultsComponent} from './results/results.component';
 import {AcademicsGuard} from '../_guards/academics.guard';
 import {ExamComponent} from './exam/exam.component';
 import {ListExamComponent} from './exam/list-exam/list-exam.component';
@@ -12,6 +11,9 @@ import {SetTargetComponent} from './set-target/set-target.component';
 import {TrackTargetComponent} from './track-target/track-target.component';
 import {AdminAnyGuard, SchoolTeacherGuard} from '../_guards/role-auth.guard';
 import {AdminStaffTimeTableComponent} from './admin-staff-time-table/admin-staff-time-table.component';
+import {ListPeriodicTestsComponent} from './periodic-tests/list-periodic-tests/list-periodic-tests.component';
+import {CreatePeriodicTestsComponent} from './periodic-tests/create-periodic-tests/create-periodic-tests.component';
+import {PeriodicTestsComponent} from './periodic-tests/periodic-tests.component';
 
 const EXAM_CHILD_ROUTES: Routes = [{
   path: '',
@@ -42,6 +44,28 @@ const EXAM_CHILD_ROUTES: Routes = [{
 },
 ];
 
+const PERIODIC_TESTS_ROUTES: Routes = [
+  {
+    path: '',
+    redirectTo: 'list',
+    pathMatch: 'full',
+  }, {
+    path: 'list',
+    component: ListPeriodicTestsComponent,
+    data: {
+      authorities: [],
+      breadcrumb: 'All Periodic Tests'
+    }
+  }, {
+    path: 'create',
+    component: CreatePeriodicTestsComponent,
+    data: {
+      authorities: [],
+      breadcrumb: 'Create Periodic Test'
+    }
+  }
+];
+
 const CHILD_ROUTES: Routes = [{
   path: '',
   redirectTo: 'attendance',
@@ -53,13 +77,6 @@ const CHILD_ROUTES: Routes = [{
     authorities: [],
     pageTitle: 'syllabus.title',
     breadcrumb: 'Syllabus'
-  }
-}, {
-  path: 'results',
-  component: ResultsComponent,
-  data: {
-    authorities: [],
-    breadcrumb: 'Results'
   }
 },
   {
@@ -104,7 +121,15 @@ const CHILD_ROUTES: Routes = [{
       authorities: [],
       breadcrumb: 'Staff Time Table'
     }
-  },
+  }, {
+    path: 'periodic-tests',
+    component: PeriodicTestsComponent,
+    data: {
+      authorities: [],
+      breadcrumb: 'Periodic Tests'
+    },
+    children: PERIODIC_TESTS_ROUTES,
+  }
 ];
 
 export const ACADEMICS_ROUTE: Routes = [{

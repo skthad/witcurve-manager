@@ -80,10 +80,8 @@
               </mat-card-content>
               <div class="diary-footer-view" *ngIf="isToday">
                 <button  mat-raised-button class="btn-primary padding-sides-45"
-                         [ngClass]="!diary.selectedCourseContents || diary.selectedCourseContents.length === 0 ? 'invalid-submit': ''"
                          *ngIf="diary.isNew" (click)="submitDiary(diary)">SUBMIT</button>
                 <button  mat-raised-button class="btn-primary padding-sides-45"
-                         [ngClass]="!diary.selectedCourseContents || diary.selectedCourseContents.length === 0 ? 'invalid-submit': ''"
                          *ngIf="!diary.isNew" [ngClass]="!diary.isEditable ? 'visibility-hidden' : ''"
                         (click)="submitDiary(diary)">UPDATE</button>
               </div>

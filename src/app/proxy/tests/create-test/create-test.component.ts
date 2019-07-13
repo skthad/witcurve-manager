@@ -1,4 +1,4 @@
-import { Component, Input, OnDestroy, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core';
 import { AuthenticationService } from '../../../_service/auth.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
@@ -30,9 +30,9 @@ export class CreateTestComponent implements OnInit, OnDestroy {
   userContext;
   maxDate = new Date();
   minDate = new Date();
-  standardId;
-  courseId;
-  eventId;
+  @Input() standardId;
+  @Input() courseId;
+  @Input() eventId;
   allScdsData = [];
   daysOfWeek = ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY'];
   /***These are scds based on course***/
@@ -50,6 +50,9 @@ export class CreateTestComponent implements OnInit, OnDestroy {
   standardName = '';
   course = null;
   isTeachingStaff;
+  isCustomTopic = false;
+  customSyllabus = null;
+  @Output() cancelEvent = new EventEmitter();
 
   constructor(private authenticationService: AuthenticationService,
               private router: Router,
@@ -69,9 +72,11 @@ export class CreateTestComponent implements OnInit, OnDestroy {
     } else {
       this.schoolInfoId = localStorage.getItem('schoolInfoId');
       this.maxDate = new Date(this.userContext.currentSessionEndDate);
-      this.standardId = this.route.snapshot.queryParamMap.get('standardId');
-      this.courseId = this.route.snapshot.queryParamMap.get('courseId');
-      this.eventId = this.route.snapshot.queryParamMap.get('id');
+      if (!this.standardId) {
+        this.standardId = this.route.snapshot.queryParamMap.get('standardId');
+        this.courseId = this.route.snapshot.queryParamMap.get('courseId');
+        this.eventId = this.route.snapshot.queryParamMap.get('id');
+      }
       this.isTeachingStaff = this.userContext.currentUser.type === 'TEACHING_STAFF';
       this.globalService.getStandardListForSchoolInfo().subscribe((data) => {
         this.standardName = this.globalService.getStandardNameFromStandardId(parseInt(this.standardId));
@@ -85,10 +90,16 @@ export class CreateTestComponent implements OnInit, OnDestroy {
        this.isEdit = true;
        this.settingsService.getEvent(this.eventId).subscribe((data) => {
          this.test = data;
-         this.syllabusService.getCourseContentsByCourseForATeacher(this.courseId).subscribe((res) => {
-           this.updateCourseContentObj(res);
-           this.updateCourseContentLabels(data.courseContentIds);
-         });
+         if (this.test['keywords'] && this.test['keywords'].length > 0) {
+           this.isCustomTopic = true;
+           this.customSyllabus = this.test['keywords'][0];
+         }
+         if (!this.isCustomTopic) {
+           this.syllabusService.getCourseContentsByCourseForATeacher(this.courseId).subscribe((res) => {
+             this.updateCourseContentObj(res);
+             this.updateCourseContentLabels(data.courseContentIds);
+           });
+         }
        });
         this.subscriptionList.push(this.confirmPopupService.confirmDelete.subscribe((test) => {
           this.removeTest(test);
@@ -191,8 +202,8 @@ export class CreateTestComponent implements OnInit, OnDestroy {
     this.isLoading = false;
   }
 
-  cancelCreateorEdit() {
-    this.router.navigate(['/proxy/tests']);
+  cancelCreateorEdit(data?) {
+    this.cancelEvent.emit(data);
   }
 
   saveTest(test) {
@@ -214,8 +225,12 @@ export class CreateTestComponent implements OnInit, OnDestroy {
       this.toastr.error('Please select a slot', 'Error', { closeButton: true });
       return;
     }
-    if (!this.isEdit && (!finalTestObj.topics || finalTestObj.topics.length === 0)) {
-      this.toastr.error('Please select a topic', 'Error', { closeButton: true });
+    if (!this.isEdit && !this.isCustomTopic && (!finalTestObj.topics || finalTestObj.topics.length === 0)) {
+      this.toastr.error('Please select a topic/add custom syllabus', 'Error', { closeButton: true });
+      return;
+    }
+    if (!this.isEdit && this.isCustomTopic && (!this.customSyllabus)) {
+      this.toastr.error('Please add a custom syllabus/select topics', 'Error', { closeButton: true });
       return;
     }
     if (!finalTestObj.fullMarks && finalTestObj.fullMarks !== 0) {
@@ -227,31 +242,40 @@ export class CreateTestComponent implements OnInit, OnDestroy {
     finalTestObj['type'] = 'TEST';
     finalTestObj['standardId'] = this.standardId;
     finalTestObj['schoolInfoId'] = this.schoolInfoId;
+    if (this.isCustomTopic) {
+      delete finalTestObj['topics'];
+      finalTestObj['keywords'] = [this.customSyllabus]
+    }
 
     if (!this.isEdit) {
       this.settingsService.createEvent([finalTestObj]).subscribe((data) => {
-        const courseContents = [];
-        for (const courseContent of finalTestObj.topics) {
-          courseContents.push({
-            eventId: data[0].id,
-            courseContent: {
-              id: courseContent
-            }
+        if (!this.customSyllabus) {
+          const courseContents = [];
+          for (const courseContent of finalTestObj.topics) {
+            courseContents.push({
+              eventId: data[0].id,
+              courseContent: {
+                id: courseContent
+              }
+            })
+          }
+          this.settingsService.linkCourseContent(courseContents, data[0].id).subscribe((d) => {
+            this.toastr.success('Successfully created test', 'Success', {closeButton: true});
+            this.cancelCreateorEdit(d);
+          }, (err) => {
+            this.toastr.error(err, 'Error', {closeButton: true});
           })
+        } else {
+          this.toastr.success('Successfully created test', 'Success', {closeButton: true});
+          this.cancelCreateorEdit(data);
         }
-        this.settingsService.linkCourseContent(courseContents, data[0].id).subscribe((d) => {
-          this.toastr.success('Successfully created test', 'Success', { closeButton: true });
-          this.cancelCreateorEdit();
-        }, (err) => {
-          this.toastr.error(err, 'Error', { closeButton: true });
-        })
       }, err => {
         this.toastr.error(err, 'Error', { closeButton: true });
       })
     } else {
       this.settingsService.updateEvent([finalTestObj]).subscribe((data) => {
         this.toastr.success('Successfully updated test', 'Error', { closeButton: true });
-        this.cancelCreateorEdit();
+        this.cancelCreateorEdit(data);
       }, err => {
         this.toastr.error(err, 'Error', { closeButton: true });
       })

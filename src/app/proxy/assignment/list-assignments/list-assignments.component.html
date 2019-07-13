@@ -44,7 +44,7 @@
         </mat-select>
       </mat-form-field>
       <div class="float-right" *ngIf="hasCourseTeacher">
-        <button mat-raised-button class="btn-primary padding-sides-45" (click)="navigateToCreateAssignment()">Add Assignment</button>
+        <button mat-raised-button class="btn-primary padding-sides-45" (click)="editOrCreateAssignment()">Add Assignment</button>
       </div>
     </div>
     <ng-container *ngIf="assignmentsData && assignmentsData.length > 0">
@@ -63,7 +63,7 @@
             {{assignment.description}}
           </div>
           <div class="assignment-open-btn-div margin-top-25">
-            <button mat-raised-button class="btn-primary padding-sides-45"  (click)="editAssignment(assignment)" *ngIf="isAssignmentDateAfterToday(assignment)">Edit</button>
+            <button mat-raised-button class="btn-primary padding-sides-45" (click)="editOrCreateAssignment(assignment)" *ngIf="isAssignmentDateAfterToday(assignment)">Edit</button>
             <button mat-raised-button class="btn-primary padding-sides-20" (click)="addMarks(assignment)" *ngIf="!isAssignmentDateAfterToday(assignment)">View/Add marks</button>
             <button mat-stroked-button (click)="showSelectedAssignment(assignment)" class="open-btn btn-primary-border padding-sides-45 primary-btn-blue">View</button>
             <button mat-raised-button color="primary" class="padding-sides-45" (click)="deleteAssignment(assignment)" *ngIf="isAssignmentDateAfterToday(assignment)">Delete</button>
@@ -92,11 +92,6 @@
   </ng-container>
 </div>
 <div class="add-edit-assignment-div" *ngIf="showAddEditAssignment">
-  <div>
-    <span (click)="showAddEditAssignment = false" class="link witcurve-blue">
-      <i class="fa fa-backward" aria-hidden="true"></i>&nbsp;&nbsp;All Assignments
-    </span>
-  </div>
   <div class="input-marks-assignment-div text-center" *ngIf="selectedAssignment.status === 'upcoming'">
     "You will be able to input marks after the assignment date"
   </div>
@@ -107,7 +102,7 @@
           (click)="showStudents()">Enter Marks</span>
   </div>
   <div class="date-assignment-div">
-    <b>Date:</b>&nbsp; {{getDatesLabel(selectedAssignment)}}
+    <b>Submission Date:</b>&nbsp; {{getDatesLabel(selectedAssignment)}}
     <div class="edit-date-div float-right" *ngIf="selectedAssignment.status === 'upcoming'">
       <span class="witcurve-blue pointer">Edit</span>
     </div>
@@ -120,8 +115,11 @@
   </div>
   <div class="topics-assignment-div">
     <b style="margin-bottom: 5px;">Topics:</b>
-    <div>
+    <div *ngIf="!selectedAssignment.keywords || selectedAssignment.keywords.length === 0">
       <div *ngFor="let course of assignmentCourseContents" class="content-name inline-block">{{course.index}}) {{course.contentName}}</div>
+    </div>
+    <div *ngIf="selectedAssignment.keywords && selectedAssignment.keywords.length > 0">
+      <div>{{selectedAssignment.keywords[0]}}</div>
     </div>
   </div>
   <div class="description-assignment-div">
@@ -131,7 +129,7 @@
     </p>
   </div>
   <div class="open-assignment-buttons-div">
-    <button mat-raised-button class="btn-primary padding-sides-45" (click)="editAssignment(selectedAssignment)" *ngIf="isAssignmentDateAfterToday(selectedAssignment)">Edit</button>
+    <button mat-raised-button class="btn-primary padding-sides-45" (click)="editOrCreateAssignment(selectedAssignment)" *ngIf="isAssignmentDateAfterToday(selectedAssignment)">Edit</button>
     <button mat-raised-button color="primary" class="padding-sides-45" (click)="deleteAssignment(selectedAssignment)" *ngIf="isAssignmentDateAfterToday(selectedAssignment)">Delete</button>
     <button mat-raised-button class="btn-primary-border padding-sides-45 primary-btn-blue" (click)="showAddEditAssignment = false">Back</button>
   </div>

@@ -44,7 +44,7 @@
         </mat-select>
       </mat-form-field>
       <div class="float-right" *ngIf="hasCourseTeacher">
-        <button mat-raised-button class="btn-primary padding-sides-45" (click)="navigateToCreateTest()">Add Test</button>
+        <button mat-raised-button class="btn-primary padding-sides-45" (click)="editOrCreateTest()">Add Test</button>
       </div>
     </div>
     <ng-container *ngIf="testsData && testsData.length > 0">
@@ -63,7 +63,7 @@
             {{test.description}}
           </div>
           <div class="test-open-btn-div margin-top-25">
-            <button mat-raised-button class="btn-primary padding-sides-45" (click)="editTest(test)" *ngIf="isTestDateAfterToday(test)">Edit</button>
+            <button mat-raised-button class="btn-primary padding-sides-45" (click)="editOrCreateTest(test)" *ngIf="isTestDateAfterToday(test)">Edit</button>
             <button mat-raised-button class="btn-primary padding-sides-20" (click)="addMarks(test)" *ngIf="!isTestDateAfterToday(test)">View/Add marks</button>
             <button mat-stroked-button (click)="showSelectedTest(test)" class="open-btn btn-primary-border padding-sides-45 primary-btn-blue">View</button>
             <button mat-raised-button color="primary" class="padding-sides-45" (click)="deleteTest(test)" *ngIf="isTestDateAfterToday(test)">Delete</button>
@@ -102,7 +102,7 @@
           (click)="showStudents()">Enter Marks</span>
   </div>
   <div class="date-test-div">
-    <b>Date:</b>&nbsp; {{getDatesLabel(selectedTest)}}
+    <b>Test Date:</b>&nbsp; {{getDatesLabel(selectedTest)}}
     <div class="edit-date-div float-right" *ngIf="selectedTest.status === 'upcoming'">
       <span class="witcurve-blue pointer">Edit</span>
     </div>
@@ -119,12 +119,15 @@
   </div>
   <div class="topics-test-div">
     <b style="margin-bottom: 5px;">Topics:</b>
-    <div>
+    <div *ngIf="!selectedTest.keywords || selectedTest.keywords.length === 0">
       <div *ngFor="let course of testCourseContents" class="content-name inline-block">{{course.index}}) {{course.contentName}}</div>
+    </div>
+    <div *ngIf="selectedTest.keywords && selectedTest.keywords.length > 0">
+      <div>{{selectedTest.keywords[0]}}</div>
     </div>
   </div>
   <div class="open-test-buttons-div">
-    <button mat-raised-button class="btn-primary padding-sides-45" (click)="editTest(selectedTest)" *ngIf="isTestDateAfterToday(selectedTest)">Edit</button>
+    <button mat-raised-button class="btn-primary padding-sides-45" (click)="editOrCreateTest(selectedTest)" *ngIf="isTestDateAfterToday(selectedTest)">Edit</button>
     <button mat-raised-button color="primary" class="padding-sides-45" (click)="deleteTest(selectedTest)" *ngIf="isTestDateAfterToday(selectedTest)">Delete</button>
     <button mat-raised-button class="btn-primary-border padding-sides-45 primary-btn-blue" (click)="showAddEditTest = false">Back</button>
   </div>
