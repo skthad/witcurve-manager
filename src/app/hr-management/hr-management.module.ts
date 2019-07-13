@@ -3,7 +3,7 @@ import {StaffDirectoryComponent} from './staff-directory/staff-directory.compone
 import {StaffAttendanceComponent} from './staff-attendance/staff-attendance.component';
 import {LeaveManagementComponent} from './leave-management/leave-management.component';
 import {SubAllocationComponent} from './sub-allocation/sub-allocation.component';
-import {StaffPayrollComponent, StaffPayrollDialogComponent} from './staff-payroll/staff-payroll.component';
+import {StaffPayrollComponent, StaffPayrollDialogComponent, StaffPayslipDialogComponent} from './staff-payroll/staff-payroll.component';
 import {WitcurveManagerSharedModule} from '../shared';
 import {RouterModule} from '@angular/router';
 import {HR_MANAGEMENT} from './hr-management.route';
@@ -26,10 +26,11 @@ import {CSVColumnDialog, CSVUploadMessageDialog, ImportStaffComponent, KeysPipe,
     CSVColumnDialog,
     CSVUploadMessageDialog,
     StaffPayrollDialogComponent,
+    StaffPayslipDialogComponent,
     AddStaffComponent,
     ImportStaffComponent,
   ],
-  entryComponents: [CSVColumnDialog, CSVUploadMessageDialog, StaffPayrollDialogComponent],
+  entryComponents: [CSVColumnDialog, CSVUploadMessageDialog, StaffPayrollDialogComponent, StaffPayslipDialogComponent],
   providers: [StaffService],
   imports: [
     WitcurveManagerSharedModule,

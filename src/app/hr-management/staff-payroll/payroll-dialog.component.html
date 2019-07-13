@@ -1,37 +1,195 @@
 <div mat-dialog-title>
-  <div mat-card-avatar class="he-avatar-image"></div>
-  <div class="inline-block" style="vertical-align: top;">{{pcd.name}}</div>
+  <!--<div mat-card-avatar class="he-avatar-image"></div>-->
+  <div class="inline-block" style="vertical-align: top;">{{pcd.payrollDetails.staff.firstName + ' ' + pcd.payrollDetails.staff.lastName}}</div>
 </div>
 <div mat-dialog-content>
-  <div class="cont-wrap">
+  <div class="cont-wrap" *ngIf="daysView">
     <div class="payable">
       <div class="head">
         Payable Days
+        <span class="pull-right blue">
+          {{payableDays}}
+        </span>
       </div>
       <div class="content">
-        alllooowww
+        <div class="margin-bottom-5">
+          Non Working Days
+          <span class="pull-right">{{pcd.nonWorkingDays}}</span>
+        </div>
+        <div class="margin-bottom-5">
+          On Time
+          <span class="pull-right">{{pcd.onTimeDays}}</span>
+        </div>
+        <div class="margin-bottom-5">
+          Grace
+          <span class="pull-right">{{pcd.graceDays}}</span>
+        </div>
+        <div class="margin-bottom-5">
+          Late
+          <span class="pull-right">{{pcd.lateDays}}</span>
+        </div>
       </div>
     </div>
 
     <div class="payable">
       <div class="head">
         Late Deductions
+        <span class="pull-right blue">
+          {{(lgd).toFixed(2)}}
+        </span>
       </div>
       <div class="content">
-        alllooowww
+        <div class="margin-bottom-5">
+          Late Days
+          <span class="pull-right">{{(pcd.lateDays / latePenaltyNumDays).toFixed(2)}}</span>
+        </div>
+        <div class="margin-bottom-5">
+          Grace Days
+          <span class="pull-right">{{(pcd.lateDays / gracePenaltyNumDays).toFixed(2)}}</span>
+        </div>
       </div>
     </div>
 
     <div class="payable">
       <div class="head">
         Paid Leaves
+        <span class="pull-right blue">{{(pcd.absentDays - lwp)}}</span>
       </div>
       <div class="content">
-        alllooowww
+        <div class="margin-bottom-5">
+          Absent
+          <span class="pull-right">{{(pcd.absentDays)}}</span>
+        </div>
+        <div class="margin-bottom-5">
+          Leaves Without Pay
+          <div class="pull-right">
+            <div class="input-group">
+                <span class="input-group-btn">
+                    <button (click)="subLWP()" type="button" class="quantity-left-minus btn btn-danger btn-number"  data-type="minus" data-field="">
+                      <i class="fa fa-minus"></i>
+                    </button>
+                </span>
+                <input disabled type="text" id="quantity" name="quantity" class="form-control input-number" [(ngModel)]="lwp">
+                <span class="input-group-btn">
+                    <button (click)="addLWP()" type="button" class="quantity-right-plus btn btn-success btn-number" data-type="plus" data-field="">
+                        <i class="fa fa-plus"></i>
+                    </button>
+                </span>
+            </div>
+          </div>
+        </div>
       </div>
+    </div>
+
+    <div class="payable">
+      <div class="head">
+        Leaves Accrued
+        <span class="pull-right blue">{{leaveAccrual}}</span>
+      </div>
+    </div>
+
+    <div class="payable">
+      <div class="head">
+        <strong>Net Payable Days</strong>
+        <span class="pull-right blue">{{((payableDays) - (lwp + lgd)).toFixed(2) + '/' + payableDays}}</span>
+      </div>
+    </div>
+
+    <div class="text-center margin-top-20">
+      <button (click)="daysView = !daysView" mat-raised-button>Next</button>
+    </div>
+  </div>
+
+  <div class="cont-wrap" *ngIf="!daysView">
+    <div class="payable">
+      <div class="head">
+        Salary
+        <span class="pull-right blue">{{salaryFigure}}</span>
+      </div>
+      <div class="content">
+        <div class="margin-bottom-5">
+          Basic Slary
+          <span class="pull-right">{{(pcd.basicSalary)}}</span>
+        </div>
+        <div class="margin-bottom-5">
+          House Rent Allowance
+          <span class="pull-right">{{(pcd.houseRentAllowance)}}</span>
+        </div>
+        <div class="margin-bottom-5">
+          Conveyance Allowance
+          <span class="pull-right">{{(pcd.conveyanceAllowance)}}</span>
+        </div>
+        <div class="margin-bottom-5">
+          Medical Allowance
+          <span class="pull-right">{{(pcd.medicalAllowance)}}</span>
+        </div>
+        <div class="margin-bottom-5">
+          Managerial Allowance
+          <span class="pull-right">{{(pcd.managerialAllowance)}}</span>
+        </div>
+        <div class="margin-bottom-5">
+          Leave Travel Allowance
+          <span class="pull-right">{{(pcd.leaveTravelAllowance)}}</span>
+        </div>
+        <div class="margin-bottom-5">
+          Bonus
+          <span class="pull-right">{{(pcd.bonus)}}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="payable">
+      <div class="head">
+        Deductions
+        <span class="pull-right blue">{{dedFigure}}</span>
+      </div>
+      <div class="content">
+        <div class="margin-bottom-5">
+          Income Tax
+          <span class="pull-right">{{(pcd.incomeTax)}}</span>
+        </div>
+        <div class="margin-bottom-5">
+          Professional Tax
+          <span class="pull-right">{{(pcd.professionalTax)}}</span>
+        </div>
+        <div class="margin-bottom-5">
+          Provident Fund
+          <span class="pull-right">{{(pcd.providentFund)}}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="payable">
+      <div class="head">
+        Miscellaneous
+      </div>
+      <div class="content">
+        <div class="margin-bottom-15">
+          Misc. Earnings
+          <span class="pull-right">
+            <input type="number" id="me" name="me" class="form-control input-number" [(ngModel)]="pcd.miscEarnings">
+          </span>
+        </div>
+        <div class="margin-bottom-5">
+          Misc. Deductions
+          <span class="pull-right">
+            <input type="number" id="md" name="md" class="form-control input-number" [(ngModel)]="pcd.miscDeductions">
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="payable">
+      <div class="head">
+        <strong>Net Payable Salary</strong>
+        <span class="pull-right blue">{{getPayableSalary()}}</span>
+      </div>
+    </div>
+
+    <div class="text-center margin-top-20">
+      <button (click)="daysView = !daysView" mat-raised-button>Back</button>&nbsp;&nbsp;
+      <button (click)="generatePayslip()" mat-raised-button>Generate</button>
     </div>
   </div>
 </div>
-<div class="text-center margin-top-20">
-  <button mat-raised-button>Submit</button>
-</div>
+

@@ -3,18 +3,18 @@
     <div class="selection">
       <mat-form-field appearance="outline" class="width-98">
         <mat-label>Payroll Period</mat-label>
-        <mat-select required placeholder="Payroll Period" [(ngModel)]="selectedPayroll" (selectionChange)="getStaffAttendance()">
+        <mat-select required placeholder="Payroll Period" [(ngModel)]="selectedPayrollCycle" (selectionChange)="getAllStaffPayroll()">
           <mat-option [value]="pp" *ngFor="let pp of payrollCycleInfo">
             {{pp.month + ' ' + pp.year}}
           </mat-option>
         </mat-select>
       </mat-form-field>
 
-      <span>&nbsp;&nbsp;Payable Days:&nbsp;{{moment(selectedPayroll?.cycleEnd).diff(moment(selectedPayroll?.cycleStart), 'days') +
-        '(' + moment(selectedPayroll?.cycleStart).format('DD/MM/YYYY') + ' - ' + moment(selectedPayroll?.cycleEnd).format('DD/MM/YYYY') + ')'}}</span>
+      <span>&nbsp;&nbsp;Payable Days:&nbsp;{{moment(selectedPayrollCycle?.cycleEnd).diff(moment(selectedPayrollCycle?.cycleStart), 'days') + 1 }}
+        <small>{{'(' + moment(selectedPayrollCycle?.cycleStart).format('DD/MM/YYYY') + ' - ' + moment(selectedPayrollCycle?.cycleEnd).format('DD/MM/YYYY') + ')'}}</small></span>
     </div>
 
-    <div class="staff-list" *ngIf="staffListWithAttendance">
+    <div class="staff-list" *ngIf="staffPayrollList">
       <table class="table table-striped table-hover">
         <thead>
         <tr>
@@ -23,24 +23,34 @@
           <th>Leave Balance</th>
           <th>Present</th>
           <th>Absent</th>
+          <th>Grace</th>
+          <th>Late</th>
           <th>Paid Days</th>
           <th>Pay Slip</th>
         </tr>
         </thead>
 
         <tbody>
-          <tr *ngFor="let pcd of staffListWithAttendance">
-            <td>{{pcd.name}}</td>
-            <td>{{pcd.staffId}}</td>
-            <td>-</td>
-            <td>{{pcd.noOfPresent}}</td>
-            <td>{{pcd.noOfAbsent}}</td>
-            <td><span class="link" (click)="openPayrollDialog(pcd)">Open</span></td>
-            <td>-</td>
+          <tr *ngFor="let sp of staffPayrollList">
+            <td>{{sp.payrollDetails.staff.firstName + ' ' + sp.payrollDetails.staff.lastName}}</td>
+            <td>{{sp.payrollDetails.staff.employeeId}}</td>
+            <td>{{sp.payrollDetails.staff.leaveAccrual}}</td>
+            <td>{{sp.onTimeDays}}</td>
+            <td>{{sp.absentDays}}</td>
+            <td>{{sp.graceDays}}</td>
+            <td>{{sp.lateDays}}</td>
+            <td>
+              <span *ngIf="!sp.id" class="link-s" (click)="openPayrollDialog(sp)">Open</span>
+              <span *ngIf="sp.id">{{sp.paidDays}}</span>
+            </td>
+            <td>
+              <span *ngIf="!sp.id">N/A</span>
+              <span class="link-s" *ngIf="sp.id" (click)="viewPayslip(sp)">View Payslip</span>
+            </td>
           </tr>
         </tbody>
       </table>
     </div>
-    <no-records *ngIf="!staffListWithAttendance || staffListWithAttendance.length === 0"></no-records>
+    <no-records *ngIf="!staffPayrollList || staffPayrollList.length === 0"></no-records>
   </div>
 </div>

@@ -80,7 +80,24 @@ export class DefineGradesComponent implements OnInit {
     });
   }
 
-  saveGradeDefinition() {
+  saveRow(i) {
+    const gs = this.gradingScale[i];
+    if (gs.id) {
+      this.settingsService.updateConfigSettingsForSchool(this.schoolId, gs).subscribe(data => {
+        this.toastr.success('Grade Config Saved', 'Success', {closeButton: true});
+      }, err => {
+        this.toastr.error(err, 'Error', {closeButton: true});
+      });
+    } else {
+      this.settingsService.createConfigSettingsForSchool(this.schoolId, gs).subscribe(data => {
+        this.toastr.success('Grade Config Saved', 'Success', {closeButton: true});
+      }, err => {
+        this.toastr.error(err, 'Error', {closeButton: true});
+      });
+    }
+  }
+
+  /*saveGradeDefinition() {
     const create = [];
     const update = []
     for (const gs of this.gradingScale) {
@@ -97,14 +114,22 @@ export class DefineGradesComponent implements OnInit {
       create.push(this.gradingType);
     }
 
+    const reqs = [];
+    for (const c of create) {
+      reqs.push(this.settingsService.createConfigSettingsForSchool(this.schoolId, c));
+    }
+
+    for (const u of update) {
+      reqs.push(this.settingsService.updateConfigSettingsForSchool(this.schoolId, u));
+    }
+
     forkJoin(
-      this.settingsService.createConfigSettingsForSchool(this.schoolId, create),
-      this.settingsService.updateConfigSettingsForSchool(this.schoolId, update)
+      reqs
     ).subscribe(data => {
       this.toastr.success('Grade Config Saved', 'Success', {closeButton: true});
     }, err => {
       this.toastr.error(err, 'Error', {closeButton: true});
     });
-  }
+  }*/
 
 }

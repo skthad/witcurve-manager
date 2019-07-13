@@ -163,6 +163,15 @@
               </mat-form-field>
             </div>
           </div>
+
+          <div class="row">
+            <div class="col-md-6">
+              <mat-form-field class="width-98">
+                <input type="number" min="0" formControlName="leaveAccrual" matInput placeholder="Leave Accrued" >
+                <mat-error *ngIf="employeeFormGroup.get('leaveAccrual').errors">{{getErrorMessage('leaveAccrual')}}</mat-error>
+              </mat-form-field>
+            </div>
+          </div>
         </div>
 
         <h5>Address</h5>
