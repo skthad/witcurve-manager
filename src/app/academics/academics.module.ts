@@ -85,7 +85,7 @@ import {PeriodicResultsDialogComponent} from './periodic-tests/periodic-results-
     CreatePeriodicTestsComponent,
     PeriodicResultsDialogComponent,
   ],
-  entryComponents: [CourseAllocationDialog, ExamSyllabusDialog, PeriodicResultsDialogComponent],
+  entryComponents: [CourseAllocationDialog, ExamSyllabusDialog, PeriodicResultsDialogComponent, TestCourseAllocationDialog],
   exports: [FormsModule, ReactiveFormsModule],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
