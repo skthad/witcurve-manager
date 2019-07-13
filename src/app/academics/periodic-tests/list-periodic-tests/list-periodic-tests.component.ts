@@ -70,7 +70,7 @@ export class ListPeriodicTestsComponent implements OnInit, OnDestroy {
   }
 
   goToTestCreation() {
-    this.router.navigate(['/proxy/periodic-tests/create'], {queryParams : {edit: false}});
+    this.router.navigate(['/academics/periodic-tests/create'], {queryParams : {edit: false}});
   }
 
   pageChanged($e) {
@@ -99,7 +99,7 @@ export class ListPeriodicTestsComponent implements OnInit, OnDestroy {
   }
 
   editTest(test) {
-    this.router.navigate(['/proxy/periodic-tests/create'], {queryParams : {bindingId: test.bindingId}});
+    this.router.navigate(['/academics/periodic-tests/create'], {queryParams : {bindingId: test.bindingId}});
 
   }
 
