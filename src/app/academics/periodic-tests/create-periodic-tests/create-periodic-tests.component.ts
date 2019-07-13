@@ -504,7 +504,7 @@ export class CreatePeriodicTestsComponent implements OnInit, OnDestroy {
   }
 
   goToAllTests() {
-    this.router.navigate(['/proxy/periodic-tests/list'], {queryParams : {edit: false}});
+    this.router.navigate(['/academics/periodic-tests/list'], {queryParams : {edit: false}});
   }
 
   updateSchoolClassList(data) {
