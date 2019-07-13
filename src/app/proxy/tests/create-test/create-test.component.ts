@@ -50,6 +50,8 @@ export class CreateTestComponent implements OnInit, OnDestroy {
   standardName = '';
   course = null;
   isTeachingStaff;
+  isCustomTopic = false;
+  customSyllabus = null;
 
   constructor(private authenticationService: AuthenticationService,
               private router: Router,
@@ -85,6 +87,10 @@ export class CreateTestComponent implements OnInit, OnDestroy {
        this.isEdit = true;
        this.settingsService.getEvent(this.eventId).subscribe((data) => {
          this.test = data;
+         if (this.test['keywords'] && this.test['keywords'].length > 0) {
+           this.isCustomTopic = true;
+           this.customSyllabus = this.test['keywords'][0];
+         }
          this.syllabusService.getCourseContentsByCourseForATeacher(this.courseId).subscribe((res) => {
            this.updateCourseContentObj(res);
            this.updateCourseContentLabels(data.courseContentIds);
@@ -214,8 +220,12 @@ export class CreateTestComponent implements OnInit, OnDestroy {
       this.toastr.error('Please select a slot', 'Error', { closeButton: true });
       return;
     }
-    if (!this.isEdit && (!finalTestObj.topics || finalTestObj.topics.length === 0)) {
-      this.toastr.error('Please select a topic', 'Error', { closeButton: true });
+    if (!this.isEdit && !this.isCustomTopic && (!finalTestObj.topics || finalTestObj.topics.length === 0)) {
+      this.toastr.error('Please select a topic/add custom syllabus', 'Error', { closeButton: true });
+      return;
+    }
+    if (!this.isEdit && this.isCustomTopic && (!this.customSyllabus)) {
+      this.toastr.error('Please add a custom syllabus/select topics', 'Error', { closeButton: true });
       return;
     }
     if (!finalTestObj.fullMarks && finalTestObj.fullMarks !== 0) {
@@ -227,24 +237,33 @@ export class CreateTestComponent implements OnInit, OnDestroy {
     finalTestObj['type'] = 'TEST';
     finalTestObj['standardId'] = this.standardId;
     finalTestObj['schoolInfoId'] = this.schoolInfoId;
+    if (this.isCustomTopic) {
+      delete finalTestObj['topics'];
+      finalTestObj['keywords'] = [this.customSyllabus]
+    }
 
     if (!this.isEdit) {
       this.settingsService.createEvent([finalTestObj]).subscribe((data) => {
-        const courseContents = [];
-        for (const courseContent of finalTestObj.topics) {
-          courseContents.push({
-            eventId: data[0].id,
-            courseContent: {
-              id: courseContent
-            }
+        if (!this.customSyllabus) {
+          const courseContents = [];
+          for (const courseContent of finalTestObj.topics) {
+            courseContents.push({
+              eventId: data[0].id,
+              courseContent: {
+                id: courseContent
+              }
+            })
+          }
+          this.settingsService.linkCourseContent(courseContents, data[0].id).subscribe((d) => {
+            this.toastr.success('Successfully created test', 'Success', {closeButton: true});
+            this.cancelCreateorEdit();
+          }, (err) => {
+            this.toastr.error(err, 'Error', {closeButton: true});
           })
-        }
-        this.settingsService.linkCourseContent(courseContents, data[0].id).subscribe((d) => {
-          this.toastr.success('Successfully created test', 'Success', { closeButton: true });
+        } else {
+          this.toastr.success('Successfully created test', 'Success', {closeButton: true});
           this.cancelCreateorEdit();
-        }, (err) => {
-          this.toastr.error(err, 'Error', { closeButton: true });
-        })
+        }
       }, err => {
         this.toastr.error(err, 'Error', { closeButton: true });
       })

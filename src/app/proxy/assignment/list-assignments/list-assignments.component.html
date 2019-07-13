@@ -92,11 +92,6 @@
   </ng-container>
 </div>
 <div class="add-edit-assignment-div" *ngIf="showAddEditAssignment">
-  <div>
-    <span (click)="showAddEditAssignment = false" class="link witcurve-blue">
-      <i class="fa fa-backward" aria-hidden="true"></i>&nbsp;&nbsp;All Assignments
-    </span>
-  </div>
   <div class="input-marks-assignment-div text-center" *ngIf="selectedAssignment.status === 'upcoming'">
     "You will be able to input marks after the assignment date"
   </div>
@@ -120,8 +115,11 @@
   </div>
   <div class="topics-assignment-div">
     <b style="margin-bottom: 5px;">Topics:</b>
-    <div>
+    <div *ngIf="!selectedAssignment.keywords || selectedAssignment.keywords.length === 0">
       <div *ngFor="let course of assignmentCourseContents" class="content-name inline-block">{{course.index}}) {{course.contentName}}</div>
+    </div>
+    <div *ngIf="selectedAssignment.keywords && selectedAssignment.keywords.length > 0">
+      <div>{{selectedAssignment.keywords[0]}}</div>
     </div>
   </div>
   <div class="description-assignment-div">

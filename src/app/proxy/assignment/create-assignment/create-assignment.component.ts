@@ -47,6 +47,8 @@ export class CreateAssignmentComponent implements OnInit, OnDestroy {
   isTeachingStaff;
   /***Used only when isTeachingStaff is true***/
   teachingStaffTeacher = false;
+  isCustomTopic = false;
+  customSyllabus = null;
 
   constructor(private authenticationService: AuthenticationService,
               private router: Router,
@@ -103,6 +105,10 @@ export class CreateAssignmentComponent implements OnInit, OnDestroy {
         this.isEdit = true;
         this.settingsService.getEvent(this.eventId).subscribe((data) => {
           this.assignment = data;
+          if (this.assignment['keywords'] && this.assignment['keywords'].length > 0) {
+            this.isCustomTopic = true;
+            this.customSyllabus = this.assignment['keywords'][0];
+          }
           this.syllabusService.getCourseContentsByCourseForATeacher(this.courseId).subscribe((res) => {
             this.updateCourseContentObj(res);
             this.updateCourseContentLabels(data.courseContentIds);
@@ -195,8 +201,12 @@ export class CreateAssignmentComponent implements OnInit, OnDestroy {
       this.toastr.error('Please select a slot', 'Error', {closeButton: true});
       return;
     }
-    if (!this.isEdit && (!finalAssignmentObj.topics || finalAssignmentObj.topics.length === 0)) {
-      this.toastr.error('Please select a topic', 'Error', {closeButton: true});
+    if (!this.isEdit && !this.isCustomTopic && (!finalAssignmentObj.topics || finalAssignmentObj.topics.length === 0)) {
+      this.toastr.error('Please select a topic/add custom syllabus', 'Error', {closeButton: true});
+      return;
+    }
+    if (!this.isEdit && this.isCustomTopic && (!this.customSyllabus)) {
+      this.toastr.error('Please add a custom syllabus/select topics', 'Error', { closeButton: true });
       return;
     }
     if (!finalAssignmentObj.fullMarks && finalAssignmentObj.fullMarks !== 0) {
@@ -208,24 +218,32 @@ export class CreateAssignmentComponent implements OnInit, OnDestroy {
     finalAssignmentObj['type'] = 'ASSIGNMENT';
     finalAssignmentObj['standardId'] = this.standardId;
     finalAssignmentObj['schoolInfoId'] = this.schoolInfoId;
+    if (this.isCustomTopic) {
+      finalAssignmentObj['topics'] = [];
+      finalAssignmentObj['keywords'] = [this.customSyllabus];
+    }
     if (!this.isEdit) {
       this.settingsService.createEvent([finalAssignmentObj]).subscribe((data) => {
-        const courseContents = [];
-        for (const courseContent of finalAssignmentObj.topics) {
-          courseContents.push({
-            eventId: data[0].id,
-            courseContent: {
-              id: courseContent
-            }
+        if (!this.customSyllabus) {
+          const courseContents = [];
+          for (const courseContent of finalAssignmentObj.topics) {
+            courseContents.push({
+              eventId: data[0].id,
+              courseContent: {
+                id: courseContent
+              }
+            });
+          }
+          this.settingsService.linkCourseContent(courseContents, data[0].id).subscribe((d) => {
+            this.toastr.success('Successfully created assignment', 'Success', {closeButton: true});
+            this.cancelCreateorEdit();
+          }, (err) => {
+            this.toastr.error(err, 'Error', {closeButton: true});
           });
-        }
-        this.settingsService.linkCourseContent(courseContents, data[0].id).subscribe((d) => {
+        } else {
           this.toastr.success('Successfully created assignment', 'Success', {closeButton: true});
           this.cancelCreateorEdit();
-        }, (err) => {
-          this.toastr.error(err, 'Error', {closeButton: true});
-        });
-
+        }
       }, err => {
         this.toastr.error(err, 'Error', {closeButton: true});
       });

@@ -119,8 +119,11 @@
   </div>
   <div class="topics-test-div">
     <b style="margin-bottom: 5px;">Topics:</b>
-    <div>
+    <div *ngIf="!selectedTest.keywords || selectedTest.keywords.length === 0">
       <div *ngFor="let course of testCourseContents" class="content-name inline-block">{{course.index}}) {{course.contentName}}</div>
+    </div>
+    <div *ngIf="selectedTest.keywords && selectedTest.keywords.length > 0">
+      <div>{{selectedTest.keywords[0]}}</div>
     </div>
   </div>
   <div class="open-test-buttons-div">
