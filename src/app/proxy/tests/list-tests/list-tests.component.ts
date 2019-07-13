@@ -161,9 +161,22 @@ export class ListTestsComponent  implements OnInit, OnDestroy {
 
   }
 
-  editTest(test) {
-    this.router.navigate(['/proxy/tests/create'],
-      {queryParams : {standardId: this.standardId, courseId: this.selectedCourse.id, id: test.id}});
+  editOrCreateTest(test?) {
+    const dialogRef = this.dialog.open(ViewOrEditTestDialog, {
+      disableClose: true,
+      width: '800px',
+      data: {
+        standardId: this.standardId,
+        courseId: this.selectedCourse.id,
+        eventId: test ? test.id: null,
+      }
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        this.courseChanged();
+      }
+    });
   }
 
   showSelectedTest(test) {
@@ -235,13 +248,33 @@ export class ListTestsComponent  implements OnInit, OnDestroy {
     return new Date().getTime() < new Date(test.date).getTime();
   }
 
-  navigateToCreateTest() {
-    this.router.navigate(['/proxy/tests/create'], {queryParams: {standardId: this.standardId, courseId: this.selectedCourse.id}});
-  }
-
   ngOnDestroy() {
     this.subscriptionList.forEach((s) => s.unsubscribe());
     this.subscriptionList = [];
+  }
+}
+
+@Component({
+  selector: 'view-or-edit-test-dialog',
+  templateUrl: 'view-or-edit-test-dialog.html',
+})
+export class ViewOrEditTestDialog {
+  standardId;
+  courseId;
+  eventId;
+
+  constructor(
+    public dialogRef: MatDialogRef<ViewOrEditTestDialog>,
+    @Inject(MAT_DIALOG_DATA) public data: any) {}
+
+  ngOnInit() {
+    this.standardId = this.data.standardId;
+    this.courseId = this.data.courseId;
+    this.eventId = this.data.eventId;
+  }
+
+  onCancelClick($event): void {
+    this.dialogRef.close($event);
   }
 }
 

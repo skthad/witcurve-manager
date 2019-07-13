@@ -120,6 +120,9 @@
   </div>
   <div *ngIf="courseTeachersList.length === 0 && !isLoading">
     No Teachers available for this standard and course.
+    <div class="edit-save-test-div margin-top-15" style="text-align: right;">
+      <button mat-raised-button class="btn-primary-border primary-btn-blue  padding-sides-45" (click)="cancelCreateorEdit()">Cancel</button>
+    </div>
   </div>
   <div *ngIf="isLoading">
     <img class="ui-loader"

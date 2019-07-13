@@ -44,7 +44,7 @@
         </mat-select>
       </mat-form-field>
       <div class="float-right" *ngIf="hasCourseTeacher">
-        <button mat-raised-button class="btn-primary padding-sides-45" (click)="navigateToCreateAssignment()">Add Assignment</button>
+        <button mat-raised-button class="btn-primary padding-sides-45" (click)="editOrCreateAssignment()">Add Assignment</button>
       </div>
     </div>
     <ng-container *ngIf="assignmentsData && assignmentsData.length > 0">
@@ -63,7 +63,7 @@
             {{assignment.description}}
           </div>
           <div class="assignment-open-btn-div margin-top-25">
-            <button mat-raised-button class="btn-primary padding-sides-45"  (click)="editAssignment(assignment)" *ngIf="isAssignmentDateAfterToday(assignment)">Edit</button>
+            <button mat-raised-button class="btn-primary padding-sides-45" (click)="editOrCreateAssignment(assignment)" *ngIf="isAssignmentDateAfterToday(assignment)">Edit</button>
             <button mat-raised-button class="btn-primary padding-sides-20" (click)="addMarks(assignment)" *ngIf="!isAssignmentDateAfterToday(assignment)">View/Add marks</button>
             <button mat-stroked-button (click)="showSelectedAssignment(assignment)" class="open-btn btn-primary-border padding-sides-45 primary-btn-blue">View</button>
             <button mat-raised-button color="primary" class="padding-sides-45" (click)="deleteAssignment(assignment)" *ngIf="isAssignmentDateAfterToday(assignment)">Delete</button>
@@ -129,7 +129,7 @@
     </p>
   </div>
   <div class="open-assignment-buttons-div">
-    <button mat-raised-button class="btn-primary padding-sides-45" (click)="editAssignment(selectedAssignment)" *ngIf="isAssignmentDateAfterToday(selectedAssignment)">Edit</button>
+    <button mat-raised-button class="btn-primary padding-sides-45" (click)="editOrCreateAssignment(selectedAssignment)" *ngIf="isAssignmentDateAfterToday(selectedAssignment)">Edit</button>
     <button mat-raised-button color="primary" class="padding-sides-45" (click)="deleteAssignment(selectedAssignment)" *ngIf="isAssignmentDateAfterToday(selectedAssignment)">Delete</button>
     <button mat-raised-button class="btn-primary-border padding-sides-45 primary-btn-blue" (click)="showAddEditAssignment = false">Back</button>
   </div>

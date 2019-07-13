@@ -1,4 +1,4 @@
-import { Component, Input, OnDestroy, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core';
 import { AuthenticationService } from '../../../_service/auth.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
@@ -27,9 +27,9 @@ export class CreateAssignmentComponent implements OnInit, OnDestroy {
   userContext;
   maxDate = new Date();
   minDate = new Date();
-  standardId;
-  courseId;
-  eventId;
+  @Input() standardId;
+  @Input() courseId;
+  @Input() eventId;
   daysOfWeek = ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY'];
   /***parentCourseContentId: {courseContentObj: {}, children: []}***/
   courseContentObj = {};
@@ -49,6 +49,7 @@ export class CreateAssignmentComponent implements OnInit, OnDestroy {
   teachingStaffTeacher = false;
   isCustomTopic = false;
   customSyllabus = null;
+  @Output() cancelEvent = new EventEmitter();
 
   constructor(private authenticationService: AuthenticationService,
               private router: Router,
@@ -68,9 +69,11 @@ export class CreateAssignmentComponent implements OnInit, OnDestroy {
     } else {
       this.schoolInfoId = localStorage.getItem('schoolInfoId');
       this.maxDate = new Date(this.userContext.currentSessionEndDate);
-      this.standardId = this.route.snapshot.queryParamMap.get('standardId');
-      this.courseId = this.route.snapshot.queryParamMap.get('courseId');
-      this.eventId = this.route.snapshot.queryParamMap.get('id');
+      if (!this.standardId) {
+        this.standardId = this.route.snapshot.queryParamMap.get('standardId');
+        this.courseId = this.route.snapshot.queryParamMap.get('courseId');
+        this.eventId = this.route.snapshot.queryParamMap.get('id');
+      }
       this.isTeachingStaff = this.userContext.currentUser.type === 'TEACHING_STAFF';
       if (this.isTeachingStaff) {
         this.teachingStaffTeacher = this.userContext.currentUser.staffDTO;
@@ -178,8 +181,8 @@ export class CreateAssignmentComponent implements OnInit, OnDestroy {
 
   }
 
-  cancelCreateorEdit() {
-    this.router.navigate(['/proxy/assignments']);
+  cancelCreateorEdit(data?) {
+    this.cancelEvent.emit(data);
   }
 
   saveAssignment(assignment) {
@@ -236,13 +239,13 @@ export class CreateAssignmentComponent implements OnInit, OnDestroy {
           }
           this.settingsService.linkCourseContent(courseContents, data[0].id).subscribe((d) => {
             this.toastr.success('Successfully created assignment', 'Success', {closeButton: true});
-            this.cancelCreateorEdit();
+            this.cancelCreateorEdit(d);
           }, (err) => {
             this.toastr.error(err, 'Error', {closeButton: true});
           });
         } else {
           this.toastr.success('Successfully created assignment', 'Success', {closeButton: true});
-          this.cancelCreateorEdit();
+          this.cancelCreateorEdit(data);
         }
       }, err => {
         this.toastr.error(err, 'Error', {closeButton: true});
@@ -250,7 +253,7 @@ export class CreateAssignmentComponent implements OnInit, OnDestroy {
     } else {
       this.settingsService.updateEvent([finalAssignmentObj]).subscribe((data) => {
         this.toastr.success('Successfully updated assignment', 'Error', {closeButton: true});
-        this.cancelCreateorEdit();
+        this.cancelCreateorEdit(data);
       }, err => {
         this.toastr.error(err, 'Error', {closeButton: true});
       });

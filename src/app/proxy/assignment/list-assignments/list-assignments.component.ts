@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { AuthenticationService } from '../../../_service/auth.service';
 import { Router } from '@angular/router';
 import { StudentService } from '../../../_service/student.service';
@@ -10,7 +10,7 @@ import { GlobalService } from '../../../_service/global.service';
 import { ToastrService } from 'ngx-toastr';
 import { ConfirmPopupService } from '../../../shared/confirm-popup/confirm-popup.service';
 import { SettingsService } from '../../../_service/settings.service';
-import { MatDialog } from '@angular/material';
+import { MAT_DIALOG_DATA, MatDialog, MatDialogRef } from '@angular/material';
 import { TestAssignmentMarksDialog } from '../../test-assignment-marks-dialog/test-assignment-marks-dialog';
 import { StandardService } from '../../../_service/standard.service';
 
@@ -152,9 +152,22 @@ export class ListAssignmentsComponent  implements OnInit, OnDestroy {
 
   }
 
-  editAssignment(assignment) {
-    this.router.navigate(['/proxy/assignments/create'],
-      {queryParams : {standardId: this.standardId, courseId: this.selectedCourse.id, id: assignment.id}});
+  editOrCreateAssignment(assignment?) {
+    const dialogRef = this.dialog.open(ViewOrEditAssignmentDialog, {
+      disableClose: true,
+      width: '800px',
+      data: {
+        standardId: this.standardId,
+        courseId: this.selectedCourse.id,
+        eventId: assignment ? assignment.id: null,
+      }
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        this.courseChanged();
+      }
+    });
   }
 
   showSelectedAssignment(assignment) {
@@ -221,12 +234,32 @@ export class ListAssignmentsComponent  implements OnInit, OnDestroy {
     return new Date().getTime() < new Date(assignment.date).getTime();
   }
 
-  navigateToCreateAssignment() {
-    this.router.navigate(['/proxy/assignments/create'], {queryParams: {standardId: this.standardId, courseId: this.selectedCourse.id}});
-  }
-
   ngOnDestroy() {
     this.subscriptionList.forEach((s) => s.unsubscribe());
     this.subscriptionList = [];
+  }
+}
+
+@Component({
+  selector: 'view-or-edit-assignment-dialog',
+  templateUrl: 'view-or-edit-assignment-dialog.html',
+})
+export class ViewOrEditAssignmentDialog {
+  standardId;
+  courseId;
+  eventId;
+
+  constructor(
+    public dialogRef: MatDialogRef<ViewOrEditAssignmentDialog>,
+    @Inject(MAT_DIALOG_DATA) public data: any) {}
+
+  ngOnInit() {
+    this.standardId = this.data.standardId;
+    this.courseId = this.data.courseId;
+    this.eventId = this.data.eventId;
+  }
+
+  onCancelClick($event): void {
+    this.dialogRef.close($event);
   }
 }

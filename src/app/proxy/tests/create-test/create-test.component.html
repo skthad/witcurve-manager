@@ -83,7 +83,7 @@
     </div>
   </div>
   <div *ngIf="selectableScds.length > 0 && !isLoading && isEdit">
-    <div class="topics-test-div" *ngIf="!isCustomTopic">
+    <div class="topics-test-div">
       <b>Topics:</b>&nbsp;&nbsp;
       <div class="edit-test-topics-div" *ngIf="!isCustomTopic && courseContentLabelsForEditTest">
         <div *ngFor="let content of courseContentLabelsForEditTest" class="course-content-label inline-block">
@@ -115,6 +115,9 @@
   </div>
   <div *ngIf="selectableScds.length === 0 && !isLoading">
     No Slots available for this date and course. Please change the date.
+    <div class="edit-save-test-div margin-top-15" style="text-align: right;">
+      <button mat-raised-button class="btn-primary-border primary-btn-blue  padding-sides-45" (click)="cancelCreateorEdit()">Cancel</button>
+    </div>
   </div>
   <div *ngIf="isLoading">
     <img class="ui-loader"
