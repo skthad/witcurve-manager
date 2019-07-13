@@ -39,8 +39,14 @@
             <td>{{sp.absentDays}}</td>
             <td>{{sp.graceDays}}</td>
             <td>{{sp.lateDays}}</td>
-            <td><span class="link" (click)="openPayrollDialog(sp)">Open</span></td>
-            <td>-</td>
+            <td>
+              <span *ngIf="!sp.id" class="link-s" (click)="openPayrollDialog(sp)">Open</span>
+              <span *ngIf="sp.id">{{sp.paidDays}}</span>
+            </td>
+            <td>
+              <span *ngIf="!sp.id">N/A</span>
+              <span class="link-s" *ngIf="sp.id" (click)="viewPayslip(sp)">View Payslip</span>
+            </td>
           </tr>
         </tbody>
       </table>

@@ -32,3 +32,41 @@
 .content {
   font-size: 13px;
 }
+
+/*-----PDF Style start-----*/
+#print-pdf {
+  width: 100%;
+  overflow-x: hidden;
+  background: #ffffff !important;
+  margin: 15px auto;
+}
+.pdf-heading {
+  margin-bottom: 10px;
+  padding: 20px 20px 10px;
+  border-bottom: 3px solid #171923;
+  img {
+    margin: 20px;
+    width: 250px;
+  }
+  h4{
+    font-size: 22px;
+  }
+  p {
+    margin-bottom: 0;
+    font-size: 12px;
+    font-weight: bold;
+  }
+}
+
+.earnings {
+  margin-top: 20px;
+  border: 2px solid #999999;
+  padding: 15px;
+  div {
+    margin-bottom: 10px;
+  }
+  p.net {
+    padding: 10px 0;
+  }
+}
+/*-----PDF Style end-----*/

@@ -127,6 +127,10 @@ export class StaffService {
     return this.http.get(`${environment.apiUrl}/api/payrolls/school-info/${schoolInfoId}/payroll-cycle/${payrollId}`);
   }
 
+  generatePayrollForStaff(payroll) {
+    return this.http.post(`${environment.apiUrl}/api/payrolls`, payroll);
+  }
+
   getStaffLeaveLetters() {
     const uc = this.authService.getUserContext();
     const toDate = moment(this.uc.currentSessionEndDate).format('YYYY-MM-DD');
