@@ -94,10 +94,12 @@ export class CreateTestComponent implements OnInit, OnDestroy {
            this.isCustomTopic = true;
            this.customSyllabus = this.test['keywords'][0];
          }
-         this.syllabusService.getCourseContentsByCourseForATeacher(this.courseId).subscribe((res) => {
-           this.updateCourseContentObj(res);
-           this.updateCourseContentLabels(data.courseContentIds);
-         });
+         if (!this.isCustomTopic) {
+           this.syllabusService.getCourseContentsByCourseForATeacher(this.courseId).subscribe((res) => {
+             this.updateCourseContentObj(res);
+             this.updateCourseContentLabels(data.courseContentIds);
+           });
+         }
        });
         this.subscriptionList.push(this.confirmPopupService.confirmDelete.subscribe((test) => {
           this.removeTest(test);
@@ -171,6 +173,7 @@ export class CreateTestComponent implements OnInit, OnDestroy {
         }
       }
     }
+    console.log(this.allCourseContents);
   }
 
   getParentCourseLabel(parentContentId) {

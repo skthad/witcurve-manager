@@ -75,6 +75,14 @@
         </mat-form-field>
       </div>
     </div>
+    <div class="row" *ngIf="assignment.topics && assignment.topics.length > 0 && this.allCourseContents">
+      <div class="col-md-12">
+        <b>Selected Topics:</b>&nbsp;&nbsp;
+        <div *ngFor="let id of assignment.topics" class="course-content-label inline-block">
+          {{this.allCourseContents[id]['index']}}) {{this.allCourseContents[id]['contentName']}}
+        </div>
+      </div>
+    </div>
     <div class="description-assignment-div">
       <b>Description:</b>
       <mat-form-field class="assignment-desc-input">

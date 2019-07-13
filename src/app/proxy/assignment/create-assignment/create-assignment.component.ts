@@ -112,10 +112,12 @@ export class CreateAssignmentComponent implements OnInit, OnDestroy {
             this.isCustomTopic = true;
             this.customSyllabus = this.assignment['keywords'][0];
           }
-          this.syllabusService.getCourseContentsByCourseForATeacher(this.courseId).subscribe((res) => {
-            this.updateCourseContentObj(res);
-            this.updateCourseContentLabels(data.courseContentIds);
-          });
+          if (!this.isCustomTopic) {
+            this.syllabusService.getCourseContentsByCourseForATeacher(this.courseId).subscribe((res) => {
+              this.updateCourseContentObj(res);
+              this.updateCourseContentLabels(data.courseContentIds);
+            });
+          }
         });
         this.subscriptionList.push(this.confirmPopupService.confirmDelete.subscribe((assignment) => {
           this.removeAssignment(assignment);
