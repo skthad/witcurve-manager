@@ -9,6 +9,7 @@ import { Subscription } from 'rxjs';
 import { ConfirmPopupService } from '../../../shared/confirm-popup/confirm-popup.service';
 import { PeriodicResultsDialogComponent } from '../periodic-results-dialog/periodic-results-dialog.component';
 import { MatDialog } from '@angular/material';
+import {PeriodicTestSyllabusDialogComponent} from './periodic-test-syllabus/periodic-test-syllabus-dialog.component';
 
 @Component({
   selector: 'app-list-periodic-tests',
@@ -118,6 +119,26 @@ export class ListPeriodicTestsComponent implements OnInit, OnDestroy {
     dialogRef.afterClosed().subscribe(result => {
       if (result) {
         console.log('Marks Posted');
+      }
+    });
+  }
+
+  viewOrAddSyllabus(test) {
+    const dialogRef = this.dialog.open(PeriodicTestSyllabusDialogComponent, {
+      disableClose: true,
+      width: '800px',
+      data: {
+        test,
+        isTeachingStaff: this.isTeachingStaff,
+        staffGrades: this.staffGrades,
+        standardCourseMap: this.userContext.standardCourseMap,
+        staffStandards: this.userContext.staffStandards
+      }
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        console.log('Syllabus Posted');
       }
     });
   }
