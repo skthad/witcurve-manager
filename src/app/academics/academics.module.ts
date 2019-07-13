@@ -38,7 +38,9 @@ import {ListPeriodicTestsComponent} from './periodic-tests/list-periodic-tests/l
 import {CreatePeriodicTestsComponent,
   TestCourseAllocationDialog} from './periodic-tests/create-periodic-tests/create-periodic-tests.component';
 import {PeriodicResultsDialogComponent} from './periodic-tests/periodic-results-dialog/periodic-results-dialog.component';
-import {PeriodicTestSyllabusDialogComponent} from './periodic-tests/list-periodic-tests/periodic-test-syllabus/periodic-test-syllabus-dialog.component';
+import {
+  PeriodicTestSyllabusDialogComponent
+} from './periodic-tests/list-periodic-tests/periodic-test-syllabus/periodic-test-syllabus-dialog.component';
 
 @NgModule({
   imports: [

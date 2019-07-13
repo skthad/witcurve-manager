@@ -11,7 +11,52 @@ import {ConfirmPopupService} from '../../../../shared/confirm-popup/confirm-popu
 
 @Component({
   selector: 'app-periodic-tests-syllabus',
-  templateUrl: './periodic-test-syllabus-dialog.component.html'
+  templateUrl: './periodic-test-syllabus-dialog.component.html',
+  styles: [`
+    .exam-grades-div .header {
+      padding: 10px;
+    }
+    .selected-date {
+      border: 1px solid black;
+      padding: 5px 10px;
+      display: inline-block;
+      border-radius: 25px;
+      margin-right: 10px;
+      margin-bottom: 7px;
+    }
+    .grade-course-div {
+      padding: 5px;
+      position: relative;
+    }
+    .already-added-syllabus {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      border-bottom: 1px solid #efefef;
+    }
+    .edit-exam-topics-div {
+      margin-top: 10px;
+      margin-bottom: 10px;
+    }
+    .course-content-label {
+      border: 1px solid black;
+      border-radius: 20px;
+      padding: 5px 7px;
+      margin-right: 5px;
+      margin-bottom: 5px;
+    }
+    th {
+      text-align: center;
+    }
+    td {
+      text-align: center;
+      padding: 0;
+      vertical-align: middle;
+    }
+    .grade-course-empty-div {
+      background-color: #efefef;
+    }
+  `]
 })
 export class PeriodicTestSyllabusDialogComponent implements OnInit {
   test;
