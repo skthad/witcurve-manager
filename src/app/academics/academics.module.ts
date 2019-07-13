@@ -21,7 +21,6 @@ import {MarksEntryComponent} from './exam/marks-entry/marks-entry.component';
 import {SyllabusComponent} from './syllabus/syllabus.component';
 import {SyllabusService} from '../_service/syllabus.service';
 import {MAT_DIALOG_DATA, MatDialogModule, MatDialogRef} from '@angular/material';
-import {ResultsComponent} from './results/results.component';
 import {MatExpansionModule} from '@angular/material/expansion';
 import {CourseAllocationDialog, CreateExamsComponent} from './exam/create-exam/create-exams.component';
 import {ListExamComponent} from './exam/list-exam/list-exam.component';
@@ -34,7 +33,11 @@ import {TrackTargetComponent} from './track-target/track-target.component';
 import { ExamSyllabusDialog } from './exam/list-exam/exam-syllabus/exam-syllabus-dialog';
 import { AdminStaffTimeTableComponent } from './admin-staff-time-table/admin-staff-time-table.component';
 import {MaterialModule} from '../material.module';
-import { ResultsDialog } from './results/results-dialog/results-dialog';
+import {PeriodicTestsComponent} from './periodic-tests/periodic-tests.component';
+import {ListPeriodicTestsComponent} from './periodic-tests/list-periodic-tests/list-periodic-tests.component';
+import {CreatePeriodicTestsComponent,
+  TestCourseAllocationDialog} from './periodic-tests/create-periodic-tests/create-periodic-tests.component';
+import {PeriodicResultsDialogComponent} from './periodic-tests/periodic-results-dialog/periodic-results-dialog.component';
 
 @NgModule({
   imports: [
@@ -67,7 +70,6 @@ import { ResultsDialog } from './results/results-dialog/results-dialog';
     CreateExamsComponent,
     ExamComponent,
     SyllabusComponent,
-    ResultsComponent,
     ListExamComponent,
     ExamSlotAdjustmentComponent,
     CourseSlotAllocationComponent,
@@ -76,10 +78,14 @@ import { ResultsDialog } from './results/results-dialog/results-dialog';
     TrackTargetComponent,
     CourseAllocationDialog,
     ExamSyllabusDialog,
-    ResultsDialog,
     AdminStaffTimeTableComponent,
+    PeriodicTestsComponent,
+    TestCourseAllocationDialog,
+    ListPeriodicTestsComponent,
+    CreatePeriodicTestsComponent,
+    PeriodicResultsDialogComponent,
   ],
-  entryComponents: [CourseAllocationDialog, ExamSyllabusDialog, ResultsDialog],
+  entryComponents: [CourseAllocationDialog, ExamSyllabusDialog, PeriodicResultsDialogComponent],
   exports: [FormsModule, ReactiveFormsModule],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })

@@ -14,10 +14,8 @@ import {ListTestsComponent, ViewOrEditTestDialog} from './tests/list-tests/list-
 import {CreateAssignmentComponent} from './assignment/create-assignment/create-assignment.component';
 import {ListAssignmentsComponent, ViewOrEditAssignmentDialog} from './assignment/list-assignments/list-assignments.component';
 import {TestAssignmentMarksDialog} from './test-assignment-marks-dialog/test-assignment-marks-dialog';
-import { PeriodicTestsComponent } from './periodic-tests/periodic-tests.component';
-import { ListPeriodicTestsComponent } from './periodic-tests/list-periodic-tests/list-periodic-tests.component';
-import { CreatePeriodicTestsComponent, TestCourseAllocationDialog } from './periodic-tests/create-periodic-tests/create-periodic-tests.component';
-import { PeriodicResultsDialog } from './periodic-tests/periodic-results-dialog/periodic-results-dialog';
+import {ResultsComponent} from './results/results.component';
+import {ResultsDialog} from './results/results-dialog/results-dialog';
 
 @NgModule({
   imports: [
@@ -37,16 +35,13 @@ import { PeriodicResultsDialog } from './periodic-tests/periodic-results-dialog/
     ListAssignmentsComponent,
     CreateAssignmentComponent,
     TestAssignmentMarksDialog,
-    PeriodicTestsComponent,
-    ListPeriodicTestsComponent,
-    CreatePeriodicTestsComponent,
-    TestCourseAllocationDialog,
-    PeriodicResultsDialog,
     ViewOrEditTestDialog,
-    ViewOrEditAssignmentDialog
+    ViewOrEditAssignmentDialog,
+    ResultsComponent,
+    ResultsDialog,
   ],
-  entryComponents: [TestAssignmentMarksDialog, TestCourseAllocationDialog, PeriodicResultsDialog, ViewOrEditTestDialog,
-    ViewOrEditAssignmentDialog],
+  entryComponents: [TestAssignmentMarksDialog, ViewOrEditTestDialog,
+    ViewOrEditAssignmentDialog, ResultsDialog],
   providers: [],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })

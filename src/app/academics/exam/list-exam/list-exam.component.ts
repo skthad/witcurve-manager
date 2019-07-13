@@ -10,9 +10,8 @@ import { GlobalService } from 'src/app/_service/global.service';
 import { Subscription } from 'rxjs';
 import { ConfirmPopupService } from '../../../shared/confirm-popup/confirm-popup.service';
 import { ToastrService } from 'ngx-toastr';
-import { MatPaginator, MatSort, MatTableDataSource } from '@angular/material';
 import { ExamSyllabusDialog } from './exam-syllabus/exam-syllabus-dialog';
-import { ResultsDialog } from '../../results/results-dialog/results-dialog';
+import {ResultsDialog} from '../../../proxy/results/results-dialog/results-dialog';
 
 @Component({
   selector: 'app-list-exam',
@@ -79,8 +78,8 @@ export class ListExamComponent implements OnInit, OnDestroy {
       this.startDate = new Date(this.userContext.currentSessionStartDate);
       this.endDate = new Date(this.userContext.currentSessionEndDate);
       if (this.isTeachingStaff) {
-        const startDate= moment(this.startDate).format('YYYY-MM-DD');
-        const endDate= moment(this.endDate).format('YYYY-MM-DD');
+        const startDate = moment(this.startDate).format('YYYY-MM-DD');
+        const endDate = moment(this.endDate).format('YYYY-MM-DD');
         this.examService.getExamIdsByStaffId(this.userContext.currentUser.staffDTO.id, startDate, endDate).subscribe((data) => {
           this.staffExamIds = data;
         })

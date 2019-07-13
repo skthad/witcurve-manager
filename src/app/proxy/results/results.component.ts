@@ -1,22 +1,19 @@
-import { StudentService } from './../../_service/student.service';
-import { StandardService } from 'src/app/_service/standard.service';
-import { Component, OnInit, ViewChild } from '@angular/core';
-import { FormGroup, FormBuilder, Validators } from '@angular/forms';
+import { Component, OnInit } from '@angular/core';
 import * as moment from 'moment';
 import { ExamService } from 'src/app/_service/exam.service';
-import { MatTableDataSource, MatSort, MatDialog } from '@angular/material';
+import { MatDialog } from '@angular/material';
 import { AuthenticationService } from '../../_service/auth.service';
 import { Router } from '@angular/router';
 import { GlobalService } from '../../_service/global.service';
 import { ToastrService } from 'ngx-toastr';
 import { ResultsDialog } from './results-dialog/results-dialog';
 import { StaffService } from '../../_service/staff.service';
-import { PeriodicResultsDialog } from '../../proxy/periodic-tests/periodic-results-dialog/periodic-results-dialog';
+import {PeriodicResultsDialogComponent} from '../../academics/periodic-tests/periodic-results-dialog/periodic-results-dialog.component';
 
 @Component({
   selector: 'app-results',
   templateUrl: './results.component.html',
-  styleUrls: ['../exam/list-exam/list-exam.component.scss', './results.component.scss']
+  styleUrls: ['../../academics/exam/list-exam/list-exam.component.scss', './results.component.scss']
 })
 export class ResultsComponent implements OnInit {
   userContext: any;
@@ -72,10 +69,11 @@ export class ResultsComponent implements OnInit {
   }
 
   getExams() {
-    const startDate= moment(this.startDate).format('YYYY-MM-DD');
-    const endDate= moment(this.endDate).format('YYYY-MM-DD');
+    const startDate = moment(this.startDate).format('YYYY-MM-DD');
+    const endDate = moment(this.endDate).format('YYYY-MM-DD');
     const schoolInfo = this.schoolInfoId;
-    this.examService.getExamsBySchoolInfoAndStatuses(schoolInfo, startDate, endDate, this.page, this.size, ['PUBLISHED']).subscribe((data) => {
+    this.examService.getExamsBySchoolInfoAndStatuses(schoolInfo, startDate, endDate, this.page, this.size, ['PUBLISHED'])
+      .subscribe((data) => {
       this.totalElements = data.totalElements;
       this.examsData = data.content;
       this.showcard = true;
@@ -85,8 +83,8 @@ export class ResultsComponent implements OnInit {
   }
 
   getPeriodicTests() {
-    const startDate= moment(this.startDate).format('YYYY-MM-DD');
-    const endDate= moment(this.endDate).format('YYYY-MM-DD');
+    const startDate = moment(this.startDate).format('YYYY-MM-DD');
+    const endDate = moment(this.endDate).format('YYYY-MM-DD');
     this.staffService.getPeriodicTests(this.schoolInfoId, startDate, endDate, this.page, this.size).subscribe((data) => {
       this.testsData = data['content'];
       this.totalElements = data['totalElements'];
@@ -128,7 +126,7 @@ export class ResultsComponent implements OnInit {
   }
 
   viewOrAddMarksForTests(test) {
-    const dialogRef = this.dialog.open(PeriodicResultsDialog, {
+    const dialogRef = this.dialog.open(PeriodicResultsDialogComponent, {
       disableClose: true,
       width: '800px',
       data: {
@@ -151,11 +149,11 @@ export class ResultsComponent implements OnInit {
     if (ev.index === 0) {
       this.getExams();
       if (this.isTeachingStaff) {
-        const startDate= moment(this.startDate).format('YYYY-MM-DD');
-        const endDate= moment(this.endDate).format('YYYY-MM-DD');
+        const startDate = moment(this.startDate).format('YYYY-MM-DD');
+        const endDate = moment(this.endDate).format('YYYY-MM-DD');
         this.examService.getExamIdsByStaffId(this.userContext.currentUser.staffDTO.id, startDate, endDate).subscribe((data) => {
           this.staffExamIds = data;
-        })
+        });
       }
     } else {
       this.getPeriodicTests();

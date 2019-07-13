@@ -12,7 +12,7 @@ import * as moment from 'moment';
 
 @Component({
   selector: 'periodic-results-dialog',
-  templateUrl: 'periodic-results-dialog.html',
+  templateUrl: 'periodic-results-dialog.component.html',
   styles: [`
     .exam-grades-div .header {
       padding: 10px;
@@ -59,7 +59,7 @@ import * as moment from 'moment';
     }
   `]
 })
-export class PeriodicResultsDialog implements OnInit, OnDestroy {
+export class PeriodicResultsDialogComponent implements OnInit, OnDestroy {
   test;
   periodicTest;
   isView;
@@ -100,7 +100,7 @@ export class PeriodicResultsDialog implements OnInit, OnDestroy {
   subscriptionList: Subscription[] = [];
 
   constructor(
-    public dialogRef: MatDialogRef<PeriodicResultsDialog>,
+    public dialogRef: MatDialogRef<PeriodicResultsDialogComponent>,
     private toastr: ToastrService,
     private examService: ExamService,
     private syllabusService: SyllabusService,
@@ -136,8 +136,8 @@ export class PeriodicResultsDialog implements OnInit, OnDestroy {
           this.standardsList = standardsList;
         });
         this.subscriptionList.push(
-          this.confirmPopupService.confirmDelete.subscribe((data) => {
-            this.confirmPublishExamMarks(data.grade, data.eventId);
+          this.confirmPopupService.confirmDelete.subscribe((d) => {
+            this.confirmPublishExamMarks(d.grade, d.eventId);
           }),
         );
       }
@@ -157,7 +157,7 @@ export class PeriodicResultsDialog implements OnInit, OnDestroy {
         popUpHeader: 'Publish Marks'});
   }
 
-  //@TODO change this based on periodic test publish
+  // @TODO change this based on periodic test publish
   confirmPublishExamMarks(grade, eventId) {
     this.examService.publishExamMarksForSlotsByGradeAndExamId(grade, eventId).subscribe(res => {
       this.toastr.success(`Exam marks published for grade: ${grade}`, 'Success', { closeButton: true });
@@ -239,7 +239,7 @@ export class PeriodicResultsDialog implements OnInit, OnDestroy {
     requests.push(this.examService.getStudentMarksByEventId(this.selectedEventId));
     forkJoin(requests).subscribe(([res1, res2]) => {
       if (res1) {
-        this.isStudentsAvailable = res1.length == 0 ? true : false;
+        this.isStudentsAvailable = res1.length === 0 ? true : false;
         this.studentList = res1;
         for (const student of this.studentList) {
           this.studentIdsWithMarksAndCourses[student.id] = {

@@ -7,7 +7,7 @@ import { ToastrService } from 'ngx-toastr';
 import * as moment from 'moment';
 import { Subscription } from 'rxjs';
 import { ConfirmPopupService } from '../../../shared/confirm-popup/confirm-popup.service';
-import { PeriodicResultsDialog } from '../periodic-results-dialog/periodic-results-dialog';
+import { PeriodicResultsDialogComponent } from '../periodic-results-dialog/periodic-results-dialog.component';
 import { MatDialog } from '@angular/material';
 
 @Component({
@@ -103,7 +103,7 @@ export class ListPeriodicTestsComponent implements OnInit, OnDestroy {
   }
 
   viewOrAddMarks(test) {
-    const dialogRef = this.dialog.open(PeriodicResultsDialog, {
+    const dialogRef = this.dialog.open(PeriodicResultsDialogComponent, {
       disableClose: true,
       width: '800px',
       data: {
