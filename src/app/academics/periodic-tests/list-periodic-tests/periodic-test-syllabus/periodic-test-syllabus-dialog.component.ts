@@ -69,6 +69,7 @@ export class PeriodicTestSyllabusDialogComponent implements OnInit {
   standardsList = [];
   selectedGradeStandards = [];
   moment = moment;
+  topics = [];
 
   /***Master subjects with courses for a grade***/
   /***
@@ -82,6 +83,7 @@ export class PeriodicTestSyllabusDialogComponent implements OnInit {
   selectedDate = 0;
   selectedCourseLabel = '';
   selectedCourse = '';
+  selectedCourseId = '';
   selectedMasterSubject = '';
   selectedGrade = '';
   selectedStandardId = '';
@@ -90,6 +92,12 @@ export class PeriodicTestSyllabusDialogComponent implements OnInit {
   isTeachingStaff = false;
   /***Courses that teacher has access***/
   teacherCourseIds = [];
+  /***parentCourseContentId: {courseContentObj: {}, children: []}***/
+  courseContentObj = {};
+  /***id: courseContent***/
+  allCourseContents = {};
+  parentCourseContentIds = [];
+  courseContentLabelsForEditTest = [];
 
   constructor(
     public dialogRef: MatDialogRef<PeriodicTestSyllabusDialogComponent>,
@@ -140,7 +148,7 @@ export class PeriodicTestSyllabusDialogComponent implements OnInit {
       this.gradesWithMasterSubjects[grade] = {};
     }
     for (const res of this.periodicTest) {
-      if (res) {
+      if (res && res.courseTeacher) {
         if (this.selectedDate === res.date && this.gradesWithMasterSubjects[res.grade]) {
           const masterSubject = res.courseTeacher.course.masterSubject.trim();
           if (!this.periodicTestMasterSubject.includes(masterSubject)) {
@@ -183,7 +191,9 @@ export class PeriodicTestSyllabusDialogComponent implements OnInit {
     this.selectedEventId = courseObj.id;
     this.selectedCourseLabel = `${courseObj.course.courseCode} (${courseObj.course.masterSubject})`;
     this.selectedCourse = courseObj.course.courseCode;
+    this.selectedCourseId = courseObj.course.id;
     this.selectedMasterSubject = courseObj.course.masterSubject;
+    this.updateCourseDetails();
   }
 
   closeGradeDetails() {
@@ -193,11 +203,106 @@ export class PeriodicTestSyllabusDialogComponent implements OnInit {
     this.selectedEventId = '';
     this.selectedCourseLabel = '';
     this.selectedCourse = '';
+    this.selectedCourseId = '';
     this.selectedMasterSubject = '';
     this.selectedStandardId = '';
+    this.allCourseContents = {};
+    this.courseContentObj = {};
+    this.parentCourseContentIds = [];
+    this.topics = [];
   }
 
   onCancelClick(): void {
     this.dialogRef.close();
+  }
+
+  updateCourseDetails() {
+    this.settingsService.getEvent(this.selectedEventId).subscribe((data) => {
+      console.log(data);
+      this.topics = data.courseContentIds ? data.courseContentIds : [];
+        this.syllabusService.getCourseContentsByCourseForATeacher(this.selectedCourseId).subscribe((res) => {
+        this.updateCourseContentObj(res);
+      });
+    });
+  }
+
+  getCourseContentIds() {
+    return Object.keys(this.allCourseContents);
+  }
+
+  updateCourseContentObj(data) {
+    this.allCourseContents = {};
+    this.courseContentObj = {};
+    this.parentCourseContentIds = [];
+
+    for (const courseContent of data) {
+      this.allCourseContents[courseContent.id] = {...courseContent};
+      if (courseContent.parentContentId) {
+        /***Means this is sub content, eg: 1.1***/
+        if (!this.courseContentObj[courseContent.parentContentId]) {
+          this.courseContentObj[courseContent.parentContentId] = {
+            children: [{...courseContent}]
+          };
+          this.parentCourseContentIds.push(courseContent.parentContentId);
+        } else {
+          this.courseContentObj[courseContent.parentContentId].children.push({...courseContent});
+        }
+      } else {
+        /***Means this is parent content, eg: 1 or 2 etc***/
+        if (!this.courseContentObj[courseContent.id]) {
+          this.courseContentObj[courseContent.id] = {
+            courseContent: {...courseContent},
+            children: [],
+          };
+          this.parentCourseContentIds.push(courseContent.id);
+        } else {
+          /***Means sub content object came before parent content object in the loop***/
+          if (!this.courseContentObj[courseContent.id].courseContentObj) {
+            this.courseContentObj[courseContent.id].courseContentObj = {...courseContent};
+          }
+        }
+      }
+    }
+  }
+
+  getParentCourseLabel(parentContentId) {
+    return this.courseContentObj[parentContentId].courseContent.index + ') ' +
+      this.courseContentObj[parentContentId].courseContent.contentName;
+  }
+
+  removeSelectedCourse(id) {
+    const t = this.globalService.copyObj(this.topics);
+    if (t.includes(id)) {
+      const index = t.indexOf(id);
+      t.splice(index, 1);
+      this.topics = t;
+    }
+  }
+
+  saveCourses() {
+    const courseContents = [];
+    for (const courseContent of this.topics) {
+      courseContents.push({
+        eventId: this.selectedEventId,
+        courseContent: {
+          id: courseContent
+        }
+      });
+    }
+    this.settingsService.unlinkCourseContent(this.selectedEventId).subscribe((res) => {
+      if (courseContents.length > 0) {
+        this.settingsService.linkCourseContent(courseContents, this.selectedEventId).subscribe((d) => {
+          this.toastr.success(`Successfully added syllabus for ${this.selectedCourseLabel}`, 'Success', {closeButton: true});
+          this.closeGradeDetails();
+        }, (err) => {
+          this.toastr.error(err, 'Error', {closeButton: true});
+        });
+      } else {
+        this.toastr.success(`Successfully updated syllabus for ${this.selectedCourseLabel}`, 'Success', {closeButton: true});
+        this.closeGradeDetails();
+      }
+    }, (err) => {
+      this.toastr.error(err, 'Error', {closeButton: true});
+    });
   }
 }
