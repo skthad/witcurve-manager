@@ -326,6 +326,10 @@ export class StaffService {
     return this.http.get<any>(`${environment.apiUrl}/api/slot-course-details/teachers/${staffId}`);
   }
 
+  getScdByTeacherAndStandard(staffId, standardId) {
+    return this.http.get<any>(`${environment.apiUrl}/api/slot-course-details/teachers/${staffId}?standardId=${standardId}`);
+  }
+
   staffBulkImport(formData: FormData, schoolInfoId) {
     return this.http.post(`${environment.apiUrl}/api/bulk-import/schoolInfo/${schoolInfoId}?type=staff`, formData);
   }

@@ -58,7 +58,7 @@ export class ListExamComponent implements OnInit, OnDestroy {
         this.confirmPopupService.confirmDelete.subscribe((data) => {
           if (data.isPublishExam) {
             this.confirmPublishExam(data.id);
-          } else {
+          } else if (data.isDelete) {
             this.deleteExam(data.id);
           }
         }),
@@ -82,7 +82,7 @@ export class ListExamComponent implements OnInit, OnDestroy {
         const endDate = moment(this.endDate).format('YYYY-MM-DD');
         this.examService.getExamIdsByStaffId(this.userContext.currentUser.staffDTO.id, startDate, endDate).subscribe((data) => {
           this.staffExamIds = data;
-        })
+        });
       }
       this.getExams();
     }
@@ -94,7 +94,7 @@ export class ListExamComponent implements OnInit, OnDestroy {
 
   showDeleteExamPopup(id, name) {
     /*** send the object that you want to get in return after confirming delete in confirmPopupService here as data***/
-    this.confirmPopupService.showPopup.emit({data: {id: id, popupType: 'deleteExam'}, deleteMessage: `exam: ${name}`,
+    this.confirmPopupService.showPopup.emit({data: {id: id, isDelete: true, popupType: 'deleteExam'}, deleteMessage: `exam: ${name}`,
       popUpHeader: 'Are you sure?'});
   }
 
@@ -103,8 +103,8 @@ export class ListExamComponent implements OnInit, OnDestroy {
   }
 
   getExams() {
-    const startDate= moment(this.startDate).format('YYYY-MM-DD');
-    const endDate= moment(this.endDate).format('YYYY-MM-DD');
+    const startDate = moment(this.startDate).format('YYYY-MM-DD');
+    const endDate = moment(this.endDate).format('YYYY-MM-DD');
     const schoolInfo = this.schoolInfoId;
     let request = null;
 
@@ -147,7 +147,6 @@ export class ListExamComponent implements OnInit, OnDestroy {
         console.log('Marks Posted');
       }
     });
-    // this.router.navigate(['/academics/exam/marks'], {queryParams: {examId: examId, grade: grade}});
   }
 
   onChange(event): void {
@@ -198,7 +197,7 @@ export class ListExamComponent implements OnInit, OnDestroy {
     this.router.navigate(['/academics/exam/create'], {queryParams : {edit: true, examId: examId}});
   }
 
-  addSyllabus(exam, isView = false) {
+  addOrViewSyllabus(exam, isView = false) {
     const dialogRef = this.dialog.open(ExamSyllabusDialog, {
       disableClose: true,
       width: '800px',

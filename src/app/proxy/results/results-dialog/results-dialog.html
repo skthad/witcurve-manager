@@ -15,7 +15,7 @@
         <td *ngFor="let masterSubject of examMasterSubject" style="padding: 0; vertical-align: middle;">
           <ng-container *ngIf="gradesWithMasterSubjects[grade][masterSubject]">
             <div class="grade-course-div link" *ngFor="let courseObj of gradesWithMasterSubjects[grade][masterSubject]"
-                 [ngClass]="courseObj.doesStudentMarksExist ? 'green-background': 'red-background'"
+                 [ngClass]="courseObj.doesAllStudentMarksExist ? 'green-background': 'red-background'"
                  (click)="openGradeDetails(courseObj)">
                 <span>
                   {{courseObj.course.courseCode}}

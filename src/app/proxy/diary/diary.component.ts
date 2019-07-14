@@ -258,7 +258,7 @@ export class DiaryComponent implements OnInit {
         }
         index++;
       }
-    })
+    });
   }
 
   changeSelectedStaff(staff) {
@@ -275,11 +275,11 @@ export class DiaryComponent implements OnInit {
     const courseContents = [];
     for (const courseContentId of selectedCourseContents) {
       courseContents.push({
-        "eventId": eventId,
-        "courseContent": {
-          "id": courseContentId
+        'eventId': eventId,
+        'courseContent': {
+          'id': courseContentId
         }
-      })
+      });
     }
     return courseContents;
   }

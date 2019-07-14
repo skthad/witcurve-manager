@@ -1,6 +1,5 @@
 import {Routes} from '@angular/router';
 import {AcademicsComponent} from './academics.component';
-import {MarksEntryComponent} from './exam/marks-entry/marks-entry.component';
 import {SyllabusComponent} from './syllabus/syllabus.component';
 import {AcademicsGuard} from '../_guards/academics.guard';
 import {ExamComponent} from './exam/exam.component';
@@ -33,15 +32,7 @@ const EXAM_CHILD_ROUTES: Routes = [{
     authorities: [],
     breadcrumb: 'Create Exam'
   }
-}, {
-  path: 'marks',
-  component: MarksEntryComponent,
-  data: {
-    authorities: [],
-    pageTitle: 'attendance.title',
-    breadcrumb: 'Marks'
-  }
-},
+}
 ];
 
 const PERIODIC_TESTS_ROUTES: Routes = [

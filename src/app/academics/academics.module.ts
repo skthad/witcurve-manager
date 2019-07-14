@@ -17,7 +17,6 @@ import {MatPaginatorModule} from '@angular/material/paginator';
 import {MatButtonToggleModule} from '@angular/material/button-toggle';
 import {MatCardModule} from '@angular/material/card';
 import {ExamComponent} from './exam/exam.component';
-import {MarksEntryComponent} from './exam/marks-entry/marks-entry.component';
 import {SyllabusComponent} from './syllabus/syllabus.component';
 import {SyllabusService} from '../_service/syllabus.service';
 import {MAT_DIALOG_DATA, MatDialogModule, MatDialogRef} from '@angular/material';
@@ -38,6 +37,9 @@ import {ListPeriodicTestsComponent} from './periodic-tests/list-periodic-tests/l
 import {CreatePeriodicTestsComponent,
   TestCourseAllocationDialog} from './periodic-tests/create-periodic-tests/create-periodic-tests.component';
 import {PeriodicResultsDialogComponent} from './periodic-tests/periodic-results-dialog/periodic-results-dialog.component';
+import {
+  PeriodicTestSyllabusDialogComponent
+} from './periodic-tests/list-periodic-tests/periodic-test-syllabus/periodic-test-syllabus-dialog.component';
 
 @NgModule({
   imports: [
@@ -65,7 +67,6 @@ import {PeriodicResultsDialogComponent} from './periodic-tests/periodic-results-
     {provide: MatDialogRef, useValue: {}},
     {provide: MAT_DIALOG_DATA, useValue: {}}],
   declarations: [
-    MarksEntryComponent,
     AcademicsComponent,
     CreateExamsComponent,
     ExamComponent,
@@ -84,8 +85,10 @@ import {PeriodicResultsDialogComponent} from './periodic-tests/periodic-results-
     ListPeriodicTestsComponent,
     CreatePeriodicTestsComponent,
     PeriodicResultsDialogComponent,
+    PeriodicTestSyllabusDialogComponent
   ],
-  entryComponents: [CourseAllocationDialog, ExamSyllabusDialog, PeriodicResultsDialogComponent, TestCourseAllocationDialog],
+  entryComponents: [CourseAllocationDialog, ExamSyllabusDialog, PeriodicResultsDialogComponent,
+    PeriodicTestSyllabusDialogComponent, TestCourseAllocationDialog],
   exports: [FormsModule, ReactiveFormsModule],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
