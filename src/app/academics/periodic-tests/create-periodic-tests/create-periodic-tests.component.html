@@ -29,6 +29,8 @@
             Selected Dates:
             <div *ngFor="let selectedDate of selectedDates" class="selected-date">
               {{moment(selectedDate).format('MMM Do, YYYY')}}
+              &nbsp;&nbsp;
+              <i class="fa fa-times link" (click)="removeSelectedData(selectedDate)"></i>
             </div>
           </div>
         </form>
