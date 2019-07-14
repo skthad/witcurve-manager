@@ -78,7 +78,7 @@
               <th>
                 <div class="subject-header">
                   {{selectedMasterSubject}}&nbsp;&nbsp;
-                  <span *ngIf="isDateAfterToday(selectedDate)">
+                  <span *ngIf="!isDateAfterToday(selectedDate)">
                     <i class="fa fa-pencil link" *ngIf="!isMarksEdit" (click)="isMarksEdit = true;"></i>
                     <i class="fa fa-save link" *ngIf="isMarksEdit" (click)="saveCourseMarks()"></i>
                   </span>

@@ -464,7 +464,6 @@ export class CreateExamsComponent implements OnInit, OnDestroy {
       res => {
         if (res) {
           this.initialDateSlots = res;
-          console.log(res);
           if (isView) {
             this.updateViewExamCourseDetails(res);
           } else {

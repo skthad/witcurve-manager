@@ -57,7 +57,8 @@
                 <input type="checkbox" id="checkbox-slot-{{className}}"
                        name="slotCheckboxSlot" (change)="classeSelected(className)"
                        [checked]="periodicTest['classes'] && periodicTest['classes'].includes(className)"/>
-                <label for="checkbox-slot-{{className}}"></label>
+                <label for="checkbox-slot-{{className}}"
+                [ngClass]="periodicTest['classes'] && periodicTest['classes'].includes(className) ? 'checked-label' : ''"></label>
               </div>
             </td>
             <td class="class-name" style="vertical-align: middle;">

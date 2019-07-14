@@ -17,7 +17,6 @@ import {MatPaginatorModule} from '@angular/material/paginator';
 import {MatButtonToggleModule} from '@angular/material/button-toggle';
 import {MatCardModule} from '@angular/material/card';
 import {ExamComponent} from './exam/exam.component';
-import {MarksEntryComponent} from './exam/marks-entry/marks-entry.component';
 import {SyllabusComponent} from './syllabus/syllabus.component';
 import {SyllabusService} from '../_service/syllabus.service';
 import {MAT_DIALOG_DATA, MatDialogModule, MatDialogRef} from '@angular/material';
@@ -68,7 +67,6 @@ import {
     {provide: MatDialogRef, useValue: {}},
     {provide: MAT_DIALOG_DATA, useValue: {}}],
   declarations: [
-    MarksEntryComponent,
     AcademicsComponent,
     CreateExamsComponent,
     ExamComponent,

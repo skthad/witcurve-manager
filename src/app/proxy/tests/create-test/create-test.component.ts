@@ -107,7 +107,7 @@ export class CreateTestComponent implements OnInit, OnDestroy {
       } else {
         this.syllabusService.getCourseContentsByCourseForATeacher(this.courseId).subscribe((data) => {
           this.updateCourseContentObj(data);
-        })
+        });
       }
       if (!this.isTeachingStaff) {
         this.standardService.getSCDByStandardId(this.standardId).subscribe((data) => {
@@ -117,16 +117,16 @@ export class CreateTestComponent implements OnInit, OnDestroy {
           this.toastr.error(err, 'Error', {closeButton: true});
           // this.cancelCreateorEdit();
           this.isLoading = false;
-        })
+        });
       } else {
-        this.staffService.getScdByTeacher(this.userContext.currentUser.staffDTO.id).subscribe((data) => {
+        this.staffService.getScdByTeacherAndStandard(this.userContext.currentUser.staffDTO.id, this.standardId).subscribe((data) => {
           this.allScdsData = data;
           this.dateChanged(true);
         }, err => {
           this.toastr.error(err, 'Error', {closeButton: true});
           // this.cancelCreateorEdit();
           this.isLoading = false;
-        })
+        });
       }
 
     }
@@ -138,7 +138,7 @@ export class CreateTestComponent implements OnInit, OnDestroy {
       for (const id of courseContentIds) {
         if (this.allCourseContents[id]) {
           const content = this.allCourseContents[id];
-          this.courseContentLabelsForEditTest.push(`${content.index}) ${content.contentName}`)
+          this.courseContentLabelsForEditTest.push(`${content.index}) ${content.contentName}`);
         }
       }
     }
@@ -152,7 +152,7 @@ export class CreateTestComponent implements OnInit, OnDestroy {
         if (!this.courseContentObj[courseContent.parentContentId]) {
           this.courseContentObj[courseContent.parentContentId] = {
             children: [{...courseContent}]
-          }
+          };
           this.parentCourseContentIds.push(courseContent.parentContentId);
         } else {
           this.courseContentObj[courseContent.parentContentId].children.push({...courseContent});
@@ -163,7 +163,7 @@ export class CreateTestComponent implements OnInit, OnDestroy {
           this.courseContentObj[courseContent.id] = {
             courseContent: {...courseContent},
             children: [],
-          }
+          };
           this.parentCourseContentIds.push(courseContent.id);
         } else {
           /***Means sub content object came before parent content object in the loop***/
@@ -176,7 +176,8 @@ export class CreateTestComponent implements OnInit, OnDestroy {
   }
 
   getParentCourseLabel(parentContentId) {
-    return this.courseContentObj[parentContentId].courseContent.index + ') ' + this.courseContentObj[parentContentId].courseContent.contentName;
+    return this.courseContentObj[parentContentId].courseContent.index + ') ' +
+      this.courseContentObj[parentContentId].courseContent.contentName;
   }
 
   dateChanged(isFirstTime = false) {
@@ -197,7 +198,7 @@ export class CreateTestComponent implements OnInit, OnDestroy {
     if (this.selectableScds.length > 0 && (!isFirstTime || !this.isEdit)) {
       this.test.scd = {
         id: this.selectableScds[0].id
-      }
+      };
     }
     this.isLoading = false;
   }
@@ -209,7 +210,7 @@ export class CreateTestComponent implements OnInit, OnDestroy {
   saveTest(test) {
     let finalTestObj = null;
     if (test) {
-      finalTestObj = {...test}
+      finalTestObj = {...test};
     } else {
       finalTestObj = {...this.test};
     }
@@ -244,7 +245,7 @@ export class CreateTestComponent implements OnInit, OnDestroy {
     finalTestObj['schoolInfoId'] = this.schoolInfoId;
     if (this.isCustomTopic) {
       delete finalTestObj['topics'];
-      finalTestObj['keywords'] = [this.customSyllabus]
+      finalTestObj['keywords'] = [this.customSyllabus];
     }
 
     if (!this.isEdit) {
@@ -257,28 +258,28 @@ export class CreateTestComponent implements OnInit, OnDestroy {
               courseContent: {
                 id: courseContent
               }
-            })
+            });
           }
           this.settingsService.linkCourseContent(courseContents, data[0].id).subscribe((d) => {
             this.toastr.success('Successfully created test', 'Success', {closeButton: true});
             this.cancelCreateorEdit(d);
           }, (err) => {
             this.toastr.error(err, 'Error', {closeButton: true});
-          })
+          });
         } else {
           this.toastr.success('Successfully created test', 'Success', {closeButton: true});
           this.cancelCreateorEdit(data);
         }
       }, err => {
         this.toastr.error(err, 'Error', { closeButton: true });
-      })
+      });
     } else {
       this.settingsService.updateEvent([finalTestObj]).subscribe((data) => {
         this.toastr.success('Successfully updated test', 'Error', { closeButton: true });
         this.cancelCreateorEdit(data);
       }, err => {
         this.toastr.error(err, 'Error', { closeButton: true });
-      })
+      });
     }
 
   }
@@ -290,7 +291,7 @@ export class CreateTestComponent implements OnInit, OnDestroy {
     }, error => {
       console.log(error);
       this.toastr.error(error, 'Error', { closeButton: true });
-    })
+    });
   }
 
   deleteTest(test) {
