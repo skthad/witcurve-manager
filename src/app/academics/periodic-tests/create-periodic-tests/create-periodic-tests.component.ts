@@ -323,7 +323,6 @@ export class CreatePeriodicTestsComponent implements OnInit, OnDestroy {
     if (!this.periodicTest['classes'].includes(grade)) {
       this.periodicTest['classes'].push(grade);
     }
-    console.log(this.periodicTest['classes']);
   }
 
   confirmRemoveClass(grade) {
@@ -488,7 +487,6 @@ export class CreatePeriodicTestsComponent implements OnInit, OnDestroy {
           ...result.dataWithDates,
         };
         this.finalPeriodicTestData[grade]['deleteTestIds'] = result.deleteTestIds;
-        console.log(this.finalPeriodicTestData);
         this.saveAllData();
       }
     });

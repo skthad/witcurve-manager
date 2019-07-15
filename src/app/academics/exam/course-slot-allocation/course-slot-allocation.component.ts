@@ -139,10 +139,8 @@ export class CourseSlotAllocationComponent implements OnInit, OnChanges {
   isDateInBetweenHolidays(date) {
     const holidayList = this.userContext.holidayList;
     for (const holiday of holidayList) {
-      console.log();
       if ((new Date(holiday.date).getTime() <= new Date(date).getTime() &&
         new Date(holiday.endDate).getTime() >= new Date(date).getTime())) {
-        console.log(date);
         return true;
       }
     }
