@@ -1,12 +1,10 @@
 import {Component, OnInit} from '@angular/core';
-import {diary} from './diary-data';
 import { forkJoin, Observable, Subscription } from 'rxjs';
 import { StaffService } from '../../_service/staff.service';
 import { ToastrService } from 'ngx-toastr';
 import { AuthenticationService } from '../../_service/auth.service';
 import * as moment from 'moment';
 import { GlobalService } from '../../_service/global.service';
-import { StudentService } from '../../_service/student.service';
 import { Router } from '@angular/router';
 import { SyllabusService } from '../../_service/syllabus.service';
 import { SettingsService } from 'src/app/_service/settings.service';
