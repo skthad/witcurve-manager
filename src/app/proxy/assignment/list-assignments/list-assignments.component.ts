@@ -11,7 +11,7 @@ import { ToastrService } from 'ngx-toastr';
 import { ConfirmPopupService } from '../../../shared/confirm-popup/confirm-popup.service';
 import { SettingsService } from '../../../_service/settings.service';
 import { MAT_DIALOG_DATA, MatDialog, MatDialogRef } from '@angular/material';
-import { TestAssignmentMarksDialog } from '../../test-assignment-marks-dialog/test-assignment-marks-dialog';
+import { TestAssignmentMarksDialogComponent } from '../../test-assignment-marks-dialog/test-assignment-marks-dialog.component';
 import { StandardService } from '../../../_service/standard.service';
 
 @Component({
@@ -206,7 +206,7 @@ export class ListAssignmentsComponent  implements OnInit, OnDestroy {
 
   addMarks(assignment) {
     const eventId = assignment.id;
-    const dialogRef = this.dialog.open(TestAssignmentMarksDialog, {
+    const dialogRef = this.dialog.open(TestAssignmentMarksDialogComponent, {
       disableClose: true,
       width: '800px',
       data: {

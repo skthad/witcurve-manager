@@ -11,7 +11,7 @@ import { Subscription } from 'rxjs';
 import { ConfirmPopupService } from '../../../shared/confirm-popup/confirm-popup.service';
 import { ToastrService } from 'ngx-toastr';
 import { ExamSyllabusDialog } from './exam-syllabus/exam-syllabus-dialog';
-import {ResultsDialog} from '../../../proxy/results/results-dialog/results-dialog';
+import {ResultsDialogComponent} from '../../../proxy/results/results-dialog/results-dialog.component';
 
 @Component({
   selector: 'app-list-exam',
@@ -130,7 +130,7 @@ export class ListExamComponent implements OnInit, OnDestroy {
   }
 
   viewOrAddMarks(exam) {
-    const dialogRef = this.dialog.open(ResultsDialog, {
+    const dialogRef = this.dialog.open(ResultsDialogComponent, {
       disableClose: true,
       width: '800px',
       data: {

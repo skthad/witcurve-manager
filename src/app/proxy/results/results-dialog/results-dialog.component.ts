@@ -11,7 +11,7 @@ import { ConfirmPopupService } from '../../../shared/confirm-popup/confirm-popup
 
 @Component({
   selector: 'results-dialog',
-  templateUrl: 'results-dialog.html',
+  templateUrl: 'results-dialog.component.html',
   styles: [`
     .exam-grades-div .header {
       padding: 10px;
@@ -19,23 +19,6 @@ import { ConfirmPopupService } from '../../../shared/confirm-popup/confirm-popup
     .grade-course-div {
       padding: 5px;
       position: relative;
-    }
-    .already-added-syllabus {
-      position: absolute;
-      top: 3px;
-      right: 3px;
-      border-bottom: 1px solid #efefef;
-    }
-    .edit-exam-topics-div {
-      margin-top: 10px;
-      margin-bottom: 10px;
-    }
-    .course-content-label {
-      border: 1px solid black;
-      border-radius: 20px;
-      padding: 5px 7px;
-      margin-right: 5px;
-      margin-bottom: 5px;
     }
     th {
       text-align: center;
@@ -50,7 +33,7 @@ import { ConfirmPopupService } from '../../../shared/confirm-popup/confirm-popup
     }
   `]
 })
-export class ResultsDialog implements OnInit, OnDestroy {
+export class ResultsDialogComponent implements OnInit, OnDestroy {
   exam;
   isView;
   examId;
@@ -88,7 +71,7 @@ export class ResultsDialog implements OnInit, OnDestroy {
   subscriptionList: Subscription[] = [];
 
   constructor(
-    public dialogRef: MatDialogRef<ResultsDialog>,
+    public dialogRef: MatDialogRef<ResultsDialogComponent>,
     private toastr: ToastrService,
     private examService: ExamService,
     private syllabusService: SyllabusService,

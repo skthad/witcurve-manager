@@ -1,4 +1,4 @@
-import { Component, Inject } from '@angular/core';
+import {Component, Inject, OnInit} from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material';
 import { ToastrService } from 'ngx-toastr';
 import { ExamService } from '../../_service/exam.service';
@@ -6,7 +6,7 @@ import { StudentService } from '../../_service/student.service';
 
 @Component({
   selector: 'test-assignment-marks-dialog',
-  templateUrl: 'test-assignment-marks-dialog.html',
+  templateUrl: 'test-assignment-marks-dialog.component.html',
   styles: [
     `
       .max-marks-error {
@@ -16,7 +16,7 @@ import { StudentService } from '../../_service/student.service';
     `
   ]
 })
-export class TestAssignmentMarksDialog {
+export class TestAssignmentMarksDialogComponent implements OnInit {
   eventId;
   standardId;
   courseLabel;
@@ -25,12 +25,11 @@ export class TestAssignmentMarksDialog {
   eventType;
   noStudentsB = true;
   studentList = [];
-  existingStudentMarks = [];
   studentIdsWithMarks = [];
   isLoading = true;
 
   constructor(
-    public dialogRef: MatDialogRef<TestAssignmentMarksDialog>,
+    public dialogRef: MatDialogRef<TestAssignmentMarksDialogComponent>,
     private toastr: ToastrService,
     private examService: ExamService,
     private studentService: StudentService,
@@ -45,13 +44,13 @@ export class TestAssignmentMarksDialog {
     this.eventType = this.data.eventType;
     this.studentService.getStudentByStandardId(this.standardId).subscribe(res => {
       if (res) {
-        this.noStudentsB = res.length == 0 ? true : false;
+        this.noStudentsB = res.length === 0;
         this.studentList = res;
         for (const student of res) {
           this.studentIdsWithMarks[student.id] = {
             id: student.id,
             marks: null,
-          }
+          };
         }
         this.examService.getStudentMarksByEventId(this.eventId).subscribe((data) => {
           for (const marksData of data) {
@@ -60,7 +59,7 @@ export class TestAssignmentMarksDialog {
             }
           }
           this.isLoading = false;
-        })
+        });
       }
       }, err => {
       console.log(err);
@@ -83,7 +82,7 @@ export class TestAssignmentMarksDialog {
           body.push({
             studentId: studentId,
             marks: this.studentIdsWithMarks[studentId].marks
-          })
+          });
         } else {
           body = [];
           this.toastr.error(`Maximum marks for this ${this.eventType} is ${this.fullMarks}`, 'Error', { closeButton: true });
@@ -98,7 +97,7 @@ export class TestAssignmentMarksDialog {
           this.toastr.success('Marks Added', 'Success', { closeButton: true });
         }, err => {
           this.toastr.error(err, 'Error', { closeButton: true });
-        })
+        });
       }
 
       this.dialogRef.close();

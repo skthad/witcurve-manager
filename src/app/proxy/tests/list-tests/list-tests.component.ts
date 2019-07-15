@@ -13,7 +13,7 @@ import { SettingsService } from '../../../_service/settings.service';
 import { MAT_DIALOG_DATA, MatDialog, MatDialogRef } from '@angular/material';
 import { CourseSlotAllocationComponent } from '../../../academics/exam/course-slot-allocation/course-slot-allocation.component';
 import { ExamService } from '../../../_service/exam.service';
-import { TestAssignmentMarksDialog } from '../../test-assignment-marks-dialog/test-assignment-marks-dialog';
+import { TestAssignmentMarksDialogComponent } from '../../test-assignment-marks-dialog/test-assignment-marks-dialog.component';
 
 @Component({
   selector: 'app-list-tests',
@@ -224,7 +224,7 @@ export class ListTestsComponent  implements OnInit, OnDestroy {
 
   addMarks(test) {
     const eventId = test.id;
-    const dialogRef = this.dialog.open(TestAssignmentMarksDialog, {
+    const dialogRef = this.dialog.open(TestAssignmentMarksDialogComponent, {
       disableClose: true,
       width: '800px',
       data: {
