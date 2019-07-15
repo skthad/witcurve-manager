@@ -602,6 +602,19 @@ app-section-timetable {
   }
 }
 
+.csdd {
+  text-align: center;
+}
+
+.mat-dialog-title {
+  border-bottom: 1px solid #dddddd;
+  padding-bottom: 10px;
+}
+
+.mat-dialog-actions {
+  padding: 10px 0 20px !important;
+}
+
 .class-section-dropdown-divs {
   .class-dropdown-div {
     display: inline-block !important;

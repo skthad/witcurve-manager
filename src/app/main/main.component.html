@@ -1,4 +1,4 @@
-<div *ngIf="!isLoggedIn" class="login-main">
+<div *ngIf="!authenticationService.isLoggedInCheck()" class="login-main">
   <div class="login-image-container">
     <span class="helper"></span>
     <img *ngIf="!attache" alt="School Logo" class="school-logo" src="../../assets/images/school-logo/witcurve.jpg">
@@ -123,7 +123,7 @@
   </div>
 </div>
 
-<div *ngIf="isLoggedIn">
+<div *ngIf="authenticationService.isLoggedInCheck()">
   <mat-toolbar class="main-nav mat-elevation-z4" color="white">
 
     <button (click)="start.toggle()" class="icon-padding" mat-icon-button>
@@ -304,8 +304,8 @@
                 <a [routerLink]="['/academics/exam']" class="side-nav-details" routerLinkActive="active">
                   &nbsp;Exam
                 </a>
-                <a [routerLink]="['/academics/results']" class="side-nav-details" routerLinkActive="active">
-                  &nbsp;Results
+                <a [routerLink]="['/academics/periodic-tests']" class="side-nav-details" routerLinkActive="active">
+                  &nbsp;Periodic Tests
                 </a>
                 <a *ngIf="authoritiesService.isCurriculumSetupManager() && !authoritiesService.isTeachingStaff()"
                    [routerLink]="['/academics/set_target']" class="side-nav-details" routerLinkActive="active">
@@ -416,12 +416,11 @@
                 <a [routerLink]="['/proxy/tests']" class="side-nav-details" routerLinkActive="active">
                   &nbsp;Tests
                 </a>
-                <!--@TODO uncomment when periodic tests is implemented-->
-                <!--<a [routerLink]="['/proxy/periodic-tests']" class="side-nav-details" routerLinkActive="active">-->
-                  <!--&nbsp;Periodic Tests-->
-                <!--</a>-->
                 <a [routerLink]="['/proxy/assignments']" class="side-nav-details" routerLinkActive="active">
                   &nbsp;Assignments
+                </a>
+                <a [routerLink]="['/proxy/results']" class="side-nav-details" routerLinkActive="active">
+                  &nbsp;Results
                 </a>
                 <a [routerLink]="['/proxy/diary']" class="side-nav-details" routerLinkActive="active">
                   &nbsp;Diary

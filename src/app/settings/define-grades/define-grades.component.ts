@@ -4,6 +4,8 @@ import {Router} from '@angular/router';
 import { forkJoin } from 'rxjs';
 import {ToastrService} from 'ngx-toastr';
 import {SettingsService} from '../../_service/settings.service';
+import {ConfirmationDialogComponent} from '../../shared/confirmation-dialog/confirmation-dialog.component';
+import {MatDialog} from '@angular/material';
 
 @Component({
   selector: 'app-define-grades',
@@ -18,7 +20,7 @@ export class DefineGradesComponent implements OnInit {
   gradingScale;
 
   constructor(private authService: AuthenticationService, private router: Router, private toastr: ToastrService,
-              private settingsService: SettingsService) { }
+              private settingsService: SettingsService, public dialog: MatDialog) { }
 
   ngOnInit() {
     this.uc = this.authService.getUserContext();
@@ -46,12 +48,88 @@ export class DefineGradesComponent implements OnInit {
       'fieldName': 'GRADE',
       'displayFieldName': '',
       'fieldValue': '',
-      'displayOrder': length
+      'displayOrder': this.gradingScale[this.gradingScale.length - 1].displayOrder + 1
     });
   }
 
-  saveGradeDefinition() {
-
+  deleteRow(i) {
+    const gs = this.gradingScale[i];
+    const dialogRef = this.dialog.open(ConfirmationDialogComponent, {
+      width: '400px',
+      data: 'Do you confirm deletion of this Grade',
+    });
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        if (gs.id) {
+          this.settingsService.deleteConfigSettingsById(this.schoolId, gs.id).subscribe(data => {
+            this.gradingScale.splice(i, 1);
+            for (let index = i; index < this.gradingScale.length; index++) {
+              this.gradingScale[index].displayOrder--;
+            }
+            this.toastr.success('Grade Deleted', 'Success', {closeButton: true});
+          }, err => {
+            this.toastr.error(err, 'Error', {closeButton: true});
+          });
+        } else {
+          this.gradingScale.splice(i, 1);
+          for (let index = i; index < this.gradingScale.length; index++) {
+            this.gradingScale[index].displayOrder--;
+          }
+        }
+      }
+    });
   }
+
+  saveRow(i) {
+    const gs = this.gradingScale[i];
+    if (gs.id) {
+      this.settingsService.updateConfigSettingsForSchool(this.schoolId, gs).subscribe(data => {
+        this.toastr.success('Grade Config Saved', 'Success', {closeButton: true});
+      }, err => {
+        this.toastr.error(err, 'Error', {closeButton: true});
+      });
+    } else {
+      this.settingsService.createConfigSettingsForSchool(this.schoolId, gs).subscribe(data => {
+        this.toastr.success('Grade Config Saved', 'Success', {closeButton: true});
+      }, err => {
+        this.toastr.error(err, 'Error', {closeButton: true});
+      });
+    }
+  }
+
+  /*saveGradeDefinition() {
+    const create = [];
+    const update = []
+    for (const gs of this.gradingScale) {
+      if (gs.id) {
+        update.push(gs);
+      } else {
+        create.push(gs);
+      }
+    }
+
+    if (this.gradingType.id) {
+      update.push(this.gradingType);
+    } else {
+      create.push(this.gradingType);
+    }
+
+    const reqs = [];
+    for (const c of create) {
+      reqs.push(this.settingsService.createConfigSettingsForSchool(this.schoolId, c));
+    }
+
+    for (const u of update) {
+      reqs.push(this.settingsService.updateConfigSettingsForSchool(this.schoolId, u));
+    }
+
+    forkJoin(
+      reqs
+    ).subscribe(data => {
+      this.toastr.success('Grade Config Saved', 'Success', {closeButton: true});
+    }, err => {
+      this.toastr.error(err, 'Error', {closeButton: true});
+    });
+  }*/
 
 }

@@ -1,9 +1,9 @@
 <div class="wrapper">
-  <mat-tab-group mat-stretch-tabs>
+  <mat-tab-group mat-stretch-tabs (selectedTabChange)="tabChanged($event)">
     <mat-tab>
       <ng-template mat-tab-label>
         <i class="fa fa-list-ul"></i>
-        &nbsp;List View
+        &nbsp;Staff List
       </ng-template>
 
       <div class="filter-div">
@@ -81,7 +81,7 @@
             </mat-form-field>
           </div>
 
-          <div mat-dialog-actions class="margin-top-15 margin-bottom-15">
+          <div mat-dialog-actions>
             <button class="inline-block" mat-flat-button color="primary" (click)="showSlidePane = false"><i class="fa fa-close"></i>&nbsp;<span class="inline-block">Cancel</span></button>
             <button class="inline-block margin-left-10" mat-flat-button color="warn" (click)="postBulkMessage()"><i class="fa fa-send-o"></i>&nbsp;<span class="inline-block">Send</span></button>
           </div>
@@ -105,7 +105,7 @@
             </mat-form-field>
           </div>
 
-          <div mat-dialog-actions class="margin-top-15 margin-bottom-15">
+          <div mat-dialog-actions>
             <button class="inline-block" mat-flat-button color="primary" (click)="showSlidePane = false"><i class="fa fa-close"></i>&nbsp;<span class="inline-block">Cancel</span></button>
             <button class="inline-block margin-left-10" mat-flat-button color="warn" (click)="postBulkMail()"><i class="fa fa-send-o"></i>&nbsp;<span class="inline-block">Send</span></button>
           </div>
@@ -114,7 +114,7 @@
       </div>
     </mat-tab>
 
-    <mat-tab>
+    <!--<mat-tab>
       <ng-template mat-tab-label>
         <i class="fa fa-th-large"></i>
         &nbsp;Grid View
@@ -148,6 +148,54 @@
             <span class="tag-look" *ngFor="let c of staff.courses">{{c}}</span>
           </mat-card-content>
         </mat-card>
+      </div>
+    </mat-tab>-->
+
+    <mat-tab>
+      <ng-template mat-tab-label>
+        <i class="fa fa-trash"></i>
+        &nbsp;Deactivated Staff List
+      </ng-template>
+
+      <div class="filter-div">
+        <mat-form-field>
+          <input matInput (keyup)="applyFilterD($event.target['value'])" placeholder="Filter">
+        </mat-form-field>
+      </div>
+
+      <div class="mat-elevation-z8">
+        <table class="directory" mat-table [dataSource]="dataSourceD" matSort>
+
+          <!-- Name Column -->
+          <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef> Name </th>
+            <td mat-cell *matCellDef="let row"> {{row.name}} </td>
+          </ng-container>
+
+          <!-- Staff Id Column -->
+          <ng-container matColumnDef="employeeId">
+            <th mat-header-cell *matHeaderCellDef> Employee Id </th>
+            <td class="link" mat-cell *matCellDef="let row" (click)="redirectToProfile(row)"> {{row.employeeId}} </td>
+          </ng-container>
+
+          <!-- Mobile Column -->
+          <ng-container matColumnDef="mob">
+            <th mat-header-cell *matHeaderCellDef> Mobile </th>
+            <td mat-cell *matCellDef="let row"> {{row.primaryPhone}} </td>
+          </ng-container>
+
+          <!-- Action Column -->
+          <ng-container matColumnDef="action">
+            <th mat-header-cell *matHeaderCellDef> Action </th>
+            <td mat-cell *matCellDef="let row">
+              <mat-icon (click)="reActivateStaff(row)" class="link" matTooltip="Reactivate">restore_from_trash</mat-icon>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumnsD; sticky: true"></tr>
+          <tr mat-row class="tr-row" *matRowDef="let row; columns: displayedColumnsD;">
+          </tr>
+        </table>
       </div>
     </mat-tab>
   </mat-tab-group>

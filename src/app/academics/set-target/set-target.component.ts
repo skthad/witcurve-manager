@@ -85,6 +85,14 @@ export class SetTargetComponent implements OnInit, OnDestroy {
           co = cc.index;
         }
       }
+
+      let index2 = 0;
+      for (const topic of contentDs) {
+        const children = topic.children;
+        contentDs[index2].chidren = children.sort((a, b) =>  a.contentOrder - b.contentOrder);
+        index2++;
+      }
+
       this.modifiedCC = contentDs.sort((a, b) =>  parseFloat(a.parent.index) - parseFloat(b.parent.index));
     }
   }

@@ -1,5 +1,5 @@
 import {Component, OnInit, ViewChild} from '@angular/core';
-import {MatPaginator, MatSort, MatTableDataSource} from '@angular/material';
+import {MatDialog, MatPaginator, MatSort, MatTableDataSource} from '@angular/material';
 import {StaffService} from '../../_service/staff.service';
 import {Router} from '@angular/router';
 import {ExcelService} from '../../_service/excel.service';
@@ -7,6 +7,7 @@ import {SelectionModel} from '@angular/cdk/collections';
 import {ToastrService} from 'ngx-toastr';
 import {animate, style, transition, trigger} from '@angular/animations';
 import {MessageService} from '../../_service/message.service';
+import {ConfirmationDialogComponent} from '../../shared/confirmation-dialog/confirmation-dialog.component';
 
 @Component({
   selector: 'app-staff-directory',
@@ -26,6 +27,7 @@ import {MessageService} from '../../_service/message.service';
 })
 export class StaffDirectoryComponent implements OnInit {
   staffList = [];
+  deactivatedStaffList = [];
   staffListForTable = [];
   showSlidePane = false;
   sendMessage = false;
@@ -36,18 +38,27 @@ export class StaffDirectoryComponent implements OnInit {
     body: ''
   };
   displayedColumns: string[] = ['select', 'employeeId', 'name', 'mob', 'subjects'];
+  displayedColumnsD: string[] = ['employeeId', 'name', 'mob', 'action'];
   dataSource: MatTableDataSource<any>;
+  dataSourceD: MatTableDataSource<any>;
   @ViewChild(MatPaginator) paginator: MatPaginator;
   @ViewChild(MatSort) sort: MatSort;
   selection = new SelectionModel<any>(true, []);
 
   constructor(private staffService: StaffService, private router: Router,
               private excelService: ExcelService,
-              private toastr: ToastrService, private messService: MessageService) {}
+              private toastr: ToastrService, private messService: MessageService,
+              public dialog: MatDialog) {}
 
   ngOnInit() {
+    this.getStaffList();
+  }
+
+  getStaffList() {
     this.staffService.getStaffListBySchoolInfoId()
       .subscribe((data) => {
+        this.staffListForTable = [];
+        this.staffList = [];
         for (const staff of data) {
           this.staffListForTable.push({
             id: staff.id,
@@ -69,6 +80,50 @@ export class StaffDirectoryComponent implements OnInit {
       });
   }
 
+  tabChanged(ev) {
+    if (ev.index === 1) {
+      this.getDeactivatedStaffList();
+    } else {
+      this.getStaffList();
+    }
+  }
+
+  reActivateStaff(row) {
+    console.log(row);
+    const dialogRef = this.dialog.open(ConfirmationDialogComponent, {
+      width: '400px',
+      data: 'Do you confirm reactivating staff named ' + row.name,
+    });
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        this.staffService.reActivateStaffById(row.id).subscribe(data => {
+          this.toastr.success('Student Reactivated', 'Success', {closeButton: true});
+          this.getDeactivatedStaffList();
+        }, err => {
+          this.toastr.error(err, 'Error', {closeButton: true});
+        });
+      }
+    });
+  }
+
+  getDeactivatedStaffList() {
+    this.deactivatedStaffList = [];
+    this.staffService.getDeactivatedStaffBySchoolInfoId().subscribe(dsl => {
+      this.deactivatedStaffList = [];
+      for (const staff of dsl) {
+        this.deactivatedStaffList.push({
+          id: staff.id,
+          name: staff.firstName + ' ' + staff.lastName,
+          employeeId: staff.employeeId,
+          subjects: staff.subjects,
+          primaryPhone: staff.primaryPhone
+        });
+      }
+
+      this.dataSourceD = new MatTableDataSource(this.deactivatedStaffList);
+    });
+  }
+
   /** Whether the number of selected elements matches the total number of rows. */
   isAllSelected() {
     const numSelected = this.selection.selected.length;
@@ -88,6 +143,14 @@ export class StaffDirectoryComponent implements OnInit {
 
     if (this.dataSource.paginator) {
       this.dataSource.paginator.firstPage();
+    }
+  }
+
+  applyFilterD(filterValue: string) {
+    this.dataSourceD.filter = filterValue.trim().toLowerCase();
+
+    if (this.dataSourceD.paginator) {
+      this.dataSourceD.paginator.firstPage();
     }
   }
 

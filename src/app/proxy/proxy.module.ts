@@ -10,13 +10,12 @@ import {AssignmentComponent} from './assignment/assignment.component';
 import {NoticeComponent} from './notice/notice.component';
 import {PostNoticeComponent} from './notice/post-notice/post-notice.component';
 import {CreateTestComponent} from './tests/create-test/create-test.component';
-import {ListTestsComponent} from './tests/list-tests/list-tests.component';
+import {ListTestsComponent, ViewOrEditTestDialog} from './tests/list-tests/list-tests.component';
 import {CreateAssignmentComponent} from './assignment/create-assignment/create-assignment.component';
-import {ListAssignmentsComponent} from './assignment/list-assignments/list-assignments.component';
+import {ListAssignmentsComponent, ViewOrEditAssignmentDialog} from './assignment/list-assignments/list-assignments.component';
 import {TestAssignmentMarksDialog} from './test-assignment-marks-dialog/test-assignment-marks-dialog';
-import { PeriodicTestsComponent } from './periodic-tests/periodic-tests.component';
-import { ListPeriodicTestsComponent } from './periodic-tests/list-periodic-tests/list-periodic-tests.component';
-import { CreatePeriodicTestsComponent, TestCourseAllocationDialog } from './periodic-tests/create-periodic-tests/create-periodic-tests.component';
+import {ResultsComponent} from './results/results.component';
+import {ResultsDialog} from './results/results-dialog/results-dialog';
 
 @NgModule({
   imports: [
@@ -36,12 +35,13 @@ import { CreatePeriodicTestsComponent, TestCourseAllocationDialog } from './peri
     ListAssignmentsComponent,
     CreateAssignmentComponent,
     TestAssignmentMarksDialog,
-    PeriodicTestsComponent,
-    ListPeriodicTestsComponent,
-    CreatePeriodicTestsComponent,
-    TestCourseAllocationDialog,
+    ViewOrEditTestDialog,
+    ViewOrEditAssignmentDialog,
+    ResultsComponent,
+    ResultsDialog,
   ],
-  entryComponents: [TestAssignmentMarksDialog, TestCourseAllocationDialog],
+  entryComponents: [TestAssignmentMarksDialog, ViewOrEditTestDialog,
+    ViewOrEditAssignmentDialog, ResultsDialog],
   providers: [],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })

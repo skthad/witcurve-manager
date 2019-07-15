@@ -22,6 +22,11 @@ export class StaffService {
     return this.http.get<any>(`${environment.apiUrl}/api/staff/school-info/${schoolInfoId}`);
   }
 
+  getDeactivatedStaffBySchoolInfoId() {
+    const schoolInfoId = localStorage.getItem('schoolInfoId');
+    return this.http.get<any>(`${environment.apiUrl}/api/staff/school-info/${schoolInfoId}?activated=false`);
+  }
+
   getStandardListByTeacherId(staffId) {
     return this.http.get<any>(`${environment.apiUrl}/api/standards/teachers/${staffId}`);
   }
@@ -36,6 +41,10 @@ export class StaffService {
 
   deleteStaffById(id) {
     return this.http.delete(`${environment.apiUrl}/api/staff/${id}`);
+  }
+
+  reActivateStaffById(id) {
+    return this.http.patch(`${environment.apiUrl}/api/staff/${id}/activate`, {});
   }
 
   getStaffAttendanceForfullYearById(id) {
@@ -98,7 +107,6 @@ export class StaffService {
   }
 
   getTodaysAttendance() {
-    const uc = this.authService.getUserContext();
     const toDate = moment().format('YYYY-MM-DD');
     const fromDate = moment().format('YYYY-MM-DD');
     const schoolInfoId = localStorage.getItem('schoolInfoId');
@@ -112,6 +120,15 @@ export class StaffService {
 
   updateAttendance(attData) {
     return this.http.put<any>(`${environment.apiUrl}/api/events?schoolInfoId=${this.schoolInfoId}`, attData);
+  }
+
+  getPayrollForAllStaffsBySchoolInfoId(payrollId) {
+    const schoolInfoId = localStorage.getItem('schoolInfoId');
+    return this.http.get(`${environment.apiUrl}/api/payrolls/school-info/${schoolInfoId}/payroll-cycle/${payrollId}`);
+  }
+
+  generatePayrollForStaff(payroll) {
+    return this.http.post(`${environment.apiUrl}/api/payrolls`, payroll);
   }
 
   getStaffLeaveLetters() {
@@ -294,6 +311,10 @@ export class StaffService {
       + `&eventStart=${startDate}&eventEnd=${endDate}&type=ASSIGNMENT&page=${page}&size=${size}` + (staffId ? `&staffId=${staffId}` : ``));
   }
 
+  getCourseTrackByCourse(courseId, staffId) {
+    return this.http.get<any>(`${environment.apiUrl}/api/courses/${courseId}/track` + (staffId ? `?staffId=${staffId}` : ``));
+  }
+
   getDailyUpdatesForStandardAndCourse(standardId, courseId) {
     return this.http
       .get<any>(`${environment.apiUrl}/api/events/standards/${standardId}/courses/${courseId}?` +
@@ -303,6 +324,10 @@ export class StaffService {
 
   getScdByTeacher(staffId) {
     return this.http.get<any>(`${environment.apiUrl}/api/slot-course-details/teachers/${staffId}`);
+  }
+
+  getScdByTeacherAndStandard(staffId, standardId) {
+    return this.http.get<any>(`${environment.apiUrl}/api/slot-course-details/teachers/${staffId}?standardId=${standardId}`);
   }
 
   staffBulkImport(formData: FormData, schoolInfoId) {

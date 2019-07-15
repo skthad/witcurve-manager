@@ -1,6 +1,11 @@
-.create-test-container {
+.results-container {
   width: 1000px;
   margin: auto;
+  margin-top: 20px;
+}
+.test-card {
+  padding: 10px 25px;
+  margin-bottom: 10px;
 }
 .selected-date {
   border: 1px solid black;
@@ -9,12 +14,4 @@
   border-radius: 25px;
   margin-right: 10px;
   margin-bottom: 7px;
-}
-.classes-table {
-  width: 300px;
-  margin: auto;
-  margin-top: 20px;
-}
-.third-step-header {
-  text-align: center;
 }

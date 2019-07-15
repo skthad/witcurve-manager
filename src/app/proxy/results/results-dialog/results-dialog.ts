@@ -105,6 +105,7 @@ export class ResultsDialog implements OnInit, OnDestroy {
     this.isTeachingStaff = this.data.isTeachingStaff;
     this.exam = this.data.exam;
     this.examId = this.exam.id;
+    this.subscriptionList = [];
     if (this.isTeachingStaff) {
       this.examGrades = this.globalService.returnCommonElementsFromArrays(this.exam.grades, this.data.staffGrades);
       for (const standardId of Object.keys(this.data.standardCourseMap)) {
@@ -123,7 +124,7 @@ export class ResultsDialog implements OnInit, OnDestroy {
       });
       this.subscriptionList.push(
         this.confirmPopupService.confirmDelete.subscribe((data) => {
-          this.confirmPublishExamMarks(data.id)
+          this.confirmPublishExamMarks(data.id);
         }),
       );
     }
@@ -179,7 +180,7 @@ export class ResultsDialog implements OnInit, OnDestroy {
                     fullMarks: ecd.fullMarks,
                     gsd: {...ecd.gsd},
                     description: ecd.description,
-                    doesStudentMarksExist: ecd.doesStudentMarksExist
+                    doesAllStudentMarksExist: ecd.doesAllStudentMarksExist
                   });
               }
             }
@@ -280,7 +281,7 @@ export class ResultsDialog implements OnInit, OnDestroy {
           id: this.selectedEcdId
         },
         id: this.studentIdsWithMarksAndCourses[studentId].studentMarksId,
-      }
+      };
     }
     return null;
   }

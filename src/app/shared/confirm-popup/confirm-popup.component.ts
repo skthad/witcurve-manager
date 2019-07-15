@@ -18,6 +18,7 @@ export class ConfirmPopupComponent implements OnInit, OnDestroy {
               public modalService: NgbModal) {}
 
   ngOnInit() {
+    this.subscriptionList = [];
     this.subscriptionList.push(
       this.confirmPopupService.showPopup.subscribe((res) => {
         this.deleteMessage = res.deleteMessage;
@@ -29,6 +30,7 @@ export class ConfirmPopupComponent implements OnInit, OnDestroy {
   }
 
   showModal(data) {
+    this.modalService.dismissAll();
       this.modalService.open(this.confirmPopup, { backdrop: 'static' }).result.then(
         (result) => {
           this.confirmPopupService.confirmDelete.emit(data);

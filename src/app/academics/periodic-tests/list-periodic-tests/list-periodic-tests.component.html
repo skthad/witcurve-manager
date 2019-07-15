@@ -31,6 +31,9 @@
           <button mat-raised-button class="btn-primary-border padding-sides-45 primary-btn-blue"
                   (click)="editTest(test)"
                   *ngIf="isTestLastDateAfterToday(test)">Edit</button>
+          <button mat-raised-button class="btn-primary-border padding-sides-20 primary-btn-blue"
+                  (click)="viewOrAddSyllabus(test)"
+                  *ngIf="isTestLastDateAfterToday(test)">Add Syllabus</button>
           <button mat-raised-button class="btn-primary" (click)="viewOrAddMarks(test)"
                   *ngIf="!isTestFirstDateAfterToday(test)">View / Add Marks</button>
 

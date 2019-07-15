@@ -25,6 +25,10 @@ export class SettingsService {
     return this.http.post<any>(`${environment.apiUrl}/api/event-content/events/${eventId}`, courseContents);
   }
 
+  unlinkCourseContent(eventId) {
+    return this.http.delete<any>(`${environment.apiUrl}/api/event-content/events/${eventId}`);
+  }
+
   linkCourseContenttoEcd(courseContents, ecdId) {
     return this.http.post<any>(`${environment.apiUrl}/api/event-content/ecd/${ecdId}`, courseContents);
   }
@@ -49,8 +53,16 @@ export class SettingsService {
     return this.http.delete<any>(`${environment.apiUrl}/api/events/${id}`);
   }
 
+  createConfigSettingsForSchool(schoolId, configData) {
+    return this.http.post<any>(`${environment.apiUrl}/api/config-settings/schools/${schoolId}`, configData);
+  }
+
   updateConfigSettingsForSchool(schoolId, configData) {
     return this.http.put<any>(`${environment.apiUrl}/api/config-settings/schools/${schoolId}`, configData);
+  }
+
+  deleteConfigSettingsById(schoolId, configId) {
+    return this.http.delete(`${environment.apiUrl}/api/config-settings/${configId}/schools/${schoolId}`);
   }
 
   getHolidaysAndSchoolEvents() {
@@ -67,6 +79,10 @@ export class SettingsService {
 
   createPeriodicTests(schoolInfoId, body) {
     return this.http.post(`${environment.apiUrl}/api/events/periodic-tests?schoolInfoId=${schoolInfoId}`, body);
+  }
+
+  deletePeriodicEventTests(testIds) {
+    return this.http.delete(`${environment.apiUrl}/api/events/periodic-tests/delete?ids=${testIds}`);
   }
 
   getPeriodicTestEventsByBindingId(bindingId) {

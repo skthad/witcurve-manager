@@ -1,0 +1,114 @@
+<div mat-dialog-title>
+  <div class="inline-block" style="vertical-align: top;">
+    {{pcd.payrollDetails.staff.firstName + ' ' + pcd.payrollDetails.staff.lastName}}
+  </div>
+  <fa-icon (click)="printPayrolAsPDF()" class="link pull-right" matTooltip="Print Payroll" [icon]="faFilePdf"></fa-icon>
+</div>
+<div mat-dialog-content style="border: 1px solid #efefef;">
+  <div id="print-pdf">
+    <div class="pdf-heading row">
+      <div class="col-sm-8">
+        <img src="../../../assets/images/WC_Logo.svg" alt="">
+      </div>
+      <div class="col-sm-4 text-right">
+        <h4>
+          WitCurve Demo School
+        </h4>
+        <p>Opposite WitCurve Office</p>
+        <p>Address</p>
+        <p>City</p>
+        <br>
+        <p>Payslip for the month of {{pcd.payrollCycle.month + ' ' + pcd.payrollCycle.year}}</p>
+      </div>
+    </div>
+
+    <div class="pdf-body padding-15">
+      <div class="row">
+        <div class="col-md-4">
+          <span>EMPLOYEE ID:</span>
+          <span class="pull-right">{{pcd['payrollDetails']['staff'].employeeId}}</span>
+        </div>
+        <div class="col-md-4"></div>
+        <div class="col-md-4">
+          <span>NAME:</span>
+          <span class="pull-right">{{pcd['payrollDetails']['staff'].firstName + ' ' + pcd['payrollDetails']['staff'].lastName}}</span>
+        </div>
+      </div>
+
+      <div class="earnings">
+        <div><strong>Earnings</strong></div>
+        <div>
+          <span>Basic Slary</span>
+          <span class="pull-right">{{pcd.basicSalary}}</span>
+        </div>
+        <div>
+          <span>House Rent Allowance</span>
+          <span class="pull-right">{{pcd.houseRentAllowance}}</span>
+        </div>
+        <div>
+          <span>Conveyance Allowance</span>
+          <span class="pull-right">{{pcd.conveyanceAllowance}}</span>
+        </div>
+        <div>
+          <span>Medical Allowance</span>
+          <span class="pull-right">{{pcd.medicalAllowance}}</span>
+        </div>
+        <div>
+          <span>Managerial Allowance</span>
+          <span class="pull-right">{{pcd.managerialAllowance}}</span>
+        </div>
+        <div>
+          <span>Leave Travel Allowance</span>
+          <span class="pull-right">{{pcd.leaveTravelAllowance}}</span>
+        </div>
+        <div>
+          <span>Bonus</span>
+          <span class="pull-right">{{pcd.bonus}}</span>
+        </div>
+        <div>
+          <span>Miscellaneous</span>
+          <span class="pull-right">{{pcd.miscEarnings}}</span>
+        </div>
+        <p class="net">
+          <span><strong>Total Earnings</strong></span>
+          <span class="pull-right">{{pcd.miscEarnings + salaryFigure}}</span>
+        </p>
+      </div>
+
+      <div class="earnings">
+        <div><strong>Deductions</strong></div>
+        <div>
+          <span>Income Tax</span>
+          <span class="pull-right">{{pcd.incomeTax}}</span>
+        </div>
+        <div>
+          <span>Professional Tax</span>
+          <span class="pull-right">{{pcd.professionalTax}}</span>
+        </div>
+        <div>
+          <span>Provident Fund</span>
+          <span class="pull-right">{{pcd.providentFund}}</span>
+        </div>
+        <div>
+          <span>Miscellaneous</span>
+          <span class="pull-right">{{pcd.miscDeductions}}</span>
+        </div>
+        <div>
+          <span>Late Deductions</span>
+          <span class="pull-right">{{lateDed.toFixed(2)}}</span>
+        </div>
+        <p class="net">
+          <span><strong>Total Deductions</strong></span>
+          <span class="pull-right">{{(pcd.miscDeductions + dedFigure + lateDed).toFixed(2)}}</span>
+        </p>
+      </div>
+
+      <div class="earnings">
+        <p class="net">
+          <span><strong>Net Salary</strong></span>
+          <span class="pull-right">{{(pcd.miscEarnings + salaryFigure) - (pcd.miscDeductions + dedFigure + lateDed).toFixed(2)}}</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

@@ -8,10 +8,7 @@ import {ListTestsComponent} from './tests/list-tests/list-tests.component';
 import {CreateTestComponent} from './tests/create-test/create-test.component';
 import {CreateAssignmentComponent} from './assignment/create-assignment/create-assignment.component';
 import {ListAssignmentsComponent} from './assignment/list-assignments/list-assignments.component';
-import { PeriodicTestsComponent } from './periodic-tests/periodic-tests.component';
-import { CreatePeriodicTestsComponent } from './periodic-tests/create-periodic-tests/create-periodic-tests.component';
-import { ListPeriodicTestsComponent } from './periodic-tests/list-periodic-tests/list-periodic-tests.component';
-
+import {ResultsComponent} from './results/results.component';
 
 const TEST_ROUTES: Routes = [
   {
@@ -52,27 +49,6 @@ const ASSIGNMENT_ROUTES: Routes = [
     data: {
       authorities: [],
       breadcrumb: 'Create Assigment'
-    }
-  }
-];
-const PERIODIC_TESTS_ROUTES: Routes = [
-  {
-    path: '',
-    redirectTo: 'list',
-    pathMatch: 'full',
-  }, {
-    path: 'list',
-    component: ListPeriodicTestsComponent,
-    data: {
-      authorities: [],
-      breadcrumb: 'All Periodic Tests'
-    }
-  }, {
-    path: 'create',
-    component: CreatePeriodicTestsComponent,
-    data: {
-      authorities: [],
-      breadcrumb: 'Create Periodic Test'
     }
   }
 ];
@@ -121,13 +97,12 @@ const CHILD_ROUTES: Routes = [
     },
     children: TEST_ROUTES,
   }, {
-    path: 'periodic-tests',
-    component: PeriodicTestsComponent,
+    path: 'results',
+    component: ResultsComponent,
     data: {
       authorities: [],
-      breadcrumb: 'Periodic Tests'
-    },
-    children: PERIODIC_TESTS_ROUTES,
+      breadcrumb: 'Results'
+    }
   }
 ];
 

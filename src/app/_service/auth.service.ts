@@ -9,10 +9,10 @@ import {NavigationStart, Router} from '@angular/router';
 @Injectable()
 export class AuthenticationService {
   isLoading = false;
-  isLoggedIn = false;
+  isLoggedIn;
   subscription;
   constructor(private http: HttpClient, private router: Router) {
-
+    this.isLoggedIn = this.getUserContext() && localStorage.getItem('token_jwt') ? true : false;
   }
 
   login(username: string, password: string) {
@@ -37,7 +37,11 @@ export class AuthenticationService {
     localStorage.removeItem('user_context');
     localStorage.removeItem('token_jwt');
     localStorage.removeItem('schoolInfoId');
-    this.isLoggedIn = true;
+    this.isLoggedIn = false;
+  }
+
+  isLoggedInCheck() {
+    return this.isLoggedIn;
   }
 
   setUserContext() {

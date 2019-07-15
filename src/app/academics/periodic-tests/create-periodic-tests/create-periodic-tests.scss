@@ -1,0 +1,35 @@
+.create-test-container {
+  width: 1000px;
+  margin: auto;
+}
+.selected-date {
+  border: 1px solid black;
+  padding: 5px 10px;
+  display: inline-block;
+  border-radius: 25px;
+  margin-right: 10px;
+  margin-bottom: 7px;
+}
+.classes-table {
+  width: 300px;
+  margin: auto;
+  margin-top: 20px;
+}
+.third-step-header {
+  text-align: center;
+}
+.course-detail-div {
+  border-bottom: 1px solid lightgrey;
+}
+.table-bordered td, .table-bordered th {
+  border: 3px solid #dee2e6;
+}
+
+.footer-button {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+.checked-label:after {
+  opacity: 1;
+}

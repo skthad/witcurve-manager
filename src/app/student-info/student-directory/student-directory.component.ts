@@ -11,6 +11,8 @@ import {SelectionModel} from '@angular/cdk/collections';
 import {animate, style, transition, trigger} from '@angular/animations';
 import {MessageService} from '../../_service/message.service';
 import {AuthoritiesService} from '../../_service/authorities.service';
+import {GlobalService} from '../../_service/global.service';
+import {ConfirmationDialogComponent} from '../../shared/confirmation-dialog/confirmation-dialog.component';
 
 @Component({
   selector: 'app-student-directory',
@@ -33,7 +35,9 @@ export class StudentDirectoryComponent implements OnInit {
   studentList = [];
   filter = '';
   filterU = '';
+  filterD = '';
   unassignedStudentsList = [];
+  deactivatedStudentsList = [];
   messageBody = '';
   email = {
     subject: '',
@@ -41,10 +45,12 @@ export class StudentDirectoryComponent implements OnInit {
   };
   uc;
   roles = [];
-  displayedColumns: string[] = ['select', 'admissionId', 'name', 'roll', 'grade', 'dateOfBirth', 'mob'];
+  displayedColumns: string[] = ['select', 'admissionId', 'name', 'roll', 'grade', 'dateOfBirth', 'mob', 'action'];
   displayedCol: string[] = ['admissionId', 'name', 'dateOfBirth', 'mob', 'action'];
+  displayedColD: string[] = ['admissionId', 'name', 'dateOfBirth', 'mob', 'action'];
   dataSource: MatTableDataSource<any>;
   datasrc: MatTableDataSource<any>;
+  dataSrcD: MatTableDataSource<any>;
   selection = new SelectionModel<any>(true, []);
   showSlidePane = false;
   sendMessage = false;
@@ -187,7 +193,8 @@ export class StudentDirectoryComponent implements OnInit {
           this.dataSource.paginator = this.paginator;
           this.dataSource.sort = this.sort;
           this.dataSource.filterPredicate = (data, filter) => {
-            const dataStr = data.admissionId.toLowerCase() + data.name.toLowerCase() + data.dateOfBirth + data.grade.toLowerCase() + data.phone + data.roll.toLowerCase();
+            const dataStr = data.admissionId.toLowerCase() + data.name.toLowerCase()
+              + data.dateOfBirth + data.grade.toLowerCase() + data.phone + data.roll.toLowerCase();
             return dataStr.indexOf(filter) !== -1;
           };
         });
@@ -212,11 +219,32 @@ export class StudentDirectoryComponent implements OnInit {
           this.dataSource.paginator = this.paginator;
           this.dataSource.sort = this.sort;
           this.dataSource.filterPredicate = (data, filter) => {
-            const dataStr = data.admissionId.toLowerCase() + data.name.toLowerCase() + data.dateOfBirth + data.grade.toLowerCase() + data.phone + data.roll.toLowerCase();
+            const dataStr = data.admissionId.toLowerCase() + data.name.toLowerCase()
+              + data.dateOfBirth + data.grade.toLowerCase() + data.phone + data.roll.toLowerCase();
             return dataStr.indexOf(filter) !== -1;
           };
         });
     }
+  }
+
+  getDeactivatedStudents() {
+    this.deactivatedStudentsList = [];
+    this.studentService.getDeactivatedStudentsBySchooInfolId().subscribe(dsl => {
+      this.deactivatedStudentsList = [];
+      // @ts-ignore
+      for (const stud of dsl) {
+        this.deactivatedStudentsList.push({
+          id: stud.id,
+          name: stud.firstName + ' ' + stud.lastName,
+          admissionId: stud.admissionId,
+          dateOfBirth: this.moment(stud.dateOfBirth).format('DD/MM/YYYY'),
+          sortDate: this.moment(stud.dateOfBirth).format('YYYY/MM/DD'),
+          phone: stud.registeredMobileNumber,
+        });
+      }
+
+      this.dataSrcD = new MatTableDataSource(this.deactivatedStudentsList);
+    });
   }
 
   getUnassignedStudents() {
@@ -309,7 +337,8 @@ export class StudentDirectoryComponent implements OnInit {
           this.dataSource.paginator = this.paginator;
           this.dataSource.sort = this.sort;
           this.dataSource.filterPredicate = (data, filter) => {
-            const dataStr = data.admissionId.toLowerCase() + data.name.toLowerCase() + data.dateOfBirth + data.grade.toLowerCase() + data.phone + data.roll.toLowerCase();
+            const dataStr = data.admissionId.toLowerCase() + data.name.toLowerCase()
+              + data.dateOfBirth + data.grade.toLowerCase() + data.phone + data.roll.toLowerCase();
             return dataStr.indexOf(filter) !== -1;
           };
         });
@@ -386,6 +415,14 @@ export class StudentDirectoryComponent implements OnInit {
     }
   }
 
+  applyFilterD(filterValue: string) {
+    this.dataSrcD.filter = filterValue.trim().toLowerCase();
+
+    if (this.dataSrcD.paginator) {
+      this.dataSrcD.paginator.firstPage();
+    }
+  }
+
   tabChanged(ev) {
     this.filter = '';
     this.filterU = '';
@@ -397,12 +434,47 @@ export class StudentDirectoryComponent implements OnInit {
       } else {
         this.getStudentStandardList();
       }
-    } else {
+    } else if (ev.index === 1) {
       this.getUnassignedStudents();
+    } else {
+      this.getDeactivatedStudents();
     }
   }
 
+  openChangeCSR(row) {
+    row.label = 'Update Standard';
+    const dialogRef = this.dialog.open(AssignStandardToStudentDialogComponent, {
+      width: '60vw',
+      data: row
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result && result.standard) {
+        this.tabChanged({index: 0});
+      }
+    });
+  }
+
+  reActivateStudent(row) {
+    console.log(row);
+    const dialogRef = this.dialog.open(ConfirmationDialogComponent, {
+      width: '400px',
+      data: 'Do you confirm reactivating student named ' + row.name,
+    });
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        this.studentService.reActivateStudentById(row.id).subscribe(data => {
+          this.toastr.success('Student Reactivated', 'Success', {closeButton: true});
+          this.getDeactivatedStudents();
+        }, err => {
+          this.toastr.error(err, 'Error', {closeButton: true});
+        });
+      }
+    });
+  }
+
   openAssignDialog(row) {
+    row.label = 'Set Standard';
     const dialogRef = this.dialog.open(AssignStandardToStudentDialogComponent, {
       width: '60vw',
       data: row
@@ -438,12 +510,32 @@ export class StudentDirectoryComponent implements OnInit {
 export class AssignStandardToStudentDialogComponent {
   grade;
   standardId;
+  section;
   rollNo;
+  label;
 
   constructor(
     public dialogRef: MatDialogRef<AssignStandardToStudentDialogComponent>,
     @Inject(MAT_DIALOG_DATA) public data, private toastr: ToastrService,
-    private studentService: StudentService) {
+    private studentService: StudentService, private gs: GlobalService) {
+    this.label = data.label;
+    if (data.roll) {
+      this.rollNo = data.roll;
+      this.grade = data.grade.split('-')[0];
+      this.section = data.grade.split('-')[1];
+      this.setStandard();
+    }
+  }
+
+  setStandard () {
+    this.gs.getStandardListForSchoolInfo().subscribe(stdList => {
+      for (const std of stdList) {
+        if (std.grade === this.grade && std.section === this.section) {
+          this.standardId = std.id;
+          break;
+        }
+      }
+    });
   }
 
   changeClass($event) {
