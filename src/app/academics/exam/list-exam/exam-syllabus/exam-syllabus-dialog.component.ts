@@ -1,4 +1,4 @@
-import { Component, Inject } from '@angular/core';
+import {Component, Inject, OnInit} from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material';
 import { ToastrService } from 'ngx-toastr';
 import { ExamService } from '../../../../_service/exam.service';
@@ -9,7 +9,7 @@ import { GlobalService } from '../../../../_service/global.service';
 
 @Component({
   selector: 'exam-syllabus-dialog',
-  templateUrl: 'exam-syllabus-dialog.html',
+  templateUrl: 'exam-syllabus-dialog.component.html',
   styles: [`
     .exam-course-details-div .header {
       padding: 10px;
@@ -48,7 +48,7 @@ import { GlobalService } from '../../../../_service/global.service';
     }
   `]
 })
-export class ExamSyllabusDialog {
+export class ExamSyllabusDialogComponent implements OnInit {
   exam;
   isView;
   examId;
@@ -79,13 +79,13 @@ export class ExamSyllabusDialog {
   courseSyllabus = {
     topics: [],
     description: ''
-  }
+  };
   isTeachingStaff = false;
   /***Courses that teacher has access***/
   teacherCourseIds = [];
 
   constructor(
-    public dialogRef: MatDialogRef<ExamSyllabusDialog>,
+    public dialogRef: MatDialogRef<ExamSyllabusDialogComponent>,
     private toastr: ToastrService,
     private examService: ExamService,
     private syllabusService: SyllabusService,
@@ -106,7 +106,7 @@ export class ExamSyllabusDialog {
         const standardCourse = this.data.standardCourseMap[standardId];
         for (const course of standardCourse) {
           if (!this.teacherCourseIds.includes(course.id)) {
-            this.teacherCourseIds.push(course.id)
+            this.teacherCourseIds.push(course.id);
           }
         }
 
@@ -199,7 +199,7 @@ export class ExamSyllabusDialog {
         if (!this.courseContentObj[courseContent.parentContentId]) {
           this.courseContentObj[courseContent.parentContentId] = {
             children: [{...courseContent}]
-          }
+          };
           this.parentCourseContentIds.push(courseContent.parentContentId);
         } else {
           this.courseContentObj[courseContent.parentContentId].children.push({...courseContent});
@@ -210,7 +210,7 @@ export class ExamSyllabusDialog {
           this.courseContentObj[courseContent.id] = {
             courseContent: {...courseContent},
             children: [],
-          }
+          };
           this.parentCourseContentIds.push(courseContent.id);
         } else {
           /***Means sub content object came before parent content object in the loop***/
@@ -228,14 +228,15 @@ export class ExamSyllabusDialog {
       for (const id of courseContentIds) {
         if (this.allCourseContents[id]) {
           const content = this.allCourseContents[id];
-          this.courseContentLabelsForExam.push(`${content.index}) ${content.contentName}`)
+          this.courseContentLabelsForExam.push(`${content.index}) ${content.contentName}`);
         }
       }
     }
   }
 
   getParentCourseLabel(parentContentId) {
-    return this.courseContentObj[parentContentId].courseContent.index + ') ' + this.courseContentObj[parentContentId].courseContent.contentName;
+    return this.courseContentObj[parentContentId].courseContent.index + ') ' +
+      this.courseContentObj[parentContentId].courseContent.contentName;
   }
 
   saveCourseDetails() {
@@ -245,20 +246,20 @@ export class ExamSyllabusDialog {
         obj.push({
           ecdId: this.selectedEcdId,
           courseContent: {id}
-        })
+        });
       }
       this.settingsService.unlinkCourseContentsByEcdId(this.selectedEcdId).subscribe((data) => {
-        this.settingsService.linkCourseContenttoEcd(obj, this.selectedEcdId).subscribe((data) => {
+        this.settingsService.linkCourseContenttoEcd(obj, this.selectedEcdId).subscribe((d) => {
           this.getExamCourseDetails();
           this.closeCourseDetails();
         }, err => {
           this.toastr.error(err, 'Error', { closeButton: true });
-        })
+        });
       }, err => {
         this.toastr.error(err, 'Error', { closeButton: true });
-      })
+      });
     }
-    //@TODO add call for ecd description
+    // @TODO add call for ecd description
   }
 
   closeCourseDetails() {
@@ -270,7 +271,7 @@ export class ExamSyllabusDialog {
     this.courseSyllabus = {
       topics: [],
       description: ''
-    }
+    };
     this.courseContentObj = {};
     this.allCourseContents = {};
     this.parentCourseContentIds = [];

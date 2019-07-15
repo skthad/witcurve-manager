@@ -130,17 +130,6 @@ export class PostNoticeComponent implements OnInit, OnDestroy {
     return sg;
   }
 
-  addTagOnEnter(keyVal) {
-    if (this.tag) {
-      if (keyVal === 'Enter') {
-        if (!this.tags.includes(this.tag)) {
-          this.tags.push(this.tag);
-          this.tag = null;
-        }
-      }
-    }
-  }
-
   addTag(tag) {
     if (tag) {
       if (!this.tags.includes(tag)) {
@@ -161,13 +150,13 @@ export class PostNoticeComponent implements OnInit, OnDestroy {
   }
 
   getDate() {
-    var d = new Date(),
-      month = '' + (d.getMonth() + 1),
-      day = '' + d.getDate(),
-      year = d.getFullYear();
+    const d = new Date();
+    let month = '' + (d.getMonth() + 1),
+      day = '' + d.getDate();
+    const year = d.getFullYear();
 
-    if (month.length < 2) month = '0' + month;
-    if (day.length < 2) day = '0' + day;
+    if (month.length < 2) { month = '0' + month; }
+    if (day.length < 2) { day = '0' + day; }
 
     return [year, month, day].join('-');
   }

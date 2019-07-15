@@ -51,8 +51,6 @@ export class TimeTableComponent implements OnInit {
 
           this.slotCourseDetails.push(dayObj);
         }
-
-        console.log(this.slotCourseDetails);
       });
     }
   }

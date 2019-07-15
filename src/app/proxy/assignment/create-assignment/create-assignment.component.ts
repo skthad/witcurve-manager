@@ -30,7 +30,6 @@ export class CreateAssignmentComponent implements OnInit, OnDestroy {
   @Input() standardId;
   @Input() courseId;
   @Input() eventId;
-  daysOfWeek = ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY'];
   /***parentCourseContentId: {courseContentObj: {}, children: []}***/
   courseContentObj = {};
   /***id: courseContent***/
@@ -117,6 +116,8 @@ export class CreateAssignmentComponent implements OnInit, OnDestroy {
               this.updateCourseContentObj(res);
               this.updateCourseContentLabels(data.courseContentIds);
             });
+          } else {
+            this.isLoading = false;
           }
         });
         this.subscriptionList.push(this.confirmPopupService.confirmDelete.subscribe((assignment) => {

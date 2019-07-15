@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, ViewChild, ChangeDetectorRef } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectorRef } from '@angular/core';
 import { StaffService } from '../../_service/staff.service';
 import { Subscription } from 'rxjs';
 import { AuthenticationService } from '../../_service/auth.service';
@@ -9,8 +9,6 @@ import { AuthoritiesService } from '../../_service/authorities.service';
 import { GlobalService } from 'src/app/_service/global.service';
 import { switchMap } from 'rxjs/operators';
 import { FormBuilder, FormGroup } from '@angular/forms';
-import { RecipentService } from '../../shared/recipents/recipent.service';
-import { StudentService } from '../../_service/student.service';
 import { Router } from '@angular/router';
 import { ConfirmPopupService } from '../../shared/confirm-popup/confirm-popup.service';
 import { SettingsService } from '../../_service/settings.service';
@@ -38,10 +36,8 @@ export class NoticeComponent implements OnInit, OnDestroy {
   selectedSections = [];
   postNotice = false;
   tagsData: any[] = [
-    {label: 'Tag1', id: '1'}, //this is to show as example
+    {label: 'Tag1', id: '1'}, // this is to show as example
   ];
-  tagsLabel='name';
-  tagsValueBy='id';
 
   totalElements = 0;
   page = 0;
@@ -97,7 +93,7 @@ export class NoticeComponent implements OnInit, OnDestroy {
       this.globalService.getStandardListForSchoolInfo().subscribe((data) => {
         data.forEach((section) => {
           this.sectionNames[section.id] = section.section + ' (' + section.grade + ')';
-        })
+        });
       });
       this.initialSetup();
       this.subscriptionList.push(
@@ -330,8 +326,7 @@ export class NoticeComponent implements OnInit, OnDestroy {
       popUpHeader: 'Are you sure?'});
   }
 
-  ngAfterViewChecked()
-  {
+  ngAfterViewChecked() {
     this.cdRef.detectChanges();
   }
 

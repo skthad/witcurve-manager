@@ -2,7 +2,6 @@ import { Component, Input, OnChanges, OnInit } from '@angular/core';
 import { GlobalConstantsService } from '../../../_service/global-constants.service';
 import { ToastrService } from 'ngx-toastr';
 import { GlobalService } from '../../../_service/global.service';
-import {isNumeric} from "rxjs/util/isNumeric";
 
 @Component({
   selector: 'app-exam-slot-adjustment',
@@ -27,8 +26,8 @@ export class ExamSlotAdjustmentComponent implements OnInit, OnChanges {
   @Input() schoolClassList: any[];
   classesNames: any;
   @Input() slotsData = [];
-  time:any;
-  spinners=false;
+  time: any;
+  spinners = false;
 
   constructor(private globalConstantService: GlobalConstantsService,
               private toastr: ToastrService,
@@ -39,13 +38,17 @@ export class ExamSlotAdjustmentComponent implements OnInit, OnChanges {
   }
 
   updateSlotsData() {
-    const startTimeSlotOne = {hour: this.getHoursBasedOnMedirian(this.timeHoursSlotOne, this.timeAmPmSlotOne), minute: parseInt(this.timeMiutesSlotOne)};
-    const endTimeSlotOne = {hour: this.getHoursBasedOnMedirian(this.timeHoursEndSlotOne, this.timeAmPmEndSlotOne), minute: parseInt(this.timeMiutesEndSlotOne)};
+    const startTimeSlotOne = {hour: this.getHoursBasedOnMedirian(this.timeHoursSlotOne, this.timeAmPmSlotOne),
+      minute: parseInt(this.timeMiutesSlotOne)};
+    const endTimeSlotOne = {hour: this.getHoursBasedOnMedirian(this.timeHoursEndSlotOne, this.timeAmPmEndSlotOne),
+      minute: parseInt(this.timeMiutesEndSlotOne)};
     let startTimeSlotTwo = null;
     let endTimeSlotTwo = null;
     if (this.isSlotTwoAdded()) {
-      startTimeSlotTwo = {hour: this.getHoursBasedOnMedirian(this.timeHoursSlotTwo, this.timeAmPmSlotTwo), minute: parseInt(this.timeMiutesSlotTwo)};
-      endTimeSlotTwo = {hour: this.getHoursBasedOnMedirian(this.timeHoursEndSlotTwo, this.timeAmPmEndSlotTwo), minute: parseInt(this.timeMiutesEndSlotTwo)};
+      startTimeSlotTwo = {hour: this.getHoursBasedOnMedirian(this.timeHoursSlotTwo, this.timeAmPmSlotTwo),
+        minute: parseInt(this.timeMiutesSlotTwo)};
+      endTimeSlotTwo = {hour: this.getHoursBasedOnMedirian(this.timeHoursEndSlotTwo, this.timeAmPmEndSlotTwo),
+        minute: parseInt(this.timeMiutesEndSlotTwo)};
     }
     if (this.slotsData.length > 0) {
       const finalSlotsData = [];
@@ -55,7 +58,7 @@ export class ExamSlotAdjustmentComponent implements OnInit, OnChanges {
           startTime: startTimeSlotOne,
           endTime: endTimeSlotOne,
           isActive: true,
-          gsdId: slots.slots[0] ? slots.slots[0].gsdId: null,
+          gsdId: slots.slots[0] ? slots.slots[0].gsdId : null,
         }];
         if (startTimeSlotTwo) {
           sls.push({
@@ -63,15 +66,15 @@ export class ExamSlotAdjustmentComponent implements OnInit, OnChanges {
             startTime: startTimeSlotTwo,
             endTime: endTimeSlotTwo,
             isActive: true,
-            gsdId: slots.slots[1] ? slots.slots[1].gsdId: null,
-          })
+            gsdId: slots.slots[1] ? slots.slots[1].gsdId : null,
+          });
         }
         finalSlotsData.push({
           className: slots.className,
           id: slots.id,
           slots: sls,
           isActive: true,
-        })
+        });
       });
       this.slotsData = finalSlotsData;
     } else {
@@ -90,21 +93,17 @@ export class ExamSlotAdjustmentComponent implements OnInit, OnChanges {
               startTime: startTimeSlotTwo,
               endTime: endTimeSlotTwo,
               isActive: true,
-            })
+            });
           }
           this.slotsData.push({
             className: cl,
             id: cl,
             slots: slots,
             isActive: true,
-          })
-        })
+          });
+        });
       }
     }
-  }
-
-  setSlotsData(data) {
-    this.slotsData = Object.assign([], data);
   }
 
   ngOnChanges(changes?: any) {
@@ -148,7 +147,7 @@ export class ExamSlotAdjustmentComponent implements OnInit, OnChanges {
   }
 
   isSlotTwoAdded(): boolean {
-    if((this.timeHoursSlotTwo || this.timeHoursSlotTwo === 0) && (this.timeHoursEndSlotTwo || this.timeHoursEndSlotTwo === 0) &&
+    if ((this.timeHoursSlotTwo || this.timeHoursSlotTwo === 0) && (this.timeHoursEndSlotTwo || this.timeHoursEndSlotTwo === 0) &&
       (this.timeMiutesSlotTwo || this.timeMiutesSlotTwo === 0) && (this.timeMiutesEndSlotTwo || this.timeMiutesEndSlotTwo === 0) &&
       this.timeAmPmSlotTwo && this.timeAmPmEndSlotTwo) {
       return true;
@@ -164,22 +163,24 @@ export class ExamSlotAdjustmentComponent implements OnInit, OnChanges {
     const duration = this.getDuration(startTime, endTime);
     if (duration && duration > 0) {
       if (duration <= 120) {
-        return `${duration} mins`
+        return `${duration} mins`;
       } else {
         const hr = Math.floor(duration / 60);
         const mins = duration - hr * 60;
         if (mins > 0) {
-          return `${hr} hrs ${mins} mins`
+          return `${hr} hrs ${mins} mins`;
         }
-        return `${hr} hrs`
+        return `${hr} hrs`;
       }
     }
     return duration;
   }
 
   isValidParentSlotOneDuration() {
-    const slotOneStartTime = {hour: this.getHoursBasedOnMedirian(this.timeHoursSlotOne, this.timeAmPmSlotOne), minute: this.timeMiutesSlotOne};
-    const slotOneEndTime = {hour: this.getHoursBasedOnMedirian(this.timeHoursEndSlotOne, this.timeAmPmEndSlotOne), minute: this.timeMiutesEndSlotOne}
+    const slotOneStartTime = {hour: this.getHoursBasedOnMedirian(this.timeHoursSlotOne, this.timeAmPmSlotOne),
+      minute: this.timeMiutesSlotOne};
+    const slotOneEndTime = {hour: this.getHoursBasedOnMedirian(this.timeHoursEndSlotOne, this.timeAmPmEndSlotOne),
+      minute: this.timeMiutesEndSlotOne};
     const slotOneDuration = this.getDuration(slotOneStartTime, slotOneEndTime);
     if (!slotOneDuration || slotOneDuration < 1
       || !this.timeAmPmSlotOne || !this.timeAmPmEndSlotOne
@@ -193,16 +194,11 @@ export class ExamSlotAdjustmentComponent implements OnInit, OnChanges {
     return true;
   }
 
-  slotActiveChanged($event, slot) {
-    slot.isActive = $event;
-  }
-
   checkSlotDataValidity() {
     if (!this.isSlotOneAdded()) {
       this.toastr.error('Please add first slot', 'Error', { closeButton: true });
       return false;
     }
-    const slotTwoAdded = this.isSlotTwoAdded();
     let isValid = true;
     this.slotsData.forEach((slotData) => {
       if (slotData.slots[0].isActive && this.getDuration(slotData.slots[0].startTime, slotData.slots[0].endTime) <= 0) {
@@ -210,11 +206,12 @@ export class ExamSlotAdjustmentComponent implements OnInit, OnChanges {
         this.toastr.error(`Please enter valid dates for ${slotData.className} in first slot`, 'Error', { closeButton: true });
         return;
       }
-      if (this.isSlotTwoAdded() && slotData.slots[1].isActive && this.getDuration(slotData.slots[1].startTime, slotData.slots[1].endTime) <= 0) {
+      if (this.isSlotTwoAdded() && slotData.slots[1].isActive &&
+        this.getDuration(slotData.slots[1].startTime, slotData.slots[1].endTime) <= 0) {
         isValid = false;
         return;
       }
-    })
+    });
     return isValid;
   }
 

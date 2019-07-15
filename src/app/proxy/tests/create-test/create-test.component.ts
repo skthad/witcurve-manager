@@ -99,6 +99,8 @@ export class CreateTestComponent implements OnInit, OnDestroy {
              this.updateCourseContentObj(res);
              this.updateCourseContentLabels(data.courseContentIds);
            });
+         } else {
+           this.isLoading = false;
          }
        });
         this.subscriptionList.push(this.confirmPopupService.confirmDelete.subscribe((test) => {
@@ -286,7 +288,6 @@ export class CreateTestComponent implements OnInit, OnDestroy {
 
   removeTest(test) {
     this.settingsService.deleteEvent(test.id).subscribe((data) => {
-      console.log(data);
       this.cancelCreateorEdit();
     }, error => {
       console.log(error);

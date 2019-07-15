@@ -1,5 +1,5 @@
 import {Component, OnInit} from '@angular/core';
-import { forkJoin, Observable, Subscription } from 'rxjs';
+import { forkJoin, Subscription } from 'rxjs';
 import * as moment from 'moment';
 import { StudentService } from '../../_service/student.service';
 import { AuthenticationService } from '../../_service/auth.service';
@@ -122,11 +122,6 @@ export class AttendanceComponent implements OnInit {
     }, err => {
       this.toastr.error(err, 'Error', { closeButton: true });
     });
-  }
-
-  editAttendance() {
-    this.isEdit = true;
-    this.isAttendanceAlreadyTaken = true;
   }
 
   saveAllAttendance() {

@@ -2,7 +2,6 @@ import {Component, Inject, OnInit} from '@angular/core';
 import * as moment from 'moment';
 import {MAT_DIALOG_DATA, MatDialogRef} from '@angular/material';
 import {ToastrService} from 'ngx-toastr';
-import {ExamService} from '../../../../_service/exam.service';
 import {SyllabusService} from '../../../../_service/syllabus.service';
 import {SettingsService} from '../../../../_service/settings.service';
 import {GlobalService} from '../../../../_service/global.service';
@@ -61,13 +60,11 @@ import {ConfirmPopupService} from '../../../../shared/confirm-popup/confirm-popu
 export class PeriodicTestSyllabusDialogComponent implements OnInit {
   test;
   periodicTest;
-  isView;
   periodicTestBindingId;
   periodicTestGrades = [];
   /***All the master subjects in periodicTest***/
   periodicTestMasterSubject = [];
   standardsList = [];
-  selectedGradeStandards = [];
   moment = moment;
   topics = [];
 
@@ -97,7 +94,6 @@ export class PeriodicTestSyllabusDialogComponent implements OnInit {
   /***id: courseContent***/
   allCourseContents = {};
   parentCourseContentIds = [];
-  courseContentLabelsForEditTest = [];
 
   constructor(
     public dialogRef: MatDialogRef<PeriodicTestSyllabusDialogComponent>,
@@ -105,8 +101,6 @@ export class PeriodicTestSyllabusDialogComponent implements OnInit {
     private syllabusService: SyllabusService,
     private settingsService: SettingsService,
     private globalService: GlobalService,
-    private studentService: StudentService,
-    private confirmPopupService: ConfirmPopupService,
     @Inject(MAT_DIALOG_DATA) public data: any) {
 
   }
@@ -172,7 +166,7 @@ export class PeriodicTestSyllabusDialogComponent implements OnInit {
                 id: res.id,
                 fullMarks: res.fullMarks,
                 description: res.description,
-                doesStudentMarksExist: res.doesStudentMarksExist,
+                courseContentIds: res.courseContentIds,
                 grade: res.grade,
               });
           }
@@ -193,7 +187,7 @@ export class PeriodicTestSyllabusDialogComponent implements OnInit {
     this.selectedCourse = courseObj.course.courseCode;
     this.selectedCourseId = courseObj.course.id;
     this.selectedMasterSubject = courseObj.course.masterSubject;
-    this.updateCourseDetails();
+    this.updateCourseDetails(courseObj.courseContentIds);
   }
 
   closeGradeDetails() {
@@ -216,13 +210,10 @@ export class PeriodicTestSyllabusDialogComponent implements OnInit {
     this.dialogRef.close();
   }
 
-  updateCourseDetails() {
-    this.settingsService.getEvent(this.selectedEventId).subscribe((data) => {
-      console.log(data);
-      this.topics = data.courseContentIds ? data.courseContentIds : [];
-        this.syllabusService.getCourseContentsByCourseForATeacher(this.selectedCourseId).subscribe((res) => {
-        this.updateCourseContentObj(res);
-      });
+  updateCourseDetails(courseContentIds) {
+    this.topics = courseContentIds ? courseContentIds : [];
+      this.syllabusService.getCourseContentsByCourseForATeacher(this.selectedCourseId).subscribe((res) => {
+      this.updateCourseContentObj(res);
     });
   }
 
@@ -293,16 +284,24 @@ export class PeriodicTestSyllabusDialogComponent implements OnInit {
       if (courseContents.length > 0) {
         this.settingsService.linkCourseContent(courseContents, this.selectedEventId).subscribe((d) => {
           this.toastr.success(`Successfully added syllabus for ${this.selectedCourseLabel}`, 'Success', {closeButton: true});
-          this.closeGradeDetails();
+          this.updatePeriodicTest();
         }, (err) => {
           this.toastr.error(err, 'Error', {closeButton: true});
         });
       } else {
         this.toastr.success(`Successfully updated syllabus for ${this.selectedCourseLabel}`, 'Success', {closeButton: true});
-        this.closeGradeDetails();
+          this.updatePeriodicTest();
       }
     }, (err) => {
       this.toastr.error(err, 'Error', {closeButton: true});
+    });
+  }
+
+  updatePeriodicTest() {
+    this.settingsService.getPeriodicTestEventsByBindingId(this.periodicTestBindingId).subscribe((data) => {
+      this.periodicTest = data;
+      this.updateTestCourseDetails();
+      this.closeGradeDetails();
     });
   }
 }

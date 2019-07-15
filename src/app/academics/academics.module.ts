@@ -21,7 +21,7 @@ import {SyllabusComponent} from './syllabus/syllabus.component';
 import {SyllabusService} from '../_service/syllabus.service';
 import {MAT_DIALOG_DATA, MatDialogModule, MatDialogRef} from '@angular/material';
 import {MatExpansionModule} from '@angular/material/expansion';
-import {CourseAllocationDialog, CreateExamsComponent} from './exam/create-exam/create-exams.component';
+import {CourseAllocationDialogComponent, CreateExamsComponent} from './exam/create-exam/create-exams.component';
 import {ListExamComponent} from './exam/list-exam/list-exam.component';
 import {ExamSlotAdjustmentComponent} from './exam/exam-slot-adjustment/exam-slot-adjustment.component';
 import {CourseSlotAllocationComponent} from './exam/course-slot-allocation/course-slot-allocation.component';
@@ -29,13 +29,13 @@ import {TimeTableComponent} from './time-table/time-table.component';
 import {StaffService} from '../_service/staff.service';
 import {SetTargetComponent} from './set-target/set-target.component';
 import {TrackTargetComponent} from './track-target/track-target.component';
-import { ExamSyllabusDialog } from './exam/list-exam/exam-syllabus/exam-syllabus-dialog';
+import { ExamSyllabusDialogComponent } from './exam/list-exam/exam-syllabus/exam-syllabus-dialog.component';
 import { AdminStaffTimeTableComponent } from './admin-staff-time-table/admin-staff-time-table.component';
 import {MaterialModule} from '../material.module';
 import {PeriodicTestsComponent} from './periodic-tests/periodic-tests.component';
 import {ListPeriodicTestsComponent} from './periodic-tests/list-periodic-tests/list-periodic-tests.component';
 import {CreatePeriodicTestsComponent,
-  TestCourseAllocationDialog} from './periodic-tests/create-periodic-tests/create-periodic-tests.component';
+  TestCourseAllocationDialogComponent} from './periodic-tests/create-periodic-tests/create-periodic-tests.component';
 import {PeriodicResultsDialogComponent} from './periodic-tests/periodic-results-dialog/periodic-results-dialog.component';
 import {
   PeriodicTestSyllabusDialogComponent
@@ -77,18 +77,18 @@ import {
     TimeTableComponent,
     SetTargetComponent,
     TrackTargetComponent,
-    CourseAllocationDialog,
-    ExamSyllabusDialog,
+    CourseAllocationDialogComponent,
+    ExamSyllabusDialogComponent,
     AdminStaffTimeTableComponent,
     PeriodicTestsComponent,
-    TestCourseAllocationDialog,
+    TestCourseAllocationDialogComponent,
     ListPeriodicTestsComponent,
     CreatePeriodicTestsComponent,
     PeriodicResultsDialogComponent,
     PeriodicTestSyllabusDialogComponent
   ],
-  entryComponents: [CourseAllocationDialog, ExamSyllabusDialog, PeriodicResultsDialogComponent,
-    PeriodicTestSyllabusDialogComponent, TestCourseAllocationDialog],
+  entryComponents: [CourseAllocationDialogComponent, ExamSyllabusDialogComponent, PeriodicResultsDialogComponent,
+    PeriodicTestSyllabusDialogComponent, TestCourseAllocationDialogComponent],
   exports: [FormsModule, ReactiveFormsModule],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })

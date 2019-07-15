@@ -40,13 +40,7 @@
               </mat-option>
             </mat-autocomplete>
           </form>
-          <!--<mat-form-field>-->
-            <!--<input matInput type="text"-->
-                   <!--placeholder="Enter Tag" [(ngModel)]="tag">-->
-          <!--</mat-form-field>-->
           <span class="fa fa-plus" *ngIf="isNewTag" (click)="clickAddTag()"> Add</span>
-
-          <!--<div class="add-tag-text">(*also press 'Enter' after typing to add tag)</div>-->
         </div>
         <div class="" *ngIf="tags && tags.length > 0">
           <b>Tags : </b>

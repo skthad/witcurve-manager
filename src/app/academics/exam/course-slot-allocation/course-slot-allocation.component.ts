@@ -1,6 +1,5 @@
 import { Component, Input, OnChanges, OnInit } from '@angular/core';
 import { SubjectService } from '../../../_service/subject.service';
-import { MatTableDataSource } from '@angular/material';
 import { AuthenticationService } from '../../../_service/auth.service';
 import { ToastrService } from 'ngx-toastr';
 import * as moment from 'moment';
@@ -9,9 +8,16 @@ import { GlobalService } from '../../../_service/global.service';
 @Component({
   selector: 'app-course-slot-allocation',
   templateUrl: './course-slot-allocation.component.html',
-  styleUrls: ['./course-slot-allocation.scss']
+  styles: [
+    `
+      .course-slot table td {
+        padding: 0;
+        vertical-align: middle;
+      }
+    `
+  ]
 })
-export class CourseSlotAllocationComponent implements OnChanges {
+export class CourseSlotAllocationComponent implements OnInit, OnChanges {
   @Input() selectedGrade;
   @Input() schoolInfoId;
   @Input() slotsData;
@@ -24,7 +30,6 @@ export class CourseSlotAllocationComponent implements OnChanges {
   courses = [];
   dateSlotsObj = {};
   dateArray = [];
-  nonSelectedCourses = [];
   selectedCourseIds = [];
   userContext: any;
 
@@ -59,7 +64,7 @@ export class CourseSlotAllocationComponent implements OnChanges {
     this.initialDateSlots.forEach((dateSlot) => {
       const key = dateSlot.date + dateSlot.gsd.id;
       this.initialDateSlotsObj[key] = dateSlot;
-    })
+    });
   }
 
   gradeChanged() {
@@ -81,7 +86,7 @@ export class CourseSlotAllocationComponent implements OnChanges {
         if (sl.course.id) {
           return sl.course.id;
         }
-      })
+      });
       if (slot && slot.course && slot.course.id) {
         slot.fullMarks = 100;
       } else if (slot) {
@@ -105,9 +110,10 @@ export class CourseSlotAllocationComponent implements OnChanges {
     if (this.slotsData) {
       this.slotsData.forEach((slotData) => {
         const grade = slotData.id;
-        this.dateSlotsObj[grade] = {}
+        this.dateSlotsObj[grade] = {};
         this.dateSlotsObj[grade].isSlotOneAviable = slotData.slots && slotData.isActive && slotData.slots[0].isActive;
-        this.dateSlotsObj[grade].isSlotTwoAviable = slotData.slots && slotData.isActive && slotData.slots.length > 1 && slotData.slots[1].isActive;
+        this.dateSlotsObj[grade].isSlotTwoAviable = slotData.slots && slotData.isActive && slotData.slots.length > 1
+          && slotData.slots[1].isActive;
         this.dateSlotsObj[grade].isSlotsAvailable = true;
         if (!this.dateSlotsObj[grade].isSlotOneAviable && !this.dateSlotsObj[grade].isSlotTwoAviable) {
           this.dateSlotsObj[grade].isSlotsAvailable = false;
@@ -123,7 +129,7 @@ export class CourseSlotAllocationComponent implements OnChanges {
   updateDatesArray() {
     this.dateArray = [];
     let currentDate = moment(this.startDate);
-    let stopDate = moment(this.endDate);
+    const stopDate = moment(this.endDate);
     while (currentDate <= stopDate) {
       this.dateArray.push( moment(currentDate).format('YYYY-MM-DD') );
       currentDate = moment(currentDate).add(1, 'days');
@@ -133,9 +139,8 @@ export class CourseSlotAllocationComponent implements OnChanges {
   isDateInBetweenHolidays(date) {
     const holidayList = this.userContext.holidayList;
     for (const holiday of holidayList) {
-      console.log()
-      if((new Date(holiday.date).getTime() <= new Date(date).getTime() && new Date(holiday.endDate).getTime() >= new Date(date).getTime())) {
-        console.log(date);
+      if ((new Date(holiday.date).getTime() <= new Date(date).getTime() &&
+        new Date(holiday.endDate).getTime() >= new Date(date).getTime())) {
         return true;
       }
     }
@@ -170,7 +175,7 @@ export class CourseSlotAllocationComponent implements OnChanges {
             fullMarks: null,
             gsdId: slotData.slots[0].gsdId,
             isHoliday
-          })
+          });
         }
       }
       if (this.dateSlotsObj[grade].isSlotTwoAviable) {
@@ -196,10 +201,10 @@ export class CourseSlotAllocationComponent implements OnChanges {
             fullMarks: null,
             gsdId: slotData.slots[1].gsdId,
             isHoliday,
-          })
+          });
         }
       }
-    })
+    });
     this.dateSlotsObj[grade].dateSlots = dateSlots;
   }
 

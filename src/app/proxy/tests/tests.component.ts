@@ -1,5 +1,4 @@
 import {Component, OnInit} from '@angular/core';
-import { forkJoin, Observable } from 'rxjs';
 import { AuthenticationService } from '../../_service/auth.service';
 import { Router } from '@angular/router';
 
