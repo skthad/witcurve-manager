@@ -13,9 +13,9 @@ import {CreateTestComponent} from './tests/create-test/create-test.component';
 import {ListTestsComponent, ViewOrEditTestDialog} from './tests/list-tests/list-tests.component';
 import {CreateAssignmentComponent} from './assignment/create-assignment/create-assignment.component';
 import {ListAssignmentsComponent, ViewOrEditAssignmentDialog} from './assignment/list-assignments/list-assignments.component';
-import {TestAssignmentMarksDialog} from './test-assignment-marks-dialog/test-assignment-marks-dialog';
+import {TestAssignmentMarksDialogComponent} from './test-assignment-marks-dialog/test-assignment-marks-dialog.component';
 import {ResultsComponent} from './results/results.component';
-import {ResultsDialog} from './results/results-dialog/results-dialog';
+import {ResultsDialogComponent} from './results/results-dialog/results-dialog.component';
 
 @NgModule({
   imports: [
@@ -34,14 +34,14 @@ import {ResultsDialog} from './results/results-dialog/results-dialog';
     CreateTestComponent,
     ListAssignmentsComponent,
     CreateAssignmentComponent,
-    TestAssignmentMarksDialog,
+    TestAssignmentMarksDialogComponent,
     ViewOrEditTestDialog,
     ViewOrEditAssignmentDialog,
     ResultsComponent,
-    ResultsDialog,
+    ResultsDialogComponent,
   ],
-  entryComponents: [TestAssignmentMarksDialog, ViewOrEditTestDialog,
-    ViewOrEditAssignmentDialog, ResultsDialog],
+  entryComponents: [TestAssignmentMarksDialogComponent, ViewOrEditTestDialog,
+    ViewOrEditAssignmentDialog, ResultsDialogComponent],
   providers: [],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })

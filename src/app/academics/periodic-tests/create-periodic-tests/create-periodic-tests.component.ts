@@ -2,7 +2,7 @@ import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import {AuthenticationService} from '../../../_service/auth.service';
 import { MAT_DIALOG_DATA, MatDialog, MatDialogRef, MatStepper } from '@angular/material';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FormGroup } from '@angular/forms';
 import * as moment from 'moment';
 import { ToastrService } from 'ngx-toastr';
 import { GlobalConstantsService } from '../../../_service/global-constants.service';
@@ -19,7 +19,6 @@ import { forkJoin, Subscription } from 'rxjs';
 })
 export class CreatePeriodicTestsComponent implements OnInit, OnDestroy {
   userContext: any;
-  firstFormGroup: FormGroup;
   secondFormGroup: FormGroup;
   schoolInfoId;
 
@@ -35,12 +34,10 @@ export class CreatePeriodicTestsComponent implements OnInit, OnDestroy {
   maxDate;
   moment = moment;
 
-  basicClassList = [];
   classesNames = [];
   classesIdWithNames = {};
 
   periodicTest = {};
-  testGradeStatus = {};
   periodicTestBindingId;
 
   editMode = false;
@@ -467,7 +464,7 @@ export class CreatePeriodicTestsComponent implements OnInit, OnDestroy {
   }
 
   selectCourseSlots(grade) {
-    const dialogRef = this.dialog.open(TestCourseAllocationDialog, {
+    const dialogRef = this.dialog.open(TestCourseAllocationDialogComponent, {
       disableClose: true,
       width: '800px',
       data: {
@@ -564,7 +561,7 @@ export class CreatePeriodicTestsComponent implements OnInit, OnDestroy {
   selector: 'test-course-allocation-dialog',
   templateUrl: 'test-course-allocation-dialog.html',
 })
-export class TestCourseAllocationDialog {
+export class TestCourseAllocationDialogComponent implements OnInit{
   selectedGrade;
   testName;
   testDec;
@@ -580,7 +577,7 @@ export class TestCourseAllocationDialog {
   deleteTestIds = [];
 
   constructor(
-    public dialogRef: MatDialogRef<TestCourseAllocationDialog>,
+    public dialogRef: MatDialogRef<TestCourseAllocationDialogComponent>,
     private toastr: ToastrService,
     private standardService: StandardService,
     @Inject(MAT_DIALOG_DATA) public data: any

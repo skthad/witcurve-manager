@@ -1,12 +1,10 @@
 import {Component, OnInit} from '@angular/core';
-import {diary} from './diary-data';
 import { forkJoin, Observable, Subscription } from 'rxjs';
 import { StaffService } from '../../_service/staff.service';
 import { ToastrService } from 'ngx-toastr';
 import { AuthenticationService } from '../../_service/auth.service';
 import * as moment from 'moment';
 import { GlobalService } from '../../_service/global.service';
-import { StudentService } from '../../_service/student.service';
 import { Router } from '@angular/router';
 import { SyllabusService } from '../../_service/syllabus.service';
 import { SettingsService } from 'src/app/_service/settings.service';
@@ -17,17 +15,14 @@ import { SettingsService } from 'src/app/_service/settings.service';
   styleUrls: ['./diary.scss'],
 })
 export class DiaryComponent implements OnInit {
-  // diaryData = diary;
   selectedStaff;
   userContext;
   schoolInfoId;
   staffData = [];
   isStaff = false;
   diaryData = [];
-  existingScdsForDailyUpdate = [];
   isClassesAvailableForToday = false;
   isStaffChanged = true;
-  allCourses = [];
   scdCourses = [];
   coursesWithContentObj = {};
   tagsDataWithCourseId = {};
@@ -69,7 +64,8 @@ export class DiaryComponent implements OnInit {
   }
 
   requestDataFromMultipleSources(): Observable<any[]> {
-    const request = [this.staffServece.getAllEventsOnGivenDateForSaff(this.selectedStaff.id, moment(this.selectedDate).format('YYYY-MM-DD'))];
+    const request = [this.staffServece.getAllEventsOnGivenDateForSaff(this.selectedStaff.id, moment(this.selectedDate)
+      .format('YYYY-MM-DD'))];
     if (this.isToday) {
       request.push(this.staffServece.getScdByTeacher(this.selectedStaff.id));
     }
@@ -321,12 +317,14 @@ export class DiaryComponent implements OnInit {
       event['id'] = diaryData.id;
       this.staffService.updateEvents([event]).subscribe((data) => {
         if (diaryData.selectedCourseContents && diaryData.selectedCourseContents.length > 0) {
-          const courseContents = this.getCourseContentData(diaryData.selectedCourseContents, data[0].id);
-          this.settingsService.linkCourseContent(courseContents, data[0].id).subscribe((d) => {
-            this.toastr.success('Diary Updated', 'Success', {closeButton: true});
-            this.updatedDiaryData();
-          }, (err) => {
-            this.toastr.error(err, 'Error', {closeButton: true});
+          this.settingsService.unlinkCourseContent(data[0].id).subscribe((d) => {
+            const courseContents = this.getCourseContentData(diaryData.selectedCourseContents, data[0].id);
+            this.settingsService.linkCourseContent(courseContents, data[0].id).subscribe((d) => {
+              this.toastr.success('Diary Updated', 'Success', {closeButton: true});
+              this.updatedDiaryData();
+            }, (err) => {
+              this.toastr.error(err, 'Error', {closeButton: true});
+            });
           });
         } else {
           this.settingsService.unlinkCourseContent(data[0].id).subscribe((d) => {

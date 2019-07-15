@@ -34,7 +34,6 @@
         <span>
           <span *ngIf="isEdit" class="save-att" matTooltip="Save Attendance" (click)="saveAllAttendance()"><i class="fa fa-save"></i>&nbsp;Save Attendance</span>
           <span *ngIf="!isEdit" class="save-att" matTooltip="Mark Attendance" (click)="isEdit = !isEdit"><i class="fa fa-pencil"></i>&nbsp;Mark/Edit Attendance</span>
-          <!--<a (click)="editAttendance()" *ngIf="isAttendanceAlreadyTaken && !isEdit"><i class="fa fa-pencil"></i></a>-->
         </span>
       </th>
     </tr>
@@ -51,15 +50,6 @@
         </ng-container>
         <span  class="att-btn" *ngIf="!isEdit && (st.eventId)" [ngClass]="st.attendance.toLowerCase()">{{attendanceOptions[st.attendance]}}</span>
         <span  class="att-btn na-att" *ngIf="!isEdit && (!st.eventId)">N/A</span>
-
-        <!--<ng-container *ngIf="isEdit">
-          <select [(ngModel)]="st.attendance">
-            <option [value]="type.value" *ngFor="let type of attTypes">{{type.name}}</option>
-          </select>
-        </ng-container>
-        <ng-container *ngIf="!isEdit">
-          {{attendanceOptions[st.attendance]}}
-        </ng-container>-->
       </td>
     </tr>
     </tbody>

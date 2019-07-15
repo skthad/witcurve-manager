@@ -11,7 +11,7 @@ import { ToastrService } from 'ngx-toastr';
 import { ConfirmPopupService } from '../../../shared/confirm-popup/confirm-popup.service';
 import { SettingsService } from '../../../_service/settings.service';
 import { MAT_DIALOG_DATA, MatDialog, MatDialogRef } from '@angular/material';
-import { TestAssignmentMarksDialog } from '../../test-assignment-marks-dialog/test-assignment-marks-dialog';
+import { TestAssignmentMarksDialogComponent } from '../../test-assignment-marks-dialog/test-assignment-marks-dialog.component';
 import { StandardService } from '../../../_service/standard.service';
 
 @Component({
@@ -70,7 +70,7 @@ export class ListAssignmentsComponent  implements OnInit, OnDestroy {
         this.staffId = this.userContext.currentUser.staffDTO.id;
         this.staffService.getResponsibilitiesByStaffId(this.userContext.currentUser.staffDTO.id).subscribe((data) => {
           this.courseTeachersList = data;
-        })
+        });
       }
       this.subscriptionList.push(this.confirmPopupService.confirmDelete.subscribe((assignment) => {
         this.removeAssignment(assignment);
@@ -87,7 +87,7 @@ export class ListAssignmentsComponent  implements OnInit, OnDestroy {
     }, error => {
       console.log(error);
       this.toastr.error(error, 'Error', { closeButton: true });
-    })
+    });
   }
 
   deleteAssignment(assignment) {
@@ -140,16 +140,12 @@ export class ListAssignmentsComponent  implements OnInit, OnDestroy {
         this.assignmentsData = [];
         this.hasCourseTeacher = false;
         this.toastr.error(error, 'Error', { closeButton: true });
-    })
+    });
   }
 
   getDatesLabel(assignment) {
     const date = moment(assignment.date).format('MMM Do, YYYY');
     return `${date}`;
-  }
-
-  assignmentsTypeChanged() {
-
   }
 
   editOrCreateAssignment(assignment?) {
@@ -159,7 +155,7 @@ export class ListAssignmentsComponent  implements OnInit, OnDestroy {
       data: {
         standardId: this.standardId,
         courseId: this.selectedCourse.id,
-        eventId: assignment ? assignment.id: null,
+        eventId: assignment ? assignment.id : null,
       }
     });
 
@@ -179,7 +175,7 @@ export class ListAssignmentsComponent  implements OnInit, OnDestroy {
       this.showAddEditAssignment = true;
       // @ts-ignore
       this.assignmentCourseContents = data;
-    })
+    });
   }
 
   pageChanged($e) {
@@ -210,7 +206,7 @@ export class ListAssignmentsComponent  implements OnInit, OnDestroy {
 
   addMarks(assignment) {
     const eventId = assignment.id;
-    const dialogRef = this.dialog.open(TestAssignmentMarksDialog, {
+    const dialogRef = this.dialog.open(TestAssignmentMarksDialogComponent, {
       disableClose: true,
       width: '800px',
       data: {
@@ -244,7 +240,7 @@ export class ListAssignmentsComponent  implements OnInit, OnDestroy {
   selector: 'view-or-edit-assignment-dialog',
   templateUrl: 'view-or-edit-assignment-dialog.html',
 })
-export class ViewOrEditAssignmentDialog {
+export class ViewOrEditAssignmentDialog implements OnInit{
   standardId;
   courseId;
   eventId;

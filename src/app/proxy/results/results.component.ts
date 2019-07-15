@@ -6,14 +6,33 @@ import { AuthenticationService } from '../../_service/auth.service';
 import { Router } from '@angular/router';
 import { GlobalService } from '../../_service/global.service';
 import { ToastrService } from 'ngx-toastr';
-import { ResultsDialog } from './results-dialog/results-dialog';
+import { ResultsDialogComponent } from './results-dialog/results-dialog.component';
 import { StaffService } from '../../_service/staff.service';
 import {PeriodicResultsDialogComponent} from '../../academics/periodic-tests/periodic-results-dialog/periodic-results-dialog.component';
 
 @Component({
   selector: 'app-results',
   templateUrl: './results.component.html',
-  styleUrls: ['../../academics/exam/list-exam/list-exam.component.scss', './results.component.scss']
+  styleUrls: ['../../academics/exam/list-exam/list-exam.component.scss'],
+  styles: [`
+      .results-container {
+      width: 1000px;
+      margin: auto;
+      margin-top: 20px;
+    }
+    .test-card {
+      padding: 10px 25px;
+      margin-bottom: 10px;
+    }
+    .selected-date {
+      border: 1px solid black;
+      padding: 5px 10px;
+      display: inline-block;
+      border-radius: 25px;
+      margin-right: 10px;
+      margin-bottom: 7px;
+    }
+  `]
 })
 export class ResultsComponent implements OnInit {
   userContext: any;
@@ -41,7 +60,6 @@ export class ResultsComponent implements OnInit {
               private examService: ExamService,
               private staffService: StaffService,
               private toastr: ToastrService,
-              private globalService: GlobalService,
               public dialog: MatDialog) {
   }
 
@@ -106,7 +124,7 @@ export class ResultsComponent implements OnInit {
   }
 
   viewOrAddMarksForExams(exam) {
-    const dialogRef = this.dialog.open(ResultsDialog, {
+    const dialogRef = this.dialog.open(ResultsDialogComponent, {
       disableClose: true,
       width: '800px',
       data: {
