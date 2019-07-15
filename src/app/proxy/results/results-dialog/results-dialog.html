@@ -64,11 +64,18 @@
               <th>Name</th>
               <th>
                 <div class="subject-header">
-                  {{selectedMasterSubject}}&nbsp;&nbsp;
-                  <i class="fa fa-pencil link" *ngIf="!isMarksEdit" (click)="isMarksEdit = true;"></i>
-                  <i class="fa fa-save link" *ngIf="isMarksEdit" (click)="saveCourseMarks()"></i>
+                  <div class="inline-block">
+                    {{selectedMasterSubject}}&nbsp;&nbsp;<br/>
+                    {{selectedCourse}} ({{selectedFullMarks}})
+                  </div>
+                  <div class="inline-block">
+                    <span *ngIf="!isMarksEdit" class="save-att" matTooltip="Add/Edit Marks" (click)="isMarksEdit = true">
+                      <i class="fa fa-pencil"></i>&nbsp;Add/Edit Marks</span>
+
+                    <span *ngIf="isMarksEdit" class="save-att" matTooltip="Save Marks" (click)="saveCourseMarks()">
+                    <i class="fa fa-save"></i>&nbsp;Save Marks</span>
+                  </div>
                 </div>
-                {{selectedCourse}} ({{selectedFullMarks}})
               </th>
             </tr>
             </thead>

@@ -168,6 +168,7 @@ export class PeriodicResultsDialogComponent implements OnInit, OnDestroy {
 
   updateTestCourseDetails() {
     this.periodicTestMasterSubject = [];
+    this.gradesWithMasterSubjects = {};
     for (const grade of this.periodicTestGrades) {
       this.gradesWithMasterSubjects[grade] = {};
     }
@@ -254,14 +255,7 @@ export class PeriodicResultsDialogComponent implements OnInit, OnDestroy {
           if (this.studentIdsWithMarksAndCourses[d.studentId]) {
             this.studentIdsWithMarksAndCourses[d.studentId].marks = d.marks;
             this.studentIdsWithMarksAndCourses[d.studentId].studentMarksId = d.id;
-          } else {
-            // this.studentIdsWithMarksAndCourses[d.studentId] = {
-            //   student: d,
-            // };
-            // this.studentIdsWithMarksAndCourses[d.studentId].marks = d.marks;
-            // this.studentIdsWithMarksAndCourses[d.studentId].studentMarksId = d.id;
           }
-
         }
       }
       this.isLoading = false;
@@ -290,7 +284,12 @@ export class PeriodicResultsDialogComponent implements OnInit, OnDestroy {
     }
     if (!hasError && studentsMarksObj.length > 0) {
       this.examService.createStudentMarksForTestOrAssignment(studentsMarksObj, this.selectedEventId).subscribe((res) => {
+        this.toastr.success(`Exam marks updated`, 'Success', { closeButton: true });
         this.isMarksEdit = false;
+        this.settingsService.getPeriodicTestEventsByBindingId(this.periodicTestBindingId).subscribe((data) => {
+          this.periodicTest = data;
+          this.updateTestCourseDetails();
+        });
       }, err => {
         this.toastr.error(err, 'Error', { closeButton: true });
       });

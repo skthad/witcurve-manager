@@ -265,6 +265,8 @@ export class ResultsDialog implements OnInit, OnDestroy {
     if (!hasError && studentsMarksObj.length > 0) {
       this.examService.createStudentMarksForExam(studentsMarksObj, this.selectedEcdId).subscribe((res) => {
         this.isMarksEdit = false;
+        this.toastr.success(`Exam marks updated`, 'Success', { closeButton: true });
+        this.getExamCourseDetails();
       }, err => {
         this.toastr.error(err, 'Error', { closeButton: true });
       });

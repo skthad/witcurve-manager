@@ -30,7 +30,6 @@ export class CreateAssignmentComponent implements OnInit, OnDestroy {
   @Input() standardId;
   @Input() courseId;
   @Input() eventId;
-  daysOfWeek = ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY'];
   /***parentCourseContentId: {courseContentObj: {}, children: []}***/
   courseContentObj = {};
   /***id: courseContent***/
