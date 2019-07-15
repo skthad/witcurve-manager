@@ -116,6 +116,8 @@ export class CreateAssignmentComponent implements OnInit, OnDestroy {
               this.updateCourseContentObj(res);
               this.updateCourseContentLabels(data.courseContentIds);
             });
+          } else {
+            this.isLoading = false;
           }
         });
         this.subscriptionList.push(this.confirmPopupService.confirmDelete.subscribe((assignment) => {

@@ -99,6 +99,8 @@ export class CreateTestComponent implements OnInit, OnDestroy {
              this.updateCourseContentObj(res);
              this.updateCourseContentLabels(data.courseContentIds);
            });
+         } else {
+           this.isLoading = false;
          }
        });
         this.subscriptionList.push(this.confirmPopupService.confirmDelete.subscribe((test) => {
