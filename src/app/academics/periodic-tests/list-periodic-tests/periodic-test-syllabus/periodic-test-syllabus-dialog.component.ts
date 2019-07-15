@@ -2,7 +2,6 @@ import {Component, Inject, OnInit} from '@angular/core';
 import * as moment from 'moment';
 import {MAT_DIALOG_DATA, MatDialogRef} from '@angular/material';
 import {ToastrService} from 'ngx-toastr';
-import {ExamService} from '../../../../_service/exam.service';
 import {SyllabusService} from '../../../../_service/syllabus.service';
 import {SettingsService} from '../../../../_service/settings.service';
 import {GlobalService} from '../../../../_service/global.service';
@@ -61,13 +60,11 @@ import {ConfirmPopupService} from '../../../../shared/confirm-popup/confirm-popu
 export class PeriodicTestSyllabusDialogComponent implements OnInit {
   test;
   periodicTest;
-  isView;
   periodicTestBindingId;
   periodicTestGrades = [];
   /***All the master subjects in periodicTest***/
   periodicTestMasterSubject = [];
   standardsList = [];
-  selectedGradeStandards = [];
   moment = moment;
   topics = [];
 
@@ -97,7 +94,6 @@ export class PeriodicTestSyllabusDialogComponent implements OnInit {
   /***id: courseContent***/
   allCourseContents = {};
   parentCourseContentIds = [];
-  courseContentLabelsForEditTest = [];
 
   constructor(
     public dialogRef: MatDialogRef<PeriodicTestSyllabusDialogComponent>,
@@ -105,8 +101,6 @@ export class PeriodicTestSyllabusDialogComponent implements OnInit {
     private syllabusService: SyllabusService,
     private settingsService: SettingsService,
     private globalService: GlobalService,
-    private studentService: StudentService,
-    private confirmPopupService: ConfirmPopupService,
     @Inject(MAT_DIALOG_DATA) public data: any) {
 
   }

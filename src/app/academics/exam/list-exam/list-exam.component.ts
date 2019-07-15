@@ -1,6 +1,6 @@
 import { MatDialog } from '@angular/material/dialog';
 import { AuthenticationService } from 'src/app/_service/auth.service';
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import * as moment from 'moment';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
@@ -10,7 +10,7 @@ import { GlobalService } from 'src/app/_service/global.service';
 import { Subscription } from 'rxjs';
 import { ConfirmPopupService } from '../../../shared/confirm-popup/confirm-popup.service';
 import { ToastrService } from 'ngx-toastr';
-import { ExamSyllabusDialog } from './exam-syllabus/exam-syllabus-dialog';
+import { ExamSyllabusDialogComponent } from './exam-syllabus/exam-syllabus-dialog.component';
 import {ResultsDialogComponent} from '../../../proxy/results/results-dialog/results-dialog.component';
 
 @Component({
@@ -149,11 +149,6 @@ export class ListExamComponent implements OnInit, OnDestroy {
     });
   }
 
-  onChange(event): void {
-    this.examsData = null;
-    this.showcard = false;
-  }
-
   deleteExam(examId) {
     this.examService.deleteExamById(examId).subscribe(
       res => {
@@ -198,7 +193,7 @@ export class ListExamComponent implements OnInit, OnDestroy {
   }
 
   addOrViewSyllabus(exam, isView = false) {
-    const dialogRef = this.dialog.open(ExamSyllabusDialog, {
+    const dialogRef = this.dialog.open(ExamSyllabusDialogComponent, {
       disableClose: true,
       width: '800px',
       data: {
