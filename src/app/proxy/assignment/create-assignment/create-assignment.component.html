@@ -4,7 +4,7 @@
     <b *ngIf="course" class="float-right">{{course.masterSubject + ' (' + course.courseCode + ')'}}</b>
   </div>
   <div class="assignment-name" *ngIf="!isLoading">
-    <b>Name:</b>
+    <b>Name:</b>&nbsp;&nbsp;
     <!--<mat-form-field *ngIf="!isEdit">-->
       <!--<input matInput type="text" [(ngModel)]="assignment.name" placeholder="" />-->
     <!--</mat-form-field>-->
@@ -15,7 +15,7 @@
   <div class="row" *ngIf="!isLoading">
     <div class="col-md-6">
       <div class="date-assignment-div">
-        <b>Submission  Date:</b>&nbsp;
+        <b>Submission  Date:</b>&nbsp;&nbsp;
         <mat-form-field class="input-fields">
           <input matInput [(ngModel)]="assignment.date" [min]="minDate"
                  [max]="maxDate" [matDatepicker]="picker1" placeholder="Date(DD/MM/YYYY)" (dateChange)="dateChanged()">
@@ -26,7 +26,7 @@
     </div>
     <div class="col-md-6">
       <div class="slot-test-div" *ngIf="courseTeachersList.length > 0">
-        <b>Teacher:</b>&nbsp;
+        <b>Teacher:</b>&nbsp;&nbsp;
         <mat-form-field *ngIf="!isTeachingStaff">
           <mat-select placeholder="" [(ngModel)]="assignment.courseTeacher.id">
             <mat-option *ngFor="let courseTeacher of courseTeachersList" [value]="courseTeacher.id">
@@ -108,13 +108,13 @@
       </div>
     </div>
     <div>
-      <b>Full Marks:</b>
-      <span class="padding-left-10">
-        {{assignment.fullMarks}}
-      </span>
+      <b>Full Marks:</b>&nbsp;&nbsp;
+      <mat-form-field>
+        <input type="number" required matInput [min]="0" [(ngModel)]="assignment.fullMarks">
+      </mat-form-field>
     </div>
     <div style="margin: 10px 0">
-      <b>Description:</b>
+      <b>Description:</b>&nbsp;&nbsp;
       <span class="padding-left-10">
         {{assignment.description}}
       </span>

@@ -13,6 +13,7 @@
     </div>
   </div>
   <div *ngIf="selectedDate">
+    <p><b>{{moment(selectedDate).format('MMM Do, YYYY')}}</b></p>
     <div class="courses-matrix-div" *ngIf="!isGradeDetails">
       <table class="table table-bordered" cellspacing="0">
         <thead>
@@ -28,7 +29,7 @@
           <td *ngFor="let masterSubject of periodicTestMasterSubject" style="padding: 0; vertical-align: middle;">
             <ng-container *ngIf="gradesWithMasterSubjects[grade][masterSubject]">
               <div class="grade-course-div link" *ngFor="let courseObj of gradesWithMasterSubjects[grade][masterSubject]"
-                   [ngClass]="courseObj.doesStudentMarksExist ? 'green-background': 'red-background'"
+                   [ngClass]="courseObj.doesAllStudentMarksExistForPeriodicTest ? 'green-background': 'red-background'"
                    (click)="openGradeDetails(courseObj)">
                   <span>
                     {{courseObj.course.courseCode}}

@@ -4,7 +4,7 @@
     <b *ngIf="course" class="float-right">{{course.masterSubject + ' (' + course.courseCode + ')'}}</b>
   </div>
   <div class="test-name" *ngIf="!isLoading">
-    <b>Name:</b>
+    <b>Name:</b>&nbsp;&nbsp;
     <span class="padding-left-10">
       {{test.name}}
     </span>
@@ -12,7 +12,7 @@
   <div class="row" *ngIf="!isLoading">
     <div class="col-md-6">
       <div class="date-test-div">
-        <b>Test Date:</b>&nbsp;
+        <b>Test Date:</b>&nbsp;&nbsp;
         <mat-form-field class="input-fields">
           <input matInput [(ngModel)]="test.date" [min]="minDate"
                  [max]="maxDate" [matDatepicker]="picker1" placeholder="Date(DD/MM/YYYY)" (dateChange)="dateChanged()">
@@ -23,7 +23,7 @@
     </div>
     <div class="col-md-6">
       <div class="slot-test-div" *ngIf="selectableScds.length > 0">
-        <b>Slot:</b>
+        <b>Slot:</b>&nbsp;&nbsp;
         <mat-form-field>
           <mat-select placeholder="" [(ngModel)]="test.scd.id">
             <mat-option *ngFor="let scd of selectableScds" [value]="scd.id">
@@ -106,7 +106,7 @@
       </mat-form-field>
     </div>
     <div style="margin: 10px 0">
-      <b>Description:</b>
+      <b>Description:</b>&nbsp;&nbsp;
       <span class="padding-left-10">
         {{test.description}}
       </span>

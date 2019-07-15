@@ -197,7 +197,7 @@ export class PeriodicResultsDialogComponent implements OnInit, OnDestroy {
                 id: res.id,
                 fullMarks: res.fullMarks,
                 description: res.description,
-                doesStudentMarksExist: res.doesStudentMarksExist,
+                doesAllStudentMarksExistForPeriodicTest: res.doesAllStudentMarksExistForPeriodicTest,
                 grade: res.grade,
               });
           }
