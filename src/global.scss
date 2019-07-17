@@ -477,9 +477,14 @@ a.nav-link:hover {
   color: #FFFFFF;
 }
 
-.att-btn.late, .att-btn.half_day {
+.att-btn.late {
   background: orangered;
   border-color: orangered;
+  color: #FFFFFF;
+}
+.att-btn.half, .att-btn.half_day {
+  background: lawngreen;
+  border-color: lawngreen;
   color: #FFFFFF;
 }
 
