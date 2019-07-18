@@ -30,28 +30,38 @@
         <thead>
         <tr>
           <th>Grade</th>
-          <th *ngFor="let masterSubject of periodicTestMasterSubject">{{masterSubject}}</th>
+          <ng-container *ngIf="periodicTestMasterSubject && periodicTestMasterSubject.length > 0">
+            <th *ngFor="let masterSubject of periodicTestMasterSubject">{{masterSubject}}</th>
+          </ng-container>
+          <ng-container *ngIf="!periodicTestMasterSubject || periodicTestMasterSubject.length === 0">
+            <th>Courses</th>
+          </ng-container>
         </tr>
         </thead>
         <tbody>
         <tr *ngFor="let grade of periodicTestGrades">
           <td>{{grade}}</td>
-          <td *ngFor="let masterSubject of periodicTestMasterSubject" style="padding: 0; vertical-align: middle;">
-            <ng-container *ngIf="gradesWithMasterSubjects[grade][masterSubject]">
-              <div class="grade-course-div link" *ngFor="let courseObj of gradesWithMasterSubjects[grade][masterSubject]"
-                   [ngClass]="courseObj.courseContentIds && courseObj.courseContentIds.length > 0 ? 'green-background': 'red-background'"
-                   (click)="openGradeDetails(courseObj)">
-                  <span>
-                    {{courseObj.course.courseCode}}
-                  </span>
-              </div>
-            </ng-container>
-            <ng-container *ngIf="!gradesWithMasterSubjects[grade][masterSubject]">
-              <div class="grade-course-empty-div" style="padding: 5px;">
-                ---
-              </div>
-            </ng-container>
-          </td>
+          <ng-container *ngIf="periodicTestMasterSubject && periodicTestMasterSubject.length > 0">
+            <td *ngFor="let masterSubject of periodicTestMasterSubject" style="padding: 0; vertical-align: middle;">
+              <ng-container *ngIf="gradesWithMasterSubjects[grade][masterSubject]">
+                <div class="grade-course-div link" *ngFor="let courseObj of gradesWithMasterSubjects[grade][masterSubject]"
+                     [ngClass]="courseObj.courseContentIds && courseObj.courseContentIds.length > 0 ? 'green-background': 'red-background'"
+                     (click)="openGradeDetails(courseObj)">
+                    <span>
+                      {{courseObj.course.courseCode}}
+                    </span>
+                </div>
+              </ng-container>
+              <ng-container *ngIf="!gradesWithMasterSubjects[grade][masterSubject]">
+                <div class="grade-course-empty-div" style="padding: 5px;">
+                  ---
+                </div>
+              </ng-container>
+            </td>
+          </ng-container>
+          <ng-container *ngIf="!periodicTestMasterSubject || periodicTestMasterSubject.length === 0">
+            <td>No courses added</td>
+          </ng-container>
         </tr>
         </tbody>
       </table>

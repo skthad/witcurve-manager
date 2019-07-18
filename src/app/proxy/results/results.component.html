@@ -56,7 +56,7 @@
       </div>
     </div>
   </mat-tab>
-  <mat-tab [disabled]="true" class="margin-top-10">
+  <mat-tab class="margin-top-10">
     <ng-template mat-tab-label>
       &nbsp;Periodic Tests
     </ng-template>
@@ -84,7 +84,7 @@
             <div class="clearfix"></div>
           </mat-card-content>
           <div class="test-footer-view">
-            <button mat-raised-button class="btn-primary" (click)="viewOrAddMarksForTests(test)">View / Add Marks</button>
+            <button mat-raised-button class="btn-primary" (click)="viewOrAddMarksForTests(test) && hasClasses(test)">View / Add Marks</button>
           </div>
         </mat-card>
       </ng-container>
