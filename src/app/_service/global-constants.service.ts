@@ -153,7 +153,7 @@ export class GlobalConstantsService {
     }, {
       label: '12th Class',
       id: 'XII',
-    }]
+    }];
   }
 
   getBasicClassList() {
@@ -177,7 +177,7 @@ export class GlobalConstantsService {
       X: '10th Class',
       XI: '11th Class',
       XII: '12th Class',
-    }
+    };
   }
 
   getBloodGroupWithNames() {

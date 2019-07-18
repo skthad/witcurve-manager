@@ -14,13 +14,22 @@
   </div>
   <div *ngIf="selectedDate">
     <p><b>{{moment(selectedDate).format('MMM Do, YYYY')}}</b></p>
+    <div class="color-explanation" style="max-width: 600px; margin-bottom: 10px;">
+      <div style="display: flex;">
+        <div class="small-box red-background inline-block"></div>
+        <div class="inline-block padding-left-10">Marks not added</div>
+      </div>
+      <div style="display: flex;">
+        <div class="small-box green-background inline-block padding-left-15"></div>
+        <div class="inline-block padding-left-10">Marks added for atleast one student in each grade</div>
+      </div>
+    </div>
     <div class="courses-matrix-div" *ngIf="!isGradeDetails">
       <table class="table table-bordered" cellspacing="0">
         <thead>
         <tr>
           <th>Grade</th>
           <th *ngFor="let masterSubject of periodicTestMasterSubject">{{masterSubject}}</th>
-          <th *ngIf="!isTeachingStaff">Publish Marks</th>
         </tr>
         </thead>
         <tbody>
@@ -41,10 +50,6 @@
                 ---
               </div>
             </ng-container>
-          </td>
-          <td *ngIf="!isTeachingStaff">
-            <button mat-raised-button class="green-background padding-sides-20" (click)="publishExamMarks(grade)">
-              Publish</button>
           </td>
         </tr>
         </tbody>

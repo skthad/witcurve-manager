@@ -20,7 +20,7 @@ import {ResultsDialogComponent} from '../../../proxy/results/results-dialog/resu
 })
 export class ListExamComponent implements OnInit, OnDestroy {
   firstFormGroup: FormGroup;
-  baseClassList = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VII', 'IX', 'X', 'XI', 'XII', 'LKG', 'UKG', 'NURSERY'];
+  baseClassList = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'LKG', 'UKG', 'NURSERY'];
   schoolClassList: any[] = [];
   startDate: any;
   endDate: any;
