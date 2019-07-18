@@ -55,6 +55,8 @@ export class CreatePeriodicTestsComponent implements OnInit, OnDestroy {
 
   subscriptionList: Subscription[] = [];
 
+  isTeachingStaff = false;
+
   constructor(
     private router: Router,
     private route: ActivatedRoute,
@@ -74,43 +76,49 @@ export class CreatePeriodicTestsComponent implements OnInit, OnDestroy {
     } else {
       const maxDate = new Date(this.userContext.currentSessionEndDate);
       this.schoolInfoId = localStorage.getItem('schoolInfoId');
-      this.globalService.getStandardListForSchoolInfo().subscribe((res) => {
-        this.updateSchoolClassList(res);
-        this.classesIdWithNames = this.globalConstantService.getClassWithNames();
-        this.maxDate = {year: maxDate.getFullYear(), month: maxDate.getMonth() + 1, day: maxDate.getDate()};
-        this.editMode = (this.route.snapshot.queryParamMap.get('bindingId') ? true : false);
-        this.periodicTestBindingId = this.route.snapshot.queryParamMap.get('bindingId');
-        if (this.editMode) {
-          this.settingsService.getPeriodicTestEventsByBindingId(this.periodicTestBindingId).subscribe((data) => {
-            if (data) {
-              this.existingTestDates = [];
-              this.deletedIdsBasedOnClassOrDateUnSelected = [];
-              this.updateTestInEditMode(data);
-              /***This popup is shown only in edit mode***/
-              this.subscriptionList.push(
-                this.confirmPopupService.confirmDelete.subscribe((d) => {
-                  if (d.type === 'class') {
-                    this.confirmRemoveClass(d.grade);
-                  } else if (d.type === 'date') {
-                    this.confirmRemoveDate(d.date);
-                  }
-                }),
-              );
-              this.subscriptionList.push(
-                this.confirmPopupService.confirmCancel.subscribe((d) => {
-                  if (d.type === 'class') {
-                    this.confirmCancelRemoveClass(d.grade);
-                  } else if (d.type === 'date') {
-                    this.confirmCancelRemoveDate(d.date);
-                  }
-                }),
-              );
-            } else {
-              this.testDetailsAviabale = false;
-            }
-          });
-        }
-      });
+      this.isTeachingStaff = this.userContext.currentUser.type === 'TEACHING_STAFF';
+      if (!this.isTeachingStaff) {
+        this.globalService.getStandardListForSchoolInfo().subscribe((res) => {
+          this.updateSchoolClassList(res);
+          this.classesIdWithNames = this.globalConstantService.getClassWithNames();
+          this.maxDate = {year: maxDate.getFullYear(), month: maxDate.getMonth() + 1, day: maxDate.getDate()};
+          this.editMode = (this.route.snapshot.queryParamMap.get('bindingId') ? true : false);
+          this.periodicTestBindingId = this.route.snapshot.queryParamMap.get('bindingId');
+          if (this.editMode) {
+            this.settingsService.getPeriodicTestEventsByBindingId(this.periodicTestBindingId).subscribe((data) => {
+              if (data) {
+                this.existingTestDates = [];
+                this.deletedIdsBasedOnClassOrDateUnSelected = [];
+                this.updateTestInEditMode(data);
+                /***This popup is shown only in edit mode***/
+                this.subscriptionList.push(
+                  this.confirmPopupService.confirmDelete.subscribe((d) => {
+                    if (d.type === 'class') {
+                      this.confirmRemoveClass(d.grade);
+                    } else if (d.type === 'date') {
+                      this.confirmRemoveDate(d.date);
+                    }
+                  }),
+                );
+                this.subscriptionList.push(
+                  this.confirmPopupService.confirmCancel.subscribe((d) => {
+                    if (d.type === 'class') {
+                      this.confirmCancelRemoveClass(d.grade);
+                    } else if (d.type === 'date') {
+                      this.confirmCancelRemoveDate(d.date);
+                    }
+                  }),
+                );
+              } else {
+                this.testDetailsAviabale = false;
+              }
+            });
+          }
+        });
+      } else {
+        this.toastr.error(`No Access to create periodic test`, 'Error', { closeButton: true });
+        this.goToAllTests();
+      }
     }
   }
 
