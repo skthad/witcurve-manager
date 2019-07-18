@@ -16,6 +16,16 @@
     <p><b>{{moment(selectedDate).format('MMM Do, YYYY')}}</b></p>
     <div class="courses-matrix-div" *ngIf="!isGradeDetails">
       <mat-hint>*Please select a course</mat-hint>
+      <div class="color-explanation" style="margin-bottom: 10px;">
+        <div style="display: flex;">
+          <div class="small-box red-background inline-block"></div>
+          <div class="inline-block padding-left-10">Syllabus not added</div>
+        </div>
+        <div style="display: flex;">
+          <div class="small-box green-background inline-block padding-left-15"></div>
+          <div class="inline-block padding-left-10">Atleast one syllabus is added</div>
+        </div>
+      </div>
       <table class="table table-bordered" cellspacing="0">
         <thead>
         <tr>
@@ -73,17 +83,19 @@
           </mat-form-field>
           <div>
             <b>Selected Topics:</b>&nbsp;&nbsp;
-            <div *ngFor="let id of topics" class="course-content-label inline-block">
-              {{allCourseContents[id]['index']}}) {{allCourseContents[id]['contentName']}}
-              &nbsp;&nbsp;
-              <i class="fa fa-times link" (click)="removeSelectedCourse(id)"></i>
+            <div *ngFor="let id of topics" class="inline-block">
+              <div *ngIf="allCourseContents[id]" class="course-content-label">
+                {{allCourseContents[id]['index']}}) {{allCourseContents[id]['contentName']}}
+                  &nbsp;&nbsp;
+                <i class="fa fa-times link" (click)="removeSelectedCourse(id)"></i>
+              </div>
             </div>
           </div>
         </div>
         <div *ngIf="!isDateAfterToday(selectedDate)">
           <b>Topics:</b>&nbsp;&nbsp;
-          <div *ngFor="let id of topics" class="course-content-label inline-block">
-            {{allCourseContents[id]['index']}}) {{allCourseContents[id]['contentName']}}
+          <div *ngFor="let id of topics" class="inline-block">
+            <div *ngIf="allCourseContents[id]" class="course-content-label">{{allCourseContents[id]['index']}}) {{allCourseContents[id]['contentName']}}</div>
           </div>
         </div>
         <div *ngIf="getCourseContentIds().length === 0 && isDateAfterToday(selectedDate)" class="">
