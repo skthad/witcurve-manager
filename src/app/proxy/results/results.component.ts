@@ -4,11 +4,11 @@ import { ExamService } from 'src/app/_service/exam.service';
 import { MatDialog } from '@angular/material';
 import { AuthenticationService } from '../../_service/auth.service';
 import { Router } from '@angular/router';
-import { GlobalService } from '../../_service/global.service';
 import { ToastrService } from 'ngx-toastr';
 import { ResultsDialogComponent } from './results-dialog/results-dialog.component';
 import { StaffService } from '../../_service/staff.service';
 import {PeriodicResultsDialogComponent} from '../../academics/periodic-tests/periodic-results-dialog/periodic-results-dialog.component';
+import {GlobalService} from '../../_service/global.service';
 
 @Component({
   selector: 'app-results',
@@ -58,6 +58,7 @@ export class ResultsComponent implements OnInit {
   constructor(private authenticationService: AuthenticationService,
               private router: Router,
               private examService: ExamService,
+              private globalService: GlobalService,
               private staffService: StaffService,
               private toastr: ToastrService,
               public dialog: MatDialog) {
@@ -175,6 +176,14 @@ export class ResultsComponent implements OnInit {
       }
     } else {
       this.getPeriodicTests();
+    }
+  }
+
+  hasClasses(test) {
+    if (!this.isTeachingStaff) {
+      return true;
+    } else {
+      return this.globalService.haveCommonElements(this.staffGrades, test.grades);
     }
   }
 
