@@ -30,12 +30,12 @@
         <div class="test-footer-view">
           <button mat-raised-button class="btn-primary-border padding-sides-45 primary-btn-blue"
                   (click)="editTest(test)"
-                  *ngIf="isTestLastDateAfterToday(test) && !isTeachingStaff">Edit</button>
+                  *ngIf="isTestLastDateAfterToday(test)">Edit</button>
           <button mat-raised-button class="btn-primary-border padding-sides-20 primary-btn-blue"
                   (click)="viewOrAddSyllabus(test)"
-                  *ngIf="isTestLastDateAfterToday(test) && hasClasses(test)">Add Syllabus</button>
+                  *ngIf="isTestLastDateAfterToday(test)">Add Syllabus</button>
           <button mat-raised-button color="primary" class="padding-sides-45" (click)="showDeleteTestPopup(test)"
-                  *ngIf="isTestFirstDateAfterToday(test) && !isTeachingStaff">Delete</button>
+                  *ngIf="isTestFirstDateAfterToday(test)">Delete</button>
         </div>
       </mat-card>
     </ng-container>

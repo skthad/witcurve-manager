@@ -254,6 +254,7 @@ export class PeriodicTestSyllabusDialogComponent implements OnInit {
         }
       }
     }
+    console.log(this.allCourseContents);
   }
 
   getParentCourseLabel(parentContentId) {
