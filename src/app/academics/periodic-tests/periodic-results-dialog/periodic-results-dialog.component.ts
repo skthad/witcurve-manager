@@ -7,7 +7,6 @@ import { ExamService } from 'src/app/_service/exam.service';
 import { SyllabusService } from 'src/app/_service/syllabus.service';
 import { SettingsService } from 'src/app/_service/settings.service';
 import { GlobalService } from 'src/app/_service/global.service';
-import { ConfirmPopupService } from 'src/app/shared/confirm-popup/confirm-popup.service';
 import * as moment from 'moment';
 
 @Component({
@@ -107,7 +106,6 @@ export class PeriodicResultsDialogComponent implements OnInit, OnDestroy {
     private settingsService: SettingsService,
     private globalService: GlobalService,
     private studentService: StudentService,
-    private confirmPopupService: ConfirmPopupService,
     @Inject(MAT_DIALOG_DATA) public data: any) {
 
   }
@@ -135,11 +133,6 @@ export class PeriodicResultsDialogComponent implements OnInit, OnDestroy {
         this.globalService.getStandardListForSchoolInfo().subscribe((standardsList) => {
           this.standardsList = standardsList;
         });
-        this.subscriptionList.push(
-          this.confirmPopupService.confirmDelete.subscribe((d) => {
-            this.confirmPublishExamMarks(d.grade, d.eventId);
-          }),
-        );
       }
     });
   }
@@ -147,23 +140,6 @@ export class PeriodicResultsDialogComponent implements OnInit, OnDestroy {
   dateSelected(date) {
     this.selectedDate = date;
     this.updateTestCourseDetails();
-  }
-
-  publishExamMarks(grade, test) {
-    /*** send the object that you want to get in return after confirming delete in confirmPopupService here as data***/
-    this.confirmPopupService.showPopup.emit(
-      {data: {grade: grade, eventId: test.id},
-        completeMessage: `Do you want to publish marks for ${this.periodicTest.name}`,
-        popUpHeader: 'Publish Marks'});
-  }
-
-  // @TODO change this based on periodic test publish
-  confirmPublishExamMarks(grade, eventId) {
-    this.examService.publishExamMarksForSlotsByGradeAndExamId(grade, eventId).subscribe(res => {
-      this.toastr.success(`Exam marks published for grade: ${grade}`, 'Success', { closeButton: true });
-    }, err => {
-      this.toastr.error(err, 'Error', { closeButton: true });
-    });
   }
 
   updateTestCourseDetails() {
@@ -174,7 +150,7 @@ export class PeriodicResultsDialogComponent implements OnInit, OnDestroy {
     }
     for (const res of this.periodicTest) {
       if (res) {
-        if (this.selectedDate === res.date && this.gradesWithMasterSubjects[res.grade]) {
+        if (this.selectedDate === res.date && this.gradesWithMasterSubjects[res.grade] && res.courseTeacher) {
           const masterSubject = res.courseTeacher.course.masterSubject.trim();
           if (!this.periodicTestMasterSubject.includes(masterSubject)) {
             /***If admin all masterSubjects are added***/

@@ -501,3 +501,15 @@ a.nav-link:hover {
   background: #1e67ff;
   color: #FFFFFF;
 }
+
+.color-explanation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 500px;
+  margin: auto;
+}
+.small-box {
+  width: 50px;
+  height: 30px;
+}
