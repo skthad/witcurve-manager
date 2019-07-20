@@ -35,6 +35,9 @@ export class StaffAttendanceComponent implements OnInit {
     }, {
       name: 'Late',
       value: 'LATE',
+    }, {
+      name: 'Half Day',
+      value: 'HALF_DAY',
     }
   ];
 

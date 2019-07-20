@@ -288,7 +288,6 @@ export class CreateTestComponent implements OnInit, OnDestroy {
 
   removeTest(test) {
     this.settingsService.deleteEvent(test.id).subscribe((data) => {
-      console.log(data);
       this.cancelCreateorEdit();
     }, error => {
       console.log(error);
