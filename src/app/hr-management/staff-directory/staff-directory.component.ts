@@ -259,7 +259,7 @@ export class StaffDirectoryComponent implements OnInit {
           'State': staff.state,
           'Country': staff.country,
           'Pincode': staff.pincode,
-          'Aadhar Card': staff.aadhaarNo,
+          'Aadhar Number': staff.aadhaarNo,
           'Pan Number': staff.panNo,
           'Bank Name': staff.bankName,
           'Account Name': staff.accountName,
