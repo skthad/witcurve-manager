@@ -20,7 +20,7 @@ export class MarkHolidaysComponent implements OnInit {
   eventDate;
   evName;
   evDesc;
-  grade;
+  grade = null;
   eventType = 'HOLIDAY';
   moment = moment;
   uc;
