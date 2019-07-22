@@ -10,6 +10,7 @@ import { ConfirmPopupService } from '../../../shared/confirm-popup/confirm-popup
 import { PeriodicResultsDialogComponent } from '../periodic-results-dialog/periodic-results-dialog.component';
 import { MatDialog } from '@angular/material';
 import {PeriodicTestSyllabusDialogComponent} from './periodic-test-syllabus/periodic-test-syllabus-dialog.component';
+import {GlobalService} from '../../../_service/global.service';
 
 @Component({
   selector: 'app-list-periodic-tests',
@@ -38,6 +39,7 @@ export class ListPeriodicTestsComponent implements OnInit, OnDestroy {
     public dialog: MatDialog,
     private authoritiesService: AuthoritiesService,
     private staffService: StaffService,
+    private globalService: GlobalService,
     private toastr: ToastrService,
     private authenticationService: AuthenticationService,
     private confirmPopupService: ConfirmPopupService) {
@@ -77,6 +79,14 @@ export class ListPeriodicTestsComponent implements OnInit, OnDestroy {
     if ($e) {
       this.page = $e.pageIndex;
       this.getPeriodicTests();
+    }
+  }
+
+  hasClasses(test) {
+    if (!this.isTeachingStaff) {
+      return true;
+    } else {
+      return this.globalService.haveCommonElements(this.staffGrades, test.grades);
     }
   }
 

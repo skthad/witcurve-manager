@@ -13,3 +13,6 @@
   border: 1px solid #efefef;
   padding: 20px;
 }
+.height-fix {
+  height: calc(100vh - 130px);
+}

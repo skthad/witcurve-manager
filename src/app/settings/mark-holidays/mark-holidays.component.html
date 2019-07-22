@@ -1,6 +1,6 @@
 <div class="mark-holiday">
   <div class="row margin-top-20">
-    <div class="col-md-6 height-100 overflow-auto">
+    <div class="col-md-6 height-fix overflow-auto">
       <h3>Holidays & School Events:</h3>
       <div *ngFor="let h of holidayList; let i = index" class="margin-bottom-20 margin-top-20 holiday">
         <h4>
@@ -9,6 +9,7 @@
           <small *ngIf="!h.endDate">)</small>
           <span class="link-red pull-right" (click)="deleteHoliday(h, i)"><i class="fa fa-trash"></i></span>
         </h4>
+        <div *ngIf="h.type !== 'HOLIDAY'" class="nav-pills">{{'Grade: ' + (h.grade ? h.grade : 'All')}}</div>
         <div>{{'Event Type: ' + h.type.split('_').join(' ')}}</div>
         <div>{{'Description: ' + h.description}}</div>
       </div>
@@ -64,12 +65,19 @@
             </div>
           </div>
 
-          <div>
-            <mat-form-field class="width-49">
-              <input required matInput [(ngModel)]="eventDate" [matDatepicker]="picker1" placeholder="Event Date(DD/MM/YYYY)" autocomplete="new-password">
-              <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
-              <mat-datepicker #picker1></mat-datepicker>
-            </mat-form-field>
+          <div class="row">
+            <div class="col-md-6">
+              <mat-form-field class="width-98">
+                <input required matInput [(ngModel)]="eventDate" [matDatepicker]="picker1" placeholder="Event Date(DD/MM/YYYY)" autocomplete="new-password">
+                <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
+                <mat-datepicker #picker1></mat-datepicker>
+              </mat-form-field>
+            </div>
+            <div class="col-md-6">
+              <div class="class-dropdown-div width-98 pull-right">
+                <class-dropdown class="width-100" [selectedClass]="grade" (classChanged)="changeClass($event)"></class-dropdown>
+              </div>
+            </div>
           </div>
 
           <div class="margin-top-20">

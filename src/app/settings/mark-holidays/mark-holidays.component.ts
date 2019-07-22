@@ -20,6 +20,7 @@ export class MarkHolidaysComponent implements OnInit {
   eventDate;
   evName;
   evDesc;
+  grade = null;
   eventType = 'HOLIDAY';
   moment = moment;
   uc;
@@ -46,6 +47,7 @@ export class MarkHolidaysComponent implements OnInit {
     } else {
       const holidayObj = {
         'name': this.evName,
+        'grade': this.grade,
         'description': this.evDesc,
         'type': 'SCHOOL_EVENT',
         'date': this.moment(this.eventDate).format('YYYY-MM-DD'),
@@ -54,7 +56,6 @@ export class MarkHolidaysComponent implements OnInit {
         'studentId': null,
         'standardId': null,
         'staffId': null,
-        'grade': null,
         'schoolInfoId': localStorage.getItem('schoolInfoId')
       };
 
@@ -62,6 +63,7 @@ export class MarkHolidaysComponent implements OnInit {
         this.eventDate = null;
         this.evDesc = null;
         this.evName = null;
+        this.grade = null;
         this.settingsService.getHolidaysAndSchoolEvents().subscribe(data => {
           this.holidayList = data;
         });
@@ -71,6 +73,10 @@ export class MarkHolidaysComponent implements OnInit {
         this.toastr.error(err, 'Error', {closeButton: true});
       });
     }
+  }
+
+  changeClass($event) {
+    this.grade = $event;
   }
 
   choosedDate(ev) {

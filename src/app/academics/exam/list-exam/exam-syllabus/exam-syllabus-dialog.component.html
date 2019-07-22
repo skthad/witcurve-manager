@@ -1,6 +1,16 @@
 <div *ngIf="exam"  style="overflow-y: auto; height: 95vh;">
   <h3><b>{{exam.name}}</b></h3>
   <div class="courses-matrix-div" *ngIf="!isCourseDetails">
+    <div class="color-explanation" style="margin-bottom: 10px;">
+      <div style="display: flex;">
+        <div class="small-box red-background inline-block"></div>
+        <div class="inline-block padding-left-10">Syllabus not added</div>
+      </div>
+      <div style="display: flex;">
+        <div class="small-box green-background inline-block padding-left-15"></div>
+        <div class="inline-block padding-left-10">Atleast one syllabus is added</div>
+      </div>
+    </div>
     <table class="table table-bordered" cellspacing="0">
       <thead>
       <tr>
