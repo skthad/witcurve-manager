@@ -49,7 +49,7 @@ export class MainComponent implements OnInit {
               private router: Router,
               private toastr: ToastrService,
               public authenticationService: AuthenticationService,
-              private authoritiesService: AuthoritiesService,
+              public authoritiesService: AuthoritiesService,
               private globalService: GlobalService) {
     window['foundError'] = false;
     for (const insti of this.urlInstiMap) {

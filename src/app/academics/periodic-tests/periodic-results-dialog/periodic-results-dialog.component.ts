@@ -216,7 +216,7 @@ export class PeriodicResultsDialogComponent implements OnInit, OnDestroy {
     requests.push(this.examService.getStudentMarksByEventId(this.selectedEventId));
     forkJoin(requests).subscribe(([res1, res2]) => {
       if (res1) {
-        this.isStudentsAvailable = res1.length === 0 ? true : false;
+        this.isStudentsAvailable = res1.length === 0;
         this.studentList = res1;
         for (const student of this.studentList) {
           this.studentIdsWithMarksAndCourses[student.id] = {

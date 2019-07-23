@@ -304,9 +304,9 @@
                 <a [routerLink]="['/academics/exam']" class="side-nav-details" routerLinkActive="active">
                   &nbsp;Exam
                 </a>
-                <!--<a [routerLink]="['/academics/periodic-tests']" class="side-nav-details" routerLinkActive="active">-->
-                  <!--&nbsp;Periodic Tests-->
-                <!--</a>-->
+                <a [routerLink]="['/academics/periodic-tests']" class="side-nav-details" routerLinkActive="active">
+                  &nbsp;Periodic Tests
+                </a>
                 <a *ngIf="authoritiesService.isCurriculumSetupManager() && !authoritiesService.isTeachingStaff()"
                    [routerLink]="['/academics/set_target']" class="side-nav-details" routerLinkActive="active">
                   &nbsp;Set Target

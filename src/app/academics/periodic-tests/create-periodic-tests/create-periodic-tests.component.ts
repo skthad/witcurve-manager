@@ -10,7 +10,7 @@ import { ConfirmPopupService } from '../../../shared/confirm-popup/confirm-popup
 import { StandardService } from '../../../_service/standard.service';
 import { SettingsService } from '../../../_service/settings.service';
 import { GlobalService } from '../../../_service/global.service';
-import { forkJoin, Subscription } from 'rxjs';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-create-periodic-tests',
@@ -56,6 +56,10 @@ export class CreatePeriodicTestsComponent implements OnInit, OnDestroy {
   subscriptionList: Subscription[] = [];
 
   isTeachingStaff = false;
+
+  /***This is used when un checking all the existing classes, then atleast one new class has to be selected***/
+  newClassListForDeletingExistingAllClasses = [];
+  deletingAllexisitingGrades = false;
 
   constructor(
     private router: Router,
@@ -336,11 +340,21 @@ export class CreatePeriodicTestsComponent implements OnInit, OnDestroy {
   }
 
   showExistingClassesDeletePopup(grade) {
-    /*** send the object that you want to get in return after confirming delete in confirmPopupService here as data***/
-    this.confirmPopupService.showPopup.emit({data: {grade: grade, type: 'class'},
-      completeMessage: `Removing class ${grade} will delete all the existing future tests for this grade. Do you want to continue?`,
-      popUpHeader: 'Are you sure?'});
-
+    const exisitingGrades = Object.keys(this.existingCoursesData);
+    if (exisitingGrades.length === 1 && this.periodicTest['classes'].length === 1) {
+      this.deletingAllexisitingGrades = true;
+    }
+    if (exisitingGrades.length > 1) {
+      /*** send the object that you want to get in return after confirming delete in confirmPopupService here as data***/
+      this.confirmPopupService.showPopup.emit({data: {grade: grade, type: 'class'},
+        completeMessage: `Removing class ${grade} will delete all the existing future tests for this grade. Do you want to continue?`,
+        popUpHeader: 'Are you sure?'});
+    } else {
+      /****hideConfirmBtn will hide the yes btn****/
+      this.confirmPopupService.showPopup.emit({data: {grade: grade, type: 'class', hideConfirmBtn: true},
+        completeMessage: `At-least one grade has to be selected. Please select another grade to remove ${grade}`,
+        popUpHeader: 'Select a grade'});
+    }
   }
 
   confirmCancelRemoveClass(grade) {
