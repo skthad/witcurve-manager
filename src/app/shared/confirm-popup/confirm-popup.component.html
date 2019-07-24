@@ -12,7 +12,10 @@
     </div>
   </div>
   <div class="modal-footer padding-15">
-    <button mat-raised-button class="btn-primary-border primary-btn-blue font-14" (click)="d(true)">Cancel</button>
-    <button mat-raised-button class="btn-primary font-14" (click)="c(false)">Yes</button>
+    <button mat-raised-button class="btn-primary-border primary-btn-blue font-14" (click)="d(true)">
+      <span *ngIf="!hideConfirmBtn">Cancel</span>
+      <span *ngIf="hideConfirmBtn">Ok</span>
+    </button>
+    <button mat-raised-button class="btn-primary font-14" (click)="c(false)" *ngIf="!hideConfirmBtn">Yes</button>
   </div>
 </ng-template>

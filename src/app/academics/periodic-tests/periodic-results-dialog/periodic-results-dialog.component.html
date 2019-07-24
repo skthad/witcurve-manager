@@ -14,7 +14,7 @@
   </div>
   <div *ngIf="selectedDate">
     <p><b>{{moment(selectedDate).format('MMM Do, YYYY')}}</b></p>
-    <div class="color-explanation" style="max-width: 600px; margin-bottom: 10px;">
+    <div class="color-explanation" style="max-width: 600px; margin-bottom: 10px;" *ngIf="!isGradeDetails">
       <div style="display: flex;">
         <div class="small-box red-background inline-block"></div>
         <div class="inline-block padding-left-10">Marks not added</div>
@@ -114,7 +114,8 @@
                     studentIdsWithMarksAndCourses[student.id].marks === 0) && !isMarksEdit">
                     {{studentIdsWithMarksAndCourses[student.id].marks}}
                   </ng-container>
-                  <ng-container *ngIf="!studentIdsWithMarksAndCourses[student.id].marks && !isMarksEdit">
+                  <ng-container *ngIf="!studentIdsWithMarksAndCourses[student.id].marks &&
+                  studentIdsWithMarksAndCourses[student.id].marks !== 0 && !isMarksEdit">
                     ---
                   </ng-container>
                   <ng-container *ngIf="isMarksEdit">
