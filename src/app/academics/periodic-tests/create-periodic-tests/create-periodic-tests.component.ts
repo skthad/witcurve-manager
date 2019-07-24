@@ -10,7 +10,7 @@ import { ConfirmPopupService } from '../../../shared/confirm-popup/confirm-popup
 import { StandardService } from '../../../_service/standard.service';
 import { SettingsService } from '../../../_service/settings.service';
 import { GlobalService } from '../../../_service/global.service';
-import { Subscription } from 'rxjs';
+import {Observable, Subscription} from 'rxjs';
 
 @Component({
   selector: 'app-create-periodic-tests',
@@ -98,7 +98,7 @@ export class CreatePeriodicTestsComponent implements OnInit, OnDestroy {
                 this.subscriptionList.push(
                   this.confirmPopupService.confirmDelete.subscribe((d) => {
                     if (d.type === 'class') {
-                      this.confirmRemoveClass(d.grade);
+                      this.confirmRemoveClass(d.grade, d.finalData);
                     } else if (d.type === 'date') {
                       this.confirmRemoveDate(d.date);
                     }
@@ -132,6 +132,7 @@ export class CreatePeriodicTestsComponent implements OnInit, OnDestroy {
     this.existingTestDates = [];
     this.selectedDates = [];
     this.datesSelected = [];
+    this.deletingAllexisitingGrades = false;
 
     this.testDetailsAviabale = data.length > 0;
     this.periodicTest['classes'] = [];
@@ -216,7 +217,7 @@ export class CreatePeriodicTestsComponent implements OnInit, OnDestroy {
     return selectedClasses;
   }
 
-  saveGradesDataForPeriodicTest( stepper: MatStepper, nextStep = false) {
+  getFinalDataForSecondStepSubmit() {
     if (!this.testName) {
       this.toastr.error(`Please enter name`, 'Error', { closeButton: true });
       return;
@@ -300,9 +301,14 @@ export class CreatePeriodicTestsComponent implements OnInit, OnDestroy {
         }
       }
     }
+    return {finalData, isNewData};
+  }
+
+  saveGradesDataForPeriodicTest( stepper: MatStepper, nextStep = false) {
+    const obj = this.getFinalDataForSecondStepSubmit();
     this.editMode = true;
-    if (isNewData) {
-      this.settingsService.createPeriodicTests(this.schoolInfoId, finalData).subscribe((res) => {
+    if (obj.isNewData) {
+      this.settingsService.createPeriodicTests(this.schoolInfoId, obj.finalData).subscribe((res) => {
         this.changeQuery(res);
         if (nextStep) {
           stepper.next();
@@ -341,12 +347,16 @@ export class CreatePeriodicTestsComponent implements OnInit, OnDestroy {
 
   showExistingClassesDeletePopup(grade) {
     const exisitingGrades = Object.keys(this.existingCoursesData);
-    if (exisitingGrades.length === 1 && this.periodicTest['classes'].length === 1) {
+    if (exisitingGrades.length === 1) {
       this.deletingAllexisitingGrades = true;
     }
-    if (exisitingGrades.length > 1) {
+    if (!(exisitingGrades.length === 1 && this.periodicTest['classes'].length === 1)) {
+      let finalData = [];
+      if (this.deletingAllexisitingGrades) {
+        finalData = this.getFinalDataForSecondStepSubmit().finalData;
+      }
       /*** send the object that you want to get in return after confirming delete in confirmPopupService here as data***/
-      this.confirmPopupService.showPopup.emit({data: {grade: grade, type: 'class'},
+      this.confirmPopupService.showPopup.emit({data: {grade: grade, type: 'class', finalData: finalData},
         completeMessage: `Removing class ${grade} will delete all the existing future tests for this grade. Do you want to continue?`,
         popUpHeader: 'Are you sure?'});
     } else {
@@ -363,7 +373,7 @@ export class CreatePeriodicTestsComponent implements OnInit, OnDestroy {
     }
   }
 
-  confirmRemoveClass(grade) {
+  confirmRemoveClass(grade, finalData) {
     if (this.periodicTest['classes'].includes(grade)) {
       const i = this.periodicTest['classes'].indexOf(grade);
       this.periodicTest['classes'].splice(i, 1);
@@ -383,14 +393,36 @@ export class CreatePeriodicTestsComponent implements OnInit, OnDestroy {
       }
     }
 
-    this.deletePeriodicTests(this.deletedIdsBasedOnClassOrDateUnSelected).subscribe((data) => {
-      this.toastr.success(`Deleted future tests for grade ${grade}`, 'Success', { closeButton: true });
-      delete this.existingCoursesData[grade];
-      delete this.finalPeriodicTestData[grade];
-      this.deletedIdsBasedOnClassOrDateUnSelected = [];
-    }, err => {
-      this.toastr.error(err, 'Error', { closeButton: true });
-    });
+    /***If last existing class is removed then we have to save at least one other class into this periodic test,
+     * or else this periodic test will be deleted*/
+    if (this.deletingAllexisitingGrades) {
+      this.settingsService.createPeriodicTests(this.schoolInfoId, finalData).subscribe((res) => {
+        this.changeQuery(res);
+        this.deletePeriodicTests(this.deletedIdsBasedOnClassOrDateUnSelected).subscribe((data) => {
+          this.toastr.success(`Deleted future tests for grade ${grade}`, 'Success', { closeButton: true });
+          this.deletingAllexisitingGrades = false;
+          delete this.existingCoursesData[grade];
+          delete this.finalPeriodicTestData[grade];
+          this.deletedIdsBasedOnClassOrDateUnSelected = [];
+        }, err => {
+          this.toastr.error(err, 'Error', { closeButton: true });
+        });
+      }, err => {
+        this.toastr.error(err, 'Error', { closeButton: true });
+        this.settingsService.getPeriodicTestEventsByBindingId(this.periodicTestBindingId).subscribe((data) => {
+          this.updateTestInEditMode(data);
+        });
+      });
+    } else {
+      this.deletePeriodicTests(this.deletedIdsBasedOnClassOrDateUnSelected).subscribe((data) => {
+        this.toastr.success(`Deleted future tests for grade ${grade}`, 'Success', { closeButton: true });
+        delete this.existingCoursesData[grade];
+        delete this.finalPeriodicTestData[grade];
+        this.deletedIdsBasedOnClassOrDateUnSelected = [];
+      }, err => {
+        this.toastr.error(err, 'Error', { closeButton: true });
+      });
+    }
   }
 
   change(value) {
@@ -607,7 +639,7 @@ export class CreatePeriodicTestsComponent implements OnInit, OnDestroy {
   selector: 'test-course-allocation-dialog',
   templateUrl: 'test-course-allocation-dialog.html',
 })
-export class TestCourseAllocationDialogComponent implements OnInit{
+export class TestCourseAllocationDialogComponent implements OnInit {
   selectedGrade;
   testName;
   testDec;
