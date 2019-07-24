@@ -229,7 +229,9 @@ export class PeriodicResultsDialogComponent implements OnInit, OnDestroy {
       if (res2) {
         for (const d of res2) {
           if (this.studentIdsWithMarksAndCourses[d.studentId]) {
-            this.studentIdsWithMarksAndCourses[d.studentId].marks = d.marks;
+            this.studentIdsWithMarksAndCourses[d.studentId].marks = d.marks !== -1 ? d.marks : null;
+            /**Added to check marks are removed while editing***/
+            this.studentIdsWithMarksAndCourses[d.studentId].marksCopy = d.marks !== -1 ? d.marks : null;
             this.studentIdsWithMarksAndCourses[d.studentId].studentMarksId = d.id;
           }
         }
@@ -274,10 +276,13 @@ export class PeriodicResultsDialogComponent implements OnInit, OnDestroy {
 
   getStudentMarksObj(studentId) {
     if (this.studentIdsWithMarksAndCourses[studentId].marks ||
-      this.studentIdsWithMarksAndCourses[studentId].marks === 0) {
+      this.studentIdsWithMarksAndCourses[studentId].marks === 0 ||
+      (this.studentIdsWithMarksAndCourses[studentId].marks === null &&
+        (this.studentIdsWithMarksAndCourses[studentId].marksCopy ||
+        this.studentIdsWithMarksAndCourses[studentId].marksCopy === 0))) {
       return {
         studentId: studentId,
-        marks: this.studentIdsWithMarksAndCourses[studentId].marks,
+        marks: this.studentIdsWithMarksAndCourses[studentId].marks !== null ? this.studentIdsWithMarksAndCourses[studentId].marks : -1,
         periodicTestCourseDetailsDTO: {
           id: this.selectedEventId
         },
