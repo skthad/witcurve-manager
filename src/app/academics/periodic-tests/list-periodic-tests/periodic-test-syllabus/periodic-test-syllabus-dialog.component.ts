@@ -5,8 +5,6 @@ import {ToastrService} from 'ngx-toastr';
 import {SyllabusService} from '../../../../_service/syllabus.service';
 import {SettingsService} from '../../../../_service/settings.service';
 import {GlobalService} from '../../../../_service/global.service';
-import {StudentService} from '../../../../_service/student.service';
-import {ConfirmPopupService} from '../../../../shared/confirm-popup/confirm-popup.service';
 
 @Component({
   selector: 'app-periodic-tests-syllabus',
