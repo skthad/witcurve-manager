@@ -68,7 +68,7 @@
     <div class="row" *ngIf="selectedGradeStandards && selectedGradeStandards.length > 0">
       <div class="col-md-2">
         <div class="list-group">
-          <div class="grey" style="font-weight: bold;padding-left: 5px;">{{grade}}</div>
+          <div class="grey" style="font-weight: bold;padding-left: 5px;">{{selectedGrade}}</div>
           <a *ngFor="let section of selectedGradeStandards" class="font-12 list-group-item list-group-item-action"
              [ngClass]="selectedStandardId && section.id === selectedStandardId ? 'active' : ''"
              (click)="selectedStandard(section.id)">{{section.section}}</a>

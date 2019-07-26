@@ -15,11 +15,12 @@ import {GlobalService} from '../../../../_service/global.service';
     }
     .selected-date {
       border: 1px solid black;
-      padding: 5px 10px;
+      padding: 3px 5px;
       display: inline-block;
       border-radius: 25px;
       margin-right: 10px;
       margin-bottom: 7px;
+      font-size: 12px;
     }
     .grade-course-div {
       padding: 5px;
