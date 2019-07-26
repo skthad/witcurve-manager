@@ -87,6 +87,13 @@
             <button mat-raised-button class="btn-primary" (click)="viewOrAddMarksForTests(test) && hasClasses(test)">View / Add Marks</button>
           </div>
         </mat-card>
+
+        <div class="pagination-div">
+          <mat-paginator [showFirstLastButtons]="true" [length]="totalTestElements"
+                         [pageSize]="testSize"
+                         (page)="testPageChanged($event)">
+          </mat-paginator>
+        </div>
       </ng-container>
     </div>
   </mat-tab>
