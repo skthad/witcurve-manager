@@ -88,31 +88,31 @@ export class CreatePeriodicTestsComponent implements OnInit, OnDestroy {
           this.maxDate = {year: maxDate.getFullYear(), month: maxDate.getMonth() + 1, day: maxDate.getDate()};
           this.editMode = (this.route.snapshot.queryParamMap.get('bindingId') ? true : false);
           this.periodicTestBindingId = this.route.snapshot.queryParamMap.get('bindingId');
+          /***This popup is shown only in edit mode***/
+          this.subscriptionList.push(
+            this.confirmPopupService.confirmDelete.subscribe((d) => {
+              if (d.type === 'class') {
+                this.confirmRemoveClass(d.grade, d.finalData);
+              } else if (d.type === 'date') {
+                this.confirmRemoveDate(d.date);
+              }
+            }),
+          );
+          this.subscriptionList.push(
+            this.confirmPopupService.confirmCancel.subscribe((d) => {
+              if (d.type === 'class') {
+                this.confirmCancelRemoveClass(d.grade);
+              } else if (d.type === 'date') {
+                this.confirmCancelRemoveDate(d.date);
+              }
+            }),
+          );
           if (this.editMode) {
             this.settingsService.getPeriodicTestEventsByBindingId(this.periodicTestBindingId).subscribe((data) => {
               if (data) {
                 this.existingTestDates = [];
                 this.deletedIdsBasedOnClassOrDateUnSelected = [];
                 this.updateTestInEditMode(data);
-                /***This popup is shown only in edit mode***/
-                this.subscriptionList.push(
-                  this.confirmPopupService.confirmDelete.subscribe((d) => {
-                    if (d.type === 'class') {
-                      this.confirmRemoveClass(d.grade, d.finalData);
-                    } else if (d.type === 'date') {
-                      this.confirmRemoveDate(d.date);
-                    }
-                  }),
-                );
-                this.subscriptionList.push(
-                  this.confirmPopupService.confirmCancel.subscribe((d) => {
-                    if (d.type === 'class') {
-                      this.confirmCancelRemoveClass(d.grade);
-                    } else if (d.type === 'date') {
-                      this.confirmCancelRemoveDate(d.date);
-                    }
-                  }),
-                );
               } else {
                 this.testDetailsAviabale = false;
               }
@@ -404,6 +404,9 @@ export class CreatePeriodicTestsComponent implements OnInit, OnDestroy {
           delete this.existingCoursesData[grade];
           delete this.finalPeriodicTestData[grade];
           this.deletedIdsBasedOnClassOrDateUnSelected = [];
+          this.settingsService.getPeriodicTestEventsByBindingId(this.periodicTestBindingId).subscribe((data) => {
+            this.updateTestInEditMode(data);
+          });
         }, err => {
           this.toastr.error(err, 'Error', { closeButton: true });
         });
