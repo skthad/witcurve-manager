@@ -51,7 +51,7 @@
       <span><b>{{selectedGrade}}</b></span>
       <span class="float-right"><b>{{selectedCourseLabel}}</b></span>
     </div>
-    <div *ngIf="!isView">
+    <div *ngIf="!isView && parentCourseContentIds && parentCourseContentIds.length > 0">
       <div class="topics-exam-div">
         <b>Topics:</b>&nbsp;
         <mat-form-field>
@@ -76,13 +76,19 @@
         </mat-form-field>
       </div>
     </div>
+    <div *ngIf="!isView && (!parentCourseContentIds || parentCourseContentIds.length === 0)">
+      <p class="error-message">No topics available. Please add syllabus to this course</p>
+    </div>
     <div *ngIf="isView">
       <div class="topics-exam-div">
         <b>Topics:</b>
-        <div class="edit-exam-topics-div" *ngIf="courseContentLabelsForExam">
-        <div *ngFor="let content of courseContentLabelsForExam" class="course-content-label inline-block">
-          {{content}}
+        <div class="edit-exam-topics-div" *ngIf="courseContentLabelsForExam && courseContentLabelsForExam.length > 0">
+          <div *ngFor="let content of courseContentLabelsForExam" class="course-content-label inline-block">
+            {{content}}
+          </div>
         </div>
+        <div class="edit-exam-topics-div inline-block" *ngIf="!courseContentLabelsForExam || courseContentLabelsForExam.length === 0">
+          &nbsp;&nbsp;No topics added
         </div>
       </div>
       <div class="description-exam-div">
