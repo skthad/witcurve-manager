@@ -15,16 +15,16 @@
               <div class="test-time-details">
                 <b>{{test.name}}</b>&nbsp;&nbsp;
               </div>
-              <div class="test-description">
+              <div class="test-description margin-top-10">
                 {{test.description}}
               </div>
-              <div *ngIf="test.grades" class="margin-top-5">Classes applicable:
+              <div *ngIf="test.grades" class="margin-top-10">Classes applicable:
                 <span *ngFor="let grade of test.grades; let $i = index;">{{grade}}
                   <span *ngIf="$i !== test.grades.length - 1">, </span>
               </span>
               </div>
-              <div *ngIf="!test.grades" class="margin-top-5">No class added</div>
-              <div *ngIf="test.dateList" class="margin-top-5">Selected dates:
+              <div *ngIf="!test.grades" class="margin-top-10">No class added</div>
+              <div *ngIf="test.dateList" class="margin-top-10">Selected dates:
                 <div *ngFor="let date of test.dateList" class="selected-date">
                   {{moment(date).format('MMM Do, YYYY')}}
                 </div>

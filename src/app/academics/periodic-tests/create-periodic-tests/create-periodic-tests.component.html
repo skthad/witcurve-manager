@@ -15,8 +15,9 @@
               <input matInput placeholder="Name of Test" name="name" [(ngModel)]="testName" required>
             </mat-form-field>
             <br/>
-            <mat-form-field>
-              <input matInput placeholder="Description" name="desc"  maxlength="400" [(ngModel)]="testDesc">
+            <mat-form-field class="notice-text">
+              <textarea [(ngModel)]="testDesc" class="test-desc" name="description" matInput #description maxlength="255" [rows]="3" placeholder="Description"></textarea>
+              <mat-hint align="end">{{description.value.length}} / 255</mat-hint>
             </mat-form-field>
             <div class="dates-wrapper">
               <p>Select Dates: </p>
