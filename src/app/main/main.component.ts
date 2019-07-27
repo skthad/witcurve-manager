@@ -59,7 +59,7 @@ export class MainComponent implements OnInit {
       if (this.currentURL.includes(insti['url'])) {
         this.attache = insti['id'] + '-';
         this.schoolName = insti['schoolName'];
-        this.titleService.setTitle(insti['title']);
+        this.titleService.setTitle(insti['title'] ? insti['title'] : 'Admin App');
 
         const link = document.createElement('link');
         link.type = 'image/x-icon';
