@@ -14,7 +14,7 @@ export const environment = {
     url: 'localhost',
     schoolName: 'LEAD INDIA BHARAT RATNAS SCHOOL',
     id: 1000,
-    title: 'Witcurve Local: Admin App'
+    title: 'Witcurve: Admin App'
   }]
 };
 
