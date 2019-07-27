@@ -401,7 +401,7 @@ export class CreatePeriodicTestsComponent implements OnInit, OnDestroy {
     if (this.deletingAllexisitingGrades) {
       this.settingsService.createPeriodicTests(this.schoolInfoId, finalData).subscribe((res) => {
         this.changeQuery(res);
-        this.deletePeriodicTests(this.deletedIdsBasedOnClassOrDateUnSelected).subscribe((data) => {
+        this.deletePeriodicTests(this.deletedIdsBasedOnClassOrDateUnSelected).subscribe(() => {
           this.toastr.success(`Deleted future tests for grade ${grade}`, 'Success', { closeButton: true });
           this.deletingAllexisitingGrades = false;
           delete this.existingCoursesData[grade];
@@ -588,8 +588,8 @@ export class CreatePeriodicTestsComponent implements OnInit, OnDestroy {
         this.createPeriodicTests(data);
       }, err => {
         this.toastr.error(err, 'Error', { closeButton: true });
-        this.settingsService.getPeriodicTestEventsByBindingId(this.periodicTestBindingId).subscribe((data) => {
-          this.updateTestInEditMode(data);
+        this.settingsService.getPeriodicTestEventsByBindingId(this.periodicTestBindingId).subscribe((res2) => {
+          this.updateTestInEditMode(res2);
         });
       });
     } else {
@@ -604,8 +604,8 @@ export class CreatePeriodicTestsComponent implements OnInit, OnDestroy {
       this.toastr.success('Periodic test saved', 'Success', { closeButton: true });
     }, err => {
       this.toastr.error(err, 'Error', { closeButton: true });
-      this.settingsService.getPeriodicTestEventsByBindingId(this.periodicTestBindingId).subscribe((data) => {
-        this.updateTestInEditMode(data);
+      this.settingsService.getPeriodicTestEventsByBindingId(this.periodicTestBindingId).subscribe((res2) => {
+        this.updateTestInEditMode(res2);
       });
     });
   }
@@ -632,7 +632,7 @@ export class CreatePeriodicTestsComponent implements OnInit, OnDestroy {
 
   isTestLastDateAfterToday(dates) {
     dates.sort((a, b) => new Date(a).getTime() - new Date(b).getTime());
-    return dates && dates.length > 0 ? new Date().getTime() < new Date(dates[dates.length - 1]).getTime(): false;
+    return dates && dates.length > 0 ? new Date().getTime() < new Date(dates[dates.length - 1]).getTime() : false;
   }
 
   isDateAfterToday(date) {
