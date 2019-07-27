@@ -75,7 +75,7 @@
         </div>
       </mat-card>
       <div class="pagination-div">
-        <mat-paginator [showFirstLastButtons]="true" [length]="totalElements"
+        <mat-paginator #paginator [showFirstLastButtons]="true" [length]="totalElements"
                        [pageSize]="size"
                        (page)="pageChanged($event)">
         </mat-paginator>

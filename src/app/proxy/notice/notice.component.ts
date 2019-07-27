@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, ChangeDetectorRef } from '@angular/core';
+import {Component, OnDestroy, OnInit, ChangeDetectorRef, ViewChild} from '@angular/core';
 import { StaffService } from '../../_service/staff.service';
 import { Subscription } from 'rxjs';
 import { AuthenticationService } from '../../_service/auth.service';
@@ -12,6 +12,7 @@ import { FormBuilder, FormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ConfirmPopupService } from '../../shared/confirm-popup/confirm-popup.service';
 import { SettingsService } from '../../_service/settings.service';
+import {MatPaginator} from '@angular/material';
 
 @Component({
   selector: 'app-notice',
@@ -69,6 +70,7 @@ export class NoticeComponent implements OnInit, OnDestroy {
   tagForm: FormGroup;
   existingTags = [];
   sectionNames = [];
+  @ViewChild('paginator') paginator: MatPaginator;
 
   constructor(private authenticationService: AuthenticationService,
               private globalService: GlobalService,
@@ -225,8 +227,7 @@ export class NoticeComponent implements OnInit, OnDestroy {
   }
 
   changeDate(dateType) {
-    this.page = 0;
-    this.getNotices();
+    this.goToFirstPage();
     // this.selectedFilters[`filter${dateType}`] = this[`selected${dateType}`];
   }
 
@@ -252,8 +253,7 @@ export class NoticeComponent implements OnInit, OnDestroy {
       delete this.selectedFilters['tags'];
     }
     this.autoPopulateTags();
-    this.page = 0;
-    this.getNotices();
+    this.goToFirstPage();
   }
 
   filterChanged(type, $event) {
@@ -272,15 +272,13 @@ export class NoticeComponent implements OnInit, OnDestroy {
       }
     }
     if (type !== 'selectedClasses') {
-      this.page = 0;
-      this.getNotices();
+      this.goToFirstPage();
     }
   }
 
   changePostNotice(val) {
     if (!val) {
-      this.page = 0;
-      this.getNotices();
+      this.goToFirstPage();
       // this.getAllTags();
       this.autoPopulateTags();
     }
@@ -305,15 +303,21 @@ export class NoticeComponent implements OnInit, OnDestroy {
         delete this.selectedFilters['tags'];
       }
     }
-    this.page = 0;
-    this.getNotices();
+    this.goToFirstPage();
+  }
+
+  goToFirstPage() {
+    if (this.page === 0) {
+      this.getNotices();
+    } else {
+      this.paginator.firstPage();
+    }
   }
 
   confirmDelete(id) {
     this.settingsService.deleteEvent(id).subscribe((data) => {
-      this.page = 0;
       this.toastr.success('Successfully deleted notice', 'Success', { closeButton: true });
-      this.getNotices();
+      this.goToFirstPage();
     }, error => {
       console.log(error);
       this.toastr.error(error, 'Error', { closeButton: true });

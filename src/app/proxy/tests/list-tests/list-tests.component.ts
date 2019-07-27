@@ -10,9 +10,7 @@ import { GlobalService } from '../../../_service/global.service';
 import { ToastrService } from 'ngx-toastr';
 import { ConfirmPopupService } from '../../../shared/confirm-popup/confirm-popup.service';
 import { SettingsService } from '../../../_service/settings.service';
-import { MAT_DIALOG_DATA, MatDialog, MatDialogRef } from '@angular/material';
-import { CourseSlotAllocationComponent } from '../../../academics/exam/course-slot-allocation/course-slot-allocation.component';
-import { ExamService } from '../../../_service/exam.service';
+import {MAT_DIALOG_DATA, MatDialog, MatDialogRef, MatPaginator} from '@angular/material';
 import { TestAssignmentMarksDialogComponent } from '../../test-assignment-marks-dialog/test-assignment-marks-dialog.component';
 
 @Component({
@@ -45,6 +43,7 @@ export class ListTestsComponent  implements OnInit, OnDestroy {
   isTeachingStaff = false;
   /***Used only when isTeachingStaff is true***/
   courseTeachersList = [];
+  @ViewChild('paginator') paginator: MatPaginator;
 
   constructor(private authenticationService: AuthenticationService,
               private router: Router,
@@ -71,7 +70,7 @@ export class ListTestsComponent  implements OnInit, OnDestroy {
         this.staffId = this.userContext.currentUser.staffDTO.id;
         this.staffService.getResponsibilitiesByStaffId(this.userContext.currentUser.staffDTO.id).subscribe((data) => {
           this.courseTeachersList = data;
-        })
+        });
       }
       this.subscriptionList.push(this.confirmPopupService.confirmDelete.subscribe((test) => {
         this.removeTest(test);
@@ -84,6 +83,7 @@ export class ListTestsComponent  implements OnInit, OnDestroy {
       if (this.showAddEditTest) {
         this.showAddEditTest = false;
       }
+      this.paginator.firstPage();
       this.courseChanged();
     }, error => {
       console.log(error);
@@ -168,7 +168,7 @@ export class ListTestsComponent  implements OnInit, OnDestroy {
       data: {
         standardId: this.standardId,
         courseId: this.selectedCourse.id,
-        eventId: test ? test.id: null,
+        eventId: test ? test.id : null,
       }
     });
 
