@@ -29,6 +29,7 @@ export class MessageService {
   }
 
   searchKeywords(tag, schoolInfoId) {
+    console.log(`${environment.apiUrl}/api/keywords?search=${tag}&schoolInfoId=${schoolInfoId}`);
     return this.http.get<any>(`${environment.apiUrl}/api/keywords?search=${tag}&schoolInfoId=${schoolInfoId}`);
   }
 }

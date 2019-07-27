@@ -76,7 +76,8 @@ export class PostNoticeComponent implements OnInit, OnDestroy {
       .pipe(
         switchMap(value => {
             if (value.length > 2) {
-              return this.messService.searchKeywords(value, this.schoolInfoId);
+              const encodedValue = encodeURIComponent(value);
+              return this.messService.searchKeywords(encodedValue, this.schoolInfoId);
             }
             this.isNewTag = false;
             return [];

@@ -125,8 +125,12 @@ export class PeriodicTestSyllabusDialogComponent implements OnInit {
         this.periodicTestGrades = this.test.grades;
         this.globalService.getStandardListForSchoolInfo().subscribe((standardsList) => {
           this.standardsList = standardsList;
+        }, (err) => {
+          this.toastr.error(err, 'Error', {closeButton: true});
         });
       }
+    }, (err) => {
+      this.toastr.error(err, 'Error', {closeButton: true});
     });
   }
 
