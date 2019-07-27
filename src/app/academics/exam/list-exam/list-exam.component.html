@@ -33,16 +33,16 @@
           <div class="clearfix"></div>
           <div class="exam-status-img">
             <ng-container *ngIf="exam.status === 'PUBLISHED' && !isExamDateAfterToday(exam)">
-              <img src="../../../../assets/images/conducted.png"/>
+              <img src="../../../../assets/images/conducted.png" alt="C"/>
             </ng-container>
             <ng-container *ngIf="exam.status === 'RESULTS_DECLARED' && !isExamDateAfterToday(exam)">
-              <img src="../../../../assets/images/results-declared.png" style="padding-top: 10px;"/>
+              <img src="../../../../assets/images/results-declared.png" style="padding-top: 10px;"  alt="D"/>
             </ng-container>
             <ng-container *ngIf="exam.status === 'PUBLISHED' && isExamDateAfterToday(exam)">
-              <img src="../../../../assets/images/published.png"/>
+              <img src="../../../../assets/images/published.png" alt="Pu"/>
             </ng-container>
             <ng-container *ngIf="exam.status === 'DRAFT'">
-              <img src="../../../../assets/images/draft.png"/>
+              <img src="../../../../assets/images/draft.png" alt="Dr"/>
             </ng-container>
           </div>
         </mat-card-content>
