@@ -42,6 +42,7 @@ export class CreatePeriodicTestsComponent implements OnInit, OnDestroy {
   periodicTestBindingId;
 
   editMode = false;
+  isView = false;
   testDetailsAviabale = false;
   /***This wil be updated for edit mode tests***/
   /***grade: {date: [{courseTeacher: courseTeacher, id: id, fullMarks: num}]}*/
@@ -81,12 +82,13 @@ export class CreatePeriodicTestsComponent implements OnInit, OnDestroy {
       const maxDate = new Date(this.userContext.currentSessionEndDate);
       this.schoolInfoId = localStorage.getItem('schoolInfoId');
       this.isTeachingStaff = this.userContext.currentUser.type === 'TEACHING_STAFF';
-      if (!this.isTeachingStaff) {
+      this.isView = !!this.route.snapshot.queryParamMap.get('isView');
+      if (!this.isTeachingStaff || this.isView) {
         this.globalService.getStandardListForSchoolInfo().subscribe((res) => {
           this.updateSchoolClassList(res);
           this.classesIdWithNames = this.globalConstantService.getClassWithNames();
           this.maxDate = {year: maxDate.getFullYear(), month: maxDate.getMonth() + 1, day: maxDate.getDate()};
-          this.editMode = (this.route.snapshot.queryParamMap.get('bindingId') ? true : false);
+          this.editMode = !!this.route.snapshot.queryParamMap.get('bindingId');
           this.periodicTestBindingId = this.route.snapshot.queryParamMap.get('bindingId');
           /***This popup is shown only in edit mode***/
           this.subscriptionList.push(
@@ -117,10 +119,11 @@ export class CreatePeriodicTestsComponent implements OnInit, OnDestroy {
                 this.testDetailsAviabale = false;
               }
             });
+            this.isView = this.isView ? this.isView : this.isTestLastDateAfterToday(this.periodicTest);
           }
         });
       } else {
-        this.toastr.error(`No Access to create periodic test`, 'Error', { closeButton: true });
+        this.toastr.error(`No Access to create/edit periodic test`, 'Error', { closeButton: true });
         this.goToAllTests();
       }
     }
@@ -625,6 +628,10 @@ export class CreatePeriodicTestsComponent implements OnInit, OnDestroy {
         this.classesNames.push(element.grade);
       }
     });
+  }
+
+  isTestLastDateAfterToday(test) {
+    return new Date().getTime() < new Date(test.dateList[test.dateList.length - 1]).getTime();
   }
 
   isDateAfterToday(date) {
