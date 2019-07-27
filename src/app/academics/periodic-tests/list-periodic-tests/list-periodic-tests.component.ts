@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import {Router} from '@angular/router';
 import {AuthenticationService} from '../../../_service/auth.service';
 import { AuthoritiesService } from '../../../_service/authorities.service';
@@ -8,7 +8,7 @@ import * as moment from 'moment';
 import { Subscription } from 'rxjs';
 import { ConfirmPopupService } from '../../../shared/confirm-popup/confirm-popup.service';
 import { PeriodicResultsDialogComponent } from '../periodic-results-dialog/periodic-results-dialog.component';
-import { MatDialog } from '@angular/material';
+import {MatDialog, MatPaginator} from '@angular/material';
 import {PeriodicTestSyllabusDialogComponent} from './periodic-test-syllabus/periodic-test-syllabus-dialog.component';
 import {GlobalService} from '../../../_service/global.service';
 
@@ -33,6 +33,7 @@ export class ListPeriodicTestsComponent implements OnInit, OnDestroy {
 
   testsData = [];
   subscriptionList: Subscription[] = [];
+  @ViewChild('paginator') paginator: MatPaginator;
 
   constructor(
     private router: Router,
@@ -143,11 +144,18 @@ export class ListPeriodicTestsComponent implements OnInit, OnDestroy {
       popUpHeader: 'Are you sure?'});
   }
 
+  goToFirstPage() {
+    if (this.page === 0) {
+      this.getPeriodicTests();
+    } else {
+      this.paginator.firstPage();
+    }
+  }
+
   deleteTest(bindingId) {
     this.staffService.deletePeriodicEventsByBindinigId(bindingId).subscribe(
       res => {
-        this.page = 0;
-        this.getPeriodicTests();
+        this.goToFirstPage();
       }, err => {
         this.toastr.error(err, 'Error', { closeButton: true });
       }

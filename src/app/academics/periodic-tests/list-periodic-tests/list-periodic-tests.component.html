@@ -38,6 +38,9 @@
                 <button mat-raised-button class="btn-primary padding-sides-20"
                         (click)="viewOrAddSyllabus(test)"
                         *ngIf="isTestLastDateAfterToday(test) && hasClasses(test)">Add Syllabus</button>
+                <button mat-raised-button class="btn-primary padding-sides-20"
+                        (click)="viewOrAddSyllabus(test)"
+                        *ngIf="!isTestLastDateAfterToday(test) && hasClasses(test)">View Syllabus</button>
                 <button mat-raised-button color="primary" class="padding-sides-45" (click)="showDeleteTestPopup(test)"
                         *ngIf="isTestFirstDateAfterToday(test) && !isTeachingStaff">Delete</button>
               </div>
@@ -47,7 +50,7 @@
                 <img src="../../../../assets/images/published.png" alt="Pu"/>
               </ng-container>
               <ng-container *ngIf="!isTestFirstDateAfterToday(test) && isTestLastDateAfterToday(test)">
-                <img src="../../../../assets/images/in-progress.png" alt="P"/>
+                <img src="../../../../assets/images/in-progress.png" style="width: 140px; height: 159px;" alt="P"/>
               </ng-container>
               <ng-container *ngIf="!isTestLastDateAfterToday(test)">
                 <img src="../../../../assets/images/conducted.png" alt="C"/>
@@ -59,7 +62,7 @@
       </mat-card>
     </ng-container>
     <div class="pagination-div pagination-div-2">
-      <mat-paginator [showFirstLastButtons]="true" [length]="totalElements"
+      <mat-paginator #paginator [showFirstLastButtons]="true" [length]="totalElements"
                      [pageSize]="size"
                      (page)="pageChanged($event)">
       </mat-paginator>

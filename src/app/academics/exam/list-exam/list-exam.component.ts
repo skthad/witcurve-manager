@@ -1,6 +1,6 @@
 import { MatDialog } from '@angular/material/dialog';
 import { AuthenticationService } from 'src/app/_service/auth.service';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import { Router } from '@angular/router';
 import * as moment from 'moment';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
@@ -12,6 +12,7 @@ import { ConfirmPopupService } from '../../../shared/confirm-popup/confirm-popup
 import { ToastrService } from 'ngx-toastr';
 import { ExamSyllabusDialogComponent } from './exam-syllabus/exam-syllabus-dialog.component';
 import {ResultsDialogComponent} from '../../../proxy/results/results-dialog/results-dialog.component';
+import {MatPaginator} from '@angular/material';
 
 @Component({
   selector: 'app-list-exam',
@@ -36,6 +37,7 @@ export class ListExamComponent implements OnInit, OnDestroy {
   staffGrades = [];
   /***Exam ids which staff has elligible to add/view marks***/
   staffExamIds = [];
+  @ViewChild('paginator') paginator: MatPaginator;
 
   constructor(private router: Router,
               public dialog: MatDialog,
@@ -149,11 +151,18 @@ export class ListExamComponent implements OnInit, OnDestroy {
     });
   }
 
+  goToFirstPage() {
+    if (this.page === 0) {
+      this.getExams();
+    } else {
+      this.paginator.firstPage();
+    }
+  }
+
   deleteExam(examId) {
     this.examService.deleteExamById(examId).subscribe(
       res => {
-        this.page = 0;
-        this.getExams();
+        this.goToFirstPage();
       }, err => {
         this.toastr.error(err, 'Error', { closeButton: true });
       }
@@ -170,7 +179,6 @@ export class ListExamComponent implements OnInit, OnDestroy {
 
   confirmPublishExam(id) {
     this.examService.updateExamStatus(id, 'PUBLISHED').subscribe(res => {
-      this.page = 0;
       this.getExams();
     }, err => {
       this.toastr.error(err, 'Error', { closeButton: true });
