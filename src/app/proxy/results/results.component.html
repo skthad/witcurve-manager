@@ -36,6 +36,15 @@
                 View / Add Marks
               </button>
             </div>
+            <div class="exam-footer-view" *ngIf="exam.status === 'RESULTS_DECLARED'">
+              <button mat-raised-button class="btn-primary visibility-hidden">View / Add Marks</button>
+            </div>
+            <div class="exam-footer-view" *ngIf="exam.status !== 'RESULTS_DECLARED'">
+              <button mat-raised-button class="btn-primary visibility-hidden"
+                      *ngIf="exam.status !== 'PUBLISHED' || isExamDateAfterToday(exam) || buttonHideBasedOnteacher(exam)">
+                View / Add Marks
+              </button>
+            </div>
           </mat-card>
           <div class="pagination-div">
             <mat-paginator [showFirstLastButtons]="true" [length]="totalElements"

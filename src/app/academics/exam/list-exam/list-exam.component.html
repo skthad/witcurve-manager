@@ -68,8 +68,7 @@
                   *ngIf="exam.status === 'DRAFT'">Delete</button>
         </div>
         <div class="exam-footer-view" *ngIf="exam.status === 'RESULTS_DECLARED'">
-          <button mat-raised-button class="btn-primary-border padding-sides-45 primary-btn-blue" (click)="editExam(exam.grade, exam.id)"
-          >View</button>
+          <button mat-raised-button class="btn-primary-border padding-sides-45 primary-btn-blue" (click)="editExam(exam.grade, exam.id)">View</button>
           <!--<button mat-raised-button class="btn-primary" (click)="viewOrAddMarks(exam)">View / Add Marks</button>-->
           <button mat-raised-button class="btn-primary-border primary-btn-blue" (click)="addOrViewSyllabus(exam, true)"
                   [ngClass]="buttonHideBasedOnteacher(exam) ? 'visibility-hidden': ''">View Syllabus</button>
