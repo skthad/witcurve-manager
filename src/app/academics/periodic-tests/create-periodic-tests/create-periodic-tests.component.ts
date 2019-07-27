@@ -115,11 +115,11 @@ export class CreatePeriodicTestsComponent implements OnInit, OnDestroy {
                 this.existingTestDates = [];
                 this.deletedIdsBasedOnClassOrDateUnSelected = [];
                 this.updateTestInEditMode(data);
+                this.isView = this.isView ? this.isView : !this.isTestLastDateAfterToday(this.existingTestDates);
               } else {
                 this.testDetailsAviabale = false;
               }
             });
-            this.isView = this.isView ? this.isView : this.isTestLastDateAfterToday(this.periodicTest);
           }
         });
       } else {
@@ -630,8 +630,9 @@ export class CreatePeriodicTestsComponent implements OnInit, OnDestroy {
     });
   }
 
-  isTestLastDateAfterToday(test) {
-    return new Date().getTime() < new Date(test.dateList[test.dateList.length - 1]).getTime();
+  isTestLastDateAfterToday(dates) {
+    dates.sort((a, b) => new Date(a).getTime() - new Date(b).getTime());
+    return dates && dates.length > 0 ? new Date().getTime() < new Date(dates[dates.length - 1]).getTime(): false;
   }
 
   isDateAfterToday(date) {
