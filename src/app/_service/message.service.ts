@@ -11,7 +11,6 @@ export class MessageService {
 
   constructor(private http: HttpClient, private authService: AuthenticationService) {
     this.uc = authService.getUserContext();
-    this.schoolInfoId = localStorage.getItem('schoolInfoId');
   }
 
   postBulkMessage(obj) {
@@ -25,10 +24,12 @@ export class MessageService {
   }
 
   createNotice(obj) {
-    return this.http.post<any>(`${environment.apiUrl}/api/events?schoolInfoId=${this.schoolInfoId}`, obj);
+    const schoolInfoId = localStorage.getItem('schoolInfoId');
+    return this.http.post<any>(`${environment.apiUrl}/api/events?schoolInfoId=${schoolInfoId}`, obj);
   }
 
   searchKeywords(tag, schoolInfoId) {
+    console.log(`${environment.apiUrl}/api/keywords?search=${tag}&schoolInfoId=${schoolInfoId}`);
     return this.http.get<any>(`${environment.apiUrl}/api/keywords?search=${tag}&schoolInfoId=${schoolInfoId}`);
   }
 }

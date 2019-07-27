@@ -33,25 +33,23 @@
           <div class="clearfix"></div>
           <div class="exam-status-img">
             <ng-container *ngIf="exam.status === 'PUBLISHED' && !isExamDateAfterToday(exam)">
-              <img src="../../../../assets/images/conducted.png"/>
+              <img src="../../../../assets/images/conducted.png" alt="C"/>
             </ng-container>
             <ng-container *ngIf="exam.status === 'RESULTS_DECLARED' && !isExamDateAfterToday(exam)">
-              <img src="../../../../assets/images/results-declared.png" style="padding-top: 10px;"/>
+              <img src="../../../../assets/images/results-declared.png" style="padding-top: 10px;"  alt="D"/>
             </ng-container>
             <ng-container *ngIf="exam.status === 'PUBLISHED' && isExamDateAfterToday(exam)">
-              <img src="../../../../assets/images/published.png"/>
+              <img src="../../../../assets/images/published.png" alt="Pu"/>
             </ng-container>
             <ng-container *ngIf="exam.status === 'DRAFT'">
-              <img src="../../../../assets/images/draft.png"/>
+              <img src="../../../../assets/images/draft.png" alt="Dr"/>
             </ng-container>
           </div>
         </mat-card-content>
         <div class="exam-footer-view" *ngIf="exam.status !== 'RESULTS_DECLARED'">
+          <button mat-raised-button class="btn-primary-border padding-sides-45 primary-btn-blue" (click)="editExam(exam.grade, exam.id)">View</button>
           <button mat-raised-button class="btn-primary-border padding-sides-45 primary-btn-blue" (click)="editExam(exam.grade, exam.id)"
                   *ngIf="exam.status === 'DRAFT'">Edit</button>
-          <button mat-raised-button class="btn-primary-border padding-sides-45 primary-btn-blue" (click)="editExam(exam.grade, exam.id)"
-                  *ngIf="exam.status === 'PUBLISHED'">View</button>
-
           <button mat-raised-button class="green-background padding-sides-45" (click)="publishExam(exam.id, exam.name)"
                   *ngIf="exam.status === 'DRAFT' && isExamDateAfterToday(exam)"
                   matTooltip="Only after publish exam will be visibe to others">

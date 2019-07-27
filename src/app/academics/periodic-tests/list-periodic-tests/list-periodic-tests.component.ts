@@ -110,27 +110,10 @@ export class ListPeriodicTestsComponent implements OnInit, OnDestroy {
 
   editTest(test) {
     this.router.navigate(['/academics/periodic-tests/create'], {queryParams : {bindingId: test.bindingId}});
-
   }
 
-  viewOrAddMarks(test) {
-    const dialogRef = this.dialog.open(PeriodicResultsDialogComponent, {
-      disableClose: true,
-      width: '800px',
-      data: {
-        test,
-        isTeachingStaff: this.isTeachingStaff,
-        staffGrades: this.staffGrades,
-        standardCourseMap: this.userContext.standardCourseMap,
-        staffStandards: this.userContext.staffStandards
-      }
-    });
-
-    dialogRef.afterClosed().subscribe(result => {
-      if (result) {
-        console.log('Marks Posted');
-      }
-    });
+  viewTest(test) {
+    this.router.navigate(['/academics/periodic-tests/create'], {queryParams : {bindingId: test.bindingId, isView: true}});
   }
 
   viewOrAddSyllabus(test) {

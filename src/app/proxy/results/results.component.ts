@@ -33,6 +33,27 @@ import {GlobalService} from '../../_service/global.service';
       margin-bottom: 7px;
       font-size: 12px;
     }
+    .exam-card, .test-card {
+      border-right: 20px solid;
+    }
+    .exam-mat-content {
+      position: relative;
+    }
+    .exam-status-img {
+      position: absolute;
+      top: -7px;
+      right: 20px;
+    }
+    .exam-status-img img {
+      width: 130px;
+    }
+    .test-status-img img {
+      width: 130px;
+      height: 137px;
+    }
+    .conducted-border {
+      border-color: #FCD76B;
+    }
   `]
 })
 export class ResultsComponent implements OnInit {

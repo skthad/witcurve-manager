@@ -1,7 +1,7 @@
 <div *ngIf="!authenticationService.isLoggedInCheck()" class="login-main">
   <div class="login-image-container">
     <span class="helper"></span>
-    <img *ngIf="!attache" alt="School Logo" class="school-logo" src="../../assets/images/school-logo/witcurve.jpg">
+    <img *ngIf="!attache" alt="School Logo" class="school-logo" src="../../assets/images/login-logo/1-login-logo.png">
     <img *ngIf="attache" [src]="'../../assets/images/login-logo/' + attache + 'login-logo.png'" alt="School Logo"
          class="school-logo">
   </div>
