@@ -8,12 +8,12 @@ export const environment = {
   urlInstiMap: [{
     url: 'random.witcurve',
     schoolName: 'LEAD INDIA BHARAT RATNAS SCHOOL',
-    id: 1,
+    id: 1000,
     title: 'Witcurve: Admin App'
   }, {
     url: 'localhost',
     schoolName: 'LEAD INDIA BHARAT RATNAS SCHOOL',
-    id: 1,
+    id: 1000,
     title: 'Witcurve Local: Admin App'
   }]
 };
