@@ -184,7 +184,7 @@ export class PeriodicResultsDialogComponent implements OnInit, OnDestroy {
   }
 
   isDateAfterToday(date) {
-    return new Date(moment().format('YYYY-MM-DD')).getTime() <= new Date(date).getTime();
+    return new Date(moment().format('YYYY-MM-DD')).getTime() < new Date(date).getTime();
   }
 
   openGradeDetails(courseObj) {
