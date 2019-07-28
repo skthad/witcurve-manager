@@ -10,7 +10,7 @@ import { GlobalService } from '../../../_service/global.service';
 import { ToastrService } from 'ngx-toastr';
 import { ConfirmPopupService } from '../../../shared/confirm-popup/confirm-popup.service';
 import { SettingsService } from '../../../_service/settings.service';
-import { MAT_DIALOG_DATA, MatDialog, MatDialogRef } from '@angular/material';
+import {MAT_DIALOG_DATA, MatDialog, MatDialogRef, MatPaginator} from '@angular/material';
 import { TestAssignmentMarksDialogComponent } from '../../test-assignment-marks-dialog/test-assignment-marks-dialog.component';
 import { StandardService } from '../../../_service/standard.service';
 
@@ -44,6 +44,7 @@ export class ListAssignmentsComponent  implements OnInit, OnDestroy {
   isTeachingStaff = false;
   /***Used only when isTeachingStaff is true***/
   courseTeachersList = [];
+  @ViewChild('paginator') paginator: MatPaginator;
 
   constructor(private authenticationService: AuthenticationService,
               private router: Router,
@@ -83,6 +84,7 @@ export class ListAssignmentsComponent  implements OnInit, OnDestroy {
       if (this.showAddEditAssignment) {
         this.showAddEditAssignment = false;
       }
+      this.paginator.firstPage();
       this.courseChanged();
     }, error => {
       console.log(error);
@@ -132,7 +134,8 @@ export class ListAssignmentsComponent  implements OnInit, OnDestroy {
   }
 
   courseChanged() {
-    this.staffService.getAssignmentsForStandardAndCourseInDateRangeAndPage(this.isTeachingStaff ? this.staffId : null, this.standardId, this.selectedCourse.id, this.startDate, this.endDate, this.page, this.size).subscribe((data) => {
+    this.staffService.getAssignmentsForStandardAndCourseInDateRangeAndPage(this.isTeachingStaff ? this.staffId : null,
+      this.standardId, this.selectedCourse.id, this.startDate, this.endDate, this.page, this.size).subscribe((data) => {
       this.assignmentsData = data.content;
       this.hasCourseTeacher = true;
       this.totalElements = data.totalElements;
@@ -219,11 +222,7 @@ export class ListAssignmentsComponent  implements OnInit, OnDestroy {
       }
     });
 
-    dialogRef.afterClosed().subscribe(result => {
-      if (result) {
-        console.log('Marks Posted');
-      }
-    });
+    dialogRef.afterClosed().subscribe(() => {});
   }
 
   isAssignmentDateAfterToday(assignment) {

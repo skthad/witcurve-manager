@@ -5,8 +5,6 @@ import {ToastrService} from 'ngx-toastr';
 import {SyllabusService} from '../../../../_service/syllabus.service';
 import {SettingsService} from '../../../../_service/settings.service';
 import {GlobalService} from '../../../../_service/global.service';
-import {StudentService} from '../../../../_service/student.service';
-import {ConfirmPopupService} from '../../../../shared/confirm-popup/confirm-popup.service';
 
 @Component({
   selector: 'app-periodic-tests-syllabus',
@@ -17,11 +15,12 @@ import {ConfirmPopupService} from '../../../../shared/confirm-popup/confirm-popu
     }
     .selected-date {
       border: 1px solid black;
-      padding: 5px 10px;
+      padding: 3px 5px;
       display: inline-block;
       border-radius: 25px;
       margin-right: 10px;
       margin-bottom: 7px;
+      font-size: 12px;
     }
     .grade-course-div {
       padding: 5px;
@@ -126,8 +125,12 @@ export class PeriodicTestSyllabusDialogComponent implements OnInit {
         this.periodicTestGrades = this.test.grades;
         this.globalService.getStandardListForSchoolInfo().subscribe((standardsList) => {
           this.standardsList = standardsList;
+        }, (err) => {
+          this.toastr.error(err, 'Error', {closeButton: true});
         });
       }
+    }, (err) => {
+      this.toastr.error(err, 'Error', {closeButton: true});
     });
   }
 

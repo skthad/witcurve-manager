@@ -1,4 +1,7 @@
-<div *ngIf="periodicTest && periodicTest.length > 0"  style="overflow-y: auto; height: 95vh; overflow-x: hidden;">
+<div *ngIf="!periodicTest || periodicTest.length === 0"  style="overflow-y: auto; height: 95vh; overflow-x: hidden; padding: 1rem;">
+  <button mat-stroked-button class="btn-primary-border padding-sides-45 primary-btn-blue" (click)="onCancelClick()">Cancel</button>
+</div>
+<div *ngIf="periodicTest && periodicTest.length > 0"  style="overflow-y: auto; height: 95vh; overflow-x: hidden; padding: 1rem;">
   <h3><b>{{periodicTest[0].name}}</b></h3>
   <div *ngIf="!selectedDate">
     <p>Please select a date: </p>
@@ -60,7 +63,7 @@
             </td>
           </ng-container>
           <ng-container *ngIf="!periodicTestMasterSubject || periodicTestMasterSubject.length === 0">
-            <td>No courses added</td>
+            <td>Courses not selected</td>
           </ng-container>
         </tr>
         </tbody>
@@ -104,9 +107,15 @@
         </div>
         <div *ngIf="!isDateAfterToday(selectedDate)">
           <b>Topics:</b>&nbsp;&nbsp;
-          <div *ngFor="let id of topics" class="inline-block">
-            <div *ngIf="allCourseContents[id]" class="course-content-label">{{allCourseContents[id]['index']}}) {{allCourseContents[id]['contentName']}}</div>
-          </div>
+          <ng-container *ngIf="topics && topics.length > 0">
+            <div *ngFor="let id of topics" class="inline-block">
+              <div *ngIf="allCourseContents[id]" class="course-content-label">{{allCourseContents[id]['index']}}) {{allCourseContents[id]['contentName']}}</div>
+            </div>
+          </ng-container>
+          <ng-container *ngIf="!topics || topics.length === 0">
+            There is no syllabus attached for this course
+          </ng-container>
+
         </div>
         <div *ngIf="getCourseContentIds().length === 0 && isDateAfterToday(selectedDate)" class="">
           <mat-error>Please add syllabus for this subject</mat-error>

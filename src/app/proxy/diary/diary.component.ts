@@ -53,7 +53,7 @@ export class DiaryComponent implements OnInit {
       this.minDate = new Date(this.userContext.currentSessionStartDate);
       if (this.userContext.currentUser.type !== 'TEACHING_STAFF') {
         this.isStaff = false;
-        this.staffService.getStaffListBySchoolInfoId().subscribe((data) => {
+        this.staffService.getActiveTeachingStaffListBySchoolInfoId().subscribe((data) => {
           this.staffData = data;
         });
       } else if (this.userContext.currentUser.type === 'TEACHING_STAFF') {

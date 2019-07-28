@@ -172,11 +172,9 @@ export class ExamSyllabusDialogComponent implements OnInit {
     requests.push(this.syllabusService.getCourseContentsByCourseForATeacher(courseObj.course.id));
     requests.push(this.syllabusService.getCourseContentsByEcdId(courseObj.ecdId));
     forkJoin(requests).subscribe(([courseContents, existingCourseContents]) => {
-      if (!courseContents || courseContents.length === 0) {
-        this.toastr.error(`Syllabus not available for ${courseObj.course.courseCode}`, 'Error', { closeButton: true });
-        this.closeCourseDetails();
-        return;
-      }
+      /*
+      Check here for not showing syllabus contents
+      */
       this.updateCourseContentObj(courseContents);
       for (const existingCourseContent of existingCourseContents) {
         this.courseSyllabus.topics.push(existingCourseContent.id);

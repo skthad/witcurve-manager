@@ -7,25 +7,13 @@
       </ng-template>
       <div class="exam-cards-main">
         <div *ngIf="showcard && totalElements > 0">
-          <mat-card class="example-card exam-list" *ngFor="let exam of examsData">
+          <mat-card class="exam-card exam-list conducted-border" *ngFor="let exam of examsData">
             <mat-card-header class="exam-header">
               <mat-card-title>
                 {{exam.name}}
               </mat-card-title>
-              <div class="status-div">
-                <ng-container
-                  *ngIf="(exam.status === 'PUBLISHED' || exam.status === 'RESULTS_DECLARED') && !isExamDateAfterToday(exam)">
-                  <span class="dot test-conducted-background"></span>
-                  TEST CONDUCTED
-                </ng-container>
-                <ng-container *ngIf="exam.status !== 'PUBLISHED' || isExamDateAfterToday(exam)">
-                  <span class="dot {{exam.status.toLowerCase()}}-background"></span>
-                  {{exam.status.replace('_', " ")}}
-                </ng-container>
-
-              </div>
             </mat-card-header>
-            <mat-card-content>
+            <mat-card-content class="exam-mat-content">
               <div class="exam-content">
                 <div>{{formatDate(exam.startDate)}} &nbsp;-&nbsp; {{formatDate(exam.endDate)}}</div>
                 <hr>
@@ -38,10 +26,22 @@
                 </div>
               </div>
               <div class="clearfix"></div>
+              <div class="exam-status-img">
+                <img src="../../../assets/images/conducted.png" alt="C"/>
+              </div>
             </mat-card-content>
             <div class="exam-footer-view" *ngIf="exam.status !== 'RESULTS_DECLARED'">
               <button mat-raised-button class="btn-primary" (click)="viewOrAddMarksForExams(exam)"
                       *ngIf="exam.status === 'PUBLISHED' && !isExamDateAfterToday(exam) && !buttonHideBasedOnteacher(exam)">
+                View / Add Marks
+              </button>
+            </div>
+            <div class="exam-footer-view" *ngIf="exam.status === 'RESULTS_DECLARED'">
+              <button mat-raised-button class="btn-primary visibility-hidden">View / Add Marks</button>
+            </div>
+            <div class="exam-footer-view" *ngIf="exam.status !== 'RESULTS_DECLARED'">
+              <button mat-raised-button class="btn-primary visibility-hidden"
+                      *ngIf="exam.status !== 'PUBLISHED' || isExamDateAfterToday(exam) || buttonHideBasedOnteacher(exam)">
                 View / Add Marks
               </button>
             </div>
@@ -56,37 +56,50 @@
       </div>
     </div>
   </mat-tab>
-  <mat-tab class="margin-top-10" [disabled]="true">
+  <mat-tab class="margin-top-10">
     <ng-template mat-tab-label>
       &nbsp;Periodic Tests
     </ng-template>
     <div class="results-container">
       <ng-container *ngIf="testsData && testsData.length > 0">
-        <mat-card class="test-card" *ngFor="let test of testsData;let $i = index">
+        <mat-card class="test-card conducted-border" *ngFor="let test of testsData;let $i = index">
           <mat-card-content>
-            <div class="test-time-details">
-              <b>{{test.name}}</b>&nbsp;&nbsp;
-            </div>
-            <div class="test-description">
-              {{test.description}}
-            </div>
-            <div *ngIf="test.grades" class="margin-top-5">Classes applicable:
-              <span *ngFor="let grade of test.grades; let $i = index;">{{grade}}
-                <span *ngIf="$i !== test.grades.length - 1">, </span>
+            <div style="display: flex; align-items: center">
+              <div style="flex: 1 1 80%">
+                <div class="test-time-details">
+                  <b>{{test.name}}</b>&nbsp;&nbsp;
+                </div>
+                <div class="test-description">
+                  {{test.description}}
+                </div>
+                <div *ngIf="test.grades" class="margin-top-5">Classes applicable:
+                  <span *ngFor="let grade of test.grades; let $i = index;">{{grade}}
+                    <span *ngIf="$i !== test.grades.length - 1">, </span>
               </span>
-            </div>
-            <div *ngIf="!test.grades" class="margin-top-5">No class added</div>
-            <div *ngIf="test.dateList" class="margin-top-5">Selected dates:
-              <div *ngFor="let date of test.dateList" class="selected-date">
-                {{moment(date).format('MMM Do, YYYY')}}
+                </div>
+                <div *ngIf="!test.grades" class="margin-top-5">No class added</div>
+                <div *ngIf="test.dateList" class="margin-top-5">Selected dates:
+                  <div *ngFor="let date of test.dateList" class="selected-date">
+                    {{moment(date).format('MMM Do, YYYY')}}
+                  </div>
+                </div>
+                <div class="test-footer-view">
+                  <button mat-raised-button class="btn-primary" (click)="viewOrAddMarksForTests(test) && hasClasses(test)">View / Add Marks</button>
+                </div>
+              </div>
+              <div class="test-status-img"  style="flex: 1 1 20%">
+                <img src="../../../assets/images/conducted.png" alt="C"/>
               </div>
             </div>
-            <div class="clearfix"></div>
           </mat-card-content>
-          <div class="test-footer-view">
-            <button mat-raised-button class="btn-primary" (click)="viewOrAddMarksForTests(test) && hasClasses(test)">View / Add Marks</button>
-          </div>
         </mat-card>
+
+        <div class="pagination-div">
+          <mat-paginator [showFirstLastButtons]="true" [length]="totalTestElements"
+                         [pageSize]="testSize"
+                         (page)="testPageChanged($event)">
+          </mat-paginator>
+        </div>
       </ng-container>
     </div>
   </mat-tab>

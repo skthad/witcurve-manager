@@ -1,23 +1,49 @@
 .list-periodic-tests-container {
-  max-width: 800px;
+  max-width: 1000px;
   margin: auto;
 
   .test-card {
     padding: 10px 25px;
     margin-bottom: 10px;
+    border-right: 20px solid;
   }
   .selected-date {
     border: 1px solid black;
-    padding: 5px 10px;
+    padding: 3px 5px;
     display: inline-block;
     border-radius: 25px;
     margin-right: 10px;
     margin-bottom: 7px;
+    font-size: 12px;
+  }
+  .test-mat-content {
+    margin: 10px 0;
+  }
+  .selected-dates-div {
+    max-width: 600px;
+  }
+  .test-status-img {
+    img {
+      width: 130px;
+      height: 137px;
+    }
   }
   .test-footer-view {
-    display: flex;
-    justify-content: space-between;
+    padding: 10px 10px 0 10px;
+    button {
+      margin-right: 15px;
+    }
+  }
+  .conducted-border {
+    border-color: #FCD76B;
+  }
 
+  .published-border {
+    border-color: #77BEFF;
+  }
+
+  .in-progress-border {
+    border-color: #3BB945;
   }
 }
 

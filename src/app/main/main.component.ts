@@ -7,6 +7,8 @@ import {ToastrService} from 'ngx-toastr';
 import {AuthoritiesService} from '../_service/authorities.service';
 import {GlobalService} from '../_service/global.service';
 import {environment} from '../../environments/environment';
+import {HTTPStatus} from '../_interceptors/loader.interceptor';
+import {Title} from '@angular/platform-browser';
 
 @Component({
   selector: 'app-main',
@@ -49,13 +51,21 @@ export class MainComponent implements OnInit {
               private router: Router,
               private toastr: ToastrService,
               public authenticationService: AuthenticationService,
-              private authoritiesService: AuthoritiesService,
-              private globalService: GlobalService) {
+              public authoritiesService: AuthoritiesService,
+              private globalService: GlobalService,
+              private titleService: Title) {
     window['foundError'] = false;
     for (const insti of this.urlInstiMap) {
       if (this.currentURL.includes(insti['url'])) {
         this.attache = insti['id'] + '-';
         this.schoolName = insti['schoolName'];
+        this.titleService.setTitle(insti['title'] ? insti['title'] : 'Admin App');
+
+        const link = document.createElement('link');
+        link.type = 'image/x-icon';
+        link.rel = 'shortcut icon';
+        link.href = `assets/images/favicon/${insti['id']}-favicon.ico`;
+        document.getElementsByTagName('head')[0].appendChild(link);
         break;
       }
     }

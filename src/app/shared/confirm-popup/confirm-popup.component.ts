@@ -13,6 +13,7 @@ export class ConfirmPopupComponent implements OnInit, OnDestroy {
   completeMessage;
   popUpHeader = 'Delete';
   subscriptionList: Subscription[] = [];
+  hideConfirmBtn = false;
 
   constructor(private confirmPopupService: ConfirmPopupService,
               public modalService: NgbModal) {}
@@ -24,6 +25,7 @@ export class ConfirmPopupComponent implements OnInit, OnDestroy {
         this.deleteMessage = res.deleteMessage;
         this.completeMessage = res.completeMessage;
         this.popUpHeader = res.popUpHeader;
+        this.hideConfirmBtn = res.data ? res.data.hideConfirmBtn : false;
         this.showModal(res.data);
       }),
     );

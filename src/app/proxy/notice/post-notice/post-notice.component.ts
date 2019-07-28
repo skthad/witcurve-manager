@@ -76,7 +76,8 @@ export class PostNoticeComponent implements OnInit, OnDestroy {
       .pipe(
         switchMap(value => {
             if (value.length > 2) {
-              return this.messService.searchKeywords(value, this.schoolInfoId);
+              const encodedValue = encodeURIComponent(value);
+              return this.messService.searchKeywords(encodedValue, this.schoolInfoId);
             }
             this.isNewTag = false;
             return [];
@@ -211,8 +212,6 @@ export class PostNoticeComponent implements OnInit, OnDestroy {
         }
       }
 
-      const requests = [this.messService.createNotice(notices)];
-
       const msgObj = {
         body: this.noticeBody,
       };
@@ -224,24 +223,21 @@ export class PostNoticeComponent implements OnInit, OnDestroy {
       if (this.staffs) {
         msgObj['staffList'] = '-1';
       }
+      this.messService.createNotice(notices).subscribe((data) => {
+        this.toastr.success('Notices Added', 'Success', { closeButton: true });
+        this.initialData();
+        this.recipentService.emitRecipentUpdate();
+      }, (err) => {
+        this.toastr.error(err, 'Error', { closeButton: true });
+      });
       if (this.sendAsSMS) {
-        requests.push(this.messService.postBulkMessage(msgObj));
+        this.messService.postBulkMessage(msgObj).subscribe(() => {});
       }
       if (this.sendAsEmail) {
-        requests.push(this.messService.postBulkEmail(msgObj));
+        msgObj['subject'] = this.title;
+        this.messService.postBulkEmail(msgObj).subscribe(() => {});
       }
-      this.postNotices(requests);
     }
-  }
-
-  postNotices(requests) {
-    forkJoin(requests).subscribe(([r1, r2]) => {
-      this.toastr.success('Notices Added', 'Success', { closeButton: true });
-      this.initialData();
-      this.recipentService.emitRecipentUpdate();
-    }, (err) => {
-      this.toastr.error(err, 'Error', { closeButton: true });
-    });
   }
 
   hideNotice() {

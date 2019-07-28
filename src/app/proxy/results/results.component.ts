@@ -26,11 +26,33 @@ import {GlobalService} from '../../_service/global.service';
     }
     .selected-date {
       border: 1px solid black;
-      padding: 5px 10px;
+      padding: 3px 5px;
       display: inline-block;
       border-radius: 25px;
       margin-right: 10px;
       margin-bottom: 7px;
+      font-size: 12px;
+    }
+    .exam-card, .test-card {
+      border-right: 20px solid;
+    }
+    .exam-mat-content {
+      position: relative;
+    }
+    .exam-status-img {
+      position: absolute;
+      top: -7px;
+      right: 20px;
+    }
+    .exam-status-img img {
+      width: 130px;
+    }
+    .test-status-img img {
+      width: 130px;
+      height: 137px;
+    }
+    .conducted-border {
+      border-color: #FCD76B;
     }
   `]
 })
@@ -47,6 +69,10 @@ export class ResultsComponent implements OnInit {
   totalElements = 0;
   page = 0;
   size = 5;
+
+  totalTestElements = 0;
+  testPage = 0;
+  testSize = 5;
 
   isTeachingStaff = false;
   staffGrades = [];
@@ -104,9 +130,9 @@ export class ResultsComponent implements OnInit {
   getPeriodicTests() {
     const startDate = moment(this.startDate).format('YYYY-MM-DD');
     const endDate = moment(this.endDate).format('YYYY-MM-DD');
-    this.staffService.getPeriodicTests(this.schoolInfoId, startDate, endDate, this.page, this.size).subscribe((data) => {
+    this.staffService.getPeriodicTests(this.schoolInfoId, startDate, endDate, this.testPage, this.testSize).subscribe((data) => {
       this.testsData = data['content'];
-      this.totalElements = data['totalElements'];
+      this.totalTestElements = data['totalElements'];
     }, error => {
       this.testsData = [];
       this.toastr.error(error, 'Error', { closeButton: true });
@@ -117,6 +143,13 @@ export class ResultsComponent implements OnInit {
     if ($e) {
       this.page = $e.pageIndex;
       this.getExams();
+    }
+  }
+
+  testPageChanged($e) {
+    if ($e) {
+      this.testPage = $e.pageIndex;
+      this.getPeriodicTests();
     }
   }
 
