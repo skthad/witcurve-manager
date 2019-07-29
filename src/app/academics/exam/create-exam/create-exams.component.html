@@ -1,4 +1,4 @@
-<div class="create-exam-container" *ngIf="!isExamPublished">
+<div class="create-exam-container" *ngIf="!isExamPublished && !isView">
   <ng-container *ngIf="!(displayOne && displayTwo && displayThree)">
     <img class="ui-loader" src="../../../../assets/images/witcurve-loader-1.gif"/>
   </ng-container>
@@ -220,7 +220,7 @@
   </div>
   <app-confirm-popup></app-confirm-popup>
 </div>
-<div class="create-exam-container" *ngIf="isExamPublished">
+<div class="create-exam-container" *ngIf="isExamPublished || isView">
   <div class="all-exam-btn" style="text-align: right;">
     <button mat-stroked-button class="btn-primary" (click)="goToAllExams()">
       ALL EXAMS

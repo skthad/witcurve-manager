@@ -196,8 +196,8 @@ export class ListExamComponent implements OnInit, OnDestroy {
     return new Date().getTime() < new Date(exam.startDate).getTime();
   }
 
-  editExam(grade, examId) {
-    this.router.navigate(['/academics/exam/create'], {queryParams : {edit: true, examId: examId}});
+  editExam(grade, examId, isView = false) {
+    this.router.navigate(['/academics/exam/create'], {queryParams : {edit: true, examId: examId, isView}});
   }
 
   addOrViewSyllabus(exam, isView = false) {
