@@ -47,7 +47,9 @@
           </div>
         </mat-card-content>
         <div class="exam-footer-view" *ngIf="exam.status !== 'RESULTS_DECLARED'">
-          <button mat-raised-button class="btn-primary-border padding-sides-45 primary-btn-blue" (click)="editExam(exam.grade, exam.id)">View</button>
+          <button mat-raised-button class="btn-primary-border padding-sides-45 primary-btn-blue"
+                  *ngIf="exam.status === 'PUBLISHED'"
+                  (click)="editExam(exam.grade, exam.id, true)">View</button>
           <button mat-raised-button class="btn-primary-border padding-sides-45 primary-btn-blue" (click)="editExam(exam.grade, exam.id)"
                   *ngIf="exam.status === 'DRAFT'">Edit</button>
           <button mat-raised-button class="green-background padding-sides-45" (click)="publishExam(exam.id, exam.name)"

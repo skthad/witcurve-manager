@@ -237,6 +237,15 @@ export class ExamSyllabusDialogComponent implements OnInit {
       this.courseContentObj[parentContentId].courseContent.contentName;
   }
 
+  removeSelectedCourse(id) {
+    const t = this.globalService.copyObj(this.courseSyllabus.topics);
+    if (t.includes(id)) {
+      const index = t.indexOf(id);
+      t.splice(index, 1);
+      this.courseSyllabus.topics = t;
+    }
+  }
+
   saveCourseDetails() {
     if (this.courseSyllabus.topics.length > 0) {
       const obj = [];

@@ -66,6 +66,16 @@
             </mat-optgroup>
           </mat-select>
         </mat-form-field>
+        <div>
+          <b>Selected Topics:</b>&nbsp;&nbsp;
+          <div *ngFor="let id of courseSyllabus.topics" class="inline-block">
+            <div *ngIf="allCourseContents[id]" class="course-content-label">
+              {{allCourseContents[id]['index']}}) {{allCourseContents[id]['contentName']}}
+              &nbsp;&nbsp;
+              <i class="fa fa-times link" (click)="removeSelectedCourse(id)"></i>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div class="description-exam-div">
@@ -97,7 +107,7 @@
       </div>
     </div>
     <div mat-dialog-actions style="display: flex; justify-content: space-between; margin-bottom: 15px; padding-right: 10px;">
-      <button mat-raised-button class="btn-primary padding-sides-45" (click)="saveCourseDetails()">Save</button>
+      <button mat-raised-button class="btn-primary padding-sides-45" *ngIf="!isView" (click)="saveCourseDetails()">Save</button>
       <button mat-stroked-button class="btn-primary-border padding-sides-45 primary-btn-blue" (click)="closeCourseDetails()" style="border: 2px solid;">Back</button>
     </div>
   </div>

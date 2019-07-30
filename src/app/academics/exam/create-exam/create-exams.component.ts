@@ -41,6 +41,7 @@ export class CreateExamsComponent implements OnInit, OnDestroy {
   selectedGrade: any;
   examId: any;
   editMode: any;
+  isView = false;
   examName: any;
   grade: any;
   displayOne: boolean;
@@ -114,7 +115,8 @@ export class CreateExamsComponent implements OnInit, OnDestroy {
         this.schoolInfoId = localStorage.getItem('schoolInfoId');
         this.minDate = new Date();
         this.maxDate = new Date(this.userContext.currentSessionEndDate);
-        this.editMode = (this.route.snapshot.queryParamMap.get('edit') == 'true');
+        this.editMode = (!!this.route.snapshot.queryParamMap.get('edit'));
+        this.isView = (!!this.route.snapshot.queryParamMap.get('isView'));
         if (this.editMode) {
           this.selectedGrade = this.route.snapshot.queryParamMap.get('grade');
           this.examId = this.route.snapshot.queryParamMap.get('examId');
