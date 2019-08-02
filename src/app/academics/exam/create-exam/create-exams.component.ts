@@ -14,10 +14,7 @@ import { CourseSlotAllocationComponent } from '../course-slot-allocation/course-
 import { Subscription } from 'rxjs';
 import { ConfirmPopupService } from '../../../shared/confirm-popup/confirm-popup.service';
 import { MatDialogRef, MAT_DIALOG_DATA, MatDialog } from '@angular/material';
-
-export interface PeriodicElement {
-  date: string;
-}
+import {GlobalConstantsService} from '../../../_service/global-constants.service';
 
 @Component({
   selector: 'app-create-exams',
@@ -76,7 +73,6 @@ export class CreateExamsComponent implements OnInit, OnDestroy {
   viewExamDates = [];
 
   subscriptionList: Subscription[] = [];
-
   constructor(private _formBuilder: FormBuilder,
               private staffService: StaffService,
               private toastr: ToastrService,
@@ -85,6 +81,7 @@ export class CreateExamsComponent implements OnInit, OnDestroy {
               private router: Router,
               private route: ActivatedRoute,
               private globalService: GlobalService,
+              private globalConstantService: GlobalConstantsService,
               private authenticationService: AuthenticationService,
               private confirmPopupService: ConfirmPopupService,
               private dialog: MatDialog) {
@@ -116,7 +113,8 @@ export class CreateExamsComponent implements OnInit, OnDestroy {
         this.minDate = new Date();
         this.maxDate = new Date(this.userContext.currentSessionEndDate);
         this.editMode = (!!this.route.snapshot.queryParamMap.get('edit'));
-        this.isView = (!!this.route.snapshot.queryParamMap.get('isView'));
+        console.log(this.route.snapshot.queryParamMap.get('isView'));
+        this.isView = this.route.snapshot.queryParamMap.get('isView') === 'true';
         if (this.editMode) {
           this.selectedGrade = this.route.snapshot.queryParamMap.get('grade');
           this.examId = this.route.snapshot.queryParamMap.get('examId');
