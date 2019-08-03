@@ -23,17 +23,26 @@
             <span>&nbsp;({{slot.startTime}} - {{slot.endTime}})</span>
           </td>
           <td style="padding: 5px">
-            <mat-form-field >
-              <mat-select placeholder="Select Course"
-                          [(ngModel)]="course.id"
-                          (selectionChange)="courseChanged(slot, $i)">
-                <mat-option [value]="null"></mat-option>
-                <ng-container *ngFor="let cr of courses">
-                  <mat-option *ngIf="!isCourseAlreadySelected(course, cr)"
-                              [value]="cr.id">{{cr.masterSubject + '(' + cr.courseCode + ')'}}</mat-option>
-                </ng-container>
-              </mat-select>
-            </mat-form-field>
+            <div style="display: flex;align-items: center;">
+              <ng-container *ngIf="slot.selectedCourses.length === 1 ||
+              (slot.selectedCourses.length > 1 && course.ecdId && course.id) ||
+              (slot.selectedCourses.length > 1 && !course.ecdId)">
+                <mat-form-field>
+                  <mat-select placeholder="Select Course"
+                              [(ngModel)]="course.id"
+                              (selectionChange)="courseChanged(slot, $i)">
+                    <ng-container *ngFor="let cr of courses">
+                      <mat-option *ngIf="!isCourseAlreadySelected(course, cr)"
+                                  [value]="cr.id">{{cr.masterSubject + '(' + cr.courseCode + ')'}}</mat-option>
+                    </ng-container>
+                  </mat-select>
+                </mat-form-field>
+                <div class="delete-scd-div padding-left-10" *ngIf="slot.selectedCourses.length > 1 ||
+                (slot.selectedCourses.length === 1 && slot.selectedCourses[0].id)">
+                  <i class="fa fa-trash pointer" (click)="deleteCourse(slot, $i, course.id)" style="font-size: 14px;"></i>
+                </div>
+              </ng-container>
+            </div>
             <div class="text-center margin-bottom-10" *ngIf="slot.showAnotherCourseBtn && selectedCourseIds.length < courses.length && $i === slot.selectedCourses.length - 1">
               <button (click)="addAnotherCourse(slot)" class="btn-primary" mat-raised-button >
                 Add another course
@@ -43,6 +52,11 @@
           <td style="padding: 5px">
             <input matInput type="number" placeholder="Full Marks"
                    [min]="0" [(ngModel)]="course.fullMarks" style="border-bottom: 1px solid grey;"/>
+            <div class="text-center margin-bottom-10 visibility-hidden" *ngIf="slot.showAnotherCourseBtn && selectedCourseIds.length < courses.length && $i === slot.selectedCourses.length - 1">
+              <button class="btn-primary" mat-raised-button >
+                Add another course
+              </button>
+            </div>
           </td>
         </tr>
       </ng-container>

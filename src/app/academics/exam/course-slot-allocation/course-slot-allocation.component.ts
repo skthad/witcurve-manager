@@ -32,6 +32,7 @@ export class CourseSlotAllocationComponent implements OnInit, OnChanges {
   dateArray = [];
   selectedCourseIds = [];
   userContext: any;
+  deleteEcdIds = {};
 
   constructor(private subjectService: SubjectService,
               private globalService: GlobalService,
@@ -83,6 +84,9 @@ export class CourseSlotAllocationComponent implements OnInit, OnChanges {
     });
   }
 
+  /*
+  * selectedCourseIndex is index of the course in slot.selectedCourseIndex array
+  * */
   courseChanged(slot, selectedCourseIndex) {
     if (this.selectedGrade) {
       this.selectedCourseIds = [];
@@ -106,12 +110,51 @@ export class CourseSlotAllocationComponent implements OnInit, OnChanges {
     }
   }
 
+  /*
+  * selectedCourseIndex is index of the course in slot.selectedCourseIndex array
+  * */
+  deleteCourse(slot, selectedCourseIndex, courseId) {
+    if (this.selectedCourseIds.includes(courseId)) {
+      const index = this.selectedCourseIds.indexOf(courseId);
+      this.selectedCourseIds.splice(index, 1);
+    }
+
+    if (slot.selectedCourses.length > 1) {
+      if (slot.selectedCourses[selectedCourseIndex].ecdId) {
+        if (!this.deleteEcdIds[slot.date]) {
+          this.deleteEcdIds[slot.date] = [];
+        }
+        this.deleteEcdIds[slot.date].push(slot.selectedCourses[selectedCourseIndex].ecdId);
+      }
+      slot.selectedCourses.splice(selectedCourseIndex, 1);
+    } else {
+      slot.selectedCourses[selectedCourseIndex].id = null;
+      slot.selectedCourses[selectedCourseIndex].fullMarks = null;
+    }
+    if (!slot.selectedCourses[slot.selectedCourses.length - 1].id) {
+      slot.showAnotherCourseBtn = false;
+    }
+  }
+
   addAnotherCourse(slot) {
     slot.showAnotherCourseBtn = false;
     slot.selectedCourses.push({id: null, fullMarks: null});
   }
 
   getDateSlots() {
+    Object.keys(this.deleteEcdIds).map((date) => {
+      this.deleteEcdIds[date].map((ecdId) => {
+        this.dateSlotsObj[this.selectedGrade].dateSlots.map((slot) => {
+          if (slot.date === date) {
+            slot.selectedCourses.push({
+              id: null,
+              fullMarks: null,
+              ecdId: ecdId,
+            });
+          }
+        });
+      });
+    });
     return this.dateSlotsObj;
   }
 
@@ -228,6 +271,7 @@ export class CourseSlotAllocationComponent implements OnInit, OnChanges {
       }
     });
     this.dateSlotsObj[grade].dateSlots = dateSlots;
+    console.log(dateSlots);
   }
 
   getFormattedTime(time) {
