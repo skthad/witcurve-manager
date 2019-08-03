@@ -63,7 +63,12 @@ export class CourseSlotAllocationComponent implements OnInit, OnChanges {
     this.initialDateSlotsObj = {};
     this.initialDateSlots.forEach((dateSlot) => {
       const key = dateSlot.date + dateSlot.gsd.id;
-      this.initialDateSlotsObj[key] = dateSlot;
+      if (!this.initialDateSlotsObj[key]) {
+        this.initialDateSlotsObj[key] = dateSlot;
+        this.initialDateSlotsObj[key]['selectedCourses'] = [{id: dateSlot.course.id, fullMarks: dateSlot.fullMarks, ecdId: dateSlot.id}];
+      } else {
+        this.initialDateSlotsObj[key]['selectedCourses'].push({id: dateSlot.course.id, fullMarks: dateSlot.fullMarks, ecdId: dateSlot.id});
+      }
     });
   }
 
@@ -72,35 +77,46 @@ export class CourseSlotAllocationComponent implements OnInit, OnChanges {
     this.selectedCourseIds = [];
     this.subjectService.getCoursesBySchoolInfoAndGrade(this.schoolInfoId, this.selectedGrade).subscribe((data) => {
       this.courses = data;
-      this.courseChanged(null);
+      this.courseChanged(null, null);
     }, (error) => {
       this.toastr.error(error, 'Error', { closeButton: true });
     });
   }
 
-  courseChanged(slot) {
+  courseChanged(slot, selectedCourseIndex) {
     if (this.selectedGrade) {
       this.selectedCourseIds = [];
       const dateSlots = this.dateSlotsObj[this.selectedGrade].dateSlots;
-      this.selectedCourseIds = dateSlots.map((sl) => {
-        if (sl.course.id) {
-          return sl.course.id;
-        }
+      dateSlots.map((sl) => {
+        sl.selectedCourses.map((cou) => {
+          if (cou.id) {
+            this.selectedCourseIds.push(cou.id);
+          }
+        });
       });
-      if (slot && slot.course && slot.course.id) {
-        slot.fullMarks = 100;
-      } else if (slot) {
-        slot.fullMarks = null;
+      if (selectedCourseIndex !== null) {
+        if (slot && slot.selectedCourses[selectedCourseIndex].id) {
+          slot.selectedCourses[selectedCourseIndex].fullMarks = 100;
+          slot.showAnotherCourseBtn = true;
+        } else if (slot) {
+          slot.selectedCourses[selectedCourseIndex].fullMarks = null;
+          slot.showAnotherCourseBtn = false;
+        }
       }
     }
+  }
+
+  addAnotherCourse(slot) {
+    slot.showAnotherCourseBtn = false;
+    slot.selectedCourses.push({id: null, fullMarks: null});
   }
 
   getDateSlots() {
     return this.dateSlotsObj;
   }
 
-  isCourseAlreadySelected(slot, course) {
-    if (slot.course && slot.course.id === course.id) {
+  isCourseAlreadySelected(selectedCourse, course) {
+    if (selectedCourse.id === course.id) {
       return false;
     }
     return this.selectedCourseIds.includes(course.id);
@@ -163,10 +179,12 @@ export class CourseSlotAllocationComponent implements OnInit, OnChanges {
             num: 1,
             gsdId: slotData.slots[0].gsdId,
             isHoliday,
+            showAnotherCourseBtn: true,
           });
         } else {
           dateSlots.push({
             course: {},
+            selectedCourses: [{id: null, fullMarks: null}],
             date: date,
             formattedDate: moment(date).format('MMM Do, YYYY, dddd'),
             startTime: this.getFormattedTime(slotData.slots[0].startTime),
@@ -174,7 +192,8 @@ export class CourseSlotAllocationComponent implements OnInit, OnChanges {
             num: 1,
             fullMarks: null,
             gsdId: slotData.slots[0].gsdId,
-            isHoliday
+            isHoliday,
+            showAnotherCourseBtn: false,
           });
         }
       }
@@ -189,10 +208,12 @@ export class CourseSlotAllocationComponent implements OnInit, OnChanges {
             num: 1,
             gsdId: slotData.slots[1].gsdId,
             isHoliday,
+            showAnotherCourseBtn: true,
           });
         } else {
           dateSlots.push({
             course: {},
+            selectedCourses: [{id: null, fullMarks: null}],
             date: date,
             formattedDate: moment(date).format('MMM Do, YYYY, dddd'),
             startTime: this.getFormattedTime(slotData.slots[1].startTime),
@@ -201,6 +222,7 @@ export class CourseSlotAllocationComponent implements OnInit, OnChanges {
             fullMarks: null,
             gsdId: slotData.slots[1].gsdId,
             isHoliday,
+            showAnotherCourseBtn: false,
           });
         }
       }

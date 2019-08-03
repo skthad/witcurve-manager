@@ -112,8 +112,7 @@ export class CreateExamsComponent implements OnInit, OnDestroy {
         this.schoolInfoId = localStorage.getItem('schoolInfoId');
         this.minDate = new Date();
         this.maxDate = new Date(this.userContext.currentSessionEndDate);
-        this.editMode = (!!this.route.snapshot.queryParamMap.get('edit'));
-        console.log(this.route.snapshot.queryParamMap.get('isView'));
+        this.editMode = this.route.snapshot.queryParamMap.get('edit') === 'true';
         this.isView = this.route.snapshot.queryParamMap.get('isView') === 'true';
         if (this.editMode) {
           this.selectedGrade = this.route.snapshot.queryParamMap.get('grade');
@@ -426,33 +425,106 @@ export class CreateExamsComponent implements OnInit, OnDestroy {
     return `${stTimeWithMedirian} - ${endTimeWithMedirian}`;
   }
 
+  getArrayBasedOnCount(count) {
+    const res = [];
+    if (count) {
+      for (let i = 0; i < count; i++) {
+        res.push(i);
+      }
+    }
+    return res;
+  }
+
+  updateDatesArray() {
+    this.viewExamDates = [];
+    let currentDate = moment(this.startDate);
+    const stopDate = moment(this.endDate);
+    while (currentDate <= stopDate) {
+      this.viewExamDates.push( moment(currentDate).format('YYYY-MM-DD') );
+      currentDate = moment(currentDate).add(1, 'days');
+    }
+    this.viewExamDates.sort((a, b) => new Date(a).getTime() - new Date(b).getTime());
+  }
+
   updateViewExamCourseDetails(data) {
+    this.updateDatesArray();
     for (const res of data) {
       if (!this.viewExamDateswithNumberOfSlots[res.date]) {
         this.viewExamDateswithNumberOfSlots[res.date] = {};
       }
-      if (!this.viewExamDates.includes(res.date)) {
-        this.viewExamDates.push(res.date);
-      }
       const obj = {
         gsd: res.gsd,
-        course: res.course
+        course: res.course,
       };
       if (res.gsd.slotOrder === 1) {
         if (!this.viewExamDateswithNumberOfSlots[res.date]['slot1']) {
           this.viewExamDateswithNumberOfSlots[res.date]['slot1'] = {};
           this.viewExamDateswithNumberOfSlots[res.date]['slot1']['label'] = this.getSlotLabel(res.gsd);
+          this.viewExamDateswithNumberOfSlots[res.date]['slot1']['maxCourses'] = 0;
         }
-        this.viewExamDateswithNumberOfSlots[res.date]['slot1'][res.gsd.grade] = obj;
+        if (!this.viewExamDateswithNumberOfSlots[res.date]['slot1'][res.gsd.grade]) {
+          this.viewExamDateswithNumberOfSlots[res.date]['slot1'][res.gsd.grade] = obj;
+          this.viewExamDateswithNumberOfSlots[res.date]['slot1'][res.gsd.grade]['courses'] = [res.course];
+          this.viewExamDateswithNumberOfSlots[res.date]['slot1'][res.gsd.grade]['maxCourses'] = 1;
+        } else {
+          const maxCourses = this.viewExamDateswithNumberOfSlots[res.date]['slot1'][res.gsd.grade]['maxCourses'] + 1;
+          this.viewExamDateswithNumberOfSlots[res.date]['slot1'][res.gsd.grade]['courses'].push(res.course);
+          this.viewExamDateswithNumberOfSlots[res.date]['slot1'][res.gsd.grade]['maxCourses'] = maxCourses;
+        }
+        /***Settings maxCourses in slot1***/
+        if (this.viewExamDateswithNumberOfSlots[res.date]['slot1']['maxCourses'] <
+          this.viewExamDateswithNumberOfSlots[res.date]['slot1'][res.gsd.grade]['maxCourses']) {
+          this.viewExamDateswithNumberOfSlots[res.date]['slot1']['maxCourses'] =
+            this.viewExamDateswithNumberOfSlots[res.date]['slot1'][res.gsd.grade]['maxCourses'];
+        }
       } else {
         if (!this.viewExamDateswithNumberOfSlots[res.date]['slot2']) {
           this.viewExamDateswithNumberOfSlots[res.date]['slot2'] = {};
           this.viewExamDateswithNumberOfSlots[res.date]['slot2']['label'] = this.getSlotLabel(res.gsd);
+          this.viewExamDateswithNumberOfSlots[res.date]['slot2']['maxCourses'] = 0;
         }
-        this.viewExamDateswithNumberOfSlots[res.date]['slot2'][res.gsd.grade] = obj;
+        if (!this.viewExamDateswithNumberOfSlots[res.date]['slot2'][res.gsd.grade]) {
+          this.viewExamDateswithNumberOfSlots[res.date]['slot2'][res.gsd.grade] = obj;
+          this.viewExamDateswithNumberOfSlots[res.date]['slot2'][res.gsd.grade]['courses'] = [res.course];
+          this.viewExamDateswithNumberOfSlots[res.date]['slot2'][res.gsd.grade]['maxCourses'] = 1;
+        } else {
+          const maxCourses = this.viewExamDateswithNumberOfSlots[res.date]['slot2'][res.gsd.grade]['maxCourses'] + 1;
+          this.viewExamDateswithNumberOfSlots[res.date]['slot2'][res.gsd.grade]['courses'].push(res.course);
+          this.viewExamDateswithNumberOfSlots[res.date]['slot2'][res.gsd.grade]['maxCourses'] = maxCourses;
+        }
+        /***Settings maxCourses in slot2***/
+        if (this.viewExamDateswithNumberOfSlots[res.date]['slot2']['maxCourses'] <
+          this.viewExamDateswithNumberOfSlots[res.date]['slot2'][res.gsd.grade]['maxCourses']) {
+          this.viewExamDateswithNumberOfSlots[res.date]['slot2']['maxCourses'] =
+          this.viewExamDateswithNumberOfSlots[res.date]['slot2'][res.gsd.grade]['maxCourses'];
+        }
       }
     }
-    this.viewExamDates.sort((a, b) => new Date(a).getTime() - new Date(b).getTime());
+  }
+
+  getViewExamDateColRowSpan(date) {
+    let len = 0;
+    if (this.viewExamDateswithNumberOfSlots[date]['slot2']) {
+      if (this.viewExamDateswithNumberOfSlots[date]['slot1']['maxCourses']) {
+        len = this.viewExamDateswithNumberOfSlots[date]['slot1']['maxCourses'];
+      } else {
+        len = 1;
+      }
+      if (this.viewExamDateswithNumberOfSlots[date]['slot2']['maxCourses']) {
+        len += this.viewExamDateswithNumberOfSlots[date]['slot2']['maxCourses'];
+      } else {
+        len += 1;
+      }
+    } else {
+      if (this.viewExamDateswithNumberOfSlots[date]['slot1']['maxCourses']) {
+        len = this.viewExamDateswithNumberOfSlots[date]['slot1']['maxCourses'];
+      } else {
+        len = 1;
+      }
+    }
+    console.log(date);
+    console.log(len);
+    return len;
   }
 
   getExamCourseDetails(isView = false) {
@@ -700,7 +772,11 @@ export class CreateExamsComponent implements OnInit, OnDestroy {
 
     dialogRef.afterClosed().subscribe(result => {
       if (result) {
-        if (result.dateSlots) { this.initialDateSlots = result.dateSlots; }
+        if (result.update) {
+          this.getExamCourseDetails();
+        } else {
+          if (result.dateSlots) { this.initialDateSlots = result.dateSlots; }
+        }
         if (result.examGradeStatus) { this.examGradeStatus = result.examGradeStatus; }
       }
     });
@@ -779,8 +855,8 @@ export class CourseAllocationDialogComponent implements OnInit {
         if (courseData.deleteEcdIds.length > 0) {
           this.examService.deleteExamCourseDetailsByIds(courseData.deleteEcdIds).subscribe((res2) => {
             this.toastr.success('Courses Saved', 'Success', { closeButton: true });
-            this.initialDateSlots = res2;
-            this.dialogRef.close({dateSlots: res2, examGradeStatus: this.examGradeStatus});
+            // this.initialDateSlots = res2;
+            this.dialogRef.close({update: true, examGradeStatus: this.examGradeStatus});
           }, err => {
             this.toastr.error(err, 'Error', { closeButton: true });
             this.dialogRef.close({dateSlots: res1, examGradeStatus: this.examGradeStatus});
@@ -798,7 +874,6 @@ export class CourseAllocationDialogComponent implements OnInit {
   }
 
   getCourseDetailsData(dateSlotsObj) {
-    const coursesDate = [];
     const existingCoursesDate = [];
     const deleteEcdIds = [];
     this.examGradeStatus = {};
@@ -806,36 +881,37 @@ export class CourseAllocationDialogComponent implements OnInit {
       if (dateSlotsObj[grade].dateSlots) {
         const dateSlots = dateSlotsObj[grade].dateSlots;
         dateSlots.forEach((dateSlot) => {
-          const courseData = {
-            'gsd': {
-              'id': dateSlot.gsdId
-            },
-            'date': dateSlot.date,
-            'course': {
-              'id': dateSlot.course.id
-            },
-            fullMarks: dateSlot.fullMarks,
-            id: null,
-          };
-          /***This means already existing ecd*/
-          if (dateSlot.id) {
-            if (dateSlot.course.id) {
-              courseData.id = dateSlot.id;
-              existingCoursesDate.push(courseData);
-              if (dateSlot.fullMarks) {
-                this.examGradeStatus[grade] = true;
+          dateSlot.selectedCourses.forEach((cou) => {
+            if (cou.id) {
+              const courseData = {
+                'gsd': {
+                  'id': dateSlot.gsdId
+                },
+                'date': dateSlot.date,
+                'course': {
+                  'id': cou.id
+                },
+                fullMarks: cou.fullMarks,
+                id: null,
+              };
+              /***This means already existing ecd*/
+              if (cou.ecdId) {
+                courseData.id = cou.ecdId;
+                existingCoursesDate.push(courseData);
+                if (cou.fullMarks) {
+                  this.examGradeStatus[grade] = true;
+                }
+              } else {
+                if (cou.fullMarks) {
+                  this.examGradeStatus[grade] = true;
+                }
+                existingCoursesDate.push(courseData);
               }
-            } else {
-              deleteEcdIds.push(dateSlot.id);
+            } else if (cou.ecdId) {
+              /***This means already existing ecd*/
+              deleteEcdIds.push(cou.ecdId);
             }
-          } else {
-            if (dateSlot.course.id) {
-              if (dateSlot.fullMarks) {
-                this.examGradeStatus[grade] = true;
-              }
-              existingCoursesDate.push(courseData);
-            }
-          }
+          });
         });
       }
     });

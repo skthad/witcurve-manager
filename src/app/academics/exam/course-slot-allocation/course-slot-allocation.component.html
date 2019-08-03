@@ -1,6 +1,6 @@
 <div class="course-slot-allocation-wrapper">
   <div class="course-slot">
-    <table class="table" *ngIf="selectedGrade && dateSlotsObj[selectedGrade].isSlotsAvailable && courses.length > 0">
+    <table class="table table-bordered" *ngIf="selectedGrade && dateSlotsObj[selectedGrade].isSlotsAvailable && courses.length > 0">
       <thead>
       <tr>
         <th>Date</th>
@@ -11,35 +11,41 @@
       </thead>
       <tbody>
       <ng-container *ngIf="selectedGrade">
-        <tr *ngFor="let slot of dateSlotsObj[selectedGrade].dateSlots">
-          <td>
+      <ng-container *ngFor="let slot of dateSlotsObj[selectedGrade].dateSlots">
+        <tr *ngFor="let course of slot.selectedCourses; let $i = index">
+          <td *ngIf="$i === 0"  [attr.rowspan]="slot.selectedCourses.length">
             <div class="text-center">{{ slot.formattedDate }}</div>
             <div *ngIf="slot.isHoliday"  class="text-center" style="font-size: 12px;">(Holiday)</div>
           </td>
-          <td>
+          <td *ngIf="$i === 0"  [attr.rowspan]="slot.selectedCourses.length">
             <span *ngIf="slot.num === 1">First Slot</span>
             <span *ngIf="slot.num === 2">Second Slot</span>
             <span>&nbsp;({{slot.startTime}} - {{slot.endTime}})</span>
           </td>
-          <td>
+          <td style="padding: 5px">
             <mat-form-field >
               <mat-select placeholder="Select Course"
-                          [(ngModel)]="slot.course.id"
-                          (selectionChange)="courseChanged(slot)">
+                          [(ngModel)]="course.id"
+                          (selectionChange)="courseChanged(slot, $i)">
                 <mat-option [value]="null"></mat-option>
-                <ng-container *ngFor="let course of courses">
-                  <mat-option *ngIf="!isCourseAlreadySelected(slot, course)"
-                              [value]="course.id">{{course.masterSubject + '(' + course.courseCode + ')'}}</mat-option>
+                <ng-container *ngFor="let cr of courses">
+                  <mat-option *ngIf="!isCourseAlreadySelected(course, cr)"
+                              [value]="cr.id">{{cr.masterSubject + '(' + cr.courseCode + ')'}}</mat-option>
                 </ng-container>
-
               </mat-select>
             </mat-form-field>
+            <div class="text-center margin-bottom-10" *ngIf="slot.showAnotherCourseBtn && selectedCourseIds.length < courses.length && $i === slot.selectedCourses.length - 1">
+              <button (click)="addAnotherCourse(slot)" class="btn-primary" mat-raised-button >
+                Add another course
+              </button>
+            </div>
           </td>
-          <td>
+          <td style="padding: 5px">
             <input matInput type="number" placeholder="Full Marks"
-                   [min]="0" [(ngModel)]="slot.fullMarks" style="border-bottom: 1px solid grey;"/>
+                   [min]="0" [(ngModel)]="course.fullMarks" style="border-bottom: 1px solid grey;"/>
           </td>
         </tr>
+      </ng-container>
       </ng-container>
       </tbody>
     </table>

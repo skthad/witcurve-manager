@@ -82,7 +82,7 @@ export class CreatePeriodicTestsComponent implements OnInit, OnDestroy {
       const maxDate = new Date(this.userContext.currentSessionEndDate);
       this.schoolInfoId = localStorage.getItem('schoolInfoId');
       this.isTeachingStaff = this.userContext.currentUser.type === 'TEACHING_STAFF';
-      this.isView = !!this.route.snapshot.queryParamMap.get('isView');
+      this.isView = this.route.snapshot.queryParamMap.get('isView') === 'true';
       if (!this.isTeachingStaff || this.isView) {
         this.globalService.getStandardListForSchoolInfo().subscribe((res) => {
           this.updateSchoolClassList(res);
