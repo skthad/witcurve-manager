@@ -457,6 +457,7 @@ export class CreateExamsComponent implements OnInit, OnDestroy {
         course: res.course,
       };
       if (res.gsd.slotOrder === 1) {
+        res.course.fullMarks = res.fullMarks;
         if (!this.viewExamDateswithNumberOfSlots[res.date]['slot1']) {
           this.viewExamDateswithNumberOfSlots[res.date]['slot1'] = {};
           this.viewExamDateswithNumberOfSlots[res.date]['slot1']['label'] = this.getSlotLabel(res.gsd);
@@ -522,8 +523,6 @@ export class CreateExamsComponent implements OnInit, OnDestroy {
         len = 1;
       }
     }
-    console.log(date);
-    console.log(len);
     return len;
   }
 
