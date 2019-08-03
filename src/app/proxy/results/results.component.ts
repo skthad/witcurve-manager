@@ -76,8 +76,6 @@ export class ResultsComponent implements OnInit {
 
   isTeachingStaff = false;
   staffGrades = [];
-  /***Exam ids which staff has elligible to add/view marks***/
-  staffExamIds = [];
 
   testsData = [];
 
@@ -117,8 +115,15 @@ export class ResultsComponent implements OnInit {
     const startDate = moment(this.startDate).format('YYYY-MM-DD');
     const endDate = moment(this.endDate).format('YYYY-MM-DD');
     const schoolInfo = this.schoolInfoId;
-    this.examService.getExamsBySchoolInfoAndStatuses(schoolInfo, startDate, endDate, this.page, this.size, ['PUBLISHED'])
-      .subscribe((data) => {
+    let request = null;
+
+    if (this.userContext.currentUser.type !== 'TEACHING_STAFF') {
+      request = this.examService.getExamsBySchoolInfo(schoolInfo, startDate, endDate, this.page, this.size);
+    } else {
+      request = this.examService.getExamIdsByStaffId(this.userContext.currentUser.staffDTO.id,
+        startDate, endDate, this.page, this.size, ['PUBLISHED']);
+    }
+    request.subscribe((data) => {
       this.totalElements = data.totalElements;
       this.examsData = data.content;
       this.showcard = true;
@@ -200,13 +205,6 @@ export class ResultsComponent implements OnInit {
   tabChanged(ev) {
     if (ev.index === 0) {
       this.getExams();
-      if (this.isTeachingStaff) {
-        const startDate = moment(this.startDate).format('YYYY-MM-DD');
-        const endDate = moment(this.endDate).format('YYYY-MM-DD');
-        this.examService.getExamIdsByStaffId(this.userContext.currentUser.staffDTO.id, startDate, endDate).subscribe((data) => {
-          this.staffExamIds = data;
-        });
-      }
     } else {
       this.getPeriodicTests();
     }
@@ -224,7 +222,7 @@ export class ResultsComponent implements OnInit {
     if (!this.isTeachingStaff) {
       return false;
     }
-    return !this.staffExamIds.includes(exam.id);
+    return false;
   }
 
   formatDate(date) {
