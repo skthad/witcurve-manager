@@ -255,15 +255,16 @@
           <ng-container
             *ngFor="let i of getArrayBasedOnCount(viewExamDateswithNumberOfSlots[date]['slot1']['maxCourses']); let $i = index">
             <tr>
-              <td *ngIf="$i === 0" [attr.rowspan]="getViewExamDateColRowSpan(date)"
+              <td *ngIf="$i === 0" class="border-bottom-2" [attr.rowspan]="getViewExamDateColRowSpan(date)"
                   style="vertical-align: middle;">
                 {{getDate(date)}}
               </td>
-              <td *ngIf="$i === 0" style="vertical-align: middle;"
+              <td *ngIf="$i === 0" style="vertical-align: middle;" class="border-bottom-2"
                   [attr.rowspan]="viewExamDateswithNumberOfSlots[date]['slot1']['maxCourses']">
                 {{viewExamDateswithNumberOfSlots[date]['slot1']['label']}}</td>
               <ng-container *ngFor="let cl of viewExamClasses">
                 <td style="vertical-align: middle;"
+                    [ngClass]="$i === viewExamDateswithNumberOfSlots[date]['slot1']['maxCourses'] - 1 ? 'border-bottom-2': ''"
                     *ngIf="viewExamDateswithNumberOfSlots[date]['slot1'][cl] && viewExamDateswithNumberOfSlots[date]['slot1'][cl]['courses'].length > i">
                   <div>
                     {{viewExamDateswithNumberOfSlots[date]['slot1'][cl]['courses'][i]['courseCode']}}
@@ -273,6 +274,7 @@
                   </div>
                 </td>
                 <td style="vertical-align: middle;"
+                    [ngClass]="$i === viewExamDateswithNumberOfSlots[date]['slot1']['maxCourses'] - 1 ? 'border-bottom-2': ''"
                     *ngIf="!viewExamDateswithNumberOfSlots[date]['slot1'][cl] || viewExamDateswithNumberOfSlots[date]['slot1'][cl]['courses'].length <= i"></td>
               </ng-container>
             </tr>
@@ -282,15 +284,16 @@
           <ng-container
             *ngFor="let i of getArrayBasedOnCount(viewExamDateswithNumberOfSlots[date]['slot2']['maxCourses']); let $i = index">
             <tr>
-              <td
+              <td class="border-bottom-2"
                 *ngIf="!viewExamDateswithNumberOfSlots[date]['slot1'] || !viewExamDateswithNumberOfSlots[date]['slot2']">
                 {{getDateLabel(date)}}
               </td>
-              <td *ngIf="$i === 0" style="vertical-align: middle;"
+              <td class="border-bottom-2" *ngIf="$i === 0" style="vertical-align: middle;"
                   [attr.rowspan]="viewExamDateswithNumberOfSlots[date]['slot2']['maxCourses']">
                 {{viewExamDateswithNumberOfSlots[date]['slot2']['label']}}</td>
               <ng-container *ngFor="let cl of viewExamClasses">
                 <td style="vertical-align: middle;"
+                    [ngClass]="$i === viewExamDateswithNumberOfSlots[date]['slot2']['maxCourses'] - 1 ? 'border-bottom-2': ''"
                     *ngIf="viewExamDateswithNumberOfSlots[date]['slot2'][cl] && viewExamDateswithNumberOfSlots[date]['slot2'][cl]['courses'].length > i">
                   <div>
                     {{viewExamDateswithNumberOfSlots[date]['slot2'][cl]['courses'][i]['courseCode']}}
@@ -300,6 +303,7 @@
                   </div>
                 </td>
                 <td style="vertical-align: middle;"
+                    [ngClass]="$i === viewExamDateswithNumberOfSlots[date]['slot2']['maxCourses'] - 1 ? 'border-bottom-2': ''"
                     *ngIf="!viewExamDateswithNumberOfSlots[date]['slot2'][cl] || viewExamDateswithNumberOfSlots[date]['slot2'][cl]['courses'].length <= i">
                 </td>
               </ng-container>
