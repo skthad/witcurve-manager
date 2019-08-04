@@ -1,4 +1,4 @@
-<div class="create-exam-container" *ngIf="!isExamPublished">
+<div class="create-exam-container" *ngIf="!isExamPublished && !isView">
   <ng-container *ngIf="!(displayOne && displayTwo && displayThree)">
     <img class="ui-loader" src="../../../../assets/images/witcurve-loader-1.gif"/>
   </ng-container>
@@ -33,7 +33,9 @@
           <br/>
           <div class="footer-button">
             <button mat-raised-button class="btn-primary padding-sides-20" (click)="firstStepSubmit();">Save</button>
-            <button mat-raised-button class="btn-primary-border padding-sides-20 primary-btn-blue" (click)="stepper.next();">Next</button>
+            <button mat-raised-button class="btn-primary-border padding-sides-20 primary-btn-blue"
+                    (click)="stepper.next();">Next
+            </button>
           </div>
         </form>
       </mat-step>
@@ -164,8 +166,11 @@
             [slotsData]="slotsData"
           ></app-exam-slot-adjustment>
           <div class="footer-button">
-            <button mat-raised-button class="btn-primary padding-sides-20" (click)="secondStepSubmit(null);">Save</button>
-            <button mat-raised-button class="btn-primary-border padding-sides-20 primary-btn-blue" (click)="stepper.next();">Next</button>
+            <button mat-raised-button class="btn-primary padding-sides-20" (click)="secondStepSubmit(null);">Save
+            </button>
+            <button mat-raised-button class="btn-primary-border padding-sides-20 primary-btn-blue"
+                    (click)="stepper.next();">Next
+            </button>
           </div>
         </form>
       </mat-step>
@@ -205,7 +210,7 @@
           <div class="footer-submit text-center margin-top-20">
             <!--<button mat-raised-button color="primary">Save</button>-->
             <!--<button mat-raised-button class="green-background" style="margin-left: 25px;"-->
-                    <!--(click)="publishExam(examId, examName)" matTooltip="Only after publish exam will be visibe to others">Publish-->
+            <!--(click)="publishExam(examId, examName)" matTooltip="Only after publish exam will be visibe to others">Publish-->
             <!--</button>-->
             <button mat-stroked-button class="btn-primary" (click)="goToAllExams()">
               ALL EXAMS
@@ -220,7 +225,7 @@
   </div>
   <app-confirm-popup></app-confirm-popup>
 </div>
-<div class="create-exam-container" *ngIf="isExamPublished">
+<div class="create-exam-container" *ngIf="isExamPublished || isView">
   <div class="all-exam-btn" style="text-align: right;">
     <button mat-stroked-button class="btn-primary" (click)="goToAllExams()">
       ALL EXAMS
@@ -236,56 +241,91 @@
   <div class="exam-course-details margin-top-20">
     <table class="table table-bordered">
       <thead>
-        <tr>
-          <th>Date</th>
-          <th>Slot</th>
-          <th *ngFor="let cl of viewExamClasses">
-            {{cl}}
-          </th>
-        </tr>
+      <tr>
+        <th>Date</th>
+        <th class="slot-td">Slot</th>
+        <th *ngFor="let cl of viewExamClasses">
+          {{cl}}
+        </th>
+      </tr>
       </thead>
       <tbody>
-        <ng-container *ngFor="let date of viewExamDates">
-          <tr *ngIf="viewExamDateswithNumberOfSlots[date]['slot1']">
-            <td [attr.rowspan]="viewExamDateswithNumberOfSlots[date]['slot1'] && viewExamDateswithNumberOfSlots[date]['slot2'] ? 2: 1"
-              style="vertical-align: middle;">
-              {{getDate(date)}}
-            </td>
-            <td style="vertical-align: middle;">{{viewExamDateswithNumberOfSlots[date]['slot1']['label']}}</td>
-            <td *ngFor="let cl of viewExamClasses" style="vertical-align: middle;">
-              <ng-container *ngIf="viewExamDateswithNumberOfSlots[date]['slot1'][cl]">
-                <div>
-                  {{viewExamDateswithNumberOfSlots[date]['slot1'][cl]['course']['courseCode']}}
-                </div>
-                <div>
-                  ({{viewExamDateswithNumberOfSlots[date]['slot1'][cl]['course']['masterSubject']}})
-                </div>
+      <ng-container *ngFor="let date of viewExamDates">
+        <ng-container *ngIf="viewExamDateswithNumberOfSlots[date] && viewExamDateswithNumberOfSlots[date]['slot1']">
+          <ng-container
+            *ngFor="let i of getArrayBasedOnCount(viewExamDateswithNumberOfSlots[date]['slot1']['maxCourses']); let $i = index">
+            <tr>
+              <td *ngIf="$i === 0" class="border-bottom-2" [attr.rowspan]="getViewExamDateColRowSpan(date)"
+                  style="vertical-align: middle;">
+                {{getDate(date)}}
+              </td>
+              <td *ngIf="$i === 0" style="vertical-align: middle;" class="border-bottom-2"
+                  [attr.rowspan]="viewExamDateswithNumberOfSlots[date]['slot1']['maxCourses']">
+                {{viewExamDateswithNumberOfSlots[date]['slot1']['label']}}</td>
+              <ng-container *ngFor="let cl of viewExamClasses">
+                <td style="vertical-align: middle;"
+                    [ngClass]="$i === viewExamDateswithNumberOfSlots[date]['slot1']['maxCourses'] - 1 ? 'border-bottom-2': ''"
+                    *ngIf="viewExamDateswithNumberOfSlots[date]['slot1'][cl] && viewExamDateswithNumberOfSlots[date]['slot1'][cl]['courses'].length > i">
+                  <div>
+                    {{viewExamDateswithNumberOfSlots[date]['slot1'][cl]['courses'][i]['masterSubject']}}
+                    ({{viewExamDateswithNumberOfSlots[date]['slot1'][cl]['courses'][i]['fullMarks']}})
+                  </div>
+                  <div>
+                    ({{viewExamDateswithNumberOfSlots[date]['slot1'][cl]['courses'][i]['courseCode']}})
+                  </div>
+                </td>
+                <td style="vertical-align: middle;"
+                    [ngClass]="$i === viewExamDateswithNumberOfSlots[date]['slot1']['maxCourses'] - 1 ? 'border-bottom-2': ''"
+                    *ngIf="!viewExamDateswithNumberOfSlots[date]['slot1'][cl] || viewExamDateswithNumberOfSlots[date]['slot1'][cl]['courses'].length <= i"></td>
               </ng-container>
-              <ng-container *ngIf="!viewExamDateswithNumberOfSlots[date]['slot1'][cl]">
-                ---
-              </ng-container>
-            </td>
-          </tr>
-          <tr *ngIf="viewExamDateswithNumberOfSlots[date]['slot2']">
-            <td *ngIf="!viewExamDateswithNumberOfSlots[date]['slot1'] || !viewExamDateswithNumberOfSlots[date]['slot2']">
-              {{getDateLabel(date)}}
-            </td>
-            <td style="vertical-align: middle;">{{viewExamDateswithNumberOfSlots[date]['slot2']['label']}}</td>
-            <td *ngFor="let cl of viewExamClasses" style="vertical-align: middle;">
-              <ng-container *ngIf="viewExamDateswithNumberOfSlots[date]['slot2'][cl]">
-                <div>
-                  {{viewExamDateswithNumberOfSlots[date]['slot2'][cl]['course']['courseCode']}}
-                </div>
-                <div>
-                  ({{viewExamDateswithNumberOfSlots[date]['slot2'][cl]['course']['masterSubject']}})
-                </div>
-              </ng-container>
-              <ng-container *ngIf="!viewExamDateswithNumberOfSlots[date]['slot2'][cl]">
-                ---
-              </ng-container>
-            </td>
-          </tr>
+            </tr>
+          </ng-container>
         </ng-container>
+        <ng-container *ngIf="viewExamDateswithNumberOfSlots[date] && viewExamDateswithNumberOfSlots[date]['slot2']">
+          <ng-container
+            *ngFor="let i of getArrayBasedOnCount(viewExamDateswithNumberOfSlots[date]['slot2']['maxCourses']); let $i = index">
+            <tr>
+              <td class="border-bottom-2"
+                *ngIf="!viewExamDateswithNumberOfSlots[date]['slot1'] || !viewExamDateswithNumberOfSlots[date]['slot2']">
+                {{getDateLabel(date)}}
+              </td>
+              <td class="border-bottom-2" *ngIf="$i === 0" style="vertical-align: middle;"
+                  [attr.rowspan]="viewExamDateswithNumberOfSlots[date]['slot2']['maxCourses']">
+                {{viewExamDateswithNumberOfSlots[date]['slot2']['label']}}</td>
+              <ng-container *ngFor="let cl of viewExamClasses">
+                <td style="vertical-align: middle;"
+                    [ngClass]="$i === viewExamDateswithNumberOfSlots[date]['slot2']['maxCourses'] - 1 ? 'border-bottom-2': ''"
+                    *ngIf="viewExamDateswithNumberOfSlots[date]['slot2'][cl] && viewExamDateswithNumberOfSlots[date]['slot2'][cl]['courses'].length > i">
+                  <div>
+                    {{viewExamDateswithNumberOfSlots[date]['slot2'][cl]['courses'][i]['masterSubject']}}
+                    ({{viewExamDateswithNumberOfSlots[date]['slot2'][cl]['courses'][i]['fullMarks']}})
+                  </div>
+                  <div>
+                    ({{viewExamDateswithNumberOfSlots[date]['slot2'][cl]['courses'][i]['courseCode']}})
+                  </div>
+                </td>
+                <td style="vertical-align: middle;"
+                    [ngClass]="$i === viewExamDateswithNumberOfSlots[date]['slot2']['maxCourses'] - 1 ? 'border-bottom-2': ''"
+                    *ngIf="!viewExamDateswithNumberOfSlots[date]['slot2'][cl] || viewExamDateswithNumberOfSlots[date]['slot2'][cl]['courses'].length <= i">
+                </td>
+              </ng-container>
+            </tr>
+          </ng-container>
+        </ng-container>
+        <tr
+          *ngIf="!viewExamDateswithNumberOfSlots[date] || !viewExamDateswithNumberOfSlots[date]['slot1'] && !viewExamDateswithNumberOfSlots[date]['slot2']">
+          <td style="vertical-align: middle;">
+            {{getDate(date)}}
+          </td>
+          <!--For slot-->
+          <td>
+            ---
+          </td>
+          <td *ngFor="let cl of viewExamClasses" style="vertical-align: middle;">
+            ---
+          </td>
+        </tr>
+      </ng-container>
       </tbody>
     </table>
   </div>

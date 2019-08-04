@@ -122,6 +122,10 @@ mat-button-toggle.cdk-mouse-focused {
 .exam-course-details {
   background-color: #ffffff;
   padding: 10px;
+  overflow-x: auto;
+  .slot-td {
+    min-width: 100px;
+  }
   .exam-ecd-detail {
     display: flex;
     justify-content: space-around;
@@ -136,4 +140,7 @@ mat-button-toggle.cdk-mouse-focused {
   .exam-ecd-course {
     width: 200px;
   }
+}
+.border-bottom-2 {
+  border-bottom: 2px solid;
 }

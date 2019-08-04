@@ -62,13 +62,12 @@
     </div>
     <div class="exam-grades-div" *ngIf="isGradeDetails">
     <div class="header">
-      <span><b>{{selectedGrade}}</b></span>
-      <span class="float-right"><b>{{selectedCourseLabel}}</b></span>
+      <span><b>Class {{selectedGrade}} - </b></span>
+      <span><b>{{selectedCourseLabel}}</b></span>
     </div>
     <div class="row" *ngIf="selectedGradeStandards && selectedGradeStandards.length > 0">
       <div class="col-md-2">
         <div class="list-group">
-          <div class="grey" style="font-weight: bold;padding-left: 5px;">{{selectedGrade}}</div>
           <a *ngFor="let section of selectedGradeStandards" class="font-12 list-group-item list-group-item-action"
              [ngClass]="selectedStandardId && section.id === selectedStandardId ? 'active' : ''"
              (click)="selectedStandard(section.id)">{{section.section}}</a>
@@ -137,6 +136,9 @@
         <div *ngIf="selectedStandardId && isLoading">
           <img class="ui-loader"
                src="../../../../assets/images/witcurve-loader-1.gif"/>
+        </div>
+        <div *ngIf="!selectedStandardId && !isLoading">
+          <p>Please select a section</p>
         </div>
       </div>
     </div>

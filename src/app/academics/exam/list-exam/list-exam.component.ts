@@ -21,22 +21,17 @@ import {MatPaginator} from '@angular/material';
 })
 export class ListExamComponent implements OnInit, OnDestroy {
   firstFormGroup: FormGroup;
-  baseClassList = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'LKG', 'UKG', 'NURSERY'];
-  schoolClassList: any[] = [];
   startDate: any;
   endDate: any;
   showcard: boolean;
   userContext: any;
   schoolInfoId: any;
-  examStatuses = ['DRAFT', 'PUBLISHED', 'CLOSED'];
   subscriptionList: Subscription[] = [];
   totalElements = 0;
   page = 0;
   size = 5;
   isTeachingStaff = false;
   staffGrades = [];
-  /***Exam ids which staff has elligible to add/view marks***/
-  staffExamIds = [];
   @ViewChild('paginator') paginator: MatPaginator;
 
   constructor(private router: Router,
@@ -79,13 +74,6 @@ export class ListExamComponent implements OnInit, OnDestroy {
       this.showcard = false;
       this.startDate = new Date(this.userContext.currentSessionStartDate);
       this.endDate = new Date(this.userContext.currentSessionEndDate);
-      if (this.isTeachingStaff) {
-        const startDate = moment(this.startDate).format('YYYY-MM-DD');
-        const endDate = moment(this.endDate).format('YYYY-MM-DD');
-        this.examService.getExamIdsByStaffId(this.userContext.currentUser.staffDTO.id, startDate, endDate).subscribe((data) => {
-          this.staffExamIds = data;
-        });
-      }
       this.getExams();
     }
     this.firstFormGroup = this._formBuilder.group({
@@ -113,7 +101,8 @@ export class ListExamComponent implements OnInit, OnDestroy {
     if (this.userContext.currentUser.type !== 'TEACHING_STAFF') {
       request = this.examService.getExamsBySchoolInfo(schoolInfo, startDate, endDate, this.page, this.size);
     } else {
-      request = this.examService.getExamsBySchoolInfoAndStatuses(schoolInfo, startDate, endDate, this.page, this.size, ['PUBLISHED']);
+      request = this.examService.getExamIdsByStaffId(this.userContext.currentUser.staffDTO.id,
+        startDate, endDate, this.page, this.size, ['PUBLISHED']);
     }
     request.subscribe((data) => {
       this.totalElements = data.totalElements;
@@ -196,8 +185,8 @@ export class ListExamComponent implements OnInit, OnDestroy {
     return new Date().getTime() < new Date(exam.startDate).getTime();
   }
 
-  editExam(grade, examId) {
-    this.router.navigate(['/academics/exam/create'], {queryParams : {edit: true, examId: examId}});
+  editExam(grade, examId, isView = false) {
+    this.router.navigate(['/academics/exam/create'], {queryParams : {edit: true, examId: examId, isView}});
   }
 
   addOrViewSyllabus(exam, isView = false) {
@@ -224,7 +213,7 @@ export class ListExamComponent implements OnInit, OnDestroy {
     if (!this.isTeachingStaff) {
       return false;
     }
-    return !this.staffExamIds.includes(exam.id);
+    return false;
   }
 
   ngOnDestroy() {
