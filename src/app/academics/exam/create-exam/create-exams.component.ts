@@ -456,8 +456,10 @@ export class CreateExamsComponent implements OnInit, OnDestroy {
         gsd: res.gsd,
         course: res.course,
       };
-      if (res.gsd.slotOrder === 1) {
+      if (res.course) {
         res.course.fullMarks = res.fullMarks;
+      }
+      if (res.gsd.slotOrder === 1) {
         if (!this.viewExamDateswithNumberOfSlots[res.date]['slot1']) {
           this.viewExamDateswithNumberOfSlots[res.date]['slot1'] = {};
           this.viewExamDateswithNumberOfSlots[res.date]['slot1']['label'] = this.getSlotLabel(res.gsd);
