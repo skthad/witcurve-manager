@@ -98,6 +98,7 @@ export class PeriodicResultsDialogComponent implements OnInit, OnDestroy {
   /***Courses that teacher has access***/
   teacherCourseIds = [];
   subscriptionList: Subscription[] = [];
+  teacherVisibleDates = [];
 
   constructor(
     public dialogRef: MatDialogRef<PeriodicResultsDialogComponent>,
@@ -129,6 +130,7 @@ export class PeriodicResultsDialogComponent implements OnInit, OnDestroy {
           }
         }
         this.standardsList = this.data.staffStandards;
+        this.updateTeachersVisibleDates();
       } else {
         this.periodicTestGrades = this.test.grades;
         this.globalService.getStandardListForSchoolInfo().subscribe((standardsList) => {
@@ -136,6 +138,19 @@ export class PeriodicResultsDialogComponent implements OnInit, OnDestroy {
         });
       }
     });
+  }
+
+  // To check which dates has the courses that this teacher is teaching
+  updateTeachersVisibleDates() {
+    this.teacherVisibleDates = [];
+    for (const res of this.periodicTest) {
+      if (res && res.courseTeacher && !this.teacherVisibleDates.includes(res.date) && this.periodicTestGrades.includes(res.grade)) {
+        if (this.teacherCourseIds.includes(res.courseTeacher.course.id)) {
+          this.teacherVisibleDates.push(res.date);
+        }
+      }
+    }
+    console.log(this.teacherVisibleDates);
   }
 
   dateSelected(date) {
