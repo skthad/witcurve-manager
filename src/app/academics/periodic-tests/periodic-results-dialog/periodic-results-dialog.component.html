@@ -56,9 +56,9 @@
       </table>
 
       <div mat-dialog-actions style="display: flex; justify-content: space-between; margin-bottom: 15px; padding-right: 10px;">
-        <button mat-stroked-button class="btn-primary-border padding-sides-45 primary-btn-blue" (click)="onCancelClick()">Cancel</button>
-        <button mat-raised-button class="btn-primary padding-sides-45" style="visibility: hidden">Save</button>
         <button mat-stroked-button class="btn-primary-border padding-sides-45 primary-btn-blue" (click)="selectedDate = ''">Back</button>
+        <button mat-raised-button class="btn-primary padding-sides-45" style="visibility: hidden">Save</button>
+        <button mat-stroked-button class="btn-primary-border padding-sides-45 primary-btn-blue" (click)="onCancelClick()">Cancel</button>
       </div>
     </div>
     <div class="exam-grades-div" *ngIf="isGradeDetails">

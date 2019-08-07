@@ -107,9 +107,9 @@
       </div>
     </div>
     <div mat-dialog-actions style="display: flex; justify-content: space-between; margin-bottom: 15px; padding-right: 10px;">
-      <button mat-stroked-button class="btn-primary-border padding-sides-45 primary-btn-blue" (click)="onCancelClick()" style="border: 2px solid;">Cancel</button>
-      <button mat-raised-button class="btn-primary padding-sides-45" *ngIf="!isView" (click)="saveCourseDetails()">Save</button>
       <button mat-stroked-button class="btn-primary-border padding-sides-45 primary-btn-blue" (click)="closeCourseDetails()" style="border: 2px solid;">Back</button>
+      <button mat-raised-button class="btn-primary padding-sides-45" *ngIf="!isView" (click)="saveCourseDetails()">Save</button>
+      <button mat-stroked-button class="btn-primary-border padding-sides-45 primary-btn-blue" (click)="onCancelClick()" style="border: 2px solid;">Cancel</button>
     </div>
   </div>
 
