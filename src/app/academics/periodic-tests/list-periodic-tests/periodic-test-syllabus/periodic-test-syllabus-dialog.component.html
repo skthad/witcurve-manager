@@ -6,12 +6,17 @@
   <div *ngIf="!selectedDate">
     <p>Please select a date: </p>
     <div *ngIf="test.dateList" class="margin-top-5">
-      <ng-container *ngFor="let date of test.dateList">
-        <div class="selected-date link"
-              *ngIf="!isTeachingStaff || teacherVisibleDates.includes(date)"
-              (click)="dateSelected(date)">
-          {{moment(date).format('MMM Do, YYYY')}}
-        </div>
+      <ng-container *ngIf="!isTeachingStaff || teacherVisibleDates.length > 0">
+        <ng-container *ngFor="let date of test.dateList">
+          <div class="selected-date link"
+                *ngIf="!isTeachingStaff || teacherVisibleDates.includes(date)"
+                (click)="dateSelected(date)">
+            {{moment(date).format('MMM Do, YYYY')}}
+          </div>
+        </ng-container>
+      </ng-container>
+      <ng-container *ngIf="isTeachingStaff && teacherVisibleDates.length === 0">
+        No completed tests has the courses that you are teaching
       </ng-container>
     </div>
     <div mat-dialog-actions style="display: flex; justify-content: space-between; margin-bottom: 15px; padding-right: 10px;">
