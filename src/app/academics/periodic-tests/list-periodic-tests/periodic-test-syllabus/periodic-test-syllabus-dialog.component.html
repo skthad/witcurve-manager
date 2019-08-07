@@ -70,6 +70,7 @@
       </table>
 
       <div mat-dialog-actions style="display: flex; justify-content: space-between; margin-bottom: 15px; padding-right: 10px;">
+        <button mat-stroked-button class="btn-primary-border padding-sides-45 primary-btn-blue" (click)="onCancelClick()">Cancel</button>
         <button mat-raised-button class="btn-primary padding-sides-45" style="visibility: hidden">Save</button>
         <button mat-stroked-button class="btn-primary-border padding-sides-45 primary-btn-blue" (click)="selectedDate = ''">Back</button>
       </div>
@@ -123,6 +124,7 @@
 
       </div>
       <div mat-dialog-actions style="margin-bottom: 15px; padding-right: 10px;display: flex;justify-content: space-between">
+        <button mat-stroked-button class="btn-primary-border padding-sides-45 primary-btn-blue" (click)="onCancelClick()">Cancel</button>
         <button mat-raised-button class="btn-primary padding-sides-45 float-left" (click)="saveCourses()"
         [ngClass]="!isDateAfterToday(selectedDate) ? 'visibility-hidden': ''">Save</button>
         <button mat-stroked-button class="btn-primary-border padding-sides-45 primary-btn-blue" (click)="closeGradeDetails()" style="border: 2px solid;">Back</button>
