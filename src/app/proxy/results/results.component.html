@@ -78,10 +78,9 @@
               </span>
                 </div>
                 <div *ngIf="!test.grades" class="margin-top-5">No class added</div>
-                <div *ngIf="test.dateList" class="margin-top-5">Selected dates:
-                  <div *ngFor="let date of test.dateList" class="selected-date">
-                    {{moment(date).format('MMM Do, YYYY')}}
-                  </div>
+                <div *ngIf="test.dateList" class="margin-top-10">Selected dates:</div>
+                <div *ngFor="let date of test.dateList" class="inline-block">
+                  <view-calendar [date]="date"></view-calendar>
                 </div>
                 <div class="test-footer-view">
                   <button mat-raised-button class="btn-primary" (click)="viewOrAddMarksForTests(test) && hasClasses(test)">View / Add Marks</button>

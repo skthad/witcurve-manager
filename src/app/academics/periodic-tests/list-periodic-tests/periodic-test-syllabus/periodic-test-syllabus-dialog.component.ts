@@ -94,6 +94,9 @@ export class PeriodicTestSyllabusDialogComponent implements OnInit {
   allCourseContents = {};
   parentCourseContentIds = [];
   teacherVisibleDates = [];
+  /***This is to show group of dates in  a view at a time***/
+  testDatesGroupedList = [];
+  maxDatesPerView = 5;
 
   constructor(
     public dialogRef: MatDialogRef<PeriodicTestSyllabusDialogComponent>,
@@ -131,6 +134,7 @@ export class PeriodicTestSyllabusDialogComponent implements OnInit {
           this.toastr.error(err, 'Error', {closeButton: true});
         });
       }
+      this.updateTestDatesGroupList();
     }, (err) => {
       this.toastr.error(err, 'Error', {closeButton: true});
     });
@@ -146,6 +150,34 @@ export class PeriodicTestSyllabusDialogComponent implements OnInit {
       }
     }
   }
+
+  updateTestDatesGroupList() {
+    this.testDatesGroupedList = [];
+    if (this.test.dateList) {
+      const datesList = !this.isTeachingStaff ? this.test.dateList : this.teacherVisibleDates;
+      let i = 1;
+      let datesGroup = [];
+      if (datesList.length > this.maxDatesPerView) {
+        datesList.forEach((date, index) => {
+          if (i <= this.maxDatesPerView) {
+            datesGroup.push(date);
+            i++;
+            /***For adding last group***/
+            if (index === datesList.length - 1) {
+              this.testDatesGroupedList.push((datesGroup.slice()));
+            }
+          } else {
+            this.testDatesGroupedList.push((datesGroup.slice()));
+            datesGroup = [date];
+            i = 2; // bcz one date is already added above
+          }
+        });
+      } else {
+        this.testDatesGroupedList = [datesList.slice()];
+      }
+    }
+  }
+
 
   dateSelected(date) {
     this.selectedDate = date;
