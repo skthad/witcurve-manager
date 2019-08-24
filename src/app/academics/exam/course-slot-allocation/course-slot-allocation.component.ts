@@ -133,6 +133,8 @@ export class CourseSlotAllocationComponent implements OnInit, OnChanges {
     }
     if (!slot.selectedCourses[slot.selectedCourses.length - 1].id) {
       slot.showAnotherCourseBtn = false;
+    } else {
+      slot.showAnotherCourseBtn = true;
     }
   }
 
@@ -158,11 +160,12 @@ export class CourseSlotAllocationComponent implements OnInit, OnChanges {
     return this.dateSlotsObj;
   }
 
-  isCourseAlreadySelected(selectedCourse, course) {
+  isCourseAlreadySelected(slot, selectedCourse, course) {
     if (selectedCourse.id === course.id) {
       return false;
     }
-    return this.selectedCourseIds.includes(course.id);
+    const selectedCourseIds = slot.selectedCourses.map((c) => c.id);
+    return selectedCourseIds.includes(course.id);
   }
 
   updateDatesAndSlots() {
