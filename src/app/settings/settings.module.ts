@@ -14,6 +14,9 @@ import {SettingsService} from '../_service/settings.service';
 import {GeneralComponent} from './general/general.component';
 import {NotificationsComponent} from './notifications/notifications.component';
 import {AccountSettingsComponent} from './account-settings/account-settings.component';
+import {ReportCardComponent} from './report-card/report-card.component';
+import {ExamReportCardSettingsComponent} from './report-card/exam-report-card-settings/exam-report-card-settings.component';
+import {PeriodicTestReportCardSettingsComponent} from './report-card/periodic-test-report-card-settings/periodic-test-report-card-settings.component';
 
 @NgModule({
   declarations: [
@@ -23,6 +26,9 @@ import {AccountSettingsComponent} from './account-settings/account-settings.comp
     GeneralComponent,
     NotificationsComponent,
     AccountSettingsComponent,
+    ReportCardComponent,
+    ExamReportCardSettingsComponent,
+    PeriodicTestReportCardSettingsComponent,
   ],
   imports: [
     WitcurveManagerSharedModule,

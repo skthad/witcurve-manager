@@ -1,0 +1,31 @@
+<div class="report-card-container">
+  <div class="exam-cards-main margin-top-15">
+    <div *ngIf="examsData && examsData.length > 0">
+      <mat-form-field>
+        <mat-select placeholder="Select Exam"
+                    [(ngModel)]="examDetails">
+          <ng-container *ngFor="let exam of examsData">
+            <mat-option
+              [value]="exam">
+              {{exam.name}}</mat-option>
+          </ng-container>
+        </mat-select>
+      </mat-form-field>
+      <div *ngIf="examDetails.id" class="margin-top-15">
+        <h2><b>{{examDetails['name']}}</b></h2>
+        <p>{{moment(examDetails['startDate']).format('MMM Do, YYYY')}}
+          &nbsp;-&nbsp;
+          {{moment(examDetails['endDate']).format('MMM Do, YYYY')}}
+        </p>
+        <hr>
+        <div class="margin-top-5" *ngIf="examDetails['grades']">Classes applicable:
+          <span *ngFor="let grade of examDetails['grades']; let $i = index;">{{grade}}
+            <span *ngIf="$i !== examDetails['grades'].length - 1">, </span>
+          </span>
+        </div>
+        <div class="margin-top-5" *ngIf="!examDetails['grades']">No class added</div>
+        <div class="clearfix"></div>
+      </div>
+    </div>
+  </div>
+</div>
