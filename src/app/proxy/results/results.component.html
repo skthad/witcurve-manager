@@ -7,7 +7,8 @@
       </ng-template>
       <div class="exam-cards-main">
         <div *ngIf="showcard && totalElements > 0">
-          <mat-card class="exam-card exam-list conducted-border" *ngFor="let exam of examsData">
+          <mat-card class="exam-card exam-list" *ngFor="let exam of examsData"
+                    [ngClass]="exam.status === 'PUBLISHED' ? 'conducted-border': 'results-declared-border'">
             <mat-card-header class="exam-header">
               <mat-card-title>
                 {{exam.name}}
@@ -26,8 +27,11 @@
                 </div>
               </div>
               <div class="clearfix"></div>
-              <div class="exam-status-img">
-                <img src="../../../assets/images/conducted.png" alt="C"/>
+              <div class="exam-status-img" *ngIf="exam.status !== 'RESULTS_DECLARED'">
+                <img src="../../../assets/images/conducted.png" alt="P"/>
+              </div>
+              <div class="exam-status-img" *ngIf="exam.status === 'RESULTS_DECLARED'">
+                <img src="../../../assets/images/results-declared.png" style="padding-top: 10px;"  alt="D"/>
               </div>
             </mat-card-content>
             <div class="exam-footer-view" *ngIf="exam.status !== 'RESULTS_DECLARED'">
@@ -37,7 +41,7 @@
               </button>
             </div>
             <div class="exam-footer-view" *ngIf="exam.status === 'RESULTS_DECLARED'">
-              <button mat-raised-button class="btn-primary visibility-hidden">View / Add Marks</button>
+              <button (click)="viewOrAddMarksForExams(exam)" mat-raised-button class="btn-primary">View / Add Marks</button>
             </div>
             <div class="exam-footer-view" *ngIf="exam.status !== 'RESULTS_DECLARED'">
               <button mat-raised-button class="btn-primary visibility-hidden"

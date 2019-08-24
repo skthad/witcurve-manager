@@ -118,10 +118,11 @@ export class ResultsComponent implements OnInit {
     let request = null;
 
     if (this.userContext.currentUser.type !== 'TEACHING_STAFF') {
-      request = this.examService.getExamsBySchoolInfo(schoolInfo, startDate, endDate, this.page, this.size);
+      request = this.examService
+        .getExamsBySchoolInfo(schoolInfo, startDate, endDate, this.page, this.size, ['PUBLISHED', 'RESULTS_DECLARED']);
     } else {
       request = this.examService.getExamIdsByStaffId(this.userContext.currentUser.staffDTO.id,
-        startDate, endDate, this.page, this.size, ['PUBLISHED']);
+        startDate, endDate, this.page, this.size, ['PUBLISHED', 'RESULTS_DECLARED']);
     }
     request.subscribe((data) => {
       this.totalElements = data.totalElements;
