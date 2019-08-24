@@ -18,13 +18,10 @@
           {{moment(examDetails['endDate']).format('MMM Do, YYYY')}}
         </p>
         <hr>
-        <div class="margin-top-5" *ngIf="examDetails['grades']">Classes applicable:
-          <span *ngFor="let grade of examDetails['grades']; let $i = index;">{{grade}}
-            <span *ngIf="$i !== examDetails['grades'].length - 1">, </span>
-          </span>
+        <div class="margin-top-5 grade-list-label-div" *ngIf="examDetails['grades']">Classes applicable:
+          <div *ngFor="let grade of examDetails['grades']" class="grades-list-label" [title]="grade">{{grade}}</div>
         </div>
         <div class="margin-top-5" *ngIf="!examDetails['grades']">No class added</div>
-        <div class="clearfix"></div>
       </div>
     </div>
   </div>

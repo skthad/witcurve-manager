@@ -18,10 +18,8 @@
               <div class="test-description margin-top-10">
                 {{test.description}}
               </div>
-              <div *ngIf="test.grades" class="margin-top-10">Classes applicable:
-                <span *ngFor="let grade of test.grades; let $i = index;">{{grade}}
-                  <span *ngIf="$i !== test.grades.length - 1">, </span>
-              </span>
+              <div *ngIf="test.grades" class="margin-top-10  grade-list-label-div">Classes applicable:
+                <div *ngFor="let grade of test.grades;" class="grades-list-label" [title]="grade">{{grade}}</div>
               </div>
               <div *ngIf="!test.grades" class="margin-top-10">No class added</div>
               <div *ngIf="test.dateList" class="margin-top-10">Selected dates:</div>

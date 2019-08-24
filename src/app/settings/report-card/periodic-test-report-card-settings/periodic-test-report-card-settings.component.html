@@ -16,10 +16,8 @@
         <div class="test-description">
           {{periodicTestDetails['description']}}
         </div>
-        <div class="margin-top-5" *ngIf="periodicTestDetails['grades']">Classes applicable:
-          <span *ngFor="let grade of periodicTestDetails['grades']; let $i = index;">{{grade}}
-            <span *ngIf="$i !== periodicTestDetails['grades'].length - 1">, </span>
-          </span>
+        <div class="margin-top-5 grade-list-label-div" *ngIf="periodicTestDetails['grades']">Classes applicable:
+          <div *ngFor="let grade of periodicTestDetails['grades'];" class="grades-list-label" [title]="grade">{{grade}}</div>
         </div>
         <div *ngIf="periodicTestDetails['dateList']" class="margin-top-10">Selected dates:</div>
         <div *ngFor="let date of periodicTestDetails['dateList']" class="inline-block">
