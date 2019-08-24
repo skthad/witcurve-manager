@@ -15,8 +15,9 @@ export class AuthenticationService {
     this.isLoggedIn = this.getUserContext() && localStorage.getItem('token_jwt') ? true : false;
   }
 
-  login(username: string, password: string) {
-    return this.http.post<any>(`${environment.apiUrl}/api/authenticate`, { username: username, password: password })
+  login(username: string, password: string, rememberMe: boolean) {
+    const requestBody = { username: username, password: password, rememberMe: rememberMe};
+    return this.http.post<any>(`${environment.apiUrl}/api/authenticate`, requestBody)
       .pipe(map(token => {
         // login successful if there's a jwt token in the response
         if (token && token.id_token) {

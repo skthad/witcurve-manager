@@ -187,7 +187,8 @@ export class MainComponent implements OnInit {
     this.checkLogin();
     this.loginForm = this.formBuilder.group({
       username: ['', Validators.required],
-      password: ['', Validators.required]
+      password: ['', Validators.required],
+      rememberMe: [false]
     });
     this.requestPasswordForm = this.formBuilder.group({
       username: ['', Validators.required],
@@ -224,7 +225,7 @@ export class MainComponent implements OnInit {
 
     this.loading = true;
     this.authenticationService.isLoading = true;
-    this.authenticationService.login((this.attache + this.f.username.value), this.f.password.value)
+    this.authenticationService.login((this.attache + this.f.username.value), this.f.password.value, this.f.rememberMe.value)
       .pipe(first())
       .subscribe(
         data => {

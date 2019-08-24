@@ -32,7 +32,7 @@
                   <div class="col-md-4">
                     <span class="link" (click)="showDetail(m)">
                       {{'From: ' + (m.messageDTOs[0].fromUserId != userId ? m.messageDTOs[0].fromUserName : m.messageDTOs[0].toUserName)}}
-                      &nbsp;
+                      &nbsp;{{m.standard ? ('('  + m.standard + ')') : ''}}&nbsp;
                       <i *ngIf="!m.isExpanded" class="fa fa-angle-down font-18" ></i>
                       <i *ngIf="m.isExpanded" class="fa fa-angle-up font-18"></i>
                     </span>
@@ -110,7 +110,7 @@
                   <div class="col-md-4">
                     <span class="link" (click)="showDetail(m)">
                       {{'From: ' + (m.messageDTOs[0].fromUserId != userId ? m.messageDTOs[0].fromUserName : m.messageDTOs[0].toUserName)}}
-                      &nbsp;
+                      &nbsp; {{m.standard ? ('('  + m.standard + ')') : ''}}&nbsp;
                       <i *ngIf="!m.isExpanded" class="fa fa-angle-down font-18" ></i>
                       <i *ngIf="m.isExpanded" class="fa fa-angle-up font-18"></i>
                     </span>
@@ -279,7 +279,7 @@
                   <div class="col-md-4">
                     <span class="link" (click)="showDetail(m)">
                       {{'To: ' + (m.messageDTOs[0].toUserId != userId ? m.messageDTOs[0].toUserName : m.messageDTOs[0].fromUserName)}}
-                      &nbsp;
+                      &nbsp;{{m.standard ? ('('  + m.standard + ')') : ''}}&nbsp;
                       <i *ngIf="!m.isExpanded" class="fa fa-angle-down font-18" ></i>
                       <i *ngIf="m.isExpanded" class="fa fa-angle-up font-18"></i>
                     </span>
@@ -348,7 +348,7 @@
                   <div class="col-md-4">
                     <span class="link" (click)="showDetail(m)">
                       {{'To: ' + (m.messageDTOs[0].toUserId != userId ? m.messageDTOs[0].toUserName : m.messageDTOs[0].fromUserName)}}
-                      &nbsp;
+                      &nbsp;{{m.standard ? ('('  + m.standard + ')') : ''}}&nbsp;
                       <i *ngIf="!m.isExpanded" class="fa fa-angle-down font-18" ></i>
                       <i *ngIf="m.isExpanded" class="fa fa-angle-up font-18"></i>
                     </span>
