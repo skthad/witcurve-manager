@@ -12,16 +12,54 @@ import {ToastrService} from 'ngx-toastr';
 })
 export class ExamReportCardSettingsComponent implements OnInit {
   userContext: any;
-  startDate;
-  endDate;
   schoolInfoId;
   moment = moment;
-  examsData = [];
 
-  examDetails = {
-    id: null,
-  };
-
+  reportBody = [{
+    'name': 'Exam',
+    'shortForm': 'exam',
+    'modelType': 'EXAM',
+    'fieldType': 'MAIN',
+    'marks': 80,
+    'showGradesOnly': 'true',
+    'schoolInfoId': '1000'
+  }, {
+      'name': 'Inernal Assessment',
+      'shortForm': 'I.A',
+      'modelType': 'EXAM',
+      'fieldType': 'MANUAL_ENTRY',
+      'marks': 10,
+      'showGradesOnly': 'true',
+      'order': 1,
+      'schoolInfoId': '1000'
+    }, {
+      'name': 'Subject Enrichment',
+      'shortForm': 'S.E',
+      'modelType': 'EXAM',
+      'fieldType': 'MANUAL_ENTRY',
+      'marks': 10,
+      'showGradesOnly': 'false',
+      'order': 2,
+      'schoolInfoId': '1000'
+    }, {
+      'name': 'Attendace',
+      'modelType': 'EXAM',
+      'fieldType': 'ATTENDANCE',
+      'selected': 'true',
+      'schoolInfoId': '1000'
+    }, {
+      'name': 'Remarks',
+      'modelType': 'EXAM',
+      'fieldType': 'REMARKS',
+      'selected': 'false',
+      'schoolInfoId': '1000'
+    }, {
+      'name': 'Remarks',
+      'modelType': 'EXAM',
+      'fieldType': 'FINAL_GRADE_ONLY',
+      'selected': 'false',
+      'schoolInfoId': '1000'
+    }];
   constructor(private authenticationService: AuthenticationService,
               private router: Router,
               private toastr: ToastrService,
@@ -33,20 +71,12 @@ export class ExamReportCardSettingsComponent implements OnInit {
       this.router.navigate(['/']);
     } else {
       this.schoolInfoId = localStorage.getItem('schoolInfoId');
-      this.startDate = new Date(this.userContext.currentSessionStartDate);
-      this.endDate = new Date();
-      this.getExams();
+
     }
   }
 
-  getExams() {
-    const startDate = moment(this.startDate).format('YYYY-MM-DD');
-    const endDate = moment(this.endDate).format('YYYY-MM-DD');
-
-    this.examService.getAllExamsBySchoolInfo(this.schoolInfoId, startDate, endDate, ['PUBLISHED']).subscribe((data) => {
-      this.examsData = data.content;
-    }, error => {
-      this.toastr.error(error, 'Error', {closeButton: true});
-    });
+  updateShowGradesOnly(data) {
+    data.showGradesOnly = !data.showGradesOnly;
   }
+
 }

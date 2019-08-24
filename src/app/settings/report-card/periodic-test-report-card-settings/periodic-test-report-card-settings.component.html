@@ -1,31 +1,3 @@
 <div class="report-card-container">
-  <div class="test-cards-main margin-top-15">
-    <div *ngIf="periodicTestsData && periodicTestsData.length > 0">
-      <mat-form-field>
-        <mat-select placeholder="Select Periodic Test"
-                    [(ngModel)]="periodicTestDetails">
-          <ng-container *ngFor="let test of periodicTestsData">
-            <mat-option
-              [value]="test">
-              {{test.name}}</mat-option>
-          </ng-container>
-        </mat-select>
-      </mat-form-field>
-      <div *ngIf="periodicTestDetails.bindingId" class="margin-top-15">
-        <h2><b>{{periodicTestDetails['name']}}</b></h2>
-        <div class="test-description">
-          {{periodicTestDetails['description']}}
-        </div>
-        <div class="margin-top-5 grade-list-label-div" *ngIf="periodicTestDetails['grades']">Classes applicable:
-          <div *ngFor="let grade of periodicTestDetails['grades'];" class="grades-list-label" [title]="grade">{{grade}}</div>
-        </div>
-        <div *ngIf="periodicTestDetails['dateList']" class="margin-top-10">Selected dates:</div>
-        <div *ngFor="let date of periodicTestDetails['dateList']" class="inline-block">
-          <view-calendar [date]="date"></view-calendar>
-        </div>
-        <div class="margin-top-5" *ngIf="!periodicTestDetails['grades']">No class added</div>
-        <div class="clearfix"></div>
-      </div>
-    </div>
-  </div>
+
 </div>

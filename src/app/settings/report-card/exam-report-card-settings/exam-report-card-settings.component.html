@@ -1,28 +1,29 @@
 <div class="report-card-container">
-  <div class="exam-cards-main margin-top-15">
-    <div *ngIf="examsData && examsData.length > 0">
-      <mat-form-field>
-        <mat-select placeholder="Select Exam"
-                    [(ngModel)]="examDetails">
-          <ng-container *ngFor="let exam of examsData">
-            <mat-option
-              [value]="exam">
-              {{exam.name}}</mat-option>
-          </ng-container>
-        </mat-select>
-      </mat-form-field>
-      <div *ngIf="examDetails.id" class="margin-top-15">
-        <h2><b>{{examDetails['name']}}</b></h2>
-        <p>{{moment(examDetails['startDate']).format('MMM Do, YYYY')}}
-          &nbsp;-&nbsp;
-          {{moment(examDetails['endDate']).format('MMM Do, YYYY')}}
-        </p>
-        <hr>
-        <div class="margin-top-5 grade-list-label-div" *ngIf="examDetails['grades']">Classes applicable:
-          <div *ngFor="let grade of examDetails['grades']" class="grades-list-label" [title]="grade">{{grade}}</div>
-        </div>
-        <div class="margin-top-5" *ngIf="!examDetails['grades']">No class added</div>
-      </div>
-    </div>
-  </div>
+  <table class="table table-bordered" cellspacing="0">
+    <thead>
+    <tr>
+      <th>Name</th>
+      <th>Short Form Notation</th>
+      <th>Marks Normalisation</th>
+      <th>Show grade Only (T/F)</th>
+    </tr>
+    </thead>
+    <tbody>
+    <ng-container *ngFor="let data of reportBody">
+      <tr *ngIf="data.fieldType === 'MAIN' || data.fieldType === 'MANUAL_ENTRY'">
+        <td>{{data.name}}</td>
+        <td>{{data.shortForm}}</td>
+        <td>
+          <mat-form-field >
+            <input matInput placeholder="Marks" type="number" [(ngModel)]="data.marks">
+          </mat-form-field>
+        </td>
+        <td>
+          <input type="checkbox" class="switch-checkbox" (click)="updateShowGradesOnly(data)" [checked]="data.showGradesOnly">
+        </td>
+      </tr>
+    </ng-container>
+
+    </tbody>
+  </table>
 </div>
