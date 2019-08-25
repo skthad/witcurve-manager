@@ -1,0 +1,11 @@
+<div>
+  <div *ngFor=" let data of completeMonthDates; let i = index">
+    <div class="row">
+      </div>
+      <div>
+        <div class="side-bar" [ngClass]="getSideClass(getAttendanceValue(i))">&nbsp;</div>
+        {{data}}
+        <span class="pull-right"> {{getAttendanceValue(i)}} </span>
+      </div>
+  </div>
+</div>
