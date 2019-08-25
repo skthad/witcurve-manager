@@ -7,6 +7,8 @@ import {AuthoritiesService} from '../../_service/authorities.service';
 import {GlobalConstantsService} from '../../_service/global-constants.service';
 import * as moment from 'moment';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
+import {MatDialog} from '@angular/material';
+import {AttendanceDetailsComponent} from './attendance-details/attendance-details.component';
 
 @Component({
   selector: 'app-account-settings',
@@ -29,6 +31,7 @@ export class AccountSettingsComponent implements OnInit, OnDestroy {
   employeeFormGroup: FormGroup;
   bloodGroups;
 
+  // attendance data
   presentArray;
   absentArray;
   dateRangeArray = [];
@@ -45,7 +48,8 @@ export class AccountSettingsComponent implements OnInit, OnDestroy {
               public authoritiesService: AuthoritiesService,
               private settingService: SettingsService,
               private formBuilder: FormBuilder,
-              private globalConstantsService: GlobalConstantsService) { }
+              private globalConstantsService: GlobalConstantsService,
+              private dialog: MatDialog) { }
 
   ngOnInit() {
     this.bloodGroups = this.globalConstantsService.getBloodGroupWithNames();
@@ -307,6 +311,22 @@ export class AccountSettingsComponent implements OnInit, OnDestroy {
       }
     }
     return datas;
+  }
+
+  viewAttendanceDetails(i) {
+    const s = this.dateRangeArray.length - 1 - i;
+    const dialogRef = this.dialog.open(AttendanceDetailsComponent, {
+      width: '300px',
+      height: '500px',
+      data: {
+        dateRange: this.dateRangeArray[s],
+        completeData: this.completeData,
+        fromDate: this.fromDate,
+        toDate: this.toDate,
+        length: this.dateRangeArray.length,
+        index: s
+      }
+    });
   }
 
   ngOnDestroy(): void {
