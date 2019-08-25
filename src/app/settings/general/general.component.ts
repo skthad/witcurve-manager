@@ -51,20 +51,18 @@ export class GeneralComponent implements OnInit, OnDestroy {
       this.router.navigate(['/']);
     } else {
       this.initializeSettings();
-      this.setInstituteLogo();
     }
   }
 
   setInstituteLogo() {
-    this.subscriptionList.push(
-      this.globalService.getInstituteLogoAttachment().subscribe(attachment => {
-        this.subscriptionList.push(
-          this.globalService.downloadAttachment(attachment[0]['id']).subscribe((file) => {
-            this.instituteLogo = this.sanitizer.bypassSecurityTrustUrl(window.URL.createObjectURL(file));
-          })
-        );
-      })
-    );
+    const instituteLogoAttachment = this.institute.instituteLogo;
+    if (instituteLogoAttachment) {
+      this.subscriptionList.push(
+        this.globalService.downloadAttachment(instituteLogoAttachment.id).subscribe((file) => {
+          this.instituteLogo = this.sanitizer.bypassSecurityTrustUrl(window.URL.createObjectURL(file));
+        })
+      );
+    }
   }
 
   initializeSettings() {
@@ -77,6 +75,7 @@ export class GeneralComponent implements OnInit, OnDestroy {
         this.school = r1['school'];
         this.schoolInfo = r1;
         this.attendanceSettings = r2;
+        this.setInstituteLogo();
       })
     );
   }

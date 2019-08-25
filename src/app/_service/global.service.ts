@@ -198,10 +198,6 @@ export class GlobalService {
     return new Date(moment().format('YYYY-MM-DD')).getTime() <= new Date(date).getTime();
   }
 
-  getInstituteLogoAttachment(): Observable<any> {
-    return this.http.get(`${environment.apiUrl}/api/attachments?type=INSTITUTE_LOGO`);
-  }
-
   downloadAttachment(attachmentId: number) {
     return this.http.get(`${environment.apiUrl}/api/attachments/${attachmentId}/download`, {responseType: 'blob'}).pipe(
       map((res) => {
