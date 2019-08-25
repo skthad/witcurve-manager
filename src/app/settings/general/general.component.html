@@ -1,6 +1,6 @@
 <div class="general-settings" *ngIf="institute">
 
-  <h5>Institute&nbsp; <i class="fa fa-pencil link pull-right" (click)="editInsti = !editInsti"></i></h5>
+  <h5>Institute&nbsp; <i class="fa fa-pencil link pull-right display-none" (click)="editInsti = !editInsti"></i></h5>
   <div class="form-section">
     <div class="info row" *ngIf="!editInsti">
       <div class="col-8">
@@ -80,7 +80,7 @@
     </div>
   </div>
 
-  <h5>School&nbsp; <i class="fa fa-pencil link pull-right" (click)="editSchool = !editSchool"></i></h5>
+  <h5>School&nbsp; <i class="fa fa-pencil link pull-right display-none" (click)="editSchool = !editSchool"></i></h5>
   <div class="form-section">
     <div class="info" *ngIf="!editSchool">
       <div class="row-div">
@@ -273,7 +273,7 @@
     </div>
   </div>
 
-  <h5>Attendance&nbsp; <i class="fa fa-pencil link pull-right" (click)="editAS = !editAS"></i></h5>
+  <h5>Attendance&nbsp; <i class="fa fa-pencil link pull-right display-none" (click)="editAS = !editAS"></i></h5>
   <div class="form-section">
     <div class="info" *ngIf="!editAS">
       <div class="row-div">
