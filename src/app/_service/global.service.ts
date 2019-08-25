@@ -197,4 +197,17 @@ export class GlobalService {
   isDateAfterToday(date) {
     return new Date(moment().format('YYYY-MM-DD')).getTime() <= new Date(date).getTime();
   }
+
+  getInstituteLogoAttachment(): Observable<any> {
+    return this.http.get(`${environment.apiUrl}/api/attachments?type=INSTITUTE_LOGO`);
+  }
+
+  downloadAttachment(attachmentId: number) {
+    return this.http.get(`${environment.apiUrl}/api/attachments/${attachmentId}/download`, {responseType: 'blob'}).pipe(
+      map((res) => {
+        return new Blob([res], {type: 'application/octet-stream'});
+      }), catchError( error => {
+        return throwError( 'Something went wrong!' );
+      }));
+  }
 }
