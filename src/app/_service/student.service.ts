@@ -161,7 +161,10 @@ export class StudentService {
   }
 
   approveDeclineLeaveRequest(leaveReq) {
-    return this.http.put(`${environment.apiUrl}/api/leave-application`, leaveReq);
+    const uc = this.authService.getUserContext();
+    const staffId = uc.currentUser.staffDTO.id;
+    return this.http
+      .patch(`${environment.apiUrl}/api/leave-application/${leaveReq.id}?staffId=${staffId}&status=${leaveReq.status}`, null);
   }
 
   createUpdateStudentStandard(ss) {

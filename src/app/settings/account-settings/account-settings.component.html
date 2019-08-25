@@ -14,7 +14,7 @@
           <div class="inline-block">{{staff.employeeId}}</div>
         </div>
 
-<!--        editable-->
+        <!--        editable-->
         <div class="row-div">
           <label class="inline-block">Date of Birth:</label>
           <div class="inline-block">{{moment(staff.dateOfBirth).format('DD/MM/YYYY')}}</div>
@@ -46,7 +46,8 @@
         <!--        editable-->
         <div class="row-div">
           <label class="inline-block">Address:</label>
-          <div class="inline-block">{{staff.address1}}{{staff.address2 ? ', ' + staff.address2 : ''}}, {{staff.city}}</div>
+          <div class="inline-block">{{staff.address1}}{{staff.address2 ? ', ' + staff.address2 : ''}}
+            , {{staff.city}}</div>
         </div>
       </div>
 
@@ -55,14 +56,17 @@
           <div class="col-md-6">
             <mat-form-field appearance="outline" class="width-98">
               <mat-label>Name</mat-label>
-              <input disabled required matInput placeholder="Name" [value]="staff.firstName + ' ' + (staff.middleName ? staff.middleName + ' ' : '') + staff.lastName" autocomplete="doNotAutoComplete">
+              <input disabled required matInput placeholder="Name"
+                     [value]="staff.firstName + ' ' + (staff.middleName ? staff.middleName + ' ' : '') + staff.lastName"
+                     autocomplete="doNotAutoComplete">
             </mat-form-field>
           </div>
 
           <div class="col-md-6">
             <mat-form-field appearance="outline" class="width-98 pull-right">
               <mat-label>Employee ID</mat-label>
-              <input required matInput placeholder="Employee ID" formControlName="employeeId" autocomplete="doNotAutoComplete">
+              <input required matInput placeholder="Employee ID" formControlName="employeeId"
+                     autocomplete="doNotAutoComplete">
             </mat-form-field>
           </div>
         </div>
@@ -71,15 +75,18 @@
           <div class="col-md-6">
             <mat-form-field appearance="outline" class="width-98">
               <mat-label>Mobile Number</mat-label>
-              <input required matInput placeholder="Mobile Number" formControlName="primaryPhone" autocomplete="doNotAutoComplete">
+              <input required matInput placeholder="Mobile Number" formControlName="primaryPhone"
+                     autocomplete="doNotAutoComplete">
             </mat-form-field>
           </div>
 
           <div class="col-md-6">
             <mat-form-field appearance="outline" class="width-98 pull-right">
               <mat-label>Alternate Mobile Number</mat-label>
-              <input matInput placeholder="Alternate Mobile Number" formControlName="secondaryPhone" autocomplete="doNotAutoComplete">
-              <mat-error *ngIf="employeeFormGroup.get('secondaryPhone').errors">{{getErrorMessage('secondaryPhone')}}</mat-error>
+              <input matInput placeholder="Alternate Mobile Number" formControlName="secondaryPhone"
+                     autocomplete="doNotAutoComplete">
+              <mat-error
+                *ngIf="employeeFormGroup.get('secondaryPhone').errors">{{getErrorMessage('secondaryPhone')}}</mat-error>
             </mat-form-field>
           </div>
         </div>
@@ -89,8 +96,10 @@
           <div class="col-md-6">
             <mat-form-field appearance="outline" class="width-98">
               <mat-label>Date of Birth(DD/MM/YYYY)</mat-label>
-              <input matInput [matDatepicker]="dateOfBirth" placeholder="Date of Birth(DD/MM/YYYY)" formControlName="dateOfBirth">
-              <mat-error *ngIf="employeeFormGroup.get('dateOfBirth').errors">{{getErrorMessage('dateOfBirth')}}</mat-error>
+              <input matInput [matDatepicker]="dateOfBirth" placeholder="Date of Birth(DD/MM/YYYY)"
+                     formControlName="dateOfBirth">
+              <mat-error
+                *ngIf="employeeFormGroup.get('dateOfBirth').errors">{{getErrorMessage('dateOfBirth')}}</mat-error>
               <mat-datepicker-toggle matSuffix [for]="dateOfBirth"></mat-datepicker-toggle>
               <mat-datepicker #dateOfBirth></mat-datepicker>
             </mat-form-field>
@@ -105,7 +114,8 @@
                   {{ bloodGroup.value }}
                 </mat-option>
               </mat-select>
-              <mat-error *ngIf="employeeFormGroup.get('bloodGroup').errors">{{getErrorMessage('bloodGroup')}}</mat-error>
+              <mat-error
+                *ngIf="employeeFormGroup.get('bloodGroup').errors">{{getErrorMessage('bloodGroup')}}</mat-error>
             </mat-form-field>
           </div>
         </div>
@@ -124,7 +134,8 @@
           <div class="col-md-6">
             <mat-form-field appearance="outline" class="width-98">
               <mat-label>House/Flat No.</mat-label>
-              <input required matInput placeholder="House/Flat No." formControlName="address1" autocomplete="doNotAutoComplete">
+              <input required matInput placeholder="House/Flat No." formControlName="address1"
+                     autocomplete="doNotAutoComplete">
               <mat-error *ngIf="employeeFormGroup.get('address1').errors">{{getErrorMessage('address1')}}</mat-error>
             </mat-form-field>
           </div>
@@ -135,7 +146,7 @@
               <input matInput placeholder="Location" formControlName="address2" autocomplete="doNotAutoComplete">
               <mat-error *ngIf="employeeFormGroup.get('address2').errors">{{getErrorMessage('address2')}}</mat-error>
             </mat-form-field>
-         </div>
+          </div>
         </div>
 
         <div class="row">
@@ -158,7 +169,8 @@
           <div class="col-md-4">
             <mat-form-field appearance="outline" class="width-98 pull-right">
               <mat-label>ZIP</mat-label>
-              <input required formControlName="pincode" type="number" matInput placeholder="ZIP" autocomplete="new-password">
+              <input required formControlName="pincode" type="number" matInput placeholder="ZIP"
+                     autocomplete="new-password">
               <mat-error *ngIf="employeeFormGroup.get('pincode').errors">{{getErrorMessage('pincode')}}</mat-error>
             </mat-form-field>
           </div>
@@ -187,6 +199,26 @@
         </div>
       </div>
 
+    </div>
+
+    <h5>Attendance</h5>
+    <div class="form-section" *ngIf="presentArray && presentArray.length > 0">
+      <div *ngFor=" let month of presentArray; let i = index">
+        <div class="bold">
+          {{getMonthsData(i)}}
+        </div>
+        <div class="row padding-5">
+          <div class="col-3 border text-center">
+            {{getPresentCount(i)}} Present
+          </div>
+          <div class="col-3 border text-center">
+            {{getAbsentCount(i)}} Absent
+          </div>
+          <div class="col-3 border text-center">
+            {{getHolidayCount(i)}} Holiday(s)
+          </div>
+        </div>
+      </div>
     </div>
   </ng-container>
 
@@ -222,4 +254,5 @@
 
     <button (click)="changePassword()" class="inline-block" mat-flat-button color="warn">Change Password</button>
   </div>
+
 </div>

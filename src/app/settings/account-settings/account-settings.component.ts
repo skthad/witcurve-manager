@@ -29,6 +29,16 @@ export class AccountSettingsComponent implements OnInit, OnDestroy {
   employeeFormGroup: FormGroup;
   bloodGroups;
 
+  presentArray;
+  absentArray;
+  dateRangeArray = [];
+  daysInMonthCount = [];
+  holidayCount = [];
+  fromDate;
+  toDate;
+  termStartDate;
+  completeData;
+
   constructor(private toastr: ToastrService,
               private authenticationService: AuthenticationService,
               private staffService: StaffService,
@@ -46,6 +56,7 @@ export class AccountSettingsComponent implements OnInit, OnDestroy {
         this.staffService.getStaffDetailById(this.uc.currentUser.staffDTO.id).subscribe((staff) => {
           this.staff = staff;
           this.initializeForm();
+          this.getCompleteAttendance();
         })
       );
     }
@@ -136,6 +147,166 @@ export class AccountSettingsComponent implements OnInit, OnDestroy {
         })
       );
     }
+  }
+
+
+  getCompleteAttendance() {
+    // fromDate = new Date(year, month, 1);
+    const toDate = new Date().toLocaleDateString('sv-SE');
+    const dates = this.uc.currentTermStartDate.split('-');
+    this.termStartDate = new Date(dates[0], dates[1] - 1, dates[2]);
+    const fromDate = this.termStartDate.toLocaleDateString('sv-SE');
+    this.fromDate = fromDate;
+    this.toDate = toDate;
+    this.attendanceForTeacher(fromDate, toDate);
+
+    this.calculateHolidays(fromDate, toDate);
+  }
+
+
+  calculateHolidays(fromDate, toDate) {
+    const dateRange = this.dateRange(fromDate, toDate);
+    this.dateRangeArray = dateRange;
+    if (dateRange.length === 1) {
+      const dateStart = moment(fromDate);
+      const dateEnd = moment(toDate);
+      this.populateData(dateStart, dateEnd);
+    } else {
+      let dateStart = moment(fromDate);
+      let endDate = moment(dateStart).endOf('month');
+      this.populateData(dateStart, endDate);
+      for (let p = 1; p < dateRange.length - 1; p++) {
+        dateStart = moment(dateRange[p]);
+        endDate = moment(dateStart).endOf('month');
+        this.populateData(dateStart, endDate);
+      }
+      dateStart = moment(dateRange[dateRange.length - 1]);
+      endDate = moment(toDate);
+      this.populateData(dateStart, endDate);
+    }
+  }
+
+  dateRange(startDate, endDate) {
+    const start      = startDate.split('-');
+    const end        = endDate.split('-');
+    const startYear  = this.parseInt(start[0]);
+    const endYear    = this.parseInt(end[0]);
+    const dates      = [];
+
+    for (let i = startYear; i <= endYear; i++) {
+      const endMonth = (i !== endYear) ? 11 : this.parseInt(end[1]) - 1;
+      const startMon = (i === startYear) ? this.parseInt(start[1]) - 1 : 0;
+      for (let j = startMon; j <= endMonth; j = j > 12 ? j % 12 || 11 : j + 1) {
+        const month = j + 1;
+        const displayMonth = month < 10 ? '0' + month : month;
+        dates.push([i, displayMonth, '01'].join('-'));
+      }
+    }
+    return dates;
+  }
+
+  attendanceForTeacher(fromDate, toDate) {
+    this.staffService.getAttendanceForStaff(fromDate, toDate, this.staff.id)
+      .subscribe( (data) => {
+        this.completeData = data[this.staff.id];
+        this.calculateAttendance();
+      }, (error) => {
+
+      });
+  }
+
+  calculateAttendance() {
+    this.presentArray = new Array(this.dateRangeArray.length);
+    this.absentArray = new Array(this.dateRangeArray.length);
+    for (let j = 0; j < this.dateRangeArray.length; j++) {
+      let present = 0;
+      let absent = 0;
+      for ( let i = 0 ; i < this.completeData.length; i++) {
+        const dataDateMonth = moment(this.completeData[i].date).month();
+        const monthDate = moment(this.dateRangeArray[j]).month();
+        if (dataDateMonth === monthDate) {
+          if (this.completeData[i].attendanceType === 'PRESENT') {
+            present += 1;
+          } else if (this.completeData[i].attendanceType === 'HALF_DAY')  {
+            present += 1;
+          } else if (this.completeData[i].attendanceType === 'ABSENT') {
+            present += 0;
+            absent += 1;
+          }
+        }
+      }
+      this.presentArray[j] = present;
+      this.absentArray[j] = absent;
+    }
+  }
+
+
+
+  populateData(dateStart, dateEnd) {
+    let holidays = 0;
+    let days = 0;
+    for (let i = dateStart; i <= dateEnd; i = i.add(1, 'd')) {
+      days++;
+      if (i.day() === 0 || this.isHoliday(i)) {
+        holidays++;
+      }
+    }
+    this.daysInMonthCount.push(days);
+    this.holidayCount.push(holidays);
+  }
+
+  isHoliday(i) {
+    for (const day of this.getPopulatedHoliday(this.uc.holidayList)) {
+      if (moment(i).format('YYYY-MM-DD') === day.date) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  getMonthsData(i): string {
+    const s = this.dateRangeArray.length - 1 - i;
+    return moment(this.dateRangeArray[s]).format('MMMM') + ' ' + moment(this.dateRangeArray[s]).format('YYYY');
+  }
+
+  getPresentCount(i) {
+    const s = this.dateRangeArray.length - 1 - i;
+    return this.presentArray[s];
+  }
+
+  getAbsentCount(i) {
+    const s = this.dateRangeArray.length - 1 - i;
+    return this.absentArray[s];
+  }
+
+  getHolidayCount(i) {
+    const s = this.dateRangeArray.length - 1 - i;
+    return (this.holidayCount[s]);
+  }
+
+  parseInt(s: string): number {
+    return parseInt(s, 10);
+  }
+
+  getPopulatedHoliday(datas) {
+    const length = datas.length;
+    for (let i = 0; i < length; i++) {
+      const data = datas[i];
+      if (data.type === 'HOLIDAY') {
+        const date = data.date;
+        const endDate  = data.endDate;
+        if (date !== endDate) {
+          const startDate = moment(date).add(1, 'd');
+          const someEndDate = moment(endDate);
+          for (let p = startDate; p <= someEndDate; p = p.add(1, 'd')) {
+            const someDatas = Object.assign({}, data);
+            someDatas.date =  moment(p).format('YYYY-MM-DD');
+            datas.push(someDatas);
+          }
+        }
+      }
+    }
+    return datas;
   }
 
   ngOnDestroy(): void {
