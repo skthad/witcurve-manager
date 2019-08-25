@@ -194,7 +194,7 @@ export class StaffService {
   }
 
   approveDeclineLeaveRequest(leaveReq) {
-    return this.http.put(`${environment.apiUrl}/api/leave-application`, leaveReq);
+    return this.http.patch(`${environment.apiUrl}/api/leave-application/${leaveReq.id}?status=${leaveReq.status}`, null);
   }
 
   getTeacherSlotCourseDetail(id) {
