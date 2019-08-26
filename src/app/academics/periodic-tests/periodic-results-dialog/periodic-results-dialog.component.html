@@ -3,9 +3,17 @@
   <div *ngIf="!selectedDate">
     <p>Please select a date: </p>
     <div *ngIf="test.dateList" class="margin-top-5">
-      <div *ngFor="let date of test.dateList" class="selected-date link" (click)="dateSelected(date)">
-        {{moment(date).format('MMM Do, YYYY')}}
-      </div>
+      <ng-container *ngIf="!isTeachingStaff || teacherVisibleDates.length > 0">
+        <ng-container *ngFor="let date of test.dateList">
+          <div class="selected-date link" (click)="dateSelected(date)"
+               *ngIf="!isTeachingStaff || teacherVisibleDates.includes(date)">
+            {{moment(date).format('MMM Do, YYYY')}}
+          </div>
+        </ng-container>
+      </ng-container>
+      <ng-container *ngIf="isTeachingStaff && teacherVisibleDates.length === 0">
+        No completed tests has the courses that you are teaching
+      </ng-container>
     </div>
     <div mat-dialog-actions style="display: flex; justify-content: space-between; margin-bottom: 15px; padding-right: 10px;">
       <button mat-raised-button class="btn-primary padding-sides-45" style="visibility: hidden">Save</button>
@@ -21,7 +29,7 @@
       </div>
       <div style="display: flex;">
         <div class="small-box green-background inline-block padding-left-15"></div>
-        <div class="inline-block padding-left-10">Marks added for atleast one student in each grade</div>
+        <div class="inline-block padding-left-10">Marks added for atleast one student in each section</div>
       </div>
     </div>
     <div class="courses-matrix-div" *ngIf="!isGradeDetails">
@@ -56,8 +64,9 @@
       </table>
 
       <div mat-dialog-actions style="display: flex; justify-content: space-between; margin-bottom: 15px; padding-right: 10px;">
-        <button mat-raised-button class="btn-primary padding-sides-45" style="visibility: hidden">Save</button>
         <button mat-stroked-button class="btn-primary-border padding-sides-45 primary-btn-blue" (click)="selectedDate = ''">Back</button>
+        <button mat-raised-button class="btn-primary padding-sides-45" style="visibility: hidden">Save</button>
+        <button mat-stroked-button class="btn-primary-border padding-sides-45 primary-btn-blue" (click)="onCancelClick()">Cancel</button>
       </div>
     </div>
     <div class="exam-grades-div" *ngIf="isGradeDetails">
@@ -145,8 +154,9 @@
     <div class="no-kids" *ngIf="isStudentsAvailable" >
       No Students found in the selected standard and grade
     </div>
-    <div mat-dialog-actions style="margin-bottom: 15px; padding-right: 10px;" class="float-right">
+    <div mat-dialog-actions style="margin-bottom: 15px; padding-right: 10px; display: flex; justify-content: space-between">
       <button mat-stroked-button class="btn-primary-border padding-sides-45 primary-btn-blue" (click)="closeGradeDetails()" style="border: 2px solid;">Back</button>
+      <button mat-stroked-button class="btn-primary-border padding-sides-45 primary-btn-blue" (click)="onCancelClick()">Cancel</button>
     </div>
   </div>
   </div>

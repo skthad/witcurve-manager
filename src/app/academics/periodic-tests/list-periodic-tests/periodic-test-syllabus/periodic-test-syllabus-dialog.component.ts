@@ -93,6 +93,7 @@ export class PeriodicTestSyllabusDialogComponent implements OnInit {
   /***id: courseContent***/
   allCourseContents = {};
   parentCourseContentIds = [];
+  teacherVisibleDates = [];
 
   constructor(
     public dialogRef: MatDialogRef<PeriodicTestSyllabusDialogComponent>,
@@ -121,7 +122,8 @@ export class PeriodicTestSyllabusDialogComponent implements OnInit {
           }
         }
         this.standardsList = this.data.staffStandards;
-      } else {
+        this.updateTeachersVisibleDates();
+        } else {
         this.periodicTestGrades = this.test.grades;
         this.globalService.getStandardListForSchoolInfo().subscribe((standardsList) => {
           this.standardsList = standardsList;
@@ -132,6 +134,17 @@ export class PeriodicTestSyllabusDialogComponent implements OnInit {
     }, (err) => {
       this.toastr.error(err, 'Error', {closeButton: true});
     });
+  }
+
+  updateTeachersVisibleDates() {
+    this.teacherVisibleDates = [];
+    for (const res of this.periodicTest) {
+      if (res && res.courseTeacher && !this.teacherVisibleDates.includes(res.date) && this.periodicTestGrades.includes(res.grade)) {
+        if (this.teacherCourseIds.includes(res.courseTeacher.course.id)) {
+          this.teacherVisibleDates.push(res.date);
+        }
+      }
+    }
   }
 
   dateSelected(date) {
@@ -145,35 +158,34 @@ export class PeriodicTestSyllabusDialogComponent implements OnInit {
       this.gradesWithMasterSubjects[grade] = {};
     }
     for (const res of this.periodicTest) {
-      if (res && res.courseTeacher) {
-        if (this.selectedDate === res.date && this.gradesWithMasterSubjects[res.grade] && res.courseTeacher) {
-          const masterSubject = res.courseTeacher.course.masterSubject.trim();
-          if (!this.periodicTestMasterSubject.includes(masterSubject)) {
-            /***If admin all masterSubjects are added***/
-            if (!this.isTeachingStaff) {
+      if (res && res.courseTeacher && this.selectedDate === res.date && this.gradesWithMasterSubjects[res.grade]) {
+        const masterSubject = res.courseTeacher.course.masterSubject.trim();
+        if (!this.periodicTestMasterSubject.includes(masterSubject)) {
+          /***If admin all masterSubjects are added***/
+          if (!this.isTeachingStaff) {
+            this.periodicTestMasterSubject.push(masterSubject);
+          } else {
+            /***If teachers checking masterSubjects from teacher standardMap***/
+            if (this.teacherCourseIds.includes(res.courseTeacher.course.id)) {
               this.periodicTestMasterSubject.push(masterSubject);
-            } else {
-              /***If teachers checking masterSubjects from teacher standardMap***/
-              if (this.teacherCourseIds.includes(res.courseTeacher.course.id)) {
-                this.periodicTestMasterSubject.push(masterSubject);
-              }
             }
-          }
-          if (!this.isTeachingStaff || (this.isTeachingStaff && this.teacherCourseIds.includes(res.courseTeacher.course.id))) {
-            if (!this.gradesWithMasterSubjects[res.grade][masterSubject]) {
-              this.gradesWithMasterSubjects[res.grade][masterSubject] = [];
-            }
-            this.gradesWithMasterSubjects[res.grade][masterSubject].push(
-              {
-                course: {...res.courseTeacher.course},
-                id: res.id,
-                fullMarks: res.fullMarks,
-                description: res.description,
-                courseContentIds: res.courseContentIds,
-                grade: res.grade,
-              });
           }
         }
+        if (!this.isTeachingStaff || (this.isTeachingStaff && this.teacherCourseIds.includes(res.courseTeacher.course.id))) {
+          if (!this.gradesWithMasterSubjects[res.grade][masterSubject]) {
+            this.gradesWithMasterSubjects[res.grade][masterSubject] = [];
+          }
+          this.gradesWithMasterSubjects[res.grade][masterSubject].push(
+            {
+              course: {...res.courseTeacher.course},
+              id: res.id,
+              fullMarks: res.fullMarks,
+              description: res.description,
+              courseContentIds: res.courseContentIds,
+              grade: res.grade,
+            });
+        }
+        break;
       }
     }
   }

@@ -32,8 +32,7 @@
                               [(ngModel)]="course.id"
                               (selectionChange)="courseChanged(slot, $i)">
                     <ng-container *ngFor="let cr of courses">
-                      <mat-option *ngIf="!isCourseAlreadySelected(course, cr)"
-                                  [value]="cr.id">{{cr.masterSubject + '(' + cr.courseCode + ')'}}</mat-option>
+                      <mat-option [value]="cr.id">{{cr.masterSubject + '(' + cr.courseCode + ')'}}</mat-option>
                     </ng-container>
                   </mat-select>
                 </mat-form-field>
@@ -43,7 +42,7 @@
                 </div>
               </ng-container>
             </div>
-            <div class="text-center margin-bottom-10" *ngIf="slot.showAnotherCourseBtn && selectedCourseIds.length < courses.length && $i === slot.selectedCourses.length - 1">
+            <div class="text-center margin-bottom-10" *ngIf="slot.showAnotherCourseBtn && $i === slot.selectedCourses.length - 1">
               <button (click)="addAnotherCourse(slot)" class="btn-primary" mat-raised-button >
                 Add another course
               </button>

@@ -194,7 +194,7 @@ export class StaffService {
   }
 
   approveDeclineLeaveRequest(leaveReq) {
-    return this.http.put(`${environment.apiUrl}/api/leave-application`, leaveReq);
+    return this.http.patch(`${environment.apiUrl}/api/leave-application/${leaveReq.id}?status=${leaveReq.status}`, null);
   }
 
   getTeacherSlotCourseDetail(id) {
@@ -421,4 +421,10 @@ export class StaffService {
     return this.http.delete(`${environment.apiUrl}/api/events/periodic-tests/binding/${bindingId}`);
   }
   /*--staff messages END--*/
+
+
+  getAttendanceForStaff(fromDate, toDate, staffId) {
+    const serviceUrl = `${environment.apiUrl}/api/events/attendance?fromDate=${fromDate}&toDate=${toDate}&staffId=${staffId}`;
+    return this.http.get<any[]>(serviceUrl);
+  }
 }

@@ -14,6 +14,7 @@ import {SettingsService} from '../_service/settings.service';
 import {GeneralComponent} from './general/general.component';
 import {NotificationsComponent} from './notifications/notifications.component';
 import {AccountSettingsComponent} from './account-settings/account-settings.component';
+import { AttendanceDetailsComponent } from './account-settings/attendance-details/attendance-details.component';
 
 @NgModule({
   declarations: [
@@ -23,6 +24,7 @@ import {AccountSettingsComponent} from './account-settings/account-settings.comp
     GeneralComponent,
     NotificationsComponent,
     AccountSettingsComponent,
+    AttendanceDetailsComponent,
   ],
   imports: [
     WitcurveManagerSharedModule,
@@ -32,6 +34,7 @@ import {AccountSettingsComponent} from './account-settings/account-settings.comp
     NgxDaterangepickerMd.forRoot(),
     RouterModule.forChild([...SETTINGS]),
   ],
+  entryComponents: [AttendanceDetailsComponent],
   providers: [PayrollService, SettingsService]
 })
 export class WitcurveSettingsModule {
