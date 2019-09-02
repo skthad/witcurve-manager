@@ -1,0 +1,54 @@
+<table class="table table-bordered report-card-table" cellspacing="0">
+  <thead>
+  <tr>
+    <th>Name</th>
+    <th>Short Form Notation</th>
+    <th>Marks Normalisation</th>
+    <th>Show Marks</th>
+    <th>Show grade</th>
+    <th>Actions</th>
+  </tr>
+  </thead>
+  <tbody>
+  <ng-container *ngFor="let data of examReportDetails; let $i = index">
+    <tr *ngIf="data.fieldType === 'MAIN' || data.fieldType === 'MANUAL_ENTRY'">
+      <ng-container *ngIf="data.fieldType !== 'MANUAL_ENTRY'">
+        <td>{{data.name}}</td>
+        <td>{{data.shortForm}}</td>
+      </ng-container>
+      <ng-container *ngIf="data.fieldType === 'MANUAL_ENTRY'">
+        <td>
+          <mat-form-field >
+            <input matInput placeholder="Name" type="text" [(ngModel)]="data.name">
+          </mat-form-field>
+        </td>
+        <td>
+          <mat-form-field >
+            <input matInput placeholder="ShortForm" type="text" [(ngModel)]="data.shortForm">
+          </mat-form-field>
+        </td>
+      </ng-container>
+      <td>
+        <mat-form-field >
+          <input matInput placeholder="Marks" type="number" [(ngModel)]="data.marks">
+        </mat-form-field>
+      </td>
+      <td>
+        <input type="checkbox" class="switch-checkbox" (click)="updateShowGrades(data)" [checked]="data.showGrades">
+      </td>
+      <td>
+        <input type="checkbox" class="switch-checkbox" (click)="updateShowMarks(data)" [checked]="data.showMarks">
+      </td>
+      <td>
+        <i matTooltip="Delete Manual Entry" *ngIf="data.fieldType === 'MANUAL_ENTRY'"
+           class="fa fa-trash link-red grade-trash pull-right font-24" (click)="deleteManualEntry($i)"></i>
+      </td>
+    </tr>
+  </ng-container>
+  <tr *ngIf="totalManualEntries < maxManualEntries">
+    <td [colSpan]="5">
+      <button mat-raised-button class="btn-primary padding-sides-45" (click)="addNewEntry()">Add New Entry</button>
+    </td>
+  </tr>
+  </tbody>
+</table>

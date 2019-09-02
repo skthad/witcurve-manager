@@ -143,4 +143,8 @@ export class ExamService {
   publishExamMarksForSlotsByGradeAndExamId(grade, examId) {
     return this.http.patch<any>(`${environment.apiUrl}/api/general-slot-details/exam/publish-marks?grade=${grade}&examId=${examId}`, {});
   }
+
+  getReportCardDesignByExam(examId) {
+    return this.http.get<any>(`${environment.apiUrl}/api/report-card-designs?examId=${examId}`);
+  }
 }

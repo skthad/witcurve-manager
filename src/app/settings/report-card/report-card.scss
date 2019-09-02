@@ -1,6 +1,66 @@
 .report-card-container {
   width: 1000px;
   margin: auto;
-  background-color: #FFFFFF;
   padding: 24px;
+}
+.exam-card {
+  border-right: 20px solid;
+}
+.conducted-border {
+   border-color: #FCD76B;
+ }
+.published-border {
+  border-color: #77BEFF;
+}
+.exam-header {
+  position: relative;
+  background-color: #ffffff !important;
+  .status-div {
+    position: absolute;
+    top: 4px;
+    right: 12px;
+    width: 200px;
+    text-align: center;
+    border: 1px solid;
+  }
+  mat-card-title {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 0;
+    padding-top: 8px;
+  }
+}
+
+.exam-list{ padding: 0px;    margin: 0 0 15px 0;}
+.exam-list mat-card-header{  background-color: #f0f0f0;}
+.exam-list mat-card-content{ padding: 15px; margin-bottom: 0;}
+
+.exam-mat-content {
+  position: relative;
+}
+.exam-status-img {
+  position: absolute;
+  top: -7px;
+  right: 20px;
+  img {
+    width: 130px;
+  }
+}
+.exam-content {
+  float: left;
+  min-width: 400px;
+}
+.ex-sub{ float: right; width: 240px;}
+.exam-footer-view {
+  //display: flex;
+  //justify-content: space-between;
+  padding:10px;
+  button {
+    margin-right: 15px;
+  }
+}
+
+.report-card-table td {
+  text-align: center;
+  vertical-align: middle;
 }
