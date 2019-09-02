@@ -6,6 +6,7 @@ import {SchoolSettingsGuard, SettingsGuard} from '../_guards/settings.guard';
 import {GeneralComponent} from './general/general.component';
 import {NotificationsComponent} from './notifications/notifications.component';
 import {AccountSettingsComponent} from './account-settings/account-settings.component';
+import {ReportCardComponent} from './report-card/report-card.component';
 
 const CHILD_ROUTES: Routes = [
   {
@@ -64,6 +65,14 @@ const CHILD_ROUTES: Routes = [
       authorities: [],
       pageTitle: 'general_settings.title',
       breadcrumb: 'General Settings'
+    }
+  }, {
+    path: 'report_card',
+    component: ReportCardComponent,
+    canActivate: [SettingsGuard],
+    data: {
+      authorities: [],
+      breadcrumb: 'Report Card Settings'
     }
   },
 ];

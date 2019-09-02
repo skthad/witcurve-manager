@@ -24,6 +24,7 @@ import {FiltersComponent} from './filters/filters.component';
 import {ConfirmationDialogComponent} from './confirmation-dialog/confirmation-dialog.component';
 import {LoaderComponent} from './loader/loader.component';
 import { MultiDatePicker } from './multi-select-date-picker/multi-date-picker.component';
+import {ViewCalendarComponent} from './view-calendar/view-calendar.component';
 
 @NgModule({
   imports: [
@@ -52,6 +53,7 @@ import { MultiDatePicker } from './multi-select-date-picker/multi-date-picker.co
     ConfirmationDialogComponent,
     LoaderComponent,
     MultiDatePicker,
+    ViewCalendarComponent,
   ],
   entryComponents: [SelectClassSectionComponent, SelectCSDialog, ConfirmationDialogComponent],
   providers: [
@@ -77,6 +79,7 @@ import { MultiDatePicker } from './multi-select-date-picker/multi-date-picker.co
     ConfirmationDialogComponent,
     LoaderComponent,
     MultiDatePicker,
+    ViewCalendarComponent,
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 

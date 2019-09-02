@@ -15,6 +15,9 @@ import {GeneralComponent} from './general/general.component';
 import {NotificationsComponent} from './notifications/notifications.component';
 import {AccountSettingsComponent} from './account-settings/account-settings.component';
 import { AttendanceDetailsComponent } from './account-settings/attendance-details/attendance-details.component';
+import {ReportCardComponent} from './report-card/report-card.component';
+import {ExamReportCardSettingsComponent} from './report-card/exam-report-card-settings/exam-report-card-settings.component';
+import {PeriodicTestReportCardSettingsComponent} from './report-card/periodic-test-report-card-settings/periodic-test-report-card-settings.component';
 
 @NgModule({
   declarations: [
@@ -25,6 +28,9 @@ import { AttendanceDetailsComponent } from './account-settings/attendance-detail
     NotificationsComponent,
     AccountSettingsComponent,
     AttendanceDetailsComponent,
+    ReportCardComponent,
+    ExamReportCardSettingsComponent,
+    PeriodicTestReportCardSettingsComponent,
   ],
   imports: [
     WitcurveManagerSharedModule,

@@ -8,6 +8,10 @@ export class ExamService {
   constructor(private http: HttpClient, private authService: AuthenticationService) {
   }
 
+  getAllExamsBySchoolInfo(schoolInfoId, startDate, endDate, status: any[]) {
+    return this.http.get<any>(`${environment.apiUrl}/api/exams/school-info/${schoolInfoId}?fromDate=${startDate}&endDate=${endDate}&statusList=${status}`);
+  }
+
   getExamsBySchoolInfo(schoolInfoId, startDate, endDate, page, size, status = []) {
     return this.http.get<any>(`${environment.apiUrl}/api/exams/school-info/${schoolInfoId}?fromDate=${startDate}&endDate=${endDate}&page=${page}&size=${size}&statusList=${status}`);
   }

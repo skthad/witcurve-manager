@@ -18,16 +18,13 @@
               <div class="test-description margin-top-10">
                 {{test.description}}
               </div>
-              <div *ngIf="test.grades" class="margin-top-10">Classes applicable:
-                <span *ngFor="let grade of test.grades; let $i = index;">{{grade}}
-                  <span *ngIf="$i !== test.grades.length - 1">, </span>
-              </span>
+              <div *ngIf="test.grades" class="margin-top-10  grade-list-label-div">Classes applicable:
+                <div *ngFor="let grade of test.grades;" class="grades-list-label" [title]="grade">{{grade}}</div>
               </div>
               <div *ngIf="!test.grades" class="margin-top-10">No class added</div>
-              <div *ngIf="test.dateList" class="margin-top-10">Selected dates:
-                <div *ngFor="let date of test.dateList" class="selected-date">
-                  {{moment(date).format('MMM Do, YYYY')}}
-                </div>
+              <div *ngIf="test.dateList" class="margin-top-10">Selected dates:</div>
+              <div *ngFor="let date of test.dateList" class="inline-block">
+                <view-calendar [date]="date"></view-calendar>
               </div>
               <div class="test-footer-view">
                 <button mat-raised-button class="btn-primary-border padding-sides-45 primary-btn-blue"

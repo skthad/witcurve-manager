@@ -57,7 +57,7 @@
               <td>
                 <div class="witcurve-checkbox">
                   <input type="checkbox" id="checkbox-slot-{{className}}"
-                         name="slotCheckboxSlot" (change)="classeSelected(className)"
+                         name="slotCheckboxSlot" (change)="classesSelected(className)"
                          [checked]="periodicTest['classes'] && periodicTest['classes'].includes(className)"/>
                   <label for="checkbox-slot-{{className}}"
                          [ngClass]="periodicTest['classes'] && periodicTest['classes'].includes(className) ? 'checked-label' : ''"></label>
