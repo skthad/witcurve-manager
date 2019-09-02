@@ -1,0 +1,24 @@
+.no-data-color {
+  background-color: gray;
+}
+
+.holiday-color, .sunday-color {
+  background-color: #f48e06;
+}
+
+.absent-color {
+  background-color: #FE5131;
+}
+
+.present-color, .half-day-color {
+  background-color: #00ab84;
+}
+
+.side-bar {
+  display: inline-block;
+  width: 20px;
+}
+
+.row {
+  margin: 5px;
+}
