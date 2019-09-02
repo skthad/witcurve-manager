@@ -18,10 +18,8 @@
         {{moment(examDetails['endDate']).format('MMM Do, YYYY')}}
       </p>
       <hr>
-      <div class="margin-top-5" *ngIf="examDetails['grades']">Classes applicable:
-        <span *ngFor="let grade of examDetails['grades']; let $i = index;">{{grade}}
-          <span *ngIf="$i !== examDetails['grades'].length - 1">, </span>
-        </span>
+      <div *ngIf="examDetails['grades']" class="margin-top-10 margin-bottom-10  grade-list-label-div">Classes applicable:
+        <div *ngFor="let grade of examDetails['grades'];" class="grades-list-label" [title]="grade">{{grade}}</div>
       </div>
       <div class="margin-top-5" *ngIf="!examDetails['grades']">No class added</div>
       <div class="clearfix"></div>
@@ -39,7 +37,7 @@
   </tr>
   </thead>
   <tbody>
-  <ng-container *ngFor="let data of examDetails.reportBody">
+  <ng-container *ngFor="let data of examDetails.reportData">
     <tr *ngIf="data.fieldType === 'MAIN' || data.fieldType === 'MANUAL_ENTRY'">
       <ng-container *ngIf="data.fieldType !== 'MANUAL_ENTRY'">
         <td>{{data.name}}</td>

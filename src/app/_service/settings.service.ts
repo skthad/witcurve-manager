@@ -78,7 +78,11 @@ export class SettingsService {
   }
 
   createPeriodicTests(schoolInfoId, body) {
-    return this.http.post(`${environment.apiUrl}/api/events/periodic-tests?schoolInfoId=${schoolInfoId}`, body);
+    return this.http.post(`${environment.apiUrl}/api/events?schoolInfoId=${schoolInfoId}`, body);
+  }
+
+  updatePeriodicTests(schoolInfoId, body) {
+    return this.http.put(`${environment.apiUrl}/api/events?schoolInfoId=${schoolInfoId}`, body);
   }
 
   deletePeriodicEventTests(testIds) {

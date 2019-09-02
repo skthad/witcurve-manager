@@ -34,16 +34,6 @@ export class ExamReportCardSettingsComponent implements OnInit {
       'order': 1,
       'schoolInfoId': '1000'
     }, {
-      'name': 'Subject Enrichment',
-      'shortForm': 'S.E',
-      'modelType': 'EXAM',
-      'fieldType': 'MANUAL_ENTRY',
-      'marks': 10,
-      'showGrades': 'false',
-      'showMarks': 'false',
-      'order': 2,
-      'schoolInfoId': '1000'
-    }, {
       'name': 'Attendance',
       'modelType': 'EXAM',
       'fieldType': 'ATTENDANCE',
@@ -72,6 +62,7 @@ export class ExamReportCardSettingsComponent implements OnInit {
   lastOrderNum = 1;
   examDetails = {
     id: null,
+    reportData: []
   };
 
   constructor(private authenticationService: AuthenticationService,
@@ -114,7 +105,6 @@ export class ExamReportCardSettingsComponent implements OnInit {
   onExamChange() {
     this.totalManualEntries = 0;
     this.lastOrderNum = 1;
-    this.examDetails.reportBody = this.globalService.copyObj(this.defaultReportBody);
     if (this.examDetails.reportData) {
       this.examDetails.reportData.forEach((data) => {
         if (data.fieldType === 'MANUAL_ENTRIES') {
@@ -124,11 +114,15 @@ export class ExamReportCardSettingsComponent implements OnInit {
           }
         }
       });
+    } else {
+      this.examDetails.reportData = this.globalService.copyObj(this.defaultReportBody);
     }
   }
 
   addNewEntry() {
-    this.examDetails.reportBody.push({
+    const order = this.lastOrderNum + 1;
+    this.examDetails.reportData.push({
+      id: null,
       'name': '',
       'shortForm': '',
       'modelType': 'EXAM',
@@ -136,7 +130,7 @@ export class ExamReportCardSettingsComponent implements OnInit {
       'marks': null,
       'showGrades': 'false',
       'showMarks': 'false',
-      'order': this.lastOrderNum,
+      'order': order,
       'schoolInfoId': this.schoolInfoId
     });
   }
