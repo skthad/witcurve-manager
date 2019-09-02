@@ -2,11 +2,12 @@ import {Injectable} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
 import {AuthenticationService} from './auth.service';
 import {StandardService} from './standard.service';
-import {Observable, of} from 'rxjs';
+import {Observable, of, throwError} from 'rxjs';
 import { environment } from '../../environments/environment';
 import { isNumeric } from 'rxjs/internal-compatibility';
 import * as moment from 'moment';
 import * as uuid from 'uuid';
+import {map, catchError} from 'rxjs/operators';
 
 @Injectable()
 export class GlobalService {
