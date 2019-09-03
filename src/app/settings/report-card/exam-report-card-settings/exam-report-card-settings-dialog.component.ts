@@ -21,28 +21,18 @@ export class ExamReportCardSettingsDialogComponent  implements OnInit {
       'name': '',
       'shortForm': '',
       'marks': 100,
-      'showGradesOnly': 'true',
-      'showMarksOnly': 'true'
-    }, {
-      'fieldType': 'TOTAL',
-      'marks': 100,
-      'showGradesOnly': 'true',
-      'showMarksOnly': 'true'
-    }, {
-      'fieldType': 'ATTENDANCE',
-      'selected': 'true'
-    }, {
-      'fieldType': 'REMARKS',
-      'selected': 'false'
+      'showGradesOnly': true,
+      'showMarksOnly': true,
+      isShowGradesMarksValid: true,
     }];
   schoolInfoId;
   totalManualEntries = 0;
   lastOrderNum = 1;
-  examDetails = {
-    id: null,
-    reportData: []
-  };
   examReportDetails = [];
+  showAttendance = false;
+  showRemarks = false;
+  totalMarks = 0;
+  deleteManualEntriesIds = [];
 
   constructor(
     public dialogRef: MatDialogRef<ExamReportCardSettingsDialogComponent>,
@@ -70,46 +60,142 @@ export class ExamReportCardSettingsDialogComponent  implements OnInit {
       this.lastOrderNum = 1;
       if (this.examReportDetails && this.examReportDetails.length > 0) {
         this.examReportDetails.forEach((data) => {
-          if (data.fieldType === 'MANUAL_ENTRIES') {
+          if (data.fieldType === 'MANUAL_ENTRY') {
             this.totalManualEntries++;
             if (data.order > this.lastOrderNum) {
               this.lastOrderNum = data.order;
             }
+            this.totalMarks += data.marks;
+            data.isShowGradesMarksValid = true;
+          } else if (data.fieldType === 'ATTENDANCE') {
+            this.showAttendance = data.selected;
+          } else if (data.fieldType === 'REMARKS') {
+            this.showRemarks = data.selected;
+          } else if (data.fieldType === 'MAIN') {
+            data.isShowGradesMarksValid = true;
+            this.totalMarks += data.marks;
           }
         });
       } else {
         this.examReportDetails = this.globalService.copyObj(this.defaultReportBody);
+        this.showAttendance = false;
+        this.showRemarks = false;
+        this.totalMarks = 100;
       }
       this.examReportDetails[0].name = this.exam.name;
     });
   }
 
   updateShowGrades(data) {
-    data.showGrades = !data.showGrades;
+    data.showGradesOnly = !data.showGradesOnly;
+    data.isShowGradesMarksValid = (data.showGradesOnly || data.showMarksOnly);
   }
 
   updateShowMarks(data) {
-    data.showMarks = !data.showMarks;
+    data.showMarksOnly = !data.showMarksOnly;
+    data.isShowGradesMarksValid = (data.showGradesOnly || data.showMarksOnly);
+  }
+
+  onMarksChange() {
+    this.totalMarks = 0;
+    this.examReportDetails.forEach((data) => {
+      if (data.fieldType === 'MANUAL_ENTRY' || data.fieldType === 'MAIN') {
+        if (data.marks > 0) {
+          this.totalMarks += data.marks;
+        }
+      }
+    });
   }
 
   addNewEntry() {
     this.lastOrderNum = this.lastOrderNum + 1;
     this.totalManualEntries++;
     this.examReportDetails.push({
-      id: null,
       'name': '',
       'shortForm': '',
       'fieldType': 'MANUAL_ENTRY',
       'marks': null,
-      'showGrades': 'false',
-      'showMarks': 'false',
+      'showGradesOnly': false,
+      'showMarksOnly': false,
       'order': this.lastOrderNum,
+      isShowGradesMarksValid: true,
     });
   }
 
-  deleteManualEntry(index) {
+  deleteManualEntry(index, data) {
     this.totalManualEntries--;
-    this.examReportDetails.slice(index, 1);
+    this.examReportDetails.splice(index, 1);
+    if (data.id) {
+      this.deleteManualEntriesIds.push(data.id);
+    }
   }
 
+  checkValidity() {
+    let isValid = true;
+    if (this.totalMarks !== 100) {
+      isValid = false;
+      return false;
+    }
+    this.examReportDetails.forEach((data) => {
+      if (data.fieldType === 'MANUAL_ENTRY' || data.fieldType === 'MAIN') {
+        if (!data.isShowGradesMarksValid) {
+          isValid = false;
+        }
+        if (!data.name) {
+          data.isNameInValid = true;
+          isValid = false;
+        } else {
+          data.isNameInValid = false;
+        }
+        if (!data.shortForm && data.fieldType !== 'MAIN') {
+          data.isShortFormValid = true;
+          isValid = false;
+        } else {
+          data.isShortFormValid = false;
+        }
+        if (!data.marks || data.marks < 0) {
+          data.isMarksInValid = true;
+          isValid = false;
+        } else {
+          data.isMarksInValid = false;
+        }
+      }
+    });
+    return isValid;
+  }
+
+  onSaveExamDetails() {
+    if (this.checkValidity()) {
+      const data = [];
+      this.examReportDetails.forEach((detail) => {
+        if (detail.fieldType === 'MANUAL_ENTRY' || detail.fieldType === 'MAIN' || detail.fieldType === 'TOTAL') {
+          data.push(detail);
+        } else if (detail.fieldType === 'ATTENDANCE') {
+          data.push({
+            id: detail.id,
+            'fieldType': 'ATTENDANCE',
+            'selected': this.showAttendance
+          });
+        } else if (detail.fieldType === 'REMARKS') {
+          data.push({
+            id: detail.id,
+            'fieldType': 'REMARKS',
+            'selected': this.showRemarks
+          });
+        }
+      });
+      this.examService.createOrUpdateReportCardExam(data, this.examId).subscribe(() => {
+        this.examService.deleteManualEntryReportCardDesignsByIds(this.deleteManualEntriesIds).subscribe(() => {
+          this.toastr.success('Added/updated report card', 'Success', {closeButton: true});
+          this.onCancelClick();
+        });
+      }, err => {
+        this.toastr.error(err, 'Error', { closeButton: true });
+      });
+    }
+  }
+
+  onCancelClick(): void {
+    this.dialogRef.close();
+  }
 }

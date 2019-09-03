@@ -147,4 +147,12 @@ export class ExamService {
   getReportCardDesignByExam(examId) {
     return this.http.get<any>(`${environment.apiUrl}/api/report-card-designs?examId=${examId}`);
   }
+
+  createOrUpdateReportCardExam(body, examId) {
+    return this.http.post<any>(`${environment.apiUrl}/api/report-card-designs?examId=${examId}`, body);
+  }
+
+  deleteManualEntryReportCardDesignsByIds(ids) {
+    return this.http.delete<any>(`${environment.apiUrl}/api/report-card-designs?ids=${ids}`);
+  }
 }
