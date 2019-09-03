@@ -21,29 +21,29 @@
         <td>
           <mat-form-field >
             <input matInput placeholder="Name" type="text" [(ngModel)]="data.name">
-            <p class="error-message form-error" *ngIf="data.isNameInValid">Enter valid name</p>
+            <p class="error-message form-error font-weight-bold" *ngIf="data.isNameInValid">Enter valid name</p>
           </mat-form-field>
         </td>
         <td>
           <mat-form-field >
             <input matInput placeholder="ShortForm" type="text" [(ngModel)]="data.shortForm">
-            <p class="error-message form-error" *ngIf="data.isShortFormValid">Enter valid short form</p>
+            <p class="error-message form-error font-weight-bold" *ngIf="data.isShortFormValid">Enter valid short form</p>
           </mat-form-field>
         </td>
       </ng-container>
       <td>
         <mat-form-field >
           <input matInput placeholder="Marks" type="number" (change)="onMarksChange()" [(ngModel)]="data.marks">
-          <p class="error-message form-error" *ngIf="data.isMarksInValid">Enter valid marks</p>
+          <p class="error-message form-error font-weight-bold" *ngIf="data.isMarksInValid">Enter valid marks</p>
         </mat-form-field>
       </td>
       <td>
         <input type="checkbox" class="switch-checkbox" (click)="updateShowGrades(data)" [checked]="data.showGradesOnly">
-        <p class="error-message" *ngIf="!data.isShowGradesMarksValid">At-least one has to be checked</p>
+        <p class="error-message font-weight-bold" *ngIf="!data.isShowGradesMarksValid">At-least one has to be checked</p>
       </td>
       <td>
         <input type="checkbox" class="switch-checkbox" (click)="updateShowMarks(data)" [checked]="data.showMarksOnly">
-        <p class="error-message" *ngIf="!data.isShowGradesMarksValid">At-least one has to be checked</p>
+        <p class="error-message font-weight-bold" *ngIf="!data.isShowGradesMarksValid">At-least one has to be checked</p>
       </td>
       <td>
         <i matTooltip="Delete Manual Entry" *ngIf="data.fieldType === 'MANUAL_ENTRY'"
@@ -60,10 +60,8 @@
     <td [colSpan]="2">Total</td>
     <td>
       {{totalMarks}}
-      <p class="error-message" *ngIf="totalMarks !== 100">Total should be 100</p>
     </td>
     <td [colSpan]="3">
-      <mat-error>Total should always be 100</mat-error>
     </td>
   </tr>
   </tbody>
@@ -73,13 +71,13 @@
     <tr>
       <td>Show Attendance</td>
       <td style="padding-top: 10px;margin-left: 10px;">
-        <input type="checkbox" class="switch-checkbox" [checked]="showAttendance" />
+        <input type="checkbox" class="switch-checkbox" (click)="updateAttendance()" [checked]="showAttendance" />
       </td>
     </tr>
     <tr>
       <td>Show Remarks</td>
       <td style="padding-top: 10px;margin-left: 10px;">
-        <input type="checkbox" class="switch-checkbox" [checked]="showRemarks" />
+        <input type="checkbox" class="switch-checkbox" (click)="updateRemarks()" [checked]="showRemarks" />
       </td>
     </tr>
   </table>

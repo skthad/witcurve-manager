@@ -96,6 +96,14 @@ export class ExamReportCardSettingsDialogComponent  implements OnInit {
     data.isShowGradesMarksValid = (data.showGradesOnly || data.showMarksOnly);
   }
 
+  updateRemarks() {
+    this.showRemarks = !this.showRemarks;
+  }
+
+  updateAttendance() {
+    this.showAttendance = !this.showAttendance;
+  }
+
   onMarksChange() {
     this.totalMarks = 0;
     this.examReportDetails.forEach((data) => {
@@ -125,6 +133,7 @@ export class ExamReportCardSettingsDialogComponent  implements OnInit {
   deleteManualEntry(index, data) {
     this.totalManualEntries--;
     this.examReportDetails.splice(index, 1);
+    this.onMarksChange();
     if (data.id) {
       this.deleteManualEntriesIds.push(data.id);
     }
@@ -132,10 +141,6 @@ export class ExamReportCardSettingsDialogComponent  implements OnInit {
 
   checkValidity() {
     let isValid = true;
-    if (this.totalMarks !== 100) {
-      isValid = false;
-      return false;
-    }
     this.examReportDetails.forEach((data) => {
       if (data.fieldType === 'MANUAL_ENTRY' || data.fieldType === 'MAIN') {
         if (!data.isShowGradesMarksValid) {
@@ -185,10 +190,17 @@ export class ExamReportCardSettingsDialogComponent  implements OnInit {
         }
       });
       this.examService.createOrUpdateReportCardExam(data, this.examId).subscribe(() => {
-        this.examService.deleteManualEntryReportCardDesignsByIds(this.deleteManualEntriesIds).subscribe(() => {
+        if (this.deleteManualEntriesIds.length > 0) {
+          this.examService.deleteManualEntryReportCardDesignsByIds(this.deleteManualEntriesIds).subscribe(() => {
+            this.toastr.success('Added/updated report card', 'Success', {closeButton: true});
+            this.onCancelClick();
+          }, err => {
+            this.toastr.error(err, 'Error', { closeButton: true });
+          });
+        } else {
           this.toastr.success('Added/updated report card', 'Success', {closeButton: true});
           this.onCancelClick();
-        });
+        }
       }, err => {
         this.toastr.error(err, 'Error', { closeButton: true });
       });
