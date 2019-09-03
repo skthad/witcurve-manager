@@ -13,48 +13,7 @@ import {GlobalService} from '../../_service/global.service';
 @Component({
   selector: 'app-results',
   templateUrl: './results.component.html',
-  styleUrls: ['../../academics/exam/list-exam/list-exam.component.scss'],
-  styles: [`
-      .results-container {
-      width: 1000px;
-      margin: auto;
-      margin-top: 20px;
-    }
-    .test-card {
-      padding: 10px 25px;
-      margin-bottom: 10px;
-    }
-    .selected-date {
-      border: 1px solid black;
-      padding: 3px 5px;
-      display: inline-block;
-      border-radius: 25px;
-      margin-right: 10px;
-      margin-bottom: 7px;
-      font-size: 12px;
-    }
-    .exam-card, .test-card {
-      border-right: 20px solid;
-    }
-    .exam-mat-content {
-      position: relative;
-    }
-    .exam-status-img {
-      position: absolute;
-      top: -7px;
-      right: 20px;
-    }
-    .exam-status-img img {
-      width: 130px;
-    }
-    .test-status-img img {
-      width: 130px;
-      height: 137px;
-    }
-    .conducted-border {
-      border-color: #FCD76B;
-    }
-  `]
+  styleUrls: ['../../academics/exam/list-exam/list-exam.component.scss', './results.scss'],
 })
 export class ResultsComponent implements OnInit {
   userContext: any;
