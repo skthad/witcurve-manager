@@ -11,6 +11,7 @@ import { StandardService } from '../../../_service/standard.service';
 import { SettingsService } from '../../../_service/settings.service';
 import { GlobalService } from '../../../_service/global.service';
 import {Subscription} from 'rxjs';
+import {StaffService} from '../../../_service/staff.service';
 
 @Component({
   selector: 'app-create-periodic-tests',
@@ -45,7 +46,7 @@ export class CreatePeriodicTestsComponent implements OnInit, OnDestroy {
   isView = false;
   testDetailsAviabale = false;
   /***This wil be updated for edit mode tests***/
-  /***grade: {date: [{courseTeacher: courseTeacher, id: id, fullMarks: num}]}*/
+  /***grade: {date: [{course: course, id: id, fullMarks: num}]}*/
   existingCoursesData = {};
 
   /***This is used in edit mode, when a existing class is unselected***/
@@ -167,7 +168,7 @@ export class CreatePeriodicTestsComponent implements OnInit, OnDestroy {
         this.finalPeriodicTestData[test.grade][dt] = [];
       }
       const obj = {
-        courseTeacher: test.courseTeacher,
+        course: test.course,
         id: test.id,
         fullMarks: test.fullMarks,
       };
@@ -670,12 +671,13 @@ export class TestCourseAllocationDialogComponent implements OnInit {
   testDec;
   schoolInfoId;
   dates;
-  courseTeachersForGrade;
-  courseTeachersIdsWithCourse = {};
+  coursesForGrade;
+  /****{courseId: {...courseObject}}*/
+  courseIdsWithCourse = {};
   periodicSlots = {};
   moment = moment;
   periodicTestBindingId;
-  /***This is date: [{courseTeacher: courseTeacher, id: testId, fullMarks: num}]***/
+  /***This is date: [{course: course, id: testId, fullMarks: num}]***/
   existingCoursesData;
   deleteTestIds = [];
   classesIdWithNames = {};
@@ -684,6 +686,7 @@ export class TestCourseAllocationDialogComponent implements OnInit {
     public dialogRef: MatDialogRef<TestCourseAllocationDialogComponent>,
     private toastr: ToastrService,
     private standardService: StandardService,
+    private staffService: StaffService,
     private globalConstantService: GlobalConstantsService,
     @Inject(MAT_DIALOG_DATA) public data: any
   ) {}
@@ -702,32 +705,32 @@ export class TestCourseAllocationDialogComponent implements OnInit {
     this.dates.map((date) => {
       if (!this.existingCoursesData || !this.existingCoursesData[date]) {
         /***Means a new one***/
-        this.periodicSlots[date] = {courseTeacherIds: [null], fullMarks: [null], testIds: [null]};
+        this.periodicSlots[date] = {courseIds: [null], fullMarks: [null], testIds: [null]};
       } else {
         this.periodicSlots[date] = {};
-        const courseTeacherIds = [];
+        const courseIds = [];
         const fullMarks = [];
         const testIds = [];
         for (const data of this.existingCoursesData[date]) {
           /***Means course doesnot exist for this date, but testId is there***/
-          if (data.courseTeacher) {
-            courseTeacherIds.push(data.courseTeacher.id);
+          if (data.course) {
+            courseIds.push(data.course.id);
           } else {
-            courseTeacherIds.push(null);
+            courseIds.push(null);
           }
           fullMarks.push(data.fullMarks);
           testIds.push(data.id);
         }
-        this.periodicSlots[date] = {courseTeacherIds: courseTeacherIds, fullMarks: fullMarks, testIds: testIds};
+        this.periodicSlots[date] = {courseIds: courseIds, fullMarks: fullMarks, testIds: testIds};
       }
     });
 
-    this.courseTeachersIdsWithCourse = {};
-    this.standardService.getACourseUniqueActiveCoursTeachersByGradeAndSchoolInfoId(this.schoolInfoId, this.selectedGrade)
+    this.courseIdsWithCourse = {};
+    this.staffService.getCourseBySchoolInfoAndGrade(this.selectedGrade, this.schoolInfoId)
       .subscribe((data) => {
-      this.courseTeachersForGrade = data;
-      for (const courseTeacher of data) {
-        this.courseTeachersIdsWithCourse[courseTeacher.id] = courseTeacher.course;
+      this.coursesForGrade = data;
+      for (const course of data) {
+        this.courseIdsWithCourse[course.id] = course;
       }
     });
   }
@@ -737,22 +740,22 @@ export class TestCourseAllocationDialogComponent implements OnInit {
   }
 
   deleteCourseForDate(date, index) {
-    if (this.periodicSlots[date]['courseTeacherIds'].length > 1) {
-      this.periodicSlots[date]['courseTeacherIds'].splice(index, 1);
+    if (this.periodicSlots[date]['courseIds'].length > 1) {
+      this.periodicSlots[date]['courseIds'].splice(index, 1);
       this.periodicSlots[date]['fullMarks'].splice(index, 1);
     } else {
-      this.periodicSlots[date]['courseTeacherIds'] = [null];
+      this.periodicSlots[date]['courseIds'] = [null];
       this.periodicSlots[date]['fullMarks'] = [null];
     }
     /***This means it already existing course in this test***/
-    /***added index because, if no course is selected, then that testId should be sent to backend without courseTeacherId***/
+    /***added index because, if no course is selected, then that testId should be sent to backend without courseId***/
     if (index > 0 && this.periodicSlots[date]['testIds'][index]) {
       this.deleteTestIds.push(this.periodicSlots[date]['testIds'][index]);
       this.periodicSlots[date]['testIds'].splice(index, 1);
     } else if (index === 0) {
       let anotherTestIdExist = false;
       for (let i = 0; i < this.periodicSlots[date]['testIds'].length; i++) {
-        /***Means there are others test with courseTeacherId on the sae date, so we can delete the first one***/
+        /***Means there are others test with courseId on the sae date, so we can delete the first one***/
         if (i > 0 && this.periodicSlots[date]['testIds'][i]) {
           anotherTestIdExist = true;
           this.deleteTestIds.push(this.periodicSlots[date]['testIds'][index]);
@@ -773,7 +776,7 @@ export class TestCourseAllocationDialogComponent implements OnInit {
   }
 
   addCourseDropDownForDate(date) {
-    this.periodicSlots[date]['courseTeacherIds'].push(null);
+    this.periodicSlots[date]['courseIds'].push(null);
     this.periodicSlots[date]['fullMarks'].push(null);
     this.periodicSlots[date]['testIds'].push(null);
   }
@@ -805,21 +808,21 @@ export class TestCourseAllocationDialogComponent implements OnInit {
       if (!datesData[date]) {
         datesData[date] = [];
       }
-      const courseTeacherIds = this.periodicSlots[date]['courseTeacherIds'];
-      /***courseTeacherIds.length number of courses selected for this date****/
-      if (courseTeacherIds.length > 0 && courseTeacherIds[0]) {
-        for (let i = 0; i < courseTeacherIds.length; i++) {
-          if (courseTeacherIds[i]) {
+      const courseIds = this.periodicSlots[date]['courseIds'];
+      /***courseIds.length number of courses selected for this date****/
+      if (courseIds.length > 0 && courseIds[0]) {
+        for (let i = 0; i < courseIds.length; i++) {
+          if (courseIds[i]) {
             const obj = {
               ...basicData,
               'fullMarks': this.periodicSlots[date]['fullMarks'][i],
               date: date,
-              'courseTeacher': {
-                'id': courseTeacherIds[i]
+              'course': {
+                'id': courseIds[i]
               },
               bindingId: this.periodicTestBindingId,
             };
-            /***This means it already existing course in this test***/
+            /***This means it has already existing course in this test***/
             if (this.periodicSlots[date]['testIds'][i]) {
               // for (const existingCourseData of this.existingCoursesData[date]) {
               //   if (this.periodicSlots[date]['testIds'][i] === existingCourseData.id) {
@@ -831,12 +834,11 @@ export class TestCourseAllocationDialogComponent implements OnInit {
               // }
             }
             data.push(obj);
-            obj['courseTeacher']['course'] = this.courseTeachersIdsWithCourse[obj['courseTeacher'].id];
             datesData[date].push(obj);
           }
         }
       } else {
-        /***Means no course is selected for this date, so add existing data(testId) without courseTeacherId***/
+        /***Means no course is selected for this date, so add existing data(testId) without courseId***/
         const obj = {
           ...basicData,
           date: date,

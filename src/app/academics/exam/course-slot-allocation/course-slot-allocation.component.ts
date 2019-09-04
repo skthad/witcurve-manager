@@ -274,7 +274,6 @@ export class CourseSlotAllocationComponent implements OnInit, OnChanges {
       }
     });
     this.dateSlotsObj[grade].dateSlots = dateSlots;
-    console.log(dateSlots);
   }
 
   getFormattedTime(time) {

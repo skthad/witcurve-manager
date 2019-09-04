@@ -1,31 +1,52 @@
 <div class="test-cards-main margin-top-15">
   <div *ngIf="periodicTestsData && periodicTestsData.length > 0">
-    <mat-form-field>
-      <mat-select placeholder="Select Periodic Test"
-                  [(ngModel)]="periodicTestDetails">
-        <ng-container *ngFor="let test of periodicTestsData">
-          <mat-option
-            [value]="test">
-            {{test.name}}</mat-option>
-        </ng-container>
-      </mat-select>
-    </mat-form-field>
-    <div *ngIf="periodicTestDetails.bindingId" class="margin-top-15">
-      <h2><b>{{periodicTestDetails['name']}}</b></h2>
-      <div class="test-description">
-        {{periodicTestDetails['description']}}
-      </div>
-      <div class="margin-top-5" *ngIf="periodicTestDetails['grades']">Classes applicable:
-        <span *ngFor="let grade of periodicTestDetails['grades']; let $i = index;">{{grade}}
-          <span *ngIf="$i !== periodicTestDetails['grades'].length - 1">, </span>
-        </span>
-      </div>
-      <div *ngIf="periodicTestDetails['dateList']" class="margin-top-10">Selected dates:</div>
-      <div *ngFor="let date of periodicTestDetails['dateList']" class="inline-block">
-        <view-calendar [date]="date"></view-calendar>
-      </div>
-      <div class="margin-top-5" *ngIf="!periodicTestDetails['grades']">No class added</div>
-      <div class="clearfix"></div>
+    <mat-card class="test-card" *ngFor="let test of periodicTestsData;let $i = index"
+              [ngClass]="!isTestLastDateAfterToday(test) ? 'conducted-border':
+      (isTestFirstDateAfterToday(test)? 'published-border': 'in-progress-border')">
+      <mat-card-content>
+        <div style="display: flex; align-items: center">
+          <div style="flex: 1 1 80%">
+            <div class="test-time-details">
+              <b>{{test.name}}</b>&nbsp;&nbsp;
+            </div>
+            <div class="test-description">
+              {{test.description}}
+            </div>
+            <div *ngIf="test.grades" class="margin-top-5 grade-list-label-div">Classes applicable:
+              <div *ngFor="let grade of test.grades;" class="grades-list-label" [title]="grade">{{grade}}</div>
+            </div>
+            <div *ngIf="!test.grades" class="margin-top-5">No class added</div>
+            <div *ngIf="test.dateList" class="margin-top-10">Selected dates:</div>
+            <div *ngFor="let date of test.dateList" class="inline-block">
+              <view-calendar [date]="date"></view-calendar>
+            </div>
+            <div class="test-footer-view">
+              <button mat-raised-button class="btn-primary-border padding-sides-45 primary-btn-blue"
+                      (click)="editReportCardSettings(test, true)">View</button>
+              <button mat-raised-button class="btn-primary-border padding-sides-45 primary-btn-blue"
+                      (click)="editReportCardSettings(test, true)">Edit</button>
+            </div>
+          </div>
+          <div class="test-status-img"  style="flex: 1 1 20%">
+            <ng-container *ngIf="isTestFirstDateAfterToday(test)">
+              <img src="../../../../assets/images/published.png" alt="Pu"/>
+            </ng-container>
+            <ng-container *ngIf="!isTestFirstDateAfterToday(test) && isTestLastDateAfterToday(test)">
+              <img src="../../../../assets/images/in-progress.png" style="width: 140px; height: 159px;" alt="P"/>
+            </ng-container>
+            <ng-container *ngIf="!isTestLastDateAfterToday(test)">
+              <img src="../../../../assets/images/conducted.png" alt="C"/>
+            </ng-container>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <div class="pagination-div">
+      <mat-paginator [showFirstLastButtons]="true" [length]="totalTestElements"
+                     [pageSize]="testSize"
+                     (page)="testPageChanged($event)">
+      </mat-paginator>
     </div>
   </div>
 </div>

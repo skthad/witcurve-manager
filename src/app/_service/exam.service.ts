@@ -70,8 +70,16 @@ export class ExamService {
     return this.http.get<any>(`${environment.apiUrl}/api/student-marks/exams/${examId}?ecdId=${ecdId}&standardId=${stdId}`);
   }
 
+  getStudentMarksByExamIdEcdIdRcdIdAndStandardId(examId, ecdId, rcdId, stdId) {
+    return this.http.get<any>(`${environment.apiUrl}/api/student-marks/exams/${examId}?ecdId=${ecdId}&standardId=${stdId}&rcdId=${rcdId}`);
+  }
+
   getStudentMarksByEventId(eventId) {
     return this.http.get<any>(`${environment.apiUrl}/api/student-marks/events/${eventId}`);
+  }
+
+  getStudentMarksByEventIdAndRcdId(eventId, rcdId) {
+    return this.http.get<any>(`${environment.apiUrl}/api/student-marks/events/${eventId}?rcdId=${rcdId}`);
   }
 
   publishStudentMarksByEventId(eventId) {
@@ -91,8 +99,16 @@ export class ExamService {
     return this.http.post<any>(`${environment.apiUrl}/api/student-marks?eventId=${eventId}`, body);
   }
 
+  createStudentMarksForTestManualFields(body, eventId, rcdId) {
+    return this.http.post<any>(`${environment.apiUrl}/api/student-marks?eventId=${eventId}&rcdId=${rcdId}`, body);
+  }
+
   createStudentMarksForExam(body, ecdId) {
     return this.http.post<any>(`${environment.apiUrl}/api/student-marks?ecdId=${ecdId}`, body);
+  }
+
+  createStudentMarksForExamManualFields(body, ecdId, rcdId) {
+    return this.http.post<any>(`${environment.apiUrl}/api/student-marks?ecdId=${ecdId}&rcdId=${rcdId}`, body);
   }
 
   updateStudentMarksForExam(body) {
@@ -142,5 +158,17 @@ export class ExamService {
 
   publishExamMarksForSlotsByGradeAndExamId(grade, examId) {
     return this.http.patch<any>(`${environment.apiUrl}/api/general-slot-details/exam/publish-marks?grade=${grade}&examId=${examId}`, {});
+  }
+
+  getReportCardDesignByExam(examId) {
+    return this.http.get<any>(`${environment.apiUrl}/api/report-card-designs?examId=${examId}`);
+  }
+
+  createOrUpdateReportCardExam(body, examId) {
+    return this.http.post<any>(`${environment.apiUrl}/api/report-card-designs?examId=${examId}`, body);
+  }
+
+  deleteManualEntryReportCardDesignsByIds(ids) {
+    return this.http.delete<any>(`${environment.apiUrl}/api/report-card-designs?ids=${ids}`);
   }
 }

@@ -67,7 +67,6 @@ export class ViewCalendarComponent implements OnInit, OnChanges {
       this.month = d.format('M');
       this.day   = d.format('D');
       this.year  = d.format('YYYY');
-      console.log(this);
     }
   }
 }

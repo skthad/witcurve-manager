@@ -1,78 +1,56 @@
 <div class="exam-cards-main margin-top-15">
   <div *ngIf="examsData && examsData.length > 0">
-    <mat-form-field>
-      <mat-select placeholder="Select Exam"
-                  [(ngModel)]="examDetails"
-      (selectionChange)="onExamChange()">
-        <ng-container *ngFor="let exam of examsData">
-          <mat-option
-            [value]="exam">
-            {{exam.name}}</mat-option>
-        </ng-container>
-      </mat-select>
-    </mat-form-field>
-    <div *ngIf="examDetails.id" class="margin-top-15">
-      <h2><b>{{examDetails['name']}}</b></h2>
-      <p>{{moment(examDetails['startDate']).format('MMM Do, YYYY')}}
-        &nbsp;-&nbsp;
-        {{moment(examDetails['endDate']).format('MMM Do, YYYY')}}
-      </p>
-      <hr>
-      <div *ngIf="examDetails['grades']" class="margin-top-10 margin-bottom-10  grade-list-label-div">Classes applicable:
-        <div *ngFor="let grade of examDetails['grades'];" class="grades-list-label" [title]="grade">{{grade}}</div>
+    <mat-card class="exam-card exam-list" *ngFor="let exam of examsData"
+              [ngClass]="exam.status === 'PUBLISHED' && !isExamDateAfterToday(exam) ? 'conducted-border':
+      (exam.status === 'PUBLISHED' && isExamDateAfterToday(exam)? 'published-border':
+      (exam.status === 'DRAFT'? 'draft-border':
+      (exam.status === 'RESULTS_DECLARED' && !isExamDateAfterToday(exam) ? 'results-declared-border' : '')))">
+      <mat-card-header class="exam-header">
+        <mat-card-title>
+          {{exam.name}}
+        </mat-card-title>
+      </mat-card-header>
+      <mat-card-content class="exam-mat-content">
+        <div class="exam-content">
+          <div>{{formatDate(exam.startDate)}} &nbsp;-&nbsp; {{formatDate(exam.endDate)}}</div>
+          <hr>
+          <div *ngIf="exam.grades" class="grade-list-label-div">Classes applicable:
+            <div *ngFor="let grade of exam.grades;" class="grades-list-label" [title]="grade">{{grade}}</div>
+          </div>
+          <div *ngIf="!exam.grades">No class added</div>
+        </div>
+        <div class="clearfix"></div>
+        <div class="exam-status-img">
+          <ng-container *ngIf="exam.status === 'PUBLISHED' && !isExamDateAfterToday(exam)">
+            <img src="../../../../assets/images/conducted.png" alt="C"/>
+          </ng-container>
+          <ng-container *ngIf="exam.status === 'RESULTS_DECLARED' && !isExamDateAfterToday(exam)">
+            <img src="../../../../assets/images/results-declared.png" style="padding-top: 10px;"  alt="D"/>
+          </ng-container>
+          <ng-container *ngIf="exam.status === 'PUBLISHED' && isExamDateAfterToday(exam)">
+            <img src="../../../../assets/images/published.png" alt="Pu"/>
+          </ng-container>
+          <ng-container *ngIf="exam.status === 'DRAFT'">
+            <img src="../../../../assets/images/draft.png" alt="Dr"/>
+          </ng-container>
+        </div>
+      </mat-card-content>
+      <div class="exam-footer-view" *ngIf="exam.status !== 'RESULTS_DECLARED'">
+        <button mat-raised-button class="btn-primary-border padding-sides-45 primary-btn-blue"
+                (click)="editReportCard(exam, true)">View</button>
+        <button mat-raised-button class="btn-primary-border padding-sides-45 primary-btn-blue"
+                (click)="editReportCard(exam)">Edit</button>
       </div>
-      <div class="margin-top-5" *ngIf="!examDetails['grades']">No class added</div>
-      <div class="clearfix"></div>
+      <div class="exam-footer-view" *ngIf="exam.status === 'RESULTS_DECLARED'">
+        <button mat-raised-button class="btn-primary-border padding-sides-45 primary-btn-blue"
+                (click)="editReportCard(exam)">View</button>
+      </div>
+    </mat-card>
+    <div class="pagination-div">
+      <mat-paginator #paginator [showFirstLastButtons]="true" [length]="totalElements"
+                     [pageSize]="size"
+                     (page)="pageChanged($event)">
+      </mat-paginator>
     </div>
   </div>
 </div>
-<table *ngIf="examDetails.id" class="table table-bordered" cellspacing="0">
-  <thead>
-  <tr>
-    <th>Name</th>
-    <th>Short Form Notation</th>
-    <th>Marks Normalisation</th>
-    <th>Show Marks</th>
-    <th>Show grade</th>
-  </tr>
-  </thead>
-  <tbody>
-  <ng-container *ngFor="let data of examDetails.reportData">
-    <tr *ngIf="data.fieldType === 'MAIN' || data.fieldType === 'MANUAL_ENTRY'">
-      <ng-container *ngIf="data.fieldType !== 'MANUAL_ENTRY'">
-        <td>{{data.name}}</td>
-        <td>{{data.shortForm}}</td>
-      </ng-container>
-      <ng-container *ngIf="data.fieldType === 'MANUAL_ENTRY'">
-        <td>
-          <mat-form-field >
-            <input matInput placeholder="Name" type="text" [(ngModel)]="data.name">
-          </mat-form-field>
-        </td>
-        <td>
-          <mat-form-field >
-            <input matInput placeholder="ShortForm" type="text" [(ngModel)]="data.shortForm">
-          </mat-form-field>
-        </td>
-      </ng-container>
-
-      <td>
-        <mat-form-field >
-          <input matInput placeholder="Marks" type="number" [(ngModel)]="data.marks">
-        </mat-form-field>
-      </td>
-      <td>
-        <input type="checkbox" class="switch-checkbox" (click)="updateShowGrades(data)" [checked]="data.showGrades">
-      </td>
-      <td>
-        <input type="checkbox" class="switch-checkbox" (click)="updateShowMarks(data)" [checked]="data.showMarks">
-      </td>
-    </tr>
-  </ng-container>
-  <tr *ngIf="totalManualEntries < maxManualEntries">
-    <td [colSpan]="5">
-      <button mat-raised-button class="btn-primary padding-sides-45" (click)="addNewEntry()">Add New Entry</button>
-    </td>
-  </tr>
-  </tbody>
-</table>
