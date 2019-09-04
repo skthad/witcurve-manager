@@ -143,8 +143,8 @@ export class PeriodicTestSyllabusDialogComponent implements OnInit {
   updateTeachersVisibleDates() {
     this.teacherVisibleDates = [];
     for (const res of this.periodicTest) {
-      if (res && res.courseTeacher && !this.teacherVisibleDates.includes(res.date) && this.periodicTestGrades.includes(res.grade)) {
-        if (this.teacherCourseIds.includes(res.courseTeacher.course.id)) {
+      if (res && res.course && !this.teacherVisibleDates.includes(res.date) && this.periodicTestGrades.includes(res.grade)) {
+        if (this.teacherCourseIds.includes(res.course.id)) {
           this.teacherVisibleDates.push(res.date);
         }
       }
@@ -190,26 +190,26 @@ export class PeriodicTestSyllabusDialogComponent implements OnInit {
       this.gradesWithMasterSubjects[grade] = {};
     }
     for (const res of this.periodicTest) {
-      if (res && res.courseTeacher && this.selectedDate === res.date && this.gradesWithMasterSubjects[res.grade]) {
-        const masterSubject = res.courseTeacher.course.masterSubject.trim();
+      if (res && res.course && this.selectedDate === res.date && this.gradesWithMasterSubjects[res.grade]) {
+        const masterSubject = res.course.masterSubject.trim();
         if (!this.periodicTestMasterSubject.includes(masterSubject)) {
           /***If admin all masterSubjects are added***/
           if (!this.isTeachingStaff) {
             this.periodicTestMasterSubject.push(masterSubject);
           } else {
             /***If teachers checking masterSubjects from teacher standardMap***/
-            if (this.teacherCourseIds.includes(res.courseTeacher.course.id)) {
+            if (this.teacherCourseIds.includes(res.course.id)) {
               this.periodicTestMasterSubject.push(masterSubject);
             }
           }
         }
-        if (!this.isTeachingStaff || (this.isTeachingStaff && this.teacherCourseIds.includes(res.courseTeacher.course.id))) {
+        if (!this.isTeachingStaff || (this.isTeachingStaff && this.teacherCourseIds.includes(res.course.id))) {
           if (!this.gradesWithMasterSubjects[res.grade][masterSubject]) {
             this.gradesWithMasterSubjects[res.grade][masterSubject] = [];
           }
           this.gradesWithMasterSubjects[res.grade][masterSubject].push(
             {
-              course: {...res.courseTeacher.course},
+              course: {...res.course},
               id: res.id,
               fullMarks: res.fullMarks,
               description: res.description,
