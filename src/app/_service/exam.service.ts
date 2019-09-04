@@ -78,6 +78,10 @@ export class ExamService {
     return this.http.get<any>(`${environment.apiUrl}/api/student-marks/events/${eventId}`);
   }
 
+  getStudentMarksByEventIdAndRcdId(eventId, rcdId) {
+    return this.http.get<any>(`${environment.apiUrl}/api/student-marks/events/${eventId}?rcdId=${rcdId}`);
+  }
+
   publishStudentMarksByEventId(eventId) {
     return this.http.put<any>(`${environment.apiUrl}/api/student-marks/events/${eventId}`, null);
   }
@@ -93,6 +97,10 @@ export class ExamService {
 
   createStudentMarksForTestOrAssignment(body, eventId) {
     return this.http.post<any>(`${environment.apiUrl}/api/student-marks?eventId=${eventId}`, body);
+  }
+
+  createStudentMarksForTestManualFields(body, eventId, rcdId) {
+    return this.http.post<any>(`${environment.apiUrl}/api/student-marks?eventId=${eventId}&rcdId=${rcdId}`, body);
   }
 
   createStudentMarksForExam(body, ecdId) {

@@ -101,11 +101,11 @@
               <th>Name</th>
               <th>
                 <div class="subject-header">
-                  <div class="inline-block">
+                  <div>
                     {{selectedMasterSubject}}&nbsp;&nbsp;<br/>
                     {{selectedCourse}} ({{selectedFullMarks}})
                   </div>
-                  <div class="inline-block">
+                  <div>
                     <span *ngIf="!isDateAfterToday(selectedDate)">
                       <span *ngIf="!isMarksEdit" class="save-att" matTooltip="Add/Edit Marks" (click)="isMarksEdit = true">
                       <i class="fa fa-pencil"></i>&nbsp;Add/Edit Marks</span>
@@ -115,6 +115,19 @@
                   </div>
                 </div>
               </th>
+              <ng-container *ngIf="studentList && studentList.length > 0 && !isLoading">
+                <ng-container *ngFor="let data of testReportManualEntryDetails">
+                  <th *ngIf="data.fieldType === 'MANUAL_ENTRY'">
+                    <div>{{data.shortForm}} ({{data.marks}})</div>
+                    <div>
+                    <span *ngIf="!data.isEdit" class="save-att" style="padding: 5px;" matTooltip="Edit {{data.name}} Marks" (click)="data.isEdit = true">
+                      <i class="fa fa-pencil"></i>&nbsp;Edit</span>
+                      <span *ngIf="data.isEdit" class="save-att" style="padding: 5px;" matTooltip="Save {{data.name}} Marks" (click)="saveCourseManualMarks(data)">
+                      <i class="fa fa-save"></i>&nbsp;Save</span>
+                    </div>
+                  </th>
+                </ng-container>
+              </ng-container>
             </tr>
             </thead>
             <tbody>
@@ -141,6 +154,18 @@
                            [(ngModel)]="studentIdsWithMarksAndCourses[student.id].marks" />
                   </ng-container>
                 </td>
+                <ng-container *ngFor="let data of testReportManualEntryDetails">
+                  <td *ngIf="data.isEdit && studentIdsWithMarksAndCourses[student.id]['rcdId' + data.id]">
+                    <input type="text" class="course-marks"
+                           [(ngModel)]="studentIdsWithMarksAndCourses[student.id]['rcdId' + data.id].marks" />
+                  </td>
+                  <td *ngIf="!data.isEdit && studentIdsWithMarksAndCourses[student.id]['rcdId' + data.id]">
+                    {{studentIdsWithMarksAndCourses[student.id]['rcdId' + data.id].marks}}
+                  </td>
+                  <td *ngIf="!studentIdsWithMarksAndCourses[student.id]['rcdId' + data.id]">
+
+                  </td>
+                </ng-container>
               </tr>
             </ng-container>
             <ng-container *ngIf="!studentList || studentList.length === 0">

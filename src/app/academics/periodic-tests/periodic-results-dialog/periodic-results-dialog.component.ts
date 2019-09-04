@@ -8,6 +8,7 @@ import { SyllabusService } from 'src/app/_service/syllabus.service';
 import { SettingsService } from 'src/app/_service/settings.service';
 import { GlobalService } from 'src/app/_service/global.service';
 import * as moment from 'moment';
+import {StaffService} from '../../../_service/staff.service';
 
 @Component({
   selector: 'periodic-results-dialog',
@@ -100,10 +101,12 @@ export class PeriodicResultsDialogComponent implements OnInit, OnDestroy {
   subscriptionList: Subscription[] = [];
   teacherVisibleDates = [];
 
+  testReportManualEntryDetails = [];
   constructor(
     public dialogRef: MatDialogRef<PeriodicResultsDialogComponent>,
     private toastr: ToastrService,
     private examService: ExamService,
+    private staffService: StaffService,
     private syllabusService: SyllabusService,
     private settingsService: SettingsService,
     private globalService: GlobalService,
@@ -138,6 +141,18 @@ export class PeriodicResultsDialogComponent implements OnInit, OnDestroy {
         });
       }
     });
+    this.staffService.getReportCardDesignByPeriodicTest(this.periodicTestBindingId).subscribe((res) => {
+      // @ts-ignore
+      if (res && res.length > 0) {
+        // @ts-ignore
+        res.forEach((data) => {
+          if (data.fieldType === 'MANUAL_ENTRY') {
+            data.isEdit = false;
+            this.testReportManualEntryDetails.push(data);
+          }
+        });
+      }
+    });
   }
 
   // To check which dates has the courses that this teacher is teaching
@@ -150,7 +165,6 @@ export class PeriodicResultsDialogComponent implements OnInit, OnDestroy {
         }
       }
     }
-    console.log(this.teacherVisibleDates);
   }
 
   dateSelected(date) {
@@ -230,20 +244,27 @@ export class PeriodicResultsDialogComponent implements OnInit, OnDestroy {
     this.studentIdsWithMarksAndCourses = {};
     const requests = [this.studentService.getStudentByStandardId(this.selectedStandardId)];
     requests.push(this.examService.getStudentMarksByEventId(this.selectedEventId));
-    forkJoin(requests).subscribe(([res1, res2]) => {
-      if (res1) {
-        this.isStudentsAvailable = res1.length === 0;
-        this.studentList = res1;
+    for (const de of this.testReportManualEntryDetails) {
+      requests.push(this.examService.getStudentMarksByEventIdAndRcdId(
+        this.selectedEventId, de.id));
+    }
+    forkJoin(requests).subscribe((res) => {
+      if (res[0]) {
+        this.isStudentsAvailable = res[0].length === 0;
+        this.studentList = res[0];
         for (const student of this.studentList) {
           this.studentIdsWithMarksAndCourses[student.id] = {
             student: student,
           };
+          for (const de of this.testReportManualEntryDetails) {
+            this.studentIdsWithMarksAndCourses[student.id][`rcdId${de.id}`] = {};
+          }
         }
       } else {
         this.isStudentsAvailable = false;
       }
-      if (res2) {
-        for (const d of res2) {
+      if (res[1]) {
+        for (const d of res[1]) {
           if (this.studentIdsWithMarksAndCourses[d.studentId]) {
             this.studentIdsWithMarksAndCourses[d.studentId].marks = d.marks !== -1 ? d.marks : null;
             /**Added to check marks are removed while editing***/
@@ -252,11 +273,55 @@ export class PeriodicResultsDialogComponent implements OnInit, OnDestroy {
           }
         }
       }
+      let index = 1;
+      for (const de of this.testReportManualEntryDetails) {
+        index++;
+        for (const d of res[index]) {
+          this.studentIdsWithMarksAndCourses[d.studentId][`rcdId${de.id}`].marks = d.marks !== -1 ? d.marks : null;
+          /**Added to check marks are removed while editing***/
+          this.studentIdsWithMarksAndCourses[d.studentId][`rcdId${de.id}`].marksCopy = d.marks !== -1 ? d.marks : null;
+          this.studentIdsWithMarksAndCourses[d.studentId][`rcdId${de.id}`].studentMarksId = d.id;
+        }
+      }
       this.isLoading = false;
     }, err => {
       this.toastr.error(err, 'Error', { closeButton: true });
       this.closeGradeDetails();
     });
+  }
+
+  /*
+  * data is element of testReportManualEntryDetails array
+  * */
+  saveCourseManualMarks(data) {
+    const studentsMarksObj = [];
+    const students = Object.keys(this.studentIdsWithMarksAndCourses);
+    const fullMarks = data.marks;
+    let hasError = false;
+    for (const studentId of students) {
+      const studentMarksObj = this.getManualFieldStudentMarksObj(studentId, data.id);
+      if (studentMarksObj) {
+        if (studentMarksObj.marks <= fullMarks) {
+          studentsMarksObj.push(studentMarksObj);
+        } else {
+          this.toastr.error(`Maximum marks for ${data.name} is ${fullMarks}`, 'Error', { closeButton: true });
+          hasError = true;
+          break;
+        }
+      }
+    }
+    if (!hasError && studentsMarksObj.length > 0) {
+      this.examService.createStudentMarksForTestManualFields(studentsMarksObj, this.selectedEventId, data.id).subscribe(() => {
+        this.toastr.success(`Exam marks updated`, 'Success', { closeButton: true });
+        this.isMarksEdit = false;
+        this.settingsService.getPeriodicTestEventsByBindingId(this.periodicTestBindingId).subscribe((res) => {
+          this.periodicTest = res;
+          this.updateTestCourseDetails();
+        });
+      }, err => {
+        this.toastr.error(err, 'Error', { closeButton: true });
+      });
+    }
   }
 
   saveCourseMarks() {
@@ -303,6 +368,25 @@ export class PeriodicResultsDialogComponent implements OnInit, OnDestroy {
           id: this.selectedEventId
         },
         id: this.studentIdsWithMarksAndCourses[studentId].studentMarksId,
+      };
+    }
+    return null;
+  }
+
+  getManualFieldStudentMarksObj(studentId, rcdId) {
+    if (this.studentIdsWithMarksAndCourses[studentId][`rcdId${rcdId}`].marks ||
+      this.studentIdsWithMarksAndCourses[studentId][`rcdId${rcdId}`].marks === 0 ||
+      (this.studentIdsWithMarksAndCourses[studentId][`rcdId${rcdId}`].marks === null &&
+        (this.studentIdsWithMarksAndCourses[studentId][`rcdId${rcdId}`].marksCopy ||
+          this.studentIdsWithMarksAndCourses[studentId][`rcdId${rcdId}`].marksCopy === 0))) {
+      return {
+        studentId: studentId,
+        marks: this.studentIdsWithMarksAndCourses[studentId][`rcdId${rcdId}`].marks !== null ?
+          this.studentIdsWithMarksAndCourses[studentId][`rcdId${rcdId}`].marks : -1,
+        periodicTestCourseDetailsDTO: {
+          id: this.selectedEventId
+        },
+        id: this.studentIdsWithMarksAndCourses[studentId][`rcdId${rcdId}`].studentMarksId,
       };
     }
     return null;
