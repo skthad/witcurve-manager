@@ -126,15 +126,19 @@
                   </ng-container>
                 </td>
                 <ng-container *ngFor="let data of examReportManualEntryDetails">
-                  <td *ngIf="data.isEdit && studentIdsWithMarksAndCourses[student.id]['rcdId' + data.id]">
-                    <input type="text" class="course-marks"
-                           [(ngModel)]="studentIdsWithMarksAndCourses[student.id]['rcdId' + data.id].marks" />
-                  </td>
-                  <td *ngIf="!data.isEdit && studentIdsWithMarksAndCourses[student.id]['rcdId' + data.id]">
-                    {{studentIdsWithMarksAndCourses[student.id]['rcdId' + data.id].marks}}
-                  </td>
-                  <td *ngIf="!studentIdsWithMarksAndCourses[student.id]['rcdId' + data.id]">
-
+                  <td class="course-mark-td">
+                    <ng-container *ngIf="(studentIdsWithMarksAndCourses[student.id]['rcdId' + data.id].marks ||
+                      studentIdsWithMarksAndCourses[student.id]['rcdId' + data.id].marks === 0) && !data.isEdit">
+                      {{studentIdsWithMarksAndCourses[student.id]['rcdId' + data.id].marks}}
+                    </ng-container>
+                    <ng-container *ngIf="!studentIdsWithMarksAndCourses[student.id]['rcdId' + data.id].marks &&
+                    studentIdsWithMarksAndCourses[student.id]['rcdId' + data.id].marks !== 0 && !data.isEdit">
+                      ---
+                    </ng-container>
+                    <ng-container *ngIf="data.isEdit">
+                      <input type="number" class="course-marks" [min]="0" [max]="data.marks"
+                             [(ngModel)]="studentIdsWithMarksAndCourses[student.id]['rcdId' + data.id].marks" />
+                    </ng-container>
                   </td>
                 </ng-container>
               </tr>

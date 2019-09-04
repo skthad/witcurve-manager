@@ -313,7 +313,7 @@ export class PeriodicResultsDialogComponent implements OnInit, OnDestroy {
     if (!hasError && studentsMarksObj.length > 0) {
       this.examService.createStudentMarksForTestManualFields(studentsMarksObj, this.selectedEventId, data.id).subscribe(() => {
         this.toastr.success(`Exam marks updated`, 'Success', { closeButton: true });
-        this.isMarksEdit = false;
+        data.isEdit = false;
         this.settingsService.getPeriodicTestEventsByBindingId(this.periodicTestBindingId).subscribe((res) => {
           this.periodicTest = res;
           this.updateTestCourseDetails();
