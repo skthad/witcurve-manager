@@ -198,7 +198,7 @@ export class ExamReportCardSettingsDialogComponent  implements OnInit {
             this.toastr.error(err, 'Error', { closeButton: true });
           });
         } else {
-          this.toastr.success('Added/updated report card', 'Success', {closeButton: true});
+          this.toastr.success('Added/Updated report card', 'Success', {closeButton: true});
           this.onCancelClick();
         }
       }, err => {

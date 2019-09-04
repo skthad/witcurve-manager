@@ -86,12 +86,6 @@ export class ExamReportCardSettingsComponent implements OnInit {
         schoolInfoId: this.schoolInfoId,
       }
     });
-
-    dialogRef.afterClosed().subscribe(result => {
-      if (result) {
-        console.log('Marks Posted');
-      }
-    });
   }
 
 }

@@ -431,4 +431,16 @@ export class StaffService {
     const serviceUrl = `${environment.apiUrl}/api/events/attendance?fromDate=${fromDate}&toDate=${toDate}&staffId=${staffId}`;
     return this.http.get<any[]>(serviceUrl);
   }
+
+  getReportCardDesignByPeriodicTest(bindingId) {
+    return this.http.get(`${environment.apiUrl}/api/report-card-designs?bindingId=${bindingId}`);
+  }
+
+  createOrUpdateReportCardTest(body, bindingId) {
+    return this.http.post<any>(`${environment.apiUrl}/api/report-card-designs?bindingId=${bindingId}`, body);
+  }
+
+  deleteManualEntryReportCardDesignsByIds(ids) {
+    return this.http.delete<any>(`${environment.apiUrl}/api/report-card-designs?ids=${ids}`);
+  }
 }

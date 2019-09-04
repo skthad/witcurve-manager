@@ -3,7 +3,11 @@
   margin: auto;
   padding: 24px;
 }
-.exam-card {
+.test-card {
+  padding: 10px 25px;
+  margin-bottom: 10px;
+}
+.exam-card, .test-card {
   border-right: 20px solid;
 }
 .conducted-border {
@@ -51,13 +55,18 @@
   min-width: 400px;
 }
 .ex-sub{ float: right; width: 240px;}
-.exam-footer-view {
+.exam-footer-view, .test-footer-view {
   //display: flex;
   //justify-content: space-between;
   padding:10px;
   button {
     margin-right: 15px;
   }
+}
+
+.test-status-img img {
+  width: 130px;
+  height: 137px;
 }
 
 .report-card-table td {

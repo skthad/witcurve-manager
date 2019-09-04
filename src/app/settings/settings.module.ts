@@ -19,6 +19,7 @@ import {ReportCardComponent} from './report-card/report-card.component';
 import {ExamReportCardSettingsComponent} from './report-card/exam-report-card-settings/exam-report-card-settings.component';
 import {PeriodicTestReportCardSettingsComponent} from './report-card/periodic-test-report-card-settings/periodic-test-report-card-settings.component';
 import {ExamReportCardSettingsDialogComponent} from './report-card/exam-report-card-settings/exam-report-card-settings-dialog.component';
+import {PeriodicTestReportCardSettingsDialogComponent} from './report-card/periodic-test-report-card-settings/periodic-test-report-card-settings-dialog.component';
 
 @NgModule({
   declarations: [
@@ -33,6 +34,7 @@ import {ExamReportCardSettingsDialogComponent} from './report-card/exam-report-c
     ExamReportCardSettingsComponent,
     PeriodicTestReportCardSettingsComponent,
     ExamReportCardSettingsDialogComponent,
+    PeriodicTestReportCardSettingsDialogComponent,
   ],
   imports: [
     WitcurveManagerSharedModule,
@@ -42,7 +44,7 @@ import {ExamReportCardSettingsDialogComponent} from './report-card/exam-report-c
     NgxDaterangepickerMd.forRoot(),
     RouterModule.forChild([...SETTINGS]),
   ],
-  entryComponents: [AttendanceDetailsComponent, ExamReportCardSettingsDialogComponent],
+  entryComponents: [AttendanceDetailsComponent, ExamReportCardSettingsDialogComponent, PeriodicTestReportCardSettingsDialogComponent],
   providers: [PayrollService, SettingsService]
 })
 export class WitcurveSettingsModule {
