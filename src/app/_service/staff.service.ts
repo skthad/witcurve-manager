@@ -215,8 +215,8 @@ export class StaffService {
     return this.http.post(`${environment.apiUrl}/api/substitutions`, sub);
   }
 
-  getCourseBySchoolInfoAndGrade(grade: string) {
-    const schoolInfoId = localStorage.getItem('schoolInfoId');
+  getCourseBySchoolInfoAndGrade(grade: string, scInfoId) {
+    const schoolInfoId = scInfoId ? scInfoId : localStorage.getItem('schoolInfoId');
     return this.http.get<any>(`${environment.apiUrl}/api/courses/school-info/${schoolInfoId}/grades/${grade}`);
   }
 
