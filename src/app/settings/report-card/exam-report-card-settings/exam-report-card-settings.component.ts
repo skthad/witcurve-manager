@@ -41,7 +41,7 @@ export class ExamReportCardSettingsComponent implements OnInit {
     } else {
       this.schoolInfoId = localStorage.getItem('schoolInfoId');
       this.startDate = new Date(this.userContext.currentSessionStartDate);
-      this.endDate = new Date();
+      this.endDate = new Date(this.userContext.currentSessionEndDate);
       this.getExams();
     }
   }

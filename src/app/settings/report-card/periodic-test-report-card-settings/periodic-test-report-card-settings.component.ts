@@ -43,8 +43,8 @@ export class PeriodicTestReportCardSettingsComponent implements OnInit {
       this.router.navigate(['/']);
     } else {
       this.schoolInfoId = localStorage.getItem('schoolInfoId');
-      this.startDate = new Date(this.userContext.currentSessionStartDate);
-      this.endDate = new Date();
+      this.startDate = moment(new Date(this.userContext.currentSessionStartDate)).format('YYYY-MM-DD');
+      this.endDate = moment(this.userContext.currentSessionEndDate).format('YYYY-MM-DD');
       this.getPeriodicTests();
     }
   }
@@ -78,5 +78,13 @@ export class PeriodicTestReportCardSettingsComponent implements OnInit {
         schoolInfoId: this.schoolInfoId,
       }
     });
+  }
+
+  isTestFirstDateAfterToday(test) {
+    return new Date().getTime() < new Date(test.dateList[0]).getTime();
+  }
+
+  isTestLastDateAfterToday(test) {
+    return new Date().getTime() < new Date(test.dateList[test.dateList.length - 1]).getTime();
   }
 }

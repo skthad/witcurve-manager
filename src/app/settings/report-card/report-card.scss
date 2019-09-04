@@ -1,3 +1,7 @@
+$draft: #f75f07 !default;
+$published: #ebf948 !default;
+$test_conducted: #00a3ef !default;
+
 .report-card-container {
   width: 1000px;
   margin: auto;
@@ -15,6 +19,15 @@
  }
 .published-border {
   border-color: #77BEFF;
+}
+.draft-background {
+   background-color: $draft;
+ }
+.published-background {
+  background-color: $published;
+}
+.test-conducted-background {
+  background-color: $test_conducted;
 }
 .exam-header {
   position: relative;

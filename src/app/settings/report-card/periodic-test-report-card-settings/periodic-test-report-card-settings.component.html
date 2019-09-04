@@ -1,6 +1,8 @@
 <div class="test-cards-main margin-top-15">
   <div *ngIf="periodicTestsData && periodicTestsData.length > 0">
-    <mat-card class="test-card conducted-border" *ngFor="let test of periodicTestsData;let $i = index">
+    <mat-card class="test-card" *ngFor="let test of periodicTestsData;let $i = index"
+              [ngClass]="!isTestLastDateAfterToday(test) ? 'conducted-border':
+      (isTestFirstDateAfterToday(test)? 'published-border': 'in-progress-border')">
       <mat-card-content>
         <div style="display: flex; align-items: center">
           <div style="flex: 1 1 80%">
@@ -26,7 +28,15 @@
             </div>
           </div>
           <div class="test-status-img"  style="flex: 1 1 20%">
-            <img src="../../../../assets/images/conducted.png" alt="C"/>
+            <ng-container *ngIf="isTestFirstDateAfterToday(test)">
+              <img src="../../../../assets/images/published.png" alt="Pu"/>
+            </ng-container>
+            <ng-container *ngIf="!isTestFirstDateAfterToday(test) && isTestLastDateAfterToday(test)">
+              <img src="../../../../assets/images/in-progress.png" style="width: 140px; height: 159px;" alt="P"/>
+            </ng-container>
+            <ng-container *ngIf="!isTestLastDateAfterToday(test)">
+              <img src="../../../../assets/images/conducted.png" alt="C"/>
+            </ng-container>
           </div>
         </div>
       </mat-card-content>
