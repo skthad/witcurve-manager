@@ -9,6 +9,8 @@ import { ResultsDialogComponent } from './results-dialog/results-dialog.componen
 import { StaffService } from '../../_service/staff.service';
 import {PeriodicResultsDialogComponent} from '../../academics/periodic-tests/periodic-results-dialog/periodic-results-dialog.component';
 import {GlobalService} from '../../_service/global.service';
+import {AuthoritiesService} from '../../_service/authorities.service';
+import {RemarksDialogComponent} from './exam-remarks-dialog/remarks-dialog.component';
 
 @Component({
   selector: 'app-results',
@@ -38,12 +40,16 @@ export class ResultsComponent implements OnInit {
 
   testsData = [];
 
+  /***this will be not null only when the user is class teacher*/
+  classTeacherStandard = null;
+
   constructor(private authenticationService: AuthenticationService,
               private router: Router,
               private examService: ExamService,
               private globalService: GlobalService,
               private staffService: StaffService,
               private toastr: ToastrService,
+              private authoritiesService: AuthoritiesService,
               public dialog: MatDialog) {
   }
 
@@ -53,12 +59,16 @@ export class ResultsComponent implements OnInit {
       this.router.navigate(['/']);
     } else {
       this.isTeachingStaff = this.userContext.currentUser.type === 'TEACHING_STAFF';
-      if (this.userContext.staffStandards) {
-        for (const st of this.userContext.staffStandards) {
-          if (!this.staffGrades.includes(st.grade)) {
-            this.staffGrades.push(st.grade);
+      if (this.isTeachingStaff) {
+        if (this.userContext.staffStandards) {
+          for (const st of this.userContext.staffStandards) {
+            if (!this.staffGrades.includes(st.grade)) {
+              this.staffGrades.push(st.grade);
+            }
           }
         }
+        this.classTeacherStandard = this.authoritiesService.getClassTeacherStandard(this.userContext.currentUser.staffDTO.id);
+        console.log(this.classTeacherStandard);
       }
 
       this.schoolInfoId = localStorage.getItem('schoolInfoId');
@@ -162,6 +172,25 @@ export class ResultsComponent implements OnInit {
     });
   }
 
+  viewOrAddRemarks(testOrExam, remarkType) {
+    const dialogRef = this.dialog.open(RemarksDialogComponent, {
+      disableClose: true,
+      width: '800px',
+      data: {
+        testOrExam,
+        isTeachingStaff: this.isTeachingStaff,
+        classTeacherStandard: this.classTeacherStandard,
+        remarkType,
+      }
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        console.log('Marks Posted');
+      }
+    });
+  }
+
   tabChanged(ev) {
     if (ev.index === 0) {
       this.getExams();
@@ -170,12 +199,14 @@ export class ResultsComponent implements OnInit {
     }
   }
 
+  viewRemarksBtn(testOrExam) {
+    // @todo use classTeacher check
+    return !this.isTeachingStaff ? true :
+      this.classTeacherStandard && this.globalService.haveCommonElements([this.classTeacherStandard.grade], testOrExam.grades);
+  }
+
   hasClasses(test) {
-    if (!this.isTeachingStaff) {
-      return true;
-    } else {
-      return this.globalService.haveCommonElements(this.staffGrades, test.grades);
-    }
+    return !this.isTeachingStaff ? true : this.globalService.haveCommonElements(this.staffGrades, test.grades);
   }
 
   buttonHideBasedOnteacher(exam) {

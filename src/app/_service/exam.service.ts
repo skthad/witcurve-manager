@@ -171,4 +171,20 @@ export class ExamService {
   deleteManualEntryReportCardDesignsByIds(ids) {
     return this.http.delete<any>(`${environment.apiUrl}/api/report-card-designs?ids=${ids}`);
   }
+
+  getStudentRemarksForExam(examId) {
+    return this.http.get<any>(`${environment.apiUrl}/api/student-remarks?examId=${examId}`);
+  }
+
+  getStudentRemarksForPeriodicTest(bindingId) {
+    return this.http.get<any>(`${environment.apiUrl}/api/student-remarks?bindingId=${bindingId}`);
+  }
+
+  createOrUpdateStudentRemarksForExam(examId, body) {
+    return this.http.post<any>(`${environment.apiUrl}/api/student-remarks?examId=${examId}`, body);
+  }
+
+  createOrUpdateStudentRemarksForPeriodicTest(bindingId, body) {
+    return this.http.post<any>(`${environment.apiUrl}/api/student-remarks?bindingId=${bindingId}`, body);
+  }
 }
