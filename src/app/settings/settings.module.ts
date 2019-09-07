@@ -20,6 +20,7 @@ import {ExamReportCardSettingsComponent} from './report-card/exam-report-card-se
 import {PeriodicTestReportCardSettingsComponent} from './report-card/periodic-test-report-card-settings/periodic-test-report-card-settings.component';
 import {ExamReportCardSettingsDialogComponent} from './report-card/exam-report-card-settings/exam-report-card-settings-dialog.component';
 import {PeriodicTestReportCardSettingsDialogComponent} from './report-card/periodic-test-report-card-settings/periodic-test-report-card-settings-dialog.component';
+import {ColorPickerModule} from 'ngx-color-picker';
 
 @NgModule({
   declarations: [
@@ -43,6 +44,7 @@ import {PeriodicTestReportCardSettingsDialogComponent} from './report-card/perio
     CommonModule,
     NgxDaterangepickerMd.forRoot(),
     RouterModule.forChild([...SETTINGS]),
+    ColorPickerModule,
   ],
   entryComponents: [AttendanceDetailsComponent, ExamReportCardSettingsDialogComponent, PeriodicTestReportCardSettingsDialogComponent],
   providers: [PayrollService, SettingsService]
