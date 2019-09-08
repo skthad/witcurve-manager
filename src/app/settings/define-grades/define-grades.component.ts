@@ -61,7 +61,7 @@ export class DefineGradesComponent implements OnInit {
       'fieldName': 'GRADE_COLOR',
       'displayFieldName': '',
       'fieldValue': '#ffffff',
-      'displayOrder': this.gradingScale[this.gradingScale.length - 1].displayOrder + 1
+      'displayOrder': this.gradingScaleColor[this.gradingScaleColor.length - 1].displayOrder + 1
     });
   }
 
@@ -75,34 +75,19 @@ export class DefineGradesComponent implements OnInit {
     dialogRef.afterClosed().subscribe(result => {
       if (result) {
         if (gs.id) {
-          this.settingsService.deleteConfigSettingsById(this.schoolId, gs.id).subscribe(data => {
+          forkJoin(
+            this.settingsService.deleteConfigSettingsById(this.schoolId, gs.id),
+            this.settingsService.deleteConfigSettingsById(this.schoolId, gsc.id),
+          ).subscribe(([r1, r2]) => {
             this.gradingScale.splice(i, 1);
-            for (let index = i; index < this.gradingScale.length; index++) {
-              this.gradingScale[index].displayOrder--;
-            }
-            this.toastr.success('Grade Deleted', 'Success', {closeButton: true});
+            this.gradingScaleColor.splice(i, 1);
+            this.toastr.success('Grade Config Saved', 'Success', {closeButton: true});
           }, err => {
             this.toastr.error(err, 'Error', {closeButton: true});
           });
         } else {
           this.gradingScale.splice(i, 1);
-          for (let index = i; index < this.gradingScale.length; index++) {
-            this.gradingScale[index].displayOrder--;
-          }
-        }
-
-        if (gsc.id) {
-          this.settingsService.deleteConfigSettingsById(this.schoolId, gsc.id).subscribe(data => {
-            this.gradingScaleColor.splice(i, 1);
-            for (let index = i; index < this.gradingScaleColor.length; index++) {
-              this.gradingScaleColor[index].displayOrder--;
-            }
-          });
-        } else {
           this.gradingScaleColor.splice(i, 1);
-          for (let index = i; index < this.gradingScaleColor.length; index++) {
-            this.gradingScaleColor[index].displayOrder--;
-          }
         }
       }
     });
@@ -123,7 +108,7 @@ export class DefineGradesComponent implements OnInit {
     } else {
       forkJoin(
         this.settingsService.createConfigSettingsForSchool(this.schoolId, gs),
-        this.settingsService.updateConfigSettingsForSchool(this.schoolId, gsc),
+        this.settingsService.createConfigSettingsForSchool(this.schoolId, gsc),
       ).subscribe(([r1, r2]) => {
         this.toastr.success('Grade Config Saved', 'Success', {closeButton: true});
       }, err => {
