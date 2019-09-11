@@ -130,20 +130,14 @@ export class RemarksDialogComponent implements OnInit {
       }
       if (res[1]) {
         for (const d of res[1]) {
-          this.studentIdsWithRemarks[d.studentId].remarks = d.remarks;
-          this.studentIdsWithRemarks[d.studentId].remarksCopy = d.remarks;
+          if (this.studentIdsWithRemarks[d.studentId]) {
+            this.studentIdsWithRemarks[d.studentId].remarks = d.remarks;
+            this.studentIdsWithRemarks[d.studentId].remarksCopy = d.remarks;
+          }
         }
       }
       this.isLoading = false;
     });
-  }
-
-  updateStudentIdsWithRemarksObj(data) {
-    for (const d of data) {
-      this.studentIdsWithRemarks[d.studentId].remarks = d.remarks;
-      this.studentIdsWithRemarks[d.studentId].remarksCopy = d.remarks;
-    }
-    console.log(this.studentIdsWithRemarks);
   }
 
   saveRemarks() {

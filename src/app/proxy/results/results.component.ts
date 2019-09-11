@@ -10,7 +10,7 @@ import { StaffService } from '../../_service/staff.service';
 import {PeriodicResultsDialogComponent} from '../../academics/periodic-tests/periodic-results-dialog/periodic-results-dialog.component';
 import {GlobalService} from '../../_service/global.service';
 import {AuthoritiesService} from '../../_service/authorities.service';
-import {RemarksDialogComponent} from './exam-remarks-dialog/remarks-dialog.component';
+import {RemarksDialogComponent} from './remarks-dialog/remarks-dialog.component';
 
 @Component({
   selector: 'app-results',

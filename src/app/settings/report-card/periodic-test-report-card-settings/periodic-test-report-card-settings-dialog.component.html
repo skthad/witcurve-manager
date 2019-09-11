@@ -14,8 +14,8 @@
   <ng-container *ngFor="let data of testReportDetails; let $i = index">
     <tr *ngIf="data.fieldType === 'MAIN' || data.fieldType === 'MANUAL_ENTRY'">
       <ng-container *ngIf="data.fieldType !== 'MANUAL_ENTRY'">
-        <td>{{data.name}}</td>
-        <td>{{data.shortForm}}</td>
+        <td>Periodic Test</td>
+        <td>P.T</td>
       </ng-container>
       <ng-container *ngIf="data.fieldType === 'MANUAL_ENTRY'">
         <td>
@@ -27,7 +27,9 @@
         <td>
           <mat-form-field >
             <input matInput placeholder="ShortForm" type="text" [(ngModel)]="data.shortForm">
-            <p class="error-message form-error font-weight-bold" *ngIf="data.isShortFormValid">Enter valid short form</p>
+            <p class="error-message form-error font-weight-bold" *ngIf="data.isShortFormInValid">Enter valid short form</p>
+            <p class="error-message form-error font-weight-bold" *ngIf="data.isShortFormLengthInValid">
+              Should not be more than 5 characters</p>
           </mat-form-field>
         </td>
       </ng-container>
@@ -53,7 +55,8 @@
   </ng-container>
   <tr *ngIf="totalManualEntries < maxManualEntries">
     <td [colSpan]="6">
-      <button mat-raised-button class="btn-primary padding-sides-45" (click)="addNewEntry()">Add New Entry</button>
+      <button mat-raised-button class="btn-primary padding-sides-45" (click)="addNewEntry()"
+              matTooltip="Click to add Manual Entry field for this exam">Add New Entry</button>
     </td>
   </tr>
   <tr>
