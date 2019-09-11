@@ -63,8 +63,12 @@
                 ---
               </ng-container>
               <ng-container *ngIf="isRemarksEdit">
-                <input type="text" class="course-marks"
-                       [(ngModel)]="studentIdsWithRemarks[student.id].remarks" />
+                <mat-form-field>
+                  <textarea [(ngModel)]="studentIdsWithRemarks[student.id].remarks" #remarks name="description" matInput maxlength="255"
+                            [rows]="3" placeholder="Remarks">
+                  </textarea>
+                  <mat-hint align="end">{{remarks.value.length}} / 255</mat-hint>
+                </mat-form-field>
               </ng-container>
             </td>
           </tr>

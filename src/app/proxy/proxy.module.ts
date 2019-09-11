@@ -16,7 +16,7 @@ import {ListAssignmentsComponent, ViewOrEditAssignmentDialog} from './assignment
 import {TestAssignmentMarksDialogComponent} from './test-assignment-marks-dialog/test-assignment-marks-dialog.component';
 import {ResultsComponent} from './results/results.component';
 import {ResultsDialogComponent} from './results/results-dialog/results-dialog.component';
-import {RemarksDialogComponent} from './results/exam-remarks-dialog/remarks-dialog.component';
+import {RemarksDialogComponent} from './results/remarks-dialog/remarks-dialog.component';
 
 @NgModule({
   imports: [
