@@ -658,7 +658,7 @@ export class CreateExamsComponent implements OnInit, OnDestroy {
       this.examService.createExamSlots(gsds.existingOrNewGsds).subscribe((res1) => {
         if (gsds.deleteGsdIds.length > 0) {
           this.examService.deleteExamSlotByGsdIds(gsds.deleteGsdIds).subscribe((res2) => {
-            this.setInitialSlotsData(res2);
+            this.setInitialSlotsData(res1);
             this.toastr.success('Slots Saved', 'Success', { closeButton: true });
           }, err => {
             this.toastr.error(err, 'Error', { closeButton: true });

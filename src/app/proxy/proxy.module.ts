@@ -16,6 +16,7 @@ import {ListAssignmentsComponent, ViewOrEditAssignmentDialog} from './assignment
 import {TestAssignmentMarksDialogComponent} from './test-assignment-marks-dialog/test-assignment-marks-dialog.component';
 import {ResultsComponent} from './results/results.component';
 import {ResultsDialogComponent} from './results/results-dialog/results-dialog.component';
+import {RemarksDialogComponent} from './results/exam-remarks-dialog/remarks-dialog.component';
 
 @NgModule({
   imports: [
@@ -39,9 +40,10 @@ import {ResultsDialogComponent} from './results/results-dialog/results-dialog.co
     ViewOrEditAssignmentDialog,
     ResultsComponent,
     ResultsDialogComponent,
+    RemarksDialogComponent,
   ],
   entryComponents: [TestAssignmentMarksDialogComponent, ViewOrEditTestDialog,
-    ViewOrEditAssignmentDialog, ResultsDialogComponent],
+    ViewOrEditAssignmentDialog, ResultsDialogComponent, RemarksDialogComponent],
   providers: [],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })

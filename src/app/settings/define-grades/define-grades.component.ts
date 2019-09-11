@@ -1,7 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {AuthenticationService} from '../../_service/auth.service';
 import {Router} from '@angular/router';
-import { forkJoin } from 'rxjs';
+import {forkJoin} from 'rxjs';
 import {ToastrService} from 'ngx-toastr';
 import {SettingsService} from '../../_service/settings.service';
 import {ConfirmationDialogComponent} from '../../shared/confirmation-dialog/confirmation-dialog.component';
@@ -18,9 +18,12 @@ export class DefineGradesComponent implements OnInit {
   schoolId;
   gradingType;
   gradingScale;
+  gradingScaleColor;
+  color;
 
   constructor(private authService: AuthenticationService, private router: Router, private toastr: ToastrService,
-              private settingsService: SettingsService, public dialog: MatDialog) { }
+              private settingsService: SettingsService, public dialog: MatDialog) {
+  }
 
   ngOnInit() {
     this.uc = this.authService.getUserContext();
@@ -31,16 +34,17 @@ export class DefineGradesComponent implements OnInit {
     } else {
       forkJoin(
         this.settingsService.getConfigSettingsForSchoolByTypes(this.schoolId, 'GRADING_METHOD'),
-        this.settingsService.getConfigSettingsForSchoolByTypes(this.schoolId, 'GRADING_SCALE')
-      ).subscribe(([r1, r2]) => {
+        this.settingsService.getConfigSettingsForSchoolByTypes(this.schoolId, 'GRADING_SCALE'),
+        this.settingsService.getConfigSettingsForSchoolByTypes(this.schoolId, 'GRADING_SCALE_COLOR')
+      ).subscribe(([r1, r2, r3]) => {
         this.gradingType = r1[0];
         this.gradingScale = r2;
+        this.gradingScaleColor = r3;
       });
     }
   }
 
   addRow() {
-    const length = this.gradingScale.length;
     this.gradingScale.push({
       'schoolId': this.schoolId,
       'configType': 'GRADING_SCALE',
@@ -50,10 +54,20 @@ export class DefineGradesComponent implements OnInit {
       'fieldValue': '',
       'displayOrder': this.gradingScale[this.gradingScale.length - 1].displayOrder + 1
     });
+    this.gradingScaleColor.push({
+      'schoolId': this.schoolId,
+      'configType': 'GRADING_SCALE_COLOR',
+      'fieldType': 'STRING',
+      'fieldName': 'GRADE_COLOR',
+      'displayFieldName': '',
+      'fieldValue': '#ffffff',
+      'displayOrder': this.gradingScaleColor[this.gradingScaleColor.length - 1].displayOrder + 1
+    });
   }
 
   deleteRow(i) {
     const gs = this.gradingScale[i];
+    const gsc = this.gradingScaleColor[i];
     const dialogRef = this.dialog.open(ConfirmationDialogComponent, {
       width: '400px',
       data: 'Do you confirm deletion of this Grade',
@@ -61,20 +75,19 @@ export class DefineGradesComponent implements OnInit {
     dialogRef.afterClosed().subscribe(result => {
       if (result) {
         if (gs.id) {
-          this.settingsService.deleteConfigSettingsById(this.schoolId, gs.id).subscribe(data => {
+          forkJoin(
+            this.settingsService.deleteConfigSettingsById(this.schoolId, gs.id),
+            this.settingsService.deleteConfigSettingsById(this.schoolId, gsc.id),
+          ).subscribe(([r1, r2]) => {
             this.gradingScale.splice(i, 1);
-            for (let index = i; index < this.gradingScale.length; index++) {
-              this.gradingScale[index].displayOrder--;
-            }
-            this.toastr.success('Grade Deleted', 'Success', {closeButton: true});
+            this.gradingScaleColor.splice(i, 1);
+            this.toastr.success('Grade Config Saved', 'Success', {closeButton: true});
           }, err => {
             this.toastr.error(err, 'Error', {closeButton: true});
           });
         } else {
           this.gradingScale.splice(i, 1);
-          for (let index = i; index < this.gradingScale.length; index++) {
-            this.gradingScale[index].displayOrder--;
-          }
+          this.gradingScaleColor.splice(i, 1);
         }
       }
     });
@@ -82,14 +95,21 @@ export class DefineGradesComponent implements OnInit {
 
   saveRow(i) {
     const gs = this.gradingScale[i];
+    const gsc = this.gradingScaleColor[i];
     if (gs.id) {
-      this.settingsService.updateConfigSettingsForSchool(this.schoolId, gs).subscribe(data => {
+      forkJoin(
+        this.settingsService.updateConfigSettingsForSchool(this.schoolId, gs),
+        this.settingsService.updateConfigSettingsForSchool(this.schoolId, gsc),
+      ).subscribe(([r1, r2]) => {
         this.toastr.success('Grade Config Saved', 'Success', {closeButton: true});
       }, err => {
         this.toastr.error(err, 'Error', {closeButton: true});
       });
     } else {
-      this.settingsService.createConfigSettingsForSchool(this.schoolId, gs).subscribe(data => {
+      forkJoin(
+        this.settingsService.createConfigSettingsForSchool(this.schoolId, gs),
+        this.settingsService.createConfigSettingsForSchool(this.schoolId, gsc),
+      ).subscribe(([r1, r2]) => {
         this.toastr.success('Grade Config Saved', 'Success', {closeButton: true});
       }, err => {
         this.toastr.error(err, 'Error', {closeButton: true});
