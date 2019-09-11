@@ -153,10 +153,16 @@ export class ExamReportCardSettingsDialogComponent  implements OnInit {
           data.isNameInValid = false;
         }
         if (!data.shortForm && data.fieldType !== 'MAIN') {
-          data.isShortFormValid = true;
+          data.isShortFormInValid = true;
           isValid = false;
         } else {
-          data.isShortFormValid = false;
+          if (data.shortForm.length > 5) {
+            data.isShortFormLengthInValid = true;
+            isValid = false;
+          } else {
+            data.isShortFormLengthInValid = false;
+            data.isShortFormInValid = false;
+          }
         }
         if (!data.marks || data.marks < 0) {
           data.isMarksInValid = true;
