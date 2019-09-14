@@ -63,7 +63,7 @@
                 ---
               </ng-container>
               <ng-container *ngIf="isRemarksEdit">
-                <mat-form-field>
+                <mat-form-field style="width: 90%;">
                   <textarea [(ngModel)]="studentIdsWithRemarks[student.id].remarks" #remarks name="description" matInput maxlength="255"
                             [rows]="3" placeholder="Remarks">
                   </textarea>

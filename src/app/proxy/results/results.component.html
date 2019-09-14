@@ -37,9 +37,9 @@
                 <button mat-raised-button class="btn-primary" (click)="viewOrAddMarksForExams(exam)">
                   View / Add Marks
                 </button>
-                <button mat-raised-button class="btn-primary" *ngIf="viewRemarksBtn(exam)" (click)="viewOrAddRemarks(exam, 'exam')">
-                  View / Add Remarks
-                </button>
+                <!--<button mat-raised-button class="btn-primary" *ngIf="viewRemarksBtn(exam)" (click)="viewOrAddRemarks(exam, 'exam')">-->
+                  <!--View / Add Remarks-->
+                <!--</button>-->
               </ng-container>
               <button mat-raised-button class="btn-primary visibility-hidden"
                       *ngIf="exam.status !== 'PUBLISHED' || isExamDateAfterToday(exam) || buttonHideBasedOnteacher(exam)">
@@ -48,7 +48,7 @@
             </div>
             <div class="exam-footer-view" *ngIf="exam.status === 'RESULTS_DECLARED'">
               <button (click)="viewOrAddMarksForExams(exam)" mat-raised-button class="btn-primary">View / Add Marks</button>
-              <button mat-raised-button class="btn-primary" *ngIf="viewRemarksBtn(exam)" (click)="viewOrAddRemarks(exam, 'exam')">View / Add Remarks</button>
+              <!--<button mat-raised-button class="btn-primary" *ngIf="viewRemarksBtn(exam)" (click)="viewOrAddRemarks(exam, 'exam')">View / Add Remarks</button>-->
             </div>
           </mat-card>
           <div class="pagination-div">
@@ -88,8 +88,8 @@
                 <div class="test-footer-view">
                   <button mat-raised-button class="btn-primary" style="margin-right: 15px;"
                           (click)="viewOrAddMarksForTests(test)" *ngIf="hasClasses(test)">View / Add Marks</button>
-                  <button mat-raised-button class="btn-primary" (click)="viewOrAddRemarks(test, 'test')"
-                          *ngIf="hasClasses(test) && viewRemarksBtn(test)">View / Add Remarks</button>
+                  <!--<button mat-raised-button class="btn-primary" (click)="viewOrAddRemarks(test, 'test')"-->
+                          <!--*ngIf="hasClasses(test) && viewRemarksBtn(test)">View / Add Remarks</button>-->
                 </div>
               </div>
               <div class="test-status-img"  style="flex: 1 1 20%">
