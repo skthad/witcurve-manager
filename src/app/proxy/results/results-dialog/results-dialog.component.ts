@@ -70,6 +70,7 @@ export class ResultsDialogComponent implements OnInit, OnDestroy {
   teacherCourseIds = [];
   subscriptionList: Subscription[] = [];
 
+  examReportManualEntryDetails = [];
   constructor(
     public dialogRef: MatDialogRef<ResultsDialogComponent>,
     private toastr: ToastrService,
@@ -132,6 +133,7 @@ export class ResultsDialogComponent implements OnInit, OnDestroy {
 
   getExamCourseDetails() {
     this.examMasterSubject = [];
+    this.examReportManualEntryDetails = [];
     for (const grade of this.examGrades) {
       this.gradesWithMasterSubjects[grade] = {};
     }
@@ -173,6 +175,16 @@ export class ResultsDialogComponent implements OnInit, OnDestroy {
       err => {
         this.toastr.error(err, 'Error', { closeButton: true });
       });
+    this.examService.getReportCardDesignByExam(this.examId).subscribe((res) => {
+      if (res && res.length > 0) {
+        res.forEach((data) => {
+          if (data.fieldType === 'MANUAL_ENTRY') {
+            data.isEdit = false;
+            this.examReportManualEntryDetails.push(data);
+          }
+        });
+      }
+    });
   }
 
   openGradeDetails(courseObj) {
@@ -203,24 +215,41 @@ export class ResultsDialogComponent implements OnInit, OnDestroy {
     this.studentIdsWithMarksAndCourses = {};
     const requests = [this.studentService.getStudentByStandardId(this.selectedStandardId)];
     requests.push(this.examService.getStudentMarksByExamIdEcdIdAndStandardId(this.examId, this.selectedEcdId, this.selectedStandardId));
-    forkJoin(requests).subscribe(([res1, res2]) => {
-      if (res1) {
-        this.isStudentsAvailable = res1.length === 0;
-        this.studentList = res1;
+    for (const de of this.examReportManualEntryDetails) {
+      requests.push(this.examService.getStudentMarksByExamIdEcdIdRcdIdAndStandardId(
+        this.examId, this.selectedEcdId, de.id, this.selectedStandardId));
+    }
+    forkJoin(requests).subscribe((res) => {
+      if (res[0]) {
+        this.isStudentsAvailable = res[0].length === 0;
+        this.studentList = res[0];
         for (const student of this.studentList) {
           this.studentIdsWithMarksAndCourses[student.id] = {
             student: student,
           };
+          for (const de of this.examReportManualEntryDetails) {
+            this.studentIdsWithMarksAndCourses[student.id][`rcdId${de.id}`] = {};
+          }
         }
       } else {
         this.isStudentsAvailable = false;
       }
-      if (res2) {
-        for (const d of res2) {
+      if (res[1]) {
+        for (const d of res[1]) {
           this.studentIdsWithMarksAndCourses[d.studentId].marks = d.marks !== -1 ? d.marks : null;
           /**Added to check marks are removed while editing***/
           this.studentIdsWithMarksAndCourses[d.studentId].marksCopy = d.marks !== -1 ? d.marks : null;
           this.studentIdsWithMarksAndCourses[d.studentId].studentMarksId = d.id;
+        }
+      }
+      let index = 1;
+      for (const de of this.examReportManualEntryDetails) {
+        index++;
+        for (const d of res[index]) {
+          this.studentIdsWithMarksAndCourses[d.studentId][`rcdId${de.id}`].marks = d.marks !== -1 ? d.marks : null;
+          /**Added to check marks are removed while editing***/
+          this.studentIdsWithMarksAndCourses[d.studentId][`rcdId${de.id}`].marksCopy = d.marks !== -1 ? d.marks : null;
+          this.studentIdsWithMarksAndCourses[d.studentId][`rcdId${de.id}`].studentMarksId = d.id;
         }
       }
       this.isLoading = false;
@@ -228,6 +257,37 @@ export class ResultsDialogComponent implements OnInit, OnDestroy {
       this.toastr.error(err, 'Error', { closeButton: true });
       this.closeGradeDetails();
     });
+  }
+
+  /*
+  * data is element of examReportManualEntryDetails array
+  * */
+  saveStudentManualEntryMarks(data) {
+    const studentsMarksObj = [];
+    const students = Object.keys(this.studentIdsWithMarksAndCourses);
+    const fullMarks = data.marks;
+    let hasError = false;
+    for (const studentId of students) {
+      const studentMarksObj = this.getManualFieldStudentMarksObj(studentId, data.id);
+      if (studentMarksObj) {
+        if (studentMarksObj.marks <= fullMarks) {
+          studentsMarksObj.push(studentMarksObj);
+        } else {
+          this.toastr.error(`Maximum marks for ${data.name} is ${fullMarks}`, 'Error', { closeButton: true });
+          hasError = true;
+          break;
+        }
+      }
+    }
+    if (!hasError && studentsMarksObj.length > 0) {
+      this.examService.createStudentMarksForExamManualFields(studentsMarksObj, this.selectedEcdId, data.id).subscribe((res) => {
+        data.isEdit = false;
+        this.toastr.success(`${data.name} marks updated`, 'Success', { closeButton: true });
+        this.getExamCourseDetails();
+      }, err => {
+        this.toastr.error(err, 'Error', { closeButton: true });
+      });
+    }
   }
 
   saveCourseMarks() {
@@ -271,6 +331,25 @@ export class ResultsDialogComponent implements OnInit, OnDestroy {
           id: this.selectedEcdId
         },
         id: this.studentIdsWithMarksAndCourses[studentId].studentMarksId,
+      };
+    }
+    return null;
+  }
+
+  getManualFieldStudentMarksObj(studentId, rcdId) {
+    if (this.studentIdsWithMarksAndCourses[studentId][`rcdId${rcdId}`].marks ||
+      this.studentIdsWithMarksAndCourses[studentId][`rcdId${rcdId}`].marks === 0 ||
+      (this.studentIdsWithMarksAndCourses[studentId][`rcdId${rcdId}`].marks === null &&
+        (this.studentIdsWithMarksAndCourses[studentId][`rcdId${rcdId}`].marksCopy ||
+          this.studentIdsWithMarksAndCourses[studentId][`rcdId${rcdId}`].marksCopy === 0))) {
+      return {
+        studentId: studentId,
+        marks: this.studentIdsWithMarksAndCourses[studentId][`rcdId${rcdId}`].marks !== null ?
+          this.studentIdsWithMarksAndCourses[studentId][`rcdId${rcdId}`].marks : -1,
+        examCourseDetailsDTO: {
+          id: this.selectedEcdId
+        },
+        id: this.studentIdsWithMarksAndCourses[studentId][`rcdId${rcdId}`].studentMarksId,
       };
     }
     return null;

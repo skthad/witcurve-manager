@@ -215,8 +215,8 @@ export class StaffService {
     return this.http.post(`${environment.apiUrl}/api/substitutions`, sub);
   }
 
-  getCourseBySchoolInfoAndGrade(grade: string) {
-    const schoolInfoId = localStorage.getItem('schoolInfoId');
+  getCourseBySchoolInfoAndGrade(grade: string, scInfoId) {
+    const schoolInfoId = scInfoId ? scInfoId : localStorage.getItem('schoolInfoId');
     return this.http.get<any>(`${environment.apiUrl}/api/courses/school-info/${schoolInfoId}/grades/${grade}`);
   }
 
@@ -413,6 +413,10 @@ export class StaffService {
     return this.http.post(serviceUrl, messageBody);
   }
 
+  getAllPeriodicTests(schoolInfoId, startDate, endDate) {
+    return this.http.get(`${environment.apiUrl}/api/events/periodic-tests?schoolInfoId=${schoolInfoId}&startDate=${startDate}&endDate=${endDate}`);
+  }
+
   getPeriodicTests(schoolInfoId, startDate, endDate, page, size) {
     return this.http.get(`${environment.apiUrl}/api/events/periodic-tests?schoolInfoId=${schoolInfoId}&startDate=${startDate}&endDate=${endDate}&page=${page}&size=${size}`);
   }
@@ -426,5 +430,17 @@ export class StaffService {
   getAttendanceForStaff(fromDate, toDate, staffId) {
     const serviceUrl = `${environment.apiUrl}/api/events/attendance?fromDate=${fromDate}&toDate=${toDate}&staffId=${staffId}`;
     return this.http.get<any[]>(serviceUrl);
+  }
+
+  getReportCardDesignByPeriodicTest(bindingId) {
+    return this.http.get(`${environment.apiUrl}/api/report-card-designs?bindingId=${bindingId}`);
+  }
+
+  createOrUpdateReportCardTest(body, bindingId) {
+    return this.http.post<any>(`${environment.apiUrl}/api/report-card-designs?bindingId=${bindingId}`, body);
+  }
+
+  deleteManualEntryReportCardDesignsByIds(ids) {
+    return this.http.delete<any>(`${environment.apiUrl}/api/report-card-designs?ids=${ids}`);
   }
 }

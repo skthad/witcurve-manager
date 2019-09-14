@@ -9,52 +9,13 @@ import { ResultsDialogComponent } from './results-dialog/results-dialog.componen
 import { StaffService } from '../../_service/staff.service';
 import {PeriodicResultsDialogComponent} from '../../academics/periodic-tests/periodic-results-dialog/periodic-results-dialog.component';
 import {GlobalService} from '../../_service/global.service';
+import {AuthoritiesService} from '../../_service/authorities.service';
+import {RemarksDialogComponent} from './remarks-dialog/remarks-dialog.component';
 
 @Component({
   selector: 'app-results',
   templateUrl: './results.component.html',
-  styleUrls: ['../../academics/exam/list-exam/list-exam.component.scss'],
-  styles: [`
-      .results-container {
-      width: 1000px;
-      margin: auto;
-      margin-top: 20px;
-    }
-    .test-card {
-      padding: 10px 25px;
-      margin-bottom: 10px;
-    }
-    .selected-date {
-      border: 1px solid black;
-      padding: 3px 5px;
-      display: inline-block;
-      border-radius: 25px;
-      margin-right: 10px;
-      margin-bottom: 7px;
-      font-size: 12px;
-    }
-    .exam-card, .test-card {
-      border-right: 20px solid;
-    }
-    .exam-mat-content {
-      position: relative;
-    }
-    .exam-status-img {
-      position: absolute;
-      top: -7px;
-      right: 20px;
-    }
-    .exam-status-img img {
-      width: 130px;
-    }
-    .test-status-img img {
-      width: 130px;
-      height: 137px;
-    }
-    .conducted-border {
-      border-color: #FCD76B;
-    }
-  `]
+  styleUrls: ['../../academics/exam/list-exam/list-exam.component.scss', './results.scss'],
 })
 export class ResultsComponent implements OnInit {
   userContext: any;
@@ -79,12 +40,16 @@ export class ResultsComponent implements OnInit {
 
   testsData = [];
 
+  /***this will be not null only when the user is class teacher*/
+  classTeacherStandard = null;
+
   constructor(private authenticationService: AuthenticationService,
               private router: Router,
               private examService: ExamService,
               private globalService: GlobalService,
               private staffService: StaffService,
               private toastr: ToastrService,
+              private authoritiesService: AuthoritiesService,
               public dialog: MatDialog) {
   }
 
@@ -94,12 +59,16 @@ export class ResultsComponent implements OnInit {
       this.router.navigate(['/']);
     } else {
       this.isTeachingStaff = this.userContext.currentUser.type === 'TEACHING_STAFF';
-      if (this.userContext.staffStandards) {
-        for (const st of this.userContext.staffStandards) {
-          if (!this.staffGrades.includes(st.grade)) {
-            this.staffGrades.push(st.grade);
+      if (this.isTeachingStaff) {
+        if (this.userContext.staffStandards) {
+          for (const st of this.userContext.staffStandards) {
+            if (!this.staffGrades.includes(st.grade)) {
+              this.staffGrades.push(st.grade);
+            }
           }
         }
+        this.classTeacherStandard = this.authoritiesService.getClassTeacherStandard(this.userContext.currentUser.staffDTO.id);
+        console.log(this.classTeacherStandard);
       }
 
       this.schoolInfoId = localStorage.getItem('schoolInfoId');
@@ -203,6 +172,25 @@ export class ResultsComponent implements OnInit {
     });
   }
 
+  viewOrAddRemarks(testOrExam, remarkType) {
+    const dialogRef = this.dialog.open(RemarksDialogComponent, {
+      disableClose: true,
+      width: '800px',
+      data: {
+        testOrExam,
+        isTeachingStaff: this.isTeachingStaff,
+        classTeacherStandard: this.classTeacherStandard,
+        remarkType,
+      }
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        console.log('Marks Posted');
+      }
+    });
+  }
+
   tabChanged(ev) {
     if (ev.index === 0) {
       this.getExams();
@@ -211,12 +199,14 @@ export class ResultsComponent implements OnInit {
     }
   }
 
+  viewRemarksBtn(testOrExam) {
+    // @todo use classTeacher check
+    return !this.isTeachingStaff ? true :
+      this.classTeacherStandard && this.globalService.haveCommonElements([this.classTeacherStandard.grade], testOrExam.grades);
+  }
+
   hasClasses(test) {
-    if (!this.isTeachingStaff) {
-      return true;
-    } else {
-      return this.globalService.haveCommonElements(this.staffGrades, test.grades);
-    }
+    return !this.isTeachingStaff ? true : this.globalService.haveCommonElements(this.staffGrades, test.grades);
   }
 
   buttonHideBasedOnteacher(exam) {

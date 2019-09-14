@@ -10,7 +10,8 @@ import { ConfirmPopupService } from '../../../shared/confirm-popup/confirm-popup
 import { StandardService } from '../../../_service/standard.service';
 import { SettingsService } from '../../../_service/settings.service';
 import { GlobalService } from '../../../_service/global.service';
-import {Observable, Subscription} from 'rxjs';
+import {Subscription} from 'rxjs';
+import {StaffService} from '../../../_service/staff.service';
 
 @Component({
   selector: 'app-create-periodic-tests',
@@ -45,7 +46,7 @@ export class CreatePeriodicTestsComponent implements OnInit, OnDestroy {
   isView = false;
   testDetailsAviabale = false;
   /***This wil be updated for edit mode tests***/
-  /***grade: {date: [{courseTeacher: courseTeacher, id: id, fullMarks: num}]}*/
+  /***grade: {date: [{course: course, id: id, fullMarks: num}]}*/
   existingCoursesData = {};
 
   /***This is used in edit mode, when a existing class is unselected***/
@@ -60,7 +61,7 @@ export class CreatePeriodicTestsComponent implements OnInit, OnDestroy {
 
   /***This is used when un checking all the existing classes, then atleast one new class has to be selected***/
   newClassListForDeletingExistingAllClasses = [];
-  deletingAllexisitingGrades = false;
+  deletingAllexistingGrades = false;
 
   constructor(
     private router: Router,
@@ -135,7 +136,7 @@ export class CreatePeriodicTestsComponent implements OnInit, OnDestroy {
     this.existingTestDates = [];
     this.selectedDates = [];
     this.datesSelected = [];
-    this.deletingAllexisitingGrades = false;
+    this.deletingAllexistingGrades = false;
 
     this.testDetailsAviabale = data.length > 0;
     this.periodicTest['classes'] = [];
@@ -167,7 +168,7 @@ export class CreatePeriodicTestsComponent implements OnInit, OnDestroy {
         this.finalPeriodicTestData[test.grade][dt] = [];
       }
       const obj = {
-        courseTeacher: test.courseTeacher,
+        course: test.course,
         id: test.id,
         fullMarks: test.fullMarks,
       };
@@ -241,13 +242,14 @@ export class CreatePeriodicTestsComponent implements OnInit, OnDestroy {
       'description': this.testDesc,
       'type': 'PERIODIC_TEST',
       'schoolInfoId': parseInt(this.schoolInfoId),
-      bindingId: this.periodicTestBindingId,
     };
-    const finalData = [];
+    const finalUpdatedData = [];
+    const finalCreatedData = [];
     let isNewData = false;
-
+    let bindingId = this.periodicTestBindingId;
     if (existingGrades && existingGrades.length > 0 && this.finalPeriodicTestData[existingGrades[0]]['data']
       && this.finalPeriodicTestData[existingGrades[0]]['data'].length > 0) {
+      bindingId = this.finalPeriodicTestData[existingGrades[0]]['data'][0].bindingId;
       if (this.testName !== this.finalPeriodicTestData[existingGrades[0]]['data'][0].name) {
         isNewData = true;
       }
@@ -264,6 +266,10 @@ export class CreatePeriodicTestsComponent implements OnInit, OnDestroy {
           }
         }
       }
+    } else if (existingGrades && existingGrades.length === 0) {
+      /***Generating  bindingId while creating a new periodic test*/
+      bindingId = this.globalService.generateRandomNumber();
+      this.periodicTestBindingId = bindingId;
     }
 
     /***If a new grade is selected ***/
@@ -272,10 +278,11 @@ export class CreatePeriodicTestsComponent implements OnInit, OnDestroy {
         /***Here new grade is selected, so adding that into final data***/
         isNewData = true;
         for (const date of this.selectedDates) {
-          finalData.push({
+          finalCreatedData.push({
             ...basicData,
             grade: grade,
             date: date,
+            bindingId,
           });
           if (!alreadyAddedGradeAndDates.includes(grade + date)) {
             alreadyAddedGradeAndDates.push(grade + date);
@@ -283,41 +290,45 @@ export class CreatePeriodicTestsComponent implements OnInit, OnDestroy {
         }
       } else {
         /***this grade is existing, so adding that into final data***/
-        finalData.push(...this.finalPeriodicTestData[grade]['data']);
+        finalUpdatedData.push(...this.finalPeriodicTestData[grade]['data']);
       }
     }
 
     /***If a new date is selected ***/
     for (const date of this.selectedDates) {
       if (!this.existingTestDates.includes(date)) {
-        /***New date is selected so adding it, but we don't have else case because we already added it grades***/
+        /***New date is selected so adding it, but we don't have else case because we already added it in grades above***/
         for (const grade of this.periodicTest['classes']) {
           if (!alreadyAddedGradeAndDates.includes(grade + date)) {
             isNewData = true;
-            finalData.push({
+            finalCreatedData.push({
               ...basicData,
               grade: grade,
               date: date,
+              bindingId,
             });
             alreadyAddedGradeAndDates.push(grade + date);
           }
         }
       }
     }
-    return {finalData, isNewData};
+    return {finalData: {finalCreatedData, finalUpdatedData}, isNewData};
   }
 
   saveGradesDataForPeriodicTest( stepper: MatStepper, nextStep = false) {
     const obj = this.getFinalDataForSecondStepSubmit();
     this.editMode = true;
     if (obj.isNewData) {
-      this.settingsService.createPeriodicTests(this.schoolInfoId, obj.finalData).subscribe((res) => {
-        this.changeQuery(res);
-        if (nextStep) {
-          stepper.next();
-        }
-        this.updateTestInEditMode(res);
-        this.toastr.success('Periodic test saved', 'Success', { closeButton: true });
+      this.settingsService.createPeriodicTests(this.schoolInfoId, obj.finalData.finalCreatedData).subscribe((res1) => {
+        // @ts-ignore
+        const completeData = res1.concat(obj.finalData.finalUpdatedData);
+        this.settingsService.updatePeriodicTests(this.schoolInfoId, completeData).subscribe((res) => {
+          if (nextStep) {
+            stepper.next();
+          }
+          this.updateTestInEditMode(res);
+          this.toastr.success('Periodic test saved', 'Success', { closeButton: true });
+        });
       }, err => {
         this.toastr.error(err, 'Error', { closeButton: true });
         this.settingsService.getPeriodicTestEventsByBindingId(this.periodicTestBindingId).subscribe((data) => {
@@ -331,7 +342,7 @@ export class CreatePeriodicTestsComponent implements OnInit, OnDestroy {
     }
   }
 
-  classeSelected(grade) {
+  classesSelected(grade) {
     if (!this.periodicTest['classes']) {
       this.periodicTest['classes'] = [grade];
     } else {
@@ -349,14 +360,14 @@ export class CreatePeriodicTestsComponent implements OnInit, OnDestroy {
   }
 
   showExistingClassesDeletePopup(grade) {
-    const exisitingGrades = Object.keys(this.existingCoursesData);
-    if (exisitingGrades.length === 1) {
-      this.deletingAllexisitingGrades = true;
+    const existingGrades = Object.keys(this.existingCoursesData);
+    if (existingGrades.length === 1) {
+      this.deletingAllexistingGrades = true;
     }
-    if (!(exisitingGrades.length === 1 && this.periodicTest['classes'].length === 1)) {
+    if (!(existingGrades.length === 1 && this.periodicTest['classes'].length === 1)) {
       let finalData = [];
-      if (this.deletingAllexisitingGrades) {
-        finalData = this.getFinalDataForSecondStepSubmit().finalData;
+      if (this.deletingAllexistingGrades) {
+        finalData = this.getFinalDataForSecondStepSubmit().finalData.finalCreatedData;
       }
       /*** send the object that you want to get in return after confirming delete in confirmPopupService here as data***/
       this.confirmPopupService.showPopup.emit({data: {grade: grade, type: 'class', finalData: finalData},
@@ -398,12 +409,11 @@ export class CreatePeriodicTestsComponent implements OnInit, OnDestroy {
 
     /***If last existing class is removed then we have to save at least one other class into this periodic test,
      * or else this periodic test will be deleted*/
-    if (this.deletingAllexisitingGrades) {
+    if (this.deletingAllexistingGrades) {
       this.settingsService.createPeriodicTests(this.schoolInfoId, finalData).subscribe((res) => {
-        this.changeQuery(res);
         this.deletePeriodicTests(this.deletedIdsBasedOnClassOrDateUnSelected).subscribe(() => {
           this.toastr.success(`Deleted future tests for grade ${grade}`, 'Success', { closeButton: true });
-          this.deletingAllexisitingGrades = false;
+          this.deletingAllexistingGrades = false;
           delete this.existingCoursesData[grade];
           delete this.finalPeriodicTestData[grade];
           this.deletedIdsBasedOnClassOrDateUnSelected = [];
@@ -585,7 +595,7 @@ export class CreatePeriodicTestsComponent implements OnInit, OnDestroy {
 
     if (deleteIds.length > 0) {
       this.settingsService.deletePeriodicEventTests(deleteIds).subscribe((res1) => {
-        this.createPeriodicTests(data);
+        this.updatePeriodicTests(data);
       }, err => {
         this.toastr.error(err, 'Error', { closeButton: true });
         this.settingsService.getPeriodicTestEventsByBindingId(this.periodicTestBindingId).subscribe((res2) => {
@@ -593,28 +603,33 @@ export class CreatePeriodicTestsComponent implements OnInit, OnDestroy {
         });
       });
     } else {
-      this.createPeriodicTests(data);
+      this.updatePeriodicTests(data);
     }
   }
 
-  createPeriodicTests(data) {
-    this.settingsService.createPeriodicTests(this.schoolInfoId, data).subscribe((res) => {
-      this.changeQuery(res);
-      this.updateTestInEditMode(res);
-      this.toastr.success('Periodic test saved', 'Success', { closeButton: true });
+  updatePeriodicTests(data) {
+    const updatedData = [];
+    const createdData = [];
+    for (const d of data) {
+      if (d.id) {
+        updatedData.push(d);
+      } else {
+        createdData.push(d);
+      }
+    }
+    this.settingsService.createPeriodicTests(this.schoolInfoId, createdData).subscribe((res1) => {
+      // @ts-ignore
+      const completeData = res1.concat(updatedData);
+      this.settingsService.updatePeriodicTests(this.schoolInfoId, completeData).subscribe((res) => {
+        this.updateTestInEditMode(res);
+        this.toastr.success('Periodic test saved', 'Success', { closeButton: true });
+      });
     }, err => {
       this.toastr.error(err, 'Error', { closeButton: true });
       this.settingsService.getPeriodicTestEventsByBindingId(this.periodicTestBindingId).subscribe((res2) => {
         this.updateTestInEditMode(res2);
       });
     });
-  }
-
-  changeQuery(data) {
-    if (data && data.length > 0) {
-      this.periodicTestBindingId = data[0].bindingId;
-    }
-    this.router.navigate(['.'], { relativeTo: this.route, queryParams: { bindingId: this.periodicTestBindingId }});
   }
 
   goToAllTests() {
@@ -656,12 +671,13 @@ export class TestCourseAllocationDialogComponent implements OnInit {
   testDec;
   schoolInfoId;
   dates;
-  courseTeachersForGrade;
-  courseTeachersIdsWithCourse = {};
+  coursesForGrade;
+  /****{courseId: {...courseObject}}*/
+  courseIdsWithCourse = {};
   periodicSlots = {};
   moment = moment;
   periodicTestBindingId;
-  /***This is date: [{courseTeacher: courseTeacher, id: testId, fullMarks: num}]***/
+  /***This is date: [{course: course, id: testId, fullMarks: num}]***/
   existingCoursesData;
   deleteTestIds = [];
   classesIdWithNames = {};
@@ -670,6 +686,7 @@ export class TestCourseAllocationDialogComponent implements OnInit {
     public dialogRef: MatDialogRef<TestCourseAllocationDialogComponent>,
     private toastr: ToastrService,
     private standardService: StandardService,
+    private staffService: StaffService,
     private globalConstantService: GlobalConstantsService,
     @Inject(MAT_DIALOG_DATA) public data: any
   ) {}
@@ -688,32 +705,32 @@ export class TestCourseAllocationDialogComponent implements OnInit {
     this.dates.map((date) => {
       if (!this.existingCoursesData || !this.existingCoursesData[date]) {
         /***Means a new one***/
-        this.periodicSlots[date] = {courseTeacherIds: [null], fullMarks: [null], testIds: [null]};
+        this.periodicSlots[date] = {courseIds: [null], fullMarks: [null], testIds: [null]};
       } else {
         this.periodicSlots[date] = {};
-        const courseTeacherIds = [];
+        const courseIds = [];
         const fullMarks = [];
         const testIds = [];
         for (const data of this.existingCoursesData[date]) {
           /***Means course doesnot exist for this date, but testId is there***/
-          if (data.courseTeacher) {
-            courseTeacherIds.push(data.courseTeacher.id);
+          if (data.course) {
+            courseIds.push(data.course.id);
           } else {
-            courseTeacherIds.push(null);
+            courseIds.push(null);
           }
           fullMarks.push(data.fullMarks);
           testIds.push(data.id);
         }
-        this.periodicSlots[date] = {courseTeacherIds: courseTeacherIds, fullMarks: fullMarks, testIds: testIds};
+        this.periodicSlots[date] = {courseIds: courseIds, fullMarks: fullMarks, testIds: testIds};
       }
     });
 
-    this.courseTeachersIdsWithCourse = {};
-    this.standardService.getACourseUniqueActiveCoursTeachersByGradeAndSchoolInfoId(this.schoolInfoId, this.selectedGrade)
+    this.courseIdsWithCourse = {};
+    this.staffService.getCourseBySchoolInfoAndGrade(this.selectedGrade, this.schoolInfoId)
       .subscribe((data) => {
-      this.courseTeachersForGrade = data;
-      for (const courseTeacher of data) {
-        this.courseTeachersIdsWithCourse[courseTeacher.id] = courseTeacher.course;
+      this.coursesForGrade = data;
+      for (const course of data) {
+        this.courseIdsWithCourse[course.id] = course;
       }
     });
   }
@@ -723,22 +740,22 @@ export class TestCourseAllocationDialogComponent implements OnInit {
   }
 
   deleteCourseForDate(date, index) {
-    if (this.periodicSlots[date]['courseTeacherIds'].length > 1) {
-      this.periodicSlots[date]['courseTeacherIds'].splice(index, 1);
+    if (this.periodicSlots[date]['courseIds'].length > 1) {
+      this.periodicSlots[date]['courseIds'].splice(index, 1);
       this.periodicSlots[date]['fullMarks'].splice(index, 1);
     } else {
-      this.periodicSlots[date]['courseTeacherIds'] = [null];
+      this.periodicSlots[date]['courseIds'] = [null];
       this.periodicSlots[date]['fullMarks'] = [null];
     }
     /***This means it already existing course in this test***/
-    /***added index because, if no course is selected, then that testId should be sent to backend without courseTeacherId***/
+    /***added index because, if no course is selected, then that testId should be sent to backend without courseId***/
     if (index > 0 && this.periodicSlots[date]['testIds'][index]) {
       this.deleteTestIds.push(this.periodicSlots[date]['testIds'][index]);
       this.periodicSlots[date]['testIds'].splice(index, 1);
     } else if (index === 0) {
       let anotherTestIdExist = false;
       for (let i = 0; i < this.periodicSlots[date]['testIds'].length; i++) {
-        /***Means there are others test with courseTeacherId on the sae date, so we can delete the first one***/
+        /***Means there are others test with courseId on the sae date, so we can delete the first one***/
         if (i > 0 && this.periodicSlots[date]['testIds'][i]) {
           anotherTestIdExist = true;
           this.deleteTestIds.push(this.periodicSlots[date]['testIds'][index]);
@@ -759,7 +776,7 @@ export class TestCourseAllocationDialogComponent implements OnInit {
   }
 
   addCourseDropDownForDate(date) {
-    this.periodicSlots[date]['courseTeacherIds'].push(null);
+    this.periodicSlots[date]['courseIds'].push(null);
     this.periodicSlots[date]['fullMarks'].push(null);
     this.periodicSlots[date]['testIds'].push(null);
   }
@@ -773,7 +790,7 @@ export class TestCourseAllocationDialogComponent implements OnInit {
         deleteTestIds: this.deleteTestIds,
       });
     } else {
-      this.toastr.error(`Please add atleast one course`, 'Error', { closeButton: true });
+      this.toastr.error(`Please add at-least one course`, 'Error', { closeButton: true });
     }
   }
 
@@ -791,21 +808,21 @@ export class TestCourseAllocationDialogComponent implements OnInit {
       if (!datesData[date]) {
         datesData[date] = [];
       }
-      const courseTeacherIds = this.periodicSlots[date]['courseTeacherIds'];
-      /***courseTeacherIds.length number of courses selected for this date****/
-      if (courseTeacherIds.length > 0 && courseTeacherIds[0]) {
-        for (let i = 0; i < courseTeacherIds.length; i++) {
-          if (courseTeacherIds[i]) {
+      const courseIds = this.periodicSlots[date]['courseIds'];
+      /***courseIds.length number of courses selected for this date****/
+      if (courseIds.length > 0 && courseIds[0]) {
+        for (let i = 0; i < courseIds.length; i++) {
+          if (courseIds[i]) {
             const obj = {
               ...basicData,
               'fullMarks': this.periodicSlots[date]['fullMarks'][i],
               date: date,
-              'courseTeacher': {
-                'id': courseTeacherIds[i]
+              'course': {
+                'id': courseIds[i]
               },
               bindingId: this.periodicTestBindingId,
             };
-            /***This means it already existing course in this test***/
+            /***This means it has already existing course in this test***/
             if (this.periodicSlots[date]['testIds'][i]) {
               // for (const existingCourseData of this.existingCoursesData[date]) {
               //   if (this.periodicSlots[date]['testIds'][i] === existingCourseData.id) {
@@ -817,12 +834,11 @@ export class TestCourseAllocationDialogComponent implements OnInit {
               // }
             }
             data.push(obj);
-            obj['courseTeacher']['course'] = this.courseTeachersIdsWithCourse[obj['courseTeacher'].id];
             datesData[date].push(obj);
           }
         }
       } else {
-        /***Means no course is selected for this date, so add existing data(testId) without courseTeacherId***/
+        /***Means no course is selected for this date, so add existing data(testId) without courseId***/
         const obj = {
           ...basicData,
           date: date,

@@ -23,10 +23,8 @@
           <div class="exam-content">
             <div>{{formatDate(exam.startDate)}} &nbsp;-&nbsp; {{formatDate(exam.endDate)}}</div>
             <hr>
-            <div *ngIf="exam.grades">Classes applicable:
-              <span *ngFor="let grade of exam.grades; let $i = index;">{{grade}}
-                <span *ngIf="$i !== exam.grades.length - 1">, </span>
-              </span>
+            <div *ngIf="exam.grades" class="grade-list-label-div">Classes applicable:
+              <div *ngFor="let grade of exam.grades;" class="grades-list-label" [title]="grade">{{grade}}</div>
             </div>
             <div *ngIf="!exam.grades">No class added</div>
           </div>

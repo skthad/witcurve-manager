@@ -18,10 +18,8 @@
               <div class="exam-content">
                 <div>{{formatDate(exam.startDate)}} &nbsp;-&nbsp; {{formatDate(exam.endDate)}}</div>
                 <hr>
-                <div *ngIf="exam.grades">Classes applicable:
-                  <span *ngFor="let grade of exam.grades; let $i = index;">{{grade}}
-                    <span *ngIf="$i !== exam.grades.length - 1">, </span>
-              </span>
+                <div *ngIf="exam.grades"  class="grade-list-label-div">Classes applicable:
+                  <div *ngFor="let grade of exam.grades;" class="grades-list-label" [title]="grade">{{grade}}</div>
                 </div>
                 <div *ngIf="!exam.grades">No class added
                 </div>
@@ -35,19 +33,22 @@
               </div>
             </mat-card-content>
             <div class="exam-footer-view" *ngIf="exam.status !== 'RESULTS_DECLARED'">
-              <button mat-raised-button class="btn-primary" (click)="viewOrAddMarksForExams(exam)"
-                      *ngIf="exam.status === 'PUBLISHED' && !isExamDateAfterToday(exam) && !buttonHideBasedOnteacher(exam)">
+              <ng-container *ngIf="exam.status === 'PUBLISHED' && !isExamDateAfterToday(exam) && !buttonHideBasedOnteacher(exam)">
+                <button mat-raised-button class="btn-primary" (click)="viewOrAddMarksForExams(exam)">
+                  View / Add Marks
+                </button>
+                <!--<button mat-raised-button class="btn-primary" *ngIf="viewRemarksBtn(exam)" (click)="viewOrAddRemarks(exam, 'exam')">-->
+                  <!--View / Add Remarks-->
+                <!--</button>-->
+              </ng-container>
+              <button mat-raised-button class="btn-primary visibility-hidden"
+                      *ngIf="exam.status !== 'PUBLISHED' || isExamDateAfterToday(exam) || buttonHideBasedOnteacher(exam)">
                 View / Add Marks
               </button>
             </div>
             <div class="exam-footer-view" *ngIf="exam.status === 'RESULTS_DECLARED'">
               <button (click)="viewOrAddMarksForExams(exam)" mat-raised-button class="btn-primary">View / Add Marks</button>
-            </div>
-            <div class="exam-footer-view" *ngIf="exam.status !== 'RESULTS_DECLARED'">
-              <button mat-raised-button class="btn-primary visibility-hidden"
-                      *ngIf="exam.status !== 'PUBLISHED' || isExamDateAfterToday(exam) || buttonHideBasedOnteacher(exam)">
-                View / Add Marks
-              </button>
+              <!--<button mat-raised-button class="btn-primary" *ngIf="viewRemarksBtn(exam)" (click)="viewOrAddRemarks(exam, 'exam')">View / Add Remarks</button>-->
             </div>
           </mat-card>
           <div class="pagination-div">
@@ -76,19 +77,19 @@
                 <div class="test-description">
                   {{test.description}}
                 </div>
-                <div *ngIf="test.grades" class="margin-top-5">Classes applicable:
-                  <span *ngFor="let grade of test.grades; let $i = index;">{{grade}}
-                    <span *ngIf="$i !== test.grades.length - 1">, </span>
-              </span>
+                <div *ngIf="test.grades" class="margin-top-5 grade-list-label-div">Classes applicable:
+                  <div *ngFor="let grade of test.grades;" class="grades-list-label" [title]="grade">{{grade}}</div>
                 </div>
                 <div *ngIf="!test.grades" class="margin-top-5">No class added</div>
-                <div *ngIf="test.dateList" class="margin-top-5">Selected dates:
-                  <div *ngFor="let date of test.dateList" class="selected-date">
-                    {{moment(date).format('MMM Do, YYYY')}}
-                  </div>
+                <div *ngIf="test.dateList" class="margin-top-10">Selected dates:</div>
+                <div *ngFor="let date of test.dateList" class="inline-block">
+                  <view-calendar [date]="date"></view-calendar>
                 </div>
                 <div class="test-footer-view">
-                  <button mat-raised-button class="btn-primary" (click)="viewOrAddMarksForTests(test) && hasClasses(test)">View / Add Marks</button>
+                  <button mat-raised-button class="btn-primary" style="margin-right: 15px;"
+                          (click)="viewOrAddMarksForTests(test)" *ngIf="hasClasses(test)">View / Add Marks</button>
+                  <!--<button mat-raised-button class="btn-primary" (click)="viewOrAddRemarks(test, 'test')"-->
+                          <!--*ngIf="hasClasses(test) && viewRemarksBtn(test)">View / Add Remarks</button>-->
                 </div>
               </div>
               <div class="test-status-img"  style="flex: 1 1 20%">

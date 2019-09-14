@@ -1,0 +1,91 @@
+<h3><b>{{test.name}}</b></h3>
+<table class="table table-bordered report-card-table" cellspacing="0">
+  <thead>
+  <tr>
+    <th>Name</th>
+    <th>Short Form Notation</th>
+    <th>Marks Normalisation</th>
+    <th>Show Marks</th>
+    <th>Show grade</th>
+    <th>Actions</th>
+  </tr>
+  </thead>
+  <tbody>
+  <ng-container *ngFor="let data of testReportDetails; let $i = index">
+    <tr *ngIf="data.fieldType === 'MAIN' || data.fieldType === 'MANUAL_ENTRY'">
+      <ng-container *ngIf="data.fieldType !== 'MANUAL_ENTRY'">
+        <td>Periodic Test</td>
+        <td>P.T</td>
+      </ng-container>
+      <ng-container *ngIf="data.fieldType === 'MANUAL_ENTRY'">
+        <td>
+          <mat-form-field >
+            <input matInput placeholder="Name" type="text" [(ngModel)]="data.name">
+            <p class="error-message form-error font-weight-bold" *ngIf="data.isNameInValid">Enter valid name</p>
+          </mat-form-field>
+        </td>
+        <td>
+          <mat-form-field >
+            <input matInput placeholder="ShortForm" type="text" [(ngModel)]="data.shortForm">
+            <p class="error-message form-error font-weight-bold" *ngIf="data.isShortFormInValid">Enter valid short form</p>
+            <p class="error-message form-error font-weight-bold" *ngIf="data.isShortFormLengthInValid">
+              Should not be more than 5 characters</p>
+          </mat-form-field>
+        </td>
+      </ng-container>
+      <td>
+        <mat-form-field >
+          <input matInput placeholder="Marks" type="number" (change)="onMarksChange()" [(ngModel)]="data.marks">
+          <p class="error-message form-error font-weight-bold" *ngIf="data.isMarksInValid">Enter valid marks</p>
+        </mat-form-field>
+      </td>
+      <td>
+        <input type="checkbox" class="switch-checkbox" (click)="updateShowGrades(data)" [checked]="data.showGradesOnly">
+        <p class="error-message font-weight-bold" *ngIf="!data.isShowGradesMarksValid">At-least one has to be checked</p>
+      </td>
+      <td>
+        <input type="checkbox" class="switch-checkbox" (click)="updateShowMarks(data)" [checked]="data.showMarksOnly">
+        <p class="error-message font-weight-bold" *ngIf="!data.isShowGradesMarksValid">At-least one has to be checked</p>
+      </td>
+      <td>
+        <i matTooltip="Delete Manual Entry" *ngIf="data.fieldType === 'MANUAL_ENTRY'"
+           class="fa fa-trash link-red grade-trash pull-right font-24" (click)="deleteManualEntry($i, data)"></i>
+      </td>
+    </tr>
+  </ng-container>
+  <tr *ngIf="totalManualEntries < maxManualEntries">
+    <td [colSpan]="6">
+      <button mat-raised-button class="btn-primary padding-sides-45" (click)="addNewEntry()"
+              matTooltip="Click to add Manual Entry field for this exam">Add New Entry</button>
+    </td>
+  </tr>
+  <tr>
+    <td [colSpan]="2">Total</td>
+    <td>
+      {{totalMarks}}
+    </td>
+    <td [colSpan]="3">
+    </td>
+  </tr>
+  </tbody>
+</table>
+<div>
+  <table>
+    <tr>
+      <td>Show Attendance</td>
+      <td style="padding-top: 10px;margin-left: 10px;">
+        <input type="checkbox" class="switch-checkbox" (click)="updateAttendance()" [checked]="showAttendance" />
+      </td>
+    </tr>
+    <tr>
+      <td>Show Remarks</td>
+      <td style="padding-top: 10px;margin-left: 10px;">
+        <input type="checkbox" class="switch-checkbox" (click)="updateRemarks()" [checked]="showRemarks" />
+      </td>
+    </tr>
+  </table>
+</div>
+<div mat-dialog-actions style="display: flex; justify-content: space-between; margin-bottom: 15px; padding-right: 10px;">
+  <button mat-raised-button class="btn-primary padding-sides-45" (click)="onSaveTestDetails()">Save</button>
+  <button mat-stroked-button class="btn-primary-border padding-sides-45 primary-btn-blue" (click)="onCancelClick()">Cancel</button>
+</div>

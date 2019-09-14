@@ -16,17 +16,21 @@
 
   <div class="g-scale">
     <div class="row" *ngFor="let gs of gradingScale; let i = index;">
-      <div class="col-md-5">
+      <div class="col-md-4">
         <mat-form-field appearance="outline" class="max-width-100">
           <mat-label>{{gs.fieldName}}</mat-label>
-          <input required matInput [placeholder]="gs.fieldName" autocomplete="new-password" [(ngModel)]="gs.displayFieldName">
+          <input required matInput [placeholder]="gs.fieldName" autocomplete="new-password" [(ngModel)]="gs.displayFieldName"
+                 (ngModelChange)="gradingScaleColor[i].displayFieldName=gs.displayFieldName">
         </mat-form-field>
       </div>
-      <div class="col-md-5">
+      <div class="col-md-4">
         <mat-form-field appearance="outline" class="pull-right max-width-100">
           <mat-label>Min Score(%)</mat-label>
           <input type="number" required matInput placeholder="Min Score(%)" autocomplete="new-password" [(ngModel)]="gs.fieldValue">
         </mat-form-field>
+      </div>
+      <div class="col-md-2 padding-top-15">
+          <input style="width: 100px;" [(colorPicker)]="gradingScaleColor[i].fieldValue" [style.background]="gradingScaleColor[i].fieldValue"/>
       </div>
       <div class="col-md-2">
         <i matTooltip="Delete" class="fa fa-trash link-red grade-trash pull-right" (click)="deleteRow(i)"></i>

@@ -15,6 +15,12 @@ import {GeneralComponent} from './general/general.component';
 import {NotificationsComponent} from './notifications/notifications.component';
 import {AccountSettingsComponent} from './account-settings/account-settings.component';
 import { AttendanceDetailsComponent } from './account-settings/attendance-details/attendance-details.component';
+import {ReportCardComponent} from './report-card/report-card.component';
+import {ExamReportCardSettingsComponent} from './report-card/exam-report-card-settings/exam-report-card-settings.component';
+import {PeriodicTestReportCardSettingsComponent} from './report-card/periodic-test-report-card-settings/periodic-test-report-card-settings.component';
+import {ExamReportCardSettingsDialogComponent} from './report-card/exam-report-card-settings/exam-report-card-settings-dialog.component';
+import {PeriodicTestReportCardSettingsDialogComponent} from './report-card/periodic-test-report-card-settings/periodic-test-report-card-settings-dialog.component';
+import {ColorPickerModule} from 'ngx-color-picker';
 
 @NgModule({
   declarations: [
@@ -25,6 +31,11 @@ import { AttendanceDetailsComponent } from './account-settings/attendance-detail
     NotificationsComponent,
     AccountSettingsComponent,
     AttendanceDetailsComponent,
+    ReportCardComponent,
+    ExamReportCardSettingsComponent,
+    PeriodicTestReportCardSettingsComponent,
+    ExamReportCardSettingsDialogComponent,
+    PeriodicTestReportCardSettingsDialogComponent,
   ],
   imports: [
     WitcurveManagerSharedModule,
@@ -33,8 +44,9 @@ import { AttendanceDetailsComponent } from './account-settings/attendance-detail
     CommonModule,
     NgxDaterangepickerMd.forRoot(),
     RouterModule.forChild([...SETTINGS]),
+    ColorPickerModule,
   ],
-  entryComponents: [AttendanceDetailsComponent],
+  entryComponents: [AttendanceDetailsComponent, ExamReportCardSettingsDialogComponent, PeriodicTestReportCardSettingsDialogComponent],
   providers: [PayrollService, SettingsService]
 })
 export class WitcurveSettingsModule {

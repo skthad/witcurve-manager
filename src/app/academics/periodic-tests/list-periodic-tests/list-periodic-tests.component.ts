@@ -7,7 +7,6 @@ import { ToastrService } from 'ngx-toastr';
 import * as moment from 'moment';
 import { Subscription } from 'rxjs';
 import { ConfirmPopupService } from '../../../shared/confirm-popup/confirm-popup.service';
-import { PeriodicResultsDialogComponent } from '../periodic-results-dialog/periodic-results-dialog.component';
 import {MatDialog, MatPaginator} from '@angular/material';
 import {PeriodicTestSyllabusDialogComponent} from './periodic-test-syllabus/periodic-test-syllabus-dialog.component';
 import {GlobalService} from '../../../_service/global.service';

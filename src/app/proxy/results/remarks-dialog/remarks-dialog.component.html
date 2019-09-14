@@ -1,0 +1,95 @@
+<div *ngIf="testOrExam"  style="overflow-y: auto; height: 95vh; overflow-x: hidden;">
+  <h3>
+    <b>{{testOrExam.name}}</b>
+    <span *ngIf="selectedStandardName" class="float-right">
+      <span><b>Class {{selectedGrade}} - </b></span>
+      <span><b>{{selectedStandardName}}</b></span>
+    </span>
+  </h3>
+  <div *ngIf="!isTeachingStaff">
+    <div class="class-section-dropdown-divs">
+      <div class="class-dropdown-div">
+        <class-dropdown
+          (classChanged)="changeClass($event)"
+          [isCustomGradesList]="true"
+          [gradesList]="testOrExam.grades"
+        ></class-dropdown>
+      </div>
+      <div class="section-dropdown-div">
+        <sections-dropdown *ngIf="selectedGrade" [selectedSection]="selectedStandardId"
+                           [selectedGrade]="selectedGrade" (sectionChanged)="sectionChanged($event)"></sections-dropdown>
+      </div>
+      <p *ngIf="!selectedGrade">
+        * Select class to proceed further
+      </p>
+      <p *ngIf="!selectedStandardId && selectedGrade">
+        * Select section to proceed further
+      </p>
+    </div>
+  </div>
+  <div>
+    <div class="student-list" *ngIf="selectedStandardId && !isLoading">
+      <table class="table table-striped table-bordered">
+        <thead>
+        <tr>
+          <th>Roll No</th>
+          <th>Name</th>
+          <th>
+            <div>Remarks</div>
+            <div>
+              <span *ngIf="!isRemarksEdit" class="save-att" style="padding: 5px;" matTooltip="Add/Edit Marks" (click)="isRemarksEdit = true">
+                <i class="fa fa-pencil"></i>&nbsp;Add/Edit Remarks</span>
+              <span *ngIf="isRemarksEdit" class="save-att" matTooltip="Save Marks" (click)="saveRemarks()">
+                    <i class="fa fa-save"></i>&nbsp;Save Remarks</span>
+            </div>
+          </th>
+        </tr>
+        </thead>
+        <tbody>
+        <ng-container *ngIf="studentList && studentList.length > 0 && !isLoading">
+          <tr *ngFor="let student of studentList">
+            <td>
+              {{student.rollNo}}
+            </td>
+            <td>
+              {{student.firstName}} {{student.middleName ? student.middleName : '' }}
+              {{student.lastName}}
+            </td>
+            <td class="course-mark-td">
+              <ng-container *ngIf="studentIdsWithRemarks[student.id].remarks && !isRemarksEdit">
+                {{studentIdsWithRemarks[student.id].remarks}}
+              </ng-container>
+              <ng-container *ngIf="!studentIdsWithRemarks[student.id].remarks && !isRemarksEdit">
+                ---
+              </ng-container>
+              <ng-container *ngIf="isRemarksEdit">
+                <mat-form-field style="width: 90%;">
+                  <textarea [(ngModel)]="studentIdsWithRemarks[student.id].remarks" #remarks name="description" matInput maxlength="255"
+                            [rows]="3" placeholder="Remarks">
+                  </textarea>
+                  <mat-hint align="end">{{remarks.value.length}} / 255</mat-hint>
+                </mat-form-field>
+              </ng-container>
+            </td>
+          </tr>
+
+        </ng-container>
+        <ng-container *ngIf="!studentList || studentList.length === 0">
+          <tr>
+            <td [attr.colspan]="isTeachingStaff ? 3: 4" class="text-center">No students available for this standard</td>
+          </tr>
+        </ng-container>
+
+        </tbody>
+      </table>
+    </div>
+    <div *ngIf="selectedStandardId && isLoading">
+      <img class="ui-loader" alt="L"
+           src="../../../../assets/images/witcurve-loader-1.gif"/>
+    </div>
+  </div>
+  <div mat-dialog-actions style="display: flex; justify-content: space-between; margin-bottom: 15px; padding-right: 10px;">
+    <button mat-raised-button class="btn-primary padding-sides-45" style="visibility: hidden">Save</button>
+    <button mat-stroked-button class="btn-primary-border padding-sides-45 primary-btn-blue" (click)="onCancelClick()">Close</button>
+  </div>
+</div>

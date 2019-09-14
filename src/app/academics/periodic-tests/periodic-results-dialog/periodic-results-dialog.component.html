@@ -37,28 +37,38 @@
         <thead>
         <tr>
           <th>Grade</th>
-          <th *ngFor="let masterSubject of periodicTestMasterSubject">{{masterSubject}}</th>
+          <ng-container *ngIf="periodicTestMasterSubject && periodicTestMasterSubject.length > 0">
+            <th *ngFor="let masterSubject of periodicTestMasterSubject">{{masterSubject}}</th>
+          </ng-container>
+          <ng-container *ngIf="!periodicTestMasterSubject || periodicTestMasterSubject.length === 0">
+            <th>Courses</th>
+          </ng-container>
         </tr>
         </thead>
         <tbody>
         <tr *ngFor="let grade of periodicTestGrades">
           <td>{{grade}}</td>
-          <td *ngFor="let masterSubject of periodicTestMasterSubject" style="padding: 0; vertical-align: middle;">
-            <ng-container *ngIf="gradesWithMasterSubjects[grade][masterSubject]">
-              <div class="grade-course-div link" *ngFor="let courseObj of gradesWithMasterSubjects[grade][masterSubject]"
-                   [ngClass]="courseObj.doesAllStudentMarksExistForPeriodicTest ? 'green-background': 'red-background'"
-                   (click)="openGradeDetails(courseObj)">
-                  <span>
-                    {{courseObj.course.courseCode}}
-                  </span>
-              </div>
-            </ng-container>
-            <ng-container *ngIf="!gradesWithMasterSubjects[grade][masterSubject]">
-              <div class="grade-course-empty-div" style="padding: 5px;">
-                ---
-              </div>
-            </ng-container>
-          </td>
+          <ng-container *ngIf="periodicTestMasterSubject && periodicTestMasterSubject.length > 0">
+            <td *ngFor="let masterSubject of periodicTestMasterSubject" style="padding: 0; vertical-align: middle;">
+              <ng-container *ngIf="gradesWithMasterSubjects[grade][masterSubject]">
+                <div class="grade-course-div link" *ngFor="let courseObj of gradesWithMasterSubjects[grade][masterSubject]"
+                     [ngClass]="courseObj.doesAllStudentMarksExistForPeriodicTest ? 'green-background': 'red-background'"
+                     (click)="openGradeDetails(courseObj)">
+                    <span>
+                      {{courseObj.course.courseCode}}
+                    </span>
+                </div>
+              </ng-container>
+              <ng-container *ngIf="!gradesWithMasterSubjects[grade][masterSubject]">
+                <div class="grade-course-empty-div" style="padding: 5px;">
+                  ---
+                </div>
+              </ng-container>
+            </td>
+          </ng-container>
+          <ng-container *ngIf="!periodicTestMasterSubject || periodicTestMasterSubject.length === 0">
+            <td>Courses not selected</td>
+          </ng-container>
         </tr>
         </tbody>
       </table>
@@ -91,11 +101,11 @@
               <th>Name</th>
               <th>
                 <div class="subject-header">
-                  <div class="inline-block">
+                  <div>
                     {{selectedMasterSubject}}&nbsp;&nbsp;<br/>
                     {{selectedCourse}} ({{selectedFullMarks}})
                   </div>
-                  <div class="inline-block">
+                  <div>
                     <span *ngIf="!isDateAfterToday(selectedDate)">
                       <span *ngIf="!isMarksEdit" class="save-att" matTooltip="Add/Edit Marks" (click)="isMarksEdit = true">
                       <i class="fa fa-pencil"></i>&nbsp;Add/Edit Marks</span>
@@ -105,6 +115,19 @@
                   </div>
                 </div>
               </th>
+              <ng-container *ngIf="studentList && studentList.length > 0 && !isLoading">
+                <ng-container *ngFor="let data of testReportManualEntryDetails">
+                  <th *ngIf="data.fieldType === 'MANUAL_ENTRY'">
+                    <div>{{data.shortForm}} ({{data.marks}})</div>
+                    <div>
+                    <span *ngIf="!data.isEdit" class="save-att" style="padding: 5px;" matTooltip="Edit {{data.name}} Marks" (click)="data.isEdit = true">
+                      <i class="fa fa-pencil"></i>&nbsp;Edit</span>
+                      <span *ngIf="data.isEdit" class="save-att" style="padding: 5px;" matTooltip="Save {{data.name}} Marks" (click)="saveCourseManualMarks(data)">
+                      <i class="fa fa-save"></i>&nbsp;Save</span>
+                    </div>
+                  </th>
+                </ng-container>
+              </ng-container>
             </tr>
             </thead>
             <tbody>
@@ -131,6 +154,22 @@
                            [(ngModel)]="studentIdsWithMarksAndCourses[student.id].marks" />
                   </ng-container>
                 </td>
+                <ng-container *ngFor="let data of testReportManualEntryDetails">
+                  <td class="course-mark-td">
+                    <ng-container *ngIf="(studentIdsWithMarksAndCourses[student.id]['rcdId' + data.id].marks ||
+                    studentIdsWithMarksAndCourses[student.id]['rcdId' + data.id].marks === 0) && !data.isEdit">
+                      {{studentIdsWithMarksAndCourses[student.id]['rcdId' + data.id].marks}}
+                    </ng-container>
+                    <ng-container *ngIf="!studentIdsWithMarksAndCourses[student.id]['rcdId' + data.id].marks &&
+                  studentIdsWithMarksAndCourses[student.id]['rcdId' + data.id].marks !== 0 && !data.isEdit">
+                      ---
+                    </ng-container>
+                    <ng-container *ngIf="data.isEdit">
+                      <input type="number" class="course-marks" [min]="0" [max]="data.marks"
+                             [(ngModel)]="studentIdsWithMarksAndCourses[student.id]['rcdId' + data.id].marks" />
+                    </ng-container>
+                  </td>
+                </ng-container>
               </tr>
             </ng-container>
             <ng-container *ngIf="!studentList || studentList.length === 0">

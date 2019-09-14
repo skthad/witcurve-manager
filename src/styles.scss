@@ -708,3 +708,22 @@ app-section-timetable {
 .courses-matrix-div {
   overflow-x: auto;
 }
+
+.grade-list-label-div {
+  display: flex;
+  align-items: center;
+  .grades-list-label {
+    display: inline-block;
+    width: 33px;
+    border-radius: 30px;
+    border: 1px solid;
+    height: 34px;
+    padding-top: 6px;
+    text-align: center;
+    background-color: #60C0FE;
+    overflow: hidden;
+    color: #ffffff;
+    font-weight: 800;
+    margin-right: 5px;
+  }
+}

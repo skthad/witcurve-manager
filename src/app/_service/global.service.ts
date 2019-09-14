@@ -1,12 +1,13 @@
 import {Injectable} from '@angular/core';
-import {HttpClient, HttpErrorResponse} from '@angular/common/http';
+import {HttpClient} from '@angular/common/http';
 import {AuthenticationService} from './auth.service';
 import {StandardService} from './standard.service';
 import {Observable, of, throwError} from 'rxjs';
 import { environment } from '../../environments/environment';
-import {map, catchError} from 'rxjs/operators';
 import { isNumeric } from 'rxjs/internal-compatibility';
 import * as moment from 'moment';
+import * as uuid from 'uuid';
+import {map, catchError} from 'rxjs/operators';
 
 @Injectable()
 export class GlobalService {
@@ -20,7 +21,7 @@ export class GlobalService {
       const schoolInfoId = localStorage.getItem('schoolInfoId');
       this.http.get(`${environment.apiUrl}/api/standards/school-info/${schoolInfoId}`).subscribe((data) => {
         this.standardList = data;
-      })
+      });
       return this.http.get(`${environment.apiUrl}/api/standards/school-info/${schoolInfoId}`);
     } else {
       return of(this.standardList);
@@ -111,7 +112,7 @@ export class GlobalService {
       const hr = parseInt(time.split(':')[0], 10);
       const min = parseInt(time.split(':')[1], 10);
 
-      return hr < 12 ? 'AM' : 'PM'
+      return hr < 12 ? 'AM' : 'PM';
     }
     return '';
   }
@@ -135,7 +136,7 @@ export class GlobalService {
       hour: 0,
       minute: 0,
       second: 0
-    }
+    };
   }
 
   /*time should be {hour: , minute: } and hour is in 24 hr time i.e if PM hour should be 13 or 23  etc*/
@@ -156,8 +157,8 @@ export class GlobalService {
 
   /*startTime, endTime should be {hour: , minute: }*/
   getDuration(startTime, endTime) {
-    const startMin = isNumeric(startTime.minute) ? parseInt(startTime.minute): 0;
-    const endMin = isNumeric(endTime.minute) ? parseInt(endTime.minute): 0;
+    const startMin = isNumeric(startTime.minute) ? parseInt(startTime.minute) : 0;
+    const endMin = isNumeric(endTime.minute) ? parseInt(endTime.minute) : 0;
     return (endTime.hour * 60 + endMin) - (startTime.hour * 60 + startMin);
   }
 
@@ -169,7 +170,7 @@ export class GlobalService {
   }
 
   returnCommonElementsFromArrays(array1, array2) {
-    return array2.filter((obj) => { return array1.includes(obj); });
+    return array2.filter((obj) => array1.includes(obj));
   }
 
   returnUnCommonElementsFromArrays(array1, array2) {
@@ -180,7 +181,7 @@ export class GlobalService {
 
   haveCommonElements(array1, array2) {
     if (array1 && array2) {
-      const array3 = array2.filter((obj) => { return array1.includes(obj); });
+      const array3 = array2.filter((obj) => array1.includes(obj));
       return array3 && array3.length > 0;
     }
     return false;
@@ -205,5 +206,9 @@ export class GlobalService {
       }), catchError( error => {
         return throwError( 'Something went wrong!' );
       }));
+  }
+
+  generateRandomNumber() {
+    return uuid.v4();
   }
 }

@@ -67,7 +67,7 @@
         </mat-form-field>
       </div>
     </div>
-    <div class="row" *ngIf="test.topics && test.topics.length > 0 && this.allCourseContents">
+    <div class="row" *ngIf="test.topics && test.topics.length > 0 && this.allCourseContents && !isCustomTopic">
       <div class="col-md-12">
         <b>Selected Topics:</b>&nbsp;&nbsp;
         <div *ngFor="let id of test.topics" class="course-content-label inline-block">

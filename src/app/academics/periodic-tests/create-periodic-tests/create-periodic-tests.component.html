@@ -57,7 +57,7 @@
               <td>
                 <div class="witcurve-checkbox">
                   <input type="checkbox" id="checkbox-slot-{{className}}"
-                         name="slotCheckboxSlot" (change)="classeSelected(className)"
+                         name="slotCheckboxSlot" (change)="classesSelected(className)"
                          [checked]="periodicTest['classes'] && periodicTest['classes'].includes(className)"/>
                   <label for="checkbox-slot-{{className}}"
                          [ngClass]="periodicTest['classes'] && periodicTest['classes'].includes(className) ? 'checked-label' : ''"></label>
@@ -111,13 +111,13 @@
                 <ng-container *ngFor="let grade of getSelectedClasses()">
                   <ng-container *ngIf="finalPeriodicTestData[grade] &&
               finalPeriodicTestData[grade][date] && finalPeriodicTestData[grade][date].length > 0 &&
-              finalPeriodicTestData[grade][date][0].courseTeacher">
+              finalPeriodicTestData[grade][date][0].course">
                     <td class="no-padding green-background" style="vertical-align: middle;">
                       <ng-container *ngFor="let fC of finalPeriodicTestData[grade][date]; let $i = index">
-                        <div *ngIf="fC.courseTeacher && fC.courseTeacher.course" class="course-detail-div padding-5"
+                        <div *ngIf="fC.course && fC.course.courseCode" class="course-detail-div padding-5"
                              [ngClass]="$i === finalPeriodicTestData[grade][date].length - 1 ? 'border-bottom-0' : ''">
-                          <div class="inline-block">{{fC.courseTeacher.course.masterSubject}} </div>
-                          <div class="inline-block">({{fC.courseTeacher.course.courseCode}})</div>
+                          <div class="inline-block">{{fC.course.masterSubject}} </div>
+                          <div class="inline-block">({{fC.course.courseCode}})</div>
                         </div>
                       </ng-container>
                     </td>
@@ -125,7 +125,7 @@
 
                   <ng-container *ngIf="!finalPeriodicTestData[grade] ||
               !finalPeriodicTestData[grade][date] || finalPeriodicTestData[grade][date].length === 0 ||
-              !finalPeriodicTestData[grade][date][0].courseTeacher">
+              !finalPeriodicTestData[grade][date][0].course">
                     <td class="red-background" style="vertical-align: middle;"></td>
                   </ng-container>
                 </ng-container>
@@ -163,20 +163,20 @@
             <ng-container *ngFor="let grade of getSelectedClasses()">
               <ng-container *ngIf="finalPeriodicTestData[grade] &&
               finalPeriodicTestData[grade][date] && finalPeriodicTestData[grade][date].length > 0 &&
-              finalPeriodicTestData[grade][date][0].courseTeacher">
+              finalPeriodicTestData[grade][date][0].course">
                 <td class="no-padding" style="vertical-align: middle;">
                   <ng-container *ngFor="let fC of finalPeriodicTestData[grade][date]; let $i = index">
-                    <div *ngIf="fC.courseTeacher && fC.courseTeacher.course" class="course-detail-div padding-5"
+                    <div *ngIf="fC.course && fC.course.courseCode" class="course-detail-div padding-5"
                          [ngClass]="$i === finalPeriodicTestData[grade][date].length - 1 ? 'border-bottom-0' : ''">
-                      <div class="inline-block">{{fC.courseTeacher.course.masterSubject}} </div>
-                      <div class="inline-block">({{fC.courseTeacher.course.courseCode}})</div>
+                      <div class="inline-block">{{fC.course.masterSubject}} </div>
+                      <div class="inline-block">({{fC.course.courseCode}})</div>
                     </div>
                   </ng-container>
                 </td>
               </ng-container>
               <ng-container *ngIf="!finalPeriodicTestData[grade] ||
               !finalPeriodicTestData[grade][date] || finalPeriodicTestData[grade][date].length === 0 ||
-              !finalPeriodicTestData[grade][date][0].courseTeacher">
+              !finalPeriodicTestData[grade][date][0].course">
                 <td class="" style="vertical-align: middle;">---</td>
               </ng-container>
             </ng-container>
