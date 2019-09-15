@@ -1,4 +1,4 @@
-import {Component, Inject, OnInit} from '@angular/core';
+import {Component, Inject, OnInit, Pipe, PipeTransform, ViewEncapsulation} from '@angular/core';
 import {MAT_DIALOG_DATA, MatDialogRef} from '@angular/material';
 import {ExamService} from '../../../_service/exam.service';
 import {GlobalService} from '../../../_service/global.service';
@@ -11,7 +11,8 @@ import {DomSanitizer} from '@angular/platform-browser';
 @Component({
   selector: 'app-settings-preview-report-card-dialog',
   templateUrl: './settings-preview-report-card-dialog.component.html',
-  styleUrls: ['../report-card.scss', './settings-preview-report-card-dialog.scss']
+  styleUrls: ['../report-card.scss', './settings-preview-report-card-dialog.scss'],
+  encapsulation: ViewEncapsulation.None
 })
 export class SettingsPreviewReportCardDialogComponent implements OnInit {
   userContext;
@@ -86,11 +87,10 @@ export class SettingsPreviewReportCardDialogComponent implements OnInit {
     const instituteLogoAttachment = this.userContext['currentAcademicSession'].schoolInfo.school.institute.instituteLogo;
     if (instituteLogoAttachment) {
       this.globalService.downloadAttachment(instituteLogoAttachment.id).subscribe((file) => {
-        this.reportData['logoLink'] = this.sanitizer.bypassSecurityTrustUrl(window.URL.createObjectURL(file));
-        this.settingsService.getReportCardHtmlTemplate().subscribe((res) => {
-          const data = res.replace('{{report}}', JSON.stringify(this.reportData));
-          console.log(data);
-          this.reportHtml = data;
+        this.reportData['logoLink'] =
+          this.sanitizer.bypassSecurityTrustResourceUrl(window.URL.createObjectURL(file))['changingThisBreaksApplicationSecurity'];
+        this.settingsService.getReportCardHtmlTemplate(this.reportData).subscribe((res) => {
+          this.reportHtml = res.replace('{{report}}', JSON.stringify(this.reportData));
         }, err => {
           console.log(err);
         });
@@ -161,4 +161,12 @@ export class SettingsPreviewReportCardDialogComponent implements OnInit {
     this.dialogRef.close();
   }
 
+}
+
+@Pipe({ name: 'styleInnerPipe'})
+export class StyleInnerHtmlPipe implements PipeTransform  {
+  constructor(private sanitized: DomSanitizer) {}
+  transform(value) {
+    return this.sanitized.bypassSecurityTrustHtml(value);
+  }
 }

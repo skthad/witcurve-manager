@@ -93,7 +93,7 @@ export class SettingsService {
     return this.http.get(`${environment.apiUrl}/api/events/periodic-tests/binding/${bindingId}`);
   }
 
-  getReportCardHtmlTemplate() {
-    return this.http.get(`${environment.apiUrl}/api/report-card/template-html`, {  responseType: 'text' });
+  getReportCardHtmlTemplate(body) {
+    return this.http.post(`${environment.apiUrl}/api/report-card/template-html`, body, {  responseType: 'text' });
   }
 }
