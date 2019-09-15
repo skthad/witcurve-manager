@@ -5,7 +5,6 @@ import {Router} from '@angular/router';
 import {ExamService} from '../../../_service/exam.service';
 import {ToastrService} from 'ngx-toastr';
 import {GlobalService} from '../../../_service/global.service';
-import {ExamSyllabusDialogComponent} from '../../../academics/exam/list-exam/exam-syllabus/exam-syllabus-dialog.component';
 import {ExamReportCardSettingsDialogComponent} from './exam-report-card-settings-dialog.component';
 import {MatDialog} from '@angular/material';
 import {SettingsPreviewReportCardDialogComponent} from '../settings-preview-report-card-dialog/settings-preview-report-card-dialog.component';
@@ -80,7 +79,8 @@ export class ExamReportCardSettingsComponent implements OnInit {
   showPreview(exam) {
     this.dialog.open(SettingsPreviewReportCardDialogComponent, {
       disableClose: true,
-      width: '1000px',
+      width: '210mm;',
+      id: 'settingsPreviewDialog',
       data: {
         examOrTest: exam,
         isExam: true,

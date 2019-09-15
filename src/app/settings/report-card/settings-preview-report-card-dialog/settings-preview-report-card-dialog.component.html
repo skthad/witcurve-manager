@@ -1,6 +1,12 @@
-<div>
-  hello
+<div style="overflow-y: auto; height: 95vh;">
+  <div class="page">
+    <div class="sub-page" [innerHTML]="reportHtml">
+
+    </div>
+  </div>
+  <div mat-dialog-actions style="display: flex; justify-content: space-between; margin-bottom: 15px; width: 210mm; padding-right: 10px;">
+    <button mat-stroked-button class="btn-primary-border padding-sides-45 primary-btn-blue" style="visibility: hidden">Close</button>
+    <button mat-stroked-button class="btn-primary-border padding-sides-45 primary-btn-blue" (click)="onCancelClick()">Close</button>
+  </div>
 </div>
-<div mat-dialog-actions style="display: flex; justify-content: space-between; margin-bottom: 15px; padding-right: 10px;">
-  <button mat-stroked-button class="btn-primary-border padding-sides-45 primary-btn-blue" (click)="onCancelClick()">Cancel</button>
-</div>
+

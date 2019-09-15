@@ -10,7 +10,7 @@ import {forkJoin} from 'rxjs';
 @Component({
   selector: 'app-settings-preview-report-card-dialog',
   templateUrl: './settings-preview-report-card-dialog.component.html',
-  styleUrls: ['../report-card.scss']
+  styleUrls: ['../report-card.scss', './settings-preview-report-card-dialog.scss']
 })
 export class SettingsPreviewReportCardDialogComponent implements OnInit {
   userContext;
@@ -18,94 +18,18 @@ export class SettingsPreviewReportCardDialogComponent implements OnInit {
   examOrTest;
   examOrTestId;
   isExam = false;
+  reportHtml = '';
   reportData = {
     'studentName': 'XXXXX XXXX XXXXXX',
     'standard': 'XX-X',
     'admissionId': 'XXXXXXX',
-    'rollNo': '00',
+    'rollNo': 'XX',
     'examName': '',
     'schoolName': '',
     'showHeader': true,
     'logoLink': 'http://rise.witcurve-app.com/assets/images/login-logo/1001-login-logo.png', //
-    'showAttendance': true, //
     'attendance': '25/30',
-    'showRemarks': true, //
-    'remarks': 'Class Teacher Remarks',
-    'subjectsArray': ['Telugu', 'Hindi', 'Maths', 'Science', 'Social Studies'], //
-    'marksAndGrades': {
-      'Notebook Marks': {
-        'marks': {
-          'Telugu': 0,
-          'Social Studies': 40,
-          'Science': 50,
-          'Hindi': 10,
-          'Maths': 10
-        },
-        'grade': {
-          'Telugu': 'E',
-          'Social Studies': 'A',
-          'Maths': 'B',
-          'Science': 'D',
-          'Hindi': 'C'
-        },
-        'showGrade': true,
-        'showMarks': false
-      },
-      'Subject Enrichment': {
-        'marks': {
-          'Telugu': 0,
-          'Social Studies': 30,
-          'Science': 30,
-          'Hindi': 10,
-          'Maths': 10
-        },
-        'grade': {
-          'Telugu': 'E',
-          'Social Studies': 'A',
-          'Science': 'D',
-          'Hindi': 'B',
-          'Maths': 'C'
-        },
-        'showGrade': true,
-        'showMarks': true
-      },
-      'Periodic Test': {
-        'marks': {
-          'Telugu': 0,
-          'Social Studies': 30,
-          'Science': 30,
-          'Hindi': 0,
-          'Maths': 10
-        },
-        'grade': {
-          'Telugu': 'F',
-          'Social Studies': 'A',
-          'Science': 'B',
-          'Hindi': 'D',
-          'Maths': 'C'
-        },
-        'showGrade': true,
-        'showMarks': true
-      },
-      'Total': {
-        'marks': {
-          'Telugu': 0,
-          'Social Studies': 30,
-          'Science': 30,
-          'Hindi': 10,
-          'Maths': 10
-        },
-        'grade': {
-          'Telugu': 'F',
-          'Social Studies': 'A',
-          'Science': 'A',
-          'Hindi': 'C',
-          'Maths': 'E'
-        },
-        'showGrade': true,
-        'showMarks': true
-      }
-    }
+    'remarks': 'XXXXXX XXXXX XXXXXXX XXXXX XXXXXXX',
   };
   examOrTestGrades = [];
   availableGradesForMarks = [];
@@ -137,42 +61,67 @@ export class SettingsPreviewReportCardDialogComponent implements OnInit {
 
   getReportCardDetails() {
     const requests = [
-      this.examService.getReportCardDesignByExam(this.examOrTestId),
-      this.examService.getExamCourseDetailsByExamId(this.examOrTestId),
-    ];
-    if (!this.isExam) {
-      requests[0] = this.staffService.getReportCardDesignByPeriodicTest(this.examOrTestId);
-      requests[1] = this.settingsService.getPeriodicTestEventsByBindingId(this.examOrTestId);
-    }
-    requests.push(
       this.settingsService.getConfigSettingsForSchoolByTypes(this.schoolId, 'GRADING_SCALE'),
       this.settingsService.getConfigSettingsForSchoolByTypes(this.schoolId, 'GRADING_SCALE_COLOR')
-    );
+    ];
+    if (!this.isExam) {
+      requests.push(this.staffService.getReportCardDesignByPeriodicTest(this.examOrTestId));
+      requests.push(this.settingsService.getPeriodicTestEventsByBindingId(this.examOrTestId));
+    } else {
+      requests.push(this.examService.getReportCardDesignByExam(this.examOrTestId));
+      requests.push(this.examService.getExamCourseDetailsByExamId(this.examOrTestId));
+    }
     forkJoin(requests).subscribe((res) => {
-      console.log(res);
-      this.updateReportDetailsDefiningGrades(res[2]);
-      this.updateReportDetailsColorsForGrades(res[3]);
-      this.updateReportSubjects(res[1]);
+      this.updateReportDetailsDefiningGrades(res[0]);
+      this.updateReportDetailsColorsForGrades(res[1]);
+      this.updateReportSubjects(res[3]);
+      this.updateReportDetailsMarksAndGrades(res[2]);
+      console.log(this.reportData);
+      this.getReportCardHtmlTemplate();
     });
   }
 
-  updateReportDetailsMarksAndGrades(data) {
-    // @ts-ignore
-    this.reportData['marksAndGrades'] = {};
-    for (const d of data) {
-      if (d.fieldValue === 'MANUAL_ENTRY' || d.fieldValue === 'MAIN' || d.fieldValue === 'TOTAL') {
+  getReportCardHtmlTemplate() {
+    this.settingsService.getReportCardHtmlTemplate().subscribe((res) => {
+      const data = res.replace('{{report}}', JSON.stringify(this.reportData));
+      console.log(data);
+      this.reportHtml = data;
+    }, err => {
+      console.log(err);
+    });
+  }
 
+  updateReportSubjects(data) {
+    this.reportData['subjectsArray'] = [];
+    for (const d of data) {
+      const masterSubject = d.course.masterSubject;
+      if (!this.reportData['subjectsArray'].includes(masterSubject)) {
+        this.reportData['subjectsArray'].push(masterSubject);
       }
     }
   }
 
-  updateReportSubjects(data) {
-    console.log(data);
-    this.reportData.subjectsArray = [];
+  updateReportDetailsMarksAndGrades(data) {
+    this.reportData['marksAndGrades'] = {};
+    const subjectsArray = this.reportData['subjectsArray'];
     for (const d of data) {
-      const masterSubject = d.course.masterSubject;
-      if (!this.reportData.subjectsArray.includes(masterSubject)) {
-        this.reportData.subjectsArray.push(masterSubject);
+      if (d.fieldType === 'MANUAL_ENTRY' || d.fieldType === 'MAIN' || d.fieldType === 'TOTAL') {
+        this.reportData['marksAndGrades'][d.name] = {
+          marks: {},
+          grade: {},
+          'showGrade': d.showGradesOnly,
+          'showMarks': d.showMarksOnly
+        };
+        for (const sub of subjectsArray) {
+          this.reportData['marksAndGrades'][d.name]['marks'][sub] = 'XX';
+          // setting random grade;
+          const g = this.availableGradesForMarks[Math.floor(Math.random() * this.availableGradesForMarks.length)];
+          this.reportData['marksAndGrades'][d.name]['grade'][sub] = g;
+        }
+      } else if (d.fieldType === 'ATTENDANCE') {
+        this.reportData['showAttendance'] = d.selected;
+      } else if (d.fieldType === 'REMARKS') {
+        this.reportData['showRemarks'] = d.selected;
       }
     }
   }
@@ -191,17 +140,13 @@ export class SettingsPreviewReportCardDialogComponent implements OnInit {
     if (!this.reportData['definingGrades']) {
       this.reportData['definingGrades'] = {};
     }
+    let prevValue = 100;
     for (const d of data) {
       if (!this.availableGradesForMarks.includes(d.displayFieldName)) {
         this.availableGradesForMarks.push(d.displayFieldName);
       }
-      this.reportData['definingGrades'][d.displayFieldName] = d.fieldValue;
-    }
-  }
-
-  showPreview() {
-    if (this.examOrTest) {
-
+      this.reportData['definingGrades'][d.displayFieldName] = `${d.fieldValue} - ${prevValue}`;
+      prevValue = d.fieldValue - 1;
     }
   }
 

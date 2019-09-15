@@ -92,4 +92,8 @@ export class SettingsService {
   getPeriodicTestEventsByBindingId(bindingId) {
     return this.http.get(`${environment.apiUrl}/api/events/periodic-tests/binding/${bindingId}`);
   }
+
+  getReportCardHtmlTemplate() {
+    return this.http.get(`${environment.apiUrl}/api/report-card/template-html`, {  responseType: 'text' });
+  }
 }
