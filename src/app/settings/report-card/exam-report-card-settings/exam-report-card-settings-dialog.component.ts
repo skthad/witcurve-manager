@@ -21,9 +21,21 @@ export class ExamReportCardSettingsDialogComponent  implements OnInit {
       'name': '',
       'shortForm': '',
       'marks': 100,
-      'showGradesOnly': true,
-      'showMarksOnly': true,
-      isShowGradesMarksValid: true,
+      'showGradesOnly': false,
+      'showMarksOnly': false,
+      isShowGradesMarksValid: false,
+    }, {
+      'fieldType': 'ATTENDANCE',
+      'selected': false
+    }, {
+      'fieldType': 'REMARKS',
+      'selected': false
+    }, {
+      'fieldType': 'TOTAL',
+      'marks': 100,
+      'showGradesOnly': false,
+      'showMarksOnly': false,
+      isShowGradesMarksValid: false,
     }];
   schoolInfoId;
   totalManualEntries = 0;
@@ -31,8 +43,8 @@ export class ExamReportCardSettingsDialogComponent  implements OnInit {
   examReportDetails = [];
   showAttendance = false;
   showRemarks = false;
-  totalMarks = 0;
   deleteManualEntriesIds = [];
+  totalFieldObj;
 
   constructor(
     public dialogRef: MatDialogRef<ExamReportCardSettingsDialogComponent>,
@@ -58,28 +70,47 @@ export class ExamReportCardSettingsDialogComponent  implements OnInit {
       this.totalManualEntries = 0;
       this.lastOrderNum = 1;
       if (this.examReportDetails && this.examReportDetails.length > 0) {
+        let hasAttendanceField = false;
+        let hasRemarksField = false;
+        let totalMarks = 0;
         this.examReportDetails.forEach((data) => {
           if (data.fieldType === 'MANUAL_ENTRY') {
             this.totalManualEntries++;
             if (data.order > this.lastOrderNum) {
               this.lastOrderNum = data.order;
             }
-            this.totalMarks += data.marks;
+            totalMarks += data.marks;
             data.isShowGradesMarksValid = true;
           } else if (data.fieldType === 'ATTENDANCE') {
             this.showAttendance = data.selected;
+            hasAttendanceField = true;
           } else if (data.fieldType === 'REMARKS') {
             this.showRemarks = data.selected;
+            hasRemarksField = true;
           } else if (data.fieldType === 'MAIN') {
             data.isShowGradesMarksValid = true;
-            this.totalMarks += data.marks;
+            totalMarks += data.marks;
+          } else if (data.fieldType === 'TOTAL') {
+            data.isShowGradesMarksValid = true;
+            this.totalFieldObj = data;
           }
         });
+        if (!hasAttendanceField) {
+          this.examReportDetails.push(this.defaultReportBody[1]);
+        }
+        if (!hasRemarksField) {
+          this.examReportDetails.push(this.defaultReportBody[2]);
+        }
+        if (!this.totalFieldObj) {
+          this.totalFieldObj = this.defaultReportBody[3];
+          this.totalFieldObj.marks = totalMarks;
+          this.examReportDetails.push(this.totalFieldObj);
+        }
       } else {
-        this.examReportDetails = this.globalService.copyObj(this.defaultReportBody);
+        this.examReportDetails = this.defaultReportBody;
         this.showAttendance = false;
         this.showRemarks = false;
-        this.totalMarks = 100;
+        this.totalFieldObj = this.globalService.copyObj(this.defaultReportBody[3]);
       }
       this.examReportDetails[0].name = this.exam.name;
     });
@@ -104,11 +135,11 @@ export class ExamReportCardSettingsDialogComponent  implements OnInit {
   }
 
   onMarksChange() {
-    this.totalMarks = 0;
+    this.totalFieldObj.marks = 0;
     this.examReportDetails.forEach((data) => {
       if (data.fieldType === 'MANUAL_ENTRY' || data.fieldType === 'MAIN') {
         if (data.marks > 0) {
-          this.totalMarks += data.marks;
+          this.totalFieldObj.marks += data.marks;
         }
       }
     });
@@ -171,6 +202,9 @@ export class ExamReportCardSettingsDialogComponent  implements OnInit {
         }
       }
     });
+    if (!this.totalFieldObj.isShowGradesMarksValid) {
+      isValid = false;
+    }
     return isValid;
   }
 
@@ -191,6 +225,10 @@ export class ExamReportCardSettingsDialogComponent  implements OnInit {
             id: detail.id,
             'fieldType': 'REMARKS',
             'selected': this.showRemarks
+          });
+        } else if (detail.fieldType === 'TOTAL') {
+          data.push({
+            ...this.totalFieldObj
           });
         }
       });
