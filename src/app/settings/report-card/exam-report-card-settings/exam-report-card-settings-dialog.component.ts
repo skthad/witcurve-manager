@@ -41,7 +41,6 @@ export class ExamReportCardSettingsDialogComponent  implements OnInit {
     private settingsService: SettingsService,
     private globalService: GlobalService,
     @Inject(MAT_DIALOG_DATA) public data: any) {
-
   }
 
   ngOnInit() {

@@ -8,6 +8,7 @@ import {GlobalService} from '../../../_service/global.service';
 import {ExamSyllabusDialogComponent} from '../../../academics/exam/list-exam/exam-syllabus/exam-syllabus-dialog.component';
 import {ExamReportCardSettingsDialogComponent} from './exam-report-card-settings-dialog.component';
 import {MatDialog} from '@angular/material';
+import {SettingsPreviewReportCardDialogComponent} from '../settings-preview-report-card-dialog/settings-preview-report-card-dialog.component';
 
 @Component({
   selector: 'app-exam-report-card-settings',
@@ -76,6 +77,18 @@ export class ExamReportCardSettingsComponent implements OnInit {
     return '';
   }
 
+  showPreview(exam) {
+    this.dialog.open(SettingsPreviewReportCardDialogComponent, {
+      disableClose: true,
+      width: '1000px',
+      data: {
+        examOrTest: exam,
+        isExam: true,
+        userContext: this.userContext,
+      }
+    });
+  }
+
   editReportCard(exam, isView = false) {
     const dialogRef = this.dialog.open(ExamReportCardSettingsDialogComponent, {
       disableClose: true,
@@ -84,6 +97,7 @@ export class ExamReportCardSettingsComponent implements OnInit {
         exam,
         isView,
         schoolInfoId: this.schoolInfoId,
+        userContext: this.userContext,
       }
     });
   }

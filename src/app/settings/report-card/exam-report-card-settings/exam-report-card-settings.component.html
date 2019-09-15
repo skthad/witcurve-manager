@@ -40,6 +40,8 @@
                 (click)="editReportCard(exam, true)">View</button>
         <button mat-raised-button class="btn-primary-border padding-sides-45 primary-btn-blue"
                 (click)="editReportCard(exam)">Edit</button>
+        <button mat-raised-button class="btn-primary-border padding-sides-45 primary-btn-blue"
+                (click)="showPreview(exam)">Preview</button>
       </div>
       <div class="exam-footer-view" *ngIf="exam.status === 'RESULTS_DECLARED'">
         <button mat-raised-button class="btn-primary-border padding-sides-45 primary-btn-blue"
