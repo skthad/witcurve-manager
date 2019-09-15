@@ -7,6 +7,7 @@ import {StaffService} from '../../../_service/staff.service';
 import {GlobalService} from '../../../_service/global.service';
 import {MatDialog} from '@angular/material';
 import {PeriodicTestReportCardSettingsDialogComponent} from './periodic-test-report-card-settings-dialog.component';
+import {SettingsPreviewReportCardDialogComponent} from '../settings-preview-report-card-dialog/settings-preview-report-card-dialog.component';
 
 @Component({
   selector: 'app-periodic-test-report-card-settings',
@@ -66,6 +67,19 @@ export class PeriodicTestReportCardSettingsComponent implements OnInit {
       this.testPage = $e.pageIndex;
       this.getPeriodicTests();
     }
+  }
+
+  showPreview(test) {
+    this.dialog.open(SettingsPreviewReportCardDialogComponent, {
+      disableClose: true,
+      width: '210mm;',
+      id: 'settingsPreviewDialog',
+      data: {
+        examOrTest: test,
+        isExam: false,
+        userContext: this.userContext,
+      }
+    });
   }
 
   editReportCardSettings(test, isView = false) {

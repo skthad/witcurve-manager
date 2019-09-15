@@ -28,7 +28,6 @@ export class SettingsPreviewReportCardDialogComponent implements OnInit {
     'examName': '',
     'schoolName': '',
     'showHeader': true,
-    'logoLink': 'http://rise.witcurve-app.com/assets/images/login-logo/1001-login-logo.png', //
     'attendance': '25/30',
     'remarks': 'XXXXXX XXXXX XXXXXXX XXXXX XXXXXXX',
   };
@@ -87,7 +86,7 @@ export class SettingsPreviewReportCardDialogComponent implements OnInit {
     const instituteLogoAttachment = this.userContext['currentAcademicSession'].schoolInfo.school.institute.instituteLogo;
     if (instituteLogoAttachment) {
       this.globalService.downloadAttachment(instituteLogoAttachment.id).subscribe((file) => {
-        this.instituteLogo = this.sanitizer.bypassSecurityTrustUrl(window.URL.createObjectURL(file));
+        this.reportData['logoLink'] = this.sanitizer.bypassSecurityTrustUrl(window.URL.createObjectURL(file));
         this.settingsService.getReportCardHtmlTemplate().subscribe((res) => {
           const data = res.replace('{{report}}', JSON.stringify(this.reportData));
           console.log(data);
