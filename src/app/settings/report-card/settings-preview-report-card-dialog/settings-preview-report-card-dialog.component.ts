@@ -19,12 +19,12 @@ export class SettingsPreviewReportCardDialogComponent implements OnInit {
   examOrTestId;
   isExam = false;
   reportData = {
-    'studentName': 'Student Name',
-    'standard': 'VI-A',
-    'admissionId': 'xxxxxx',
+    'studentName': 'XXXXX XXXX XXXXXX',
+    'standard': 'XX-X',
+    'admissionId': 'XXXXXXX',
     'rollNo': '00',
-    'examName': 'xxxxxxxx',
-    'schoolName': 'LEAD INDIA BHARAT RATNAS SCHOOL', //
+    'examName': '',
+    'schoolName': '',
     'showHeader': true,
     'logoLink': 'http://rise.witcurve-app.com/assets/images/login-logo/1001-login-logo.png', //
     'showAttendance': true, //
@@ -107,6 +107,8 @@ export class SettingsPreviewReportCardDialogComponent implements OnInit {
       }
     }
   };
+  examOrTestGrades = [];
+  availableGradesForMarks = [];
 
   constructor(
     public dialogRef: MatDialogRef<SettingsPreviewReportCardDialogComponent>,
@@ -119,17 +121,28 @@ export class SettingsPreviewReportCardDialogComponent implements OnInit {
 
   ngOnInit() {
     this.examOrTest = this.data.examOrTest;
+    this.examOrTestGrades = this.examOrTest.grades;
     this.isExam = this.data.isExam;
     this.userContext = this.data.userContext;
     this.examOrTestId = this.isExam ? this.examOrTest.id : this.examOrTest.testBindingId;
     this.schoolId = this.userContext['currentAcademicSession'].schoolInfo.school.id;
+
+    if (this.examOrTestGrades && this.examOrTestGrades.length > 0) {
+      this.reportData.schoolName = this.userContext['currentAcademicSession'].schoolInfo.school.name;
+      this.reportData[this.isExam ? 'examName' : 'testName'] = this.examOrTest.name;
+    }
+
     this.getReportCardDetails();
   }
 
   getReportCardDetails() {
-    const requests = [this.examService.getReportCardDesignByExam(this.examOrTestId)];
+    const requests = [
+      this.examService.getReportCardDesignByExam(this.examOrTestId),
+      this.examService.getExamCourseDetailsByExamId(this.examOrTestId),
+    ];
     if (!this.isExam) {
       requests[0] = this.staffService.getReportCardDesignByPeriodicTest(this.examOrTestId);
+      requests[1] = this.settingsService.getPeriodicTestEventsByBindingId(this.examOrTestId);
     }
     requests.push(
       this.settingsService.getConfigSettingsForSchoolByTypes(this.schoolId, 'GRADING_SCALE'),
@@ -137,17 +150,52 @@ export class SettingsPreviewReportCardDialogComponent implements OnInit {
     );
     forkJoin(requests).subscribe((res) => {
       console.log(res);
-      this.updateReportDetails('definingGrades', res[1]);
-      this.updateReportDetails('colorForGrades', res[2]);
+      this.updateReportDetailsDefiningGrades(res[2]);
+      this.updateReportDetailsColorsForGrades(res[3]);
+      this.updateReportSubjects(res[1]);
     });
   }
 
-  updateReportDetails(constName, data) {
-    if (!this.reportData[constName]) {
-      this.reportData[constName] = {};
+  updateReportDetailsMarksAndGrades(data) {
+    // @ts-ignore
+    this.reportData['marksAndGrades'] = {};
+    for (const d of data) {
+      if (d.fieldValue === 'MANUAL_ENTRY' || d.fieldValue === 'MAIN' || d.fieldValue === 'TOTAL') {
+
+      }
+    }
+  }
+
+  updateReportSubjects(data) {
+    console.log(data);
+    this.reportData.subjectsArray = [];
+    for (const d of data) {
+      const masterSubject = d.course.masterSubject;
+      if (!this.reportData.subjectsArray.includes(masterSubject)) {
+        this.reportData.subjectsArray.push(masterSubject);
+      }
+    }
+  }
+
+  updateReportDetailsColorsForGrades(data) {
+    if (!this.reportData['colorForGrades']) {
+      this.reportData['colorForGrades'] = {};
     }
     for (const d of data) {
-      this.reportData[constName][d.displayFieldName] = d.fieldValue;
+      this.reportData['colorForGrades'][d.displayFieldName] = d.fieldValue;
+    }
+  }
+
+  updateReportDetailsDefiningGrades(data) {
+    this.availableGradesForMarks = [];
+    if (!this.reportData['definingGrades']) {
+      this.reportData['definingGrades'] = {};
+    }
+    for (const d of data) {
+      if (!this.availableGradesForMarks.includes(d.displayFieldName)) {
+        this.availableGradesForMarks.push(d.displayFieldName);
+      }
+      this.reportData['definingGrades'][d.displayFieldName] = d.fieldValue;
     }
   }
 
