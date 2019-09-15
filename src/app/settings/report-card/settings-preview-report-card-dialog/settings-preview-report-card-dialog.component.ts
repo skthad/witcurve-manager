@@ -6,6 +6,7 @@ import {ToastrService} from 'ngx-toastr';
 import {StaffService} from '../../../_service/staff.service';
 import {SettingsService} from '../../../_service/settings.service';
 import {forkJoin} from 'rxjs';
+import {DomSanitizer} from '@angular/platform-browser';
 
 @Component({
   selector: 'app-settings-preview-report-card-dialog',
@@ -33,6 +34,7 @@ export class SettingsPreviewReportCardDialogComponent implements OnInit {
   };
   examOrTestGrades = [];
   availableGradesForMarks = [];
+  instituteLogo;
 
   constructor(
     public dialogRef: MatDialogRef<SettingsPreviewReportCardDialogComponent>,
@@ -41,6 +43,7 @@ export class SettingsPreviewReportCardDialogComponent implements OnInit {
     private staffService: StaffService,
     private settingsService: SettingsService,
     private globalService: GlobalService,
+    private sanitizer: DomSanitizer,
     @Inject(MAT_DIALOG_DATA) public data: any) {}
 
   ngOnInit() {
@@ -76,19 +79,24 @@ export class SettingsPreviewReportCardDialogComponent implements OnInit {
       this.updateReportDetailsColorsForGrades(res[1]);
       this.updateReportSubjects(res[3]);
       this.updateReportDetailsMarksAndGrades(res[2]);
-      console.log(this.reportData);
       this.getReportCardHtmlTemplate();
     });
   }
 
   getReportCardHtmlTemplate() {
-    this.settingsService.getReportCardHtmlTemplate().subscribe((res) => {
-      const data = res.replace('{{report}}', JSON.stringify(this.reportData));
-      console.log(data);
-      this.reportHtml = data;
-    }, err => {
-      console.log(err);
-    });
+    const instituteLogoAttachment = this.userContext['currentAcademicSession'].schoolInfo.school.institute.instituteLogo;
+    if (instituteLogoAttachment) {
+      this.globalService.downloadAttachment(instituteLogoAttachment.id).subscribe((file) => {
+        this.instituteLogo = this.sanitizer.bypassSecurityTrustUrl(window.URL.createObjectURL(file));
+        this.settingsService.getReportCardHtmlTemplate().subscribe((res) => {
+          const data = res.replace('{{report}}', JSON.stringify(this.reportData));
+          console.log(data);
+          this.reportHtml = data;
+        }, err => {
+          console.log(err);
+        });
+      });
+    }
   }
 
   updateReportSubjects(data) {
