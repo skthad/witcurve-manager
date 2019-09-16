@@ -1,7 +1,7 @@
-<div *ngIf="!periodicTest || periodicTest.length === 0"  style="overflow-y: auto; height: 95vh; overflow-x: hidden; padding: 1rem;">
+<div *ngIf="!periodicTest || periodicTest.length === 0"  style="overflow-y: auto; max-height: 95vh; overflow-x: hidden; padding: 1rem;">
   <button mat-stroked-button class="btn-primary-border padding-sides-45 primary-btn-blue" (click)="onCancelClick()">Cancel</button>
 </div>
-<div *ngIf="periodicTest && periodicTest.length > 0"  style="overflow-y: auto; height: 95vh; overflow-x: hidden; padding: 1rem;">
+<div *ngIf="periodicTest && periodicTest.length > 0"  style="overflow-y: auto; max-height: 95vh; overflow-x: hidden; padding: 1rem;">
   <h3><b>{{periodicTest[0].name}}</b></h3>
   <div *ngIf="!selectedDate">
     <p>Please select a date: </p>

@@ -59,13 +59,21 @@
               matTooltip="Click to add Manual Entry field for this exam">Add New Entry</button>
     </td>
   </tr>
-  <tr>
-    <td [colSpan]="2">Total</td>
+  <tr *ngIf="totalFieldObj">
+    <td>Total</td>
+    <td>Total</td>
     <td>
-      {{totalMarks}}
+      {{totalFieldObj.marks}}
     </td>
-    <td [colSpan]="3">
+    <td>
+      <input type="checkbox" class="switch-checkbox" (click)="updateShowGrades(totalFieldObj)" [checked]="totalFieldObj.showGradesOnly">
+      <p class="error-message font-weight-bold" *ngIf="!totalFieldObj.isShowGradesMarksValid">At-least one has to be checked</p>
     </td>
+    <td>
+      <input type="checkbox" class="switch-checkbox" (click)="updateShowMarks(totalFieldObj)" [checked]="totalFieldObj.showMarksOnly">
+      <p class="error-message font-weight-bold" *ngIf="!totalFieldObj.isShowGradesMarksValid">At-least one has to be checked</p>
+    </td>
+    <td></td>
   </tr>
   </tbody>
 </table>

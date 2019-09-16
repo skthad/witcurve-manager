@@ -1,0 +1,12 @@
+<div style="overflow-y: auto; max-height: 100vh;">
+  <div class="page">
+    <div class="sub-page" [innerHTML]="reportHtml | styleInnerPipe">
+
+    </div>
+  </div>
+  <div mat-dialog-actions style="display: flex; justify-content: space-between; margin-bottom: 0;margin-right: 5px;">
+    <button mat-stroked-button class="btn-primary-border padding-sides-45 primary-btn-blue" style="visibility: hidden">Close</button>
+    <button mat-stroked-button class="btn-primary-border padding-sides-45 primary-btn-blue" (click)="onCancelClick()">Close</button>
+  </div>
+</div>
+

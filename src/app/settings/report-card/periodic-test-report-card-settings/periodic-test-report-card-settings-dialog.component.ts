@@ -21,9 +21,21 @@ export class PeriodicTestReportCardSettingsDialogComponent   implements OnInit {
       'name': '',
       'shortForm': '',
       'marks': 100,
-      'showGradesOnly': true,
-      'showMarksOnly': true,
-      isShowGradesMarksValid: true,
+      'showGradesOnly': false,
+      'showMarksOnly': false,
+      isShowGradesMarksValid: false,
+    }, {
+      'fieldType': 'ATTENDANCE',
+      'selected': false
+    }, {
+      'fieldType': 'REMARKS',
+      'selected': false
+    }, {
+      'fieldType': 'TOTAL',
+      'marks': 100,
+      'showGradesOnly': false,
+      'showMarksOnly': false,
+      isShowGradesMarksValid: false,
     }];
   schoolInfoId;
   totalManualEntries = 0;
@@ -31,8 +43,8 @@ export class PeriodicTestReportCardSettingsDialogComponent   implements OnInit {
   testReportDetails = [];
   showAttendance = false;
   showRemarks = false;
-  totalMarks = 0;
   deleteManualEntriesIds = [];
+  totalFieldObj;
 
   constructor(
     public dialogRef: MatDialogRef<PeriodicTestReportCardSettingsDialogComponent>,
@@ -41,7 +53,6 @@ export class PeriodicTestReportCardSettingsDialogComponent   implements OnInit {
     private settingsService: SettingsService,
     private globalService: GlobalService,
     @Inject(MAT_DIALOG_DATA) public data: any) {
-
   }
 
   ngOnInit() {
@@ -60,28 +71,47 @@ export class PeriodicTestReportCardSettingsDialogComponent   implements OnInit {
       this.totalManualEntries = 0;
       this.lastOrderNum = 1;
       if (this.testReportDetails && this.testReportDetails.length > 0) {
+        let hasAttendanceField = false;
+        let hasRemarksField = false;
+        let totalMarks = 0;
         this.testReportDetails.forEach((data) => {
           if (data.fieldType === 'MANUAL_ENTRY') {
             this.totalManualEntries++;
             if (data.order > this.lastOrderNum) {
               this.lastOrderNum = data.order;
             }
-            this.totalMarks += data.marks;
+            totalMarks += data.marks;
             data.isShowGradesMarksValid = true;
           } else if (data.fieldType === 'ATTENDANCE') {
             this.showAttendance = data.selected;
+            hasAttendanceField = true;
           } else if (data.fieldType === 'REMARKS') {
             this.showRemarks = data.selected;
+            hasRemarksField = true;
           } else if (data.fieldType === 'MAIN') {
             data.isShowGradesMarksValid = true;
-            this.totalMarks += data.marks;
+            totalMarks += data.marks;
+          } else if (data.fieldType === 'TOTAL') {
+            data.isShowGradesMarksValid = true;
+            this.totalFieldObj = data;
           }
         });
+        if (!hasAttendanceField) {
+          this.testReportDetails.push(this.defaultReportBody[1]);
+        }
+        if (!hasRemarksField) {
+          this.testReportDetails.push(this.defaultReportBody[2]);
+        }
+        if (!this.totalFieldObj) {
+          this.totalFieldObj = this.defaultReportBody[3];
+          this.totalFieldObj.marks = totalMarks;
+          this.testReportDetails.push(this.totalFieldObj);
+        }
       } else {
-        this.testReportDetails = this.globalService.copyObj(this.defaultReportBody);
+        this.testReportDetails = this.defaultReportBody;
         this.showAttendance = false;
         this.showRemarks = false;
-        this.totalMarks = 100;
+        this.totalFieldObj = this.globalService.copyObj(this.defaultReportBody[3]);
       }
       this.testReportDetails[0].name = this.test.name;
     });
@@ -106,11 +136,11 @@ export class PeriodicTestReportCardSettingsDialogComponent   implements OnInit {
   }
 
   onMarksChange() {
-    this.totalMarks = 0;
+    this.totalFieldObj.marks = 0;
     this.testReportDetails.forEach((data) => {
       if (data.fieldType === 'MANUAL_ENTRY' || data.fieldType === 'MAIN') {
         if (data.marks > 0) {
-          this.totalMarks += data.marks;
+          this.totalFieldObj.marks += data.marks;
         }
       }
     });
@@ -173,6 +203,9 @@ export class PeriodicTestReportCardSettingsDialogComponent   implements OnInit {
         }
       }
     });
+    if (!this.totalFieldObj.isShowGradesMarksValid) {
+      isValid = false;
+    }
     return isValid;
   }
 
@@ -180,7 +213,7 @@ export class PeriodicTestReportCardSettingsDialogComponent   implements OnInit {
     if (this.checkValidity()) {
       const data = [];
       this.testReportDetails.forEach((detail) => {
-        if (detail.fieldType === 'MANUAL_ENTRY' || detail.fieldType === 'MAIN' || detail.fieldType === 'TOTAL') {
+        if (detail.fieldType === 'MANUAL_ENTRY' || detail.fieldType === 'MAIN') {
           data.push(detail);
         } else if (detail.fieldType === 'ATTENDANCE') {
           data.push({
@@ -193,6 +226,10 @@ export class PeriodicTestReportCardSettingsDialogComponent   implements OnInit {
             id: detail.id,
             'fieldType': 'REMARKS',
             'selected': this.showRemarks
+          });
+        } else if (detail.fieldType === 'TOTAL') {
+          data.push({
+            ...this.totalFieldObj
           });
         }
       });
