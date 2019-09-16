@@ -1,0 +1,23 @@
+<div class="multi-select">
+  <div class="row">
+
+    <div class="col-md-6">
+      <div class="block">
+        <span class="item" *ngFor="let item of available" (click)="select(item)">{{item[fieldName]}}<br></span>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="block">
+        <span class="item" *ngFor="let item of selected" (click)="deselect(item)">{{item[fieldName]}}<br></span>
+      </div>
+    </div>
+
+    <div class="col-md-12">
+      <div class="margin-top-20 text-center">
+        <button mat-raised-button class="btn-primary" (click)="confirm()">UPDATE</button>
+        <button mat-raised-button class="btn-primary-border primary-btn-blue" style="margin-left: 15px;" (click)="cancel()">CANCEL</button>
+      </div>
+    </div>
+  </div>
+</div>

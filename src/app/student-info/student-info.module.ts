@@ -16,6 +16,7 @@ import {
   KeysPipe,
   SafeHtml
 } from './import-students/import-students.component';
+import {StudentCourseComponent} from './student-course/student-course.component';
 
 @NgModule({
   declarations: [
@@ -30,6 +31,7 @@ import {
     CSVColumnDialog,
     CSVUploadMessageDialog,
     ImportStudentsComponent,
+    StudentCourseComponent,
   ],
   entryComponents: [AssignStandardToStudentDialogComponent, CSVColumnDialog, CSVUploadMessageDialog],
   providers: [StudentService],
