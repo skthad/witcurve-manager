@@ -14,6 +14,7 @@ import {MAT_DIALOG_DATA, MatDialogModule, MatDialogRef,} from '@angular/material
 import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 import {SetupTimeTablePreviewComponent} from './setup-time-table/setup-time-table-preview/setup-time-table-preview.component';
 import {SetupTimeTableFormComponent} from './setup-time-table/setup-time-table-form/setup-time-table-form.component';
+import { AddSubjectCourseComponent } from './subject-course/add-subject-course/add-subject-course.component';
 
 @NgModule({
   imports: [
@@ -38,11 +39,13 @@ import {SetupTimeTableFormComponent} from './setup-time-table/setup-time-table-f
     SetupTimeTablePreviewComponent,
     SetupTimeTableFormComponent,
     CloneToOthersDialogComponent,
+    AddSubjectCourseComponent,
+    AddSubjectCourseComponent,
   ],
   providers: [StandardService,
     {provide: MatDialogRef, useValue: {}},
-    {provide: MAT_DIALOG_DATA, useValue: {}},],
-  entryComponents: [CloneToOthersDialogComponent],
+    {provide: MAT_DIALOG_DATA, useValue: {}}],
+  entryComponents: [CloneToOthersDialogComponent, AddSubjectCourseComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 export class WitcurveCurriculumSetupModule {

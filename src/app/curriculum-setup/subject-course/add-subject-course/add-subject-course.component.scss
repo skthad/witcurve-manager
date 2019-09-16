@@ -1,0 +1,26 @@
+.edit-section {
+  background-color: #ffffff;
+  width: 375px;
+
+  .edit-section-inputs {
+    margin-top: 1rem;
+  }
+}
+
+.master-subject-form {
+  width: 90%;
+  margin: auto;
+  mat-form-field {
+    width: 100%;
+  }
+}
+
+.master-subject-div {
+  position: relative;
+  .add-master-subject {
+    position: absolute;
+    right: 5%;
+    top: 2px;
+    z-index: 5;
+  }
+}
