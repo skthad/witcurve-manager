@@ -38,7 +38,7 @@
         <tr>
           <th>Grade</th>
           <ng-container *ngIf="periodicTestMasterSubject && periodicTestMasterSubject.length > 0">
-            <th *ngFor="let masterSubject of periodicTestMasterSubject">{{masterSubject}}</th>
+            <th *ngFor="let masterSubject of periodicTestMasterSubject">{{periodicTestMasterSubjectDisplayNames[masterSubject]}}</th>
           </ng-container>
           <ng-container *ngIf="!periodicTestMasterSubject || periodicTestMasterSubject.length === 0">
             <th>Courses</th>

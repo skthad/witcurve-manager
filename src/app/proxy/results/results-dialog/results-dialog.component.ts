@@ -40,6 +40,7 @@ export class ResultsDialogComponent implements OnInit, OnDestroy {
   examGrades = [];
   /***All the master subjects in exam***/
   examMasterSubject = [];
+  examMasterSubjectDisplayNames = {};
   standardsList = [];
   selectedGradeStandards = [];
 
@@ -134,6 +135,7 @@ export class ResultsDialogComponent implements OnInit, OnDestroy {
 
   getExamCourseDetails() {
     this.examMasterSubject = [];
+    this.examMasterSubjectDisplayNames = {};
     this.examReportManualEntryDetails = [];
     for (const grade of this.examGrades) {
       this.gradesWithMasterSubjects[grade] = {};
@@ -145,6 +147,7 @@ export class ResultsDialogComponent implements OnInit, OnDestroy {
             if (this.gradesWithMasterSubjects[ecd.gsd.grade]) {
               const masterSubject = ecd.course.masterSubject.trim();
               if (!this.examMasterSubject.includes(masterSubject)) {
+                this.examMasterSubjectDisplayNames[masterSubject] = ecd.course.displayName;
                 /***If admin all masterSubjects are added***/
                 if (!this.isTeachingStaff) {
                   this.examMasterSubject.push(masterSubject);
@@ -193,10 +196,10 @@ export class ResultsDialogComponent implements OnInit, OnDestroy {
     this.selectedGrade = courseObj.gsd.grade;
     this.selectedEcdId = courseObj.ecdId;
     this.selectedFullMarks = courseObj.fullMarks;
-    this.selectedCourseLabel = `${courseObj.course.courseCode} (${courseObj.course.masterSubject})`;
+    this.selectedCourseLabel = `${courseObj.course.courseCode} (${courseObj.course.displayName})`;
     this.selectedCourse = courseObj.course.courseCode;
     this.selectedCourseId = courseObj.course.id;
-    this.selectedMasterSubject = courseObj.course.masterSubject;
+    this.selectedMasterSubject = courseObj.course.displayName;
     this.updateSectionsList();
   }
 

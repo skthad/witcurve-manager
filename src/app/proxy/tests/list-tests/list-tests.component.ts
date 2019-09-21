@@ -230,7 +230,7 @@ export class ListTestsComponent  implements OnInit, OnDestroy {
       data: {
         eventId,
         standardId: this.standardId,
-        courseLabel: this.selectedCourse.masterSubject + '(' + this.selectedCourse.courseCode + ')',
+        courseLabel: this.selectedCourse.displayName + '(' + this.selectedCourse.courseCode + ')',
         courseId: this.selectedCourse.id,
         fullMarks: test.fullMarks,
         testName: test.name,

@@ -290,7 +290,7 @@ export class AssignFacultyComponent implements OnInit, OnDestroy {
   }
 
   cacheSpanAll() {
-    this.spans =[];
+    this.spans = [];
     this.cacheSpan('masterSubject', d => d.course.masterSubject);
     this.cacheSpan('courseCode', d => d.course.masterSubject + d.course.courseCode);
     this.cacheSpan('description', d => d.course.masterSubject + d.course.courseCode + d.course.description);

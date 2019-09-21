@@ -31,7 +31,7 @@
                           *ngIf="courseId === course.id ||
                       !periodicSlots[date]['courseIds'].includes(course.id)"
                           [value]="course.id">
-                          {{course.masterSubject + '(' + course.courseCode + ')'}}</mat-option>
+                          {{course.displayName + '(' + course.courseCode + ')'}}</mat-option>
                       </ng-container>
                     </mat-select>
                   </mat-form-field>
@@ -57,7 +57,7 @@
                   <ng-container *ngIf="periodicSlots[date]['courseIds']">
                     <div *ngFor="let courseId of periodicSlots[date]['courseIds']">
                       <span *ngIf="courseIdsWithCourse[courseId]">
-                        {{courseIdsWithCourse[courseId].masterSubject + '(' +
+                        {{courseIdsWithCourse[courseId].displayName + '(' +
                       courseIdsWithCourse[courseId].courseCode + ')'}}
                       </span>
                     </div>

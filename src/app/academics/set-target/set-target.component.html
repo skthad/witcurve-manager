@@ -17,7 +17,7 @@
         <div class="course-side-nav">Courses</div>
         <a *ngFor="let course of courseList" class="font-12 list-group-item list-group-item-action"
            [ngClass]="selectedCourse && selectedCourse.id == course.id ? 'active' : ''"
-           (click)="onCourseChange($event, course)">{{course.masterSubject + '(' + course.courseCode + ')'}}</a>
+           (click)="onCourseChange($event, course)">{{course.displayName + '(' + course.courseCode + ')'}}</a>
       </div>
     </div>
 
@@ -27,7 +27,7 @@
         <div *ngIf="selectedCourse && !selectedCourse.contentPublished">The course has not been published yet, please contact your administrator.</div>
         <div *ngIf="selectedCourse && selectedCourse.contentPublished">
         <h3>
-          {{selectedCourse.masterSubject + '(' + selectedCourse.courseCode + ')'}}
+          {{selectedCourse.displayName + '(' + selectedCourse.courseCode + ')'}}
         </h3>
         <div class="content-details">
 <!--          <mat-accordion>-->
