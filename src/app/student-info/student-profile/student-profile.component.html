@@ -64,7 +64,7 @@
             <tbody>
             <tr *ngFor="let res of courses">
               <td>{{res.course.courseCode}}</td>
-              <td>{{res.course.masterSubject}}</td>
+              <td>{{res.course.displayName}}</td>
               <td>{{res.course.description}}</td>
               <td>{{res.teacher.firstName + ' ' + res.teacher.lastName}}</td>
             </tr>

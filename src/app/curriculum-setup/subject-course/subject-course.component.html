@@ -9,12 +9,21 @@
     </div>
     <div *ngIf="grade">
       <div class="courses-table-section d-inline-block">
-        <p>Courses and course code list for class {{grade}} </p>
+        <div style="height:50px">
+          <span>Courses and course code list for class {{grade}} </span>
+          <button mat-raised-button class="pull-right btn-primary-border padding-sides-45 primary-btn-blue"
+                  (click)="showAddUpdateModal()">Add</button>
+        </div>
         <table mat-table [dataSource]="dataSource" matSort>
           <!-- Name Column -->
           <ng-container matColumnDef="masterSubject">
             <th mat-header-cell *matHeaderCellDef mat-sort-header> Master Subject </th>
             <td mat-cell *matCellDef="let row"> {{row.masterSubject}} </td>
+          </ng-container>
+
+          <ng-container matColumnDef="displayName">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Display Name </th>
+            <td mat-cell *matCellDef="let row"> {{row.displayName}} </td>
           </ng-container>
 
           <ng-container matColumnDef="courseCode">
@@ -27,25 +36,28 @@
             <td mat-cell *matCellDef="let row"> {{row.description}} </td>
           </ng-container>
 
-          <ng-container matColumnDef="eligibleForSubstitute">
-            <th mat-header-cell *matHeaderCellDef>Eligible for substitute</th>
+          <ng-container matColumnDef="type">
+            <th mat-header-cell *matHeaderCellDef> Course Type </th>
+            <td mat-cell *matCellDef="let row">{{row.courseType === 'SCHOLASTIC' ? 'Scholastic' : 'Non-Scholastic'}}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="mandatory">
+            <th mat-header-cell *matHeaderCellDef> Mandatory </th>
             <td mat-cell *matCellDef="let row">
-              <div style="padding-left: 30px;">
-              <span class="tooltip-elem" [attr.data-title]="'Teachers assigned to this course be ' +
-                           'available as substitute for subjects where teacher is absent.'">
-                <i class="fa fa-check-circle" *ngIf="row.eligibleForSubstitute" style="color: #79d979; font-size: 24px;" aria-hidden="true"></i>
+              <div style="padding-left: 22%;">
+              <span class="tooltip-elem" [attr.data-title]="'This is course is mandatory.'">
+                <i class="fa fa-check-circle" *ngIf="row.mandatory" style="color: #79d979; font-size: 24px;" aria-hidden="true"></i>
               </span>
               </div>
             </td>
           </ng-container>
 
-          <ng-container matColumnDef="omitSlotConflict">
-            <th mat-header-cell *matHeaderCellDef>Omit slot conflict</th>
+          <ng-container matColumnDef="elective">
+            <th mat-header-cell *matHeaderCellDef> Elective </th>
             <td mat-cell *matCellDef="let row" class="padding-left-15">
-              <div style="padding-left: 30px;">
-              <span class="tooltip-elem" [attr.data-title]="'Teachers assigned to this course be ' +
-             'available for other standards at the same time slot. Ex: Sports, Music'">
-                <i class="fa fa-check-circle" *ngIf="row.omitSlotConflict" style="color: #79d979; font-size: 24px;" aria-hidden="true"></i>
+              <div style="padding-left: 22%;">
+              <span class="tooltip-elem" [attr.data-title]="'This course is a elective.'">
+                <i class="fa fa-check-circle" *ngIf="row.elective" style="color: #79d979; font-size: 24px;" aria-hidden="true"></i>
               </span>
               </div>
             </td>
@@ -69,58 +81,6 @@
         <mat-paginator [showFirstLastButtons]="true" #paginator [pageSizeOptions]="[10, 25, 50, 100]"></mat-paginator>
       </div>
 
-      <div class="edit-section d-inline-block" *ngIf="userAccessHasWrite">
-        <div class="edit-section-inputs master-subject-div">
-          <p *ngIf="newMasterSubject" class="font-12 add-master-subject witcurve-blue link" (click)="addNewMasterSubject()">Add New Master Subject</p>
-          <form class="master-subject-form" [formGroup]='subjectCourseForm'>
-            <mat-form-field>
-              <input matInput placeholder="Master Subject"
-                     [matAutocomplete]="auto" formControlName='masterSubject'
-                     [disabled]="true">
-              <mat-error *ngIf="subjectCourseForm.get('masterSubject').errors">Master Subject is Required</mat-error>
-              <mat-hint *ngIf="!this.course['masterSubjectDiasbled']">Enter atleast 4 characters</mat-hint>
-            </mat-form-field>
-
-            <mat-autocomplete #auto="matAutocomplete" [displayWith]="displayFn" (optionSelected)="onSelectionChanged($event)">
-              <mat-option *ngFor="let subject of filteredMasterSubjects" [value]="subject">
-                <span>{{ subject.name }}</span>
-              </mat-option>
-            </mat-autocomplete>
-            <mat-form-field>
-              <input matInput type="text"
-                     placeholder="Course Code" value="" formControlName='courseCode'>
-              <mat-error *ngIf="subjectCourseForm.get('courseCode').errors">Course Code is Required</mat-error>
-            </mat-form-field>
-
-            <mat-form-field>
-              <input matInput type="text"
-                     placeholder="Description" value="" formControlName='description'>
-            </mat-form-field>
-          </form>
-          <div class="margin-top-10 padding-left-15">
-            <div>
-              <span class="tooltip-elem" [attr.data-title]="'Select this checkbox if you want teachers assigned to this course be ' +
-                           'available as substitute for subjects where teacher is absent.'">
-              <mat-checkbox class="example-margin" [(ngModel)]="eligibleForSubstitute">Eligible for substitute</mat-checkbox>
-            </span>
-            </div>
-            <div class="margin-top-10">
-              <span class="tooltip-elem" [attr.data-title]="'Select this checkbox if you want teachers assigned to this course be ' +
-             'available for other standards at the same time slot. Ex: Sports, Music'">
-              <mat-checkbox class="example-margin" [(ngModel)]="omitSlotConflict">Omit slot conflict</mat-checkbox>
-            </span>
-            </div>
-          </div>
-          <div class="margin-top-40 text-center">
-            <button  mat-raised-button class="btn-primary" *ngIf="course.id" type="submit" (click)="saveSectionDetails()">UPDATE</button>
-            <button  mat-raised-button *ngIf="!course.id" type="submit" class="btn-primary" (click)="saveSectionDetails()">ADD</button>
-            <button class="btn-primary-border primary-btn-blue" style="margin-left: 15px;" (click)="cancelSectionDetails()" mat-raised-button>CANCEL</button>
-          </div>
-        </div>
-        <!--<div class="edit-section-inputs">-->
-        <!--<app-sections-select [sections]="course?.sections" (sectionChanged)="changeSection($event)"></app-sections-select>-->
-        <!--</div>-->
-      </div>
     </div>
 </div>
 <app-confirm-popup></app-confirm-popup>

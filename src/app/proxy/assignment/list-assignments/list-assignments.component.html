@@ -13,7 +13,7 @@
                       [(ngModel)]="selectedCourse"
                       (selectionChange)="courseChanged()">
             <mat-option *ngFor="let course of courseList"
-                        [value]="course">{{course.masterSubject + '(' + course.courseCode + ')'}}</mat-option>
+                        [value]="course">{{course.displayName + '(' + course.courseCode + ')'}}</mat-option>
           </mat-select>
         </mat-form-field>
       </div>

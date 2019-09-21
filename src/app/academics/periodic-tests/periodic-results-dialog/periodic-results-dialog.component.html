@@ -1,4 +1,4 @@
-<div *ngIf="periodicTest && periodicTest.length > 0"  style="overflow-y: auto; height: 95vh; overflow-x: hidden;">
+<div *ngIf="periodicTest && periodicTest.length > 0"  style="overflow-y: auto; max-height: 95vh; overflow-x: hidden;">
   <h3><b>{{periodicTest[0].name}}</b></h3>
   <div *ngIf="!selectedDate">
     <p>Please select a date: </p>
@@ -38,7 +38,7 @@
         <tr>
           <th>Grade</th>
           <ng-container *ngIf="periodicTestMasterSubject && periodicTestMasterSubject.length > 0">
-            <th *ngFor="let masterSubject of periodicTestMasterSubject">{{masterSubject}}</th>
+            <th *ngFor="let masterSubject of periodicTestMasterSubject">{{periodicTestMasterSubjectDisplayNames[masterSubject]}}</th>
           </ng-container>
           <ng-container *ngIf="!periodicTestMasterSubject || periodicTestMasterSubject.length === 0">
             <th>Courses</th>

@@ -6,6 +6,7 @@ import {StudentProfileComponent} from './student-profile/student-profile.compone
 import {LeaveManagementComponent} from './leave-management/leave-management.component';
 import {StudentAddEditGuard, StudentInfoGuard} from '../_guards/student-info.guard';
 import {ImportStudentsComponent} from './import-students/import-students.component';
+import {StudentCourseComponent} from './student-course/student-course.component';
 
 const CHILD_ROUTES: Routes = [
   {
@@ -19,6 +20,14 @@ const CHILD_ROUTES: Routes = [
       authorities: [],
       pageTitle: 'student_directory.title',
       breadcrumb: 'Student Directory'
+    }
+  }, {
+    path: 'student_course',
+    component: StudentCourseComponent,
+    data: {
+      authorities: [],
+      pageTitle: 'student_course.title',
+      breadcrumb: 'Student Course'
     }
   }, {
     path: 'student_directory/:id',

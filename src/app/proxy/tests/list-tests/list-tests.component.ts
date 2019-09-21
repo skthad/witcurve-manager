@@ -162,7 +162,7 @@ export class ListTestsComponent  implements OnInit, OnDestroy {
   }
 
   editOrCreateTest(test?) {
-    const dialogRef = this.dialog.open(ViewOrEditTestDialog, {
+    const dialogRef = this.dialog.open(ViewOrEditTestDialogComponent, {
       disableClose: true,
       width: '800px',
       data: {
@@ -218,7 +218,7 @@ export class ListTestsComponent  implements OnInit, OnDestroy {
   }
 
   requestDataFromMultipleSources(): Observable<any[]> {
-    const response1 = this.studentService.getStudentByStandardId(this.standardId);
+    const response1 = this.studentService.getStudentByStandardIdAndCourseId(this.standardId, this.selectedCourse.id);
     return forkJoin([response1]);
   }
 
@@ -230,7 +230,8 @@ export class ListTestsComponent  implements OnInit, OnDestroy {
       data: {
         eventId,
         standardId: this.standardId,
-        courseLabel: this.selectedCourse.masterSubject + '(' + this.selectedCourse.courseCode + ')',
+        courseLabel: this.selectedCourse.displayName + '(' + this.selectedCourse.courseCode + ')',
+        courseId: this.selectedCourse.id,
         fullMarks: test.fullMarks,
         testName: test.name,
         eventType: 'test',
@@ -258,13 +259,13 @@ export class ListTestsComponent  implements OnInit, OnDestroy {
   selector: 'view-or-edit-test-dialog',
   templateUrl: 'view-or-edit-test-dialog.html',
 })
-export class ViewOrEditTestDialog {
+export class ViewOrEditTestDialogComponent {
   standardId;
   courseId;
   eventId;
 
   constructor(
-    public dialogRef: MatDialogRef<ViewOrEditTestDialog>,
+    public dialogRef: MatDialogRef<ViewOrEditTestDialogComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any) {}
 
   ngOnInit() {

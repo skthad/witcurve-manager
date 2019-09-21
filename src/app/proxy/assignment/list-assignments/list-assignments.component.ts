@@ -203,7 +203,7 @@ export class ListAssignmentsComponent  implements OnInit, OnDestroy {
   }
 
   requestDataFromMultipleSources(): Observable<any[]> {
-    const response1 = this.studentService.getStudentByStandardId(this.standardId);
+    const response1 = this.studentService.getStudentByStandardIdAndCourseId(this.standardId, this.selectedCourse.id);
     return forkJoin([response1]);
   }
 
@@ -215,7 +215,8 @@ export class ListAssignmentsComponent  implements OnInit, OnDestroy {
       data: {
         eventId,
         standardId: this.standardId,
-        courseLabel: this.selectedCourse.masterSubject + '(' + this.selectedCourse.courseCode + ')',
+        courseLabel: this.selectedCourse.displayName + '(' + this.selectedCourse.courseCode + ')',
+        courseId: this.selectedCourse.id,
         fullMarks: assignment.fullMarks,
         testName: assignment.name,
         eventType: 'assignment',

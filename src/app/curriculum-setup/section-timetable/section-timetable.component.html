@@ -65,7 +65,7 @@
                                style="font-size: 14px;"></i>
                           </div>
                           <div>
-                            {{ tDeDay.courseTeacherObj.course.masterSubject }}
+                            {{ tDeDay.courseTeacherObj.course.displayName }}
                           </div>
                           <div>
                             ({{ tDeDay.courseTeacherObj.course.courseCode }})
@@ -90,7 +90,7 @@
                             <!--<option value="{{null}}"></option>-->
                             <option *ngFor="let ct of activatedPeriodCourseIds" value="{{ct}}">
                               {{activatedPeriodCourseTeacherOptions[ct].courseCode}}
-                              ({{activatedPeriodCourseTeacherOptions[ct].masterSubject}})
+                              ({{activatedPeriodCourseTeacherOptions[ct].displayName}})
                             </option>
                         </select>
                           </span>

@@ -55,6 +55,7 @@ export class ExamSyllabusDialogComponent implements OnInit {
   examGrades = [];
   /***All the master subjects in exam***/
   examMasterSubject = [];
+  examMasterSubjectDisplayNames = {};
 
   /***Master subjects with courses for a grade***/
   /***
@@ -120,6 +121,7 @@ export class ExamSyllabusDialogComponent implements OnInit {
 
   getExamCourseDetails() {
     this.examMasterSubject = [];
+    this.examMasterSubjectDisplayNames = {};
     for (const grade of this.examGrades) {
       this.gradesWithMasterSubjects[grade] = {};
     }
@@ -130,6 +132,7 @@ export class ExamSyllabusDialogComponent implements OnInit {
             if (this.gradesWithMasterSubjects[ecd.gsd.grade]) {
               const masterSubject = ecd.course.masterSubject.trim();
               if (!this.examMasterSubject.includes(masterSubject)) {
+                this.examMasterSubjectDisplayNames[masterSubject] = ecd.course.masterSubject;
                 /***If admin all masterSubjects are added***/
                 if (!this.isTeachingStaff) {
                   this.examMasterSubject.push(masterSubject);
@@ -167,7 +170,7 @@ export class ExamSyllabusDialogComponent implements OnInit {
     const requests = [];
     this.selectedGrade = courseObj.gsd.grade;
     this.selectedEcdId = courseObj.ecdId;
-    this.selectedCourseLabel = `${courseObj.course.courseCode} (${courseObj.course.masterSubject})`;
+    this.selectedCourseLabel = `${courseObj.course.courseCode} (${courseObj.course.displayName})`;
     this.courseSyllabus.description = courseObj.description;
     requests.push(this.syllabusService.getCourseContentsByCourseForATeacher(courseObj.course.id));
     requests.push(this.syllabusService.getCourseContentsByEcdId(courseObj.ecdId));

@@ -42,7 +42,7 @@ export class TestAssignmentMarksDialogComponent implements OnInit {
     this.fullMarks = this.data.fullMarks;
     this.testName = this.data.testName;
     this.eventType = this.data.eventType;
-    this.studentService.getStudentByStandardId(this.standardId).subscribe(res => {
+    this.studentService.getStudentByStandardIdAndCourseId(this.standardId, this.data.courseId).subscribe(res => {
       if (res) {
         this.noStudentsB = res.length === 0;
         this.studentList = res;

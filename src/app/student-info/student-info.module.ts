@@ -16,6 +16,8 @@ import {
   KeysPipe,
   SafeHtml
 } from './import-students/import-students.component';
+import {StudentCourseComponent} from './student-course/student-course.component';
+import { MandatoryCoursesDialogComponent } from './student-course/mandatory-courses-dialog/mandatory-courses-dialog.component';
 
 @NgModule({
   declarations: [
@@ -30,8 +32,10 @@ import {
     CSVColumnDialog,
     CSVUploadMessageDialog,
     ImportStudentsComponent,
+    StudentCourseComponent,
+    MandatoryCoursesDialogComponent,
   ],
-  entryComponents: [AssignStandardToStudentDialogComponent, CSVColumnDialog, CSVUploadMessageDialog],
+  entryComponents: [AssignStandardToStudentDialogComponent, CSVColumnDialog, CSVUploadMessageDialog, MandatoryCoursesDialogComponent],
   providers: [StudentService],
   imports: [
     WitcurveManagerSharedModule,

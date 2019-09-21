@@ -40,6 +40,7 @@ export class ResultsDialogComponent implements OnInit, OnDestroy {
   examGrades = [];
   /***All the master subjects in exam***/
   examMasterSubject = [];
+  examMasterSubjectDisplayNames = {};
   standardsList = [];
   selectedGradeStandards = [];
 
@@ -55,6 +56,7 @@ export class ResultsDialogComponent implements OnInit, OnDestroy {
   selectedFullMarks = 0;
   selectedCourseLabel = '';
   selectedCourse = '';
+  selectedCourseId = '';
   selectedMasterSubject = '';
   selectedGrade = '';
   selectedStandardId = '';
@@ -133,6 +135,7 @@ export class ResultsDialogComponent implements OnInit, OnDestroy {
 
   getExamCourseDetails() {
     this.examMasterSubject = [];
+    this.examMasterSubjectDisplayNames = {};
     this.examReportManualEntryDetails = [];
     for (const grade of this.examGrades) {
       this.gradesWithMasterSubjects[grade] = {};
@@ -144,6 +147,7 @@ export class ResultsDialogComponent implements OnInit, OnDestroy {
             if (this.gradesWithMasterSubjects[ecd.gsd.grade]) {
               const masterSubject = ecd.course.masterSubject.trim();
               if (!this.examMasterSubject.includes(masterSubject)) {
+                this.examMasterSubjectDisplayNames[masterSubject] = ecd.course.masterSubject;
                 /***If admin all masterSubjects are added***/
                 if (!this.isTeachingStaff) {
                   this.examMasterSubject.push(masterSubject);
@@ -170,6 +174,7 @@ export class ResultsDialogComponent implements OnInit, OnDestroy {
               }
             }
           }
+          console.log(this.examMasterSubjectDisplayNames);
         }
       },
       err => {
@@ -192,9 +197,10 @@ export class ResultsDialogComponent implements OnInit, OnDestroy {
     this.selectedGrade = courseObj.gsd.grade;
     this.selectedEcdId = courseObj.ecdId;
     this.selectedFullMarks = courseObj.fullMarks;
-    this.selectedCourseLabel = `${courseObj.course.courseCode} (${courseObj.course.masterSubject})`;
+    this.selectedCourseLabel = `${courseObj.course.courseCode} (${courseObj.course.displayName})`;
     this.selectedCourse = courseObj.course.courseCode;
-    this.selectedMasterSubject = courseObj.course.masterSubject;
+    this.selectedCourseId = courseObj.course.id;
+    this.selectedMasterSubject = courseObj.course.displayName;
     this.updateSectionsList();
   }
 
@@ -213,7 +219,7 @@ export class ResultsDialogComponent implements OnInit, OnDestroy {
     this.isStudentsAvailable = false;
     this.studentList = [];
     this.studentIdsWithMarksAndCourses = {};
-    const requests = [this.studentService.getStudentByStandardId(this.selectedStandardId)];
+    const requests = [this.studentService.getStudentByStandardIdAndCourseId(this.selectedStandardId, this.selectedCourseId)];
     requests.push(this.examService.getStudentMarksByExamIdEcdIdAndStandardId(this.examId, this.selectedEcdId, this.selectedStandardId));
     for (const de of this.examReportManualEntryDetails) {
       requests.push(this.examService.getStudentMarksByExamIdEcdIdRcdIdAndStandardId(
@@ -363,6 +369,7 @@ export class ResultsDialogComponent implements OnInit, OnDestroy {
     this.selectedCourseLabel = '';
     this.selectedFullMarks = 0;
     this.selectedCourse = '';
+    this.selectedCourseId = '';
     this.selectedMasterSubject = '';
     this.selectedStandardId = '';
   }

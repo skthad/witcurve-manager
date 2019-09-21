@@ -25,6 +25,7 @@ import {ConfirmationDialogComponent} from './confirmation-dialog/confirmation-di
 import {LoaderComponent} from './loader/loader.component';
 import { MultiDatePicker } from './multi-select-date-picker/multi-date-picker.component';
 import {ViewCalendarComponent} from './view-calendar/view-calendar.component';
+import {MultiSelectComponent} from './multi-select/multi-select.component';
 
 @NgModule({
   imports: [
@@ -54,8 +55,9 @@ import {ViewCalendarComponent} from './view-calendar/view-calendar.component';
     LoaderComponent,
     MultiDatePicker,
     ViewCalendarComponent,
+    MultiSelectComponent
   ],
-  entryComponents: [SelectClassSectionComponent, SelectCSDialog, ConfirmationDialogComponent],
+  entryComponents: [SelectClassSectionComponent, SelectCSDialog, ConfirmationDialogComponent, MultiSelectComponent],
   providers: [
     ConfirmPopupService,
     RecipentService

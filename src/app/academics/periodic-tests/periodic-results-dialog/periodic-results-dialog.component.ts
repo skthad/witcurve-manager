@@ -68,6 +68,7 @@ export class PeriodicResultsDialogComponent implements OnInit, OnDestroy {
   periodicTestGrades = [];
   /***All the master subjects in periodicTest***/
   periodicTestMasterSubject = [];
+  periodicTestMasterSubjectDisplayNames = {};
   standardsList = [];
   selectedGradeStandards = [];
   moment = moment;
@@ -85,6 +86,7 @@ export class PeriodicResultsDialogComponent implements OnInit, OnDestroy {
   selectedFullMarks = 0;
   selectedCourseLabel = '';
   selectedCourse = '';
+  selectedCourseId = '';
   selectedMasterSubject = '';
   selectedGrade = '';
   selectedStandardId = '';
@@ -174,6 +176,7 @@ export class PeriodicResultsDialogComponent implements OnInit, OnDestroy {
 
   updateTestCourseDetails() {
     this.periodicTestMasterSubject = [];
+    this.periodicTestMasterSubjectDisplayNames = {};
     this.gradesWithMasterSubjects = {};
     for (const grade of this.periodicTestGrades) {
       this.gradesWithMasterSubjects[grade] = {};
@@ -183,6 +186,7 @@ export class PeriodicResultsDialogComponent implements OnInit, OnDestroy {
         if (this.selectedDate === res.date && this.gradesWithMasterSubjects[res.grade] && res.course) {
           const masterSubject = res.course.masterSubject.trim();
           if (!this.periodicTestMasterSubject.includes(masterSubject)) {
+            this.periodicTestMasterSubjectDisplayNames[masterSubject] = res.course.masterSubject;
             /***If admin all masterSubjects are added***/
             if (!this.isTeachingStaff) {
               this.periodicTestMasterSubject.push(masterSubject);
@@ -221,9 +225,10 @@ export class PeriodicResultsDialogComponent implements OnInit, OnDestroy {
     this.selectedGrade = courseObj.grade;
     this.selectedEventId = courseObj.id;
     this.selectedFullMarks = courseObj.fullMarks;
-    this.selectedCourseLabel = `${courseObj.course.courseCode} (${courseObj.course.masterSubject})`;
+    this.selectedCourseLabel = `${courseObj.course.courseCode} (${courseObj.course.displayName})`;
     this.selectedCourse = courseObj.course.courseCode;
-    this.selectedMasterSubject = courseObj.course.masterSubject;
+    this.selectedCourseId = courseObj.course.id;
+    this.selectedMasterSubject = courseObj.course.displayName;
     this.updateSectionsList();
   }
 
@@ -242,7 +247,7 @@ export class PeriodicResultsDialogComponent implements OnInit, OnDestroy {
     this.isStudentsAvailable = false;
     this.studentList = [];
     this.studentIdsWithMarksAndCourses = {};
-    const requests = [this.studentService.getStudentByStandardId(this.selectedStandardId)];
+    const requests = [this.studentService.getStudentByStandardIdAndCourseId(this.selectedStandardId, this.selectedCourseId)];
     requests.push(this.examService.getStudentMarksByEventId(this.selectedEventId));
     for (const de of this.testReportManualEntryDetails) {
       requests.push(this.examService.getStudentMarksByEventIdAndRcdId(
@@ -400,6 +405,7 @@ export class PeriodicResultsDialogComponent implements OnInit, OnDestroy {
     this.selectedCourseLabel = '';
     this.selectedFullMarks = 0;
     this.selectedCourse = '';
+    this.selectedCourseId = '';
     this.selectedMasterSubject = '';
     this.selectedStandardId = '';
   }

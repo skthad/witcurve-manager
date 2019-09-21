@@ -21,6 +21,10 @@ import {PeriodicTestReportCardSettingsComponent} from './report-card/periodic-te
 import {ExamReportCardSettingsDialogComponent} from './report-card/exam-report-card-settings/exam-report-card-settings-dialog.component';
 import {PeriodicTestReportCardSettingsDialogComponent} from './report-card/periodic-test-report-card-settings/periodic-test-report-card-settings-dialog.component';
 import {ColorPickerModule} from 'ngx-color-picker';
+import {
+  SettingsPreviewReportCardDialogComponent,
+  StyleInnerHtmlPipe
+} from './report-card/settings-preview-report-card-dialog/settings-preview-report-card-dialog.component';
 
 @NgModule({
   declarations: [
@@ -36,6 +40,8 @@ import {ColorPickerModule} from 'ngx-color-picker';
     PeriodicTestReportCardSettingsComponent,
     ExamReportCardSettingsDialogComponent,
     PeriodicTestReportCardSettingsDialogComponent,
+    SettingsPreviewReportCardDialogComponent,
+    StyleInnerHtmlPipe,
   ],
   imports: [
     WitcurveManagerSharedModule,
@@ -46,7 +52,8 @@ import {ColorPickerModule} from 'ngx-color-picker';
     RouterModule.forChild([...SETTINGS]),
     ColorPickerModule,
   ],
-  entryComponents: [AttendanceDetailsComponent, ExamReportCardSettingsDialogComponent, PeriodicTestReportCardSettingsDialogComponent],
+  entryComponents: [AttendanceDetailsComponent, ExamReportCardSettingsDialogComponent, PeriodicTestReportCardSettingsDialogComponent,
+    SettingsPreviewReportCardDialogComponent],
   providers: [PayrollService, SettingsService]
 })
 export class WitcurveSettingsModule {

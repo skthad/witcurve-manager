@@ -4,6 +4,7 @@ import { environment } from '../../environments/environment';
 import {AuthenticationService} from './auth.service';
 
 import * as moment from 'moment';
+import {of} from 'rxjs';
 
 @Injectable()
 export class StudentService {
@@ -43,7 +44,7 @@ export class StudentService {
     const schoolInfoId = localStorage.getItem('schoolInfoId');
     return this.http.get<any>(`${environment.apiUrl}/api/student-standard/school-info/${schoolInfoId}`);
   }
-  
+
   getUnallocatedStudentsBySchoolInfoId() {
     const schoolInfoId = localStorage.getItem('schoolInfoId');
     return this.http.get<any>(`${environment.apiUrl}/api/students/school-info/${schoolInfoId}`);
@@ -117,6 +118,10 @@ export class StudentService {
 
   getStudentByStandardId(stdId) {
     return this.http.get<any>(`${environment.apiUrl}/api/students/standards/${stdId}`);
+  }
+
+  getStudentByStandardIdAndCourseId(stdId, courseId) {
+    return this.http.get<any>(`${environment.apiUrl}/api/students/standards/${stdId}?courseId=${courseId}`);
   }
 
   takeAttendance(attData) {
@@ -200,5 +205,25 @@ export class StudentService {
       }
     }
     return false;
+  }
+
+  updateStudentCourse(studentCourses) {
+    return this.http.post(`${environment.apiUrl}/api/student-course`, studentCourses);
+  }
+
+  getStudentCoursesByStudentId(studentId) {
+    return this.http.get(`${environment.apiUrl}/api/student-course/selective/student/${studentId}`);
+  }
+
+  getStudentCoursesByStandardId(standardId) {
+    return this.http.get(`${environment.apiUrl}/api/student-course/selective/standard/${standardId}`);
+  }
+
+  deactivateStudentCourseByIds(studentCourseIds) {
+    if (studentCourseIds.length > 0) {
+      return this.http.delete(`${environment.apiUrl}/api/student-course?ids=${studentCourseIds.join(',')}`);
+    } else {
+      return of('nothing to deactivate');
+    }
   }
 }

@@ -1,0 +1,19 @@
+.block {
+  height: 200px;
+  padding: 10px;
+  overflow-y: scroll;
+  border: 1px solid #6d6363;
+  border-radius: 0.5rem;
+}
+
+.multi-select {
+}
+
+.item {
+  padding-top: 5px;
+  cursor: pointer;
+}
+
+.item:hover {
+  font-weight: bold;
+}
