@@ -33,7 +33,7 @@
                  placeholder="Description" formControlName='description'>
         </mat-form-field>
 
-        <mat-form-field class="tooltip-elem" [attr.data-title]="'Select this checkbox if you want this course to be scholastic.'">
+        <mat-form-field class="tooltip-elem" [attr.data-title]="'Scholastic courses are courses which are taught in class such as Mathematics, Science. Non-Scholastic courses are courses which involves activities such as Sports, Music.'">
           <mat-select  formControlName='courseType' (selectionChange)="courseTypeChanged()">
             <mat-option value="SCHOLASTIC">Scholastic</mat-option>
             <mat-option value="NON_SCHOLASTIC">Non-Scholastic</mat-option>
@@ -43,12 +43,12 @@
       </form>
       <div class="margin-top-10 padding-left-15">
         <div class="margin-top-10">
-          <span class="tooltip-elem" [attr.data-title]="this.isScholastic ? 'Select this checkbox if you want this course to be mandatory.' : 'Non-Scholastic course can not be mandatory'">
+          <span class="tooltip-elem" [attr.data-title]="this.isScholastic ? 'Select this checkbox if you want this course to be mandatory. Mandatory courses have to be taken by every student present in the grade' : 'Non-Scholastic course can not be mandatory'">
             <mat-checkbox class="example-margin" [(ngModel)]="mandatory" [disabled]="!this.isScholastic"> Mandatory </mat-checkbox>
           </span>
         </div>
         <div class="margin-top-10">
-          <span class="tooltip-elem" [attr.data-title]="this.isScholastic ? 'Select this checkbox if you want this course to be an elective.' : 'Non-Scholastic course can not be a elective'">
+          <span class="tooltip-elem" [attr.data-title]="this.isScholastic ? 'Select this checkbox if you want this course to be elective. Elective courses can be assigned to student in Student Course Allocation under Student Information module.' : 'Non-Scholastic course can not be a elective'">
             <mat-checkbox class="example-margin" [(ngModel)]="elective" [disabled]="!this.isScholastic" (click)="toggleElective()"> Elective </mat-checkbox>
           </span>
         </div>
