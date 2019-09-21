@@ -1,5 +1,5 @@
 import {Component, OnInit, ViewChild} from '@angular/core';
-import {MatPaginator, MatSort, MatTableDataSource} from '@angular/material';
+import {MatDialog, MatPaginator, MatSort, MatTableDataSource} from '@angular/material';
 import {StudentService} from '../../_service/student.service';
 import {Router} from '@angular/router';
 
@@ -8,6 +8,7 @@ import {AuthenticationService} from '../../_service/auth.service';
 import {forkJoin} from 'rxjs';
 import {SubjectService} from '../../_service/subject.service';
 import {ToastrService} from 'ngx-toastr';
+import {MandatoryCoursesDialogComponent} from './mandatory-courses-dialog/mandatory-courses-dialog.component';
 
 @Component({
   selector: 'app-student-course',
@@ -41,7 +42,8 @@ export class StudentCourseComponent implements OnInit {
               private subjectService: SubjectService,
               private router: Router,
               private authService: AuthenticationService,
-              private toastr: ToastrService) {
+              private toastr: ToastrService,
+              private dialog: MatDialog) {
   }
 
   ngOnInit() {
@@ -198,6 +200,15 @@ export class StudentCourseComponent implements OnInit {
       this.toastr.success('Successfully updated', 'Success', {closeButton: true});
     }, error => {
       this.toastr.error(error, 'Error', {closeButton: true});
+    });
+  }
+
+  showMandatoryCourses() {
+    this.dialog.open(MandatoryCoursesDialogComponent, {
+      width: '400px',
+      data: {
+        courses: this.courseList
+      }
     });
   }
 

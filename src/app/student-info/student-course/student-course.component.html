@@ -12,8 +12,12 @@
     <p *ngIf="grade && !standardId">* Select section to proceed further</p>
     <div style="height:50px" *ngIf="grade && standardId">
       <span>Courses and course code list for class {{grade}} </span>
-      <button mat-raised-button class="pull-right btn-primary-border padding-sides-45 primary-btn-blue"
+      <div class="pull-right">
+      <button mat-raised-button class="btn-primary-border padding-sides-45 primary-btn-blue margin-right-20-important"
+              (click)="showMandatoryCourses()">Mandatory Courses</button>
+      <button mat-raised-button class="btn-primary-border padding-sides-45 primary-btn-blue"
               (click)="update()">Update</button>
+      </div>
     </div>
   </div>
 
