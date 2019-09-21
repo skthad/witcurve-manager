@@ -195,7 +195,7 @@ export class PeriodicTestSyllabusDialogComponent implements OnInit {
       if (res && res.course && this.selectedDate === res.date && this.gradesWithMasterSubjects[res.grade]) {
         const masterSubject = res.course.masterSubject.trim();
         if (!this.periodicTestMasterSubject.includes(masterSubject)) {
-          this.periodicTestMasterSubjectDisplayNames[masterSubject] = res.course.displayName;
+          this.periodicTestMasterSubjectDisplayNames[masterSubject] = res.course.masterSubject;
           /***If admin all masterSubjects are added***/
           if (!this.isTeachingStaff) {
             this.periodicTestMasterSubject.push(masterSubject);

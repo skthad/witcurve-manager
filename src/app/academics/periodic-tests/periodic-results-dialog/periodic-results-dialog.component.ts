@@ -186,7 +186,7 @@ export class PeriodicResultsDialogComponent implements OnInit, OnDestroy {
         if (this.selectedDate === res.date && this.gradesWithMasterSubjects[res.grade] && res.course) {
           const masterSubject = res.course.masterSubject.trim();
           if (!this.periodicTestMasterSubject.includes(masterSubject)) {
-            this.periodicTestMasterSubjectDisplayNames[masterSubject] = res.course.displayName;
+            this.periodicTestMasterSubjectDisplayNames[masterSubject] = res.course.masterSubject;
             /***If admin all masterSubjects are added***/
             if (!this.isTeachingStaff) {
               this.periodicTestMasterSubject.push(masterSubject);

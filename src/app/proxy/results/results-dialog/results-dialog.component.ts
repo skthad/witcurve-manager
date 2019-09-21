@@ -147,7 +147,7 @@ export class ResultsDialogComponent implements OnInit, OnDestroy {
             if (this.gradesWithMasterSubjects[ecd.gsd.grade]) {
               const masterSubject = ecd.course.masterSubject.trim();
               if (!this.examMasterSubject.includes(masterSubject)) {
-                this.examMasterSubjectDisplayNames[masterSubject] = ecd.course.displayName;
+                this.examMasterSubjectDisplayNames[masterSubject] = ecd.course.masterSubject;
                 /***If admin all masterSubjects are added***/
                 if (!this.isTeachingStaff) {
                   this.examMasterSubject.push(masterSubject);
@@ -174,6 +174,7 @@ export class ResultsDialogComponent implements OnInit, OnDestroy {
               }
             }
           }
+          console.log(this.examMasterSubjectDisplayNames);
         }
       },
       err => {
