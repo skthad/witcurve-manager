@@ -55,6 +55,7 @@ export class ResultsDialogComponent implements OnInit, OnDestroy {
   selectedFullMarks = 0;
   selectedCourseLabel = '';
   selectedCourse = '';
+  selectedCourseId = '';
   selectedMasterSubject = '';
   selectedGrade = '';
   selectedStandardId = '';
@@ -194,6 +195,7 @@ export class ResultsDialogComponent implements OnInit, OnDestroy {
     this.selectedFullMarks = courseObj.fullMarks;
     this.selectedCourseLabel = `${courseObj.course.courseCode} (${courseObj.course.masterSubject})`;
     this.selectedCourse = courseObj.course.courseCode;
+    this.selectedCourseId = courseObj.course.id;
     this.selectedMasterSubject = courseObj.course.masterSubject;
     this.updateSectionsList();
   }
@@ -213,7 +215,7 @@ export class ResultsDialogComponent implements OnInit, OnDestroy {
     this.isStudentsAvailable = false;
     this.studentList = [];
     this.studentIdsWithMarksAndCourses = {};
-    const requests = [this.studentService.getStudentByStandardId(this.selectedStandardId)];
+    const requests = [this.studentService.getStudentByStandardIdAndCourseId(this.selectedStandardId, this.selectedCourseId)];
     requests.push(this.examService.getStudentMarksByExamIdEcdIdAndStandardId(this.examId, this.selectedEcdId, this.selectedStandardId));
     for (const de of this.examReportManualEntryDetails) {
       requests.push(this.examService.getStudentMarksByExamIdEcdIdRcdIdAndStandardId(
@@ -363,6 +365,7 @@ export class ResultsDialogComponent implements OnInit, OnDestroy {
     this.selectedCourseLabel = '';
     this.selectedFullMarks = 0;
     this.selectedCourse = '';
+    this.selectedCourseId = '';
     this.selectedMasterSubject = '';
     this.selectedStandardId = '';
   }

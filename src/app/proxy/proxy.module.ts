@@ -10,7 +10,7 @@ import {AssignmentComponent} from './assignment/assignment.component';
 import {NoticeComponent} from './notice/notice.component';
 import {PostNoticeComponent} from './notice/post-notice/post-notice.component';
 import {CreateTestComponent} from './tests/create-test/create-test.component';
-import {ListTestsComponent, ViewOrEditTestDialog} from './tests/list-tests/list-tests.component';
+import {ListTestsComponent, ViewOrEditTestDialogComponent} from './tests/list-tests/list-tests.component';
 import {CreateAssignmentComponent} from './assignment/create-assignment/create-assignment.component';
 import {ListAssignmentsComponent, ViewOrEditAssignmentDialog} from './assignment/list-assignments/list-assignments.component';
 import {TestAssignmentMarksDialogComponent} from './test-assignment-marks-dialog/test-assignment-marks-dialog.component';
@@ -36,13 +36,13 @@ import {RemarksDialogComponent} from './results/remarks-dialog/remarks-dialog.co
     ListAssignmentsComponent,
     CreateAssignmentComponent,
     TestAssignmentMarksDialogComponent,
-    ViewOrEditTestDialog,
+    ViewOrEditTestDialogComponent,
     ViewOrEditAssignmentDialog,
     ResultsComponent,
     ResultsDialogComponent,
     RemarksDialogComponent,
   ],
-  entryComponents: [TestAssignmentMarksDialogComponent, ViewOrEditTestDialog,
+  entryComponents: [TestAssignmentMarksDialogComponent, ViewOrEditTestDialogComponent,
     ViewOrEditAssignmentDialog, ResultsDialogComponent, RemarksDialogComponent],
   providers: [],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]

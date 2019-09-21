@@ -120,6 +120,10 @@ export class StudentService {
     return this.http.get<any>(`${environment.apiUrl}/api/students/standards/${stdId}`);
   }
 
+  getStudentByStandardIdAndCourseId(stdId, courseId) {
+    return this.http.get<any>(`${environment.apiUrl}/api/students/standards/${stdId}?courseId=${courseId}`);
+  }
+
   takeAttendance(attData) {
     return this.http.post<any>(`${environment.apiUrl}/api/events?schoolInfoId=${this.schoolInfoId}`, attData);
   }
