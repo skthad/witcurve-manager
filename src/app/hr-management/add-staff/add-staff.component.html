@@ -391,11 +391,11 @@
               <input type="text" (change)="subChangedInput($event, e)" [value]="e.masterSubject" placeholder="Select Course" matInput [matAutocomplete]="auto">
               <mat-autocomplete #auto="matAutocomplete" >
                 <mat-option (onSelectionChange)="subChanged($event, e)" *ngFor="let option of e.masterCourses" [value]="option.masterSubject">
-                  {{option.masterSubject}}
+                  {{option.displayName}}
                 </mat-option>
               </mat-autocomplete>
             </mat-form-field>
-            <span *ngIf="!e.edit">Subject:&nbsp;<strong>{{e.masterSubject}}</strong></span>
+            <span *ngIf="!e.edit">Subject:&nbsp;<strong>{{e.displayName}}</strong></span>
           </div>
 
           <span *ngIf="e.id && e.edit" class="link margin-right-25" matTooltip="Update Eligibility" (click)="updateCourse(e, i)"><i class="fa fa-save"></i></span>

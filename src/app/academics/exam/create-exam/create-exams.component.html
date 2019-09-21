@@ -267,7 +267,7 @@
                     [ngClass]="$i === viewExamDateswithNumberOfSlots[date]['slot1']['maxCourses'] - 1 ? 'border-bottom-2': ''"
                     *ngIf="viewExamDateswithNumberOfSlots[date]['slot1'][cl] && viewExamDateswithNumberOfSlots[date]['slot1'][cl]['courses'].length > i">
                   <div>
-                    {{viewExamDateswithNumberOfSlots[date]['slot1'][cl]['courses'][i]['masterSubject']}}
+                    {{viewExamDateswithNumberOfSlots[date]['slot1'][cl]['courses'][i]['displayName']}}
                     ({{viewExamDateswithNumberOfSlots[date]['slot1'][cl]['courses'][i]['fullMarks']}})
                   </div>
                   <div>
@@ -297,7 +297,7 @@
                     [ngClass]="$i === viewExamDateswithNumberOfSlots[date]['slot2']['maxCourses'] - 1 ? 'border-bottom-2': ''"
                     *ngIf="viewExamDateswithNumberOfSlots[date]['slot2'][cl] && viewExamDateswithNumberOfSlots[date]['slot2'][cl]['courses'].length > i">
                   <div>
-                    {{viewExamDateswithNumberOfSlots[date]['slot2'][cl]['courses'][i]['masterSubject']}}
+                    {{viewExamDateswithNumberOfSlots[date]['slot2'][cl]['courses'][i]['displayName']}}
                     ({{viewExamDateswithNumberOfSlots[date]['slot2'][cl]['courses'][i]['fullMarks']}})
                   </div>
                   <div>

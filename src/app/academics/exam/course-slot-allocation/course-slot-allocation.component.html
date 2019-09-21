@@ -32,7 +32,7 @@
                               [(ngModel)]="course.id"
                               (selectionChange)="courseChanged(slot, $i)">
                     <ng-container *ngFor="let cr of courses">
-                      <mat-option [value]="cr.id">{{cr.masterSubject + '(' + cr.courseCode + ')'}}</mat-option>
+                      <mat-option [value]="cr.id">{{cr.displayName + '(' + cr.courseCode + ')'}}</mat-option>
                     </ng-container>
                   </mat-select>
                 </mat-form-field>

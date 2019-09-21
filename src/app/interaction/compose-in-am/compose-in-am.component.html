@@ -36,7 +36,7 @@
     <mat-label>Select Standard</mat-label>
     <mat-select (selectionChange)="getStudents()" required [(value)]="selectedCourse" placeholder="Select Standard">
       <mat-option [value]="s" *ngFor="let s of staffStandardCourses">
-        {{s.standard.grade + '-' + s.standard.section + '(' + s.course.masterSubject + ')'}}
+        {{s.standard.grade + '-' + s.standard.section + '(' + s.course.displayName + ')'}}
       </mat-option>
     </mat-select>
   </mat-form-field>

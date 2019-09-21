@@ -17,7 +17,7 @@
         <div class="course-side-nav">Courses</div>
         <a *ngFor="let course of courseList" class="font-12 list-group-item list-group-item-action"
           [ngClass]="selectedCourse && selectedCourse.id == course.id ? 'active' : ''"
-          (click)="selectcourse($event, course)">{{course.masterSubject + '(' + course.courseCode + ')'}}</a>
+          (click)="selectcourse($event, course)">{{course.displayName + '(' + course.courseCode + ')'}}</a>
       </div>
     </div>
 
@@ -28,7 +28,7 @@
 
         <!-- master subject header -->
         <h3>
-          {{selectedCourse.masterSubject + '(' + selectedCourse.courseCode + ')'}}
+          {{selectedCourse.displayName + '(' + selectedCourse.courseCode + ')'}}
           <ng-container *ngIf="hasCurriculumSetupFullAccess">
             <button *ngIf="!selectedCourse.contentPublished" mat-stroked-button style="margin-left: 20px;" (click)="updatePublishStatus(true)">Publish</button>
             <button *ngIf="selectedCourse.contentPublished" mat-stroked-button style="margin-left: 20px;" (click)="updatePublishStatus(false)">Unpublish</button>

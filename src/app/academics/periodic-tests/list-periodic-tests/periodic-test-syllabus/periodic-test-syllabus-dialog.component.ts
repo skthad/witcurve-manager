@@ -63,6 +63,7 @@ export class PeriodicTestSyllabusDialogComponent implements OnInit {
   periodicTestGrades = [];
   /***All the master subjects in periodicTest***/
   periodicTestMasterSubject = [];
+  periodicTestMasterSubjectDisplayNames = {};
   standardsList = [];
   moment = moment;
   topics = [];
@@ -186,6 +187,7 @@ export class PeriodicTestSyllabusDialogComponent implements OnInit {
 
   updateTestCourseDetails() {
     this.periodicTestMasterSubject = [];
+    this.periodicTestMasterSubjectDisplayNames = {};
     for (const grade of this.periodicTestGrades) {
       this.gradesWithMasterSubjects[grade] = {};
     }
@@ -193,6 +195,7 @@ export class PeriodicTestSyllabusDialogComponent implements OnInit {
       if (res && res.course && this.selectedDate === res.date && this.gradesWithMasterSubjects[res.grade]) {
         const masterSubject = res.course.masterSubject.trim();
         if (!this.periodicTestMasterSubject.includes(masterSubject)) {
+          this.periodicTestMasterSubjectDisplayNames[masterSubject] = res.course.masterSubject;
           /***If admin all masterSubjects are added***/
           if (!this.isTeachingStaff) {
             this.periodicTestMasterSubject.push(masterSubject);
@@ -230,10 +233,10 @@ export class PeriodicTestSyllabusDialogComponent implements OnInit {
     this.isGradeDetails = true;
     this.selectedGrade = courseObj.grade;
     this.selectedEventId = courseObj.id;
-    this.selectedCourseLabel = `${courseObj.course.courseCode} (${courseObj.course.masterSubject})`;
+    this.selectedCourseLabel = `${courseObj.course.courseCode} (${courseObj.course.displayName})`;
     this.selectedCourse = courseObj.course.courseCode;
     this.selectedCourseId = courseObj.course.id;
-    this.selectedMasterSubject = courseObj.course.masterSubject;
+    this.selectedMasterSubject = courseObj.course.displayName;
     this.updateCourseDetails(courseObj.courseContentIds);
   }
 

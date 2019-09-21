@@ -88,13 +88,13 @@ export class StudentCourseComponent implements OnInit {
   setScholasticElectiveCourses() {
     this.scholasticCourses = this.courseList
       .filter(course => (course.active && course.courseType === 'SCHOLASTIC' && course.elective))
-      .map(course => ({id: course.id + '', name: course.displayName, selectAll: false}));
+      .map(course => ({id: course.id + '', name: course.masterSubject, selectAll: false}));
   }
 
   setNonScholasticCourses() {
     this.nonScholasticCourses = this.courseList
       .filter(course => (course.active && course.courseType === 'NON_SCHOLASTIC'))
-      .map(course => ({id: course.id + '', name: course.displayName, selectAll: false}));
+      .map(course => ({id: course.id + '', name: course.masterSubject, selectAll: false}));
   }
 
   setDisplayGroups() {

@@ -35,7 +35,7 @@
             <mat-card class="diary-card dairy-list" *ngFor="let diary of diaryData">
               <mat-card-header class="diary-header">
                 <mat-card-title>
-                  {{diary.standardName}} ({{diary.masterSubject}})
+                  {{diary.standardName}} ({{diary.masterDisplayName}})
                 </mat-card-title>
                 <div class="diary-time">
                   {{diary.periodStartTime}} - {{ diary.periodEndTime }}
