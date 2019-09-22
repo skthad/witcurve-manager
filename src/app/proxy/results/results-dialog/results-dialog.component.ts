@@ -174,12 +174,13 @@ export class ResultsDialogComponent implements OnInit, OnDestroy {
               }
             }
           }
+          console.log(this.examMasterSubjectDisplayNames);
         }
       },
       err => {
         this.toastr.error(err, 'Error', { closeButton: true });
       });
-    this.examService.getReportCardDesignByGradeAndExam('', this.examId).subscribe((res) => {
+    this.examService.getReportCardDesignByGradeAndExam(this.examId).subscribe((res) => {
       if (res && res.length > 0) {
         res.forEach((data) => {
           if (data.fieldType === 'MANUAL_ENTRY') {

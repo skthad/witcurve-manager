@@ -71,7 +71,7 @@ export class SettingsPreviewReportCardDialogComponent implements OnInit {
       requests.push(this.staffService.getReportCardDesignByPeriodicTest(this.examOrTestId));
       requests.push(this.settingsService.getPeriodicTestEventsByBindingId(this.examOrTestId));
     } else {
-      requests.push(this.examService.getReportCardDesignByGradeAndExam('', this.examOrTestId));
+      requests.push(this.examService.getReportCardDesignByGradeAndExam(this.examOrTestId));
       requests.push(this.examService.getExamCourseDetailsByExamId(this.examOrTestId));
     }
     forkJoin(requests).subscribe((res) => {

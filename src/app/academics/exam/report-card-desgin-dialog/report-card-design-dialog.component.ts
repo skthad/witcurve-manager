@@ -82,7 +82,7 @@ export class ReportCardDesignDialogComponent implements OnInit {
   }
 
   getExamReportCardDetails() {
-    this.examService.getReportCardDesignByGradeAndExam(this.grade, this.examId).subscribe((res) => {
+    this.examService.getReportCardDesignByGradeAndExam(this.examId, this.grade).subscribe((res) => {
       this.examReportDetails = res;
       this.totalManualEntries = 0;
       this.lastOrderNum = 1;
@@ -214,7 +214,7 @@ export class ReportCardDesignDialogComponent implements OnInit {
       });
 
       this.examService.deleteManualEntryReportCardDesignsByIds(this.deleteManualEntriesIds).subscribe(() => {
-          this.examService.createOrUpdateReportCardExam(data, this.grade, this.examId).subscribe(() => {
+          this.examService.createOrUpdateReportCardExam(data, this.examId, this.grade).subscribe(() => {
             this.toastr.success('Added/updated report card', 'Success', {closeButton: true});
             this.onCancelClick();
           }, err => {
