@@ -108,6 +108,10 @@ export class ExamService {
     return this.http.post<any>(`${environment.apiUrl}/api/student-marks?ecdId=${ecdId}`, body);
   }
 
+  createStudentMarksForExamWithRcdId(body, ecdId, rcdId) {
+    return this.http.post<any>(`${environment.apiUrl}/api/student-marks?ecdId=${ecdId}&rcdId=${rcdId}`, body);
+  }
+
   createStudentMarksForExamManualFields(body, ecdId, rcdId) {
     return this.http.post<any>(`${environment.apiUrl}/api/student-marks?ecdId=${ecdId}&rcdId=${rcdId}`, body);
   }
