@@ -5,6 +5,7 @@ import {ToastrService} from 'ngx-toastr';
 import {ExamService} from '../../../_service/exam.service';
 import {SettingsService} from '../../../_service/settings.service';
 import {SyllabusService} from '../../../_service/syllabus.service';
+import {forkJoin} from 'rxjs';
 
 @Component({
   selector: 'app-report-card-desgin-dialog',
@@ -13,11 +14,12 @@ import {SyllabusService} from '../../../_service/syllabus.service';
 })
 export class ReportCardDesignDialogComponent implements OnInit {
 
+  exam;
   examId;
   grade;
   examGrades;
+  nonScholasticCourses;
 
-  exam;
   maxManualEntries = 3;
   defaultReportBody = [
     {
@@ -32,6 +34,11 @@ export class ReportCardDesignDialogComponent implements OnInit {
     }, {
       'fieldType': 'TOTAL',
       'marks': 100,
+    }, {
+      'fieldType': 'NON_SCHOLASTIC',
+      'selected': true,
+      'courseDTOs': [],
+      'marks': 100
     }];
   schoolInfoId;
   totalManualEntries = 0;
@@ -47,6 +54,7 @@ export class ReportCardDesignDialogComponent implements OnInit {
     private examService: ExamService,
     private settingsService: SettingsService,
     private globalService: GlobalService,
+    private syllabusService: SyllabusService,
     @Inject(MAT_DIALOG_DATA) public data: any) {
   }
 
@@ -58,6 +66,17 @@ export class ReportCardDesignDialogComponent implements OnInit {
     this.changeGrade(this.data.grade);
   }
 
+  setUpNonScholasticCourses() {
+      if (this.nonScholasticField) {
+        const selectedIds = this.nonScholasticField.courseDTOs.map(course => course.id);
+        this.nonScholasticCourses.forEach( course => {
+          if (selectedIds.indexOf(course.id) > -1) {
+            course.selected = true;
+          }
+        });
+      }
+  }
+
   changeGrade(grade) {
     this.grade = grade;
     if (this.grade) {
@@ -66,8 +85,15 @@ export class ReportCardDesignDialogComponent implements OnInit {
   }
 
   getExamReportCardDetails() {
-    this.examService.getReportCardDesignByGradeAndExam(this.examId, this.grade).subscribe((res) => {
-      this.examReportDetails = res;
+
+    forkJoin(
+      this.syllabusService.getCoursesBySchoolInfoIdandGradeAndCourseType(this.grade, 'NON_SCHOLASTIC'),
+      this.examService.getReportCardDesignByGradeAndExam(this.examId, this.grade)
+    ).subscribe(([r1, r2]) => {
+      this.nonScholasticCourses = r1;
+
+      // setup exam
+      this.examReportDetails = r2;
       this.totalManualEntries = 0;
       this.lastOrderNum = 1;
       if (this.examReportDetails && this.examReportDetails.length > 0) {
@@ -90,10 +116,10 @@ export class ReportCardDesignDialogComponent implements OnInit {
           }
         });
         if (!hasRemarksField) {
-          this.examReportDetails.push(this.defaultReportBody[2]);
+          this.examReportDetails.push(this.defaultReportBody[1]);
         }
         if (!this.totalFieldObj) {
-          this.totalFieldObj = this.defaultReportBody[3];
+          this.totalFieldObj = this.defaultReportBody[2];
           this.totalFieldObj.marks = totalMarks;
           this.examReportDetails.push(this.totalFieldObj);
         }
@@ -102,7 +128,13 @@ export class ReportCardDesignDialogComponent implements OnInit {
         this.showRemarks = false;
         this.totalFieldObj = this.globalService.copyObj(this.defaultReportBody[2]);
       }
+
+      if (!this.nonScholasticField) {
+        this.examReportDetails.push(this.defaultReportBody[3]);
+      }
+
       this.examReportDetails[0].name = this.exam.name;
+      this.setUpNonScholasticCourses();
     });
   }
 
@@ -184,6 +216,9 @@ export class ReportCardDesignDialogComponent implements OnInit {
       this.examReportDetails.forEach((detail) => {
         if (detail.fieldType === 'MANUAL_ENTRY' || detail.fieldType === 'MAIN') {
           data.push(detail);
+        } else if (detail.fieldType === 'NON_SCHOLASTIC') {
+          detail.courseDTOs = this.nonScholasticCourses.filter(course => course.selected);
+          data.push(detail);
         } else if (detail.fieldType === 'REMARKS') {
           data.push({
             id: detail.id,
@@ -217,12 +252,8 @@ export class ReportCardDesignDialogComponent implements OnInit {
     return this.examReportDetails.filter(field => field.fieldType === 'MANUAL_ENTRY');
   }
 
-  isMain(data) {
-    return data.fieldType === 'MAIN';
-  }
-
-  isManualEntry(data) {
-    return data.fieldType === 'MANUAL_ENTRY';
+  get nonScholasticField() {
+    return this.examReportDetails.find(field => field.fieldType === 'NON_SCHOLASTIC');
   }
 
   onCancelClick(): void {

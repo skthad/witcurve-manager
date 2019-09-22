@@ -94,7 +94,29 @@
         </tr>
       </tbody>
     </table>
-    <div>
+
+    <ng-container *ngIf="nonScholasticCourses && nonScholasticCourses.length > 0 && nonScholasticField">
+      <div class="col-md-12 row">
+        <span class="col-md-6 margin-top-40 non-scholastic-header">
+          <mat-checkbox style="margin-top: 2px" [(ngModel)]="nonScholasticField.selected"></mat-checkbox>
+          <h4 class="bold inline-block padding-left-10">Non-Scholastic:</h4>
+        </span>
+        <span class="col-md-6 text-right">
+          <mat-form-field *ngIf="nonScholasticField.selected" class="non-scholastic-mark">
+            <input matInput placeholder="Marks" type="number" [(ngModel)]="nonScholasticField.marks">
+            <p class="error-message form-error font-weight-bold" *ngIf="nonScholasticField.isMarksInValid">Enter valid marks</p>
+          </mat-form-field>
+        </span>
+      </div>
+      <div *ngIf="nonScholasticField.selected" class="col-md-12 row">
+        <div class="col-md-4 border padding-5" *ngFor="let course of nonScholasticCourses">
+          <mat-checkbox [(ngModel)]="course.selected"></mat-checkbox>
+          <span class="margin-left-10">{{course.displayName}}</span>
+        </div>
+      </div>
+    </ng-container>
+
+    <div class="margin-top-40">
       <table>
         <tr>
           <td>Show Remarks</td>
