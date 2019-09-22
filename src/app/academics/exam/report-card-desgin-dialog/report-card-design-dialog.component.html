@@ -1,0 +1,113 @@
+<div class="report-card-design">
+  <ng-container *ngIf="examId && !grade">
+    <div class="class-select" style="width: 90%; margin: auto">
+      <table class="table table-hover text-center" style="border: 1px solid lightgrey">
+        <thead>
+        <tr>
+          <th>Class</th>
+          <th>Report Card Design</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr *ngFor="let g of examGrades">
+          <td>{{g}}</td>
+          <td>
+            <i class="fa fa-pencil link" (click)="changeGrade(g)"
+               style="font-size: 20px;" aria-hidden="true"></i>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </ng-container>
+  <ng-container *ngIf="exam && grade">
+    <h2 class="bold under-line">{{exam.name}}</h2>
+    <h4 class="bold margin-top-10">Scholastic:</h4>
+    <table class="table table-bordered report-card-table" cellspacing="0">
+      <thead>
+      <tr>
+        <th style="width: 10%"></th>
+        <th style="width: 40%">Name</th>
+        <th style="width: 20%">Short Form Notation</th>
+        <th style="width: 20%">Marks</th>
+      </tr>
+      </thead>
+      <tbody>
+      <ng-container *ngFor="let data of mailFields; let $i = index">
+        <tr>
+          <td class="center">
+            <mat-checkbox [(ngModel)]="data.selected"></mat-checkbox>
+          </td>
+          <td class="center text-left">Exam</td>
+          <td class="center text-left">Exam</td>
+          <td>
+            <mat-form-field >
+              <input matInput placeholder="Marks" type="number" (change)="onMarksChange()" [(ngModel)]="data.marks">
+              <p class="error-message form-error font-weight-bold" *ngIf="data.isMarksInValid">Enter valid marks</p>
+            </mat-form-field>
+          </td>
+        </tr>
+      </ng-container>
+      <tr>
+        <td [colSpan]="6">
+          <h4 class="bold">Manual Entries</h4>
+        </td>
+      </tr>
+      <ng-container *ngFor="let data of manualFields;">
+        <tr>
+          <td class="center">
+            <i matTooltip="Delete Manual Entry" class="fa fa-trash link-red grade-trash font-24"
+               (click)="deleteManualEntry(data)"></i>
+          </td>
+          <td>
+            <mat-form-field >
+              <input matInput placeholder="Name" type="text" [(ngModel)]="data.name">
+              <p class="error-message form-error font-weight-bold" *ngIf="data.isNameInValid">Enter valid name</p>
+            </mat-form-field>
+          </td>
+          <td>
+            <mat-form-field >
+              <input matInput placeholder="Short Form" type="text" [(ngModel)]="data.shortForm">
+              <p class="error-message form-error font-weight-bold" *ngIf="data.isShortFormInValid">Enter valid short form</p>
+              <p class="error-message form-error font-weight-bold" *ngIf="data.isShortFormLengthInValid">
+                Should not be more than 5 characters</p>
+            </mat-form-field>
+          </td>
+          <td>
+            <mat-form-field >
+              <input matInput placeholder="Marks" type="number" (change)="onMarksChange()" [(ngModel)]="data.marks">
+              <p class="error-message form-error font-weight-bold" *ngIf="data.isMarksInValid">Enter valid marks</p>
+            </mat-form-field>
+          </td>
+        </tr>
+      </ng-container>
+      <tr>
+        <td [colSpan]="6" class="text-center">
+          <button mat-raised-button class="btn-primary padding-sides-45"
+                  matTooltip="Click to add Manual Entry field for this exam"
+                  (click)="addNewEntry()">Add Manual Entry</button>
+        </td>
+      </tr>
+      <tr *ngIf="totalFieldObj">
+        <td [colSpan]="3">Total</td>
+        <td [colSpan]="2">{{totalFieldObj.marks}}</td>
+        </tr>
+      </tbody>
+    </table>
+    <div>
+      <table>
+        <tr>
+          <td>Show Remarks</td>
+          <td style="padding-top: 10px;margin-left: 10px;">
+            <input type="checkbox" class="switch-checkbox" (click)="updateRemarks()" [checked]="showRemarks" />
+          </td>
+        </tr>
+      </table>
+    </div>
+    <div mat-dialog-actions class="dialog-footer">
+      <button mat-raised-button class="btn-primary padding-sides-45" (click)="onSaveExamDetails()">Save</button>
+      <button mat-stroked-button class="btn-primary-border padding-sides-45 primary-btn-blue" (click)="onCancelClick()">Cancel</button>
+    </div>
+  </ng-container>
+
+</div>

@@ -15,6 +15,7 @@ import { Subscription } from 'rxjs';
 import { ConfirmPopupService } from '../../../shared/confirm-popup/confirm-popup.service';
 import { MatDialogRef, MAT_DIALOG_DATA, MatDialog } from '@angular/material';
 import {GlobalConstantsService} from '../../../_service/global-constants.service';
+import {ReportCardDesignDialogComponent} from '../report-card-desgin-dialog/report-card-design-dialog.component';
 
 @Component({
   selector: 'app-create-exams',
@@ -63,6 +64,7 @@ export class CreateExamsComponent implements OnInit, OnDestroy {
   slotsData = [];
   isSecondStepValid = false;
   examGradeStatus = {};
+  exam;
   @ViewChild(ExamSlotAdjustmentComponent) examSlotAdjustmentComp: ExamSlotAdjustmentComponent ;
   @ViewChild('stepper') stepper: MatStepper;
   isExamPublished = false;
@@ -118,6 +120,7 @@ export class CreateExamsComponent implements OnInit, OnDestroy {
           this.selectedGrade = this.route.snapshot.queryParamMap.get('grade');
           this.examId = this.route.snapshot.queryParamMap.get('examId');
           this.examService.getExamById(this.examId).subscribe(res => {
+            this.exam = res;
             this.firstFormResponse = res;
             this.examId = res.id;
             this.examName = res.name;
@@ -779,6 +782,23 @@ export class CreateExamsComponent implements OnInit, OnDestroy {
           if (result.dateSlots) { this.initialDateSlots = result.dateSlots; }
         }
         if (result.examGradeStatus) { this.examGradeStatus = result.examGradeStatus; }
+      }
+    });
+  }
+
+  setupReportCardDesign(grade) {
+    this.selectedGrade = grade;
+    const dialogRef = this.dialog.open(ReportCardDesignDialogComponent, {
+      disableClose: true,
+      width: '1000px',
+      data: {
+        exam: this.exam,
+        grade: this.selectedGrade
+      }
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
       }
     });
   }
