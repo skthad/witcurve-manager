@@ -65,7 +65,7 @@ export class ExamReportCardSettingsDialogComponent  implements OnInit {
   }
 
   getExamReportCardDetails() {
-    this.examService.getReportCardDesignByGradeAndExam(this.examId).subscribe((res) => {
+    this.examService.getReportCardDesignByGradeAndExam('', this.examId).subscribe((res) => {
       this.examReportDetails = res;
       this.totalManualEntries = 0;
       this.lastOrderNum = 1;
@@ -232,7 +232,7 @@ export class ExamReportCardSettingsDialogComponent  implements OnInit {
           });
         }
       });
-      this.examService.createOrUpdateReportCardExam(data, this.examId).subscribe(() => {
+      this.examService.createOrUpdateReportCardExam(data, '', this.examId).subscribe(() => {
         if (this.deleteManualEntriesIds.length > 0) {
           this.examService.deleteManualEntryReportCardDesignsByIds(this.deleteManualEntriesIds).subscribe(() => {
             this.toastr.success('Added/updated report card', 'Success', {closeButton: true});

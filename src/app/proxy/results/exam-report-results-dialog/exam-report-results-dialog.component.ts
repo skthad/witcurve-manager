@@ -144,7 +144,7 @@ export class ExamReportResultsDialogComponent implements OnInit {
     this.studentList = [];
     this.studentIdsWithMarksAndCourses = {};
     const requests = [
-      this.examService.getReportCardDesignByGradeAndExam(this.examId, ecd.gsd.grade),
+      this.examService.getReportCardDesignByGradeAndExam(ecd.gsd.grade, this.examId),
       this.studentService.getStudentByStandardIdAndCourseId(ecd.standard.id, ecd.course.id),
       this.examService.getStudentMarksByExamIdEcdIdAndStandardId(this.examId, ecd.id, ecd.standard.id)
     ];
