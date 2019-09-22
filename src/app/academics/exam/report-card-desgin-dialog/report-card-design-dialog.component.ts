@@ -16,10 +16,7 @@ export class ReportCardDesignDialogComponent implements OnInit {
   examId;
   grade;
   examGrades;
-  isTeachingStaff;
-  teacherCourseIds;
 
-  isView;
   exam;
   maxManualEntries = 3;
   defaultReportBody = [
@@ -54,22 +51,9 @@ export class ReportCardDesignDialogComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.isTeachingStaff = this.data.isTeachingStaff;
     this.exam = this.data.exam;
     this.examId = this.exam.id;
-    if (this.isTeachingStaff) {
-      this.examGrades = this.globalService.returnCommonElementsFromArrays(this.exam.grades, this.data.staffGrades);
-      for (const standardId of Object.keys(this.data.standardCourseMap)) {
-        const standardCourse = this.data.standardCourseMap[standardId];
-        for (const course of standardCourse) {
-          if (!this.teacherCourseIds.includes(course.id)) {
-            this.teacherCourseIds.push(course.id);
-          }
-        }
-      }
-    } else {
-      this.examGrades = this.exam.grades;
-    }
+    this.examGrades = this.exam.grades;
 
     this.changeGrade(this.data.grade);
   }
@@ -216,7 +200,6 @@ export class ReportCardDesignDialogComponent implements OnInit {
       this.examService.deleteManualEntryReportCardDesignsByIds(this.deleteManualEntriesIds).subscribe(() => {
           this.examService.createOrUpdateReportCardExam(data, this.examId, this.grade).subscribe(() => {
             this.toastr.success('Added/updated report card', 'Success', {closeButton: true});
-            this.onCancelClick();
           }, err => {
             this.toastr.error(err, 'Error', { closeButton: true });
           });

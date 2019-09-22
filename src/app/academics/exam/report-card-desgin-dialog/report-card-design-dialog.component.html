@@ -5,7 +5,7 @@
         <thead>
         <tr>
           <th>Class</th>
-          <th>Report Card Design</th>
+          <th>Result Structure</th>
         </tr>
         </thead>
         <tbody>
@@ -107,6 +107,7 @@
     <div mat-dialog-actions class="dialog-footer">
       <button mat-raised-button class="btn-primary padding-sides-45" (click)="onSaveExamDetails()">Save</button>
       <button mat-stroked-button class="btn-primary-border padding-sides-45 primary-btn-blue" (click)="onCancelClick()">Cancel</button>
+      <button *ngIf="!this.data.grade" mat-stroked-button class="btn-primary-border padding-sides-45 primary-btn-blue" (click)="grade = undefined">Back</button>
     </div>
   </ng-container>
 
