@@ -174,7 +174,6 @@ export class ResultsDialogComponent implements OnInit, OnDestroy {
               }
             }
           }
-          console.log(this.examMasterSubjectDisplayNames);
         }
       },
       err => {

@@ -51,3 +51,13 @@
 .conducted-border {
   border-color: #FCD76B;
 }
+
+.exam-report-results-dialog {
+  .exam-standard-course-label {
+    max-width: 250px;
+    text-align: center;
+    border-radius: 5px;
+    margin: 5px;
+    padding: 5px;
+  }
+}

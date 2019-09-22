@@ -1,0 +1,314 @@
+import {Component, Inject, OnInit} from '@angular/core';
+import {MAT_DIALOG_DATA, MatDialogRef} from '@angular/material';
+import {ToastrService} from 'ngx-toastr';
+import {ExamService} from '../../../_service/exam.service';
+import {SyllabusService} from '../../../_service/syllabus.service';
+import {SettingsService} from '../../../_service/settings.service';
+import {GlobalService} from '../../../_service/global.service';
+import {StudentService} from '../../../_service/student.service';
+import {forkJoin} from 'rxjs';
+
+@Component({
+  selector: 'app-exam-report-results-dialog',
+  templateUrl: './exam-report-results-dialog.component.html',
+  styleUrls: ['../../../academics/exam/list-exam/list-exam.component.scss', '../results.scss'],
+})
+export class ExamReportResultsDialogComponent implements OnInit {
+  exam;
+  isView;
+  examId;
+  examGrades = [];
+  standardsList = [];
+  /***{grade: [{standardObject}]}*/
+  standardListByGrades = {};
+
+  isTeachingStaff;
+
+  isLoading = false;
+  openStandardStudentResultsDetails = false;
+
+  isStudentsAvailable = false;
+  studentList = [];
+  studentIdsWithMarksAndCourses = {};
+
+  /***Courses that teacher has access***/
+  teacherCourseIds = [];
+  /***['grade-courseId']***/
+  examCourseGradeIds = [];
+  examCourseList = [];
+  /***{grade: {courseId: [array of ecd's with standard obj]}}*/
+  examCoursesObject = {};
+
+  examReportManualEntryDetails = [];
+
+  selectedEcd;
+  selectedCourseLabel = '';
+  isMarksEdit = false;
+  selectedFullMarks;
+
+  constructor(
+    public dialogRef: MatDialogRef<ExamReportResultsDialogComponent>,
+    private toastr: ToastrService,
+    private examService: ExamService,
+    private syllabusService: SyllabusService,
+    private settingsService: SettingsService,
+    private globalService: GlobalService,
+    private studentService: StudentService,
+    @Inject(MAT_DIALOG_DATA) public data: any) {
+  }
+
+  ngOnInit() {
+    this.isView = this.data.isView;
+    this.isTeachingStaff = this.data.isTeachingStaff;
+    this.exam = this.data.exam;
+    this.examId = this.exam.id;
+
+    if (this.isTeachingStaff) {
+      this.examGrades = this.globalService.returnCommonElementsFromArrays(this.exam.grades, this.data.staffGrades);
+      for (const standardId of Object.keys(this.data.standardCourseMap)) {
+        const standardCourse = this.data.standardCourseMap[standardId];
+        for (const course of standardCourse) {
+          if (!this.teacherCourseIds.includes(course.id)) {
+            this.teacherCourseIds.push(course.id);
+          }
+        }
+      }
+      this.standardsList = this.data.staffStandards;
+    } else {
+      this.examGrades = this.exam.grades;
+      this.globalService.getStandardListForSchoolInfo().subscribe((standardsList) => {
+        this.standardsList = standardsList;
+      });
+    }
+    for (const standard of this.standardsList) {
+      if (!this.standardListByGrades[standard.grade]) {
+        this.standardListByGrades[standard.grade] = [];
+      }
+      this.standardListByGrades[standard.grade].push({
+        ...standard
+      });
+    }
+    this.getExamCourseDetails();
+  }
+
+  getExamCourseDetails() {
+    this.examCourseGradeIds = [];
+    this.examCourseList = [];
+    this.examCoursesObject = {};
+    this.examService.getExamCourseDetailsByExamId(this.examId).subscribe(
+      res => {
+        if (res) {
+          for (const ecd of res) {
+            if (this.examGrades.includes(ecd.gsd.grade) &&
+              !this.examCourseGradeIds.includes(`${ecd.gsd.grade}-${ecd.course.id}`)) {
+              this.examCourseGradeIds.push(`${ecd.gsd.grade}-${ecd.course.id}`);
+              /***If admin all masterSubjects are added***/
+              if (!this.isTeachingStaff) {
+                this.addEcdToExamCourseList(ecd);
+              } else {
+                /***If teachers checking masterSubjects from teacher standardMap***/
+                if (this.teacherCourseIds.includes(ecd.course.id)) {
+                  this.addEcdToExamCourseList(ecd);
+                }
+              }
+            }
+          }
+        }
+      },
+      err => {
+        this.toastr.error(err, 'Error', { closeButton: true });
+      });
+  }
+
+  addEcdToExamCourseList(ecd) {
+    const standards = this.standardListByGrades[ecd.gsd.grade];
+    const cloneEcd = this.globalService.copyObj(ecd);
+    if (!this.examCoursesObject[ecd.gsd.grade]) {
+      this.examCoursesObject[ecd.gsd.grade] = {};
+    }
+    this.examCoursesObject[ecd.gsd.grade][ecd.course.id] = [];
+    for (const standard of standards) {
+      cloneEcd['standard'] = {...standard};
+      this.examCourseList.push(cloneEcd);
+      this.examCoursesObject[ecd.gsd.grade][ecd.course.id].push(cloneEcd);
+    }
+  }
+
+  selectExamCourse(ecd) {
+    this.isLoading = true;
+    this.selectedEcd = ecd;
+    this.selectedCourseLabel = `${ecd.course.displayName} (${ecd.course.courseCode})`;
+    this.isMarksEdit = false;
+    this.openStandardStudentResultsDetails = true;
+    this.isStudentsAvailable = false;
+    this.studentList = [];
+    this.studentIdsWithMarksAndCourses = {};
+    const requests = [
+      this.examService.getReportCardDesignByExamAndGrade(this.examId, ecd.gsd.grade),
+      this.studentService.getStudentByStandardIdAndCourseId(ecd.standard.id, ecd.course.id),
+      this.examService.getStudentMarksByExamIdEcdIdAndStandardId(this.examId, ecd.id, ecd.standard.id)
+    ];
+    for (const de of this.examReportManualEntryDetails) {
+      requests.push(this.examService.getStudentMarksByExamIdEcdIdRcdIdAndStandardId(
+        this.examId, ecd.id, de.id, ecd.standard.id));
+    }
+    forkJoin(requests).subscribe((res) => {
+      if (res[0] && res[0].length > 0) {
+        res[0].forEach((data) => {
+          if (data.fieldType === 'MANUAL_ENTRY') {
+            data.isEdit = false;
+            this.examReportManualEntryDetails.push(data);
+          } else if (data.fieldType === 'MAIN') {
+            this.selectedFullMarks = data.marks;
+          }
+        });
+      }
+      if (res[1]) {
+        this.isStudentsAvailable = res[1].length === 0;
+        this.studentList = res[1];
+        for (const student of this.studentList) {
+          this.studentIdsWithMarksAndCourses[student.id] = {
+            student: student,
+          };
+          for (const de of this.examReportManualEntryDetails) {
+            this.studentIdsWithMarksAndCourses[student.id][`rcdId${de.id}`] = {};
+          }
+        }
+      } else {
+        this.isStudentsAvailable = false;
+      }
+      if (res[2]) {
+        for (const d of res[2]) {
+          this.studentIdsWithMarksAndCourses[d.studentId].marks = d.marks !== -1 ? d.marks : null;
+          /**Added to check marks are removed while editing***/
+          this.studentIdsWithMarksAndCourses[d.studentId].marksCopy = d.marks !== -1 ? d.marks : null;
+          this.studentIdsWithMarksAndCourses[d.studentId].studentMarksId = d.id;
+        }
+      }
+      let index = 2; // examReportManualEntryDetails starts from 3 in res
+      for (const de of this.examReportManualEntryDetails) {
+        index++;
+        for (const d of res[index]) {
+          this.studentIdsWithMarksAndCourses[d.studentId][`rcdId${de.id}`].marks = d.marks !== -1 ? d.marks : null;
+          /**Added to check marks are removed while editing***/
+          this.studentIdsWithMarksAndCourses[d.studentId][`rcdId${de.id}`].marksCopy = d.marks !== -1 ? d.marks : null;
+          this.studentIdsWithMarksAndCourses[d.studentId][`rcdId${de.id}`].studentMarksId = d.id;
+        }
+      }
+      this.isLoading = false;
+    }, err => {
+      this.toastr.error(err, 'Error', { closeButton: true });
+      this.closeStandardStudentView();
+    });
+  }
+
+  /*
+  * data is element of examReportManualEntryDetails array
+  * */
+  saveStudentManualEntryMarks(data) {
+    const studentsMarksObj = [];
+    const students = Object.keys(this.studentIdsWithMarksAndCourses);
+    const fullMarks = data.marks;
+    let hasError = false;
+    for (const studentId of students) {
+      const studentMarksObj = this.getManualFieldStudentMarksObj(studentId, data.id);
+      if (studentMarksObj) {
+        if (studentMarksObj.marks <= fullMarks) {
+          studentsMarksObj.push(studentMarksObj);
+        } else {
+          this.toastr.error(`Maximum marks for ${data.name} is ${fullMarks}`, 'Error', { closeButton: true });
+          hasError = true;
+          break;
+        }
+      }
+    }
+    if (!hasError && studentsMarksObj.length > 0) {
+      this.examService.createStudentMarksForExamManualFields(studentsMarksObj, this.selectedEcd.id, data.id).subscribe((res) => {
+        data.isEdit = false;
+        this.toastr.success(`${data.name} marks updated`, 'Success', { closeButton: true });
+        this.getExamCourseDetails();
+      }, err => {
+        this.toastr.error(err, 'Error', { closeButton: true });
+      });
+    }
+  }
+
+  saveCourseMarks() {
+    const studentsMarksObj = [];
+    const students = Object.keys(this.studentIdsWithMarksAndCourses);
+    const fullMarks = this.selectedFullMarks;
+    let hasError = false;
+    for (const studentId of students) {
+      const studentMarksObj = this.getStudentMarksObj(studentId);
+      if (studentMarksObj) {
+        if (studentMarksObj.marks <= fullMarks) {
+          studentsMarksObj.push(studentMarksObj);
+        } else {
+          this.toastr.error(`Maximum marks for ${this.selectedCourseLabel} is ${fullMarks}`, 'Error', { closeButton: true });
+          hasError = true;
+          break;
+        }
+      }
+    }
+    if (!hasError && studentsMarksObj.length > 0) {
+      this.examService.createStudentMarksForExam(studentsMarksObj, this.selectedEcd.id).subscribe((res) => {
+        this.isMarksEdit = false;
+        this.toastr.success(`Exam marks updated`, 'Success', { closeButton: true });
+        this.getExamCourseDetails();
+      }, err => {
+        this.toastr.error(err, 'Error', { closeButton: true });
+      });
+    }
+  }
+
+  getStudentMarksObj(studentId) {
+    if (this.studentIdsWithMarksAndCourses[studentId].marks ||
+      this.studentIdsWithMarksAndCourses[studentId].marks === 0 ||
+      (this.studentIdsWithMarksAndCourses[studentId].marks === null &&
+        (this.studentIdsWithMarksAndCourses[studentId].marksCopy ||
+          this.studentIdsWithMarksAndCourses[studentId].marksCopy === 0))) {
+      return {
+        studentId: studentId,
+        marks: this.studentIdsWithMarksAndCourses[studentId].marks !== null ? this.studentIdsWithMarksAndCourses[studentId].marks : -1,
+        examCourseDetailsDTO: {
+          id: this.selectedEcd.id
+        },
+        id: this.studentIdsWithMarksAndCourses[studentId].studentMarksId,
+      };
+    }
+    return null;
+  }
+
+  getManualFieldStudentMarksObj(studentId, rcdId) {
+    if (this.studentIdsWithMarksAndCourses[studentId][`rcdId${rcdId}`].marks ||
+      this.studentIdsWithMarksAndCourses[studentId][`rcdId${rcdId}`].marks === 0 ||
+      (this.studentIdsWithMarksAndCourses[studentId][`rcdId${rcdId}`].marks === null &&
+        (this.studentIdsWithMarksAndCourses[studentId][`rcdId${rcdId}`].marksCopy ||
+          this.studentIdsWithMarksAndCourses[studentId][`rcdId${rcdId}`].marksCopy === 0))) {
+      return {
+        studentId: studentId,
+        marks: this.studentIdsWithMarksAndCourses[studentId][`rcdId${rcdId}`].marks !== null ?
+          this.studentIdsWithMarksAndCourses[studentId][`rcdId${rcdId}`].marks : -1,
+        examCourseDetailsDTO: {
+          id: this.selectedEcd.id
+        },
+        id: this.studentIdsWithMarksAndCourses[studentId][`rcdId${rcdId}`].studentMarksId,
+      };
+    }
+    return null;
+  }
+
+  closeStandardStudentView() {
+    this.openStandardStudentResultsDetails = false;
+    this.selectedEcd = null;
+    this.selectedCourseLabel = '';
+  }
+
+  getObjectKeys(obj) {
+    return obj ? Object.keys(obj) : [];
+  }
+
+  onCancelClick(): void {
+    this.dialogRef.close();
+  }
+}
