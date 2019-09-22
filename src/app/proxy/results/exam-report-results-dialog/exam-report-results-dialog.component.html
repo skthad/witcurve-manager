@@ -13,6 +13,11 @@
         </div>
       </div>
     </div>
+    <div *ngFor="let grade of gradesWithNoReportStructure">
+      <b>Grade: {{grade}}</b>
+      <p><b class="error-message" style="font-size: 20px; margin-top: 40px; margin-bottom: 40px">
+        Please add result structure</b></p>
+    </div>
   </ng-container>
   <ng-container *ngIf="openStandardStudentResultsDetails && selectedEcd">
     <div class="header">

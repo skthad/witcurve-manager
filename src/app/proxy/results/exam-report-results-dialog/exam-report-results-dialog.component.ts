@@ -18,6 +18,7 @@ export class ExamReportResultsDialogComponent implements OnInit {
   isView;
   examId;
   examGrades = [];
+  gradesWithNoReportStructure = [];
   standardsList = [];
   /***{grade: [{standardObject}]}*/
   standardListByGrades = {};
@@ -69,7 +70,7 @@ export class ExamReportResultsDialogComponent implements OnInit {
     this.examId = this.exam.id;
 
     if (this.isTeachingStaff) {
-      this.examGrades = this.globalService.returnCommonElementsFromArrays(this.exam.grades, this.data.staffGrades);
+      this.examGrades = this.globalService.returnCommonElementsFromArrays(this.exam.mainGrades, this.data.staffGrades);
       for (const standardId of Object.keys(this.data.standardCourseMap)) {
         const standardCourse = this.data.standardCourseMap[standardId];
         for (const course of standardCourse) {
@@ -79,11 +80,13 @@ export class ExamReportResultsDialogComponent implements OnInit {
         }
       }
       this.standardsList = this.data.staffStandards;
+      this.updateGradesWithNoReportStructure(this.globalService.returnCommonElementsFromArrays(this.exam.grades, this.data.staffGrades));
     } else {
-      this.examGrades = this.exam.grades;
+      this.examGrades = this.exam.mainGrades;
       this.globalService.getStandardListForSchoolInfo().subscribe((standardsList) => {
         this.standardsList = standardsList;
       });
+      this.updateGradesWithNoReportStructure(this.exam.grades);
     }
     for (const standard of this.standardsList) {
       if (!this.standardListByGrades[standard.grade]) {
@@ -93,6 +96,15 @@ export class ExamReportResultsDialogComponent implements OnInit {
     }
     this.getExamCourseDetails();
     this.getExamReportStructure();
+  }
+
+  updateGradesWithNoReportStructure(allGrades) {
+    this.gradesWithNoReportStructure = [];
+    for (const grade of allGrades) {
+      if (!this.examGrades.includes(grade)) {
+        this.gradesWithNoReportStructure.push(grade);
+      }
+    }
   }
 
   getExamReportStructure() {
