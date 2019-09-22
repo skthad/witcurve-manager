@@ -14,6 +14,7 @@ import { ExamSyllabusDialogComponent } from './exam-syllabus/exam-syllabus-dialo
 import {ResultsDialogComponent} from '../../../proxy/results/results-dialog/results-dialog.component';
 import {MatPaginator} from '@angular/material';
 import {ReportCardDesignDialogComponent} from '../report-card-desgin-dialog/report-card-design-dialog.component';
+import {AuthoritiesService} from '../../../_service/authorities.service';
 
 @Component({
   selector: 'app-list-exam',
@@ -43,6 +44,7 @@ export class ListExamComponent implements OnInit, OnDestroy {
               private globalService: GlobalService,
               private toastr: ToastrService,
               private authenticationService: AuthenticationService,
+              private authoritiesService: AuthoritiesService,
               private confirmPopupService: ConfirmPopupService) {
   }
 
@@ -215,9 +217,6 @@ export class ListExamComponent implements OnInit, OnDestroy {
       width: '1000px',
       data: {
         exam,
-        isTeachingStaff: this.isTeachingStaff,
-        staffGrades: this.staffGrades,
-        standardCourseMap: this.userContext.standardCourseMap
       }
     });
 
