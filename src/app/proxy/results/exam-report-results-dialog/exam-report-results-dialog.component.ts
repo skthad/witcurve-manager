@@ -45,6 +45,7 @@ export class ExamReportResultsDialogComponent implements OnInit {
   selectedCourseLabel = '';
   isMarksEdit = false;
   selectedFullMarks;
+  reportCardSettingsAdded = true;
 
   constructor(
     public dialogRef: MatDialogRef<ExamReportResultsDialogComponent>,
@@ -84,9 +85,7 @@ export class ExamReportResultsDialogComponent implements OnInit {
       if (!this.standardListByGrades[standard.grade]) {
         this.standardListByGrades[standard.grade] = [];
       }
-      this.standardListByGrades[standard.grade].push({
-        ...standard
-      });
+      this.standardListByGrades[standard.grade].push({...standard});
     }
     this.getExamCourseDetails();
   }
@@ -122,13 +121,14 @@ export class ExamReportResultsDialogComponent implements OnInit {
 
   addEcdToExamCourseList(ecd) {
     const standards = this.standardListByGrades[ecd.gsd.grade];
-    const cloneEcd = this.globalService.copyObj(ecd);
     if (!this.examCoursesObject[ecd.gsd.grade]) {
       this.examCoursesObject[ecd.gsd.grade] = {};
     }
     this.examCoursesObject[ecd.gsd.grade][ecd.course.id] = [];
+    console.log(standards);
     for (const standard of standards) {
-      cloneEcd['standard'] = {...standard};
+      const cloneEcd = this.globalService.copyObj(ecd);
+      cloneEcd['standard'] = this.globalService.copyObj(standard);
       this.examCourseList.push(cloneEcd);
       this.examCoursesObject[ecd.gsd.grade][ecd.course.id].push(cloneEcd);
     }
@@ -136,25 +136,18 @@ export class ExamReportResultsDialogComponent implements OnInit {
 
   selectExamCourse(ecd) {
     this.isLoading = true;
+    this.reportCardSettingsAdded = true;
     this.selectedEcd = ecd;
     this.selectedCourseLabel = `${ecd.course.displayName} (${ecd.course.courseCode})`;
     this.isMarksEdit = false;
     this.openStandardStudentResultsDetails = true;
     this.isStudentsAvailable = false;
     this.studentList = [];
+    this.examReportManualEntryDetails = [];
     this.studentIdsWithMarksAndCourses = {};
-    const requests = [
-      this.examService.getReportCardDesignByGradeAndExam(ecd.gsd.grade, this.examId),
-      this.studentService.getStudentByStandardIdAndCourseId(ecd.standard.id, ecd.course.id),
-      this.examService.getStudentMarksByExamIdEcdIdAndStandardId(this.examId, ecd.id, ecd.standard.id)
-    ];
-    for (const de of this.examReportManualEntryDetails) {
-      requests.push(this.examService.getStudentMarksByExamIdEcdIdRcdIdAndStandardId(
-        this.examId, ecd.id, de.id, ecd.standard.id));
-    }
-    forkJoin(requests).subscribe((res) => {
-      if (res[0] && res[0].length > 0) {
-        res[0].forEach((data) => {
+    this.examService.getReportCardDesignByGradeAndExam(ecd.gsd.grade, this.examId).subscribe((response) => {
+      if (response && response.length > 0) {
+        response.forEach((data) => {
           if (data.fieldType === 'MANUAL_ENTRY') {
             data.isEdit = false;
             this.examReportManualEntryDetails.push(data);
@@ -162,41 +155,57 @@ export class ExamReportResultsDialogComponent implements OnInit {
             this.selectedFullMarks = data.marks;
           }
         });
-      }
-      if (res[1]) {
-        this.isStudentsAvailable = res[1].length === 0;
-        this.studentList = res[1];
-        for (const student of this.studentList) {
-          this.studentIdsWithMarksAndCourses[student.id] = {
-            student: student,
-          };
-          for (const de of this.examReportManualEntryDetails) {
-            this.studentIdsWithMarksAndCourses[student.id][`rcdId${de.id}`] = {};
+        const requests = [
+          this.studentService.getStudentByStandardIdAndCourseId(ecd.standard.id, ecd.course.id),
+          this.examService.getStudentMarksByExamIdEcdIdAndStandardId(this.examId, ecd.id, ecd.standard.id)
+        ];
+        for (const de of this.examReportManualEntryDetails) {
+          requests.push(this.examService.getStudentMarksByExamIdEcdIdRcdIdAndStandardId(
+            this.examId, ecd.id, de.id, ecd.standard.id));
+        }
+        forkJoin(requests).subscribe((res) => {
+          if (res[0]) {
+            this.isStudentsAvailable = res[0].length === 0;
+            this.studentList = res[0];
+            for (const student of this.studentList) {
+              this.studentIdsWithMarksAndCourses[student.id] = {
+                student: student,
+              };
+              for (const de of this.examReportManualEntryDetails) {
+                this.studentIdsWithMarksAndCourses[student.id][`rcdId${de.id}`] = {};
+              }
+            }
+          } else {
+            this.isStudentsAvailable = false;
           }
-        }
+          if (res[1]) {
+            for (const d of res[1]) {
+              this.studentIdsWithMarksAndCourses[d.studentId].marks = d.marks !== -1 ? d.marks : null;
+              /**Added to check marks are removed while editing***/
+              this.studentIdsWithMarksAndCourses[d.studentId].marksCopy = d.marks !== -1 ? d.marks : null;
+              this.studentIdsWithMarksAndCourses[d.studentId].studentMarksId = d.id;
+            }
+          }
+          let index = 1; // examReportManualEntryDetails starts from 3 in res
+          for (const de of this.examReportManualEntryDetails) {
+            index++;
+            for (const d of res[index]) {
+              this.studentIdsWithMarksAndCourses[d.studentId][`rcdId${de.id}`].marks = d.marks !== -1 ? d.marks : null;
+              /**Added to check marks are removed while editing***/
+              this.studentIdsWithMarksAndCourses[d.studentId][`rcdId${de.id}`].marksCopy = d.marks !== -1 ? d.marks : null;
+              this.studentIdsWithMarksAndCourses[d.studentId][`rcdId${de.id}`].studentMarksId = d.id;
+            }
+          }
+          this.isLoading = false;
+        }, err => {
+          this.toastr.error(err, 'Error', { closeButton: true });
+          this.closeStandardStudentView();
+        });
       } else {
-        this.isStudentsAvailable = false;
+        this.reportCardSettingsAdded = false;
+        this.isLoading = false;
       }
-      if (res[2]) {
-        for (const d of res[2]) {
-          this.studentIdsWithMarksAndCourses[d.studentId].marks = d.marks !== -1 ? d.marks : null;
-          /**Added to check marks are removed while editing***/
-          this.studentIdsWithMarksAndCourses[d.studentId].marksCopy = d.marks !== -1 ? d.marks : null;
-          this.studentIdsWithMarksAndCourses[d.studentId].studentMarksId = d.id;
-        }
-      }
-      let index = 2; // examReportManualEntryDetails starts from 3 in res
-      for (const de of this.examReportManualEntryDetails) {
-        index++;
-        for (const d of res[index]) {
-          this.studentIdsWithMarksAndCourses[d.studentId][`rcdId${de.id}`].marks = d.marks !== -1 ? d.marks : null;
-          /**Added to check marks are removed while editing***/
-          this.studentIdsWithMarksAndCourses[d.studentId][`rcdId${de.id}`].marksCopy = d.marks !== -1 ? d.marks : null;
-          this.studentIdsWithMarksAndCourses[d.studentId][`rcdId${de.id}`].studentMarksId = d.id;
-        }
-      }
-      this.isLoading = false;
-    }, err => {
+  }, err => {
       this.toastr.error(err, 'Error', { closeButton: true });
       this.closeStandardStudentView();
     });

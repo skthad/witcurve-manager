@@ -1,4 +1,5 @@
-<div style="overflow-y: auto; max-height: 95vh; overflow-x: hidden;" class="exam-report-results-dialog">
+<div style="overflow-y: auto; height: 85vh; overflow-x: hidden;" class="exam-report-results-dialog">
+  <p class="text-center font-18"><b>{{exam.name}}</b></p>
   <ng-container *ngIf="!openStandardStudentResultsDetails">
     <div *ngFor="let grade of getObjectKeys(examCoursesObject)">
       <b>Grade: {{grade}}</b>
@@ -18,7 +19,7 @@
       <span><b>{{selectedEcd.gsd.grade}} - {{selectedEcd.standard.section}}&nbsp;&nbsp;</b></span>
       <span><b>{{selectedCourseLabel}}</b></span>
     </div>
-    <div class="student-list" *ngIf="!isLoading">
+    <div class="student-list" *ngIf="!isLoading && reportCardSettingsAdded">
       <table class="table table-striped table-bordered">
         <thead>
         <tr>
@@ -108,6 +109,10 @@
     <div *ngIf="isLoading">
       <img class="ui-loader"
            src="../../../../assets/images/witcurve-loader-1.gif"/>
+    </div>
+    <div *ngIf="!reportCardSettingsAdded">
+      <b class="error-message" style="font-size: 20px; margin-top: 40px; margin-bottom: 40px">
+        Please add report card settings for {{selectedEcd.gsd.grade}} in {{exam.name}}</b>
     </div>
   </ng-container>
 
