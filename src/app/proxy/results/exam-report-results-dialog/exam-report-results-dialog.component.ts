@@ -47,6 +47,7 @@ export class ExamReportResultsDialogComponent implements OnInit {
   selectedEcd;
   selectedCourseLabel = '';
   isMarksEdit = false;
+  isMainResultsSelected = true;
   selectedFullMarks;
   reportCardSettingsAdded = true;
 
@@ -109,7 +110,8 @@ export class ExamReportResultsDialogComponent implements OnInit {
           } else if (data.fieldType === 'MAIN') {
             this.examMainMarksDetailsWithGrade[grade] = {
               fullMarks: data.marks,
-              rcdId: data.id
+              rcdId: data.id,
+              selected: data.selected
             };
           }
         });
@@ -169,14 +171,17 @@ export class ExamReportResultsDialogComponent implements OnInit {
     this.selectedEcd = ecd;
     this.selectedCourseLabel = `${ecd.course.displayName} (${ecd.course.courseCode})`;
     this.isMarksEdit = false;
+    this.isMainResultsSelected = true;
     this.openStandardStudentResultsDetails = true;
     this.isStudentsAvailable = false;
     this.studentList = [];
     if (this.examReportManualEntryDetailsWithGrade[ecd.gsd.grade] && this.examMainMarksDetailsWithGrade[ecd.gsd.grade]) {
       this.examReportManualEntryDetails = this.globalService.copyObj(this.examReportManualEntryDetailsWithGrade[ecd.gsd.grade]);
       this.selectedFullMarks = this.examMainMarksDetailsWithGrade[ecd.gsd.grade]['fullMarks'];
+      this.isMainResultsSelected = this.examMainMarksDetailsWithGrade[ecd.gsd.grade]['selected'];
     } else if (this.examMainMarksDetailsWithGrade[ecd.gsd.grade]) {
       this.selectedFullMarks = this.examMainMarksDetailsWithGrade[ecd.gsd.grade]['fullMarks'];
+      this.isMainResultsSelected = this.examMainMarksDetailsWithGrade[ecd.gsd.grade]['selected'];
       this.examReportManualEntryDetails = [];
     } else {
       this.reportCardSettingsAdded = false;
