@@ -219,7 +219,9 @@ export class ReportCardDesignDialogComponent implements OnInit {
         } else if (detail.fieldType === 'NON_SCHOLASTIC') {
           detail.courseDTOs = this.nonScholasticCourses.filter(course => course.selected);
           if (!detail.selected) {
-            this.deleteManualEntriesIds.push(detail.id);
+            if (detail.id) {
+              this.deleteManualEntriesIds.push(detail.id);
+            }
           } else {
             data.push(detail);
           }
