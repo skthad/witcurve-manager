@@ -145,7 +145,7 @@ export class ExamReportResultsDialogComponent implements OnInit {
     this.studentList = [];
     this.examReportManualEntryDetails = [];
     this.studentIdsWithMarksAndCourses = {};
-    this.examService.getReportCardDesignByGradeAndExam(ecd.gsd.grade, this.examId).subscribe((response) => {
+    this.examService.getReportCardDesignByGradeAndExam(this.examId, ecd.gsd.grade).subscribe((response) => {
       if (response && response.length > 0) {
         response.forEach((data) => {
           if (data.fieldType === 'MANUAL_ENTRY') {
