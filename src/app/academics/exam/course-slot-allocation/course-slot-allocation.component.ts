@@ -66,9 +66,9 @@ export class CourseSlotAllocationComponent implements OnInit, OnChanges {
       const key = dateSlot.date + dateSlot.gsd.id;
       if (!this.initialDateSlotsObj[key]) {
         this.initialDateSlotsObj[key] = dateSlot;
-        this.initialDateSlotsObj[key]['selectedCourses'] = [{id: dateSlot.course.id, fullMarks: dateSlot.fullMarks, ecdId: dateSlot.id}];
+        this.initialDateSlotsObj[key]['selectedCourses'] = [{id: dateSlot.course.id, ecdId: dateSlot.id}];
       } else {
-        this.initialDateSlotsObj[key]['selectedCourses'].push({id: dateSlot.course.id, fullMarks: dateSlot.fullMarks, ecdId: dateSlot.id});
+        this.initialDateSlotsObj[key]['selectedCourses'].push({id: dateSlot.course.id, ecdId: dateSlot.id});
       }
     });
   }
@@ -100,10 +100,8 @@ export class CourseSlotAllocationComponent implements OnInit, OnChanges {
       });
       if (selectedCourseIndex !== null) {
         if (slot && slot.selectedCourses[selectedCourseIndex].id) {
-          slot.selectedCourses[selectedCourseIndex].fullMarks = 100;
           slot.showAnotherCourseBtn = true;
         } else if (slot) {
-          slot.selectedCourses[selectedCourseIndex].fullMarks = null;
           slot.showAnotherCourseBtn = false;
         }
       }
@@ -129,7 +127,6 @@ export class CourseSlotAllocationComponent implements OnInit, OnChanges {
       slot.selectedCourses.splice(selectedCourseIndex, 1);
     } else {
       slot.selectedCourses[selectedCourseIndex].id = null;
-      slot.selectedCourses[selectedCourseIndex].fullMarks = null;
     }
     if (!slot.selectedCourses[slot.selectedCourses.length - 1].id) {
       slot.showAnotherCourseBtn = false;
@@ -140,7 +137,7 @@ export class CourseSlotAllocationComponent implements OnInit, OnChanges {
 
   addAnotherCourse(slot) {
     slot.showAnotherCourseBtn = false;
-    slot.selectedCourses.push({id: null, fullMarks: null});
+    slot.selectedCourses.push({id: null});
   }
 
   getDateSlots() {
@@ -150,7 +147,6 @@ export class CourseSlotAllocationComponent implements OnInit, OnChanges {
           if (slot.date === date) {
             slot.selectedCourses.push({
               id: null,
-              fullMarks: null,
               ecdId: ecdId,
             });
           }
@@ -230,13 +226,12 @@ export class CourseSlotAllocationComponent implements OnInit, OnChanges {
         } else {
           dateSlots.push({
             course: {},
-            selectedCourses: [{id: null, fullMarks: null}],
+            selectedCourses: [{id: null}],
             date: date,
             formattedDate: moment(date).format('MMM Do, YYYY, dddd'),
             startTime: this.getFormattedTime(slotData.slots[0].startTime),
             endTime: this.getFormattedTime(slotData.slots[0].endTime),
             num: 1,
-            fullMarks: null,
             gsdId: slotData.slots[0].gsdId,
             isHoliday,
             showAnotherCourseBtn: false,
@@ -259,13 +254,12 @@ export class CourseSlotAllocationComponent implements OnInit, OnChanges {
         } else {
           dateSlots.push({
             course: {},
-            selectedCourses: [{id: null, fullMarks: null}],
+            selectedCourses: [{id: null}],
             date: date,
             formattedDate: moment(date).format('MMM Do, YYYY, dddd'),
             startTime: this.getFormattedTime(slotData.slots[1].startTime),
             endTime: this.getFormattedTime(slotData.slots[1].endTime),
             num: 2,
-            fullMarks: null,
             gsdId: slotData.slots[1].gsdId,
             isHoliday,
             showAnotherCourseBtn: false,

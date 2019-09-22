@@ -25,7 +25,7 @@
         <tr>
           <th>Roll No</th>
           <th>Name</th>
-          <th>
+          <th *ngIf="isMainResultsSelected">
             <div class="subject-header">
               <div>
                 {{selectedEcd.course.displayName}} {{selectedEcd.course.courseCode}} ({{selectedFullMarks}})
@@ -64,7 +64,7 @@
               {{student.firstName}} {{student.middleName ? student.middleName : '' }}
               {{student.lastName}}
             </td>
-            <td class="course-mark-td">
+            <td class="course-mark-td" *ngIf="isMainResultsSelected">
               <ng-container *ngIf="(studentIdsWithMarksAndCourses[student.id].marks ||
                     studentIdsWithMarksAndCourses[student.id].marks === 0) && !isMarksEdit">
                 {{studentIdsWithMarksAndCourses[student.id].marks}}
@@ -112,7 +112,7 @@
     </div>
     <div *ngIf="!reportCardSettingsAdded">
       <b class="error-message" style="font-size: 20px; margin-top: 40px; margin-bottom: 40px">
-        Please add report card settings for {{selectedEcd.gsd.grade}} in {{exam.name}}</b>
+        Please add result structure for {{selectedEcd.gsd.grade}} in {{exam.name}}</b>
     </div>
   </ng-container>
 

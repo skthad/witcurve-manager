@@ -6,7 +6,6 @@
         <th>Date</th>
         <th>Slot</th>
         <th>Course</th>
-        <th style="width: 100px;">Full Marks</th>
       </tr>
       </thead>
       <tbody>
@@ -44,15 +43,6 @@
             </div>
             <div class="text-center margin-bottom-10" *ngIf="slot.showAnotherCourseBtn && $i === slot.selectedCourses.length - 1">
               <button (click)="addAnotherCourse(slot)" class="btn-primary" mat-raised-button >
-                Add another course
-              </button>
-            </div>
-          </td>
-          <td style="padding: 5px">
-            <input matInput type="number" placeholder="Full Marks"
-                   [min]="0" [(ngModel)]="course.fullMarks" style="border-bottom: 1px solid grey;"/>
-            <div class="text-center margin-bottom-10 visibility-hidden" *ngIf="slot.showAnotherCourseBtn && selectedCourseIds.length < courses.length && $i === slot.selectedCourses.length - 1">
-              <button class="btn-primary" mat-raised-button >
                 Add another course
               </button>
             </div>
