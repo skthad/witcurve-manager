@@ -71,6 +71,10 @@ export class ExamService {
     return this.http.get<any>(`${environment.apiUrl}/api/student-marks/exams/${examId}?ecdId=${ecdId}&standardId=${stdId}`);
   }
 
+  getStudentMarksByExamIdEcdIdAndStandardIdAndRcdId(examId, ecdId, stdId, rcdId) {
+    return this.http.get<any>(`${environment.apiUrl}/api/student-marks/exams/${examId}?ecdId=${ecdId}&standardId=${stdId}&rcdId=${rcdId}`);
+  }
+
   getStudentMarksByExamIdEcdIdRcdIdAndStandardId(examId, ecdId, rcdId, stdId) {
     return this.http.get<any>(`${environment.apiUrl}/api/student-marks/exams/${examId}?ecdId=${ecdId}&standardId=${stdId}&rcdId=${rcdId}`);
   }

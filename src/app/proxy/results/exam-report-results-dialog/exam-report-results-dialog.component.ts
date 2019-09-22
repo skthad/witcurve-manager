@@ -114,7 +114,6 @@ export class ExamReportResultsDialogComponent implements OnInit {
           }
         });
       });
-      console.log(this.examMainMarksDetailsWithGrade);
     }, err => {
       this.toastr.error(err, 'Error', { closeButton: true });
       this.onCancelClick();
@@ -184,9 +183,10 @@ export class ExamReportResultsDialogComponent implements OnInit {
     }
     this.studentIdsWithMarksAndCourses = {};
     if (this.examMainMarksDetailsWithGrade[ecd.gsd.grade]) {
+      const rcdId = this.examMainMarksDetailsWithGrade[ecd.gsd.grade]['rcdId'];
       const requests = [
         this.studentService.getStudentByStandardIdAndCourseId(ecd.standard.id, ecd.course.id),
-        this.examService.getStudentMarksByExamIdEcdIdAndStandardId(this.examId, ecd.id, ecd.standard.id)
+        this.examService.getStudentMarksByExamIdEcdIdAndStandardIdAndRcdId(this.examId, ecd.id, ecd.standard.id, rcdId)
       ];
       for (const de of this.examReportManualEntryDetails) {
         requests.push(this.examService.getStudentMarksByExamIdEcdIdRcdIdAndStandardId(
