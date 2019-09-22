@@ -10,7 +10,7 @@
   .content {
     padding: 15px;
     height: calc(100% - 40px) ; //subtracting header and padding from available
-    overflow-y: scroll;
+    overflow-y: auto;
   }
 
   .attendance-content {
