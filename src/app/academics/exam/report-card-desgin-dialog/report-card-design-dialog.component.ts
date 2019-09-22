@@ -36,7 +36,7 @@ export class ReportCardDesignDialogComponent implements OnInit {
       'marks': 100,
     }, {
       'fieldType': 'NON_SCHOLASTIC',
-      'selected': true,
+      'selected': false,
       'courseDTOs': [],
       'marks': 100
     }];
@@ -218,7 +218,11 @@ export class ReportCardDesignDialogComponent implements OnInit {
           data.push(detail);
         } else if (detail.fieldType === 'NON_SCHOLASTIC') {
           detail.courseDTOs = this.nonScholasticCourses.filter(course => course.selected);
-          data.push(detail);
+          if (!detail.selected) {
+            this.deleteManualEntriesIds.push(detail.id);
+          } else {
+            data.push(detail);
+          }
         } else if (detail.fieldType === 'REMARKS') {
           data.push({
             id: detail.id,
