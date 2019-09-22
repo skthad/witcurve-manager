@@ -7,24 +7,37 @@
         <div style="display: flex;">
           <ng-container *ngFor="let ecd of examCoursesObject[grade][courseId]">
             <div class="exam-standard-course-label btn-primary pointer" (click)="selectExamCourse(ecd)">
-              {{ecd.gsd.grade}} {{ecd.standard.section}} - {{ecd.course.displayName}} ({{ecd.course.courseCode}})
+              {{grade}} {{ecd.standard.section}} - {{ecd.course.displayName}} ({{ecd.course.courseCode}})
             </div>
           </ng-container>
         </div>
       </div>
+      <ng-container *ngIf="examNonScholasticCoursesWithGrade[grade]">
+        <div *ngFor="let courseId of getObjectKeys(examNonScholasticCoursesWithGrade[grade])">
+          <div style="display: flex;">
+            <ng-container *ngFor="let courseDTO of examNonScholasticCoursesWithGrade[grade][courseId]">
+              <div class="exam-standard-course-label btn-primary pointer" (click)="selectNonScholasticExamCourse(courseDTO)">
+                {{grade}} {{courseDTO.standard.section}} - {{courseDTO.displayName}} ({{courseDTO.courseCode}})
+              </div>
+            </ng-container>
+          </div>
+        </div>
+      </ng-container>
     </div>
     <div *ngFor="let grade of gradesWithNoReportStructure">
       <b>Grade: {{grade}}</b>
       <p><b class="error-message" style="font-size: 20px; margin-top: 40px; margin-bottom: 40px">
-        Please add result structure</b></p>
+        Please update result structure for grade {{grade}}</b></p>
     </div>
   </ng-container>
-  <ng-container *ngIf="openStandardStudentResultsDetails && selectedEcd">
+  <ng-container *ngIf="openStandardStudentResultsDetails && (selectedEcd || selectedNonScholasticCourseDTO)">
     <div class="header">
-      <span><b>{{selectedEcd.gsd.grade}} - {{selectedEcd.standard.section}}&nbsp;&nbsp;</b></span>
+      <span *ngIf="selectedEcd"><b>{{selectedEcd.gsd.grade}} - {{selectedEcd.standard.section}}&nbsp;&nbsp;</b></span>
+      <span *ngIf="selectedNonScholasticCourseDTO"><b>{{selectedNonScholasticCourseDTO.standard.grade}} - {{selectedNonScholasticCourseDTO.standard.section}}&nbsp;&nbsp;</b></span>
       <span><b>{{selectedCourseLabel}}</b></span>
     </div>
     <div class="student-list" *ngIf="!isLoading && reportCardSettingsAdded">
+      {{isNonScholasticCourseSelected}}
       <table class="table table-striped table-bordered">
         <thead>
         <tr>
@@ -32,8 +45,11 @@
           <th>Name</th>
           <th *ngIf="isMainResultsSelected">
             <div class="subject-header">
-              <div>
+              <div *ngIf="selectedEcd">
                 {{selectedEcd.course.displayName}} {{selectedEcd.course.courseCode}} ({{selectedFullMarks}})
+              </div>
+              <div *ngIf="selectedNonScholasticCourseDTO">
+                {{selectedNonScholasticCourseDTO.displayName}} {{selectedNonScholasticCourseDTO.courseCode}} ({{selectedFullMarks}})
               </div>
               <div>
                     <span *ngIf="!isMarksEdit" class="save-att" style="padding: 5px;" matTooltip="Add/Edit Marks" (click)="isMarksEdit = true">
@@ -44,7 +60,7 @@
               </div>
             </div>
           </th>
-          <ng-container *ngIf="studentList && studentList.length > 0 && !isLoading">
+          <ng-container *ngIf="studentList && studentList.length > 0 && !isNonScholasticCourseSelected">
             <ng-container *ngFor="let data of examReportManualEntryDetails">
               <th *ngIf="data.fieldType === 'MANUAL_ENTRY'">
                 <div>{{data.shortForm}} ({{data.marks}})</div>
@@ -60,7 +76,7 @@
         </tr>
         </thead>
         <tbody>
-        <ng-container *ngIf="studentList && studentList.length > 0 && !isLoading">
+        <ng-container *ngIf="studentList && studentList.length > 0">
           <tr *ngFor="let student of studentList">
             <td>
               {{student.rollNo}}
@@ -83,28 +99,30 @@
                        [(ngModel)]="studentIdsWithMarksAndCourses[student.id].marks" />
               </ng-container>
             </td>
-            <ng-container *ngFor="let data of examReportManualEntryDetails">
-              <td class="course-mark-td">
-                <ng-container *ngIf="(studentIdsWithMarksAndCourses[student.id]['rcdId' + data.id].marks ||
-                      studentIdsWithMarksAndCourses[student.id]['rcdId' + data.id].marks === 0) && !data.isEdit">
-                  {{studentIdsWithMarksAndCourses[student.id]['rcdId' + data.id].marks}}
-                </ng-container>
-                <ng-container *ngIf="!studentIdsWithMarksAndCourses[student.id]['rcdId' + data.id].marks &&
-                    studentIdsWithMarksAndCourses[student.id]['rcdId' + data.id].marks !== 0 && !data.isEdit">
-                  ---
-                </ng-container>
-                <ng-container *ngIf="data.isEdit">
-                  <input type="number" class="course-marks" [min]="0" [max]="data.marks"
-                         [(ngModel)]="studentIdsWithMarksAndCourses[student.id]['rcdId' + data.id].marks" />
-                </ng-container>
-              </td>
+            <ng-container *ngIf="!isNonScholasticCourseSelected">
+              <ng-container *ngFor="let data of examReportManualEntryDetails">
+                <td class="course-mark-td">
+                  <ng-container *ngIf="(studentIdsWithMarksAndCourses[student.id]['rcdId' + data.id].marks ||
+                        studentIdsWithMarksAndCourses[student.id]['rcdId' + data.id].marks === 0) && !data.isEdit">
+                    {{studentIdsWithMarksAndCourses[student.id]['rcdId' + data.id].marks}}
+                  </ng-container>
+                  <ng-container *ngIf="!studentIdsWithMarksAndCourses[student.id]['rcdId' + data.id].marks &&
+                      studentIdsWithMarksAndCourses[student.id]['rcdId' + data.id].marks !== 0 && !data.isEdit">
+                    ---
+                  </ng-container>
+                  <ng-container *ngIf="data.isEdit">
+                    <input type="number" class="course-marks" [min]="0" [max]="data.marks"
+                           [(ngModel)]="studentIdsWithMarksAndCourses[student.id]['rcdId' + data.id].marks" />
+                  </ng-container>
+                </td>
+              </ng-container>
             </ng-container>
           </tr>
 
         </ng-container>
         <ng-container *ngIf="!studentList || studentList.length === 0">
           <tr>
-            <td [attr.colspan]="isTeachingStaff ? 3: 4" class="text-center">No students available for this standard</td>
+            <td [attr.colspan]="isTeachingStaff ? 3: 4" class="text-center">No students available for this course in this standard</td>
           </tr>
         </ng-container>
 
