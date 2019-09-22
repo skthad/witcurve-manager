@@ -65,7 +65,7 @@ export class ExamReportCardSettingsDialogComponent  implements OnInit {
   }
 
   getExamReportCardDetails() {
-    this.examService.getReportCardDesignByExam(this.examId).subscribe((res) => {
+    this.examService.getReportCardDesignByGradeAndExam(this.examId).subscribe((res) => {
       this.examReportDetails = res;
       this.totalManualEntries = 0;
       this.lastOrderNum = 1;

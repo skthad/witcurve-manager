@@ -190,6 +190,7 @@
               <tr>
                 <th>Class</th>
                 <th>Status</th>
+                <th>Report Card Design</th>
               </tr>
               </thead>
               <tbody>
@@ -202,6 +203,10 @@
                 <td *ngIf="!examGradeStatus[cl]">
                   <i class="fa fa-exclamation-circle link" (click)="selectCourseSlots(cl)"
                      style="color: red; font-size: 24px;" aria-hidden="true"></i>
+                </td>
+                <td style="width: 150px">
+                  <i class="fa fa-pencil link" (click)="setupReportCardDesign(cl)"
+                     style="font-size: 20px;" aria-hidden="true"></i>
                 </td>
               </tr>
               </tbody>

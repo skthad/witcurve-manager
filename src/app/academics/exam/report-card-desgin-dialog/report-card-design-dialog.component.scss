@@ -1,0 +1,21 @@
+mat-form-field {
+  width: 90%;
+}
+
+td.center {
+  text-align: center;
+  vertical-align: inherit;
+}
+
+.report-card-design {
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.dialog-footer {
+  display: flex;
+  justify-content: space-between;
+  padding-right: 10px;
+  margin-top: 20px;
+  margin-bottom: 0;
+}

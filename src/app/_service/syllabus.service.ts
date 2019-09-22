@@ -22,6 +22,10 @@ export class SyllabusService {
     return this.http.get<any>(`${environment.apiUrl}/api/courses/school-info/${this.schoolInfoId}/grades/${grade}`);
   }
 
+  getCoursesBySchoolInfoIdandGradeAndCourseType(grade: string, courseType: string) {
+    return this.http.get<any>(`${environment.apiUrl}/api/courses/school-info/${this.schoolInfoId}/grades/${grade}?courseType=${courseType}`);
+  }
+
   getCourseContentByCourseId(cid) {
     // const admin = this.authoritiesService.isCurriculumSetupManager() ? 'true' : 'false';
     const admin = 'true';
