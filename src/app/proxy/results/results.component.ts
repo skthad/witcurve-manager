@@ -11,6 +11,7 @@ import {PeriodicResultsDialogComponent} from '../../academics/periodic-tests/per
 import {GlobalService} from '../../_service/global.service';
 import {AuthoritiesService} from '../../_service/authorities.service';
 import {RemarksDialogComponent} from './remarks-dialog/remarks-dialog.component';
+import {ExamReportResultsDialogComponent} from './exam-report-results-dialog/exam-report-results-dialog.component';
 
 @Component({
   selector: 'app-results',
@@ -133,9 +134,10 @@ export class ResultsComponent implements OnInit {
   }
 
   viewOrAddMarksForExams(exam) {
-    const dialogRef = this.dialog.open(ResultsDialogComponent, {
+    const dialogRef = this.dialog.open(ExamReportResultsDialogComponent, {
       disableClose: true,
-      width: '800px',
+      width: '100%',
+      maxWidth: '100%',
       data: {
         exam,
         isTeachingStaff: this.isTeachingStaff,

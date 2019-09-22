@@ -1,0 +1,125 @@
+<div style="overflow-y: auto; height: 90vh; overflow-x: hidden;" class="exam-report-results-dialog">
+  <p class="text-center font-18"><b>{{exam.name}}</b></p>
+  <ng-container *ngIf="!openStandardStudentResultsDetails">
+    <div *ngFor="let grade of getObjectKeys(examCoursesObject)">
+      <b>Grade: {{grade}}</b>
+      <div *ngFor="let courseId of getObjectKeys(examCoursesObject[grade])">
+        <div style="display: flex;">
+          <ng-container *ngFor="let ecd of examCoursesObject[grade][courseId]">
+            <div class="exam-standard-course-label btn-primary pointer" (click)="selectExamCourse(ecd)">
+              {{ecd.gsd.grade}} {{ecd.standard.section}} - {{ecd.course.displayName}} ({{ecd.course.courseCode}})
+            </div>
+          </ng-container>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+  <ng-container *ngIf="openStandardStudentResultsDetails && selectedEcd">
+    <div class="header">
+      <span><b>{{selectedEcd.gsd.grade}} - {{selectedEcd.standard.section}}&nbsp;&nbsp;</b></span>
+      <span><b>{{selectedCourseLabel}}</b></span>
+    </div>
+    <div class="student-list" *ngIf="!isLoading && reportCardSettingsAdded">
+      <table class="table table-striped table-bordered">
+        <thead>
+        <tr>
+          <th>Roll No</th>
+          <th>Name</th>
+          <th>
+            <div class="subject-header">
+              <div>
+                {{selectedEcd.course.displayName}} {{selectedEcd.course.courseCode}} ({{selectedFullMarks}})
+              </div>
+              <div>
+                    <span *ngIf="!isMarksEdit" class="save-att" style="padding: 5px;" matTooltip="Add/Edit Marks" (click)="isMarksEdit = true">
+                      <i class="fa fa-pencil"></i>&nbsp;Add/Edit Marks</span>
+
+                <span *ngIf="isMarksEdit" class="save-att" matTooltip="Save Marks" (click)="saveCourseMarks()">
+                    <i class="fa fa-save"></i>&nbsp;Save Marks</span>
+              </div>
+            </div>
+          </th>
+          <ng-container *ngIf="studentList && studentList.length > 0 && !isLoading">
+            <ng-container *ngFor="let data of examReportManualEntryDetails">
+              <th *ngIf="data.fieldType === 'MANUAL_ENTRY'">
+                <div>{{data.shortForm}} ({{data.marks}})</div>
+                <div>
+                    <span *ngIf="!data.isEdit" class="save-att" style="padding: 5px;" matTooltip="Edit {{data.name}} Marks" (click)="data.isEdit = true">
+                      <i class="fa fa-pencil"></i>&nbsp;Edit</span>
+                  <span *ngIf="data.isEdit" class="save-att" style="padding: 5px;" matTooltip="Save {{data.name}} Marks" (click)="saveStudentManualEntryMarks(data)">
+                      <i class="fa fa-save"></i>&nbsp;Save</span>
+                </div>
+              </th>
+            </ng-container>
+          </ng-container>
+        </tr>
+        </thead>
+        <tbody>
+        <ng-container *ngIf="studentList && studentList.length > 0 && !isLoading">
+          <tr *ngFor="let student of studentList">
+            <td>
+              {{student.rollNo}}
+            </td>
+            <td>
+              {{student.firstName}} {{student.middleName ? student.middleName : '' }}
+              {{student.lastName}}
+            </td>
+            <td class="course-mark-td">
+              <ng-container *ngIf="(studentIdsWithMarksAndCourses[student.id].marks ||
+                    studentIdsWithMarksAndCourses[student.id].marks === 0) && !isMarksEdit">
+                {{studentIdsWithMarksAndCourses[student.id].marks}}
+              </ng-container>
+              <ng-container *ngIf="!studentIdsWithMarksAndCourses[student.id].marks &&
+                  studentIdsWithMarksAndCourses[student.id].marks !== 0 && !isMarksEdit">
+                ---
+              </ng-container>
+              <ng-container *ngIf="isMarksEdit">
+                <input type="number" class="course-marks" [min]="0" [max]="selectedFullMarks"
+                       [(ngModel)]="studentIdsWithMarksAndCourses[student.id].marks" />
+              </ng-container>
+            </td>
+            <ng-container *ngFor="let data of examReportManualEntryDetails">
+              <td class="course-mark-td">
+                <ng-container *ngIf="(studentIdsWithMarksAndCourses[student.id]['rcdId' + data.id].marks ||
+                      studentIdsWithMarksAndCourses[student.id]['rcdId' + data.id].marks === 0) && !data.isEdit">
+                  {{studentIdsWithMarksAndCourses[student.id]['rcdId' + data.id].marks}}
+                </ng-container>
+                <ng-container *ngIf="!studentIdsWithMarksAndCourses[student.id]['rcdId' + data.id].marks &&
+                    studentIdsWithMarksAndCourses[student.id]['rcdId' + data.id].marks !== 0 && !data.isEdit">
+                  ---
+                </ng-container>
+                <ng-container *ngIf="data.isEdit">
+                  <input type="number" class="course-marks" [min]="0" [max]="data.marks"
+                         [(ngModel)]="studentIdsWithMarksAndCourses[student.id]['rcdId' + data.id].marks" />
+                </ng-container>
+              </td>
+            </ng-container>
+          </tr>
+
+        </ng-container>
+        <ng-container *ngIf="!studentList || studentList.length === 0">
+          <tr>
+            <td [attr.colspan]="isTeachingStaff ? 3: 4" class="text-center">No students available for this standard</td>
+          </tr>
+        </ng-container>
+
+        </tbody>
+      </table>
+    </div>
+    <div *ngIf="isLoading">
+      <img class="ui-loader"
+           src="../../../../assets/images/witcurve-loader-1.gif"/>
+    </div>
+    <div *ngIf="!reportCardSettingsAdded">
+      <b class="error-message" style="font-size: 20px; margin-top: 40px; margin-bottom: 40px">
+        Please add report card settings for {{selectedEcd.gsd.grade}} in {{exam.name}}</b>
+    </div>
+  </ng-container>
+
+  <div mat-dialog-actions style="margin-bottom: 15px; padding-right: 10px; display: flex; justify-content: space-between" >
+    <button mat-stroked-button class="btn-primary-border padding-sides-45 primary-btn-blue"
+      [ngClass]="!openStandardStudentResultsDetails ? 'visibility-hidden' : ''"
+      (click)="closeStandardStudentView()">Back</button>
+    <button mat-stroked-button class="btn-primary-border padding-sides-45 primary-btn-blue" (click)="onCancelClick()">Close</button>
+  </div>
+</div>
