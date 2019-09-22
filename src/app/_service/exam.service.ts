@@ -161,11 +161,11 @@ export class ExamService {
     return this.http.patch<any>(`${environment.apiUrl}/api/general-slot-details/exam/publish-marks?grade=${grade}&examId=${examId}`, {});
   }
 
-  getReportCardDesignByGradeAndExam(grade, examId) {
+  getReportCardDesignByGradeAndExam(examId, grade?) {
     return this.http.get<any>(`${environment.apiUrl}/api/report-card-designs/grade/${grade}?examId=${examId}`);
   }
 
-  createOrUpdateReportCardExam(body, grade, examId) {
+  createOrUpdateReportCardExam(body, examId, grade?) {
     return this.http.post<any>(`${environment.apiUrl}/api/report-card-designs/grade/${grade}?examId=${examId}`, body);
   }
 
