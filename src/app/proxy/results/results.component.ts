@@ -201,10 +201,12 @@ export class ResultsComponent implements OnInit {
     }
   }
 
-  viewRemarksBtn(testOrExam) {
+  viewRemarksBtn(testOrExam, isExam = false) {
     // @todo use classTeacher check
     return !this.isTeachingStaff ? true :
-      this.classTeacherStandard && this.globalService.haveCommonElements([this.classTeacherStandard.grade], testOrExam.grades);
+      this.classTeacherStandard &&
+      (isExam ? this.globalService.haveCommonElements([this.classTeacherStandard.grade], testOrExam.remarksGrades) :
+        this.globalService.haveCommonElements([this.classTeacherStandard.grade], testOrExam.grades));
   }
 
   hasClasses(test) {
