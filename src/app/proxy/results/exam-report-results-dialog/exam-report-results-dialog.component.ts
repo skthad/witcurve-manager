@@ -165,7 +165,8 @@ export class ExamReportResultsDialogComponent implements OnInit {
         if (res) {
           for (const ecd of res) {
             if (this.examGrades.includes(ecd.gsd.grade) &&
-              !this.examCourseGradeIds.includes(`${ecd.gsd.grade}-${ecd.course.id}`)) {
+              !this.examCourseGradeIds.includes(`${ecd.gsd.grade}-${ecd.course.id}`) &&
+              ecd.course.courseType === 'SCHOLASTIC') {
               this.examCourseGradeIds.push(`${ecd.gsd.grade}-${ecd.course.id}`);
               /***If admin all masterSubjects are added***/
               if (!this.isTeachingStaff) {
@@ -213,7 +214,7 @@ export class ExamReportResultsDialogComponent implements OnInit {
     const rcdId = courseDTO['rcdId'];
     const requests = [
       this.studentService.getStudentByStandardIdAndCourseId(courseDTO.standard.id, courseDTO.id),
-      this.examService.getStudentMarksByExamIdCourseIdAndStandardIdAndRcdId(this.examId, courseDTO.id, courseDTO.standard.id, rcdId)
+      this.examService.getStudentMarksByExamIdStandardIdAndRcdIdAndCourseId(this.examId, courseDTO.standard.id, rcdId, courseDTO.id)
     ];
     forkJoin(requests).subscribe((res) => {
       if (res[0]) {
@@ -269,11 +270,11 @@ export class ExamReportResultsDialogComponent implements OnInit {
       const rcdId = this.examMainMarksDetailsWithGrade[ecd.gsd.grade]['rcdId'];
       const requests = [
         this.studentService.getStudentByStandardIdAndCourseId(ecd.standard.id, ecd.course.id),
-        this.examService.getStudentMarksByExamIdEcdIdAndStandardIdAndRcdId(this.examId, ecd.id, ecd.standard.id, rcdId)
+        this.examService.getStudentMarksByExamIdStandardIdAndRcdIdAndCourseId(this.examId, ecd.standard.id, rcdId, ecd.course.id)
       ];
       for (const de of this.examReportManualEntryDetails) {
-        requests.push(this.examService.getStudentMarksByExamIdEcdIdRcdIdAndStandardId(
-          this.examId, ecd.id, de.id, ecd.standard.id));
+        requests.push(this.examService.getStudentMarksByExamIdStandardIdAndRcdIdAndCourseId(
+          this.examId, ecd.standard.id, de.id, ecd.course.id));
       }
       forkJoin(requests).subscribe((res) => {
         if (res[0]) {
@@ -340,7 +341,9 @@ export class ExamReportResultsDialogComponent implements OnInit {
       }
     }
     if (!hasError && studentsMarksObj.length > 0) {
-      this.examService.createStudentMarksForExamManualFields(studentsMarksObj, this.selectedEcd.id, data.id).subscribe((res) => {
+      this.examService
+        .createStudentMarksForExamMByCourseIdAndRcdId(studentsMarksObj, data.id, this.selectedEcd.course.id)
+        .subscribe((res) => {
         data.isEdit = false;
         this.toastr.success(`${data.name} marks updated`, 'Success', { closeButton: true });
         this.getExamCourseDetails();
@@ -354,7 +357,9 @@ export class ExamReportResultsDialogComponent implements OnInit {
     const studentsMarksObj = [];
     const students = Object.keys(this.studentIdsWithMarksAndCourses);
     const fullMarks = this.selectedFullMarks;
-    const rcdId = this.examMainMarksDetailsWithGrade[this.selectedEcd.gsd.grade]['rcdId'];
+    const courseId = this.isNonScholasticCourseSelected ? this.selectedNonScholasticCourseDTO.id : this.selectedEcd.course.id;
+    const rcdId = !this.isNonScholasticCourseSelected ? this.examMainMarksDetailsWithGrade[this.selectedEcd.gsd.grade]['rcdId'] :
+      this.selectedNonScholasticCourseDTO['rcdId'];
     let hasError = false;
     for (const studentId of students) {
       const studentMarksObj = this.getStudentMarksObj(studentId);
@@ -369,7 +374,9 @@ export class ExamReportResultsDialogComponent implements OnInit {
       }
     }
     if (!hasError && studentsMarksObj.length > 0) {
-      this.examService.createStudentMarksForExamWithRcdId(studentsMarksObj, this.selectedEcd.id, rcdId).subscribe((res) => {
+      this.examService
+        .createStudentMarksForExamMByCourseIdAndRcdId(studentsMarksObj, rcdId, courseId)
+        .subscribe((res) => {
         this.isMarksEdit = false;
         this.toastr.success(`Exam marks updated`, 'Success', { closeButton: true });
         this.getExamCourseDetails();
@@ -388,9 +395,6 @@ export class ExamReportResultsDialogComponent implements OnInit {
       return {
         studentId: studentId,
         marks: this.studentIdsWithMarksAndCourses[studentId].marks !== null ? this.studentIdsWithMarksAndCourses[studentId].marks : -1,
-        examCourseDetailsDTO: {
-          id: this.selectedEcd.id
-        },
         id: this.studentIdsWithMarksAndCourses[studentId].studentMarksId,
       };
     }
