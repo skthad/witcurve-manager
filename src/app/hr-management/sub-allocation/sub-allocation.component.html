@@ -30,7 +30,7 @@
             <div *ngIf="slotCourseDetails.length !== 0">
               <div class="sub-dd flex" *ngFor="let scd of slotCourseDetails">
                 <div>
-                  <p class="margin-bottom-5 bold">{{scd.period.courseTeacher.standard.grade + '-' + scd.period.courseTeacher.standard.section + '(' + scd.period.courseTeacher.course.courseCode +')'}}</p>
+                  <p class="margin-bottom-5 bold">{{scd.period.courseTeacher.standard.grade + '-' + scd.period.courseTeacher.standard.section + ' - ' + scd.period.courseTeacher.course.displayName + '(' + scd.period.courseTeacher.course.courseCode +')'}}</p>
                   <p class="font-12">{{moment(scd.period.gsd.start, 'HHmm').format('hh:mm A') + ' - ' + moment(scd.period.gsd.start, 'HHmm').add(scd.period.gsd.duration, 'minutes').format('hh:mm A')}}</p>
                 </div>
                 <div class="flex1 margin-left-25">
