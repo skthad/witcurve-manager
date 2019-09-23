@@ -42,7 +42,7 @@
           <td class="center text-left">Exam</td>
           <td>
             <mat-form-field >
-              <input matInput placeholder="Marks" type="number" (change)="onMarksChange()" [(ngModel)]="data.marks">
+              <input matInput placeholder="Marks" type="number" [disabled]="!data.selected" (change)="onMarksChange()" [(ngModel)]="data.marks">
               <p class="error-message form-error font-weight-bold" *ngIf="data.isMarksInValid">Enter valid marks</p>
             </mat-form-field>
           </td>
