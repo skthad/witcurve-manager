@@ -37,7 +37,8 @@
                 <button mat-raised-button class="btn-primary" (click)="viewOrAddMarksForExams(exam)">
                   View / Add Marks
                 </button>
-                <button mat-raised-button class="btn-primary" *ngIf="viewRemarksBtn(exam)" (click)="viewOrAddRemarks(exam, 'exam')">
+                <button mat-raised-button class="btn-primary"
+                        *ngIf="viewRemarksBtn(exam, true) && exam.remarksGrades && exam.remarksGrades.length > 0" (click)="viewOrAddRemarks(exam, 'exam')">
                   View / Add Remarks
                 </button>
               </ng-container>
@@ -48,7 +49,9 @@
             </div>
             <div class="exam-footer-view" *ngIf="exam.status === 'RESULTS_DECLARED'">
               <button (click)="viewOrAddMarksForExams(exam)" mat-raised-button class="btn-primary">View / Add Marks</button>
-              <button mat-raised-button class="btn-primary" *ngIf="viewRemarksBtn(exam)" (click)="viewOrAddRemarks(exam, 'exam')">View / Add Remarks</button>
+              <button mat-raised-button class="btn-primary"
+                      *ngIf="viewRemarksBtn(exam) && exam.remarksGrades && exam.remarksGrades.length > 0"
+                      (click)="viewOrAddRemarks(exam, 'exam')">View / Add Remarks</button>
             </div>
           </mat-card>
           <div class="pagination-div">

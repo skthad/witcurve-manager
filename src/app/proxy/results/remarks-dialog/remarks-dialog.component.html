@@ -12,7 +12,7 @@
         <class-dropdown
           (classChanged)="changeClass($event)"
           [isCustomGradesList]="true"
-          [gradesList]="testOrExam.grades"
+          [gradesList]="remarkType === 'exam' ? testOrExam.remarksGrades : testOrExam.grades"
         ></class-dropdown>
       </div>
       <div class="section-dropdown-div">

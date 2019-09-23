@@ -18,6 +18,7 @@ export class ExamReportResultsDialogComponent implements OnInit {
   isView;
   examId;
   examGrades = [];
+  gradesWithNoReportStructure = [];
   standardsList = [];
   /***{grade: [{standardObject}]}*/
   standardListByGrades = {};
@@ -35,9 +36,12 @@ export class ExamReportResultsDialogComponent implements OnInit {
   teacherCourseIds = [];
   /***['grade-courseId']***/
   examCourseGradeIds = [];
-  examCourseList = [];
+  /***Contains sections list for grade****/
   /***{grade: {courseId: [array of ecd's with standard obj]}}*/
   examCoursesObject = {};
+
+  /***{grade: [array of non scholastic courses]}***/
+  examNonScholasticCoursesWithGrade = {};
 
   examReportManualEntryDetails = [];
   /***{grade: examReportManualEntryDetails}*/
@@ -45,11 +49,14 @@ export class ExamReportResultsDialogComponent implements OnInit {
   examMainMarksDetailsWithGrade = {};
 
   selectedEcd;
+  selectedNonScholasticCourseDTO;
   selectedCourseLabel = '';
   isMarksEdit = false;
   isMainResultsSelected = true;
   selectedFullMarks;
   reportCardSettingsAdded = true;
+
+  isNonScholasticCourseSelected = false;
 
   constructor(
     public dialogRef: MatDialogRef<ExamReportResultsDialogComponent>,
@@ -69,7 +76,7 @@ export class ExamReportResultsDialogComponent implements OnInit {
     this.examId = this.exam.id;
 
     if (this.isTeachingStaff) {
-      this.examGrades = this.globalService.returnCommonElementsFromArrays(this.exam.grades, this.data.staffGrades);
+      this.examGrades = this.globalService.returnCommonElementsFromArrays(this.exam.mainGrades, this.data.staffGrades);
       for (const standardId of Object.keys(this.data.standardCourseMap)) {
         const standardCourse = this.data.standardCourseMap[standardId];
         for (const course of standardCourse) {
@@ -79,11 +86,13 @@ export class ExamReportResultsDialogComponent implements OnInit {
         }
       }
       this.standardsList = this.data.staffStandards;
+      this.updateGradesWithNoReportStructure(this.globalService.returnCommonElementsFromArrays(this.exam.grades, this.data.staffGrades));
     } else {
-      this.examGrades = this.exam.grades;
+      this.examGrades = this.exam.mainGrades;
       this.globalService.getStandardListForSchoolInfo().subscribe((standardsList) => {
         this.standardsList = standardsList;
       });
+      this.updateGradesWithNoReportStructure(this.exam.grades);
     }
     for (const standard of this.standardsList) {
       if (!this.standardListByGrades[standard.grade]) {
@@ -93,6 +102,15 @@ export class ExamReportResultsDialogComponent implements OnInit {
     }
     this.getExamCourseDetails();
     this.getExamReportStructure();
+  }
+
+  updateGradesWithNoReportStructure(allGrades) {
+    this.gradesWithNoReportStructure = [];
+    for (const grade of allGrades) {
+      if (!this.examGrades.includes(grade)) {
+        this.gradesWithNoReportStructure.push(grade);
+      }
+    }
   }
 
   getExamReportStructure() {
@@ -113,6 +131,23 @@ export class ExamReportResultsDialogComponent implements OnInit {
               rcdId: data.id,
               selected: data.selected
             };
+          } else if (data.fieldType === 'NON_SCHOLASTIC') {
+            if (data.courseDTOs && data.courseDTOs.length > 0) {
+              if (!this.examNonScholasticCoursesWithGrade[grade]) {
+                this.examNonScholasticCoursesWithGrade[grade] = {};
+              }
+              const standards = this.standardListByGrades[grade];
+              data.courseDTOs.map((courseDTO) => {
+                courseDTO.rcdId = data.id;
+                courseDTO.fullMarks = data.marks;
+                this.examNonScholasticCoursesWithGrade[grade][courseDTO.id] = [];
+                for (const standard of standards) {
+                  const cloneCourseDTO = this.globalService.copyObj(courseDTO);
+                  cloneCourseDTO['standard'] = this.globalService.copyObj(standard);
+                  this.examNonScholasticCoursesWithGrade[grade][courseDTO.id].push(cloneCourseDTO);
+                }
+              });
+            }
           }
         });
       });
@@ -124,14 +159,14 @@ export class ExamReportResultsDialogComponent implements OnInit {
 
   getExamCourseDetails() {
     this.examCourseGradeIds = [];
-    this.examCourseList = [];
     this.examCoursesObject = {};
     this.examService.getExamCourseDetailsByExamId(this.examId).subscribe(
       res => {
         if (res) {
           for (const ecd of res) {
             if (this.examGrades.includes(ecd.gsd.grade) &&
-              !this.examCourseGradeIds.includes(`${ecd.gsd.grade}-${ecd.course.id}`)) {
+              !this.examCourseGradeIds.includes(`${ecd.gsd.grade}-${ecd.course.id}`) &&
+              ecd.course.courseType === 'SCHOLASTIC') {
               this.examCourseGradeIds.push(`${ecd.gsd.grade}-${ecd.course.id}`);
               /***If admin all masterSubjects are added***/
               if (!this.isTeachingStaff) {
@@ -160,13 +195,57 @@ export class ExamReportResultsDialogComponent implements OnInit {
     for (const standard of standards) {
       const cloneEcd = this.globalService.copyObj(ecd);
       cloneEcd['standard'] = this.globalService.copyObj(standard);
-      this.examCourseList.push(cloneEcd);
       this.examCoursesObject[ecd.gsd.grade][ecd.course.id].push(cloneEcd);
     }
   }
 
+  selectNonScholasticExamCourse(courseDTO) {
+    this.isLoading = true;
+    this.isNonScholasticCourseSelected = true;
+    this.reportCardSettingsAdded = true;
+    this.selectedNonScholasticCourseDTO = courseDTO;
+    this.selectedCourseLabel = `${courseDTO.displayName} (${courseDTO.courseCode})`;
+    this.selectedFullMarks = courseDTO['fullMarks'];
+    this.isMarksEdit = false;
+    this.openStandardStudentResultsDetails = true;
+    this.isStudentsAvailable = false;
+    this.studentList = [];
+    this.studentIdsWithMarksAndCourses = {};
+    const rcdId = courseDTO['rcdId'];
+    const requests = [
+      this.studentService.getStudentByStandardIdAndCourseId(courseDTO.standard.id, courseDTO.id),
+      this.examService.getStudentMarksByExamIdStandardIdAndRcdIdAndCourseId(this.examId, courseDTO.standard.id, rcdId, courseDTO.id)
+    ];
+    forkJoin(requests).subscribe((res) => {
+      if (res[0]) {
+        this.isStudentsAvailable = res[0].length === 0;
+        this.studentList = res[0];
+        for (const student of this.studentList) {
+          this.studentIdsWithMarksAndCourses[student.id] = {
+            student: student,
+          };
+        }
+      } else {
+        this.isStudentsAvailable = false;
+      }
+      if (res[1]) {
+        for (const d of res[1]) {
+          this.studentIdsWithMarksAndCourses[d.studentId].marks = d.marks !== -1 ? d.marks : null;
+          /**Added to check marks are removed while editing***/
+          this.studentIdsWithMarksAndCourses[d.studentId].marksCopy = d.marks !== -1 ? d.marks : null;
+          this.studentIdsWithMarksAndCourses[d.studentId].studentMarksId = d.id;
+        }
+      }
+      this.isLoading = false;
+    }, err => {
+      this.toastr.error(err, 'Error', { closeButton: true });
+      this.closeStandardStudentView();
+    });
+  }
+
   selectExamCourse(ecd) {
     this.isLoading = true;
+    this.isNonScholasticCourseSelected = false;
     this.reportCardSettingsAdded = true;
     this.selectedEcd = ecd;
     this.selectedCourseLabel = `${ecd.course.displayName} (${ecd.course.courseCode})`;
@@ -175,14 +254,14 @@ export class ExamReportResultsDialogComponent implements OnInit {
     this.openStandardStudentResultsDetails = true;
     this.isStudentsAvailable = false;
     this.studentList = [];
-    if (this.examReportManualEntryDetailsWithGrade[ecd.gsd.grade] && this.examMainMarksDetailsWithGrade[ecd.gsd.grade]) {
-      this.examReportManualEntryDetails = this.globalService.copyObj(this.examReportManualEntryDetailsWithGrade[ecd.gsd.grade]);
-      this.selectedFullMarks = this.examMainMarksDetailsWithGrade[ecd.gsd.grade]['fullMarks'];
+    if (this.examMainMarksDetailsWithGrade[ecd.gsd.grade]) {
       this.isMainResultsSelected = this.examMainMarksDetailsWithGrade[ecd.gsd.grade]['selected'];
-    } else if (this.examMainMarksDetailsWithGrade[ecd.gsd.grade]) {
       this.selectedFullMarks = this.examMainMarksDetailsWithGrade[ecd.gsd.grade]['fullMarks'];
-      this.isMainResultsSelected = this.examMainMarksDetailsWithGrade[ecd.gsd.grade]['selected'];
-      this.examReportManualEntryDetails = [];
+      if (this.examReportManualEntryDetailsWithGrade[ecd.gsd.grade]) {
+        this.examReportManualEntryDetails = this.globalService.copyObj(this.examReportManualEntryDetailsWithGrade[ecd.gsd.grade]);
+      } else {
+        this.examReportManualEntryDetails = [];
+      }
     } else {
       this.reportCardSettingsAdded = false;
     }
@@ -191,11 +270,11 @@ export class ExamReportResultsDialogComponent implements OnInit {
       const rcdId = this.examMainMarksDetailsWithGrade[ecd.gsd.grade]['rcdId'];
       const requests = [
         this.studentService.getStudentByStandardIdAndCourseId(ecd.standard.id, ecd.course.id),
-        this.examService.getStudentMarksByExamIdEcdIdAndStandardIdAndRcdId(this.examId, ecd.id, ecd.standard.id, rcdId)
+        this.examService.getStudentMarksByExamIdStandardIdAndRcdIdAndCourseId(this.examId, ecd.standard.id, rcdId, ecd.course.id)
       ];
       for (const de of this.examReportManualEntryDetails) {
-        requests.push(this.examService.getStudentMarksByExamIdEcdIdRcdIdAndStandardId(
-          this.examId, ecd.id, de.id, ecd.standard.id));
+        requests.push(this.examService.getStudentMarksByExamIdStandardIdAndRcdIdAndCourseId(
+          this.examId, ecd.standard.id, de.id, ecd.course.id));
       }
       forkJoin(requests).subscribe((res) => {
         if (res[0]) {
@@ -262,7 +341,9 @@ export class ExamReportResultsDialogComponent implements OnInit {
       }
     }
     if (!hasError && studentsMarksObj.length > 0) {
-      this.examService.createStudentMarksForExamManualFields(studentsMarksObj, this.selectedEcd.id, data.id).subscribe((res) => {
+      this.examService
+        .createStudentMarksForExamMByCourseIdAndRcdId(studentsMarksObj, data.id, this.selectedEcd.course.id)
+        .subscribe((res) => {
         data.isEdit = false;
         this.toastr.success(`${data.name} marks updated`, 'Success', { closeButton: true });
         this.getExamCourseDetails();
@@ -276,7 +357,9 @@ export class ExamReportResultsDialogComponent implements OnInit {
     const studentsMarksObj = [];
     const students = Object.keys(this.studentIdsWithMarksAndCourses);
     const fullMarks = this.selectedFullMarks;
-    const rcdId = this.examMainMarksDetailsWithGrade[this.selectedEcd.gsd.grade]['rcdId'];
+    const courseId = this.isNonScholasticCourseSelected ? this.selectedNonScholasticCourseDTO.id : this.selectedEcd.course.id;
+    const rcdId = !this.isNonScholasticCourseSelected ? this.examMainMarksDetailsWithGrade[this.selectedEcd.gsd.grade]['rcdId'] :
+      this.selectedNonScholasticCourseDTO['rcdId'];
     let hasError = false;
     for (const studentId of students) {
       const studentMarksObj = this.getStudentMarksObj(studentId);
@@ -291,7 +374,9 @@ export class ExamReportResultsDialogComponent implements OnInit {
       }
     }
     if (!hasError && studentsMarksObj.length > 0) {
-      this.examService.createStudentMarksForExamWithRcdId(studentsMarksObj, this.selectedEcd.id, rcdId).subscribe((res) => {
+      this.examService
+        .createStudentMarksForExamMByCourseIdAndRcdId(studentsMarksObj, rcdId, courseId)
+        .subscribe((res) => {
         this.isMarksEdit = false;
         this.toastr.success(`Exam marks updated`, 'Success', { closeButton: true });
         this.getExamCourseDetails();
@@ -310,9 +395,6 @@ export class ExamReportResultsDialogComponent implements OnInit {
       return {
         studentId: studentId,
         marks: this.studentIdsWithMarksAndCourses[studentId].marks !== null ? this.studentIdsWithMarksAndCourses[studentId].marks : -1,
-        examCourseDetailsDTO: {
-          id: this.selectedEcd.id
-        },
         id: this.studentIdsWithMarksAndCourses[studentId].studentMarksId,
       };
     }
@@ -341,7 +423,9 @@ export class ExamReportResultsDialogComponent implements OnInit {
   closeStandardStudentView() {
     this.openStandardStudentResultsDetails = false;
     this.selectedEcd = null;
+    this.selectedNonScholasticCourseDTO = null;
     this.selectedCourseLabel = '';
+    this.examReportManualEntryDetails = [];
   }
 
   getObjectKeys(obj) {

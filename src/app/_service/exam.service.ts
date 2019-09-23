@@ -71,8 +71,8 @@ export class ExamService {
     return this.http.get<any>(`${environment.apiUrl}/api/student-marks/exams/${examId}?ecdId=${ecdId}&standardId=${stdId}`);
   }
 
-  getStudentMarksByExamIdEcdIdAndStandardIdAndRcdId(examId, ecdId, stdId, rcdId) {
-    return this.http.get<any>(`${environment.apiUrl}/api/student-marks/exams/${examId}?ecdId=${ecdId}&standardId=${stdId}&rcdId=${rcdId}`);
+  getStudentMarksByExamIdStandardIdAndRcdIdAndCourseId(examId, stdId, rcdId, courseId) {
+    return this.http.get<any>(`${environment.apiUrl}/api/student-marks/exams/${examId}?standardId=${stdId}&rcdId=${rcdId}&courseId=${courseId}`);
   }
 
   getStudentMarksByExamIdEcdIdRcdIdAndStandardId(examId, ecdId, rcdId, stdId) {
@@ -118,6 +118,10 @@ export class ExamService {
 
   createStudentMarksForExamManualFields(body, ecdId, rcdId) {
     return this.http.post<any>(`${environment.apiUrl}/api/student-marks?ecdId=${ecdId}&rcdId=${rcdId}`, body);
+  }
+
+  createStudentMarksForExamMByCourseIdAndRcdId(body, rcdId, courseId) {
+    return this.http.post<any>(`${environment.apiUrl}/api/student-marks?rcdId=${rcdId}&courseId=${courseId}`, body);
   }
 
   updateStudentMarksForExam(body) {
