@@ -2,7 +2,7 @@
   <div *ngIf="gradingType">
     <mat-form-field appearance="outline" class="max-width-100">
       <mat-label>Grading Method</mat-label>
-      <mat-select required placeholder="Grading Method" [(value)]="gradingType.fieldValue">
+      <mat-select required placeholder="Grading Method" [(value)]="gradingType.fieldValue" [disabled]="true">
         <mat-option value="ABSOLUTE">
           Absolute
         </mat-option>

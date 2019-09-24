@@ -17,7 +17,8 @@ import { Router } from '@angular/router';
     styles: [
       `.assign-faculty-table {width: 100%}
       .all-courses-div {margin-top: 20px;}
-      .inactive-teacher {opacity: 0.3}`
+      .inactive-teacher {opacity: 0.3}
+      .table-wrapper table td {text-align: left; padding-left: 10px}`
     ]
 })
 export class AssignFacultyComponent implements OnInit, OnDestroy {
@@ -40,7 +41,7 @@ export class AssignFacultyComponent implements OnInit, OnDestroy {
   /*contains masterSubject as key and array of teachers as value*/
   teachersWithMasterSubject = {};
 
-  displayedColumns: string[] = ['masterSubject', 'courseCode', 'description', 'faculty', 'actions'];
+  displayedColumns: string[] = ['masterSubject', 'displayName', 'courseCode', 'description', 'faculty', 'actions'];
   spanningColumns = ['masterSubject', 'courseCode', 'description'];
   dataSource: MatTableDataSource<any>;
   spans = [];
@@ -292,6 +293,7 @@ export class AssignFacultyComponent implements OnInit, OnDestroy {
   cacheSpanAll() {
     this.spans = [];
     this.cacheSpan('masterSubject', d => d.course.masterSubject);
+    this.cacheSpan('displayName', d => d.course.displayName);
     this.cacheSpan('courseCode', d => d.course.masterSubject + d.course.courseCode);
     this.cacheSpan('description', d => d.course.masterSubject + d.course.courseCode + d.course.description);
   }

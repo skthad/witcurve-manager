@@ -13,6 +13,8 @@ import { ToastrService } from 'ngx-toastr';
 import { ExamSyllabusDialogComponent } from './exam-syllabus/exam-syllabus-dialog.component';
 import {ResultsDialogComponent} from '../../../proxy/results/results-dialog/results-dialog.component';
 import {MatPaginator} from '@angular/material';
+import {ReportCardDesignDialogComponent} from '../report-card-desgin-dialog/report-card-design-dialog.component';
+import {AuthoritiesService} from '../../../_service/authorities.service';
 
 @Component({
   selector: 'app-list-exam',
@@ -42,6 +44,7 @@ export class ListExamComponent implements OnInit, OnDestroy {
               private globalService: GlobalService,
               private toastr: ToastrService,
               private authenticationService: AuthenticationService,
+              private authoritiesService: AuthoritiesService,
               private confirmPopupService: ConfirmPopupService) {
   }
 
@@ -199,6 +202,21 @@ export class ListExamComponent implements OnInit, OnDestroy {
         isTeachingStaff: this.isTeachingStaff,
         staffGrades: this.staffGrades,
         standardCourseMap: this.userContext.standardCourseMap
+      }
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        console.log('Marks Posted');
+      }
+    });
+  }
+
+  editReportCardDesign(exam) {
+    const dialogRef = this.dialog.open(ReportCardDesignDialogComponent, {
+      width: '1000px',
+      data: {
+        exam,
       }
     });
 

@@ -40,6 +40,7 @@ import {PeriodicResultsDialogComponent} from './periodic-tests/periodic-results-
 import {
   PeriodicTestSyllabusDialogComponent
 } from './periodic-tests/list-periodic-tests/periodic-test-syllabus/periodic-test-syllabus-dialog.component';
+import { ReportCardDesignDialogComponent } from './exam/report-card-desgin-dialog/report-card-design-dialog.component';
 
 @NgModule({
   imports: [
@@ -85,10 +86,11 @@ import {
     ListPeriodicTestsComponent,
     CreatePeriodicTestsComponent,
     PeriodicResultsDialogComponent,
-    PeriodicTestSyllabusDialogComponent
+    PeriodicTestSyllabusDialogComponent,
+    ReportCardDesignDialogComponent
   ],
   entryComponents: [CourseAllocationDialogComponent, ExamSyllabusDialogComponent, PeriodicResultsDialogComponent,
-    PeriodicTestSyllabusDialogComponent, TestCourseAllocationDialogComponent],
+    PeriodicTestSyllabusDialogComponent, TestCourseAllocationDialogComponent, ReportCardDesignDialogComponent],
   exports: [FormsModule, ReactiveFormsModule],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })

@@ -45,7 +45,7 @@
         <ng-container *ngFor="let course of scholasticCourses" matColumnDef="{{course.id}}" >
           <th mat-header-cell *matHeaderCellDef>
             <div class="header-checkbox"><mat-checkbox [(ngModel)]="course.selectAll" (change)="selectAll(course)"></mat-checkbox></div>
-            <div class="header-checkbox-label">{{course.name}}</div>
+            <div class="header-checkbox-label">{{course.name}} ({{course.code}})</div>
           </th>
           <td mat-cell *matCellDef="let row"
               [style.text-align]="'center'"
@@ -63,7 +63,7 @@
         <ng-container *ngFor="let course of nonScholasticCourses" matColumnDef="{{course.id}}" >
           <th mat-header-cell *matHeaderCellDef>
             <div class="header-checkbox"><mat-checkbox [(ngModel)]="course.selectAll" (change)="selectAll(course)"></mat-checkbox></div>
-            <div class="header-checkbox-label">{{course.name}}</div>
+            <div class="header-checkbox-label">{{course.name}} ({{course.code}})</div>
           </th>
           <td mat-cell *matCellDef="let row"
               [style.text-align]="'center'"

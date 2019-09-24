@@ -190,6 +190,7 @@
               <tr>
                 <th>Class</th>
                 <th>Status</th>
+                <th>Result Structure</th>
               </tr>
               </thead>
               <tbody>
@@ -202,6 +203,10 @@
                 <td *ngIf="!examGradeStatus[cl]">
                   <i class="fa fa-exclamation-circle link" (click)="selectCourseSlots(cl)"
                      style="color: red; font-size: 24px;" aria-hidden="true"></i>
+                </td>
+                <td style="width: 150px">
+                  <i class="fa fa-pencil link" (click)="setupReportCardDesign(cl)"
+                     style="font-size: 20px;" aria-hidden="true"></i>
                 </td>
               </tr>
               </tbody>
@@ -268,11 +273,10 @@
                     *ngIf="viewExamDateswithNumberOfSlots[date]['slot1'][cl] && viewExamDateswithNumberOfSlots[date]['slot1'][cl]['courses'].length > i">
                   <div>
                     {{viewExamDateswithNumberOfSlots[date]['slot1'][cl]['courses'][i]['displayName']}}
-                    ({{viewExamDateswithNumberOfSlots[date]['slot1'][cl]['courses'][i]['fullMarks']}})
                   </div>
-                  <div>
-                    ({{viewExamDateswithNumberOfSlots[date]['slot1'][cl]['courses'][i]['courseCode']}})
-                  </div>
+                  <!--<div>-->
+                    <!--({{viewExamDateswithNumberOfSlots[date]['slot1'][cl]['courses'][i]['courseCode']}})-->
+                  <!--</div>-->
                 </td>
                 <td style="vertical-align: middle;"
                     [ngClass]="$i === viewExamDateswithNumberOfSlots[date]['slot1']['maxCourses'] - 1 ? 'border-bottom-2': ''"
@@ -298,11 +302,10 @@
                     *ngIf="viewExamDateswithNumberOfSlots[date]['slot2'][cl] && viewExamDateswithNumberOfSlots[date]['slot2'][cl]['courses'].length > i">
                   <div>
                     {{viewExamDateswithNumberOfSlots[date]['slot2'][cl]['courses'][i]['displayName']}}
-                    ({{viewExamDateswithNumberOfSlots[date]['slot2'][cl]['courses'][i]['fullMarks']}})
                   </div>
-                  <div>
-                    ({{viewExamDateswithNumberOfSlots[date]['slot2'][cl]['courses'][i]['courseCode']}})
-                  </div>
+                  <!--<div>-->
+                    <!--({{viewExamDateswithNumberOfSlots[date]['slot2'][cl]['courses'][i]['courseCode']}})-->
+                  <!--</div>-->
                 </td>
                 <td style="vertical-align: middle;"
                     [ngClass]="$i === viewExamDateswithNumberOfSlots[date]['slot2']['maxCourses'] - 1 ? 'border-bottom-2': ''"

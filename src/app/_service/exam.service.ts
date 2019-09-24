@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../environments/environment';
 import { AuthenticationService } from './auth.service';
+import {of} from 'rxjs';
 
 @Injectable()
 export class ExamService {
@@ -70,6 +71,10 @@ export class ExamService {
     return this.http.get<any>(`${environment.apiUrl}/api/student-marks/exams/${examId}?ecdId=${ecdId}&standardId=${stdId}`);
   }
 
+  getStudentMarksByExamIdStandardIdAndRcdIdAndCourseId(examId, stdId, rcdId, courseId) {
+    return this.http.get<any>(`${environment.apiUrl}/api/student-marks/exams/${examId}?standardId=${stdId}&rcdId=${rcdId}&courseId=${courseId}`);
+  }
+
   getStudentMarksByExamIdEcdIdRcdIdAndStandardId(examId, ecdId, rcdId, stdId) {
     return this.http.get<any>(`${environment.apiUrl}/api/student-marks/exams/${examId}?ecdId=${ecdId}&standardId=${stdId}&rcdId=${rcdId}`);
   }
@@ -107,8 +112,16 @@ export class ExamService {
     return this.http.post<any>(`${environment.apiUrl}/api/student-marks?ecdId=${ecdId}`, body);
   }
 
+  createStudentMarksForExamWithRcdId(body, ecdId, rcdId) {
+    return this.http.post<any>(`${environment.apiUrl}/api/student-marks?ecdId=${ecdId}&rcdId=${rcdId}`, body);
+  }
+
   createStudentMarksForExamManualFields(body, ecdId, rcdId) {
     return this.http.post<any>(`${environment.apiUrl}/api/student-marks?ecdId=${ecdId}&rcdId=${rcdId}`, body);
+  }
+
+  createStudentMarksForExamMByCourseIdAndRcdId(body, rcdId, courseId) {
+    return this.http.post<any>(`${environment.apiUrl}/api/student-marks?rcdId=${rcdId}&courseId=${courseId}`, body);
   }
 
   updateStudentMarksForExam(body) {
@@ -160,16 +173,20 @@ export class ExamService {
     return this.http.patch<any>(`${environment.apiUrl}/api/general-slot-details/exam/publish-marks?grade=${grade}&examId=${examId}`, {});
   }
 
-  getReportCardDesignByExam(examId) {
-    return this.http.get<any>(`${environment.apiUrl}/api/report-card-designs?examId=${examId}`);
+  getReportCardDesignByGradeAndExam(examId, grade?) {
+    return this.http.get<any>(`${environment.apiUrl}/api/report-card-designs/grade/${grade}?examId=${examId}`);
   }
 
-  createOrUpdateReportCardExam(body, examId) {
-    return this.http.post<any>(`${environment.apiUrl}/api/report-card-designs?examId=${examId}`, body);
+  createOrUpdateReportCardExam(body, examId, grade?) {
+    return this.http.post<any>(`${environment.apiUrl}/api/report-card-designs/grade/${grade}?examId=${examId}`, body);
   }
 
   deleteManualEntryReportCardDesignsByIds(ids) {
-    return this.http.delete<any>(`${environment.apiUrl}/api/report-card-designs?ids=${ids}`);
+    if (ids && ids.length > 0) {
+      return this.http.delete<any>(`${environment.apiUrl}/api/report-card-designs?ids=${ids}`);
+    } else {
+      return of('Nothing to be deleted');
+    }
   }
 
   getStudentRemarksForExam(examId) {
