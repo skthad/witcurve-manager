@@ -293,20 +293,24 @@ export class ExamReportResultsDialogComponent implements OnInit {
         }
         if (res[1]) {
           for (const d of res[1]) {
-            this.studentIdsWithMarksAndCourses[d.studentId].marks = d.marks !== -1 ? d.marks : null;
-            /**Added to check marks are removed while editing***/
-            this.studentIdsWithMarksAndCourses[d.studentId].marksCopy = d.marks !== -1 ? d.marks : null;
-            this.studentIdsWithMarksAndCourses[d.studentId].studentMarksId = d.id;
+            if (this.studentIdsWithMarksAndCourses[d.studentId]) {
+              this.studentIdsWithMarksAndCourses[d.studentId].marks = d.marks !== -1 ? d.marks : null;
+              /**Added to check marks are removed while editing***/
+              this.studentIdsWithMarksAndCourses[d.studentId].marksCopy = d.marks !== -1 ? d.marks : null;
+              this.studentIdsWithMarksAndCourses[d.studentId].studentMarksId = d.id;
+            }
           }
         }
         let index = 1; // examReportManualEntryDetails starts from 3 in res
         for (const de of this.examReportManualEntryDetails) {
           index++;
           for (const d of res[index]) {
-            this.studentIdsWithMarksAndCourses[d.studentId][`rcdId${de.id}`].marks = d.marks !== -1 ? d.marks : null;
-            /**Added to check marks are removed while editing***/
-            this.studentIdsWithMarksAndCourses[d.studentId][`rcdId${de.id}`].marksCopy = d.marks !== -1 ? d.marks : null;
-            this.studentIdsWithMarksAndCourses[d.studentId][`rcdId${de.id}`].studentMarksId = d.id;
+            if (this.studentIdsWithMarksAndCourses[d.studentId]) {
+              this.studentIdsWithMarksAndCourses[d.studentId][`rcdId${de.id}`].marks = d.marks !== -1 ? d.marks : null;
+              /**Added to check marks are removed while editing***/
+              this.studentIdsWithMarksAndCourses[d.studentId][`rcdId${de.id}`].marksCopy = d.marks !== -1 ? d.marks : null;
+              this.studentIdsWithMarksAndCourses[d.studentId][`rcdId${de.id}`].studentMarksId = d.id;
+            }
           }
         }
         this.isLoading = false;
