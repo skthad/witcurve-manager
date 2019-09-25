@@ -22,6 +22,7 @@ export class ReportCardDesignDialogComponent implements OnInit {
   nonScholasticCourses;
 
   maxManualEntries = 3;
+  newAttributeFields;
   defaultReportBody = [
     {
       'fieldType': 'MAIN',
@@ -29,6 +30,7 @@ export class ReportCardDesignDialogComponent implements OnInit {
       'shortForm': '',
       'marks': 100,
       'selected': true,
+      'order': 1
     }, {
       'fieldType': 'REMARKS',
       'selected': false
@@ -40,6 +42,13 @@ export class ReportCardDesignDialogComponent implements OnInit {
       'selected': false,
       'courseDTOs': [],
       'marks': 100
+    }, {
+      'selected': 'true',
+      'fieldType': 'ATTRIBUTES',
+      'attributeDTOs': [],
+      'attributeTitles': [],
+      'attributeTitleColumnMap': {},
+      'attributeTitleOrderMap': {}
     }];
   schoolInfoId;
   totalManualEntries = 0;
@@ -61,22 +70,13 @@ export class ReportCardDesignDialogComponent implements OnInit {
   }
 
   ngOnInit() {
+    this.newAttributeFields = {};
+
     this.exam = this.data.exam;
     this.examId = this.exam.id;
     this.examGrades = this.exam.grades;
 
     this.changeGrade(this.data.grade);
-  }
-
-  setUpNonScholasticCourses() {
-      if (this.nonScholasticField) {
-        const selectedIds = this.nonScholasticField.courseDTOs.map(course => course.id);
-        this.nonScholasticCourses.forEach( course => {
-          if (selectedIds.indexOf(course.id) > -1) {
-            course.selected = true;
-          }
-        });
-      }
   }
 
   changeGrade(grade) {
@@ -131,20 +131,23 @@ export class ReportCardDesignDialogComponent implements OnInit {
         this.totalFieldObj = this.globalService.copyObj(this.defaultReportBody[2]);
       }
 
+      // add this field if they don't exist
       if (!this.nonScholasticField) {
         this.examReportDetails.push(this.defaultReportBody[3]);
       }
+      if (!this.attributeField) {
+        this.examReportDetails.push(this.defaultReportBody[4]);
+      }
+      this.attributeField['attributeTitleOrderMap'] = {};
+      this.attributeField.attributeDTOs
+        .forEach(att => this.attributeField['attributeTitleOrderMap'][att.title] = parseInt(att.titleOrder, 10));
 
       this.examReportDetails[0].name = this.exam.name;
       this.setUpNonScholasticCourses();
     });
   }
 
-
-  updateRemarks() {
-    this.showRemarks = !this.showRemarks;
-  }
-
+  /*Scholastic Section*/
   onMarksChange() {
     this.totalFieldObj.marks = 0;
     this.examReportDetails.forEach((data) => {
@@ -188,6 +191,24 @@ export class ReportCardDesignDialogComponent implements OnInit {
     });
   }
 
+  /*Non-Scholastic Section*/
+  setUpNonScholasticCourses() {
+    if (this.nonScholasticField) {
+      const selectedIds = this.nonScholasticField.courseDTOs.map(course => course.id);
+      this.nonScholasticCourses.forEach( course => {
+        if (selectedIds.indexOf(course.id) > -1) {
+          course.selected = true;
+        }
+      });
+    }
+  }
+
+  /*Remarks Section*/
+  updateRemarks() {
+    this.showRemarks = !this.showRemarks;
+  }
+
+  /*Validity and Saving*/
   checkValidity() {
     let isValid = true;
     this.examReportDetails.forEach((data) => {
@@ -233,7 +254,7 @@ export class ReportCardDesignDialogComponent implements OnInit {
         if (this.checkValidity()) {
           const data = [];
           this.examReportDetails.forEach((detail) => {
-            if (detail.fieldType === 'MANUAL_ENTRY' || detail.fieldType === 'MAIN') {
+            if (detail.fieldType === 'MANUAL_ENTRY' || detail.fieldType === 'MAIN' || detail.fieldType === 'ATTRIBUTES') {
               data.push(detail);
             } else if (detail.fieldType === 'NON_SCHOLASTIC') {
               detail.courseDTOs = this.nonScholasticCourses.filter(course => course.selected);
@@ -271,6 +292,7 @@ export class ReportCardDesignDialogComponent implements OnInit {
     });
   }
 
+  /*getters*/
   get mailFields() {
     return this.examReportDetails.filter(field => field.fieldType === 'MAIN');
   }
@@ -281,6 +303,118 @@ export class ReportCardDesignDialogComponent implements OnInit {
 
   get nonScholasticField() {
     return this.examReportDetails.find(field => field.fieldType === 'NON_SCHOLASTIC');
+  }
+
+  get attributeField() {
+    return this.examReportDetails.find(field => field.fieldType === 'ATTRIBUTES');
+  }
+
+  getAttributeFieldsForTitle(titleName) {
+    const attributesForTitle = this.groupBy(this.attributeField.attributeDTOs
+      .filter(attribute => attribute.title === titleName), 'columnOrder');
+    return attributesForTitle[Object.keys(attributesForTitle)[0]];
+  }
+
+  addColumn(titleName, newColumnName) {
+    if (!newColumnName || newColumnName === '') {
+      this.toastr.error('Column name cannot be empty', 'Error');
+      return;
+    }
+
+    const newColumnOrder = this.getMax(Object.keys(this.attributeField.attributeTitleColumnMap[titleName] || {})) + 1;
+    this.attributeField.attributeTitleColumnMap[titleName][newColumnOrder] = newColumnName;
+
+    const attributeDTOs = this.getAttributeFieldsForTitle(titleName);
+    if (attributeDTOs) {
+      attributeDTOs.forEach(att => {
+        const newAtt = {
+          field: att.field,
+          title: att.title,
+          column: newColumnName,
+          titleOrder: this.attributeField.attributeTitleOrderMap[titleName],
+          columnOrder: newColumnOrder,
+          fieldOrder: att.fieldOrder
+        };
+        // @ts-ignore
+        this.attributeField.attributeDTOs.push(newAtt);
+      });
+    }
+
+    this.newAttributeFields = {};
+  }
+
+  deleteColumn(titleName, columnOrder) {
+    delete this.attributeField.attributeTitleColumnMap[titleName][columnOrder];
+
+    this.attributeField.attributeDTOs = this.attributeField.attributeDTOs
+    // tslint:disable-next-line:triple-equals
+      .filter(att => !((att.title === titleName) && (att.columnOrder == columnOrder)));
+  }
+
+  addField(titleName, fieldName) {
+    Object.keys(this.attributeField.attributeTitleColumnMap[titleName]).forEach(columnOrder => {
+
+      const attributeDTO = {
+        field: fieldName,
+        title: titleName,
+        column: this.attributeField.attributeTitleColumnMap[titleName][columnOrder],
+        titleOrder: this.attributeField.attributeTitleOrderMap[titleName],
+        columnOrder: parseInt(columnOrder, 10),
+        fieldOrder: this.getMax(this.attributeField.attributeDTOs.map(att => att.fieldOrder)) + 1
+      };
+
+      // @ts-ignore
+      this.attributeField.attributeDTOs.push(attributeDTO);
+    });
+
+    this.newAttributeFields = {};
+  }
+
+  deleteField(titleOrder, fieldOrder) {
+    this.attributeField.attributeDTOs = this.attributeField.attributeDTOs
+    // tslint:disable-next-line:triple-equals
+      .filter(att => !((att.titleOrder === titleOrder) && (att.fieldOrder == fieldOrder)));
+  }
+
+  addTitle(titleName) {
+    if (!titleName || titleName === '') {
+      this.toastr.error('Title cannot be empty', 'Error');
+      return;
+    }
+
+    this.attributeField.attributeTitles.push(titleName);
+    const newTitleIndex = this.getMax(this.attributeField.attributeDTOs.map(att => att.titleOrder)) + 1;
+    this.attributeField.attributeTitleOrderMap[titleName] = newTitleIndex;
+    this.attributeField.attributeTitleColumnMap[titleName] = {};
+
+    this.newAttributeFields = {};
+  }
+
+  deleteTitle(titleName) {
+    this.attributeField.attributeDTOs = this.attributeField.attributeDTOs
+      .filter(att => att.title !== titleName);
+    this.attributeField.attributeTitles = this.attributeField.attributeTitles.filter(title => title !== titleName);
+    delete this.attributeField.attributeTitleOrderMap[titleName];
+    delete this.attributeField.attributeTitleColumnMap[titleName];
+  }
+
+  hasColumn(titleName) {
+    return Object.keys(this.attributeField.attributeTitleColumnMap[titleName]).length > 0;
+  }
+
+  getMax(array) {
+    if (array.length === 0) {
+      return 0;
+    }
+
+    return Math.max.apply(Math, array);
+  }
+
+  groupBy(array, property) {
+    return array.reduce(function(rv, x) {
+      (rv[x[property]] = rv[x[property]] || []).push(x);
+      return rv;
+    }, {});
   }
 
   onCancelClick(): void {
