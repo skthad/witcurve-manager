@@ -1,0 +1,20 @@
+<div class="attribute-preview">
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th style="width: 30%">{{title}}</th>
+        <th *ngFor="let column of columns">{{column.name}}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let field of fields">
+        <td [class.highlighted]="field.highlighted">{{field.name}}</td>
+        <td *ngFor="let column of columns"></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div mat-dialog-actions class="dialog-footer">
+    <button mat-stroked-button class="btn-primary-border padding-sides-45 primary-btn-blue" (click)="dialogRef.close()">Close</button>
+  </div>
+</div>

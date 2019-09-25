@@ -177,6 +177,14 @@ export class ExamService {
     return this.http.get<any>(`${environment.apiUrl}/api/report-card-designs/grade/${grade}?examId=${examId}`);
   }
 
+  getReportCardDesignByExamAndFieldType(examId, grade, fieldType) {
+    return this.http.get<any>(`${environment.apiUrl}/api/report-card-designs/grade/${grade}?examId=${examId}&fieldType=${fieldType}`);
+  }
+
+  getAttributeValuesByRcdId(rcdId) {
+    return this.http.get<any>(`${environment.apiUrl}/api/attribute-value/report-card-design/${rcdId}`);
+  }
+
   createOrUpdateReportCardExam(body, examId, grade?) {
     return this.http.post<any>(`${environment.apiUrl}/api/report-card-designs/grade/${grade}?examId=${examId}`, body);
   }
@@ -195,6 +203,10 @@ export class ExamService {
 
   getStudentRemarksForPeriodicTest(bindingId) {
     return this.http.get<any>(`${environment.apiUrl}/api/student-remarks?bindingId=${bindingId}`);
+  }
+
+  createOrUpdateStudentAttributesForExam(body) {
+    return this.http.post<any>(`${environment.apiUrl}/api/attribute-value`, body);
   }
 
   createOrUpdateStudentRemarksForExam(examId, body) {

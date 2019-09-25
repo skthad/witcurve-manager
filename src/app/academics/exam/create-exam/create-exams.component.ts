@@ -790,7 +790,7 @@ export class CreateExamsComponent implements OnInit, OnDestroy {
     this.selectedGrade = grade;
     const dialogRef = this.dialog.open(ReportCardDesignDialogComponent, {
       disableClose: true,
-      width: '1000px',
+      width: '1200px',
       data: {
         exam: this.exam,
         grade: this.selectedGrade

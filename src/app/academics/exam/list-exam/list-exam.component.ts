@@ -214,7 +214,7 @@ export class ListExamComponent implements OnInit, OnDestroy {
 
   editReportCardDesign(exam) {
     const dialogRef = this.dialog.open(ReportCardDesignDialogComponent, {
-      width: '1000px',
+      width: '1200px',
       data: {
         exam,
       }

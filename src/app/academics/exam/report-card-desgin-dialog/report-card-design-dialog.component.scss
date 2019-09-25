@@ -28,3 +28,72 @@ td.center {
   width: 200px;
   padding: 20px 0 0 0
 }
+
+.attribute-block {
+}
+
+.block {
+  margin-top: 30px;
+}
+
+div.title-row {
+  td.title-column {
+    width: 20%;
+  }
+
+  td.columns-column {
+    width: 30%;
+  }
+
+  td.fields-column {
+    width: 50%;
+  }
+}
+
+td.columns-column, td.fields-column {
+  .add-item {
+    height: 65px;
+
+    mat-form-field {
+      padding-right: 20px;
+      width: calc(100% - 80px);
+    }
+
+    button {
+      width: 80px;
+    }
+  }
+
+  .list-items {
+    height: 150px;
+    overflow-y: auto;
+
+    .list-item {
+      div {
+        display: inline-block;
+        cursor: pointer;
+        width: calc(100% - 20px);
+      }
+
+      i {
+        width: 20px;
+      }
+    }
+  }
+}
+
+mat-form-field.new-title {
+  width: 200px;
+  margin-right: 20px;
+}
+
+
+td.fields-column {
+  .list-items {
+    .list-item {
+      div {
+        width: calc(100% - 40px);
+      }
+    }
+  }
+}
