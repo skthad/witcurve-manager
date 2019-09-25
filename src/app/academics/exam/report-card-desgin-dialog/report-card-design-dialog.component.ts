@@ -114,7 +114,7 @@ export class ReportCardDesignDialogComponent implements OnInit {
           } else if (data.fieldType === 'REMARKS') {
             this.showRemarks = data.selected;
             hasRemarksField = true;
-          } else if (data.fieldType === 'MAIN') {
+          } else if (data.fieldType === 'MAIN' && data.selected) {
             totalMarks += data.marks;
           } else if (data.fieldType === 'TOTAL') {
             this.totalFieldObj = data;
@@ -154,7 +154,7 @@ export class ReportCardDesignDialogComponent implements OnInit {
   onMarksChange() {
     this.totalFieldObj.marks = 0;
     this.examReportDetails.forEach((data) => {
-      if (data.fieldType === 'MANUAL_ENTRY' || data.fieldType === 'MAIN') {
+      if (data.fieldType === 'MANUAL_ENTRY' || (data.fieldType === 'MAIN' && data.selected)) {
         if (data.marks > 0) {
           this.totalFieldObj.marks += data.marks;
         }
@@ -222,7 +222,7 @@ export class ReportCardDesignDialogComponent implements OnInit {
         } else {
           data.isNameInValid = false;
         }
-        if (!data.shortForm && data.fieldType !== 'MAIN') {
+        if (!data.shortForm) {
           data.isShortFormInValid = true;
           isValid = false;
         } else {
@@ -243,11 +243,11 @@ export class ReportCardDesignDialogComponent implements OnInit {
       }
     });
 
-    const scholasticOrders = this.mainFields.concat(this.manualFields).map(entry => entry.order);
+    const scholasticOrders = this.manualFields.concat(this.mainFields.filter((d) => d.selected)).map(entry => entry.order);
     if (!this.hasUniqueElementsAndSequentialNumbers(scholasticOrders)) {
       isValid = false;
       this.isScholasticOrderInValid = true;
-      this.toastr.error('Order in scholastic section should be unique and sequential', 'Error');
+      this.toastr.error('Order of active fields in scholastic section should be unique and sequential starting from 1', 'Error');
     } else {
       this.isScholasticOrderInValid = false;
     }
@@ -259,7 +259,7 @@ export class ReportCardDesignDialogComponent implements OnInit {
     const dialogRef = this.dialog.open(ConfirmationDialogComponent, {
       width: '400px',
       data: 'Do you confirm updating the result structure, ' +
-        'manual entries which have been deleted can not be restored once result structure has been updated',
+        'unselected or deleted entries will remove the values already entered for this exam. Are you sure you want to continue?',
     });
 
     dialogRef.afterClosed().subscribe(result => {
@@ -267,7 +267,9 @@ export class ReportCardDesignDialogComponent implements OnInit {
         if (this.checkValidity()) {
           const data = [];
           this.examReportDetails.forEach((detail) => {
-            if (detail.fieldType === 'MANUAL_ENTRY' || detail.fieldType === 'MAIN' || detail.fieldType === 'ATTRIBUTES') {
+            if (detail.fieldType === 'MANUAL_ENTRY' || detail.fieldType === 'MAIN') {
+              data.push(detail);
+            } else if (detail.fieldType === 'ATTRIBUTES') {
               data.push(detail);
             } else if (detail.fieldType === 'NON_SCHOLASTIC') {
               detail.courseDTOs = this.nonScholasticCourses.filter(course => course.selected);
@@ -365,15 +367,15 @@ export class ReportCardDesignDialogComponent implements OnInit {
   }
 
   addField(titleName, fieldName) {
+    const fieldOrder = this.getMax(this.attributeField.attributeDTOs.map(att => att.fieldOrder)) + 1;
     Object.keys(this.attributeField.attributeTitleColumnMap[titleName]).forEach(columnOrder => {
-
       const attributeDTO = {
         field: fieldName,
         title: titleName,
         column: this.attributeField.attributeTitleColumnMap[titleName][columnOrder],
         titleOrder: this.attributeField.attributeTitleOrderMap[titleName],
         columnOrder: parseInt(columnOrder, 10),
-        fieldOrder: this.getMax(this.attributeField.attributeDTOs.map(att => att.fieldOrder)) + 1
+        fieldOrder
       };
 
       // @ts-ignore
@@ -427,14 +429,19 @@ export class ReportCardDesignDialogComponent implements OnInit {
   }
 
   hasUniqueElementsAndSequentialNumbers(array) {
-    array.sort();
+    if (array && array.length > 0) {
+      array.sort();
 
-    for (let i = 0; i < array.length - 1; i++) {
+      if (array[0] !== 1) {
+        return false;
+      }
+
+      for (let i = 0; i < array.length - 1; i++) {
         if (array[i] !== (array[i + 1] - 1)) {
           return false;
         }
+      }
     }
-
     return true;
   }
 
