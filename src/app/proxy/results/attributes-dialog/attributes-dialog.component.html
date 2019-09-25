@@ -1,0 +1,96 @@
+<div *ngIf="testOrExam"  style="overflow-y: auto; height: 95vh; overflow-x: auto;">
+  <h3>
+    <b>{{testOrExam.name}}</b>
+    <span *ngIf="selectedStandardName" class="float-right">
+      <span><b>Class {{selectedGrade}} - </b></span>
+      <span><b>{{selectedStandardName}}</b></span>
+    </span>
+  </h3>
+  <div *ngIf="!isTeachingStaff">
+    <div class="class-section-dropdown-divs">
+      <div class="class-dropdown-div">
+        <class-dropdown
+          (classChanged)="changeClass($event)"
+          [isCustomGradesList]="true"
+          [gradesList]="remarkType === 'exam' ? testOrExam.attributesGrades : testOrExam.grades"
+        ></class-dropdown>
+      </div>
+      <div class="section-dropdown-div">
+        <sections-dropdown *ngIf="selectedGrade" [selectedSection]="selectedStandardId"
+                           [selectedGrade]="selectedGrade" (sectionChanged)="sectionChanged($event)"></sections-dropdown>
+      </div>
+      <p *ngIf="!selectedGrade">
+        * Select class to proceed further
+      </p>
+      <p *ngIf="!selectedStandardId && selectedGrade">
+        * Select section to proceed further
+      </p>
+    </div>
+  </div>
+  <div style="display: flex;">
+    <div style="flex: 0 0 250px">
+      <div *ngIf="selectedStandardId && !isLoading">
+        <ng-container *ngIf="studentList && studentList.length > 0">
+          <ng-container *ngFor="let student of studentList">
+            <div class="student-div pointer" [ngClass]="selectedStudentId === student.id ? 'active-student-div': ''" (click)="onStudentSelect(student)">
+              {{student.firstName}} {{student.middleName ? student.middleName : '' }}
+              {{student.lastName}} ({{student.rollNo}})
+            </div>
+          </ng-container>
+        </ng-container>
+      </div>
+    </div>
+    <div style="margin-left: 15px;flex: 1;">
+      <div *ngIf="selectedStandardId && selectedStudentId && !isLoading">
+        <ng-container *ngIf="studentList && studentList.length > 0">
+          <ng-container *ngFor="let attributeTitle of attributeTitles">
+            <table class="table table-striped table-bordered" style="width: 95%; margin-bottom: 30px;"
+                   *ngIf="attributeTitleColumnMap[attributeTitle] && attributeTitleRowsMap[attributeTitle]">
+              <thead>
+                <th><div style="min-width: 100px;">{{attributeTitle}}</div></th>
+                <th style="min-width: 100px;" *ngFor="let column of attributeTitleColumnMap[attributeTitle]">
+                  {{column}}
+                </th>
+              </thead>
+              <tbody>
+                <tr *ngFor="let field of attributeTitleRowsMap[attributeTitle]">
+                  <td>{{field}}</td>
+                  <td *ngFor="let column of attributeTitleColumnMap[attributeTitle]">
+                    <!--below attributeTitlesMap[attributeTitle][field][column] gives id of that attribute-->
+                    <ng-container *ngIf="attributeTitlesMap[attributeTitle][field][column] &&
+                              attributeIdWithMarks[selectedStudentId][attributeTitlesMap[attributeTitle][field][column]]">
+                      <mat-form-field >
+                        <input matInput placeholder=" " [(ngModel)]="attributeIdWithMarks[selectedStudentId][attributeTitlesMap[attributeTitle][field][column]]['value']">
+                      </mat-form-field>
+                    </ng-container>
+                    <ng-container *ngIf="!attributeTitlesMap[attributeTitle][field][column] ||
+                              !attributeIdWithMarks[selectedStudentId][attributeTitlesMap[attributeTitle][field][column]]">
+                      ---
+                    </ng-container>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </ng-container>
+        </ng-container>
+        <ng-container *ngIf="!studentList || studentList.length === 0">
+          <div class="text-center">No students available for this standard</div>
+        </ng-container>
+      </div>
+
+      <div *ngIf="selectedStandardId && !selectedStudentId && !isLoading">
+        <div class="text-center">Please select a student</div>
+      </div>
+
+      <div *ngIf="selectedStandardId && isLoading">
+        <img class="ui-loader" alt="L"
+             src="../../../../assets/images/witcurve-loader-1.gif"/>
+      </div>
+    </div>
+  </div>
+  <div mat-dialog-actions style="display: flex; justify-content: space-between; margin: 0 15px;">
+    <button mat-raised-button class="btn-primary padding-sides-45" [ngClass]="!selectedStandardId ? 'visibility-hidden': ''"
+            (click)="saveAttributes()">Save</button>
+    <button mat-stroked-button class="btn-primary-border padding-sides-45 primary-btn-blue" (click)="onCancelClick()">Close</button>
+  </div>
+</div>
