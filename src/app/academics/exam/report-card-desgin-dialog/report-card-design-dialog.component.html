@@ -22,101 +22,178 @@
   </ng-container>
   <ng-container *ngIf="exam && grade">
     <h2 class="bold under-line">{{exam.name}}</h2>
-    <h4 class="bold margin-top-10">Scholastic:</h4>
-    <table class="table table-bordered report-card-table" cellspacing="0">
-      <thead>
-      <tr>
-        <th style="width: 10%"></th>
-        <th style="width: 40%">Name</th>
-        <th style="width: 20%">Short Form Notation</th>
-        <th style="width: 20%">Marks</th>
-      </tr>
-      </thead>
-      <tbody>
-      <ng-container *ngFor="let data of mailFields; let $i = index">
-        <tr>
-          <td class="center">
-            <mat-checkbox [(ngModel)]="data.selected"></mat-checkbox>
-          </td>
-          <td class="center text-left">Exam</td>
-          <td class="center text-left">Exam</td>
-          <td>
-            <mat-form-field >
-              <input matInput placeholder="Marks" type="number" [disabled]="!data.selected" (change)="onMarksChange()" [(ngModel)]="data.marks">
-              <p class="error-message form-error font-weight-bold" *ngIf="data.isMarksInValid">Enter valid marks</p>
-            </mat-form-field>
-          </td>
-        </tr>
-      </ng-container>
-      <tr>
-        <td [colSpan]="6">
-          <h4 class="bold">Manual Entries</h4>
-        </td>
-      </tr>
-      <ng-container *ngFor="let data of manualFields;">
-        <tr>
-          <td class="center">
-            <i matTooltip="Delete Manual Entry" class="fa fa-trash link-red grade-trash font-24"
-               (click)="deleteManualEntry(data)"></i>
-          </td>
-          <td>
-            <mat-form-field >
-              <input matInput placeholder="Name" type="text" [(ngModel)]="data.name">
-              <p class="error-message form-error font-weight-bold" *ngIf="data.isNameInValid">Enter valid name</p>
-            </mat-form-field>
-          </td>
-          <td>
-            <mat-form-field >
-              <input matInput placeholder="Short Form" type="text" [(ngModel)]="data.shortForm">
-              <p class="error-message form-error font-weight-bold" *ngIf="data.isShortFormInValid">Enter valid short form</p>
-              <p class="error-message form-error font-weight-bold" *ngIf="data.isShortFormLengthInValid">
-                Should not be more than 5 characters</p>
-            </mat-form-field>
-          </td>
-          <td>
-            <mat-form-field >
-              <input matInput placeholder="Marks" type="number" (change)="onMarksChange()" [(ngModel)]="data.marks">
-              <p class="error-message form-error font-weight-bold" *ngIf="data.isMarksInValid">Enter valid marks</p>
-            </mat-form-field>
-          </td>
-        </tr>
-      </ng-container>
-      <tr>
-        <td [colSpan]="6" class="text-center">
-          <button mat-raised-button class="btn-primary padding-sides-45"
-                  matTooltip="Click to add Manual Entry field for this exam"
-                  (click)="addNewEntry()">Add Manual Entry</button>
-        </td>
-      </tr>
-      <tr *ngIf="totalFieldObj">
-        <td [colSpan]="3">Total</td>
-        <td [colSpan]="2">{{totalFieldObj.marks}}</td>
-        </tr>
-      </tbody>
-    </table>
 
-    <ng-container *ngIf="nonScholasticCourses && nonScholasticCourses.length > 0 && nonScholasticField">
-      <div class="col-md-12 row">
-        <span class="col-md-6 margin-top-40 non-scholastic-header">
+    <!-- Scholastic Block -->
+    <div class="block scholastic-block">
+      <h4 class="bold margin-top-10">Scholastic:</h4>
+      <table class="table table-bordered report-card-table" cellspacing="0">
+        <thead>
+        <tr>
+          <th style="width: 10%"></th>
+          <th style="width: 40%">Name</th>
+          <th style="width: 20%">Short Form Notation</th>
+          <th style="width: 20%">Marks</th>
+        </tr>
+        </thead>
+        <tbody>
+        <ng-container *ngFor="let data of mailFields; let $i = index">
+          <tr>
+            <td class="center">
+              <mat-checkbox [(ngModel)]="data.selected"></mat-checkbox>
+            </td>
+            <td class="center text-left">Exam</td>
+            <td class="center text-left">Exam</td>
+            <td>
+              <mat-form-field >
+                <input matInput placeholder="Marks" type="number" [disabled]="!data.selected" (change)="onMarksChange()" [(ngModel)]="data.marks">
+                <p class="error-message form-error font-weight-bold" *ngIf="data.isMarksInValid">Enter valid marks</p>
+              </mat-form-field>
+            </td>
+          </tr>
+        </ng-container>
+        <tr>
+          <td [colSpan]="6">
+            <h4 class="bold">Manual Entries</h4>
+          </td>
+        </tr>
+        <ng-container *ngFor="let data of manualFields;">
+          <tr>
+            <td class="center">
+              <i matTooltip="Delete Manual Entry" class="fa fa-trash link-red grade-trash font-24"
+                 (click)="deleteManualEntry(data)"></i>
+            </td>
+            <td>
+              <mat-form-field >
+                <input matInput placeholder="Name" type="text" [(ngModel)]="data.name">
+                <p class="error-message form-error font-weight-bold" *ngIf="data.isNameInValid">Enter valid name</p>
+              </mat-form-field>
+            </td>
+            <td>
+              <mat-form-field >
+                <input matInput placeholder="Short Form" type="text" [(ngModel)]="data.shortForm">
+                <p class="error-message form-error font-weight-bold" *ngIf="data.isShortFormInValid">Enter valid short form</p>
+                <p class="error-message form-error font-weight-bold" *ngIf="data.isShortFormLengthInValid">
+                  Should not be more than 5 characters</p>
+              </mat-form-field>
+            </td>
+            <td>
+              <mat-form-field >
+                <input matInput placeholder="Marks" type="number" (change)="onMarksChange()" [(ngModel)]="data.marks">
+                <p class="error-message form-error font-weight-bold" *ngIf="data.isMarksInValid">Enter valid marks</p>
+              </mat-form-field>
+            </td>
+          </tr>
+        </ng-container>
+        <tr>
+          <td [colSpan]="6" class="text-center">
+            <button mat-raised-button class="btn-primary padding-sides-45"
+                    matTooltip="Click to add Manual Entry field for this exam"
+                    (click)="addNewEntry()">Add Manual Entry</button>
+          </td>
+        </tr>
+        <tr *ngIf="totalFieldObj">
+          <td [colSpan]="3">Total</td>
+          <td [colSpan]="2">{{totalFieldObj.marks}}</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Non-Scholastic Block -->
+    <div class="block non-scholastic-block">
+      <ng-container *ngIf="nonScholasticCourses && nonScholasticCourses.length > 0 && nonScholasticField">
+        <div class="col-md-12 row">
+        <span class="col-md-6 non-scholastic-header">
           <mat-checkbox style="margin-top: 2px" [(ngModel)]="nonScholasticField.selected"></mat-checkbox>
           <h4 class="bold inline-block padding-left-10">Non-Scholastic:</h4>
         </span>
-        <span class="col-md-6 text-right">
+          <span class="col-md-6 text-right">
           <mat-form-field *ngIf="nonScholasticField.selected" class="non-scholastic-mark">
             <input matInput placeholder="Marks" type="number" [(ngModel)]="nonScholasticField.marks">
             <p class="error-message form-error font-weight-bold" *ngIf="nonScholasticField.isMarksInValid">Enter valid marks</p>
           </mat-form-field>
         </span>
-      </div>
-      <div *ngIf="nonScholasticField.selected" class="col-md-12 row">
-        <div class="col-md-4 border padding-5" *ngFor="let course of nonScholasticCourses">
-          <mat-checkbox [(ngModel)]="course.selected"></mat-checkbox>
-          <span class="margin-left-10">{{course.displayName}}</span>
         </div>
-      </div>
-    </ng-container>
+        <div *ngIf="nonScholasticField.selected" class="col-md-12 row">
+          <div class="col-md-4 border padding-5" *ngFor="let course of nonScholasticCourses">
+            <mat-checkbox [(ngModel)]="course.selected"></mat-checkbox>
+            <span class="margin-left-10">{{course.displayName}}</span>
+          </div>
+        </div>
+      </ng-container>
+    </div>
 
-    <div class="margin-top-40">
+    <!--Attributes Block-->
+    <div class="block attribute-block" *ngIf="attributeField">
+      <mat-checkbox style="margin-top: 2px" [(ngModel)]="attributeField.selected"></mat-checkbox>
+      <h4 class="bold inline-block padding-left-10">Attributes:</h4>
+      <div *ngIf="attributeField.selected">
+        <table class="table table-bordered report-card-table">
+          <thead>
+          <tr>
+            <th>Title</th>
+            <th>Columns</th>
+            <th>Fields</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr *ngFor="let title of  attributeField.attributeTitles; let i = index">
+            <td class="title-column">
+              {{title}}
+              <span class="pull-right">
+                  <i class="fa fa-trash link-red padding-5" (click)="deleteTitle(title)"></i>
+                  <i class="fa fa-eye link padding-5"></i>
+                </span>
+            </td>
+            <td class="columns-column">
+              <div class="add-item">
+                <mat-form-field>
+                  <input matInput placeholder="Column" [(ngModel)]="newAttributeFields['newColumn' + i]">
+                  <!--                    <p class="error-message form-error font-weight-bold" *ngIf="data.isValid">Enter valid column</p>-->
+                </mat-form-field>
+                <button mat-raised-button class="btn-primary" matTooltip="Click to add a new column" (click)="addColumn(title, newAttributeFields['newColumn' + i])">Add</button>
+              </div>
+              <div class="list-items">
+                <div class="list-item" *ngFor="let columnOrderNameMap of  attributeField.attributeTitleColumnMap[title] | keyvalue" [attr.title]="columnOrderNameMap.value">
+                  <div>{{columnOrderNameMap.value}}</div>
+                  <i class="fa fa-trash link-red padding-5" (click)="deleteColumn(title, columnOrderNameMap.key)"></i><br>
+                </div>
+              </div>
+            </td>
+            <td class="fields-column">
+              <div class="add-item">
+                <mat-form-field>
+                  <input matInput placeholder="Field" [disabled]="!hasColumn(title)" [(ngModel)]="newAttributeFields['newField' + i]">
+                  <!--                    <p class="error-message form-error font-weight-bold" *ngIf="data.isValid">Enter valid field</p>-->
+                </mat-form-field>
+                <button mat-raised-button class="btn-primary" matTooltip="Click to add a new field" (click)="addField(title, newAttributeFields['newField' + i]);">Add</button>
+              </div>
+              <div class="list-items">
+                <div class="list-item" *ngFor="let attributes of getAttributeFieldsForTitle(title)" [attr.title]="attributes.field">
+                  <div>{{attributes.field}}</div>
+                  <i class="fa fa-lightbulb-o padding-5" [style.color]="attributes.highlight ? 'orange' : 'grey'" (click)="attributes.highlight = !attributes.highlight"></i>
+                  <i class="fa fa-trash link-red padding-5" (click)="deleteField(attributes.titleOrder, attributes.fieldOrder)"></i><br>
+                </div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td [colSpan]="3" class="text-center">
+              <mat-form-field class="new-title">
+                <input matInput placeholder="Title" [(ngModel)]="newAttributeFields['newTitle']">
+              </mat-form-field>
+              <button mat-raised-button class="btn-primary padding-sides-45"
+                      matTooltip="Click to add new table/title for this exam"
+                      (click)="addTitle(newAttributeFields['newTitle'])">Add Table/Title</button>
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Remarks-->
+    <div class="block">
       <table>
         <tr>
           <td>Show Remarks</td>
@@ -126,11 +203,14 @@
         </tr>
       </table>
     </div>
+
+    <!-- Dialog Footer -->
     <div mat-dialog-actions class="dialog-footer">
       <button *ngIf="!this.data.grade" mat-stroked-button class="btn-primary-border padding-sides-45 primary-btn-blue" (click)="grade = undefined">Back</button>
       <button mat-raised-button class="btn-primary padding-sides-45" (click)="onSaveExamDetails()">Save</button>
       <button mat-stroked-button class="btn-primary-border padding-sides-45 primary-btn-blue" (click)="onCancelClick()">Close</button>
     </div>
+
   </ng-container>
 
 </div>
