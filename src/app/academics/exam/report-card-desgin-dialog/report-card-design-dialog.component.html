@@ -42,8 +42,20 @@
             <td class="center">
               <mat-checkbox [(ngModel)]="data.selected"></mat-checkbox>
             </td>
-            <td class="center text-left">Exam</td>
-            <td class="center text-left">Exam</td>
+            <td>
+              <mat-form-field >
+                <input matInput placeholder="Name" type="text" [disabled]="!data.selected" [(ngModel)]="data.name">
+                <p class="error-message form-error font-weight-bold" *ngIf="data.isNameInValid">Enter valid name</p>
+              </mat-form-field>
+            </td>
+            <td>
+              <mat-form-field >
+                <input matInput placeholder="Short Form" type="text" [disabled]="!data.selected" [(ngModel)]="data.shortForm">
+                <p class="error-message form-error font-weight-bold" *ngIf="data.isShortFormInValid">Enter valid short form</p>
+                <p class="error-message form-error font-weight-bold" *ngIf="data.isShortFormLengthInValid">
+                  Should not be more than 5 characters</p>
+              </mat-form-field>
+            </td>
             <td>
               <mat-form-field >
                 <input matInput placeholder="Marks" type="number" [disabled]="!data.selected" (change)="onMarksChange()" [(ngModel)]="data.marks">
@@ -52,8 +64,8 @@
             </td>
             <td>
               <mat-form-field >
-                <input matInput placeholder="Order" type="number" [(ngModel)]="data.order">
-                <p class="error-message form-error font-weight-bold" *ngIf="isScholasticOrderInValid">Enter valid order</p>
+                <input matInput placeholder="Order" type="number" [disabled]="!data.selected" [(ngModel)]="data.order">
+                <p class="error-message form-error font-weight-bold" *ngIf="data.selected && isScholasticOrderInValid">Enter valid order</p>
               </mat-form-field>
             </td>
           </tr>
@@ -144,9 +156,9 @@
         <table class="table table-bordered report-card-table">
           <thead>
           <tr>
-            <th>Title</th>
-            <th>Columns</th>
-            <th>Fields</th>
+            <th style="width: 20%">Title</th>
+            <th style="width: 30%">Columns</th>
+            <th style="width: 50%">Fields</th>
           </tr>
           </thead>
           <tbody>
