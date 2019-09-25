@@ -184,6 +184,7 @@ export class AttributesDialogComponent implements OnInit {
                 this.attributeIdWithMarks[attributeData.studentId][attributeData.attributeId]) {
                 this.attributeIdWithMarks[attributeData.studentId][attributeData.attributeId]['value'] = attributeData.value;
                 this.attributeIdWithMarks[attributeData.studentId][attributeData.attributeId]['valueCopy'] = attributeData.value;
+                this.attributeIdWithMarks[attributeData.studentId][attributeData.attributeId]['id'] = attributeData.id;
               }
             }
           });
@@ -205,7 +206,8 @@ export class AttributesDialogComponent implements OnInit {
           body.push({
             studentId,
             value: this.attributeIdWithMarks[studentId][attributeId].value,
-            attributeId
+            attributeId,
+            id: this.attributeIdWithMarks[studentId][attributeId].id,
           });
         }
       }
@@ -216,7 +218,7 @@ export class AttributesDialogComponent implements OnInit {
       requests.push(this.examService.createOrUpdateStudentAttributesForExam(body));
     }
     forkJoin(requests).subscribe((res) => {
-      this.toastr.success('Successfully add/updated attributes', 'Success', { closeButton: true });
+      this.toastr.success('Successfully added/updated attributes', 'Success', { closeButton: true });
     }, (err) => {
       this.toastr.error(err, 'Error', { closeButton: true });
       for (const studentId of students) {
