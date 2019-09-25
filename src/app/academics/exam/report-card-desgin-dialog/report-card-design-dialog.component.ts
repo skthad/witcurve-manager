@@ -7,6 +7,7 @@ import {SettingsService} from '../../../_service/settings.service';
 import {SyllabusService} from '../../../_service/syllabus.service';
 import {forkJoin} from 'rxjs';
 import {ConfirmationDialogComponent} from '../../../shared/confirmation-dialog/confirmation-dialog.component';
+import {AttributePreviewDialogComponent} from './attribute-preview-dialog/attribute-preview-dialog.component';
 
 @Component({
   selector: 'app-report-card-desgin-dialog',
@@ -57,6 +58,8 @@ export class ReportCardDesignDialogComponent implements OnInit {
   showRemarks = false;
   deleteManualEntriesIds = [];
   totalFieldObj;
+
+  isScholasticOrderInValid = false;
 
   constructor(
     public dialogRef: MatDialogRef<ReportCardDesignDialogComponent>,
@@ -111,7 +114,7 @@ export class ReportCardDesignDialogComponent implements OnInit {
           } else if (data.fieldType === 'REMARKS') {
             this.showRemarks = data.selected;
             hasRemarksField = true;
-          } else if (data.fieldType === 'MAIN') {
+          } else if (data.fieldType === 'MAIN' && data.selected) {
             totalMarks += data.marks;
           } else if (data.fieldType === 'TOTAL') {
             this.totalFieldObj = data;
@@ -151,7 +154,7 @@ export class ReportCardDesignDialogComponent implements OnInit {
   onMarksChange() {
     this.totalFieldObj.marks = 0;
     this.examReportDetails.forEach((data) => {
-      if (data.fieldType === 'MANUAL_ENTRY' || data.fieldType === 'MAIN') {
+      if (data.fieldType === 'MANUAL_ENTRY' || (data.fieldType === 'MAIN' && data.selected)) {
         if (data.marks > 0) {
           this.totalFieldObj.marks += data.marks;
         }
@@ -219,7 +222,7 @@ export class ReportCardDesignDialogComponent implements OnInit {
         } else {
           data.isNameInValid = false;
         }
-        if (!data.shortForm && data.fieldType !== 'MAIN') {
+        if (!data.shortForm) {
           data.isShortFormInValid = true;
           isValid = false;
         } else {
@@ -239,6 +242,16 @@ export class ReportCardDesignDialogComponent implements OnInit {
         }
       }
     });
+
+    const scholasticOrders = this.manualFields.concat(this.mainFields.filter((d) => d.selected)).map(entry => entry.order);
+    if (!this.hasUniqueElementsAndSequentialNumbers(scholasticOrders)) {
+      isValid = false;
+      this.isScholasticOrderInValid = true;
+      this.toastr.error('Order of active fields in scholastic section should be unique and sequential starting from 1', 'Error');
+    } else {
+      this.isScholasticOrderInValid = false;
+    }
+
     return isValid;
   }
 
@@ -246,7 +259,7 @@ export class ReportCardDesignDialogComponent implements OnInit {
     const dialogRef = this.dialog.open(ConfirmationDialogComponent, {
       width: '400px',
       data: 'Do you confirm updating the result structure, ' +
-        'manual entries which have been deleted can not be restored once result structure has been updated',
+        'unselected or deleted entries will remove the values already entered for this exam. Are you sure you want to continue?',
     });
 
     dialogRef.afterClosed().subscribe(result => {
@@ -254,7 +267,9 @@ export class ReportCardDesignDialogComponent implements OnInit {
         if (this.checkValidity()) {
           const data = [];
           this.examReportDetails.forEach((detail) => {
-            if (detail.fieldType === 'MANUAL_ENTRY' || detail.fieldType === 'MAIN' || detail.fieldType === 'ATTRIBUTES') {
+            if (detail.fieldType === 'MANUAL_ENTRY' || detail.fieldType === 'MAIN') {
+              data.push(detail);
+            } else if (detail.fieldType === 'ATTRIBUTES') {
               data.push(detail);
             } else if (detail.fieldType === 'NON_SCHOLASTIC') {
               detail.courseDTOs = this.nonScholasticCourses.filter(course => course.selected);
@@ -293,7 +308,7 @@ export class ReportCardDesignDialogComponent implements OnInit {
   }
 
   /*getters*/
-  get mailFields() {
+  get mainFields() {
     return this.examReportDetails.filter(field => field.fieldType === 'MAIN');
   }
 
@@ -352,15 +367,15 @@ export class ReportCardDesignDialogComponent implements OnInit {
   }
 
   addField(titleName, fieldName) {
+    const fieldOrder = this.getMax(this.attributeField.attributeDTOs.map(att => att.fieldOrder)) + 1;
     Object.keys(this.attributeField.attributeTitleColumnMap[titleName]).forEach(columnOrder => {
-
       const attributeDTO = {
         field: fieldName,
         title: titleName,
         column: this.attributeField.attributeTitleColumnMap[titleName][columnOrder],
         titleOrder: this.attributeField.attributeTitleOrderMap[titleName],
         columnOrder: parseInt(columnOrder, 10),
-        fieldOrder: this.getMax(this.attributeField.attributeDTOs.map(att => att.fieldOrder)) + 1
+        fieldOrder
       };
 
       // @ts-ignore
@@ -379,6 +394,9 @@ export class ReportCardDesignDialogComponent implements OnInit {
   addTitle(titleName) {
     if (!titleName || titleName === '') {
       this.toastr.error('Title cannot be empty', 'Error');
+      return;
+    } else if (this.attributeField.attributeTitles.indexOf(titleName) > -1) {
+      this.toastr.error('Title with same name already exists', 'Error');
       return;
     }
 
@@ -410,11 +428,40 @@ export class ReportCardDesignDialogComponent implements OnInit {
     return Math.max.apply(Math, array);
   }
 
+  hasUniqueElementsAndSequentialNumbers(array) {
+    if (array && array.length > 0) {
+      array.sort();
+
+      if (array[0] !== 1) {
+        return false;
+      }
+
+      for (let i = 0; i < array.length - 1; i++) {
+        if (array[i] !== (array[i + 1] - 1)) {
+          return false;
+        }
+      }
+    }
+    return true;
+  }
+
   groupBy(array, property) {
     return array.reduce(function(rv, x) {
       (rv[x[property]] = rv[x[property]] || []).push(x);
       return rv;
     }, {});
+  }
+
+  previewAttribute(titleName) {
+    const attributes = this.attributeField.attributeDTOs.filter(att => att.title === titleName);
+
+    const dialogRef = this.dialog.open(AttributePreviewDialogComponent, {
+      width: '1000px',
+      data: {
+        title: titleName,
+        attributes
+      },
+    });
   }
 
   onCancelClick(): void {
