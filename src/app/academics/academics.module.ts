@@ -41,6 +41,7 @@ import {
   PeriodicTestSyllabusDialogComponent
 } from './periodic-tests/list-periodic-tests/periodic-test-syllabus/periodic-test-syllabus-dialog.component';
 import { ReportCardDesignDialogComponent } from './exam/report-card-desgin-dialog/report-card-design-dialog.component';
+import { AttributePreviewDialogComponent } from './exam/report-card-desgin-dialog/attribute-preview-dialog/attribute-preview-dialog.component';
 
 @NgModule({
   imports: [
@@ -87,10 +88,12 @@ import { ReportCardDesignDialogComponent } from './exam/report-card-desgin-dialo
     CreatePeriodicTestsComponent,
     PeriodicResultsDialogComponent,
     PeriodicTestSyllabusDialogComponent,
-    ReportCardDesignDialogComponent
+    ReportCardDesignDialogComponent,
+    AttributePreviewDialogComponent
   ],
   entryComponents: [CourseAllocationDialogComponent, ExamSyllabusDialogComponent, PeriodicResultsDialogComponent,
-    PeriodicTestSyllabusDialogComponent, TestCourseAllocationDialogComponent, ReportCardDesignDialogComponent],
+    PeriodicTestSyllabusDialogComponent, TestCourseAllocationDialogComponent, ReportCardDesignDialogComponent,
+    AttributePreviewDialogComponent],
   exports: [FormsModule, ReactiveFormsModule],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
