@@ -12,6 +12,7 @@ import {GlobalService} from '../../_service/global.service';
 import {AuthoritiesService} from '../../_service/authorities.service';
 import {RemarksDialogComponent} from './remarks-dialog/remarks-dialog.component';
 import {ExamReportResultsDialogComponent} from './exam-report-results-dialog/exam-report-results-dialog.component';
+import {AttributesDialogComponent} from './attributes-dialog/attributes-dialog.component';
 
 @Component({
   selector: 'app-results',
@@ -193,6 +194,26 @@ export class ResultsComponent implements OnInit {
     });
   }
 
+  viewOrAddAttributes(testOrExam, remarkType) {
+    const dialogRef = this.dialog.open(AttributesDialogComponent, {
+      disableClose: true,
+      width: '100%',
+      maxWidth: '100%',
+      data: {
+        testOrExam,
+        isTeachingStaff: this.isTeachingStaff,
+        classTeacherStandard: this.classTeacherStandard,
+        remarkType,
+      }
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        console.log('Marks Posted');
+      }
+    });
+  }
+
   tabChanged(ev) {
     if (ev.index === 0) {
       this.getExams();
@@ -206,6 +227,14 @@ export class ResultsComponent implements OnInit {
     return !this.isTeachingStaff ? true :
       this.classTeacherStandard &&
       (isExam ? this.globalService.haveCommonElements([this.classTeacherStandard.grade], testOrExam.remarksGrades) :
+        this.globalService.haveCommonElements([this.classTeacherStandard.grade], testOrExam.grades));
+  }
+
+  viewAttributesBtn(testOrExam, isExam = false) {
+    // @todo use classTeacher check
+    return !this.isTeachingStaff ? true :
+      this.classTeacherStandard &&
+      (isExam ? this.globalService.haveCommonElements([this.classTeacherStandard.grade], testOrExam.attributesGrades) :
         this.globalService.haveCommonElements([this.classTeacherStandard.grade], testOrExam.grades));
   }
 
