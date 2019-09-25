@@ -7,6 +7,7 @@ import {SettingsService} from '../../../_service/settings.service';
 import {SyllabusService} from '../../../_service/syllabus.service';
 import {forkJoin} from 'rxjs';
 import {ConfirmationDialogComponent} from '../../../shared/confirmation-dialog/confirmation-dialog.component';
+import {AttributePreviewDialogComponent} from './attribute-preview-dialog/attribute-preview-dialog.component';
 
 @Component({
   selector: 'app-report-card-desgin-dialog',
@@ -57,6 +58,8 @@ export class ReportCardDesignDialogComponent implements OnInit {
   showRemarks = false;
   deleteManualEntriesIds = [];
   totalFieldObj;
+
+  isScholasticOrderInValid = false;
 
   constructor(
     public dialogRef: MatDialogRef<ReportCardDesignDialogComponent>,
@@ -239,6 +242,16 @@ export class ReportCardDesignDialogComponent implements OnInit {
         }
       }
     });
+
+    const scholasticOrders = this.mainFields.concat(this.manualFields).map(entry => entry.order);
+    if (!this.hasUniqueElementsAndSequentialNumbers(scholasticOrders)) {
+      isValid = false;
+      this.isScholasticOrderInValid = true;
+      this.toastr.error('Order in scholastic section should be unique and sequential', 'Error');
+    } else {
+      this.isScholasticOrderInValid = false;
+    }
+
     return isValid;
   }
 
@@ -293,7 +306,7 @@ export class ReportCardDesignDialogComponent implements OnInit {
   }
 
   /*getters*/
-  get mailFields() {
+  get mainFields() {
     return this.examReportDetails.filter(field => field.fieldType === 'MAIN');
   }
 
@@ -380,6 +393,9 @@ export class ReportCardDesignDialogComponent implements OnInit {
     if (!titleName || titleName === '') {
       this.toastr.error('Title cannot be empty', 'Error');
       return;
+    } else if (this.attributeField.attributeTitles.indexOf(titleName) > -1) {
+      this.toastr.error('Title with same name already exists', 'Error');
+      return;
     }
 
     this.attributeField.attributeTitles.push(titleName);
@@ -410,11 +426,35 @@ export class ReportCardDesignDialogComponent implements OnInit {
     return Math.max.apply(Math, array);
   }
 
+  hasUniqueElementsAndSequentialNumbers(array) {
+    array.sort();
+
+    for (let i = 0; i < array.length - 1; i++) {
+        if (array[i] !== (array[i + 1] - 1)) {
+          return false;
+        }
+    }
+
+    return true;
+  }
+
   groupBy(array, property) {
     return array.reduce(function(rv, x) {
       (rv[x[property]] = rv[x[property]] || []).push(x);
       return rv;
     }, {});
+  }
+
+  previewAttribute(titleName) {
+    const attributes = this.attributeField.attributeDTOs.filter(att => att.title === titleName);
+
+    const dialogRef = this.dialog.open(AttributePreviewDialogComponent, {
+      width: '1000px',
+      data: {
+        title: titleName,
+        attributes
+      },
+    });
   }
 
   onCancelClick(): void {

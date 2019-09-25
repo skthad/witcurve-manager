@@ -31,12 +31,13 @@
         <tr>
           <th style="width: 10%"></th>
           <th style="width: 40%">Name</th>
-          <th style="width: 20%">Short Form Notation</th>
-          <th style="width: 20%">Marks</th>
+          <th style="width: 15%">Short Form Notation</th>
+          <th style="width: 15%">Marks</th>
+          <th style="width: 10%">Order</th>
         </tr>
         </thead>
         <tbody>
-        <ng-container *ngFor="let data of mailFields; let $i = index">
+        <ng-container *ngFor="let data of mainFields; let $i = index">
           <tr>
             <td class="center">
               <mat-checkbox [(ngModel)]="data.selected"></mat-checkbox>
@@ -47,6 +48,12 @@
               <mat-form-field >
                 <input matInput placeholder="Marks" type="number" [disabled]="!data.selected" (change)="onMarksChange()" [(ngModel)]="data.marks">
                 <p class="error-message form-error font-weight-bold" *ngIf="data.isMarksInValid">Enter valid marks</p>
+              </mat-form-field>
+            </td>
+            <td>
+              <mat-form-field >
+                <input matInput placeholder="Order" type="number" [(ngModel)]="data.order">
+                <p class="error-message form-error font-weight-bold" *ngIf="isScholasticOrderInValid">Enter valid order</p>
               </mat-form-field>
             </td>
           </tr>
@@ -80,6 +87,12 @@
               <mat-form-field >
                 <input matInput placeholder="Marks" type="number" (change)="onMarksChange()" [(ngModel)]="data.marks">
                 <p class="error-message form-error font-weight-bold" *ngIf="data.isMarksInValid">Enter valid marks</p>
+              </mat-form-field>
+            </td>
+            <td>
+              <mat-form-field >
+                <input matInput placeholder="Order" type="number" [(ngModel)]="data.order">
+                <p class="error-message form-error font-weight-bold" *ngIf="isScholasticOrderInValid">Enter valid order</p>
               </mat-form-field>
             </td>
           </tr>
@@ -142,7 +155,7 @@
               {{title}}
               <span class="pull-right">
                   <i class="fa fa-trash link-red padding-5" (click)="deleteTitle(title)"></i>
-                  <i class="fa fa-eye link padding-5"></i>
+                  <i class="fa fa-eye link padding-5" (click)="previewAttribute(title)"></i>
                 </span>
             </td>
             <td class="columns-column">
