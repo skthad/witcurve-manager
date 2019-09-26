@@ -27,6 +27,16 @@ import {GlobalService} from '../../../_service/global.service';
     .active-student-div {
       background-color: #60C0FE;
     }
+    tr {
+      height: 25px;
+    }
+    td {
+      padding: 0 0 0 10px;
+    }
+    td.highlighted {
+      font-weight: bold;
+      size: 20px;
+    }
   `]
 })
 export class AttributesDialogComponent implements OnInit {
@@ -52,10 +62,9 @@ export class AttributesDialogComponent implements OnInit {
   attributeIdWithMarks = {};
   /***{title: {filed: {column: id}}}***/
   attributeTitlesMap = {};
+  attributeTitlesMap2 = {};
 
   attributeTitles = [];
-  attributeTitleColumnMap = {};
-  attributeTitleRowsMap = {};
 
   constructor(
     public dialogRef: MatDialogRef<AttributesDialogComponent>,
@@ -95,8 +104,6 @@ export class AttributesDialogComponent implements OnInit {
     this.isStudentsAvailable = false;
     this.studentList = [];
     this.attributeTitles = [];
-    this.attributeTitleColumnMap = {};
-    this.attributeTitleRowsMap = {};
   }
 
   sectionChanged($event) {
@@ -121,6 +128,13 @@ export class AttributesDialogComponent implements OnInit {
     this.selectedStudentId = student.id;
   }
 
+  groupBy(array, property) {
+    return array.reduce(function(rv, x) {
+      (rv[x[property]] = rv[x[property]] || []).push(x);
+      return rv;
+    }, {});
+  }
+
   populateStudentList() {
     this.isStudentsAvailable = false;
     this.studentList = [];
@@ -139,45 +153,46 @@ export class AttributesDialogComponent implements OnInit {
         if (res[1] && res[1].length > 0 && res[1][0] && res[1][0].attributeDTOs && res[1][0].attributeDTOs.length > 0) {
           this.attributeTitles = res[1][0].attributeTitles;
           for (const attributeTitle of this.attributeTitles) {
-            if (!this.attributeTitleColumnMap[attributeTitle]) {
-              this.attributeTitleColumnMap[attributeTitle] = [];
-            }
-            const columns = res[1][0].attributeTitleColumnMap[attributeTitle];
-            if (columns) {
-              for (const columnOrder of Object.keys(columns)) {
-                this.attributeTitleColumnMap[attributeTitle].push(columns[columnOrder]);
-              }
-            }
-          }
-          this.selectedRcdId = res[1][0].attributeDTOs[0].rcdId;
-          for (const attributeDTO of res[1][0].attributeDTOs) {
-            if (this.attributeTitleColumnMap[attributeDTO.title]) {
-              if (!this.attributeTitlesMap[attributeDTO.title]) {
-                this.attributeTitlesMap[attributeDTO.title] = {};
-                this.attributeTitleRowsMap[attributeDTO.title] = [];
-              }
-              if (!this.attributeTitlesMap[attributeDTO.title][attributeDTO.field]) {
-                this.attributeTitlesMap[attributeDTO.title][attributeDTO.field] = {};
-              }
-              if (!this.attributeTitleRowsMap[attributeDTO.title].includes(attributeDTO.field)) {
-                this.attributeTitleRowsMap[attributeDTO.title].push(attributeDTO.field);
-              }
-              if (!this.attributeTitlesMap[attributeDTO.title][attributeDTO.field][attributeDTO.column]) {
-                this.attributeTitlesMap[attributeDTO.title][attributeDTO.field][attributeDTO.column] = attributeDTO.id;
-              }
+            const attributes = res[1][0].attributeDTOs.filter(att => att.title === attributeTitle);
+
+            const attributesGroupByField = this.groupBy(attributes, 'fieldOrder');
+            const columns = attributesGroupByField[Object.keys(attributesGroupByField)[0]].map(att => {
+              return {
+                order: att.columnOrder,
+                name: att.column,
+                highlighted: att.highlight,
+              };
+            });
+            columns.sort((a, b) => a.order - b.order);
+
+            const attributesGroupByColumns = this.groupBy(attributes, 'columnOrder');
+            const fields = attributesGroupByColumns[Object.keys(attributesGroupByColumns)[0]].map(att => {
+              return {
+                order: att.fieldOrder,
+                name: att.field,
+                highlighted: att.highlight,
+                attributeId: att.id,
+              };
+            });
+            fields.sort((a, b) => a.order - b.order);
+            fields.map((field) => {
               for (const student of this.studentList) {
                 if (!this.attributeIdWithMarks[student.id]) {
                   this.attributeIdWithMarks[student.id] = {};
                 }
-                this.attributeIdWithMarks[student.id][attributeDTO.id] = {
-                  studentId: student.id,
+                this.attributeIdWithMarks[student.id][field.attributeId] = {
                   value: '',
-                  valueCopy: '',
-                  attributeId: attributeDTO.id,
+                  valueCopy: ''
                 };
               }
-            }
+            });
+            this.attributeTitlesMap2[attributeTitle] = {
+              columns,
+              fields
+            };
           }
+          console.log(this.attributeIdWithMarks);
+          this.selectedRcdId = res[1][0].attributeDTOs[0].rcdId;
           this.updateAttributes();
         }
       } else {
@@ -209,7 +224,7 @@ export class AttributesDialogComponent implements OnInit {
         if (this.attributeIdWithMarks[studentId][attributeId].value !== this.attributeIdWithMarks[studentId][attributeId].valueCopy) {
           body.push({
             studentId,
-            value: this.attributeIdWithMarks[studentId][attributeId].value ? this.attributeIdWithMarks[studentId][attributeId].value: '',
+            value: this.attributeIdWithMarks[studentId][attributeId].value ? this.attributeIdWithMarks[studentId][attributeId].value : '',
             attributeId,
             id: this.attributeIdWithMarks[studentId][attributeId].id,
           });
