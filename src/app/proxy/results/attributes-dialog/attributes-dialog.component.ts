@@ -53,9 +53,9 @@ export class AttributesDialogComponent implements OnInit {
   /***{title: {filed: {column: id}}}***/
   attributeTitlesMap = {};
 
-  attributeTitles;
-  attributeTitleColumnMap;
-  attributeTitleRowsMap;
+  attributeTitles = [];
+  attributeTitleColumnMap = {};
+  attributeTitleRowsMap = {};
 
   constructor(
     public dialogRef: MatDialogRef<AttributesDialogComponent>,
@@ -136,7 +136,7 @@ export class AttributesDialogComponent implements OnInit {
       if (res[0]) {
         this.isStudentsAvailable = res[0].length === 0;
         this.studentList = res[0];
-        if (res[1] && res[1].length > 0 && res[1][0].attributeDTOs && res[1][0].attributeDTOs.length > 0) {
+        if (res[1] && res[1].length > 0 && res[1][0] && res[1][0].attributeDTOs && res[1][0].attributeDTOs.length > 0) {
           this.attributeTitles = res[1][0].attributeTitles;
           for (const attributeTitle of this.attributeTitles) {
             if (!this.attributeTitleColumnMap[attributeTitle]) {
@@ -178,21 +178,25 @@ export class AttributesDialogComponent implements OnInit {
               }
             }
           }
-          this.examService.getAttributeValuesByRcdId(this.selectedRcdId).subscribe((attributesData) => {
-            for (const attributeData of attributesData) {
-              if (this.attributeIdWithMarks[attributeData.studentId] &&
-                this.attributeIdWithMarks[attributeData.studentId][attributeData.attributeId]) {
-                this.attributeIdWithMarks[attributeData.studentId][attributeData.attributeId]['value'] = attributeData.value;
-                this.attributeIdWithMarks[attributeData.studentId][attributeData.attributeId]['valueCopy'] = attributeData.value;
-                this.attributeIdWithMarks[attributeData.studentId][attributeData.attributeId]['id'] = attributeData.id;
-              }
-            }
-          });
+          this.updateAttributes();
         }
       } else {
         this.isStudentsAvailable = false;
       }
       this.isLoading = false;
+    });
+  }
+
+  updateAttributes() {
+    this.examService.getAttributeValuesByRcdId(this.selectedRcdId).subscribe((attributesData) => {
+      for (const attributeData of attributesData) {
+        if (this.attributeIdWithMarks[attributeData.studentId] &&
+          this.attributeIdWithMarks[attributeData.studentId][attributeData.attributeId]) {
+          this.attributeIdWithMarks[attributeData.studentId][attributeData.attributeId]['value'] = attributeData.value;
+          this.attributeIdWithMarks[attributeData.studentId][attributeData.attributeId]['valueCopy'] = attributeData.value;
+          this.attributeIdWithMarks[attributeData.studentId][attributeData.attributeId]['id'] = attributeData.id;
+        }
+      }
     });
   }
 
@@ -219,7 +223,7 @@ export class AttributesDialogComponent implements OnInit {
     }
     forkJoin(requests).subscribe((res) => {
       this.toastr.success('Successfully added/updated attributes', 'Success', { closeButton: true });
-      this.selectedStandard(this.selectedStudentId);
+      this.updateAttributes();
     }, (err) => {
       this.toastr.error(err, 'Error', { closeButton: true });
       for (const studentId of students) {
