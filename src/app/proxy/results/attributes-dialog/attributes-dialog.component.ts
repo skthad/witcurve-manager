@@ -219,6 +219,7 @@ export class AttributesDialogComponent implements OnInit {
     }
     forkJoin(requests).subscribe((res) => {
       this.toastr.success('Successfully added/updated attributes', 'Success', { closeButton: true });
+      this.selectedStandard(this.selectedStudentId);
     }, (err) => {
       this.toastr.error(err, 'Error', { closeButton: true });
       for (const studentId of students) {

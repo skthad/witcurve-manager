@@ -1,18 +1,22 @@
 <div style="overflow-y: auto; height: 90vh; overflow-x: hidden;" class="exam-report-results-dialog">
   <p class="text-center font-18"><b>{{exam.name}}</b></p>
   <ng-container *ngIf="!openStandardStudentResultsDetails">
-    <div *ngFor="let grade of getObjectKeys(examCoursesObject)">
-      <b>Grade: {{grade}}</b>
-      <p class="margin-left-15" style="padding-left: 5px; margin-bottom: 0"><b>Scholastic Courses</b></p>
-      <div class="margin-left-15" *ngFor="let courseId of getObjectKeys(examCoursesObject[grade])">
-        <div style="display: flex;">
-          <ng-container *ngFor="let ecd of examCoursesObject[grade][courseId]">
-            <div class="exam-standard-course-label btn-primary pointer" (click)="selectExamCourse(ecd)">
-              {{grade}} {{ecd.standard.section}} - {{ecd.course.displayName}} ({{ecd.course.courseCode}})
+    <div *ngFor="let grade of examGrades">
+      <ng-container *ngIf="examCoursesObject[grade] || (examNonScholasticCoursesWithGrade[grade] && getObjectKeys(examNonScholasticCoursesWithGrade[grade]).length > 0)">
+        <b>Grade: {{grade}}</b>
+        <ng-container *ngIf="examCoursesObject[grade]">
+          <p class="margin-left-15" style="padding-left: 5px; margin-bottom: 0"><b>Scholastic Courses</b></p>
+          <div class="margin-left-15" *ngFor="let courseId of getObjectKeys(examCoursesObject[grade])">
+            <div style="display: flex;">
+              <ng-container *ngFor="let ecd of examCoursesObject[grade][courseId]">
+                <div class="exam-standard-course-label btn-primary pointer" (click)="selectExamCourse(ecd)">
+                  {{grade}} {{ecd.standard.section}} - {{ecd.course.displayName}} ({{ecd.course.courseCode}})
+                </div>
+              </ng-container>
             </div>
-          </ng-container>
-        </div>
-      </div>
+          </div>
+        </ng-container>
+      </ng-container>
       <ng-container *ngIf="examNonScholasticCoursesWithGrade[grade] && getObjectKeys(examNonScholasticCoursesWithGrade[grade]).length > 0">
         <p class="margin-left-15" style="padding-left: 5px; margin-bottom: 0"><b>Non-Scholastic Courses</b></p>
         <div class="margin-left-15" *ngFor="let courseId of getObjectKeys(examNonScholasticCoursesWithGrade[grade])">

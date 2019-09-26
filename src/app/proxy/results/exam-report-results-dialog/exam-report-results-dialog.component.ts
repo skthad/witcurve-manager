@@ -159,6 +159,8 @@ export class ExamReportResultsDialogComponent implements OnInit {
           }
         });
       });
+      console.log(this.examCoursesObject);
+      console.log(this.examNonScholasticCoursesWithGrade);
     }, err => {
       this.toastr.error(err, 'Error', { closeButton: true });
       this.onCancelClick();
