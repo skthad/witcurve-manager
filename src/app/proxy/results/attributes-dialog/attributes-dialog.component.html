@@ -42,6 +42,18 @@
     </div>
     <div style="margin-left: 15px;flex: 1;">
       <div *ngIf="selectedStandardId && selectedStudentId && !isLoading">
+        <div style="display: flex; justify-content: space-between;width: 95%;margin-bottom: 10px;font-size: 18px;">
+          <div style="flex: 1;">
+            <b>{{selectedStudent.firstName}} {{selectedStudent.middleName ? selectedStudent.middleName : '' }}
+              {{selectedStudent.lastName}}</b>
+          </div>
+          <div>
+            <b>Roll No: </b>{{selectedStudent.rollNo}}
+          </div>
+          <div>
+
+          </div>
+        </div>
         <ng-container *ngIf="studentList && studentList.length > 0">
           <ng-container *ngFor="let attributeTitle of attributeTitles">
             <table class="table table-bordered" style="width: 95%; margin-bottom: 30px;"
