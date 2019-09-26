@@ -164,12 +164,14 @@ export class AttributesDialogComponent implements OnInit {
                 order: att.columnOrder,
                 name: att.column,
                 highlighted: att.highlight,
+                attributeId: att.id,
               };
             });
             columns.sort((a, b) => a.order - b.order);
 
             const attributesGroupByColumns = this.groupBy(attributes, 'columnOrder');
-            const fields = attributesGroupByColumns[Object.keys(attributesGroupByColumns)[0]].map(att => {
+            const columnOrders = Object.keys(attributesGroupByColumns);
+            const fields = attributesGroupByColumns[columnOrders[0]].map(att => {
               return {
                 order: att.fieldOrder,
                 name: att.field,
@@ -177,24 +179,29 @@ export class AttributesDialogComponent implements OnInit {
                 attributeId: att.id,
               };
             });
-            fields.sort((a, b) => a.order - b.order);
-            fields.map((field) => {
-              for (const student of this.studentList) {
-                if (!this.attributeIdWithMarks[student.id]) {
-                  this.attributeIdWithMarks[student.id] = {};
-                }
-                this.attributeIdWithMarks[student.id][field.attributeId] = {
-                  value: '',
-                  valueCopy: ''
-                };
+            fields.map((field, index) => {
+              field.columns = [];
+              for (const column of columnOrders) {
+                field.columns.push(attributesGroupByColumns[column][index]);
               }
             });
+            fields.sort((a, b) => a.order - b.order);
             this.attributeTitlesMap2[attributeTitle] = {
               columns,
               fields
             };
           }
-          console.log(this.attributeIdWithMarks);
+          res[1][0].attributeDTOs.map((attr) => {
+            for (const student of this.studentList) {
+              if (!this.attributeIdWithMarks[student.id]) {
+                this.attributeIdWithMarks[student.id] = {};
+              }
+              this.attributeIdWithMarks[student.id][attr.id] = {
+                value: '',
+                valueCopy: ''
+              };
+            }
+          });
           this.selectedRcdId = res[1][0].attributeDTOs[0].rcdId;
           this.updateAttributes();
         }

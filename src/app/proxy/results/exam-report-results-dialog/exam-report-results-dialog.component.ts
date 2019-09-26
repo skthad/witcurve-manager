@@ -371,10 +371,9 @@ export class ExamReportResultsDialogComponent implements OnInit {
         }
       }
     }
-    if (!hasError && studentsMarksObj.length > 0) {
+    if (!hasError && (studentsMarksObj.length > 0 || this.deleteManualEntryStudentMarksIds.length > 0)) {
       this.examService.createStudentMarksForExamMByCourseIdAndRcdId(studentsMarksObj, data.id, this.selectedEcd.course.id)
         .subscribe((res) => {
-          console.log(this.deleteManualEntryStudentMarksIds);
           if (this.deleteManualEntryStudentMarksIds.length > 0) {
             this.examService.deleteStudentMarks(this.deleteManualEntryStudentMarksIds).subscribe(() => {
               data.isEdit = false;
@@ -415,7 +414,7 @@ export class ExamReportResultsDialogComponent implements OnInit {
         }
       }
     }
-    if (!hasError && studentsMarksObj.length > 0) {
+    if (!hasError && (studentsMarksObj.length > 0 || this.deleteMainStudentMarksIds.length > 0)) {
       this.examService.createStudentMarksForExamMByCourseIdAndRcdId(studentsMarksObj, rcdId, courseId)
         .subscribe((res) => {
           if (this.deleteMainStudentMarksIds.length > 0) {
