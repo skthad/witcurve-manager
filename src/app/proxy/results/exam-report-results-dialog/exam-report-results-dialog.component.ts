@@ -43,6 +43,9 @@ export class ExamReportResultsDialogComponent implements OnInit {
   /***{grade: [array of non scholastic courses]}***/
   examNonScholasticCoursesWithGrade = {};
 
+  /****{orderNum: examReportDetailsObj}*/
+  examReportMainAndManualEntryDetails = {};
+  mainAndManualEntryOrderList = [];
   examReportManualEntryDetails = [];
   /***{grade: examReportManualEntryDetails}*/
   examReportManualEntryDetailsWithGrade = {};
@@ -52,6 +55,7 @@ export class ExamReportResultsDialogComponent implements OnInit {
   selectedNonScholasticCourseDTO;
   selectedCourseLabel = '';
   isMarksEdit = false;
+  /***In report card settings main marks can unselected, so checking it with this***/
   isMainResultsSelected = true;
   selectedFullMarks;
   reportCardSettingsAdded = true;
@@ -129,7 +133,9 @@ export class ExamReportResultsDialogComponent implements OnInit {
             this.examMainMarksDetailsWithGrade[grade] = {
               fullMarks: data.marks,
               rcdId: data.id,
-              selected: data.selected
+              selected: data.selected,
+              order: data.order,
+              fieldType: 'MAIN',
             };
           } else if (data.fieldType === 'NON_SCHOLASTIC') {
             if (data.courseDTOs && data.courseDTOs.length > 0) {
@@ -254,6 +260,8 @@ export class ExamReportResultsDialogComponent implements OnInit {
     this.openStandardStudentResultsDetails = true;
     this.isStudentsAvailable = false;
     this.studentList = [];
+    this.mainAndManualEntryOrderList = [];
+    this.examReportMainAndManualEntryDetails = {};
     if (this.examMainMarksDetailsWithGrade[ecd.gsd.grade]) {
       this.isMainResultsSelected = this.examMainMarksDetailsWithGrade[ecd.gsd.grade]['selected'];
       this.selectedFullMarks = this.examMainMarksDetailsWithGrade[ecd.gsd.grade]['fullMarks'];
@@ -262,12 +270,22 @@ export class ExamReportResultsDialogComponent implements OnInit {
       } else {
         this.examReportManualEntryDetails = [];
       }
+      for (const de of this.examReportManualEntryDetails) {
+        this.examReportMainAndManualEntryDetails[de.order] = de;
+        if (!this.mainAndManualEntryOrderList.includes(de.order)) {
+          this.mainAndManualEntryOrderList.push(de.order);
+        }
+      }
     } else {
       this.reportCardSettingsAdded = false;
     }
     this.studentIdsWithMarksAndCourses = {};
     if (this.examMainMarksDetailsWithGrade[ecd.gsd.grade]) {
-      const rcdId = this.examMainMarksDetailsWithGrade[ecd.gsd.grade]['rcdId'];
+      const mainCourseObj = this.examMainMarksDetailsWithGrade[ecd.gsd.grade];
+      this.mainAndManualEntryOrderList.push(mainCourseObj.order);
+      this.mainAndManualEntryOrderList.sort((a, b) => parseInt(a, 10) - parseInt(b, 10));
+      this.examReportMainAndManualEntryDetails[mainCourseObj.order] = mainCourseObj;
+      const rcdId = mainCourseObj['rcdId'];
       const requests = [
         this.studentService.getStudentByStandardIdAndCourseId(ecd.standard.id, ecd.course.id),
         this.examService.getStudentMarksByExamIdStandardIdAndRcdIdAndCourseId(this.examId, ecd.standard.id, rcdId, ecd.course.id)
@@ -430,6 +448,7 @@ export class ExamReportResultsDialogComponent implements OnInit {
     this.selectedNonScholasticCourseDTO = null;
     this.selectedCourseLabel = '';
     this.examReportManualEntryDetails = [];
+    this.examReportMainAndManualEntryDetails = {};
   }
 
   getObjectKeys(obj) {

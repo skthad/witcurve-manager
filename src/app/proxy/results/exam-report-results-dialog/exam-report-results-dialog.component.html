@@ -44,35 +44,57 @@
         <tr>
           <th>Roll No</th>
           <th>Name</th>
-          <th *ngIf="isMainResultsSelected">
-            <div class="subject-header">
-              <div *ngIf="selectedEcd">
-                {{selectedEcd.course.displayName}} {{selectedEcd.course.courseCode}} ({{selectedFullMarks}})
-              </div>
-              <div *ngIf="selectedNonScholasticCourseDTO">
-                {{selectedNonScholasticCourseDTO.displayName}} {{selectedNonScholasticCourseDTO.courseCode}} ({{selectedFullMarks}})
-              </div>
-              <div>
+          <ng-container *ngIf="!isNonScholasticCourseSelected">
+            <th *ngFor="let order of mainAndManualEntryOrderList">
+              <ng-container *ngIf="isMainResultsSelected &&
+                examReportMainAndManualEntryDetails[order].fieldType &&
+                examReportMainAndManualEntryDetails[order].fieldType === 'MAIN'">
+                <div class="subject-header">
+                  <div *ngIf="selectedEcd">
+                    {{selectedEcd.course.displayName}} {{selectedEcd.course.courseCode}} ({{selectedFullMarks}})
+                  </div>
+                  <div>
                     <span *ngIf="!isMarksEdit" class="save-att" style="padding: 5px;" matTooltip="Add/Edit Marks" (click)="isMarksEdit = true">
                       <i class="fa fa-pencil"></i>&nbsp;Add/Edit Marks</span>
 
-                <span *ngIf="isMarksEdit" class="save-att" matTooltip="Save Marks" (click)="saveCourseMarks()">
+                    <span *ngIf="isMarksEdit" class="save-att" matTooltip="Save Marks" (click)="saveCourseMarks()">
                     <i class="fa fa-save"></i>&nbsp;Save Marks</span>
-              </div>
-            </div>
-          </th>
-          <ng-container *ngIf="studentList && studentList.length > 0 && !isNonScholasticCourseSelected">
-            <ng-container *ngFor="let data of examReportManualEntryDetails">
-              <th *ngIf="data.fieldType === 'MANUAL_ENTRY'">
-                <div>{{data.shortForm}} ({{data.marks}})</div>
+                  </div>
+                </div>
+              </ng-container>
+              <!--Manual entry fields here-->
+              <ng-container *ngIf="examReportMainAndManualEntryDetails[order].fieldType &&
+                    examReportMainAndManualEntryDetails[order].fieldType === 'MANUAL_ENTRY'">
+                <div>{{examReportMainAndManualEntryDetails[order].shortForm}} ({{examReportMainAndManualEntryDetails[order].marks}})</div>
                 <div>
-                    <span *ngIf="!data.isEdit" class="save-att" style="padding: 5px;" matTooltip="Edit {{data.name}} Marks" (click)="data.isEdit = true">
+                    <span *ngIf="!examReportMainAndManualEntryDetails[order].isEdit" class="save-att"
+                          style="padding: 5px;" matTooltip="Edit {{examReportMainAndManualEntryDetails[order].name}} Marks"
+                          (click)="examReportMainAndManualEntryDetails[order].isEdit = true">
                       <i class="fa fa-pencil"></i>&nbsp;Edit</span>
-                  <span *ngIf="data.isEdit" class="save-att" style="padding: 5px;" matTooltip="Save {{data.name}} Marks" (click)="saveStudentManualEntryMarks(data)">
+                  <span *ngIf="examReportMainAndManualEntryDetails[order].isEdit" class="save-att"
+                        style="padding: 5px;" matTooltip="Save {{examReportMainAndManualEntryDetails[order].name}} Marks"
+                        (click)="saveStudentManualEntryMarks(examReportMainAndManualEntryDetails[order])">
                       <i class="fa fa-save"></i>&nbsp;Save</span>
                 </div>
-              </th>
-            </ng-container>
+              </ng-container>
+            </th>
+          </ng-container>
+          <!--This is for non scholastic subject-->
+          <ng-container *ngIf="isNonScholasticCourseSelected && isMainResultsSelected">
+            <th>
+              <div class="subject-header">
+                <div *ngIf="selectedNonScholasticCourseDTO">
+                  {{selectedNonScholasticCourseDTO.displayName}} {{selectedNonScholasticCourseDTO.courseCode}} ({{selectedFullMarks}})
+                </div>
+                <div>
+                    <span *ngIf="!isMarksEdit" class="save-att" style="padding: 5px;" matTooltip="Add/Edit Marks" (click)="isMarksEdit = true">
+                      <i class="fa fa-pencil"></i>&nbsp;Add/Edit Marks</span>
+
+                  <span *ngIf="isMarksEdit" class="save-att" matTooltip="Save Marks" (click)="saveCourseMarks()">
+                    <i class="fa fa-save"></i>&nbsp;Save Marks</span>
+                </div>
+              </div>
+            </th>
           </ng-container>
         </tr>
         </thead>
@@ -86,36 +108,55 @@
               {{student.firstName}} {{student.middleName ? student.middleName : '' }}
               {{student.lastName}}
             </td>
-            <td class="course-mark-td" *ngIf="isMainResultsSelected">
+            <ng-container *ngIf="!isNonScholasticCourseSelected">
+              <td *ngFor="let order of mainAndManualEntryOrderList">
+                <ng-container *ngIf="isMainResultsSelected &&
+                examReportMainAndManualEntryDetails[order].fieldType &&
+                examReportMainAndManualEntryDetails[order].fieldType === 'MAIN'">
+                  <ng-container *ngIf="(studentIdsWithMarksAndCourses[student.id].marks ||
+                      studentIdsWithMarksAndCourses[student.id].marks === 0) && !isMarksEdit">
+                    {{studentIdsWithMarksAndCourses[student.id].marks}}
+                  </ng-container>
+                  <ng-container *ngIf="!studentIdsWithMarksAndCourses[student.id].marks &&
+                    studentIdsWithMarksAndCourses[student.id].marks !== 0 && !isMarksEdit">
+                    ---
+                  </ng-container>
+                  <ng-container *ngIf="isMarksEdit">
+                    <input type="number" class="course-marks" [min]="0" [max]="selectedFullMarks"
+                           [(ngModel)]="studentIdsWithMarksAndCourses[student.id].marks" />
+                  </ng-container>
+                </ng-container>
+                <!--Manual entry fields here-->
+                <ng-container *ngIf="examReportMainAndManualEntryDetails[order].fieldType &&
+                    examReportMainAndManualEntryDetails[order].fieldType === 'MANUAL_ENTRY'">
+                  <ng-container *ngIf="(studentIdsWithMarksAndCourses[student.id]['rcdId' + examReportMainAndManualEntryDetails[order].id].marks ||
+                          studentIdsWithMarksAndCourses[student.id]['rcdId' + examReportMainAndManualEntryDetails[order].id].marks === 0) && !examReportMainAndManualEntryDetails[order].isEdit">
+                    {{studentIdsWithMarksAndCourses[student.id]['rcdId' + examReportMainAndManualEntryDetails[order].id].marks}}
+                  </ng-container>
+                  <ng-container *ngIf="!studentIdsWithMarksAndCourses[student.id]['rcdId' + examReportMainAndManualEntryDetails[order].id].marks &&
+                        studentIdsWithMarksAndCourses[student.id]['rcdId' + examReportMainAndManualEntryDetails[order].id].marks !== 0 && !examReportMainAndManualEntryDetails[order].isEdit">
+                    ---
+                  </ng-container>
+                  <ng-container *ngIf="examReportMainAndManualEntryDetails[order].isEdit">
+                    <input type="number" class="course-marks" [min]="0" [max]="examReportMainAndManualEntryDetails[order].marks"
+                           [(ngModel)]="studentIdsWithMarksAndCourses[student.id]['rcdId' + examReportMainAndManualEntryDetails[order].id].marks" />
+                  </ng-container>
+                </ng-container>
+              </td>
+            </ng-container>
+            <!--This is non scholastic selection-->
+            <ng-container *ngIf="isNonScholasticCourseSelected && isMainResultsSelected">
               <ng-container *ngIf="(studentIdsWithMarksAndCourses[student.id].marks ||
-                    studentIdsWithMarksAndCourses[student.id].marks === 0) && !isMarksEdit">
+                      studentIdsWithMarksAndCourses[student.id].marks === 0) && !isMarksEdit">
                 {{studentIdsWithMarksAndCourses[student.id].marks}}
               </ng-container>
               <ng-container *ngIf="!studentIdsWithMarksAndCourses[student.id].marks &&
-                  studentIdsWithMarksAndCourses[student.id].marks !== 0 && !isMarksEdit">
+                    studentIdsWithMarksAndCourses[student.id].marks !== 0 && !isMarksEdit">
                 ---
               </ng-container>
               <ng-container *ngIf="isMarksEdit">
                 <input type="number" class="course-marks" [min]="0" [max]="selectedFullMarks"
                        [(ngModel)]="studentIdsWithMarksAndCourses[student.id].marks" />
-              </ng-container>
-            </td>
-            <ng-container *ngIf="!isNonScholasticCourseSelected">
-              <ng-container *ngFor="let data of examReportManualEntryDetails">
-                <td class="course-mark-td">
-                  <ng-container *ngIf="(studentIdsWithMarksAndCourses[student.id]['rcdId' + data.id].marks ||
-                        studentIdsWithMarksAndCourses[student.id]['rcdId' + data.id].marks === 0) && !data.isEdit">
-                    {{studentIdsWithMarksAndCourses[student.id]['rcdId' + data.id].marks}}
-                  </ng-container>
-                  <ng-container *ngIf="!studentIdsWithMarksAndCourses[student.id]['rcdId' + data.id].marks &&
-                      studentIdsWithMarksAndCourses[student.id]['rcdId' + data.id].marks !== 0 && !data.isEdit">
-                    ---
-                  </ng-container>
-                  <ng-container *ngIf="data.isEdit">
-                    <input type="number" class="course-marks" [min]="0" [max]="data.marks"
-                           [(ngModel)]="studentIdsWithMarksAndCourses[student.id]['rcdId' + data.id].marks" />
-                  </ng-container>
-                </td>
               </ng-container>
             </ng-container>
           </tr>
