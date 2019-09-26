@@ -144,13 +144,15 @@ export class ExamReportResultsDialogComponent implements OnInit {
               }
               const standards = this.standardListByGrades[grade];
               data.courseDTOs.map((courseDTO) => {
-                courseDTO.rcdId = data.id;
-                courseDTO.fullMarks = data.marks;
-                this.examNonScholasticCoursesWithGrade[grade][courseDTO.id] = [];
-                for (const standard of standards) {
-                  const cloneCourseDTO = this.globalService.copyObj(courseDTO);
-                  cloneCourseDTO['standard'] = this.globalService.copyObj(standard);
-                  this.examNonScholasticCoursesWithGrade[grade][courseDTO.id].push(cloneCourseDTO);
+                if (!this.isTeachingStaff || (this.isTeachingStaff && this.teacherCourseIds.includes(courseDTO.id))) {
+                  courseDTO.rcdId = data.id;
+                  courseDTO.fullMarks = data.marks;
+                  this.examNonScholasticCoursesWithGrade[grade][courseDTO.id] = [];
+                  for (const standard of standards) {
+                    const cloneCourseDTO = this.globalService.copyObj(courseDTO);
+                    cloneCourseDTO['standard'] = this.globalService.copyObj(standard);
+                    this.examNonScholasticCoursesWithGrade[grade][courseDTO.id].push(cloneCourseDTO);
+                  }
                 }
               });
             }
@@ -193,6 +195,7 @@ export class ExamReportResultsDialogComponent implements OnInit {
   }
 
   addEcdToExamCourseList(ecd) {
+    /***standardListByGrades will be varied based on teaching staff***/
     const standards = this.standardListByGrades[ecd.gsd.grade];
     if (!this.examCoursesObject[ecd.gsd.grade]) {
       this.examCoursesObject[ecd.gsd.grade] = {};
