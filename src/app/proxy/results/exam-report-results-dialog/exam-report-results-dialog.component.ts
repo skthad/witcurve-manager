@@ -368,7 +368,7 @@ export class ExamReportResultsDialogComponent implements OnInit {
         .subscribe((res) => {
         data.isEdit = false;
         this.toastr.success(`${data.name} marks updated`, 'Success', { closeButton: true });
-        this.getExamCourseDetails();
+        this.selectExamCourse(this.selectedEcd);
       }, err => {
         this.toastr.error(err, 'Error', { closeButton: true });
       });
@@ -401,8 +401,12 @@ export class ExamReportResultsDialogComponent implements OnInit {
         .subscribe((res) => {
         this.isMarksEdit = false;
         this.toastr.success(`Exam marks updated`, 'Success', { closeButton: true });
-        this.getExamCourseDetails();
-      }, err => {
+        if (this.isNonScholasticCourseSelected) {
+          this.selectNonScholasticExamCourse(this.selectedNonScholasticCourseDTO);
+        } else {
+          this.selectExamCourse(this.selectedEcd);
+        }
+        }, err => {
         this.toastr.error(err, 'Error', { closeButton: true });
       });
     }
