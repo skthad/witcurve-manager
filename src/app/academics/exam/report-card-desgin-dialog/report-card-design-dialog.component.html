@@ -40,7 +40,7 @@
         <ng-container *ngFor="let data of mainFields; let $i = index">
           <tr>
             <td class="center">
-              <mat-checkbox [(ngModel)]="data.selected"></mat-checkbox>
+              <mat-checkbox [(ngModel)]="data.selected" (change)="onMarksChange()"></mat-checkbox>
             </td>
             <td>
               <mat-form-field >

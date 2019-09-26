@@ -602,6 +602,7 @@ export class CreateExamsComponent implements OnInit, OnDestroy {
       apiBody['id'] = this.examId;
       this.examService.updateExam(apiBody).subscribe((res: any) => {
         if (res) {
+          this.exam = res;
           this.firstFormResponse = res;
           this.examId = this.firstFormResponse.id;
           if (datesChanged) {
@@ -614,6 +615,7 @@ export class CreateExamsComponent implements OnInit, OnDestroy {
     } else {
       this.examService.createExam(apiBody).subscribe((res: any) => {
         if (res) {
+          this.exam = res;
           this.firstFormResponse = res;
           this.examId = this.firstFormResponse.id;
         }
