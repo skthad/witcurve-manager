@@ -31,6 +31,8 @@ export class ExamReportResultsDialogComponent implements OnInit {
   isStudentsAvailable = false;
   studentList = [];
   studentIdsWithMarksAndCourses = {};
+  deleteMainStudentMarksIds = [];
+  deleteManualEntryStudentMarksIds = [];
 
   /***Courses that teacher has access***/
   teacherCourseIds = [];
@@ -144,19 +146,23 @@ export class ExamReportResultsDialogComponent implements OnInit {
               }
               const standards = this.standardListByGrades[grade];
               data.courseDTOs.map((courseDTO) => {
-                courseDTO.rcdId = data.id;
-                courseDTO.fullMarks = data.marks;
-                this.examNonScholasticCoursesWithGrade[grade][courseDTO.id] = [];
-                for (const standard of standards) {
-                  const cloneCourseDTO = this.globalService.copyObj(courseDTO);
-                  cloneCourseDTO['standard'] = this.globalService.copyObj(standard);
-                  this.examNonScholasticCoursesWithGrade[grade][courseDTO.id].push(cloneCourseDTO);
+                if (!this.isTeachingStaff || (this.isTeachingStaff && this.teacherCourseIds.includes(courseDTO.id))) {
+                  courseDTO.rcdId = data.id;
+                  courseDTO.fullMarks = data.marks;
+                  this.examNonScholasticCoursesWithGrade[grade][courseDTO.id] = [];
+                  for (const standard of standards) {
+                    const cloneCourseDTO = this.globalService.copyObj(courseDTO);
+                    cloneCourseDTO['standard'] = this.globalService.copyObj(standard);
+                    this.examNonScholasticCoursesWithGrade[grade][courseDTO.id].push(cloneCourseDTO);
+                  }
                 }
               });
             }
           }
         });
       });
+      console.log(this.examCoursesObject);
+      console.log(this.examNonScholasticCoursesWithGrade);
     }, err => {
       this.toastr.error(err, 'Error', { closeButton: true });
       this.onCancelClick();
@@ -193,6 +199,7 @@ export class ExamReportResultsDialogComponent implements OnInit {
   }
 
   addEcdToExamCourseList(ecd) {
+    /***standardListByGrades will be varied based on teaching staff***/
     const standards = this.standardListByGrades[ecd.gsd.grade];
     if (!this.examCoursesObject[ecd.gsd.grade]) {
       this.examCoursesObject[ecd.gsd.grade] = {};
@@ -260,6 +267,8 @@ export class ExamReportResultsDialogComponent implements OnInit {
     this.openStandardStudentResultsDetails = true;
     this.isStudentsAvailable = false;
     this.studentList = [];
+    this.deleteMainStudentMarksIds = [];
+    this.deleteManualEntryStudentMarksIds = [];
     this.mainAndManualEntryOrderList = [];
     this.examReportMainAndManualEntryDetails = {};
     if (this.examMainMarksDetailsWithGrade[ecd.gsd.grade]) {
@@ -363,12 +372,23 @@ export class ExamReportResultsDialogComponent implements OnInit {
       }
     }
     if (!hasError && studentsMarksObj.length > 0) {
-      this.examService
-        .createStudentMarksForExamMByCourseIdAndRcdId(studentsMarksObj, data.id, this.selectedEcd.course.id)
+      this.examService.createStudentMarksForExamMByCourseIdAndRcdId(studentsMarksObj, data.id, this.selectedEcd.course.id)
         .subscribe((res) => {
-        data.isEdit = false;
-        this.toastr.success(`${data.name} marks updated`, 'Success', { closeButton: true });
-        this.getExamCourseDetails();
+          console.log(this.deleteManualEntryStudentMarksIds);
+          if (this.deleteManualEntryStudentMarksIds.length > 0) {
+            this.examService.deleteStudentMarks(this.deleteManualEntryStudentMarksIds).subscribe(() => {
+              data.isEdit = false;
+              this.toastr.success(`${data.name} marks updated`, 'Success', { closeButton: true });
+              this.selectExamCourse(this.selectedEcd);
+            }, err => {
+              this.toastr.error(err, 'Error', { closeButton: true });
+              this.selectExamCourse(this.selectedEcd);
+            });
+          } else {
+            data.isEdit = false;
+            this.toastr.success(`${data.name} marks updated`, 'Success', { closeButton: true });
+            this.selectExamCourse(this.selectedEcd);
+          }
       }, err => {
         this.toastr.error(err, 'Error', { closeButton: true });
       });
@@ -396,48 +416,68 @@ export class ExamReportResultsDialogComponent implements OnInit {
       }
     }
     if (!hasError && studentsMarksObj.length > 0) {
-      this.examService
-        .createStudentMarksForExamMByCourseIdAndRcdId(studentsMarksObj, rcdId, courseId)
+      this.examService.createStudentMarksForExamMByCourseIdAndRcdId(studentsMarksObj, rcdId, courseId)
         .subscribe((res) => {
-        this.isMarksEdit = false;
-        this.toastr.success(`Exam marks updated`, 'Success', { closeButton: true });
-        this.getExamCourseDetails();
-      }, err => {
+          if (this.deleteMainStudentMarksIds.length > 0) {
+            this.examService.deleteStudentMarks(this.deleteMainStudentMarksIds).subscribe(() => {
+                this.isMarksEdit = false;
+                this.toastr.success(`Exam marks updated`, 'Success', { closeButton: true });
+                this.getMarksBasedOnSubject();
+            }, err => {
+                this.toastr.error(err, 'Error', { closeButton: true });
+                this.getMarksBasedOnSubject();
+            });
+          } else {
+            this.isMarksEdit = false;
+            this.toastr.success(`Exam marks updated`, 'Success', { closeButton: true });
+            this.getMarksBasedOnSubject();
+          }
+        }, err => {
         this.toastr.error(err, 'Error', { closeButton: true });
       });
     }
   }
 
+  getMarksBasedOnSubject() {
+    if (this.isNonScholasticCourseSelected) {
+      this.selectNonScholasticExamCourse(this.selectedNonScholasticCourseDTO);
+    } else {
+      this.selectExamCourse(this.selectedEcd);
+    }
+  }
+
   getStudentMarksObj(studentId) {
     if (this.studentIdsWithMarksAndCourses[studentId].marks ||
-      this.studentIdsWithMarksAndCourses[studentId].marks === 0 ||
-      (this.studentIdsWithMarksAndCourses[studentId].marks === null &&
-        (this.studentIdsWithMarksAndCourses[studentId].marksCopy ||
-          this.studentIdsWithMarksAndCourses[studentId].marksCopy === 0))) {
+      this.studentIdsWithMarksAndCourses[studentId].marks === 0) {
       return {
         studentId: studentId,
-        marks: this.studentIdsWithMarksAndCourses[studentId].marks !== null ? this.studentIdsWithMarksAndCourses[studentId].marks : -1,
+        marks: this.studentIdsWithMarksAndCourses[studentId].marks,
         id: this.studentIdsWithMarksAndCourses[studentId].studentMarksId,
       };
+    } else if ((this.studentIdsWithMarksAndCourses[studentId].marks === null &&
+      (this.studentIdsWithMarksAndCourses[studentId].marksCopy ||
+        this.studentIdsWithMarksAndCourses[studentId].marksCopy === 0))) {
+      if (!this.deleteMainStudentMarksIds.includes(this.studentIdsWithMarksAndCourses[studentId].studentMarksId)) {
+        this.deleteMainStudentMarksIds.push(this.studentIdsWithMarksAndCourses[studentId].studentMarksId);
+      }
     }
     return null;
   }
 
   getManualFieldStudentMarksObj(studentId, rcdId) {
     if (this.studentIdsWithMarksAndCourses[studentId][`rcdId${rcdId}`].marks ||
-      this.studentIdsWithMarksAndCourses[studentId][`rcdId${rcdId}`].marks === 0 ||
-      (this.studentIdsWithMarksAndCourses[studentId][`rcdId${rcdId}`].marks === null &&
-        (this.studentIdsWithMarksAndCourses[studentId][`rcdId${rcdId}`].marksCopy ||
-          this.studentIdsWithMarksAndCourses[studentId][`rcdId${rcdId}`].marksCopy === 0))) {
+      this.studentIdsWithMarksAndCourses[studentId][`rcdId${rcdId}`].marks === 0) {
       return {
         studentId: studentId,
-        marks: this.studentIdsWithMarksAndCourses[studentId][`rcdId${rcdId}`].marks !== null ?
-          this.studentIdsWithMarksAndCourses[studentId][`rcdId${rcdId}`].marks : -1,
-        examCourseDetailsDTO: {
-          id: this.selectedEcd.id
-        },
+        marks: this.studentIdsWithMarksAndCourses[studentId][`rcdId${rcdId}`].marks,
         id: this.studentIdsWithMarksAndCourses[studentId][`rcdId${rcdId}`].studentMarksId,
       };
+    } else if ((this.studentIdsWithMarksAndCourses[studentId][`rcdId${rcdId}`].marks === null &&
+      (this.studentIdsWithMarksAndCourses[studentId][`rcdId${rcdId}`].marksCopy ||
+        this.studentIdsWithMarksAndCourses[studentId][`rcdId${rcdId}`].marksCopy === 0))) {
+      if (!this.deleteManualEntryStudentMarksIds.includes(this.studentIdsWithMarksAndCourses[studentId][`rcdId${rcdId}`].studentMarksId)) {
+        this.deleteManualEntryStudentMarksIds.push(this.studentIdsWithMarksAndCourses[studentId][`rcdId${rcdId}`].studentMarksId);
+      }
     }
     return null;
   }

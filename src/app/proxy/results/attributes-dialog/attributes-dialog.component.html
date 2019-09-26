@@ -44,29 +44,28 @@
       <div *ngIf="selectedStandardId && selectedStudentId && !isLoading">
         <ng-container *ngIf="studentList && studentList.length > 0">
           <ng-container *ngFor="let attributeTitle of attributeTitles">
-            <table class="table table-striped table-bordered" style="width: 95%; margin-bottom: 30px;"
-                   *ngIf="attributeTitleColumnMap[attributeTitle] && attributeTitleRowsMap[attributeTitle]">
+            <table class="table table-bordered" style="width: 95%; margin-bottom: 30px;"
+                   *ngIf="attributeTitlesMap2[attributeTitle]">
               <thead>
                 <th><div style="min-width: 100px;">{{attributeTitle}}</div></th>
-                <th style="min-width: 100px;" *ngFor="let column of attributeTitleColumnMap[attributeTitle]">
-                  {{column}}
+                <th style="min-width: 100px;" *ngFor="let column of attributeTitlesMap2[attributeTitle]['columns']">
+                  {{column.name}}
                 </th>
               </thead>
               <tbody>
-                <tr *ngFor="let field of attributeTitleRowsMap[attributeTitle]">
-                  <td>{{field}}</td>
-                  <td *ngFor="let column of attributeTitleColumnMap[attributeTitle]">
-                    <!--below attributeTitlesMap[attributeTitle][field][column] gives id of that attribute-->
-                    <ng-container *ngIf="attributeTitlesMap[attributeTitle][field][column] &&
-                              attributeIdWithMarks[selectedStudentId][attributeTitlesMap[attributeTitle][field][column]]">
-                      <mat-form-field >
-                        <input matInput placeholder=" " [(ngModel)]="attributeIdWithMarks[selectedStudentId][attributeTitlesMap[attributeTitle][field][column]]['value']">
+                <tr *ngFor="let field of attributeTitlesMap2[attributeTitle]['fields']">
+                  <td [class.highlighted]="field.highlighted" style="vertical-align: middle;">{{field.name}}</td>
+                  <td *ngFor="let column of attributeTitlesMap2[attributeTitle]['columns']">
+                    <ng-container *ngIf="field.name && attributeIdWithMarks[selectedStudentId] && attributeIdWithMarks[selectedStudentId][field.attributeId]">
+                      <mat-form-field>
+                        <input matInput placeholder=" " [(ngModel)]="attributeIdWithMarks[selectedStudentId][field.attributeId]['value']">
                       </mat-form-field>
                     </ng-container>
-                    <ng-container *ngIf="!attributeTitlesMap[attributeTitle][field][column] ||
-                              !attributeIdWithMarks[selectedStudentId][attributeTitlesMap[attributeTitle][field][column]]">
-                      ---
-                    </ng-container>
+                    <div *ngIf="!field.name" style="height: 42px; visibility: hidden;">
+                      empty field
+                    </div>
+                    <!--below attributeTitlesMap[attributeTitle][field][column] gives id of that attribute-->
+
                   </td>
                 </tr>
               </tbody>
