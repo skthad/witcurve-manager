@@ -58,6 +58,7 @@ export class AttributesDialogComponent implements OnInit {
 
   standardsList = [];
   selectedRcdId;
+  selectedStudent;
   selectedStudentId;
   attributeIdWithMarks = {};
   /***{title: {filed: {column: id}}}***/
@@ -97,6 +98,7 @@ export class AttributesDialogComponent implements OnInit {
     this.selectedStandardId = null;
     this.selectedRcdId = null;
     this.selectedStudentId = null;
+    this.selectedStudent = null;
     this.attributeTitlesMap = {};
     this.selectedStandardName = null;
     this.isLoading = false;
@@ -125,6 +127,7 @@ export class AttributesDialogComponent implements OnInit {
   }
 
   onStudentSelect(student) {
+    this.selectedStudent = student;
     this.selectedStudentId = student.id;
   }
 
