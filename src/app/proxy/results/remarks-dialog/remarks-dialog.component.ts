@@ -149,7 +149,7 @@ export class RemarksDialogComponent implements OnInit {
       if (this.studentIdsWithRemarks[studentId].remarks !== this.studentIdsWithRemarks[studentId].remarksCopy) {
         body.push({
           studentId,
-          remarks: this.studentIdsWithRemarks[studentId].remarks,
+          remarks: this.studentIdsWithRemarks[studentId].remarks ? this.studentIdsWithRemarks[studentId].remarks: '',
           id: this.studentIdsWithRemarks[studentId].id
         });
       }

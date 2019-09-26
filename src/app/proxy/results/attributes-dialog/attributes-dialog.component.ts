@@ -209,7 +209,7 @@ export class AttributesDialogComponent implements OnInit {
         if (this.attributeIdWithMarks[studentId][attributeId].value !== this.attributeIdWithMarks[studentId][attributeId].valueCopy) {
           body.push({
             studentId,
-            value: this.attributeIdWithMarks[studentId][attributeId].value,
+            value: this.attributeIdWithMarks[studentId][attributeId].value ? this.attributeIdWithMarks[studentId][attributeId].value: '',
             attributeId,
             id: this.attributeIdWithMarks[studentId][attributeId].id,
           });
