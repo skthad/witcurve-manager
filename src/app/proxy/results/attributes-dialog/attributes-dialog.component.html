@@ -67,10 +67,10 @@
               <tbody>
                 <tr *ngFor="let field of attributeTitlesMap2[attributeTitle]['fields']">
                   <td [class.highlighted]="field.highlighted" style="vertical-align: middle;">{{field.name}}</td>
-                  <td *ngFor="let column of attributeTitlesMap2[attributeTitle]['columns']">
-                    <ng-container *ngIf="field.name && attributeIdWithMarks[selectedStudentId] && attributeIdWithMarks[selectedStudentId][field.attributeId]">
+                  <td *ngFor="let column of field['columns']">
+                    <ng-container *ngIf="field.name && attributeIdWithMarks[selectedStudentId] && attributeIdWithMarks[selectedStudentId][column.id]">
                       <mat-form-field>
-                        <input matInput placeholder=" " [(ngModel)]="attributeIdWithMarks[selectedStudentId][field.attributeId]['value']">
+                        <input matInput placeholder=" " [(ngModel)]="attributeIdWithMarks[selectedStudentId][column.id]['value']">
                       </mat-form-field>
                     </ng-container>
                     <div *ngIf="!field.name" style="height: 42px; visibility: hidden;">
