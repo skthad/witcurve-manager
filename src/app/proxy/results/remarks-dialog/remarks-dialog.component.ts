@@ -96,7 +96,7 @@ export class RemarksDialogComponent implements OnInit {
     this.selectedStandardId = sectionId;
     this.isLoading = true;
     this.isRemarksEdit = false;
-    this.populateStudentList();
+    this.populateStudentListWithRemarks();
     this.standardsList.map((st) => {
       if (st.id === sectionId) {
         this.selectedStandardName = st.section;
@@ -105,7 +105,7 @@ export class RemarksDialogComponent implements OnInit {
     });
   }
 
-  populateStudentList() {
+  populateStudentListWithRemarks() {
     this.isStudentsAvailable = false;
     this.studentList = [];
     this.studentIdsWithRemarks = {};
@@ -149,7 +149,7 @@ export class RemarksDialogComponent implements OnInit {
       if (this.studentIdsWithRemarks[studentId].remarks !== this.studentIdsWithRemarks[studentId].remarksCopy) {
         body.push({
           studentId,
-          remarks: this.studentIdsWithRemarks[studentId].remarks,
+          remarks: this.studentIdsWithRemarks[studentId].remarks ? this.studentIdsWithRemarks[studentId].remarks: '',
           id: this.studentIdsWithRemarks[studentId].id
         });
       }
@@ -161,6 +161,8 @@ export class RemarksDialogComponent implements OnInit {
     }
     forkJoin(requests).subscribe((res) => {
       this.isRemarksEdit = false;
+      this.toastr.success('Remarks updated', 'Success', { closeButton: true });
+      this.populateStudentListWithRemarks();
     }, (err) => {
       this.toastr.error(err, 'Error', { closeButton: true });
       for (const studentId of Object.keys(this.studentIdsWithRemarks)) {

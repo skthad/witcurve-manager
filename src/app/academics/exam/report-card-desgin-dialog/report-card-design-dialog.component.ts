@@ -27,8 +27,8 @@ export class ReportCardDesignDialogComponent implements OnInit {
   defaultReportBody = [
     {
       'fieldType': 'MAIN',
-      'name': '',
-      'shortForm': '',
+      'name': 'Exam',
+      'shortForm': 'Exam',
       'marks': 100,
       'selected': true,
       'order': 1
@@ -44,7 +44,7 @@ export class ReportCardDesignDialogComponent implements OnInit {
       'courseDTOs': [],
       'marks': 100
     }, {
-      'selected': 'true',
+      'selected': false,
       'fieldType': 'ATTRIBUTES',
       'attributeDTOs': [],
       'attributeTitles': [],
@@ -96,58 +96,66 @@ export class ReportCardDesignDialogComponent implements OnInit {
       this.examService.getReportCardDesignByGradeAndExam(this.examId, this.grade)
     ).subscribe(([r1, r2]) => {
       this.nonScholasticCourses = r1;
-
-      // setup exam
-      this.examReportDetails = r2;
-      this.totalManualEntries = 0;
-      this.lastOrderNum = 1;
-      if (this.examReportDetails && this.examReportDetails.length > 0) {
-        let hasRemarksField = false;
-        let totalMarks = 0;
-        this.examReportDetails.forEach((data) => {
-          if (data.fieldType === 'MANUAL_ENTRY') {
-            this.totalManualEntries++;
-            if (data.order > this.lastOrderNum) {
-              this.lastOrderNum = data.order;
-            }
-            totalMarks += data.marks;
-          } else if (data.fieldType === 'REMARKS') {
-            this.showRemarks = data.selected;
-            hasRemarksField = true;
-          } else if (data.fieldType === 'MAIN' && data.selected) {
-            totalMarks += data.marks;
-          } else if (data.fieldType === 'TOTAL') {
-            this.totalFieldObj = data;
-          }
-        });
-        if (!hasRemarksField) {
-          this.examReportDetails.push(this.defaultReportBody[1]);
-        }
-        if (!this.totalFieldObj) {
-          this.totalFieldObj = this.defaultReportBody[2];
-          this.totalFieldObj.marks = totalMarks;
-          this.examReportDetails.push(this.totalFieldObj);
-        }
-      } else {
-        this.examReportDetails = this.defaultReportBody;
-        this.showRemarks = false;
-        this.totalFieldObj = this.globalService.copyObj(this.defaultReportBody[2]);
-      }
-
-      // add this field if they don't exist
-      if (!this.nonScholasticField) {
-        this.examReportDetails.push(this.defaultReportBody[3]);
-      }
-      if (!this.attributeField) {
-        this.examReportDetails.push(this.defaultReportBody[4]);
-      }
-      this.attributeField['attributeTitleOrderMap'] = {};
-      this.attributeField.attributeDTOs
-        .forEach(att => this.attributeField['attributeTitleOrderMap'][att.title] = parseInt(att.titleOrder, 10));
-
-      this.examReportDetails[0].name = this.exam.name;
-      this.setUpNonScholasticCourses();
+      this.setupExam(r2);
     });
+  }
+
+  setupExam(examData) {
+    this.examReportDetails = examData;
+    this.totalManualEntries = 0;
+    this.lastOrderNum = 1;
+    if (this.examReportDetails && this.examReportDetails.length > 0) {
+      let hasRemarksField = false;
+      let totalMarks = 0;
+      this.examReportDetails.forEach((data) => {
+        if (data.fieldType === 'MANUAL_ENTRY') {
+          this.totalManualEntries++;
+          if (data.order > this.lastOrderNum) {
+            this.lastOrderNum = data.order;
+          }
+          totalMarks += data.marks;
+        } else if (data.fieldType === 'REMARKS') {
+          this.showRemarks = data.selected;
+          hasRemarksField = true;
+        } else if (data.fieldType === 'MAIN' && data.selected) {
+          totalMarks += data.marks;
+        } else if (data.fieldType === 'TOTAL') {
+          this.totalFieldObj = data;
+        }
+      });
+      if (!hasRemarksField) {
+        this.examReportDetails.push(this.defaultReportBody[1]);
+      }
+      if (!this.totalFieldObj) {
+        this.totalFieldObj = this.defaultReportBody[2];
+        this.totalFieldObj.marks = totalMarks;
+        this.examReportDetails.push(this.totalFieldObj);
+      }
+    } else {
+      this.examReportDetails = this.defaultReportBody;
+      this.showRemarks = false;
+      this.totalFieldObj = this.globalService.copyObj(this.defaultReportBody[2]);
+    }
+
+    // add this field if they don't exist
+    if (!this.nonScholasticField) {
+      this.examReportDetails.push(this.defaultReportBody[3]);
+    }
+    if (!this.attributeField) {
+      this.examReportDetails.push(this.defaultReportBody[4]);
+    }
+    this.attributeField['attributeTitleOrderMap'] = {};
+
+    if (!this.attributeField.attributeTitles) {
+      this.attributeField.attributeTitles = [];
+      this.attributeField.attributeTitleColumnMap = {};
+      this.attributeField.attributeTitleOrderMap = {};
+    }
+
+    this.attributeField.attributeDTOs
+      .forEach(att => this.attributeField['attributeTitleOrderMap'][att.title] = parseInt(att.titleOrder, 10));
+
+    this.setUpNonScholasticCourses();
   }
 
   /*Scholastic Section*/
@@ -294,7 +302,8 @@ export class ReportCardDesignDialogComponent implements OnInit {
           });
 
           this.examService.deleteManualEntryReportCardDesignsByIds(this.deleteManualEntriesIds).subscribe(() => {
-            this.examService.createOrUpdateReportCardExam(data, this.examId, this.grade).subscribe(() => {
+            this.examService.createOrUpdateReportCardExam(data, this.examId, this.grade).subscribe((res) => {
+              this.setupExam(res);
               this.toastr.success('Added/updated report card', 'Success', {closeButton: true});
             }, err => {
               this.toastr.error(err, 'Error', { closeButton: true });
@@ -370,7 +379,7 @@ export class ReportCardDesignDialogComponent implements OnInit {
     const fieldOrder = this.getMax(this.attributeField.attributeDTOs.map(att => att.fieldOrder)) + 1;
     Object.keys(this.attributeField.attributeTitleColumnMap[titleName]).forEach(columnOrder => {
       const attributeDTO = {
-        field: fieldName,
+        field: fieldName ? fieldName : '',
         title: titleName,
         column: this.attributeField.attributeTitleColumnMap[titleName][columnOrder],
         titleOrder: this.attributeField.attributeTitleOrderMap[titleName],
