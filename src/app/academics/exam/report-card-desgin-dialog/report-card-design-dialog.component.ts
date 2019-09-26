@@ -145,6 +145,13 @@ export class ReportCardDesignDialogComponent implements OnInit {
       this.examReportDetails.push(this.defaultReportBody[4]);
     }
     this.attributeField['attributeTitleOrderMap'] = {};
+
+    if (!this.attributeField.attributeTitles) {
+      this.attributeField.attributeTitles = [];
+      this.attributeField.attributeTitleColumnMap = {};
+      this.attributeField.attributeTitleOrderMap = {};
+    }
+
     this.attributeField.attributeDTOs
       .forEach(att => this.attributeField['attributeTitleOrderMap'][att.title] = parseInt(att.titleOrder, 10));
 
@@ -372,7 +379,7 @@ export class ReportCardDesignDialogComponent implements OnInit {
     const fieldOrder = this.getMax(this.attributeField.attributeDTOs.map(att => att.fieldOrder)) + 1;
     Object.keys(this.attributeField.attributeTitleColumnMap[titleName]).forEach(columnOrder => {
       const attributeDTO = {
-        field: fieldName,
+        field: fieldName ? fieldName : '',
         title: titleName,
         column: this.attributeField.attributeTitleColumnMap[titleName][columnOrder],
         titleOrder: this.attributeField.attributeTitleOrderMap[titleName],
