@@ -4,6 +4,7 @@ import {AuthenticationService} from '../../../_service/auth.service';
 import {ExamService} from '../../../_service/exam.service';
 import {ReportCardService} from '../../../_service/report-card.service';
 import {ToastrService} from 'ngx-toastr';
+import {forkJoin} from 'rxjs';
 
 @Component({
   selector: 'app-report-card-settings',
@@ -17,6 +18,9 @@ export class ReportCardSettingsComponent implements OnInit {
 
   exam;
   grade;
+  examList;
+  examRcdListMap;
+  schoolInfoId;
 
   reportCardFields: any = {};
   reportCard = {
@@ -162,6 +166,38 @@ export class ReportCardSettingsComponent implements OnInit {
     'showOverallGrade': true,
     'showAttendance': true
   };
+  scholasticCourseForExam;
+  nonScholasticCourseForExam;
+
+  defaultObject = {
+    scholastic: {
+      selected: true,
+      courseDTOs: [],
+      exams: [{
+        id: 0,
+        name: '',
+        title: '',
+        entries: [],
+        total: {}
+      }]
+    },
+    nonScholastic: {
+      selected: true,
+      courseDTOs: [],
+      exams: [{
+        id: 0,
+        name: '',
+        title: '',
+        entries: [],
+        total: {}
+      }]
+    },
+    showMarks: true,
+    showAttendance: true,
+    showAttributes: true,
+  };
+
+  object;
 
   constructor(private router: Router,
               private route: ActivatedRoute,
@@ -176,6 +212,7 @@ export class ReportCardSettingsComponent implements OnInit {
     if (!this.userContext) {
       this.router.navigate(['/']);
     } else {
+      this.schoolInfoId = localStorage.getItem('schoolInfoId');
       const examId = this.route.snapshot.queryParamMap.get('examId');
       this.getExam(examId);
     }
@@ -189,9 +226,46 @@ export class ReportCardSettingsComponent implements OnInit {
     );
   }
 
+  getExamList() {
+    this.subscriptionList.push(
+      this.examService.getAllExamsBySchoolInfoAndGrade(this.schoolInfoId, this.grade, this.userContext.currentSessionStartDate,
+        this.exam.endDate, ['PUBLISHED']).subscribe(res => {
+        this.examList = res['content'];
+        this.getReportCardDesignFromExamList();
+      })
+    );
+  }
+
+  getCoursesForExam() {
+    this.subscriptionList.push(
+      forkJoin(
+        this.reportCardService.getScholasticCourseForReportCard(this.exam.id, this.grade),
+        this.reportCardService.getNonScholasticCourseForReportCard(this.exam.id, this.grade))
+        .subscribe(([r1, r2]) => {
+          this.scholasticCourseForExam = r1;
+          this.nonScholasticCourseForExam = r2;
+        })
+    );
+  }
+
   onGradeChange() {
     this.reportCardService.getReportCardByExamAndGrade(this.exam.id, this.grade).subscribe(res => {
-      // this.reportCard = res;
+      this.getCoursesForExam();
+      this.getExamList();
+
+      // @ts-ignore
+      this.reportCard = res;
+    });
+  }
+
+  getReportCardDesignFromExamList() {
+    this.examRcdListMap = {};
+    const requests = this.examList.map(exam => this.examService.getReportCardDesignByGradeAndExam(exam.id, this.grade));
+    forkJoin(requests).subscribe((res: any[]) => {
+      for (let i = 0; i < this.examList.length; i++) {
+        this.examRcdListMap[this.examList[i].id] = res[i];
+      }
+      this.setupObject();
     });
   }
 
@@ -202,10 +276,66 @@ export class ReportCardSettingsComponent implements OnInit {
   createUpdateReportCard() {
     if (this.isValid) {
       this.reportCardService.createOrUpdateReportCard(this.reportCard).subscribe(res => {
-        // this.reportCard = res;
+        // @ts-ignore
+        this.reportCard = res;
+        this.setupObject();
       }, error => {
         this.toastr.error(error, 'Error', {closeButton: true});
       });
+    }
+  }
+
+  getMainAndManualEntriesFromRcd(examId) {
+    return this.examRcdListMap[examId].filter(rcd => (rcd.fieldType === 'MAIN' && rcd.selected) || rcd.fieldType === 'MANUAL_ENTRY');
+  }
+
+  doesRcdExistForNonScholastic(examId) {
+    return this.examRcdListMap[examId].filter(rcd => rcd.fieldType === 'NON_SCHOLASTIC' && rcd.selected).length > 0;
+  }
+
+  setupObject() {
+    // @ts-ignore
+    if (this.reportCard && this.reportCard[0]) {
+      // report card already exists
+    } else {
+      // report card does not exist, create fresh object
+      this.object = {};
+      const scholastic = {
+        selected: true,
+        courses: this.scholasticCourseForExam.slice(),
+        exams: this.examList.map(exam => {
+          return {
+            name: exam.name,
+            title: null,
+            entries: this.getMainAndManualEntriesFromRcd(exam.id),
+            total: {}
+          };
+        }),
+      };
+
+      scholastic.exams = scholastic.exams.filter(exam => exam.entries && exam.entries.length > 0);
+
+      const nonScholastic = {
+        selected: true,
+        courses: this.nonScholasticCourseForExam.slice(),
+        exams: this.examList.filter(exam => this.doesRcdExistForNonScholastic(exam.id)).map(exam => {
+          return {
+            name: exam.name,
+            title: null,
+            selected: false
+          };
+        }),
+      };
+
+      this.object = {
+        scholastic,
+        nonScholastic,
+        showRemarks: false,
+        showAttributes: false,
+        showOverallMarks: false,
+        showOverallGrade: false,
+        showAttendance: false
+      };
     }
   }
 
