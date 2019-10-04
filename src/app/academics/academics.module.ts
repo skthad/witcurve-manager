@@ -42,6 +42,9 @@ import {
 } from './periodic-tests/list-periodic-tests/periodic-test-syllabus/periodic-test-syllabus-dialog.component';
 import { ReportCardDesignDialogComponent } from './exam/report-card-desgin-dialog/report-card-design-dialog.component';
 import { AttributePreviewDialogComponent } from './exam/report-card-desgin-dialog/attribute-preview-dialog/attribute-preview-dialog.component';
+import { ReportCardComponent } from './report-card/report-card.component';
+import { ReportCardSettingsComponent } from './report-card/report-card-settings/report-card-settings.component';
+import { ExamListComponent } from './report-card/exam-list/exam-list.component';
 
 @NgModule({
   imports: [
@@ -89,7 +92,10 @@ import { AttributePreviewDialogComponent } from './exam/report-card-desgin-dialo
     PeriodicResultsDialogComponent,
     PeriodicTestSyllabusDialogComponent,
     ReportCardDesignDialogComponent,
-    AttributePreviewDialogComponent
+    AttributePreviewDialogComponent,
+    ReportCardComponent,
+    ReportCardSettingsComponent,
+    ExamListComponent
   ],
   entryComponents: [CourseAllocationDialogComponent, ExamSyllabusDialogComponent, PeriodicResultsDialogComponent,
     PeriodicTestSyllabusDialogComponent, TestCourseAllocationDialogComponent, ReportCardDesignDialogComponent,
