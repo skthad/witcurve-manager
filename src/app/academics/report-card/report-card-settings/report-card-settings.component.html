@@ -1,0 +1,41 @@
+<div class="report-card-settings">
+
+  <ng-container *ngIf="exam">
+    <div>
+      <mat-form-field>
+        <mat-select [(ngModel)]="grade" (selectionChange)="onGradeChange()">
+          <mat-option *ngFor="let grade of exam.grades" [value]="grade">{{grade}}</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <ng-container *ngIf="!grade">
+      Please select a grade to continue
+    </ng-container>
+
+    <ng-container class="margin-top-25" *ngIf="grade">
+      <!-- scholastic section-->
+      <div class="scholastic-section">
+        <mat-checkbox [(ngModel)]="reportCardFields.scholasticSelected"></mat-checkbox>
+        <h4 class="bold inline-block padding-left-10">Scholastic:</h4>
+        <ng-container>
+
+        </ng-container>
+      </div>
+
+      <!-- non-scholastic section -->
+      <div class="non-scholastic-section">
+        <mat-checkbox [(ngModel)]="reportCardFields.nonScholasticSelected"></mat-checkbox>
+        <h4 class="bold inline-block padding-left-10">Non-Scholastic:</h4>
+        <ng-container>
+
+        </ng-container>
+      </div>
+    </ng-container>
+  </ng-container>
+
+  <ng-container *ngIf="!exam">
+    Exam ID not found
+  </ng-container>
+
+</div>

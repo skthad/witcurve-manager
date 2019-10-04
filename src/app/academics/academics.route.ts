@@ -13,6 +13,9 @@ import {AdminStaffTimeTableComponent} from './admin-staff-time-table/admin-staff
 import {ListPeriodicTestsComponent} from './periodic-tests/list-periodic-tests/list-periodic-tests.component';
 import {CreatePeriodicTestsComponent} from './periodic-tests/create-periodic-tests/create-periodic-tests.component';
 import {PeriodicTestsComponent} from './periodic-tests/periodic-tests.component';
+import {ReportCardComponent} from './report-card/report-card.component';
+import {ReportCardSettingsComponent} from './report-card/report-card-settings/report-card-settings.component';
+import {ExamListComponent} from './report-card/exam-list/exam-list.component';
 
 const EXAM_CHILD_ROUTES: Routes = [{
   path: '',
@@ -31,6 +34,27 @@ const EXAM_CHILD_ROUTES: Routes = [{
   data: {
     authorities: [],
     breadcrumb: 'Create Exam'
+  }
+}
+];
+
+const REPORT_CARD_CHILD_ROUTES: Routes = [{
+  path: '',
+  redirectTo: 'list',
+  pathMatch: 'full',
+}, {
+  path: 'list',
+  component: ExamListComponent,
+  data: {
+    authorities: [],
+    breadcrumb: 'All Exams'
+  }
+}, {
+  path: 'settings',
+  component: ReportCardSettingsComponent,
+  data: {
+    authorities: [],
+    breadcrumb: 'Report Card Settings'
   }
 }
 ];
@@ -79,6 +103,16 @@ const CHILD_ROUTES: Routes = [{
       breadcrumb: 'Exam'
     },
     children: EXAM_CHILD_ROUTES
+  },
+  {
+    path: 'report_card',
+    component: ReportCardComponent,
+    canActivate: [AcademicsGuard],
+    data: {
+      authorities: [],
+      breadcrumb: 'Report Card'
+    },
+    children: REPORT_CARD_CHILD_ROUTES
   },
   {
     path: 'set_target',

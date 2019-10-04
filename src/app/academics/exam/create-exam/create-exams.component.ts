@@ -856,7 +856,7 @@ export class CourseAllocationDialogComponent implements OnInit {
     @Inject(MAT_DIALOG_DATA) public data: any) {}
 
   ngOnInit() {
-    this.selectedGrade = this.data.selectedGrade;
+    this.selectedGrade = this.data.grade;
     this.schoolInfoId = this.data.schoolInfoId;
     this.slotsData = this.data.slotsData;
     this.startDate = this.data.startDate;

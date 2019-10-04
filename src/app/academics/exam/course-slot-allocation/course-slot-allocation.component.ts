@@ -51,7 +51,7 @@ export class CourseSlotAllocationComponent implements OnInit, OnChanges {
     if ((changes.initialDateSlots && changes.initialDateSlots.currentValue)) {
       this.updateInitialDatesSlotsObject();
     }
-    if ((changes.selectedGrade && changes.selectedGrade.currentValue)) {
+    if ((changes.grade && changes.grade.currentValue)) {
       this.gradeChanged();
     } else {
       this.updateDatesArray();
