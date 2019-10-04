@@ -13,23 +13,168 @@
       Please select a grade to continue
     </ng-container>
 
-    <ng-container class="margin-top-25" *ngIf="grade">
+    <ng-container class="margin-top-25" *ngIf="object">
       <!-- scholastic section-->
-      <div class="scholastic-section">
-        <mat-checkbox [(ngModel)]="reportCardFields.scholasticSelected"></mat-checkbox>
-        <h4 class="bold inline-block padding-left-10">Scholastic:</h4>
-        <ng-container>
+      <div class="section scholastic-section">
+        <mat-checkbox [(ngModel)]="object.scholastic.selected"></mat-checkbox>
+        <h3 class="bold inline-block padding-left-10">Scholastic:</h3>
+        <ng-container *ngIf="object.scholastic.selected">
+          <div class="row">
+            <div class="col-md-3 font-weight-bold">
+              Subjects:
+            </div>
+            <div class="col-md-9 row">
+              <div class="col-md-4 padding-5" *ngFor="let course of object.scholastic.courses">
+                <mat-checkbox [(ngModel)]="course['selected']"></mat-checkbox>
+                <span class="margin-left-10">{{course.displayName}}</span>
+              </div>
+            </div>
+          </div>
 
+          <div class="row scholastic-table">
+            <ng-container>
+              <table class="table table-bordered report-card-table" cellspacing="0">
+                <thead>
+                <tr>
+                  <th style="width: 5%"></th>
+                  <th style="width: 35%">Name</th>
+                  <th style="width: 15%">Short Form Notation</th>
+                  <th style="width: 15%">Normalized Marks</th>
+                  <th style="width: 10%">Show Grade</th>
+                  <th style="width: 10%">Show Marks</th>
+                </tr>
+                </thead>
+                <tbody>
+                <ng-container *ngFor="let examItem of object.scholastic.exams;">
+                  <tr>
+                    <td [colSpan]="3" class="vertical-center">
+                      <h4>{{examItem.name}}</h4>
+                    </td>
+                    <td [colSpan]="3">
+                      <mat-form-field>
+                        <input matInput placeholder="Title" type="text" [disabled]="!examItem.selected"
+                               [(ngModel)]="examItem.title">
+                      </mat-form-field>
+                    </td>
+                  </tr>
+                  <ng-container *ngFor="let data of examItem.entries;">
+                    <tr>
+                      <td class="center">
+                        <mat-checkbox [(ngModel)]="data.selected"></mat-checkbox>
+                      </td>
+                      <td class="vertical-center">
+                        {{data.name}}
+                      </td>
+                      <td class="vertical-center">
+                        {{data.shortForm}}
+                      </td>
+                      <td>
+                        <mat-form-field>
+                          <input matInput placeholder="Marks" type="number" [disabled]="!data.selected"
+                                 [(ngModel)]="data.marks">
+                          <p class="error-message form-error font-weight-bold" *ngIf="data.isMarksInValid">Enter valid
+                            marks</p>
+                        </mat-form-field>
+                      </td>
+                      <td class="center">
+                        <mat-checkbox [disabled]="!data.selected" [(ngModel)]="data.showGrade"></mat-checkbox>
+                      </td>
+                      <td class="center">
+                        <mat-checkbox [disabled]="!data.selected" [(ngModel)]="data.showMarks"></mat-checkbox>
+                      </td>
+                    </tr>
+                  </ng-container>
+                </ng-container>
+                <!-- <tr *ngIf="totalFieldObj">
+                   <td [colSpan]="3">Total</td>
+                   <td [colSpan]="2">{{totalFieldObj.marks}}</td>
+                 </tr>-->
+                </tbody>
+              </table>
+            </ng-container>
+          </div>
         </ng-container>
       </div>
 
       <!-- non-scholastic section -->
-      <div class="non-scholastic-section">
-        <mat-checkbox [(ngModel)]="reportCardFields.nonScholasticSelected"></mat-checkbox>
-        <h4 class="bold inline-block padding-left-10">Non-Scholastic:</h4>
-        <ng-container>
+      <div class="section non-scholastic-section">
+        <mat-checkbox [(ngModel)]="object.nonScholastic.selected"></mat-checkbox>
+        <h3 class="bold inline-block padding-left-10">Non-Scholastic:</h3>
+        <ng-container *ngIf="object.nonScholastic.selected">
+          <div class="row">
+            <div class="col-md-3 font-weight-bold">
+              Subjects:
+            </div>
+            <div class="col-md-9 row">
+              <div class="col-md-4 padding-5" *ngFor="let course of object.nonScholastic.courses">
+                <mat-checkbox [(ngModel)]="course['selected']"></mat-checkbox>
+                <span class="margin-left-10">{{course.displayName}}</span>
+              </div>
+            </div>
+          </div>
 
+          <div class="row scholastic-table">
+            <table class="table table-bordered report-card-table" cellspacing="0">
+              <thead>
+              <tr>
+                <th style="width: 10%"></th>
+                <th style="width: 50%">Exam</th>
+                <th style="width: 40%">Title</th>
+              </tr>
+              </thead>
+              <tbody>
+              <tr *ngFor="let examItem of object.nonScholastic.exams">
+                <td class="center">
+                  <mat-checkbox [(ngModel)]="examItem.selected"></mat-checkbox>
+                </td>
+                <td class="vertical-center">
+                  <h4>{{examItem.name}}</h4>
+                </td>
+                <td>
+                  <mat-form-field>
+                    <input matInput placeholder="Title" type="text" [disabled]="!examItem.selected"
+                           [(ngModel)]="examItem.title">
+                  </mat-form-field>
+                </td>
+              </tr>
+              </tbody>
+            </table>
+          </div>
         </ng-container>
+      </div>
+
+      <!-- misc -->
+      <div class="section row">
+        <div class="col-md-4 misc">
+          <span>Show Remarks</span>
+          <span>
+            <input type="checkbox" class="switch-checkbox" [(ngModel)]="object.showRemarks"/>
+          </span>
+        </div>
+        <div class="col-md-4 misc">
+          <span>Show Attributes</span>
+          <span>
+          <input type="checkbox" class="switch-checkbox" [(ngModel)]="object.showAttributes"/>
+        </span>
+        </div>
+        <div class="col-md-4 misc">
+          <span>Show Overall Marks</span>
+          <span>
+          <input type="checkbox" class="switch-checkbox" [(ngModel)]="object.showOverallMarks"/>
+        </span>
+        </div>
+        <div class="col-md-4 misc">
+          <span>Show Overall Grades</span>
+          <span>
+          <input type="checkbox" class="switch-checkbox" [(ngModel)]="object.showOverallGrade"/>
+        </span>
+        </div>
+        <div class="col-md-4 misc">
+          <span>Show Attendance</span>
+          <span>
+          <input type="checkbox" class="switch-checkbox" [(ngModel)]="object.showAttendance"/>
+        </span>
+        </div>
       </div>
     </ng-container>
   </ng-container>
