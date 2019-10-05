@@ -112,6 +112,14 @@ export class ReportCardSettingsComponent implements OnInit {
       }
 
       this.object.scholastic.exams.forEach(exam => {
+
+        if (!exam.title) {
+          isValid = false;
+          exam.inValidTitle = true;
+        } else {
+          exam.inValidTitle = false;
+        }
+
         exam.entries.forEach(entry => {
           if (entry.selected) {
 
@@ -144,6 +152,16 @@ export class ReportCardSettingsComponent implements OnInit {
     }
 
     if (this.object.nonScholastic.selected) {
+
+      this.object.nonScholastic.exams.forEach(exam => {
+        if (!exam.title) {
+          isValid = false;
+          exam.inValidTitle = true;
+        } else {
+          exam.inValidTitle = false;
+        }
+      });
+
       const selectedCourses = this.object.nonScholastic.courses.filter(course => course.selected);
       if (!selectedCourses || selectedCourses.length === 0) {
         isValid = false;
@@ -277,7 +295,7 @@ export class ReportCardSettingsComponent implements OnInit {
         this.object.nonScholastic.selected = false;
       }
 
-      if (this.reportCard.scholasticDetails) {
+      if (this.reportCard.scholasticDetails && this.reportCard.scholasticDetails.length > 0) {
         this.reportCard.scholasticDetails.forEach(detail => {
           this.object.scholastic.exams.forEach(exam => {
             const entry = exam.entries.find(e => detail.reportCardDesignId === e.id);
@@ -291,14 +309,18 @@ export class ReportCardSettingsComponent implements OnInit {
             }
           });
         });
+      } else {
+        this.object.scholastic.selected = false;
       }
 
-      if (this.reportCard.nonScholasticRcds) {
+      if (this.reportCard.nonScholasticRcds && this.reportCard.nonScholasticRcds.length > 0) {
         this.reportCard.nonScholasticRcds.forEach(detail => {
           const entry = this.object.nonScholastic.exams.find(e => detail.id === e.rcdId);
           entry['selected'] = true;
           entry['title'] = this.reportCard.nonScholasticHeaderMap[entry.rcdId];
         });
+      } else {
+        this.object.nonScholastic.selected = false;
       }
 
       this.object.showRemarks = this.reportCard.showRemarks;

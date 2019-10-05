@@ -63,6 +63,7 @@
                       <mat-form-field>
                         <input matInput placeholder="Title" type="text"
                                [(ngModel)]="examItem.title">
+                        <p class="error-message form-error font-weight-bold" *ngIf="examItem.inValidTitle">Title is requried</p>
                       </mat-form-field>
                     </td>
                   </tr>
@@ -148,6 +149,7 @@
                   <mat-form-field>
                     <input matInput placeholder="Title" type="text" [disabled]="!examItem.selected"
                            [(ngModel)]="examItem.title">
+                    <p class="error-message form-error font-weight-bold" *ngIf="examItem.inValidTitle">Title is requried</p>
                   </mat-form-field>
                 </td>
               </tr>
@@ -158,24 +160,24 @@
       </div>
 
       <!-- misc -->
-      <div class="section row">
+      <div class="section row margin-top-25">
         <div class="col-md-4 misc">
-          <span>Show Remarks</span>
+          <h3 class="font-weight-bold">Show Remarks</h3>
           <span>
             <input type="checkbox" class="switch-checkbox" [(ngModel)]="object.showRemarks"/>
           </span>
         </div>
         <div class="col-md-4 misc">
-          <span>Show Attributes</span>
+          <h3 class="font-weight-bold">Show Attributes</h3>
           <span>
-          <input type="checkbox" class="switch-checkbox" [(ngModel)]="object.showAttributes"/>
-        </span>
+            <input type="checkbox" class="switch-checkbox" [(ngModel)]="object.showAttributes"/>
+          </span>
         </div>
         <div class="col-md-4 misc">
-          <span>Show Attendance</span>
+          <h3 class="font-weight-bold">Show Attendance</h3>
           <span>
-          <input type="checkbox" class="switch-checkbox" [(ngModel)]="object.showAttendance"/>
-        </span>
+            <input type="checkbox" class="switch-checkbox" [(ngModel)]="object.showAttendance"/>
+          </span>
         </div>
       </div>
     </ng-container>
