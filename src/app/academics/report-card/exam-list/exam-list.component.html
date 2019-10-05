@@ -1,0 +1,58 @@
+<div class="exam-container">
+  <ng-template matStepLabel>Exams List</ng-template>
+  <div class="exam-cards-main">
+    <div *ngIf="showcard && totalElements > 0">
+      <mat-card class="exam-card exam-list" *ngFor="let exam of examsData"
+                [ngClass]="exam.status === 'PUBLISHED' && !isExamDateAfterToday(exam) ? 'conducted-border':
+      (exam.status === 'PUBLISHED' && isExamDateAfterToday(exam)? 'published-border':
+      (exam.status === 'DRAFT'? 'draft-border':
+      (exam.status === 'RESULTS_DECLARED' && !isExamDateAfterToday(exam) ? 'results-declared-border' : '')))">
+        <mat-card-header class="exam-header">
+          <mat-card-title>
+            {{exam.name}}
+          </mat-card-title>
+        </mat-card-header>
+        <mat-card-content class="exam-mat-content">
+          <div class="exam-content">
+            <div>{{formatDate(exam.startDate)}} &nbsp;-&nbsp; {{formatDate(exam.endDate)}}</div>
+            <hr>
+            <div *ngIf="exam.grades" class="grade-list-label-div">Classes applicable:
+              <div *ngFor="let grade of exam.grades;" class="grades-list-label" [title]="grade">{{grade}}</div>
+            </div>
+            <div *ngIf="!exam.grades">No class added</div>
+          </div>
+          <div class="clearfix"></div>
+          <div class="exam-status-img">
+            <ng-container *ngIf="exam.status === 'PUBLISHED' && !isExamDateAfterToday(exam)">
+              <img src="../../../../assets/images/conducted.png" alt="C"/>
+            </ng-container>
+            <ng-container *ngIf="exam.status === 'RESULTS_DECLARED' && !isExamDateAfterToday(exam)">
+              <img src="../../../../assets/images/results-declared.png" style="padding-top: 10px;" alt="D"/>
+            </ng-container>
+            <ng-container *ngIf="exam.status === 'PUBLISHED' && isExamDateAfterToday(exam)">
+              <img src="../../../../assets/images/published.png" alt="Pu"/>
+            </ng-container>
+            <ng-container *ngIf="exam.status === 'DRAFT'">
+              <img src="../../../../assets/images/draft.png" alt="Dr"/>
+            </ng-container>
+          </div>
+        </mat-card-content>
+        <div class="exam-footer-view">
+          <button mat-raised-button class="btn-primary" (click)="editSettings(exam)"
+                  [ngClass]="buttonHideBasedOnteacher(exam) ? 'visibility-hidden': ''">Edit Settings
+          </button>
+          <button mat-raised-button class="btn-primary" (click)="editSettings(exam)"
+                  [ngClass]="buttonHideBasedOnteacher(exam) ? 'visibility-hidden': ''">Preview
+          </button>
+        </div>
+      </mat-card>
+      <div class="pagination-div">
+        <mat-paginator #paginator [showFirstLastButtons]="true" [length]="totalElements"
+                       [pageSize]="size"
+                       (page)="pageChanged($event)">
+        </mat-paginator>
+      </div>
+    </div>
+  </div>
+</div>
+<app-confirm-popup></app-confirm-popup>
