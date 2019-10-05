@@ -89,7 +89,7 @@ export class ExamListComponent implements OnInit, OnDestroy {
 
   getExams() {
     const startDate = moment(this.startDate).format('YYYY-MM-DD');
-    const endDate = moment(this.endDate).format('YYYY-MM-DD');
+    const endDate = moment(new Date()).format('YYYY-MM-DD');
     const schoolInfo = this.schoolInfoId;
     let request = null;
 

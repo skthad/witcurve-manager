@@ -1,6 +1,8 @@
 import { Injectable } from '@angular/core';
 import {HttpClient} from '@angular/common/http';
 import {environment} from '../../environments/environment';
+import {catchError, map} from 'rxjs/operators';
+import {throwError} from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -25,6 +27,15 @@ export class ReportCardService {
   getScholasticCourseForReportCard(examId, grade) {
     return this.http
       .get(`${environment.apiUrl}/api/courses/exam/${examId}/grades/${grade}?courseType=SCHOLASTIC`);
+  }
+
+  reportCardPreview(data) {
+    return this.http.post(`${environment.apiUrl}/api/report-card/preview`, data, {responseType: 'blob'}).pipe(
+      map((res) => {
+        return new Blob([res], {type: 'application/pdf'});
+      }), catchError( error => {
+        return throwError( 'Something went wrong!' );
+      }));
   }
 }
 
