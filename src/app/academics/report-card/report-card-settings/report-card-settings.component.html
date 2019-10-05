@@ -29,6 +29,8 @@
           <div class="row">
             <div class="col-md-3 font-weight-bold">
               Subjects:
+              <p class="error-message form-error font-weight-bold" *ngIf="object.scholastic.courseNotSelected">Atleast one course should be selected</p>
+              <p class="error-message form-error font-weight-bold" *ngIf="object.scholastic.noEntrySelected">Atleast one entry should be selected</p>
             </div>
             <div class="col-md-9 row">
               <div class="col-md-4 padding-5" *ngFor="let course of object.scholastic.courses">
@@ -67,7 +69,7 @@
                   <ng-container *ngFor="let data of examItem.entries;">
                     <tr>
                       <td class="center">
-                        <mat-checkbox [(ngModel)]="data.selected"></mat-checkbox>
+                        <mat-checkbox [(ngModel)]="data.selected" (change)="updateMarks()"></mat-checkbox>
                       </td>
                       <td class="vertical-center">
                         {{data.name}}
@@ -78,24 +80,27 @@
                       <td>
                         <mat-form-field>
                           <input matInput placeholder="Marks" type="number" [disabled]="!data.selected"
-                                 [(ngModel)]="data.marks">
-                          <p class="error-message form-error font-weight-bold" *ngIf="data.isMarksInValid">Enter valid
-                            marks</p>
+                                 [(ngModel)]="data.marks" (change)="updateMarks()">
+                          <p class="error-message form-error font-weight-bold" *ngIf="data.isMarksInValid">Enter valid marks</p>
                         </mat-form-field>
                       </td>
                       <td class="center">
                         <mat-checkbox [disabled]="!data.selected" [(ngModel)]="data.showGrades"></mat-checkbox>
+                        <p class="error-message form-error font-weight-bold" *ngIf="data.isShowGradeMarksInvalid">Atleast select one</p>
                       </td>
                       <td class="center">
                         <mat-checkbox [disabled]="!data.selected" [(ngModel)]="data.showMarks"></mat-checkbox>
+                        <p class="error-message form-error font-weight-bold" *ngIf="data.isShowGradeMarksInvalid">Atleast select one</p>
                       </td>
                     </tr>
                   </ng-container>
                 </ng-container>
-                <!-- <tr *ngIf="totalFieldObj">
-                   <td [colSpan]="3">Total</td>
-                   <td [colSpan]="2">{{totalFieldObj.marks}}</td>
-                 </tr>-->
+                 <tr>
+                   <td class="text-right" [colSpan]="3">Overall</td>
+                   <td>{{object.scholastic.total}}</td>
+                   <td class="center"><mat-checkbox [(ngModel)]="object.showOverallGrade"></mat-checkbox></td>
+                   <td class="center"><mat-checkbox [(ngModel)]="object.showOverallMarks"></mat-checkbox></td>
+                 </tr>
                 </tbody>
               </table>
             </ng-container>
@@ -111,6 +116,8 @@
           <div class="row">
             <div class="col-md-3 font-weight-bold">
               Subjects:
+              <p class="error-message form-error font-weight-bold" *ngIf="object.nonScholastic.courseNotSelected">Atleast one course should be selected</p>
+              <p class="error-message form-error font-weight-bold" *ngIf="object.nonScholastic.noEntrySelected">Atleast one entry should be selected</p>
             </div>
             <div class="col-md-9 row">
               <div class="col-md-4 padding-5" *ngFor="let course of object.nonScholastic.courses">
@@ -162,18 +169,6 @@
           <span>Show Attributes</span>
           <span>
           <input type="checkbox" class="switch-checkbox" [(ngModel)]="object.showAttributes"/>
-        </span>
-        </div>
-        <div class="col-md-4 misc">
-          <span>Show Overall Marks</span>
-          <span>
-          <input type="checkbox" class="switch-checkbox" [(ngModel)]="object.showOverallMarks"/>
-        </span>
-        </div>
-        <div class="col-md-4 misc">
-          <span>Show Overall Grades</span>
-          <span>
-          <input type="checkbox" class="switch-checkbox" [(ngModel)]="object.showOverallGrade"/>
         </span>
         </div>
         <div class="col-md-4 misc">

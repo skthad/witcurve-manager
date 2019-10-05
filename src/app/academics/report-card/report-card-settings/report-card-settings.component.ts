@@ -22,180 +22,9 @@ export class ReportCardSettingsComponent implements OnInit {
   examRcdListMap;
   schoolInfoId;
 
-  reportCardFields: any = {};
-  reportCard = {
-    'id': 1,
-    'title': 'title',
-    'grade': 'IX',
-    'examId': 1045,
-    'scholasticCourses': [
-      {
-        'id': 1025,
-        'schoolInfoId': 1000,
-        'grade': 'IX',
-        'masterSubject': 'Mathematics',
-        'courseType': 'SCHOLASTIC',
-        'courseCode': 'MA009',
-        'description': 'Basic Mathematics',
-        'elective': false,
-        'mandatory': true,
-        'contentPublished': true,
-        'active': true,
-        'displayName': 'Mathematics'
-      },
-      {
-        'id': 1026,
-        'schoolInfoId': 1000,
-        'grade': 'IX',
-        'masterSubject': 'Telugu',
-        'courseType': 'SCHOLASTIC',
-        'courseCode': 'TE009',
-        'description': 'Second language',
-        'elective': true,
-        'mandatory': false,
-        'contentPublished': false,
-        'active': true,
-        'displayName': 'Telugu'
-      },
-      {
-        'id': 1027,
-        'schoolInfoId': 1000,
-        'grade': 'IX',
-        'masterSubject': 'English',
-        'courseType': 'SCHOLASTIC',
-        'courseCode': 'EN009',
-        'description': 'First language',
-        'elective': false,
-        'mandatory': true,
-        'active': true,
-        'displayName': 'English'
-      },
-      {
-        'id': 1031,
-        'schoolInfoId': 1000,
-        'grade': 'IX',
-        'masterSubject': 'Physics',
-        'courseType': 'SCHOLASTIC',
-        'courseCode': 'PH009',
-        'description': 'Science',
-        'elective': false,
-        'mandatory': true,
-        'active': true,
-        'displayName': 'Physics'
-      }
-    ],
-    'nonScholasticCourses': [
-      {
-        'id': 1029,
-        'schoolInfoId': 1000,
-        'grade': 'IX',
-        'masterSubject': 'Biology',
-        'courseType': 'NON_SCHOLASTIC',
-        'courseCode': 'BI009',
-        'description': 'Science',
-        'elective': false,
-        'mandatory': false,
-        'active': true,
-        'displayName': 'Biology'
-      },
-      {
-        'id': 1030,
-        'schoolInfoId': 1000,
-        'grade': 'IX',
-        'masterSubject': 'Chemistry',
-        'courseType': 'NON_SCHOLASTIC',
-        'courseCode': 'CH009',
-        'description': 'Science',
-        'elective': false,
-        'mandatory': false,
-        'active': true,
-        'displayName': 'Chemistry'
-      },
-      {
-        'id': 1035,
-        'schoolInfoId': 1000,
-        'grade': 'IX',
-        'masterSubject': 'Economics',
-        'courseType': 'NON_SCHOLASTIC',
-        'courseCode': 'EC009',
-        'description': 'Social Studies',
-        'elective': false,
-        'mandatory': false,
-        'active': true,
-        'displayName': 'Economics'
-      }
-    ],
-    'nonScholasticRcds': [
-      {
-        'id': 81,
-        'selected': true
-      }
-    ],
-    'scholasticDetails': [
-      {
-        'id': 1,
-        'showGrades': true,
-        'showMarks': true,
-        'marksNormalisation': 100.0,
-        'header': 'Term 1',
-        'reportCardDesignId': 69
-      },
-      {
-        'id': 2,
-        'showGrades': true,
-        'showMarks': true,
-        'marksNormalisation': 100.0,
-        'header': 'Term 1',
-        'reportCardDesignId': 70
-      },
-      {
-        'id': 3,
-        'showGrades': true,
-        'showMarks': true,
-        'marksNormalisation': 100.0,
-        'header': 'Term 1',
-        'reportCardDesignId': 67
-      }
-    ],
-    'nonScholasticHeaderMap': {
-      '81': 'Term1'
-    },
-    'showAttributes': true,
-    'showRemarks': true,
-    'showOverallMarks': true,
-    'showOverallGrade': true,
-    'showAttendance': true
-  };
+  reportCard;
   scholasticCourseForExam;
   nonScholasticCourseForExam;
-
-  defaultObject = {
-    scholastic: {
-      selected: true,
-      courseDTOs: [],
-      exams: [{
-        id: 0,
-        name: '',
-        title: '',
-        entries: [],
-        total: {}
-      }]
-    },
-    nonScholastic: {
-      selected: true,
-      courseDTOs: [],
-      exams: [{
-        id: 0,
-        name: '',
-        title: '',
-        entries: [],
-        total: {}
-      }]
-    },
-    showMarks: true,
-    showAttendance: true,
-    showAttributes: true,
-  };
 
   object;
 
@@ -254,7 +83,7 @@ export class ReportCardSettingsComponent implements OnInit {
       this.getExamList();
 
       // @ts-ignore
-      this.reportCard = res;
+      this.reportCard = res[0]; // assuming one for now
     });
   }
 
@@ -270,7 +99,69 @@ export class ReportCardSettingsComponent implements OnInit {
   }
 
   get isValid() {
-    return true;
+    let isValid = true;
+
+    if (this.object.scholastic.selected) {
+
+      const selectedCourses = this.object.scholastic.courses.filter(course => course.selected);
+      if (!selectedCourses || selectedCourses.length === 0) {
+        isValid = false;
+        this.object.scholastic.courseNotSelected = true;
+      } else {
+        this.object.scholastic.courseNotSelected = false;
+      }
+
+      this.object.scholastic.exams.forEach(exam => {
+        exam.entries.forEach(entry => {
+          if (entry.selected) {
+
+            // validate marks
+            if (!entry.marks || entry.marks < 0) {
+              entry.isMarksInValid = true;
+              isValid = false;
+            } else {
+              entry.isMarksInValid = false;
+            }
+
+            if (!entry.showGrades && !entry.showMarks) {
+              entry.isShowGradeMarksInvalid = true;
+              isValid = false;
+            } else {
+              entry.isShowGradeMarksInvalid = false;
+            }
+          }
+
+          const selectedEntries = this.allManualAndMainEntries.filter(e => e.selected);
+          if (selectedEntries && selectedEntries.length === 0) {
+            this.object.scholastic.noEntrySelected = true;
+            isValid = false;
+          } else {
+            this.object.scholastic.noEntrySelected = false;
+          }
+
+        });
+      });
+    }
+
+    if (this.object.nonScholastic.selected) {
+      const selectedCourses = this.object.nonScholastic.courses.filter(course => course.selected);
+      if (!selectedCourses || selectedCourses.length === 0) {
+        isValid = false;
+        this.object.nonScholastic.courseNotSelected = true;
+      } else {
+        this.object.nonScholastic.courseNotSelected = false;
+      }
+
+      const selectedEntries = this.object.nonScholastic.exams.filter(e => e.selected);
+      if (!selectedEntries || selectedEntries.length === 0) {
+        isValid = false;
+        this.object.nonScholastic.noEntrySelected = true;
+      } else {
+        this.object.nonScholastic.noEntrySelected = false;
+      }
+    }
+
+    return isValid;
   }
 
   createUpdateReportCard() {
@@ -278,15 +169,19 @@ export class ReportCardSettingsComponent implements OnInit {
       this.reportCardService.createOrUpdateReportCard(this.reportCardToSave).subscribe(res => {
         // @ts-ignore
         this.reportCard = res;
+        this.toastr.success('Report Card updated!', 'Success', {closeButton: true});
         this.setupObject();
       }, error => {
         this.toastr.error(error, 'Error', {closeButton: true});
       });
+    } else {
+      this.toastr.error('Invalid selection, please check and clear warning', 'Error', {closeButton: true});
     }
   }
 
   get reportCardToSave() {
     return {
+      id: this.object.id,
       title: 'title', // todo: confirm
       grade: this.grade,
       examId: this.exam.id,
@@ -345,7 +240,10 @@ export class ReportCardSettingsComponent implements OnInit {
   }
 
   getMainAndManualEntriesFromRcd(examId) {
-    return this.examRcdListMap[examId].filter(rcd => (rcd.fieldType === 'MAIN' && rcd.selected) || rcd.fieldType === 'MANUAL_ENTRY');
+    return this.examRcdListMap[examId].filter(rcd => (rcd.fieldType === 'MAIN' && rcd.selected) || rcd.fieldType === 'MANUAL_ENTRY')
+      .map(rcd => {
+      return {...rcd, selected: false};
+    });
   }
 
   getRcdIdForNonScholastic(examId) {
@@ -356,11 +254,12 @@ export class ReportCardSettingsComponent implements OnInit {
   setupObject() {
     // @ts-ignore
     this.setupObjectCommon();
-    if (this.reportCard && this.reportCard[0]) {
+    if (this.reportCard) {
       // report card already exists
-      this.reportCard = this.reportCard[0];
       const selectedScholasticCoursesIds = this.reportCard.scholasticCourses.map(course => course.id);
       const selectedNonScholasticCoursesIds = this.reportCard.nonScholasticCourses.map(course => course.id);
+
+      this.object.id = this.reportCard.id;
 
       this.object.scholastic.courses.forEach(course => {
         if (selectedScholasticCoursesIds.indexOf(course.id) > -1) {
@@ -382,16 +281,14 @@ export class ReportCardSettingsComponent implements OnInit {
         this.reportCard.scholasticDetails.forEach(detail => {
           this.object.scholastic.exams.forEach(exam => {
             const entry = exam.entries.find(e => detail.reportCardDesignId === e.id);
-
             if (entry) {
               entry['selected'] = true;
               entry['showGrades'] = detail.showGrades;
               entry['showMarks'] = detail.showMarks;
               entry['marks'] = detail.marksNormalisation;
+              exam['title'] = detail.header;
+              // entry['scholasticOrder'] = detail.scholasticOrder;
             }
-
-            exam['title'] = detail.header;
-            // entry['scholasticOrder'] = detail.scholasticOrder;
           });
         });
       }
@@ -410,12 +307,15 @@ export class ReportCardSettingsComponent implements OnInit {
       this.object.showOverallGrade = this.reportCard.showOverallGrade;
       this.object.showAttendance = this.reportCard.showAttendance;
     }
+
+    this.updateMarks();
   }
 
   setupObjectCommon() {
     this.object = {};
 
     this.object = {
+      id: undefined,
       scholastic: this.scholasticSection,
       nonScholastic: this.nonScholasticSection,
       showRemarks: false,
@@ -435,9 +335,9 @@ export class ReportCardSettingsComponent implements OnInit {
           name: exam.name,
           title: null,
           entries: this.getMainAndManualEntriesFromRcd(exam.id),
-          total: {}
         };
       }),
+      total: 0,
     };
 
     scholastic.exams = scholastic.exams.filter(exam => exam.entries && exam.entries.length > 0);
@@ -462,6 +362,18 @@ export class ReportCardSettingsComponent implements OnInit {
 
   get nonScholasticCoursesPresent() {
     return this.object.nonScholastic.courses && this.object.nonScholastic.courses.length > 0;
+  }
+
+  updateMarks() {
+    let total = 0;
+    this.object.scholastic.exams.forEach(exam => {
+      exam.entries.forEach(entry => {
+        if (entry.selected) {
+          total += entry.marks;
+        }
+      });
+    });
+    this.object.scholastic.total = total;
   }
 
 }
