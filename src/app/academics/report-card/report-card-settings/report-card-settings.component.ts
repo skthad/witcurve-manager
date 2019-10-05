@@ -5,6 +5,9 @@ import {ExamService} from '../../../_service/exam.service';
 import {ReportCardService} from '../../../_service/report-card.service';
 import {ToastrService} from 'ngx-toastr';
 import {forkJoin} from 'rxjs';
+import {ReportCardDesignDialogComponent} from '../../exam/report-card-desgin-dialog/report-card-design-dialog.component';
+import {MatDialog} from '@angular/material';
+import {ReportCardPreviewComponent} from './report-card-preview/report-card-preview.component';
 
 @Component({
   selector: 'app-report-card-settings',
@@ -33,7 +36,8 @@ export class ReportCardSettingsComponent implements OnInit {
               private authenticationService: AuthenticationService,
               private examService: ExamService,
               private reportCardService: ReportCardService,
-              private toastr: ToastrService) {
+              private toastr: ToastrService,
+              private dialog: MatDialog) {
   }
 
   ngOnInit() {
@@ -59,7 +63,7 @@ export class ReportCardSettingsComponent implements OnInit {
     this.subscriptionList.push(
       this.examService.getAllExamsBySchoolInfoAndGrade(this.schoolInfoId, this.grade, this.userContext.currentSessionStartDate,
         this.exam.endDate, ['PUBLISHED']).subscribe(res => {
-        this.examList = res['content'];
+        this.examList = res['content'].sort((e1, e2) => e1.startDate.localeCompare(e2.startDate));
         this.getReportCardDesignFromExamList();
       })
     );
@@ -101,6 +105,13 @@ export class ReportCardSettingsComponent implements OnInit {
   get isValid() {
     let isValid = true;
 
+    if (!this.object.title) {
+      isValid = false;
+      this.object.inValidTitle = true;
+    } else {
+      this.object.inValidTitle = false;
+    }
+
     if (this.object.scholastic.selected) {
 
       const selectedCourses = this.object.scholastic.courses.filter(course => course.selected);
@@ -112,13 +123,6 @@ export class ReportCardSettingsComponent implements OnInit {
       }
 
       this.object.scholastic.exams.forEach(exam => {
-
-        if (!exam.title) {
-          isValid = false;
-          exam.inValidTitle = true;
-        } else {
-          exam.inValidTitle = false;
-        }
 
         exam.entries.forEach(entry => {
           if (entry.selected) {
@@ -152,15 +156,6 @@ export class ReportCardSettingsComponent implements OnInit {
     }
 
     if (this.object.nonScholastic.selected) {
-
-      this.object.nonScholastic.exams.forEach(exam => {
-        if (!exam.title) {
-          isValid = false;
-          exam.inValidTitle = true;
-        } else {
-          exam.inValidTitle = false;
-        }
-      });
 
       const selectedCourses = this.object.nonScholastic.courses.filter(course => course.selected);
       if (!selectedCourses || selectedCourses.length === 0) {
@@ -200,7 +195,7 @@ export class ReportCardSettingsComponent implements OnInit {
   get reportCardToSave() {
     return {
       id: this.object.id,
-      title: 'title', // todo: confirm
+      title: this.object.title,
       grade: this.grade,
       examId: this.exam.id,
       scholasticCourses: this.object.scholastic.courses.filter(course => course.selected).map(course => {
@@ -258,10 +253,10 @@ export class ReportCardSettingsComponent implements OnInit {
   }
 
   getMainAndManualEntriesFromRcd(examId) {
-    return this.examRcdListMap[examId].filter(rcd => (rcd.fieldType === 'MAIN' && rcd.selected) || rcd.fieldType === 'MANUAL_ENTRY')
+    return this.examRcdListMap[examId].filter(rcd => ['MAIN', 'MANUAL_ENTRY', 'TOTAL'].indexOf(rcd.fieldType) > -1)
       .map(rcd => {
-      return {...rcd, selected: false};
-    });
+      return {...rcd, selected: false, order: rcd.fieldType === 'TOTAL' ? 1000 : rcd.order };
+    }).sort((rcd1, rcd2) => rcd1.order - rcd2.order);
   }
 
   getRcdIdForNonScholastic(examId) {
@@ -273,6 +268,8 @@ export class ReportCardSettingsComponent implements OnInit {
     // @ts-ignore
     this.setupObjectCommon();
     if (this.reportCard) {
+
+      this.object.title = this.reportCard.title;
       // report card already exists
       const selectedScholasticCoursesIds = this.reportCard.scholasticCourses.map(course => course.id);
       const selectedNonScholasticCoursesIds = this.reportCard.nonScholasticCourses.map(course => course.id);
@@ -338,6 +335,7 @@ export class ReportCardSettingsComponent implements OnInit {
 
     this.object = {
       id: undefined,
+      title: undefined,
       scholastic: this.scholasticSection,
       nonScholastic: this.nonScholasticSection,
       showRemarks: false,
@@ -398,4 +396,12 @@ export class ReportCardSettingsComponent implements OnInit {
     this.object.scholastic.total = total;
   }
 
+  preview() {
+    const dialogRef = this.dialog.open(ReportCardPreviewComponent, {
+      width: '900px',
+      data: {
+        exam: this.object
+      }
+    });
+  }
 }

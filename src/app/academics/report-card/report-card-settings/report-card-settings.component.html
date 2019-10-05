@@ -15,10 +15,25 @@
 
     <ng-container class="margin-top-25" *ngIf="object">
 
-      <div class="add-exam-btn" style="text-align: right;">
-        <button mat-stroked-button class="btn-primary padding-sides-20"
-                (click)="createUpdateReportCard()">&nbsp;&nbsp;
-          Create/Update</button>
+      <div class="row">
+        <div class="col-md-12">
+          <h2 class="font-weight-bold">{{exam.name}}</h2>
+        </div>
+        <div class="col-md-6">
+          <mat-form-field>
+            <input matInput placeholder="Title" type="text"
+                   [(ngModel)]="object.title">
+            <p class="error-message form-error font-weight-bold" *ngIf="object.inValidTitle">Title is required</p>
+          </mat-form-field>
+        </div>
+        <div class="col-md-6 add-exam-btn text-right">
+          <button mat-stroked-button class="btn-primary padding-sides-20"
+                  (click)="preview()">
+            Preview</button>
+          <button mat-stroked-button class="btn-primary margin-left-20 padding-sides-20"
+                  (click)="createUpdateReportCard()">
+            Create/Update</button>
+        </div>
       </div>
 
       <!-- scholastic section-->
@@ -61,9 +76,8 @@
                     </td>
                     <td [colSpan]="3">
                       <mat-form-field>
-                        <input matInput placeholder="Title" type="text"
+                        <input matInput placeholder="Header" type="text"
                                [(ngModel)]="examItem.title">
-                        <p class="error-message form-error font-weight-bold" *ngIf="examItem.inValidTitle">Title is requried</p>
                       </mat-form-field>
                     </td>
                   </tr>
@@ -147,9 +161,8 @@
                 </td>
                 <td>
                   <mat-form-field>
-                    <input matInput placeholder="Title" type="text" [disabled]="!examItem.selected"
+                    <input matInput placeholder="Header" type="text" [disabled]="!examItem.selected"
                            [(ngModel)]="examItem.title">
-                    <p class="error-message form-error font-weight-bold" *ngIf="examItem.inValidTitle">Title is requried</p>
                   </mat-form-field>
                 </td>
               </tr>
