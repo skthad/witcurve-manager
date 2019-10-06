@@ -45,6 +45,8 @@ import { AttributePreviewDialogComponent } from './exam/report-card-desgin-dialo
 import { ReportCardComponent } from './report-card/report-card.component';
 import { ReportCardSettingsComponent } from './report-card/report-card-settings/report-card-settings.component';
 import { ExamListComponent } from './report-card/exam-list/exam-list.component';
+import { ReportCardPreviewComponent } from './report-card/report-card-settings/report-card-preview/report-card-preview.component';
+import {PdfViewerModule} from 'ng2-pdf-viewer';
 
 @NgModule({
   imports: [
@@ -66,7 +68,8 @@ import { ExamListComponent } from './report-card/exam-list/exam-list.component';
     MatDialogModule,
     MatButtonModule,
     MatPaginatorModule,
-    RouterModule.forChild([...ACADEMICS_ROUTE])
+    RouterModule.forChild([...ACADEMICS_ROUTE]),
+    PdfViewerModule
   ],
   providers: [SyllabusService, StaffService,
     {provide: MatDialogRef, useValue: {}},
@@ -95,11 +98,12 @@ import { ExamListComponent } from './report-card/exam-list/exam-list.component';
     AttributePreviewDialogComponent,
     ReportCardComponent,
     ReportCardSettingsComponent,
-    ExamListComponent
+    ExamListComponent,
+    ReportCardPreviewComponent
   ],
   entryComponents: [CourseAllocationDialogComponent, ExamSyllabusDialogComponent, PeriodicResultsDialogComponent,
     PeriodicTestSyllabusDialogComponent, TestCourseAllocationDialogComponent, ReportCardDesignDialogComponent,
-    AttributePreviewDialogComponent],
+    AttributePreviewDialogComponent, ReportCardPreviewComponent],
   exports: [FormsModule, ReactiveFormsModule],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })

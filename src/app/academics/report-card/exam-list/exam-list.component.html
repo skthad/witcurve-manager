@@ -2,11 +2,7 @@
   <ng-template matStepLabel>Exams List</ng-template>
   <div class="exam-cards-main">
     <div *ngIf="showcard && totalElements > 0">
-      <mat-card class="exam-card exam-list" *ngFor="let exam of examsData"
-                [ngClass]="exam.status === 'PUBLISHED' && !isExamDateAfterToday(exam) ? 'conducted-border':
-      (exam.status === 'PUBLISHED' && isExamDateAfterToday(exam)? 'published-border':
-      (exam.status === 'DRAFT'? 'draft-border':
-      (exam.status === 'RESULTS_DECLARED' && !isExamDateAfterToday(exam) ? 'results-declared-border' : '')))">
+      <mat-card class="exam-card exam-list conducted-border" *ngFor="let exam of examsData">
         <mat-card-header class="exam-header">
           <mat-card-title>
             {{exam.name}}
@@ -26,24 +22,15 @@
             <ng-container *ngIf="exam.status === 'PUBLISHED' && !isExamDateAfterToday(exam)">
               <img src="../../../../assets/images/conducted.png" alt="C"/>
             </ng-container>
-            <ng-container *ngIf="exam.status === 'RESULTS_DECLARED' && !isExamDateAfterToday(exam)">
-              <img src="../../../../assets/images/results-declared.png" style="padding-top: 10px;" alt="D"/>
-            </ng-container>
-            <ng-container *ngIf="exam.status === 'PUBLISHED' && isExamDateAfterToday(exam)">
-              <img src="../../../../assets/images/published.png" alt="Pu"/>
-            </ng-container>
-            <ng-container *ngIf="exam.status === 'DRAFT'">
-              <img src="../../../../assets/images/draft.png" alt="Dr"/>
-            </ng-container>
           </div>
         </mat-card-content>
         <div class="exam-footer-view">
           <button mat-raised-button class="btn-primary" (click)="editSettings(exam)"
                   [ngClass]="buttonHideBasedOnteacher(exam) ? 'visibility-hidden': ''">Edit Settings
-          </button>
+          </button><!--
           <button mat-raised-button class="btn-primary" (click)="editSettings(exam)"
                   [ngClass]="buttonHideBasedOnteacher(exam) ? 'visibility-hidden': ''">Preview
-          </button>
+          </button>-->
         </div>
       </mat-card>
       <div class="pagination-div">
