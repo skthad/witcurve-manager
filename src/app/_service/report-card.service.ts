@@ -37,6 +37,14 @@ export class ReportCardService {
         return throwError( 'Something went wrong!' );
       }));
   }
+
+  getReportCardGradingScale(examId) {
+    return this.http.get(`${environment.apiUrl}/api/report-card/grade-details/exam/${examId}?configType=GRADING_SCALE`);
+  }
+
+  getReportCardGradingScaleColor(examId) {
+    return this.http.get(`${environment.apiUrl}/api/report-card/grade-details/exam/${examId}?configType=GRADING_SCALE_COLOR`);
+  }
 }
 
 

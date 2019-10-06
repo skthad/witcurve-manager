@@ -38,7 +38,7 @@
 
       <!-- scholastic section-->
       <div class="section scholastic-section">
-        <mat-checkbox [(ngModel)]="object.scholastic.selected"></mat-checkbox>
+        <mat-checkbox [(ngModel)]="object.scholastic.selected" [disabled]="!scholasticCoursesPresent"></mat-checkbox>
         <h3 class="bold inline-block padding-left-10">Scholastic:</h3>
         <ng-container *ngIf="object.scholastic.selected">
           <div class="row">
@@ -124,8 +124,8 @@
       </div>
 
       <!-- non-scholastic section -->
-      <div class="section non-scholastic-section" *ngIf="nonScholasticCoursesPresent">
-        <mat-checkbox [(ngModel)]="object.nonScholastic.selected"></mat-checkbox>
+      <div class="section non-scholastic-section">
+        <mat-checkbox [(ngModel)]="object.nonScholastic.selected" [disabled]="!nonScholasticCoursesPresent"></mat-checkbox>
         <h3 class="bold inline-block padding-left-10">Non-Scholastic:</h3>
         <ng-container *ngIf="object.nonScholastic.selected">
           <div class="row">
@@ -177,13 +177,13 @@
         <div class="col-md-4 misc">
           <h3 class="font-weight-bold">Show Remarks</h3>
           <span>
-            <input type="checkbox" class="switch-checkbox" [(ngModel)]="object.showRemarks"/>
+            <input type="checkbox" class="switch-checkbox" [disabled]="!showRemarksEnabled"  [(ngModel)]="object.showRemarks"/>
           </span>
         </div>
         <div class="col-md-4 misc">
           <h3 class="font-weight-bold">Show Attributes</h3>
           <span>
-            <input type="checkbox" class="switch-checkbox" [(ngModel)]="object.showAttributes"/>
+            <input type="checkbox" class="switch-checkbox" [disabled]="!attributesAvailable" [(ngModel)]="object.showAttributes"/>
           </span>
         </div>
         <div class="col-md-4 misc">
