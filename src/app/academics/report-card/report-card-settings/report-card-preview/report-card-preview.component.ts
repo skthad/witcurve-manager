@@ -1,7 +1,9 @@
 import {Component, Inject, OnInit} from '@angular/core';
 import {MAT_DIALOG_DATA, MatDialogRef} from '@angular/material';
 import {ReportCardService} from '../../../../_service/report-card.service';
-import {DomSanitizer} from '@angular/platform-browser';
+import {environment} from '../../../../../environments/environment';
+import {SettingsService} from '../../../../_service/settings.service';
+import {forkJoin} from 'rxjs';
 
 @Component({
   selector: 'app-report-card-preview',
@@ -11,202 +13,175 @@ export class ReportCardPreviewComponent implements OnInit {
 
   src;
 
+  schoolInfoId;
+
+  maxMarks;
+  maxGrade;
+
   requestObject = {
     'studentName': 'Chota Bheem',
-    'standard': 'VI-A',
+    'standard': undefined,
     'admissionId': 'AD00123',
-    'logoLink': 'http://libr.witcurve-app.com/assets/images/top-logo/1000-logo.png',
+    'logoLink': undefined,
     'showHeader': true,
     'schoolPrimaryColor': '#9b3233',
     'attendance': '25/30',
-    'definingGrade': {
-      'O': '91-100',
-      'A': '81-90',
-      'B': '71-80',
-      'C': '61-70',
-      'D': '51-60',
-      'E': '37-50',
-      'F': '0-36'
-    },
-    'colorForGrades': {
-      'A': 'White',
-      'B': 'White',
-      'C': 'white',
-      'D': 'white',
-      'E': 'white',
-      'F': 'white',
-      'O': 'white'
-    },
-    'note': {
-      'NB': 'Note Book',
-      'SE': 'Subject Enrichment',
-      'PT': 'Periodic Test',
-      'T1': 'Term 1',
-      'T2': 'Term 2'
-    },
-    'title': 'Report Card for Academic Session',
+    'definingGrade': {},
+    'colorForGrades': {},
+    'note': {},
+    'title': undefined,
     'scholastic': {
-      'subjectsArray': [
-        'II Language(H)',
-        'III Language(T)',
-        'Maths',
-        'Science',
-        'Social Science',
-        'English'
-      ],
+      'subjectsArray': [],
       'scholasticDetails': {
         'examDetails': [
           {
-            'examName': 'Term-1',
-            'marksAndGradesDetails': [
-              {
-                'name': 'Note Book-1',
-                'shortForm': 'N.B-1',
-                'marks': {
-                  'II Language(H)': 1,
-                  'III Language(T)': 40,
-                  'English': 40,
-                  'Science': 50,
-                  'Maths': 10,
-                  'Social Science': 3
-                },
-                'grade': {
-                  'II Language(H)': 'A',
-                  'III Language(T)': 'B',
-                  'English': 'O',
-                  'Science': 'E',
-                  'Maths': 'C',
-                  'Social Science': 'D'
-                },
-                'showGrade': true,
-                'showMarks': true
-              },
-              {
-                'name': 'Subject Enrichment',
-                'shortForm': 'S.E',
-                'marks': {
-                  'II Language(H)': 1,
-                  'III Language(T)': 40,
-                  'English': 40,
-                  'Science': 50,
-                  'Maths': 10,
-                  'Social Science': 3
-                },
-                'grade': {
-                  'II Language(H)': 'A',
-                  'III Language(T)': 'B',
-                  'English': 'O',
-                  'Science': 'E',
-                  'Maths': 'C',
-                  'Social Science': 'D'
-                },
-                'showGrade': true,
-                'showMarks': true
-              },
-              {
-                'name': 'Exam',
-                'shortForm': 'Exam',
-                'marks': {
-                  'II Language(H)': 1,
-                  'III Language(T)': 40,
-                  'English': 40,
-                  'Science': 50,
-                  'Maths': 10,
-                  'Social Science': 3
-                },
-                'grade': {
-                  'II Language(H)': 'A',
-                  'III Language(T)': 'B',
-                  'English': 'O',
-                  'Science': 'E',
-                  'Maths': 'C',
-                  'Social Science': 'D'
-                },
-                'showGrade': false,
-                'showMarks': true
-              },
-              {
-                'name': 'Total',
-                'shortForm': 'Total',
-                'marks': {
-                  'II Language(H)': 1,
-                  'III Language(T)': 40,
-                  'English': 40,
-                  'Science': 50,
-                  'Maths': 10,
-                  'Social Science': 3
-                },
-                'grade': {
-                  'II Language(H)': 'A',
-                  'III Language(T)': 'B',
-                  'English': 'O',
-                  'Science': 'E',
-                  'Maths': 'C',
-                  'Social Science': 'D'
-                },
-                'showGrade': true,
-                'showMarks': true
-              }
-
-            ]
+            'examName': undefined,
+            'marksAndGradesDetails': []
           }
         ],
         'overall': {
-          'marks': {
-            'II Language(H)': 1,
-            'III Language(T)': 40,
-            'English': 40,
-            'Science': 50,
-            'Maths': 10,
-            'Social Science': 3
-          },
-          'grade': {
-            'II Language(H)': 'A',
-            'III Language(T)': 'B',
-            'English': 'O',
-            'Science': 'E',
-            'Maths': 'C',
-            'Social Science': 'D'
-          },
-          'showGrade': true,
-          'showMarks': true,
-          'overAllGrade': 'A',
-          'overAllMarks': '90'
+          'marks': {},
+          'grade': {},
+          'showGrade': undefined,
+          'showMarks': undefined,
+          'overAllGrade': undefined,
+          'overAllMarks': undefined
         }
       }
     },
     'nonScholastic': {
-      'titleName': 'Subjects',
-      'subjectsArray': [
-        'Arts',
-        'Dance',
-        'Sports',
-        'Communication'
-      ],
-      'nonScholasticDetails': [
-        {
-          'columnName': 'Term-1',
-          'values': {
-            'Arts': 'A',
-            'Dance': 'O',
-            'Sports': 'C',
-            'Communication': 'D'
-          }
-        }
-      ]
+      'titleName': undefined,
+      'subjectsArray': [],
+      'nonScholasticDetails': []
     },
-    'attributes': [
-    ],
-    'remarks': 'Regular Study hours will help in improving your grades in all subjects'
+    'attributes': [],
+    'remarks': undefined
   };
 
   constructor(private dialogRef: MatDialogRef<ReportCardPreviewComponent>,
               @Inject(MAT_DIALOG_DATA) public data: any,
               private reportCardService: ReportCardService,
-              private sanitizer: DomSanitizer) {
+              private settingsService: SettingsService) {
   }
 
   ngOnInit() {
+    this.schoolInfoId = localStorage.getItem('schoolInfoId');
+    this.buildRequestAndGetPDF();
+  }
+
+  setBasicInfo() {
+    this.requestObject.standard = this.data.grade + '-A';
+    const instiInfo = environment.urlInstiMap.find(insti => parseInt(this.schoolInfoId, 10) === insti.id);
+    this.requestObject.logoLink = `http://${instiInfo.url}-app.com/assets/images/top-logo/${instiInfo.id}-logo.png`;
+  }
+
+  setGradeInfo(gradingScale, gradingScaleColor) {
+    const definingGrade: any = {};
+    for (let i = 0; i < gradingScale.length; i++) {
+      const isFirst = (i === 0);
+
+      if (isFirst) {
+        this.maxGrade = gradingScale[0].displayFieldName;
+        this.maxMarks = parseInt(gradingScale[0].fieldValue, 10);
+      }
+
+      const isLast = (i === (gradingScale.length - 1));
+      definingGrade[gradingScale[i].displayFieldName] = `${isLast ? 0 : gradingScale[i + 1].fieldValue}~${gradingScale[i].fieldValue}`;
+    }
+    this.requestObject.definingGrade = definingGrade;
+
+    const colorForGrades: any = {};
+    gradingScaleColor.forEach(e => colorForGrades[e.displayFieldName] = e.fieldValue);
+    this.requestObject.colorForGrades = colorForGrades;
+  }
+
+  setScholasticInfo() {
+    const object = this.data.object;
+    this.requestObject.title = object.title;
+
+    this.requestObject.scholastic.subjectsArray = object.scholastic
+      .courses.filter(course => course.selected).map(course => course.displayName);
+    const marks = {}, grades = {};
+    this.requestObject.scholastic.subjectsArray.forEach(s => {
+      marks[s] = this.maxMarks;
+      grades[s] = this.maxGrade;
+    });
+
+    const note: any = {};
+    object.scholastic.exams.forEach(exam => {
+      exam.entries.forEach((entry => {
+        if (entry.selected) {
+          note[entry.shortForm] = entry.name;
+        }
+      }));
+    });
+    this.requestObject.note = note;
+
+    this.requestObject.scholastic.scholasticDetails.examDetails = object.scholastic.exams.map(e => {
+      return {
+        examName: e.title,
+        marksAndGradesDetails: e.entries.filter(entry => entry.selected).map(entry => {
+          return {
+            name: entry.name,
+            shortForm: entry.shortForm,
+            marks: marks,
+            grade: grades,
+            showGrade: entry.showGrades,
+            showMarks: entry.showMarks,
+          };
+        })
+      };
+    });
+
+    this.requestObject.scholastic.scholasticDetails.overall = {
+      // @ts-ignore
+      marks: marks,
+      // @ts-ignore
+      grade: grades,
+      showGrade: object.showOverallGrade,
+      showMarks: object.showOverallMarks,
+      overAllGrade: this.maxGrade,
+      overAllMarks: this.maxMarks,
+    };
+  }
+
+  setNonScholasticInfo() {
+    const object = this.data.object;
+
+    this.requestObject.nonScholastic.titleName = 'Subjects'; // todo: confirm
+    this.requestObject.nonScholastic.subjectsArray = object.nonScholastic
+      .courses.filter(course => course.selected).map(course => course.displayName);
+
+    const values = {};
+    this.requestObject.nonScholastic.subjectsArray.forEach(s => values[s] = this.maxGrade);
+    this.requestObject.nonScholastic.nonScholasticDetails = object.nonScholastic.exams.filter(e => e.selected).map(e => {
+      return {
+        columnName: e.title,
+        values: values,
+      };
+    });
+
+
+    if (object.showRemarks) {
+      this.requestObject.remarks = 'Regular Study hours will help in improving your grades in all subjects';
+    }
+  }
+
+  buildRequestAndGetPDF() {
+    forkJoin(
+      this.settingsService.getConfigSettingsForSchoolByTypes(this.schoolInfoId, 'GRADING_SCALE'),
+      this.settingsService.getConfigSettingsForSchoolByTypes(this.schoolInfoId, 'GRADING_SCALE_COLOR')
+    ).subscribe(([r2, r3]) => {
+      this.setBasicInfo();
+      this.setGradeInfo(r2, r3);
+      this.setScholasticInfo();
+      this.setNonScholasticInfo();
+
+      this.getPDF();
+    });
+  }
+
+  getPDF() {
     this.reportCardService.reportCardPreview(this.requestObject).subscribe(res => {
       this.src = window.URL.createObjectURL(res);
     });
