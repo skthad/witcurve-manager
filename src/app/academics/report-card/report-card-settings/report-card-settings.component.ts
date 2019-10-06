@@ -398,9 +398,10 @@ export class ReportCardSettingsComponent implements OnInit {
 
   preview() {
     const dialogRef = this.dialog.open(ReportCardPreviewComponent, {
-      width: '900px',
+      width: '1200px',
       data: {
-        exam: this.object
+        object: this.object,
+        grade: this.grade
       }
     });
   }
