@@ -15,7 +15,6 @@ export class ReportCardPreviewComponent implements OnInit {
 
   schoolInfoId;
 
-  maxMarks;
   maxGrade;
 
   requestObject = {
@@ -69,113 +68,152 @@ export class ReportCardPreviewComponent implements OnInit {
     this.buildRequestAndGetPDF();
   }
 
-  setBasicInfo() {
+  setMisc() {
+    const object = this.data.object;
+
     this.requestObject.standard = this.data.grade + '-A';
     const instiInfo = environment.urlInstiMap.find(insti => parseInt(this.schoolInfoId, 10) === insti.id);
     this.requestObject.logoLink = `http://${instiInfo.url}-app.com/assets/images/top-logo/${instiInfo.id}-logo.png`;
-  }
 
-  setGradeInfo(gradingScale, gradingScaleColor) {
-    const definingGrade: any = {};
-    for (let i = 0; i < gradingScale.length; i++) {
-      const isFirst = (i === 0);
-
-      if (isFirst) {
-        this.maxGrade = gradingScale[0].displayFieldName;
-        this.maxMarks = parseInt(gradingScale[0].fieldValue, 10);
-      }
-
-      const isLast = (i === (gradingScale.length - 1));
-      definingGrade[gradingScale[i].displayFieldName] = `${isLast ? 0 : gradingScale[i + 1].fieldValue}~${gradingScale[i].fieldValue}`;
-    }
-    this.requestObject.definingGrade = definingGrade;
-
-    const colorForGrades: any = {};
-    gradingScaleColor.forEach(e => colorForGrades[e.displayFieldName] = e.fieldValue);
-    this.requestObject.colorForGrades = colorForGrades;
-  }
-
-  setScholasticInfo() {
-    const object = this.data.object;
     this.requestObject.title = object.title;
-
-    this.requestObject.scholastic.subjectsArray = object.scholastic
-      .courses.filter(course => course.selected).map(course => course.displayName);
-    const marks = {}, grades = {};
-    this.requestObject.scholastic.subjectsArray.forEach(s => {
-      marks[s] = this.maxMarks;
-      grades[s] = this.maxGrade;
-    });
-
-    const note: any = {};
-    object.scholastic.exams.forEach(exam => {
-      exam.entries.forEach((entry => {
-        if (entry.selected) {
-          note[entry.shortForm] = entry.name;
-        }
-      }));
-    });
-    this.requestObject.note = note;
-
-    this.requestObject.scholastic.scholasticDetails.examDetails = object.scholastic.exams.map(e => {
-      return {
-        examName: e.title,
-        marksAndGradesDetails: e.entries.filter(entry => entry.selected).map(entry => {
-          return {
-            name: entry.name,
-            shortForm: entry.shortForm,
-            marks: marks,
-            grade: grades,
-            showGrade: entry.showGrades,
-            showMarks: entry.showMarks,
-          };
-        })
-      };
-    });
-
-    this.requestObject.scholastic.scholasticDetails.overall = {
-      // @ts-ignore
-      marks: marks,
-      // @ts-ignore
-      grade: grades,
-      showGrade: object.showOverallGrade,
-      showMarks: object.showOverallMarks,
-      overAllGrade: this.maxGrade,
-      overAllMarks: this.maxMarks,
-    };
-  }
-
-  setNonScholasticInfo() {
-    const object = this.data.object;
-
-    this.requestObject.nonScholastic.titleName = 'Subjects'; // todo: confirm
-    this.requestObject.nonScholastic.subjectsArray = object.nonScholastic
-      .courses.filter(course => course.selected).map(course => course.displayName);
-
-    const values = {};
-    this.requestObject.nonScholastic.subjectsArray.forEach(s => values[s] = this.maxGrade);
-    this.requestObject.nonScholastic.nonScholasticDetails = object.nonScholastic.exams.filter(e => e.selected).map(e => {
-      return {
-        columnName: e.title,
-        values: values,
-      };
-    });
-
 
     if (object.showRemarks) {
       this.requestObject.remarks = 'Regular Study hours will help in improving your grades in all subjects';
     }
   }
 
+  setGradeInfo(definingGrade, colorForGrades) {
+    const object = this.data.object;
+    if (object.scholastic.selected || object.nonScholastic.selected) {
+      this.requestObject.definingGrade = definingGrade;
+      this.requestObject.colorForGrades = colorForGrades;
+
+      this.maxGrade = Object.keys(this.requestObject.definingGrade)[0];
+    } else {
+      this.requestObject.definingGrade = undefined;
+      this.requestObject.colorForGrades = undefined;
+    }
+  }
+
+  setScholasticInfo() {
+    const object = this.data.object;
+
+    if (object.scholastic.selected) {
+      this.requestObject.scholastic.subjectsArray = object.scholastic
+        .courses.filter(course => course.selected).map(course => course.displayName);
+      const marks = {}, grades = {};
+      this.requestObject.scholastic.subjectsArray.forEach(s => {
+        marks[s] = undefined;
+        grades[s] = this.maxGrade;
+      });
+
+      const note: any = {};
+      object.scholastic.exams.forEach(exam => {
+        exam.entries.forEach((entry => {
+          if (entry.selected) {
+            note[entry.shortForm] = entry.name;
+          }
+        }));
+      });
+      this.requestObject.note = note;
+
+      this.requestObject.scholastic.scholasticDetails.examDetails = object.scholastic.exams.map(e => {
+        return {
+          examName: e.title,
+          marksAndGradesDetails: e.entries.filter(entry => entry.selected).map(entry => {
+            Object.keys(marks).forEach(s => marks[s] = entry.marks);
+            const marksToAssign = Object.assign({}, marks);
+            return {
+              name: entry.name,
+              shortForm: entry.shortForm,
+              marks: marksToAssign,
+              grade: grades,
+              showGrade: entry.showGrades,
+              showMarks: entry.showMarks,
+            };
+          })
+        };
+      });
+
+      this.requestObject.scholastic.scholasticDetails.overall = {
+        // @ts-ignore
+        marks: marks,
+        // @ts-ignore
+        grade: grades,
+        showGrade: object.showOverallGrade,
+        showMarks: object.showOverallMarks,
+        overAllGrade: this.maxGrade,
+        overAllMarks: object.scholastic.total,
+      };
+    } else {
+      this.requestObject.scholastic = undefined;
+    }
+  }
+
+  setNonScholasticInfo() {
+    const object = this.data.object;
+
+    if (object.nonScholastic.selected) {
+      this.requestObject.nonScholastic.titleName = 'Subjects'; // todo: confirm
+      this.requestObject.nonScholastic.subjectsArray = object.nonScholastic
+        .courses.filter(course => course.selected).map(course => course.displayName);
+
+      const values = {};
+      this.requestObject.nonScholastic.subjectsArray.forEach(s => values[s] = this.maxGrade);
+      this.requestObject.nonScholastic.nonScholasticDetails = object.nonScholastic.exams.filter(e => e.selected).map(e => {
+        return {
+          columnName: e.title,
+          values: values,
+        };
+      });
+    } else {
+      this.requestObject.nonScholastic = undefined;
+    }
+  }
+
+  setAttributesInfo() {
+    if (this.data.object.showAttributes) {
+      const attributes = this.data.attributes;
+      const attributesVMList = [];
+
+      attributes.attributeTitles.forEach(title => {
+        let attributesForTitle = this.groupBy(attributes.attributeDTOs
+          .filter(attribute => attribute.title === title), 'columnOrder');
+        attributesForTitle = attributesForTitle[Object.keys(attributesForTitle)[0]];
+
+        const attributeDetailsValues = {};
+        attributesForTitle.forEach(att => attributeDetailsValues[att.field] = '✔');
+
+        const attributesVM = {
+          titleName: title,
+          fieldArray: attributesForTitle.map(att => att.field),
+          boldColumnsArray: attributesForTitle.filter(att => att.highlight).map(att => att.field),
+          attributeDetails: Object.keys(attributes.attributeTitleColumnMap[title]).map(column => {
+            return {
+              columnName: attributes.attributeTitleColumnMap[title][column],
+              values: attributeDetailsValues,
+            };
+          }),
+        };
+        attributesVMList.push(attributesVM);
+      });
+
+      this.requestObject.attributes = attributesVMList;
+    } else {
+      this.requestObject.attributes = undefined;
+    }
+  }
+
   buildRequestAndGetPDF() {
     forkJoin(
-      this.settingsService.getConfigSettingsForSchoolByTypes(this.schoolInfoId, 'GRADING_SCALE'),
-      this.settingsService.getConfigSettingsForSchoolByTypes(this.schoolInfoId, 'GRADING_SCALE_COLOR')
-    ).subscribe(([r2, r3]) => {
-      this.setBasicInfo();
-      this.setGradeInfo(r2, r3);
+      this.reportCardService.getReportCardGradingScale(this.data.examId),
+      this.reportCardService.getReportCardGradingScaleColor(this.data.examId)
+    ).subscribe(([r1, r2]) => {
+      this.setGradeInfo(r1, r2);
+      this.setMisc();
       this.setScholasticInfo();
       this.setNonScholasticInfo();
+      this.setAttributesInfo();
 
       this.getPDF();
     });
@@ -187,4 +225,10 @@ export class ReportCardPreviewComponent implements OnInit {
     });
   }
 
+  groupBy(array, property) {
+    return array.reduce(function(rv, x) {
+      (rv[x[property]] = rv[x[property]] || []).push(x);
+      return rv;
+    }, {});
+  }
 }

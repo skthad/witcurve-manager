@@ -40,8 +40,7 @@ export class ExamListComponent implements OnInit, OnDestroy {
               private globalService: GlobalService,
               private toastr: ToastrService,
               private authenticationService: AuthenticationService,
-              private authoritiesService: AuthoritiesService,
-              private confirmPopupService: ConfirmPopupService) {
+              private authoritiesService: AuthoritiesService) {
   }
 
   examsData: Array<any> = [{}];
@@ -50,15 +49,6 @@ export class ExamListComponent implements OnInit, OnDestroy {
     if (!this.userContext) {
       this.router.navigate(['/']);
     } else {
-      this.subscriptionList.push(
-        this.confirmPopupService.confirmDelete.subscribe((data) => {
-          if (data.isPublishExam) {
-            this.confirmPublishExam(data.id);
-          } else if (data.isDelete) {
-            this.deleteExam(data.id);
-          }
-        }),
-      );
       this.isTeachingStaff = this.userContext.currentUser.type === 'TEACHING_STAFF';
       this.staffGrades = [];
       if (this.userContext.staffStandards) {
@@ -79,12 +69,6 @@ export class ExamListComponent implements OnInit, OnDestroy {
       examName: ['', Validators.required],
       selectedGrade: ['', Validators.required]
     });
-  }
-
-  showDeleteExamPopup(id, name) {
-    /*** send the object that you want to get in return after confirming delete in confirmPopupService here as data***/
-    this.confirmPopupService.showPopup.emit({data: {id: id, isDelete: true, popupType: 'deleteExam'}, deleteMessage: `exam: ${name}`,
-      popUpHeader: 'Are you sure?'});
   }
 
   getExams() {
@@ -113,60 +97,6 @@ export class ExamListComponent implements OnInit, OnDestroy {
       this.page = $e.pageIndex;
       this.getExams();
     }
-  }
-
-  viewOrAddMarks(exam) {
-    const dialogRef = this.dialog.open(ResultsDialogComponent, {
-      disableClose: true,
-      width: '800px',
-      data: {
-        exam,
-        isTeachingStaff: this.isTeachingStaff,
-        staffGrades: this.staffGrades,
-        standardCourseMap: this.userContext.standardCourseMap,
-        staffStandards: this.userContext.staffStandards
-      }
-    });
-
-    dialogRef.afterClosed().subscribe(result => {
-      if (result) {
-        console.log('Marks Posted');
-      }
-    });
-  }
-
-  goToFirstPage() {
-    if (this.page === 0) {
-      this.getExams();
-    } else {
-      this.paginator.firstPage();
-    }
-  }
-
-  deleteExam(examId) {
-    this.examService.deleteExamById(examId).subscribe(
-      res => {
-        this.goToFirstPage();
-      }, err => {
-        this.toastr.error(err, 'Error', { closeButton: true });
-      }
-    );
-  }
-
-  publishExam(id, name) {
-    /*** send the object that you want to get in return after confirming delete in confirmPopupService here as data***/
-    this.confirmPopupService.showPopup.emit(
-      {data: {id: id, isPublishExam: true},
-        completeMessage: `Do you want to publish exam: ${name}`,
-        popUpHeader: 'Publish Exam'});
-  }
-
-  confirmPublishExam(id) {
-    this.examService.updateExamStatus(id, 'PUBLISHED').subscribe(res => {
-      this.getExams();
-    }, err => {
-      this.toastr.error(err, 'Error', { closeButton: true });
-    });
   }
 
   formatDate(date) {
