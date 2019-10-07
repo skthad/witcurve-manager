@@ -193,37 +193,44 @@ export class ReportCardSettingsComponent implements OnInit {
   }
 
   get reportCardToSave() {
+    let nonScholasticOrder = 1;
+
     return {
       id: this.object.id,
       title: this.object.title,
       grade: this.grade,
       examId: this.exam.id,
-      scholasticCourses: this.object.scholastic.courses.filter(course => course.selected).map(course => {
-        return {
-          id: course.id
-        };
-      }),
-      scholasticDetails: this.allManualAndMainEntries.filter(entry => entry.selected).map(entry => {
-        return {
-          showGrades: entry.showGrades,
-          showMarks: entry.showMarks,
-          marksNormalisation: entry.marks,
-          header: entry.header,
-          reportCardDesignId: entry.id,
-          scholasticOrder: entry.scholasticOrder,
-        };
-      }),
-      nonScholasticCourses: this.object.nonScholastic.courses.filter(course => course.selected).map(course => {
-        return {
-          id: course.id
-        };
-      }),
-      nonScholasticRcds: this.object.nonScholastic.exams.filter(entry => entry.selected).map(entry => {
-        return {
-          id: entry.rcdId,
-        };
-      }),
-      nonScholasticHeaderMap: this.nonScholasticHeaderMap,
+      scholasticCourses: this.object.scholastic.selected ? this.object.scholastic.courses
+        .filter(course => course.selected).map(course => {
+          return {
+            id: course.id
+          };
+        }) : undefined,
+      scholasticDetails: this.object.scholastic.selected ? this.allManualAndMainEntries
+        .filter(entry => entry.selected).map(entry => {
+          return {
+            showGrades: entry.showGrades,
+            showMarks: entry.showMarks,
+            marksNormalisation: entry.marks,
+            header: entry.header,
+            reportCardDesignId: entry.id,
+            scholasticOrder: entry.scholasticOrder,
+          };
+        }) : undefined,
+      nonScholasticCourses: this.object.nonScholastic.selected ? this.object.nonScholastic.courses
+        .filter(course => course.selected).map(course => {
+          return {
+            id: course.id
+          };
+        }) : undefined,
+      nonScholasticDetails: this.object.nonScholastic.selected ? this.object.nonScholastic.exams
+        .filter(entry => entry.selected).map(entry => {
+          return {
+            header: entry.title,
+            reportCardDesignId: entry.rcdId,
+            nonScholasticOrder: nonScholasticOrder++,
+          };
+        }) : undefined,
       showAttributes: this.object.showAttributes,
       showRemarks: this.object.showRemarks,
       showOverallMarks: this.object.showOverallMarks,
@@ -235,28 +242,27 @@ export class ReportCardSettingsComponent implements OnInit {
   get allManualAndMainEntries() {
     let entries = [];
     let i = 1;
-    this.object.scholastic.exams.forEach(exam => {
-      exam.entries.forEach(entry => {
-        entry.header = exam.title;
-        entry.scholasticOrder = i++;
+    if (this.object.scholastic.exams && this.object.scholastic.exams.length > 0) {
+      this.object.scholastic.exams.forEach(exam => {
+        if (exam.entries && exam.entries.length > 0) {
+          exam.entries.forEach(entry => {
+            entry.header = exam.title;
+            entry.scholasticOrder = i++;
+          });
+          entries = entries.concat(exam.entries);
+        }
       });
-      entries = entries.concat(exam.entries);
-    });
+    }
     return entries;
   }
 
-  get nonScholasticHeaderMap() {
-    const entries = this.object.nonScholastic.exams.filter(entry => entry.selected);
-    const result = {};
-    entries.forEach(entry => result[entry.rcdId] = entry.title);
-    return result;
-  }
-
   getMainAndManualEntriesFromRcd(examId) {
-    return this.examRcdListMap[examId].filter(rcd => ['MAIN', 'MANUAL_ENTRY', 'TOTAL'].indexOf(rcd.fieldType) > -1)
+     const entries = this.examRcdListMap[examId].filter(rcd => (rcd.fieldType === 'MAIN' && rcd.selected)
+      || rcd.fieldType === 'MANUAL_ENTRY' || rcd.fieldType === 'TOTAL')
       .map(rcd => {
-      return {...rcd, selected: false, order: rcd.fieldType === 'TOTAL' ? 1000 : rcd.order };
-    }).sort((rcd1, rcd2) => rcd1.order - rcd2.order);
+        return {...rcd, selected: false, order: rcd.fieldType === 'TOTAL' ? 1000 : rcd.order};
+      }).sort((rcd1, rcd2) => rcd1.order - rcd2.order);
+    return entries;
   }
 
   getRcdIdForNonScholastic(examId) {
@@ -271,8 +277,14 @@ export class ReportCardSettingsComponent implements OnInit {
 
       this.object.title = this.reportCard.title;
       // report card already exists
-      const selectedScholasticCoursesIds = this.reportCard.scholasticCourses.map(course => course.id);
-      const selectedNonScholasticCoursesIds = this.reportCard.nonScholasticCourses.map(course => course.id);
+      let selectedScholasticCoursesIds = [];
+      let selectedNonScholasticCoursesIds = [];
+      if (this.reportCard.scholasticCourses && this.reportCard.scholasticCourses.length > 0) {
+        selectedScholasticCoursesIds = this.reportCard.scholasticCourses.map(course => course.id);
+      }
+      if (this.reportCard.nonScholasticCourses && this.reportCard.nonScholasticCourses.length > 0) {
+        selectedNonScholasticCoursesIds = this.reportCard.nonScholasticCourses.map(course => course.id);
+      }
 
       this.object.id = this.reportCard.id;
 
@@ -302,7 +314,6 @@ export class ReportCardSettingsComponent implements OnInit {
               entry['showMarks'] = detail.showMarks;
               entry['marks'] = detail.marksNormalisation;
               exam['title'] = detail.header;
-              // entry['scholasticOrder'] = detail.scholasticOrder;
             }
           });
         });
@@ -310,21 +321,42 @@ export class ReportCardSettingsComponent implements OnInit {
         this.object.scholastic.selected = false;
       }
 
-      if (this.reportCard.nonScholasticRcds && this.reportCard.nonScholasticRcds.length > 0) {
-        this.reportCard.nonScholasticRcds.forEach(detail => {
-          const entry = this.object.nonScholastic.exams.find(e => detail.id === e.rcdId);
-          entry['selected'] = true;
-          entry['title'] = this.reportCard.nonScholasticHeaderMap[entry.rcdId];
+      if (this.reportCard.nonScholasticDetails && this.reportCard.nonScholasticDetails.length > 0) {
+        let nonScholasticOrder = 1;
+        this.reportCard.nonScholasticDetails.forEach(detail => {
+          const entry = this.object.nonScholastic.exams.find(e => detail.reportCardDesignId === e.rcdId);
+          if (entry) {
+            entry['selected'] = true;
+            entry['title'] = detail.header;
+            entry['nonScholasticOrder'] = nonScholasticOrder++;
+          }
         });
       } else {
         this.object.nonScholastic.selected = false;
       }
 
-      this.object.showRemarks = this.reportCard.showRemarks;
-      this.object.showAttributes = this.reportCard.showAttributes;
+      if (this.showRemarksEnabled) {
+        this.object.showRemarks = this.reportCard.showRemarks;
+      } else {
+        this.object.showRemarks = false;
+      }
+
+      if (this.attributesAvailable) {
+        this.object.showAttributes = this.reportCard.showAttributes;
+      } else {
+        this.object.showAttributes = false;
+      }
+
       this.object.showOverallMarks = this.reportCard.showOverallMarks;
       this.object.showOverallGrade = this.reportCard.showOverallGrade;
       this.object.showAttendance = this.reportCard.showAttendance;
+    }
+
+    if (!this.nonScholasticCoursesPresent) {
+      this.object.nonScholastic.selected = false;
+    }
+    if (!this.scholasticCoursesPresent) {
+      this.object.scholastic.selected = false;
     }
 
     this.updateMarks();
@@ -380,29 +412,60 @@ export class ReportCardSettingsComponent implements OnInit {
     return nonScholastic;
   }
 
+  get scholasticCoursesPresent() {
+    return this.object.scholastic.courses && this.object.scholastic.courses.length > 0
+      && this.allManualAndMainEntries && this.allManualAndMainEntries.length > 1;
+  }
+
   get nonScholasticCoursesPresent() {
     return this.object.nonScholastic.courses && this.object.nonScholastic.courses.length > 0;
+  }
+
+  get attributesAvailable() {
+    const attributes = this.attributes;
+    return attributes ? attributes.selected : false;
+  }
+
+  get showRemarksEnabled() {
+    const remarksEnabled = this.examRcdListMap[this.exam.id] ? this.examRcdListMap[this.exam.id].find(rcd => rcd.fieldType === 'REMARKS')
+      : undefined;
+    return remarksEnabled ? remarksEnabled.selected : false;
+  }
+
+  get attributes() {
+    return this.examRcdListMap[this.exam.id].find(rcd => rcd.fieldType === 'ATTRIBUTES');
   }
 
   updateMarks() {
     let total = 0;
     this.object.scholastic.exams.forEach(exam => {
-      exam.entries.forEach(entry => {
-        if (entry.selected) {
-          total += entry.marks;
-        }
-      });
+      const totalField = exam.entries.find(entry => entry.selected && entry.fieldType === 'TOTAL');
+      if (totalField) {
+        total += totalField.marks;
+      } else {
+        exam.entries.forEach(entry => {
+          if (entry.selected) {
+            total += entry.marks;
+          }
+        });
+      }
     });
     this.object.scholastic.total = total;
   }
 
   preview() {
-    const dialogRef = this.dialog.open(ReportCardPreviewComponent, {
-      width: '1200px',
-      data: {
-        object: this.object,
-        grade: this.grade
-      }
-    });
+    if (this.isValid) {
+      const dialogRef = this.dialog.open(ReportCardPreviewComponent, {
+        width: '1000px',
+        data: {
+          object: this.object,
+          grade: this.grade,
+          examId: this.exam.id,
+          attributes: this.attributes,
+        }
+      });
+    } else {
+      this.toastr.error('Invalid selection, please check and clear warning', 'Error', {closeButton: true});
+    }
   }
 }
