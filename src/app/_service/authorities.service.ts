@@ -187,6 +187,35 @@ export class AuthoritiesService {
     return isClassTeacher;
   }
 
+  gradesWhereClassTeacher() {
+    const grades = new Set();
+    if (this.isTeachingStaff()) {
+      for (const staffStandard of this.uc.staffStandards) {
+        if (staffStandard.classTeacherId === this.uc.currentUser.staffDTO.id) {
+          grades.add(staffStandard.grade);
+        }
+      }
+    }
+    return grades;
+  }
+
+  standardsWhereClassTeacher() {
+    const standards = [];
+    if (this.isTeachingStaff()) {
+      for (const staffStandard of this.uc.staffStandards) {
+        if (staffStandard.classTeacherId === this.uc.currentUser.staffDTO.id) {
+          standards.push(staffStandard);
+        }
+      }
+    }
+    return standards;
+  }
+
+  standardsWhereClassTeacherForGrade(grade) {
+    const standards = this.standardsWhereClassTeacher();
+    return standards.filter(s => s.grade === grade);
+  }
+
   isClassTeacher() {
     let isClassTeacher = false;
     if (this.isTeachingStaff()) {

@@ -1,21 +1,20 @@
-import {Component, Inject, OnInit} from '@angular/core';
+import {Component, Inject, OnDestroy, OnInit} from '@angular/core';
 import {MAT_DIALOG_DATA, MatDialogRef} from '@angular/material';
 import {ReportCardService} from '../../../../_service/report-card.service';
 import {environment} from '../../../../../environments/environment';
-import {SettingsService} from '../../../../_service/settings.service';
 import {forkJoin} from 'rxjs';
+import {ToastrService} from 'ngx-toastr';
 
 @Component({
   selector: 'app-report-card-preview',
   templateUrl: './report-card-preview.component.html',
 })
-export class ReportCardPreviewComponent implements OnInit {
+export class ReportCardPreviewComponent implements OnInit, OnDestroy {
 
   src;
-
   schoolInfoId;
-
   maxGrade;
+  subscriptionList;
 
   requestObject = {
     'studentName': 'Chota Bheem',
@@ -60,7 +59,7 @@ export class ReportCardPreviewComponent implements OnInit {
   constructor(private dialogRef: MatDialogRef<ReportCardPreviewComponent>,
               @Inject(MAT_DIALOG_DATA) public data: any,
               private reportCardService: ReportCardService,
-              private settingsService: SettingsService) {
+              private toastr: ToastrService) {
   }
 
   ngOnInit() {
@@ -209,30 +208,43 @@ export class ReportCardPreviewComponent implements OnInit {
   }
 
   buildRequestAndGetPDF() {
-    forkJoin(
-      this.reportCardService.getReportCardGradingScale(this.data.examId),
-      this.reportCardService.getReportCardGradingScaleColor(this.data.examId)
-    ).subscribe(([r1, r2]) => {
-      this.setGradeInfo(r1, r2);
-      this.setMisc();
-      this.setScholasticInfo();
-      this.setNonScholasticInfo();
-      this.setAttributesInfo();
+    this.subscriptionList.push(
+      forkJoin(
+        this.reportCardService.getReportCardGradingScale(this.data.examId),
+        this.reportCardService.getReportCardGradingScaleColor(this.data.examId)
+      ).subscribe(([r1, r2]) => {
+        this.setGradeInfo(r1, r2);
+        this.setMisc();
+        this.setScholasticInfo();
+        this.setNonScholasticInfo();
+        this.setAttributesInfo();
 
-      this.getPDF();
-    });
+        this.getPDF();
+      }, error => {
+        this.toastr.error(error, 'Error', {closeButton: true});
+      })
+    );
   }
 
   getPDF() {
-    this.reportCardService.reportCardPreview(this.requestObject).subscribe(res => {
-      this.src = window.URL.createObjectURL(res);
-    });
+    this.subscriptionList.push(
+      this.reportCardService.reportCardPreview(this.requestObject).subscribe(res => {
+        this.src = window.URL.createObjectURL(res);
+      }, error => {
+        this.toastr.error(error, 'Error', {closeButton: true});
+      })
+    );
   }
 
   groupBy(array, property) {
-    return array.reduce(function(rv, x) {
+    return array.reduce(function (rv, x) {
       (rv[x[property]] = rv[x[property]] || []).push(x);
       return rv;
     }, {});
+  }
+
+  ngOnDestroy(): void {
+    this.subscriptionList.forEach(s => s.unsubscribe());
+    this.subscriptionList = [];
   }
 }
