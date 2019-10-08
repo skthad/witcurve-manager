@@ -47,6 +47,8 @@ import { ReportCardSettingsComponent } from './report-card/report-card-settings/
 import { ExamListComponent } from './report-card/exam-list/exam-list.component';
 import { ReportCardPreviewComponent } from './report-card/report-card-settings/report-card-preview/report-card-preview.component';
 import {PdfViewerModule} from 'ng2-pdf-viewer';
+import { ReportPreviewDownloadComponent } from './report-card/report-preview-download/report-preview-download.component';
+import { StandardReportPreviewComponent } from './report-card/report-preview-download/standard-report-preview/standard-report-preview.component';
 
 @NgModule({
   imports: [
@@ -99,7 +101,9 @@ import {PdfViewerModule} from 'ng2-pdf-viewer';
     ReportCardComponent,
     ReportCardSettingsComponent,
     ExamListComponent,
-    ReportCardPreviewComponent
+    ReportCardPreviewComponent,
+    ReportPreviewDownloadComponent,
+    StandardReportPreviewComponent
   ],
   entryComponents: [CourseAllocationDialogComponent, ExamSyllabusDialogComponent, PeriodicResultsDialogComponent,
     PeriodicTestSyllabusDialogComponent, TestCourseAllocationDialogComponent, ReportCardDesignDialogComponent,

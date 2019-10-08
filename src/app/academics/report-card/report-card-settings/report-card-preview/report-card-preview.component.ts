@@ -80,6 +80,10 @@ export class ReportCardPreviewComponent implements OnInit {
     if (object.showRemarks) {
       this.requestObject.remarks = 'Regular Study hours will help in improving your grades in all subjects';
     }
+
+    if (!object.showAttendance) {
+      this.requestObject.attendance = null;
+    }
   }
 
   setGradeInfo(definingGrade, colorForGrades) {
@@ -143,7 +147,7 @@ export class ReportCardPreviewComponent implements OnInit {
         showGrade: object.showOverallGrade,
         showMarks: object.showOverallMarks,
         overAllGrade: this.maxGrade,
-        overAllMarks: object.scholastic.total,
+        overAllMarks: object.showOverallGrade && object.showOverallMarks ? object.scholastic.total : null,
       };
     } else {
       this.requestObject.scholastic = undefined;
