@@ -433,7 +433,10 @@ export class ReportCardSettingsComponent implements OnInit {
   }
 
   get attributes() {
-    return this.examRcdListMap[this.exam.id].find(rcd => rcd.fieldType === 'ATTRIBUTES');
+    const rcd = this.examRcdListMap[this.exam.id];
+    if (rcd) {
+      return rcd.find(item => item.fieldType === 'ATTRIBUTES');
+    }
   }
 
   updateMarks() {

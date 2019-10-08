@@ -12,6 +12,8 @@ import {AuthoritiesService} from '../../../_service/authorities.service';
 import {ConfirmPopupService} from '../../../shared/confirm-popup/confirm-popup.service';
 import * as moment from 'moment';
 import {ResultsDialogComponent} from '../../../proxy/results/results-dialog/results-dialog.component';
+import {ExamSyllabusDialogComponent} from '../../exam/list-exam/exam-syllabus/exam-syllabus-dialog.component';
+import {ReportPreviewDownloadComponent} from '../report-preview-download/report-preview-download.component';
 @Component({
   selector: 'app-exam-list',
   templateUrl: './exam-list.component.html',
@@ -112,6 +114,10 @@ export class ExamListComponent implements OnInit, OnDestroy {
 
   editSettings(exam) {
     this.router.navigate(['/academics/report_card/settings'], {queryParams : {examId: exam.id}});
+  }
+
+  previewDownload(exam) {
+    this.router.navigate(['/academics/report_card/preview_download'], {queryParams : {examId: exam.id}});
   }
 
   buttonHideBasedOnteacher(exam) {

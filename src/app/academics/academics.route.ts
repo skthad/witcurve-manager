@@ -16,6 +16,7 @@ import {PeriodicTestsComponent} from './periodic-tests/periodic-tests.component'
 import {ReportCardComponent} from './report-card/report-card.component';
 import {ReportCardSettingsComponent} from './report-card/report-card-settings/report-card-settings.component';
 import {ExamListComponent} from './report-card/exam-list/exam-list.component';
+import {ReportPreviewDownloadComponent} from './report-card/report-preview-download/report-preview-download.component';
 
 const EXAM_CHILD_ROUTES: Routes = [{
   path: '',
@@ -55,6 +56,13 @@ const REPORT_CARD_CHILD_ROUTES: Routes = [{
   data: {
     authorities: [],
     breadcrumb: 'Report Card Settings'
+  }
+}, {
+  path: 'preview_download',
+  component: ReportPreviewDownloadComponent,
+  data: {
+    authorities: [],
+    breadcrumb: 'Report Card Preview/Download'
   }
 }
 ];
