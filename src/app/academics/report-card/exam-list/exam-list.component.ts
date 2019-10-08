@@ -32,6 +32,7 @@ export class ExamListComponent implements OnInit, OnDestroy {
   size = 5;
   isTeachingStaff = false;
   staffGrades = [];
+  staffClassTeacherGrades;
   @ViewChild('paginator') paginator: MatPaginator;
 
   constructor(private router: Router,
@@ -60,6 +61,8 @@ export class ExamListComponent implements OnInit, OnDestroy {
           }
         }
       }
+      this.staffClassTeacherGrades = this.authoritiesService.gradesWhereClassTeacher();
+
 
       this.schoolInfoId = localStorage.getItem('schoolInfoId');
       this.showcard = false;
@@ -85,13 +88,15 @@ export class ExamListComponent implements OnInit, OnDestroy {
       request = this.examService.getExamIdsByStaffId(this.userContext.currentUser.staffDTO.id,
         startDate, endDate, this.page, this.size, ['PUBLISHED']);
     }
-    request.subscribe((data) => {
-      this.totalElements = data.totalElements;
-      this.examsData = data.content;
-      this.showcard = true;
-    }, error => {
-      this.toastr.error(error, 'Error', {closeButton: true});
-    });
+    this.subscriptionList.push(
+      request.subscribe((data) => {
+        this.totalElements = data.totalElements;
+        this.examsData = data.content;
+        this.showcard = true;
+      }, error => {
+        this.toastr.error(error, 'Error', {closeButton: true});
+      })
+    );
   }
 
   pageChanged($e) {
@@ -108,10 +113,6 @@ export class ExamListComponent implements OnInit, OnDestroy {
     return '';
   }
 
-  isExamDateAfterToday(exam) {
-    return new Date().getTime() < new Date(exam.startDate).getTime();
-  }
-
   editSettings(exam) {
     this.router.navigate(['/academics/report_card/settings'], {queryParams : {examId: exam.id}});
   }
@@ -120,11 +121,14 @@ export class ExamListComponent implements OnInit, OnDestroy {
     this.router.navigate(['/academics/report_card/preview_download'], {queryParams : {examId: exam.id}});
   }
 
-  buttonHideBasedOnteacher(exam) {
-    if (!this.isTeachingStaff) {
-      return false;
+  previewDisabled(exam) {
+    let result = false;
+    if (!exam.reportCardGrades || exam.reportCardGrades.length === 0) {
+      result = true;
+    } else if (this.isTeachingStaff) {
+        result = !exam.reportCardGrades.some(r => this.staffClassTeacherGrades.has(r));
     }
-    return false;
+    return result;
   }
 
   ngOnDestroy() {

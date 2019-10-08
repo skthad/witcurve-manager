@@ -4,22 +4,16 @@
     <div>
       <mat-form-field>
         <mat-select [(ngModel)]="grade" (selectionChange)="onGradeChange()">
-          <mat-option *ngFor="let grade of exam.reportCardGrades" [value]="grade">{{grade}}</mat-option>
+          <mat-option *ngFor="let grade of availableGrades" [value]="grade">{{grade}}</mat-option>
         </mat-select>
       </mat-form-field>
     </div>
 
-<!--    <sections-dropdown class="margin-left-20" *ngIf="grade" [selectedSection]="standardId"-->
-<!--                       [selectedGrade]="grade" (sectionChanged)="sectionChanged($event)"></sections-dropdown><br>-->
   </ng-container>
 
   <ng-container *ngIf="!grade">
     Please select a grade to continue
   </ng-container>
-
-<!--  <ng-container *ngIf="grade && !standardId">-->
-<!--    Please select a standard to continue-->
-<!--  </ng-container>-->
 
   <ng-container *ngIf="grade">
     <ng-container *ngIf="!showPreview">
@@ -29,7 +23,7 @@
           <th>Section</th>
           <th>Preview</th>
           <th>Status</th>
-          <th>Generate</th>
+          <th *ngIf="!isTeachingStaff">Generate</th>
           <th>Download with Header</th>
           <th>Download without Header</th>
         </tr>
@@ -52,7 +46,7 @@
               Generation Failed
             </ng-container>
           </td>
-          <td>
+          <td *ngIf="!isTeachingStaff">
             <button mat-raised-button class="btn-primary" (click)="generate(standard)"
                     [disabled]="isInProcess(standard)">
               <ng-container *ngIf="isSuccess(standard)">Re-</ng-container>Generate
