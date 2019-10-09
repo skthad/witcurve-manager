@@ -114,7 +114,7 @@ export class ReportPreviewDownloadComponent implements OnInit, OnDestroy {
 
   downloadWithoutHeader(standard) {
     if (this.isSuccess(standard)) {
-      const attachment = this.getStandardReport(standard).withOutHeader.id;
+      const attachment = this.getStandardReport(standard).withOutHeader;
       this.globalService.downloadFile(attachment.originalFileName, attachment.id);
     }
   }

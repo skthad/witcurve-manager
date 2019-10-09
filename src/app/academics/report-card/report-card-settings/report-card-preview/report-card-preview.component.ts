@@ -72,7 +72,7 @@ export class ReportCardPreviewComponent implements OnInit, OnDestroy {
 
     this.requestObject.standard = this.data.grade + '-A';
     const instiInfo = environment.urlInstiMap.find(insti => parseInt(this.schoolInfoId, 10) === insti.id);
-    this.requestObject.logoLink = `http://${instiInfo.url}.witcurve-app.com/assets/images/header-logo/${instiInfo.id}-header-logo.png`;
+    this.requestObject.logoLink = `http://${instiInfo.url}-app.com/assets/images/header-logo/${instiInfo.id}-header-logo.png`;
 
     this.requestObject.title = object.title;
 
