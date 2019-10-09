@@ -13,7 +13,7 @@ export class StandardReportPreviewComponent implements OnInit, OnDestroy {
   page = 0;
   size;
 
-  subscriptionList;
+  subscriptionList = [];
 
   @Input() reportCardId;
   @Input() standardId;
