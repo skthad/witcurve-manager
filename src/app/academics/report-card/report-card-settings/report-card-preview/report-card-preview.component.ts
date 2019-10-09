@@ -26,7 +26,7 @@ export class ReportCardPreviewComponent implements OnInit, OnDestroy {
     'attendance': '25/30',
     'definingGrade': {},
     'colorForGrades': {},
-    'note': {},
+    'note': null,
     'title': undefined,
     'scholastic': {
       'subjectsArray': [],
@@ -110,15 +110,7 @@ export class ReportCardPreviewComponent implements OnInit, OnDestroy {
         grades[s] = this.maxGrade;
       });
 
-      const note: any = {};
-      object.scholastic.exams.forEach(exam => {
-        exam.entries.forEach((entry => {
-          if (entry.selected) {
-            note[entry.shortForm] = entry.name;
-          }
-        }));
-      });
-      this.requestObject.note = note;
+      this.requestObject.note = object.note.selected ? object.note.note : null;
 
       this.requestObject.scholastic.scholasticDetails.examDetails = object.scholastic.exams.map(e => {
         return {
