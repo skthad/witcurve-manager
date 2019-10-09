@@ -56,8 +56,8 @@ export class ReportCardService {
       .post(`${environment.apiUrl}/api/standard-report/generate?reportCardId=${reportCardId}&standardId=${standardId}`, null);
   }
 
-  getStandardReportByExamId(examId) {
-    return this.http.get(`${environment.apiUrl}/api/standard-report/exam/${examId}`);
+  getStandardReportByExamIdAndGradeId(examId, grade) {
+    return this.http.get(`${environment.apiUrl}/api/standard-report/exam/${examId}?grade=${grade}`);
   }
 }
 

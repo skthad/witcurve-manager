@@ -188,6 +188,15 @@ export class ReportCardSettingsComponent implements OnInit, OnDestroy {
       }
     }
 
+    if (this.object.note.selected) {
+      if (!this.object.note.note) {
+        isValid = false;
+        this.object.note.inValid = true;
+      } else {
+        this.object.note.inValid = false;
+      }
+    }
+
     return isValid;
   }
 
@@ -251,7 +260,8 @@ export class ReportCardSettingsComponent implements OnInit, OnDestroy {
       showRemarks: this.object.showRemarks,
       showOverallMarks: this.object.showOverallMarks,
       showOverallGrade: this.object.showOverallGrade,
-      showAttendance: this.object.showAttendance
+      showAttendance: this.object.showAttendance,
+      note: this.object.note.selected ? this.object.note.note : null
     };
   }
 
@@ -366,6 +376,11 @@ export class ReportCardSettingsComponent implements OnInit, OnDestroy {
       this.object.showOverallMarks = this.reportCard.showOverallMarks;
       this.object.showOverallGrade = this.reportCard.showOverallGrade;
       this.object.showAttendance = this.reportCard.showAttendance;
+
+      if (this.reportCard.note) {
+        this.object.note.selected = true;
+        this.object.note.note = this.reportCard.note;
+      }
     }
 
     if (!this.nonScholasticCoursesPresent) {
@@ -390,7 +405,11 @@ export class ReportCardSettingsComponent implements OnInit, OnDestroy {
       showAttributes: false,
       showOverallMarks: false,
       showOverallGrade: false,
-      showAttendance: false
+      showAttendance: false,
+      note: {
+        selected: false,
+        note: null,
+      }
     };
   }
 

@@ -26,7 +26,7 @@ export class ReportCardPreviewComponent implements OnInit, OnDestroy {
     'attendance': '25/30',
     'definingGrade': {},
     'colorForGrades': {},
-    'note': {},
+    'note': null,
     'title': undefined,
     'scholastic': {
       'subjectsArray': [],
@@ -72,7 +72,7 @@ export class ReportCardPreviewComponent implements OnInit, OnDestroy {
 
     this.requestObject.standard = this.data.grade + '-A';
     const instiInfo = environment.urlInstiMap.find(insti => parseInt(this.schoolInfoId, 10) === insti.id);
-    this.requestObject.logoLink = `http://${instiInfo.url}-app.com/assets/images/top-logo/${instiInfo.id}-logo.png`;
+    this.requestObject.logoLink = `http://${instiInfo.url}-app.com/assets/images/header-logo/${instiInfo.id}-header-logo.png`;
 
     this.requestObject.title = object.title;
 
@@ -110,15 +110,7 @@ export class ReportCardPreviewComponent implements OnInit, OnDestroy {
         grades[s] = this.maxGrade;
       });
 
-      const note: any = {};
-      object.scholastic.exams.forEach(exam => {
-        exam.entries.forEach((entry => {
-          if (entry.selected) {
-            note[entry.shortForm] = entry.name;
-          }
-        }));
-      });
-      this.requestObject.note = note;
+      this.requestObject.note = object.note.selected ? object.note.note : null;
 
       this.requestObject.scholastic.scholasticDetails.examDetails = object.scholastic.exams.map(e => {
         return {
@@ -137,17 +129,21 @@ export class ReportCardPreviewComponent implements OnInit, OnDestroy {
           })
         };
       });
+      this.requestObject.scholastic.scholasticDetails.examDetails = this.requestObject.scholastic.scholasticDetails.examDetails
+        .filter(eD => eD.marksAndGradesDetails && eD.marksAndGradesDetails.length > 0);
 
-      this.requestObject.scholastic.scholasticDetails.overall = {
-        // @ts-ignore
-        marks: marks,
-        // @ts-ignore
-        grade: grades,
-        showGrade: object.showOverallGrade,
-        showMarks: object.showOverallMarks,
-        overAllGrade: this.maxGrade,
-        overAllMarks: object.showOverallGrade && object.showOverallMarks ? object.scholastic.total : null,
-      };
+      if (object.showOverallGrade || object.showOverallMarks) {
+        this.requestObject.scholastic.scholasticDetails.overall = {
+          marks: marks,
+          grade: grades,
+          showGrade: object.showOverallGrade,
+          showMarks: object.showOverallMarks,
+          overAllGrade: this.maxGrade,
+          overAllMarks: object.scholastic.total
+        };
+      } else {
+        this.requestObject.scholastic.scholasticDetails.overall = null;
+      }
     } else {
       this.requestObject.scholastic = undefined;
     }

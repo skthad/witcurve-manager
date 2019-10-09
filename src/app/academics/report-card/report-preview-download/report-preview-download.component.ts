@@ -48,7 +48,6 @@ export class ReportPreviewDownloadComponent implements OnInit, OnDestroy {
       this.schoolInfoId = localStorage.getItem('schoolInfoId');
       const examId = this.route.snapshot.queryParamMap.get('examId');
       this.getExam(examId);
-      this.getStandardReportList(examId);
     }
   }
 
@@ -70,6 +69,7 @@ export class ReportPreviewDownloadComponent implements OnInit, OnDestroy {
 
   onGradeChange() {
     this.getStandardList();
+    this.getStandardReportList();
     this.getReportCard();
   }
 
@@ -97,9 +97,9 @@ export class ReportPreviewDownloadComponent implements OnInit, OnDestroy {
     }
   }
 
-  getStandardReportList(examId) {
+  getStandardReportList() {
     this.subscriptionList.push(
-      this.reportCardService.getStandardReportByExamId(examId).subscribe(res => {
+      this.reportCardService.getStandardReportByExamIdAndGradeId(this.exam.id, this.grade).subscribe(res => {
         this.standardReportList = res;
       })
     );
@@ -107,15 +107,15 @@ export class ReportPreviewDownloadComponent implements OnInit, OnDestroy {
 
   downloadWithHeader(standard) {
     if (this.isSuccess(standard)) {
-      const attachmentId = this.getStandardReport(standard).withHeader.id;
-      this.globalService.downloadFile(`${standard.grade}_${standard.section}_with_header.pdf`, attachmentId);
+      const attachment = this.getStandardReport(standard).withHeader;
+      this.globalService.downloadFile(attachment.originalFileName, attachment.id);
     }
   }
 
   downloadWithoutHeader(standard) {
     if (this.isSuccess(standard)) {
-      const attachmentId = this.getStandardReport(standard).withOutHeader.id;
-      this.globalService.downloadFile(`${standard.grade}_${standard.section}_without_header.pdf`, attachmentId);
+      const attachment = this.getStandardReport(standard).withOutHeader;
+      this.globalService.downloadFile(attachment.originalFileName, attachment.id);
     }
   }
 
@@ -149,7 +149,7 @@ export class ReportPreviewDownloadComponent implements OnInit, OnDestroy {
   generate(standard) {
     this.subscriptionList.push(
       this.reportCardService.generateStandardReport(this.reportCard.id, standard.id).subscribe(res => {
-        this.getStandardReportList(this.exam.id);
+        this.getStandardReportList();
       }, error => {
         this.toastr.error(error, 'Error', {closeButton: true});
       })
