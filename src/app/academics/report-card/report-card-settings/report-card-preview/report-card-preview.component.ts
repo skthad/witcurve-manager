@@ -14,7 +14,7 @@ export class ReportCardPreviewComponent implements OnInit, OnDestroy {
   src;
   schoolInfoId;
   maxGrade;
-  subscriptionList;
+  subscriptionList = [];
 
   requestObject = {
     'studentName': 'Chota Bheem',
