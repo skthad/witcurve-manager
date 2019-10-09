@@ -45,6 +45,20 @@ export class ReportCardService {
   getReportCardGradingScaleColor(examId) {
     return this.http.get(`${environment.apiUrl}/api/report-card/grade-details/exam/${examId}?configType=GRADING_SCALE_COLOR`);
   }
+
+  getReportCardPreviewByReportCardAndStandard(reportCardId, standardId, page, size) {
+    return this.http
+      .get(`${environment.apiUrl}/api/report-card/${reportCardId}/preview?standardId=${standardId}&page=${page}&size=${size}`);
+  }
+
+  generateStandardReport(reportCardId, standardId) {
+    return this.http
+      .post(`${environment.apiUrl}/api/standard-report/generate?reportCardId=${reportCardId}&standardId=${standardId}`, null);
+  }
+
+  getStandardReportByExamId(examId) {
+    return this.http.get(`${environment.apiUrl}/api/standard-report/exam/${examId}`);
+  }
 }
 
 

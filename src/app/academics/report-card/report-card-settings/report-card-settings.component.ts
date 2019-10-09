@@ -1,4 +1,4 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, OnDestroy, OnInit} from '@angular/core';
 import {ActivatedRoute, Router} from '@angular/router';
 import {AuthenticationService} from '../../../_service/auth.service';
 import {ExamService} from '../../../_service/exam.service';
@@ -14,7 +14,7 @@ import {ReportCardPreviewComponent} from './report-card-preview/report-card-prev
   templateUrl: './report-card-settings.component.html',
   styleUrls: ['./report-card-settings.component.scss']
 })
-export class ReportCardSettingsComponent implements OnInit {
+export class ReportCardSettingsComponent implements OnInit, OnDestroy {
 
   subscriptionList = [];
   userContext;
@@ -55,6 +55,8 @@ export class ReportCardSettingsComponent implements OnInit {
     this.subscriptionList.push(
       this.examService.getExamById(examId).subscribe(res => {
         this.exam = res;
+      }, error => {
+        this.toastr.error(error, 'Error', {closeButton: true});
       })
     );
   }
@@ -65,6 +67,8 @@ export class ReportCardSettingsComponent implements OnInit {
         this.exam.endDate, ['PUBLISHED']).subscribe(res => {
         this.examList = res['content'].sort((e1, e2) => e1.startDate.localeCompare(e2.startDate));
         this.getReportCardDesignFromExamList();
+      }, error => {
+        this.toastr.error(error, 'Error', {closeButton: true});
       })
     );
   }
@@ -77,29 +81,39 @@ export class ReportCardSettingsComponent implements OnInit {
         .subscribe(([r1, r2]) => {
           this.scholasticCourseForExam = r1;
           this.nonScholasticCourseForExam = r2;
+        }, error => {
+          this.toastr.error(error, 'Error', {closeButton: true});
         })
     );
   }
 
   onGradeChange() {
-    this.reportCardService.getReportCardByExamAndGrade(this.exam.id, this.grade).subscribe(res => {
-      this.getCoursesForExam();
-      this.getExamList();
+    this.subscriptionList.push(
+      this.reportCardService.getReportCardByExamAndGrade(this.exam.id, this.grade).subscribe(res => {
+        this.getCoursesForExam();
+        this.getExamList();
 
-      // @ts-ignore
-      this.reportCard = res[0]; // assuming one for now
-    });
+        // @ts-ignore
+        this.reportCard = res[0]; // assuming one for now
+      }, error => {
+        this.toastr.error(error, 'Error', {closeButton: true});
+      })
+    );
   }
 
   getReportCardDesignFromExamList() {
     this.examRcdListMap = {};
     const requests = this.examList.map(exam => this.examService.getReportCardDesignByGradeAndExam(exam.id, this.grade));
-    forkJoin(requests).subscribe((res: any[]) => {
-      for (let i = 0; i < this.examList.length; i++) {
-        this.examRcdListMap[this.examList[i].id] = res[i];
-      }
-      this.setupObject();
-    });
+    this.subscriptionList.push(
+      forkJoin(requests).subscribe((res: any[]) => {
+        for (let i = 0; i < this.examList.length; i++) {
+          this.examRcdListMap[this.examList[i].id] = res[i];
+        }
+        this.setupObject();
+      }, error => {
+        this.toastr.error(error, 'Error', {closeButton: true});
+      })
+    );
   }
 
   get isValid() {
@@ -179,14 +193,16 @@ export class ReportCardSettingsComponent implements OnInit {
 
   createUpdateReportCard() {
     if (this.isValid) {
-      this.reportCardService.createOrUpdateReportCard(this.reportCardToSave).subscribe(res => {
-        // @ts-ignore
-        this.reportCard = res;
-        this.toastr.success('Report Card updated!', 'Success', {closeButton: true});
-        this.setupObject();
-      }, error => {
-        this.toastr.error(error, 'Error', {closeButton: true});
-      });
+      this.subscriptionList.push(
+        this.reportCardService.createOrUpdateReportCard(this.reportCardToSave).subscribe(res => {
+          // @ts-ignore
+          this.reportCard = res;
+          this.toastr.success('Report Card updated!', 'Success', {closeButton: true});
+          this.setupObject();
+        }, error => {
+          this.toastr.error(error, 'Error', {closeButton: true});
+        })
+      );
     } else {
       this.toastr.error('Invalid selection, please check and clear warning', 'Error', {closeButton: true});
     }
@@ -257,7 +273,7 @@ export class ReportCardSettingsComponent implements OnInit {
   }
 
   getMainAndManualEntriesFromRcd(examId) {
-     const entries = this.examRcdListMap[examId].filter(rcd => (rcd.fieldType === 'MAIN' && rcd.selected)
+    const entries = this.examRcdListMap[examId].filter(rcd => (rcd.fieldType === 'MAIN' && rcd.selected)
       || rcd.fieldType === 'MANUAL_ENTRY' || rcd.fieldType === 'TOTAL')
       .map(rcd => {
         return {...rcd, selected: false, order: rcd.fieldType === 'TOTAL' ? 1000 : rcd.order};
@@ -433,7 +449,10 @@ export class ReportCardSettingsComponent implements OnInit {
   }
 
   get attributes() {
-    return this.examRcdListMap[this.exam.id].find(rcd => rcd.fieldType === 'ATTRIBUTES');
+    const rcd = this.examRcdListMap[this.exam.id];
+    if (rcd) {
+      return rcd.find(item => item.fieldType === 'ATTRIBUTES');
+    }
   }
 
   updateMarks() {
@@ -467,5 +486,10 @@ export class ReportCardSettingsComponent implements OnInit {
     } else {
       this.toastr.error('Invalid selection, please check and clear warning', 'Error', {closeButton: true});
     }
+  }
+
+  ngOnDestroy(): void {
+    this.subscriptionList.forEach(s => s.unsubscribe());
+    this.subscriptionList = [];
   }
 }

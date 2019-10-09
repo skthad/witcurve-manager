@@ -12,6 +12,8 @@ import {AuthoritiesService} from '../../../_service/authorities.service';
 import {ConfirmPopupService} from '../../../shared/confirm-popup/confirm-popup.service';
 import * as moment from 'moment';
 import {ResultsDialogComponent} from '../../../proxy/results/results-dialog/results-dialog.component';
+import {ExamSyllabusDialogComponent} from '../../exam/list-exam/exam-syllabus/exam-syllabus-dialog.component';
+import {ReportPreviewDownloadComponent} from '../report-preview-download/report-preview-download.component';
 @Component({
   selector: 'app-exam-list',
   templateUrl: './exam-list.component.html',
@@ -30,6 +32,7 @@ export class ExamListComponent implements OnInit, OnDestroy {
   size = 5;
   isTeachingStaff = false;
   staffGrades = [];
+  staffClassTeacherGrades;
   @ViewChild('paginator') paginator: MatPaginator;
 
   constructor(private router: Router,
@@ -58,6 +61,8 @@ export class ExamListComponent implements OnInit, OnDestroy {
           }
         }
       }
+      this.staffClassTeacherGrades = this.authoritiesService.gradesWhereClassTeacher();
+
 
       this.schoolInfoId = localStorage.getItem('schoolInfoId');
       this.showcard = false;
@@ -83,13 +88,15 @@ export class ExamListComponent implements OnInit, OnDestroy {
       request = this.examService.getExamIdsByStaffId(this.userContext.currentUser.staffDTO.id,
         startDate, endDate, this.page, this.size, ['PUBLISHED']);
     }
-    request.subscribe((data) => {
-      this.totalElements = data.totalElements;
-      this.examsData = data.content;
-      this.showcard = true;
-    }, error => {
-      this.toastr.error(error, 'Error', {closeButton: true});
-    });
+    this.subscriptionList.push(
+      request.subscribe((data) => {
+        this.totalElements = data.totalElements;
+        this.examsData = data.content;
+        this.showcard = true;
+      }, error => {
+        this.toastr.error(error, 'Error', {closeButton: true});
+      })
+    );
   }
 
   pageChanged($e) {
@@ -106,19 +113,22 @@ export class ExamListComponent implements OnInit, OnDestroy {
     return '';
   }
 
-  isExamDateAfterToday(exam) {
-    return new Date().getTime() < new Date(exam.startDate).getTime();
-  }
-
   editSettings(exam) {
     this.router.navigate(['/academics/report_card/settings'], {queryParams : {examId: exam.id}});
   }
 
-  buttonHideBasedOnteacher(exam) {
-    if (!this.isTeachingStaff) {
-      return false;
+  previewDownload(exam) {
+    this.router.navigate(['/academics/report_card/preview_download'], {queryParams : {examId: exam.id}});
+  }
+
+  previewDisabled(exam) {
+    let result = false;
+    if (!exam.reportCardGrades || exam.reportCardGrades.length === 0) {
+      result = true;
+    } else if (this.isTeachingStaff) {
+        result = !exam.reportCardGrades.some(r => this.staffClassTeacherGrades.has(r));
     }
-    return false;
+    return result;
   }
 
   ngOnDestroy() {

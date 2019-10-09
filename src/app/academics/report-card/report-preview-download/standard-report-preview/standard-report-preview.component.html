@@ -1,0 +1,16 @@
+<div class="report-card-preview">
+  <button mat-raised-button class="btn-primary"
+          (click)="cancelPreview()"> Back
+  </button>
+
+  <div *ngIf="size" class="text-right margin-right-20">
+    <i class="fa fa-chevron-left" [class.disabled]="page === 0" (click)="previous()"></i>
+    <span class="page-info"> {{page + 1}} of {{size}}</span>
+    <i class="fa fa-chevron-right" [class.disabled]="page === (size - 1)"  (click)="next()"></i>
+  </div>
+
+  <div class="margin-top-25" *ngIf="src">
+    <pdf-viewer [src]="src">
+    </pdf-viewer>
+  </div>
+</div>
