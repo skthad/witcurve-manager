@@ -1,6 +1,6 @@
 <div class="report-preview-download">
 
-  <ng-container *ngIf="exam">
+  <ng-container *ngIf="exam && !showPreview">
     <div>
       <mat-form-field>
         <mat-select [(ngModel)]="grade" (selectionChange)="onGradeChange()">
