@@ -29,10 +29,12 @@
         <div class="col-md-6 add-exam-btn text-right">
           <button mat-stroked-button class="btn-primary padding-sides-20"
                   (click)="preview()">
-            Preview</button>
+            Preview
+          </button>
           <button mat-stroked-button class="btn-primary margin-left-20 padding-sides-20"
                   (click)="createUpdateReportCard()">
-            Create/Update</button>
+            Create/Update
+          </button>
         </div>
       </div>
 
@@ -44,8 +46,10 @@
           <div class="row">
             <div class="col-md-3 font-weight-bold">
               Subjects:
-              <p class="error-message form-error font-weight-bold" *ngIf="object.scholastic.courseNotSelected">Atleast one course should be selected</p>
-              <p class="error-message form-error font-weight-bold" *ngIf="object.scholastic.noEntrySelected">Atleast one entry should be selected</p>
+              <p class="error-message form-error font-weight-bold" *ngIf="object.scholastic.courseNotSelected">Atleast
+                one course should be selected</p>
+              <p class="error-message form-error font-weight-bold" *ngIf="object.scholastic.noEntrySelected">Atleast one
+                entry should be selected</p>
             </div>
             <div class="col-md-9 row">
               <div class="col-md-4 padding-5" *ngFor="let course of object.scholastic.courses">
@@ -96,26 +100,33 @@
                         <mat-form-field>
                           <input matInput placeholder="Marks" type="number" [disabled]="!data.selected"
                                  [(ngModel)]="data.marks" (change)="updateMarks()">
-                          <p class="error-message form-error font-weight-bold" *ngIf="data.isMarksInValid">Enter valid marks</p>
+                          <p class="error-message form-error font-weight-bold" *ngIf="data.isMarksInValid">Enter valid
+                            marks</p>
                         </mat-form-field>
                       </td>
                       <td class="center">
                         <mat-checkbox [disabled]="!data.selected" [(ngModel)]="data.showGrades"></mat-checkbox>
-                        <p class="error-message form-error font-weight-bold" *ngIf="data.isShowGradeMarksInvalid">Select atleast one</p>
+                        <p class="error-message form-error font-weight-bold" *ngIf="data.isShowGradeMarksInvalid">Select
+                          atleast one</p>
                       </td>
                       <td class="center">
                         <mat-checkbox [disabled]="!data.selected" [(ngModel)]="data.showMarks"></mat-checkbox>
-                        <p class="error-message form-error font-weight-bold" *ngIf="data.isShowGradeMarksInvalid">Select atleast one</p>
+                        <p class="error-message form-error font-weight-bold" *ngIf="data.isShowGradeMarksInvalid">Select
+                          atleast one</p>
                       </td>
                     </tr>
                   </ng-container>
                 </ng-container>
-                 <tr>
-                   <td class="text-right" [colSpan]="3">Overall</td>
-                   <td>{{object.scholastic.total}}</td>
-                   <td class="center"><mat-checkbox [(ngModel)]="object.showOverallGrade"></mat-checkbox></td>
-                   <td class="center"><mat-checkbox [(ngModel)]="object.showOverallMarks"></mat-checkbox></td>
-                 </tr>
+                <tr>
+                  <td class="text-right" [colSpan]="3">Overall</td>
+                  <td>{{object.scholastic.total}}</td>
+                  <td class="center">
+                    <mat-checkbox [(ngModel)]="object.showOverallGrade"></mat-checkbox>
+                  </td>
+                  <td class="center">
+                    <mat-checkbox [(ngModel)]="object.showOverallMarks"></mat-checkbox>
+                  </td>
+                </tr>
                 </tbody>
               </table>
             </ng-container>
@@ -125,14 +136,17 @@
 
       <!-- non-scholastic section -->
       <div class="section non-scholastic-section">
-        <mat-checkbox [(ngModel)]="object.nonScholastic.selected" [disabled]="!nonScholasticCoursesPresent"></mat-checkbox>
+        <mat-checkbox [(ngModel)]="object.nonScholastic.selected"
+                      [disabled]="!nonScholasticCoursesPresent"></mat-checkbox>
         <h3 class="bold inline-block padding-left-10">Non-Scholastic:</h3>
         <ng-container *ngIf="object.nonScholastic.selected">
           <div class="row">
             <div class="col-md-3 font-weight-bold">
               Subjects:
-              <p class="error-message form-error font-weight-bold" *ngIf="object.nonScholastic.courseNotSelected">Atleast one course should be selected</p>
-              <p class="error-message form-error font-weight-bold" *ngIf="object.nonScholastic.noEntrySelected">Atleast one entry should be selected</p>
+              <p class="error-message form-error font-weight-bold" *ngIf="object.nonScholastic.courseNotSelected">
+                Atleast one course should be selected</p>
+              <p class="error-message form-error font-weight-bold" *ngIf="object.nonScholastic.noEntrySelected">Atleast
+                one entry should be selected</p>
             </div>
             <div class="col-md-9 row">
               <div class="col-md-4 padding-5" *ngFor="let course of object.nonScholastic.courses">
@@ -173,17 +187,33 @@
       </div>
 
       <!-- misc -->
-      <div class="section row margin-top-25">
+      <div class="section row">
+        <div class="col-md-2 misc">
+          <h3 class="font-weight-bold">Note</h3>
+          <span>
+            <input type="checkbox" class="switch-checkbox" [(ngModel)]="object.note.selected"/>
+          </span>
+        </div>
+        <div class="col-md-10 misc">
+          <span class="width-60">
+            <mat-form-field *ngIf="object.note.selected" class="width-100">
+              <input matInput placeholder="Note" type="text" [(ngModel)]="object.note.note">
+              <p class="error-message form-error font-weight-bold" *ngIf="object.note.inValid">Note is Required</p>
+            </mat-form-field>
+          </span>
+        </div>
         <div class="col-md-4 misc">
           <h3 class="font-weight-bold">Show Remarks</h3>
           <span>
-            <input type="checkbox" class="switch-checkbox" [disabled]="!showRemarksEnabled"  [(ngModel)]="object.showRemarks"/>
+            <input type="checkbox" class="switch-checkbox" [disabled]="!showRemarksEnabled"
+                   [(ngModel)]="object.showRemarks"/>
           </span>
         </div>
         <div class="col-md-4 misc">
           <h3 class="font-weight-bold">Show Attributes</h3>
           <span>
-            <input type="checkbox" class="switch-checkbox" [disabled]="!attributesAvailable" [(ngModel)]="object.showAttributes"/>
+            <input type="checkbox" class="switch-checkbox" [disabled]="!attributesAvailable"
+                   [(ngModel)]="object.showAttributes"/>
           </span>
         </div>
         <div class="col-md-4 misc">
