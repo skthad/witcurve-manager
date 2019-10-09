@@ -137,17 +137,21 @@ export class ReportCardPreviewComponent implements OnInit, OnDestroy {
           })
         };
       });
+      this.requestObject.scholastic.scholasticDetails.examDetails = this.requestObject.scholastic.scholasticDetails.examDetails
+        .filter(eD => eD.marksAndGradesDetails && eD.marksAndGradesDetails.length > 0);
 
-      this.requestObject.scholastic.scholasticDetails.overall = {
-        // @ts-ignore
-        marks: marks,
-        // @ts-ignore
-        grade: grades,
-        showGrade: object.showOverallGrade,
-        showMarks: object.showOverallMarks,
-        overAllGrade: this.maxGrade,
-        overAllMarks: object.showOverallGrade && object.showOverallMarks ? object.scholastic.total : null,
-      };
+      if (object.showOverallGrade || object.showOverallMarks) {
+        this.requestObject.scholastic.scholasticDetails.overall = {
+          marks: marks,
+          grade: grades,
+          showGrade: object.showOverallGrade,
+          showMarks: object.showOverallMarks,
+          overAllGrade: this.maxGrade,
+          overAllMarks: object.scholastic.total
+        };
+      } else {
+        this.requestObject.scholastic.scholasticDetails.overall = null;
+      }
     } else {
       this.requestObject.scholastic = undefined;
     }
