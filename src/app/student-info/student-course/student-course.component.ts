@@ -119,6 +119,25 @@ export class StudentCourseComponent implements OnInit {
     }
   }
 
+  updateSelectAll() {
+    this.scholasticCourses.forEach(course => {
+      course.selectAll = true;
+      this.tableData.forEach(row => {
+        if (!row[course.id]) {
+          course.selectAll = false;
+        }
+      });
+    });
+    this.nonScholasticCourses.forEach(course => {
+      course.selectAll = true;
+      this.tableData.forEach(row => {
+        if (!row[course.id]) {
+          course.selectAll = false;
+        }
+      });
+    });
+  }
+
   populateDataSource() {
     this.tableData = [];
 
@@ -139,6 +158,7 @@ export class StudentCourseComponent implements OnInit {
 
       this.tableData.push(studentData);
     }
+    this.updateSelectAll();
     this.dataSource = new MatTableDataSource(this.tableData);
     this.dataSource.paginator = this.paginator;
     this.dataSource.sort = this.sort;
