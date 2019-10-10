@@ -41,7 +41,7 @@ export class StandardReportPreviewComponent implements OnInit, OnDestroy {
         let source;
         if (this.htmlPreview) {
           source = this.sanitizer.bypassSecurityTrustResourceUrl(
-            window.URL.createObjectURL(new Blob([atob(base64Content)], {type: 'text/html'})));
+            window.URL.createObjectURL(new Blob([this.b64DecodeUnicode(base64Content)], {type: 'text/html'})));
         } else {
           source = new Uint8Array(atob(base64Content).split('').map(char => char.charCodeAt(0)));
         }
@@ -80,6 +80,12 @@ export class StandardReportPreviewComponent implements OnInit, OnDestroy {
 
   get src() {
     return this.sources[this.page];
+  }
+
+  b64DecodeUnicode(str) {
+    return decodeURIComponent(Array.prototype.map.call(atob(str), function(c) {
+      return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+    }).join(''));
   }
 
   ngOnDestroy(): void {
