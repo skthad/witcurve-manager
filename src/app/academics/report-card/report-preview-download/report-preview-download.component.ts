@@ -127,7 +127,9 @@ export class ReportPreviewDownloadComponent implements OnInit, OnDestroy {
   }
 
   getStandardReport(standard) {
-    return this.standardReportList.find(res => res.standardId === standard.id);
+    if (this.standardReportList) {
+      return this.standardReportList.find(res => res.standardId === standard.id);
+    }
   }
 
   doesNotExist(standard) {

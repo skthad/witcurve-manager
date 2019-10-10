@@ -9,8 +9,15 @@
     <i class="fa fa-chevron-right" [class.disabled]="page === (size - 1)"  (click)="next()"></i>
   </div>
 
-  <div class="margin-top-25" *ngIf="src">
-    <pdf-viewer [src]="src">
-    </pdf-viewer>
-  </div>
+  <ng-container class="margin-top-25" *ngIf="src">
+    <ng-container  *ngIf="!htmlPreview">
+      <pdf-viewer [src]="src">
+      </pdf-viewer>
+    </ng-container>
+
+    <div *ngIf="htmlPreview" class="text-center">
+      <iframe [src]="src"></iframe>
+    </div>
+
+  </ng-container>
 </div>
