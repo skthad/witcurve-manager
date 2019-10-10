@@ -83,6 +83,10 @@ export class ReportCardPreviewComponent implements OnInit, OnDestroy {
     if (!object.showAttendance) {
       this.requestObject.attendance = null;
     }
+
+    if (object.note.selected) {
+      this.requestObject.note =  object.note.note;
+    }
   }
 
   setGradeInfo(definingGrade, colorForGrades) {
@@ -109,8 +113,6 @@ export class ReportCardPreviewComponent implements OnInit, OnDestroy {
         marks[s] = undefined;
         grades[s] = this.maxGrade;
       });
-
-      this.requestObject.note = object.note.selected ? object.note.note : null;
 
       this.requestObject.scholastic.scholasticDetails.examDetails = object.scholastic.exams.map(e => {
         return {
