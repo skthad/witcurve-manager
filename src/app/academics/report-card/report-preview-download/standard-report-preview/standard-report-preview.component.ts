@@ -1,6 +1,7 @@
 import {Component, EventEmitter, Input, OnDestroy, OnInit, Output} from '@angular/core';
 import {ReportCardService} from '../../../../_service/report-card.service';
 import {ToastrService} from 'ngx-toastr';
+import {DomSanitizer} from '@angular/platform-browser';
 
 @Component({
   selector: 'standard-report-preview',
@@ -8,6 +9,8 @@ import {ToastrService} from 'ngx-toastr';
   styleUrls: ['./standard-report-preview.component.scss']
 })
 export class StandardReportPreviewComponent implements OnInit, OnDestroy {
+
+  htmlPreview = true;
 
   sources = [];
   page = 0;
@@ -21,7 +24,8 @@ export class StandardReportPreviewComponent implements OnInit, OnDestroy {
   @Output() back = new EventEmitter();
 
   constructor(private reportCardService: ReportCardService,
-              private toastr: ToastrService) {
+              private toastr: ToastrService,
+              private sanitizer: DomSanitizer) {
   }
 
   ngOnInit() {
@@ -30,10 +34,19 @@ export class StandardReportPreviewComponent implements OnInit, OnDestroy {
 
   fetchSource(page) {
     this.subscriptionList.push(
-      this.reportCardService.getReportCardPreviewByReportCardAndStandard(this.reportCardId, this.standardId, page, 1).subscribe(res => {
+      this.reportCardService
+        .getReportCardPreviewByReportCardAndStandard(this.reportCardId, this.standardId, page, 1, this.htmlPreview).subscribe(res => {
         const base64Content = res['content'][0];
-        const byteArray = new Uint8Array(atob(base64Content).split('').map(char => char.charCodeAt(0)));
-        this.sources.push(byteArray);
+
+        let source;
+        if (this.htmlPreview) {
+          source = this.sanitizer.bypassSecurityTrustResourceUrl(
+            window.URL.createObjectURL(new Blob([atob(base64Content)], {type: 'text/html'})));
+        } else {
+          source = new Uint8Array(atob(base64Content).split('').map(char => char.charCodeAt(0)));
+        }
+
+        this.sources.push(source);
 
         if (!this.size) {
           this.size = res['totalPages'];
