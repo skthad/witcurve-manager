@@ -692,7 +692,7 @@ export class TestCourseAllocationDialogComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    this.selectedGrade = this.data.selectedGrade;
+    this.selectedGrade = this.data.grade;
     this.testName = this.data.testName;
     this.testDec = this.data.testDec;
     this.periodicTestBindingId = this.data.periodicTestBindingId;

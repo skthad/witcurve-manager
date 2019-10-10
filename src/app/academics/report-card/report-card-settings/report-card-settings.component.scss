@@ -1,0 +1,57 @@
+.section {
+  margin-top: 30px !important;
+  margin-left: 15px;
+}
+
+mat-checkbox {
+  margin-top: 2px;
+}
+
+td {
+  mat-form-field {
+    width: 90%;
+  }
+
+  mat-form-field.title {
+    width: 30%;
+  }
+}
+
+td.center {
+  text-align: center;
+  vertical-align: inherit;
+}
+
+.exam-header {
+  h4 {
+    display: inline-block;
+    width: 30vw;
+  }
+}
+
+.vertical-center {
+  vertical-align: inherit;
+}
+
+.row {
+  margin: 0;
+}
+
+.scholastic-table {
+  width: 90%;
+  margin-left: 20px;
+  margin-top: 25px;
+}
+
+.misc {
+  padding-top: 10px;
+  span {
+    display: inline-block;
+    vertical-align: text-top;
+  }
+}
+
+.add-exam-btn {
+  max-width: 1000px;
+  margin: auto;
+}

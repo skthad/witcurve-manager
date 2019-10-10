@@ -199,6 +199,16 @@ export class GlobalService {
     return new Date(moment().format('YYYY-MM-DD')).getTime() <= new Date(date).getTime();
   }
 
+  public async downloadFile(fileName, attachmentId): Promise<void> {
+    this.downloadAttachment(attachmentId).subscribe(blob => {
+      const link = window.document.createElement('a');
+      window.document.body.appendChild(link);
+      link.href = URL.createObjectURL(blob);
+      link.download = fileName ? fileName : 'untitled';
+      link.click();
+    });
+  }
+
   downloadAttachment(attachmentId: number) {
     return this.http.get(`${environment.apiUrl}/api/attachments/${attachmentId}/download`, {responseType: 'blob'}).pipe(
       map((res) => {

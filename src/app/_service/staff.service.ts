@@ -5,7 +5,8 @@ import {AuthenticationService} from './auth.service';
 
 import * as moment from 'moment';
 import {catchError, map} from 'rxjs/operators';
-import {of} from 'rxjs';
+import {Observable, of} from 'rxjs';
+import {GlobalService} from './global.service';
 
 @Injectable()
 export class StaffService {

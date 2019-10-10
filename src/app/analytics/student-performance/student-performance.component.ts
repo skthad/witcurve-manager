@@ -65,12 +65,12 @@ export class StudentPerformanceComponent implements OnInit {
   }
 
   getExams() {
-    if (this.formGroup.value.selectedGrade) {
+    if (this.formGroup.value.grade) {
       const schoolInfo = {
         startDate: moment(this.startDate).format('YYYY-MM-DD'),
         endDate: moment(this.endDate).format('YYYY-MM-DD'),
         schoolInfo: this.schoolInfoId,
-        grade: this.formGroup.value.selectedGrade
+        grade: this.formGroup.value.grade
       };
       this.examService.getExamsBySchoolInfoAndGrade(schoolInfo).subscribe((data) => {
         this.examsData = data;
@@ -80,7 +80,7 @@ export class StudentPerformanceComponent implements OnInit {
   }
 
   getExamCourseDetails() {
-    this.examService.getExamCourseDetailsByGradeAndExamId(this.formGroup.value.selectedGrade, this.formGroup.value.selectedExam)
+    this.examService.getExamCourseDetailsByGradeAndExamId(this.formGroup.value.grade, this.formGroup.value.selectedExam)
       .subscribe(res => {
       this.examSubjects = res.map(exam => exam.course.masterSubject);
     });
@@ -118,6 +118,6 @@ export class StudentPerformanceComponent implements OnInit {
   }
 
   showChart() {
-    return this.formGroup.value.selectedGrade && this.formGroup.value.selectedExam;
+    return this.formGroup.value.grade && this.formGroup.value.selectedExam;
   }
 }

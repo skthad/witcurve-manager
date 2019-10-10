@@ -311,6 +311,9 @@
                 <a [routerLink]="['/academics/periodic-tests']" class="side-nav-details" routerLinkActive="active">
                   &nbsp;Periodic Tests
                 </a>
+                <a [routerLink]="['/academics/report_card']" class="side-nav-details" routerLinkActive="active">
+                  &nbsp;Report Card
+                </a>
                 <a *ngIf="authoritiesService.isCurriculumSetupManager() && !authoritiesService.isTeachingStaff()"
                    [routerLink]="['/academics/set_target']" class="side-nav-details" routerLinkActive="active">
                   &nbsp;Set Target
@@ -461,9 +464,6 @@
                 <a [routerLink]="['/settings/mark_events']" class="side-nav-details" routerLinkActive="active">
                   &nbsp;Mark Events
                 </a>
-                <!--<a [routerLink]="['/settings/report_card']" class="side-nav-details" routerLinkActive="active">-->
-                  <!--&nbsp;Report Card-->
-                <!--</a>-->
               </mat-expansion-panel>
             </mat-accordion>
           </li>

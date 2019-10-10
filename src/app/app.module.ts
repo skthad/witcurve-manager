@@ -39,6 +39,7 @@ import {APP_DATE_FORMATS, AppDateAdapter} from './_adaptor/date.adaptor';
 import { DateAdapter, MAT_DATE_FORMATS } from '@angular/material';
 import {AdminAnyGuard, SchoolTeacherGuard} from './_guards/role-auth.guard';
 import { AnalyticsGuard } from './_guards/analytics.guard';
+import {PdfViewerModule} from 'ng2-pdf-viewer';
 
 const LoaderServices = [HTTPListener, HTTPStatus];
 
@@ -64,6 +65,7 @@ const LoaderServices = [HTTPListener, HTTPStatus];
     WitcurveSettingsModule,
     WitcurveAnalyticsModule,
     WitcurveManagerHomeModule,
+    PdfViewerModule,
   ],
   providers: [
     AuthenticationService,

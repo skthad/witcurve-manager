@@ -1,0 +1,69 @@
+<div class="report-preview-download">
+
+  <ng-container *ngIf="exam && !showPreview">
+    <div>
+      <mat-form-field>
+        <mat-select [(ngModel)]="grade" (selectionChange)="onGradeChange()">
+          <mat-option *ngFor="let grade of availableGrades" [value]="grade">{{grade}}</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+  </ng-container>
+
+  <ng-container *ngIf="!grade">
+    Please select a grade to continue
+  </ng-container>
+
+  <ng-container *ngIf="grade">
+    <ng-container *ngIf="!showPreview">
+      <table class="table table-bordered" cellspacing="0">
+        <thead>
+        <tr>
+          <th>Section</th>
+          <th>Preview</th>
+          <th>Status</th>
+          <th *ngIf="!isTeachingStaff">Generate</th>
+          <th>Download with Header</th>
+          <th>Download without Header</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr *ngFor="let standard of standardList">
+          <td>{{standard.section}}</td>
+          <td><i class="fa fa-eye link" aria-hidden="true" (click)="preview(standard)"></i></td>
+          <td>
+            <ng-container *ngIf="doesNotExist(standard)">
+              N/A
+            </ng-container>
+            <ng-container *ngIf="isInProcess(standard)">
+              In-Progress
+            </ng-container>
+            <ng-container *ngIf="isSuccess(standard)">
+              Generated
+            </ng-container>
+            <ng-container *ngIf="isFailed(standard)">
+              Generation Failed
+            </ng-container>
+          </td>
+          <td *ngIf="!isTeachingStaff">
+            <button mat-raised-button class="btn-primary" (click)="generate(standard)"
+                    [disabled]="isInProcess(standard)">
+              <ng-container *ngIf="isSuccess(standard)">Re-</ng-container>Generate
+            </button>
+          </td>
+          <td><i class="fa fa-download" [ngClass]="isSuccess(standard) ? 'link' : 'disabled'" aria-hidden="true"
+                 (click)="downloadWithHeader(standard)"></i></td>
+          <td><i class="fa fa-download" [ngClass]="isSuccess(standard) ? 'link' : 'disabled'" aria-hidden="true"
+                 (click)="downloadWithoutHeader(standard)"></i></td>
+        </tr>
+        </tbody>
+      </table>
+    </ng-container>
+
+    <ng-container *ngIf="showPreview">
+      <standard-report-preview [reportCardId]="reportCard.id"
+                               [standardId]="[previewStandardId]" (back)="cancelPreview()"></standard-report-preview>
+    </ng-container>
+  </ng-container>
+</div>

@@ -42,6 +42,13 @@ import {
 } from './periodic-tests/list-periodic-tests/periodic-test-syllabus/periodic-test-syllabus-dialog.component';
 import { ReportCardDesignDialogComponent } from './exam/report-card-desgin-dialog/report-card-design-dialog.component';
 import { AttributePreviewDialogComponent } from './exam/report-card-desgin-dialog/attribute-preview-dialog/attribute-preview-dialog.component';
+import { ReportCardComponent } from './report-card/report-card.component';
+import { ReportCardSettingsComponent } from './report-card/report-card-settings/report-card-settings.component';
+import { ExamListComponent } from './report-card/exam-list/exam-list.component';
+import { ReportCardPreviewComponent } from './report-card/report-card-settings/report-card-preview/report-card-preview.component';
+import {PdfViewerModule} from 'ng2-pdf-viewer';
+import { ReportPreviewDownloadComponent } from './report-card/report-preview-download/report-preview-download.component';
+import { StandardReportPreviewComponent } from './report-card/report-preview-download/standard-report-preview/standard-report-preview.component';
 
 @NgModule({
   imports: [
@@ -63,7 +70,8 @@ import { AttributePreviewDialogComponent } from './exam/report-card-desgin-dialo
     MatDialogModule,
     MatButtonModule,
     MatPaginatorModule,
-    RouterModule.forChild([...ACADEMICS_ROUTE])
+    RouterModule.forChild([...ACADEMICS_ROUTE]),
+    PdfViewerModule
   ],
   providers: [SyllabusService, StaffService,
     {provide: MatDialogRef, useValue: {}},
@@ -89,11 +97,17 @@ import { AttributePreviewDialogComponent } from './exam/report-card-desgin-dialo
     PeriodicResultsDialogComponent,
     PeriodicTestSyllabusDialogComponent,
     ReportCardDesignDialogComponent,
-    AttributePreviewDialogComponent
+    AttributePreviewDialogComponent,
+    ReportCardComponent,
+    ReportCardSettingsComponent,
+    ExamListComponent,
+    ReportCardPreviewComponent,
+    ReportPreviewDownloadComponent,
+    StandardReportPreviewComponent
   ],
   entryComponents: [CourseAllocationDialogComponent, ExamSyllabusDialogComponent, PeriodicResultsDialogComponent,
     PeriodicTestSyllabusDialogComponent, TestCourseAllocationDialogComponent, ReportCardDesignDialogComponent,
-    AttributePreviewDialogComponent],
+    AttributePreviewDialogComponent, ReportCardPreviewComponent],
   exports: [FormsModule, ReactiveFormsModule],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
