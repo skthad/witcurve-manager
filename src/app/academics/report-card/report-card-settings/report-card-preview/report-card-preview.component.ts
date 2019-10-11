@@ -22,7 +22,7 @@ export class ReportCardPreviewComponent implements OnInit, OnDestroy {
     'admissionId': 'AD00123',
     'logoLink': undefined,
     'showHeader': true,
-    'schoolPrimaryColor': '#9b3233',
+    'schoolPrimaryColor': null,
     'attendance': '25/30',
     'definingGrade': {},
     'colorForGrades': {},
@@ -67,7 +67,7 @@ export class ReportCardPreviewComponent implements OnInit, OnDestroy {
     this.buildRequestAndGetPDF();
   }
 
-  setMisc() {
+  setMisc(schoolPrimaryColorConfig) {
     const object = this.data.object;
 
     this.requestObject.standard = this.data.grade + '-A';
@@ -87,6 +87,8 @@ export class ReportCardPreviewComponent implements OnInit, OnDestroy {
     if (object.note.selected) {
       this.requestObject.note =  object.note.note;
     }
+
+    this.requestObject.schoolPrimaryColor = schoolPrimaryColorConfig ? schoolPrimaryColorConfig.fieldValue : '#ffffff';
   }
 
   setGradeInfo(definingGrade, colorForGrades) {
@@ -209,10 +211,11 @@ export class ReportCardPreviewComponent implements OnInit, OnDestroy {
     this.subscriptionList.push(
       forkJoin(
         this.reportCardService.getReportCardGradingScale(this.data.examId),
-        this.reportCardService.getReportCardGradingScaleColor(this.data.examId)
-      ).subscribe(([r1, r2]) => {
+        this.reportCardService.getReportCardGradingScaleColor(this.data.examId),
+        this.reportCardService.getSchoolPrimaryColor(this.schoolInfoId),
+      ).subscribe(([r1, r2, r3]) => {
         this.setGradeInfo(r1, r2);
-        this.setMisc();
+        this.setMisc(r3[0]);
         this.setScholasticInfo();
         this.setNonScholasticInfo();
         this.setAttributesInfo();
