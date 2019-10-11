@@ -46,6 +46,10 @@ export class ReportCardService {
     return this.http.get(`${environment.apiUrl}/api/report-card/grade-details/exam/${examId}?configType=GRADING_SCALE_COLOR`);
   }
 
+  getSchoolPrimaryColor(schoolInfoId) {
+    return this.http.get(`${environment.apiUrl}/api/config-settings/schools/${schoolInfoId}?configTypes=SCHOOL_PRIMARY_COLOR`);
+  }
+
   getReportCardPreviewByReportCardAndStandard(reportCardId, standardId, page, size, html) {
     // tslint:disable-next-line:max-line-length
     return this.http.get(`${environment.apiUrl}/api/report-card/${reportCardId}/preview?standardId=${standardId}&page=${page}&size=${size}&${html ? 'type=html' : ''}`);
