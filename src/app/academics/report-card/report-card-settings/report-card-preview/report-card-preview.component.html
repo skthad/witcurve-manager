@@ -1,5 +1,12 @@
-<div class="report-card-preview" style="overflow-y: auto;height: 80vh;background: #f8f8f8">
-  <pdf-viewer *ngIf="src"
-              [src]="src">
-  </pdf-viewer>
+<div class="report-card-preview">
+    <ng-container  *ngIf="!htmlPreview">
+      <div class="pdf-preview" *ngIf="src">
+        <pdf-viewer [src]="src">
+        </pdf-viewer>
+      </div>
+    </ng-container>
+
+    <div *ngIf="htmlPreview" class="text-center">
+      <iframe [src]="src"></iframe>
+    </div>
 </div>

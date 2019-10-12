@@ -29,10 +29,19 @@ export class ReportCardService {
       .get(`${environment.apiUrl}/api/courses/exam/${examId}/grades/${grade}?courseType=SCHOLASTIC`);
   }
 
-  reportCardPreview(data) {
+  reportCardPDFPreview(data) {
     return this.http.post(`${environment.apiUrl}/api/report-card/preview`, data, {responseType: 'blob'}).pipe(
       map((res) => {
         return new Blob([res], {type: 'application/pdf'});
+      }), catchError( error => {
+        return throwError( 'Something went wrong!' );
+      }));
+  }
+
+  reportCardHTMLPreview(data) {
+    return this.http.post(`${environment.apiUrl}/api/report-card/template-html`, data, {responseType: 'blob'}).pipe(
+      map((res) => {
+        return new Blob([res], {type: 'text/html'});
       }), catchError( error => {
         return throwError( 'Something went wrong!' );
       }));
@@ -44,6 +53,10 @@ export class ReportCardService {
 
   getReportCardGradingScaleColor(examId) {
     return this.http.get(`${environment.apiUrl}/api/report-card/grade-details/exam/${examId}?configType=GRADING_SCALE_COLOR`);
+  }
+
+  getSchoolPrimaryColor(schoolInfoId) {
+    return this.http.get(`${environment.apiUrl}/api/config-settings/schools/${schoolInfoId}?configTypes=SCHOOL_PRIMARY_COLOR`);
   }
 
   getReportCardPreviewByReportCardAndStandard(reportCardId, standardId, page, size, html) {
