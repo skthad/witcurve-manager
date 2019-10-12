@@ -4,10 +4,12 @@ import {ReportCardService} from '../../../../_service/report-card.service';
 import {environment} from '../../../../../environments/environment';
 import {forkJoin} from 'rxjs';
 import {ToastrService} from 'ngx-toastr';
+import {DomSanitizer} from '@angular/platform-browser';
 
 @Component({
   selector: 'app-report-card-preview',
   templateUrl: './report-card-preview.component.html',
+  styleUrls: ['./report-card-preview.component.scss']
 })
 export class ReportCardPreviewComponent implements OnInit, OnDestroy {
 
@@ -15,6 +17,8 @@ export class ReportCardPreviewComponent implements OnInit, OnDestroy {
   schoolInfoId;
   maxGrade;
   subscriptionList = [];
+
+  htmlPreview = true;
 
   requestObject = {
     'studentName': 'Chota Bheem',
@@ -59,7 +63,8 @@ export class ReportCardPreviewComponent implements OnInit, OnDestroy {
   constructor(private dialogRef: MatDialogRef<ReportCardPreviewComponent>,
               @Inject(MAT_DIALOG_DATA) public data: any,
               private reportCardService: ReportCardService,
-              private toastr: ToastrService) {
+              private toastr: ToastrService,
+              private sanitizer: DomSanitizer) {
   }
 
   ngOnInit() {
@@ -220,7 +225,11 @@ export class ReportCardPreviewComponent implements OnInit, OnDestroy {
         this.setNonScholasticInfo();
         this.setAttributesInfo();
 
-        this.getPDF();
+        if (this.htmlPreview) {
+          this.getHTML();
+        } else {
+          this.getPDF();
+        }
       }, error => {
         this.toastr.error(error, 'Error', {closeButton: true});
       })
@@ -229,8 +238,18 @@ export class ReportCardPreviewComponent implements OnInit, OnDestroy {
 
   getPDF() {
     this.subscriptionList.push(
-      this.reportCardService.reportCardPreview(this.requestObject).subscribe(res => {
+      this.reportCardService.reportCardPDFPreview(this.requestObject).subscribe(res => {
         this.src = window.URL.createObjectURL(res);
+      }, error => {
+        this.toastr.error(error, 'Error', {closeButton: true});
+      })
+    );
+  }
+
+  getHTML() {
+    this.subscriptionList.push(
+      this.reportCardService.reportCardHTMLPreview(this.requestObject).subscribe(res => {
+        this.src = this.sanitizer.bypassSecurityTrustResourceUrl(window.URL.createObjectURL(res));
       }, error => {
         this.toastr.error(error, 'Error', {closeButton: true});
       })

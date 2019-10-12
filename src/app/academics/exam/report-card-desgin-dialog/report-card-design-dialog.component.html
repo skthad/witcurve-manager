@@ -173,8 +173,7 @@
             <td class="columns-column">
               <div class="add-item">
                 <mat-form-field>
-                  <input matInput placeholder="Column" [(ngModel)]="newAttributeFields['newColumn' + i]">
-                  <!--                    <p class="error-message form-error font-weight-bold" *ngIf="data.isValid">Enter valid column</p>-->
+                  <input matInput placeholder="Column" [maxLength]="50" [(ngModel)]="newAttributeFields['newColumn' + i]">
                 </mat-form-field>
                 <button mat-raised-button class="btn-primary" matTooltip="Click to add a new column" (click)="addColumn(title, newAttributeFields['newColumn' + i])">Add</button>
               </div>
@@ -188,8 +187,7 @@
             <td class="fields-column">
               <div class="add-item">
                 <mat-form-field>
-                  <input matInput placeholder="Field" [disabled]="!hasColumn(title)" [(ngModel)]="newAttributeFields['newField' + i]">
-                  <!--                    <p class="error-message form-error font-weight-bold" *ngIf="data.isValid">Enter valid field</p>-->
+                  <input matInput placeholder="Field" [disabled]="!hasColumn(title)" [maxLength]="255" [(ngModel)]="newAttributeFields['newField' + i]">
                 </mat-form-field>
                 <button mat-raised-button class="btn-primary" matTooltip="Click to add a new field" (click)="addField(title, newAttributeFields['newField' + i]);">Add</button>
               </div>
@@ -205,7 +203,7 @@
           <tr>
             <td [colSpan]="3" class="text-center">
               <mat-form-field class="new-title">
-                <input matInput placeholder="Title" [(ngModel)]="newAttributeFields['newTitle']">
+                <input matInput placeholder="Title" [maxLength]="50" [(ngModel)]="newAttributeFields['newTitle']">
               </mat-form-field>
               <button mat-raised-button class="btn-primary padding-sides-45"
                       matTooltip="Click to add new table/title for this exam"

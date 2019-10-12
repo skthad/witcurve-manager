@@ -20,7 +20,7 @@
         <mat-form-field appearance="outline" class="max-width-100">
           <mat-label>{{gs.fieldName}}</mat-label>
           <input required matInput [placeholder]="gs.fieldName" autocomplete="new-password" [(ngModel)]="gs.displayFieldName"
-                 (ngModelChange)="gradingScaleColor[i].displayFieldName=gs.displayFieldName">
+                 (change)="gradingScaleColor[i].displayFieldName=gs.displayFieldName">
         </mat-form-field>
       </div>
       <div class="col-md-4">
