@@ -29,10 +29,19 @@ export class ReportCardService {
       .get(`${environment.apiUrl}/api/courses/exam/${examId}/grades/${grade}?courseType=SCHOLASTIC`);
   }
 
-  reportCardPreview(data) {
+  reportCardPDFPreview(data) {
     return this.http.post(`${environment.apiUrl}/api/report-card/preview`, data, {responseType: 'blob'}).pipe(
       map((res) => {
         return new Blob([res], {type: 'application/pdf'});
+      }), catchError( error => {
+        return throwError( 'Something went wrong!' );
+      }));
+  }
+
+  reportCardHTMLPreview(data) {
+    return this.http.post(`${environment.apiUrl}/api/report-card/template-html`, data, {responseType: 'blob'}).pipe(
+      map((res) => {
+        return new Blob([res], {type: 'text/html'});
       }), catchError( error => {
         return throwError( 'Something went wrong!' );
       }));

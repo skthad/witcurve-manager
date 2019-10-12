@@ -494,7 +494,7 @@ export class ReportCardSettingsComponent implements OnInit, OnDestroy {
   preview() {
     if (this.isValid) {
       const dialogRef = this.dialog.open(ReportCardPreviewComponent, {
-        width: '1000px',
+        width: '900px',
         data: {
           object: this.object,
           grade: this.grade,
