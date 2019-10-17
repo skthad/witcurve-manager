@@ -48,7 +48,7 @@ export class DefineGradesComponent implements OnInit {
     this.gradingScale.push({
       'schoolId': this.schoolId,
       'configType': 'GRADING_SCALE',
-      'fieldType': 'STRING',
+      'fieldType': 'INTEGER',
       'fieldName': 'GRADE',
       'displayFieldName': '',
       'fieldValue': '',
