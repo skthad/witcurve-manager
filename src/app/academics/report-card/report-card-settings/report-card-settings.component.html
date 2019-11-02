@@ -21,8 +21,7 @@
         </div>
         <div class="col-md-6">
           <mat-form-field>
-            <input matInput placeholder="Title" type="text"
-                   [(ngModel)]="object.title">
+            <textarea matInput placeholder="Title" type="text" [(ngModel)]="object.title"></textarea>
             <p class="error-message form-error font-weight-bold" *ngIf="object.inValidTitle">Title is required</p>
           </mat-form-field>
         </div>
@@ -35,6 +34,66 @@
                   (click)="createUpdateReportCard()">
             Create/Update
           </button>
+        </div>
+      </div>
+
+      <!-- student details-->
+      <div class="section">
+        <h3 class="bold inline-block padding-left-10">Student Details:</h3>
+        <div class="row" cdkDropList (cdkDropListDropped)="dragStudentDetail($event)">
+          <div class="col-md-6 padding-5" *ngFor="let studentDetail of object.studentDetails" cdkDrag>
+            <mat-checkbox [(ngModel)]="studentDetail['selected']"></mat-checkbox>
+            <span class="margin-left-10">{{studentDetail.displayName}}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- margin section-->
+      <div class="section">
+        <h3 class="bold inline-block padding-left-10">Font & Spacing:</h3>
+        <div class="row">
+          <div class="col-md-4">
+            <mat-form-field>
+              <input matInput placeholder="Page Top" type="number" step="0.1"
+                     [(ngModel)]="object.pageTop">
+              <p class="error-message form-error font-weight-bold" *ngIf="object.inValidPageTop">Page Top is required</p>
+            </mat-form-field>
+          </div>
+          <div class="col-md-4">
+            <mat-form-field>
+              <input matInput placeholder="Page Bottom" type="number" step="0.1"
+                     [(ngModel)]="object.pageBottom">
+              <p class="error-message form-error font-weight-bold" *ngIf="object.inValidPageBottom">Page Bottom is required</p>
+            </mat-form-field>
+          </div>
+          <div class="col-md-4">
+            <mat-form-field>
+              <input matInput placeholder="Page Left" type="number" step="0.1"
+                     [(ngModel)]="object.pageLeft">
+              <p class="error-message form-error font-weight-bold" *ngIf="object.inValidPageLeft">Page Left is required</p>
+            </mat-form-field>
+          </div>
+          <div class="col-md-4">
+            <mat-form-field>
+              <input matInput placeholder="Page Right" type="number" step="0.1"
+                     [(ngModel)]="object.pageRight">
+              <p class="error-message form-error font-weight-bold" *ngIf="object.inValidPageRight">Page Right is required</p>
+            </mat-form-field>
+          </div>
+          <div class="col-md-4">
+            <mat-form-field>
+              <input matInput placeholder="Table Gap" type="number" step="0.1"
+                     [(ngModel)]="object.tableGap">
+              <p class="error-message form-error font-weight-bold" *ngIf="object.inValidTableGap">Table Gap is required</p>
+            </mat-form-field>
+          </div>
+          <div class="col-md-4">
+            <mat-form-field>
+              <input matInput placeholder="Font Size" type="number" step="1"
+                     [(ngModel)]="object.fontSize">
+              <p class="error-message form-error font-weight-bold" *ngIf="object.inValidFontSize">Font Size is required</p>
+            </mat-form-field>
+          </div>
         </div>
       </div>
 
@@ -197,7 +256,7 @@
         <div class="col-md-10 misc">
           <span class="width-60">
             <mat-form-field *ngIf="object.note.selected" class="width-100">
-              <input matInput placeholder="Note" type="text" [(ngModel)]="object.note.note">
+              <textarea matInput placeholder="Note" type="text" [(ngModel)]="object.note.note"></textarea>
               <p class="error-message form-error font-weight-bold" *ngIf="object.note.inValid">Note is Required</p>
             </mat-form-field>
           </span>
