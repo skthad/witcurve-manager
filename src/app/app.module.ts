@@ -41,6 +41,7 @@ import {AdminAnyGuard, SchoolTeacherGuard} from './_guards/role-auth.guard';
 import { AnalyticsGuard } from './_guards/analytics.guard';
 import {PdfViewerModule} from 'ng2-pdf-viewer';
 import {AccountsModule} from './accounts/accounts.module';
+import {AccountsService} from './_service/accounts.service';
 
 const LoaderServices = [HTTPListener, HTTPStatus];
 
@@ -78,6 +79,7 @@ const LoaderServices = [HTTPListener, HTTPStatus];
     ExamService,
     SubjectService,
     MessageService,
+    AccountsService,
     ...LoaderServices,
     HrManagementGuard,
     CurriculumSetupGuard,
