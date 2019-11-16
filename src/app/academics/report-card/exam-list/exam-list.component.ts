@@ -9,11 +9,8 @@ import {GlobalService} from '../../../_service/global.service';
 import {ToastrService} from 'ngx-toastr';
 import {AuthenticationService} from '../../../_service/auth.service';
 import {AuthoritiesService} from '../../../_service/authorities.service';
-import {ConfirmPopupService} from '../../../shared/confirm-popup/confirm-popup.service';
 import * as moment from 'moment';
-import {ResultsDialogComponent} from '../../../proxy/results/results-dialog/results-dialog.component';
-import {ExamSyllabusDialogComponent} from '../../exam/list-exam/exam-syllabus/exam-syllabus-dialog.component';
-import {ReportPreviewDownloadComponent} from '../report-preview-download/report-preview-download.component';
+
 @Component({
   selector: 'app-exam-list',
   templateUrl: './exam-list.component.html',

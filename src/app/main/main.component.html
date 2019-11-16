@@ -439,6 +439,23 @@
             </mat-accordion>
           </li>
           <li>
+            <mat-accordion>
+              <mat-expansion-panel>
+                <mat-expansion-panel-header>
+                  <mat-panel-title>
+                    <div>
+                      <img alt="A" class="sidebar-icon" src="../../assets/images/icons/proxy.png">
+                      <span class="expanded-nav-titles witcurve-blue">Accounts</span>
+                    </div>
+                  </mat-panel-title>
+                </mat-expansion-panel-header>
+                <a [routerLink]="['/accounts/fee-structure']" class="side-nav-details" routerLinkActive="active">
+                  &nbsp;Fee Structure
+                </a>
+              </mat-expansion-panel>
+            </mat-accordion>
+          </li>
+          <li>
             <mat-accordion *ngIf="authoritiesService.isConfigManager()">
               <mat-expansion-panel>
                 <mat-expansion-panel-header>

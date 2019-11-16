@@ -1,0 +1,17 @@
+.fee-detail-div {
+  padding: 10px;
+  border: 1px solid lightgrey;
+}
+
+.fee-assign-div {
+  display: flex;
+  width: 100%;
+}
+.fee-assign-type, .fee-assign-desc {
+  flex: 1;
+  border: 1px solid lightgrey;
+  padding: 10px;
+}
+.fee-assign-desc {
+  border-left: 0;
+}

@@ -1,0 +1,10 @@
+<mat-horizontal-stepper linear #stepper (selectionChange)="stepperChanged($event, stepper)">
+  <mat-step>
+    <app-type-description-fee-structure
+      [userContext]="userContext"
+      [schoolInfoId]="schoolInfoId"
+    >
+    </app-type-description-fee-structure>
+  </mat-step>
+</mat-horizontal-stepper>
+

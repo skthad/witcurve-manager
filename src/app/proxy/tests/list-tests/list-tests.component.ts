@@ -133,7 +133,9 @@ export class ListTestsComponent  implements OnInit, OnDestroy {
   }
 
   courseChanged() {
-    this.staffService.getTestsForStandardAndCourseInDateRangeAndPage(this.isTeachingStaff ? this.staffId : null, this.standardId, this.selectedCourse.id, this.startDate, this.endDate, this.page, this.size).subscribe((data) => {
+    this.staffService.getTestsForStandardAndCourseInDateRangeAndPage(
+      this.isTeachingStaff ? this.staffId : null, this.standardId, this.selectedCourse.id, this.startDate,
+      this.endDate, this.page, this.size).subscribe((data) => {
       this.testsData = data.content;
       this.hasCourseTeacher = true;
       this.totalElements = data.totalElements;
@@ -259,7 +261,7 @@ export class ListTestsComponent  implements OnInit, OnDestroy {
   selector: 'view-or-edit-test-dialog',
   templateUrl: 'view-or-edit-test-dialog.html',
 })
-export class ViewOrEditTestDialogComponent {
+export class ViewOrEditTestDialogComponent implements OnInit {
   standardId;
   courseId;
   eventId;
