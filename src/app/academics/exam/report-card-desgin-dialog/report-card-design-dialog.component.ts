@@ -8,6 +8,7 @@ import {SyllabusService} from '../../../_service/syllabus.service';
 import {forkJoin} from 'rxjs';
 import {ConfirmationDialogComponent} from '../../../shared/confirmation-dialog/confirmation-dialog.component';
 import {AttributePreviewDialogComponent} from './attribute-preview-dialog/attribute-preview-dialog.component';
+import {CdkDragDrop} from '@angular/cdk/drag-drop';
 
 @Component({
   selector: 'app-report-card-desgin-dialog',
@@ -471,6 +472,10 @@ export class ReportCardDesignDialogComponent implements OnInit {
         attributes
       },
     });
+  }
+
+  dropTitle(event) {
+    console.log(event);
   }
 
   onCancelClick(): void {

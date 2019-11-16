@@ -161,13 +161,16 @@
             <th style="width: 50%">Fields</th>
           </tr>
           </thead>
-          <tbody>
-          <tr *ngFor="let title of  attributeField.attributeTitles; let i = index">
+          <tbody cdkDropList (cdkDropListDropped)="dropTitle($event)">
+          <tr *ngFor="let title of  attributeField.attributeTitles; let i = index" cdkDrag>
             <td class="title-column">
               {{title}}
               <span class="pull-right">
                   <i class="fa fa-trash link-red padding-5" (click)="deleteTitle(title)"></i>
                   <i class="fa fa-eye link padding-5" (click)="previewAttribute(title)"></i>
+                  <div class="example-handle padding-5" cdkDragHandle>
+                    <i class="fa fa-arrows-alt display-none"></i>
+                  </div>
                 </span>
             </td>
             <td class="columns-column">

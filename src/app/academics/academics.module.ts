@@ -49,6 +49,7 @@ import { ReportCardPreviewComponent } from './report-card/report-card-settings/r
 import {PdfViewerModule} from 'ng2-pdf-viewer';
 import { ReportPreviewDownloadComponent } from './report-card/report-preview-download/report-preview-download.component';
 import { StandardReportPreviewComponent } from './report-card/report-preview-download/standard-report-preview/standard-report-preview.component';
+import {DragDropModule} from '@angular/cdk/drag-drop';
 
 @NgModule({
   imports: [
@@ -71,7 +72,8 @@ import { StandardReportPreviewComponent } from './report-card/report-preview-dow
     MatButtonModule,
     MatPaginatorModule,
     RouterModule.forChild([...ACADEMICS_ROUTE]),
-    PdfViewerModule
+    PdfViewerModule,
+    DragDropModule
   ],
   providers: [SyllabusService, StaffService,
     {provide: MatDialogRef, useValue: {}},
