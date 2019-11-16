@@ -5,9 +5,10 @@ import {ExamService} from '../../../_service/exam.service';
 import {ReportCardService} from '../../../_service/report-card.service';
 import {ToastrService} from 'ngx-toastr';
 import {forkJoin} from 'rxjs';
-import {ReportCardDesignDialogComponent} from '../../exam/report-card-desgin-dialog/report-card-design-dialog.component';
 import {MatDialog} from '@angular/material';
 import {ReportCardPreviewComponent} from './report-card-preview/report-card-preview.component';
+import {moveItemInArray} from '@angular/cdk/drag-drop';
+import {debugOutputAstAsTypeScript} from '@angular/compiler';
 
 @Component({
   selector: 'app-report-card-settings',
@@ -30,6 +31,45 @@ export class ReportCardSettingsComponent implements OnInit, OnDestroy {
   nonScholasticCourseForExam;
 
   object;
+
+  studentDetailsValueEnumNameMap = {
+    studentName: 'STUDENT_NAME',
+    standard: 'STANDARD',
+    admissionId: 'ADMISSION_ID',
+    attendance: 'ATTENDANCE',
+    dateOfBirth: 'DATE_OF_BIRTH',
+    rollNo: 'ROLL_NO',
+    motherName: 'MOTHER_NAME',
+    fatherName: 'FATHER_NAME',
+    place: 'PLACE',
+    date: 'DATE'
+  };
+
+  studentDetailsEnumValueMap = {
+    STUDENT_NAME: 'studentName',
+    STANDARD: 'standard',
+    ADMISSION_ID: 'admissionId',
+    ATTENDANCE: 'attendance',
+    DATE_OF_BIRTH: 'dateOfBirth',
+    ROLL_NO: 'rollNo',
+    MOTHER_NAME: 'motherName',
+    FATHER_NAME: 'fatherName',
+    PLACE: 'place',
+    DATE: 'date'
+  };
+
+  studentDetailsValueDisplayNameMap = {
+    studentName: 'Student Name',
+    standard: 'Standard',
+    admissionId: 'Admission ID',
+    attendance: 'Attendance',
+    dateOfBirth: 'Date of Birth',
+    rollNo: 'Roll No',
+    motherName: 'Mother Name',
+    fatherName: 'Father Name',
+    place: 'Place',
+    date: 'Date'
+  };
 
   constructor(private router: Router,
               private route: ActivatedRoute,
@@ -124,6 +164,44 @@ export class ReportCardSettingsComponent implements OnInit, OnDestroy {
       this.object.inValidTitle = true;
     } else {
       this.object.inValidTitle = false;
+    }
+
+    // font and spacing validation
+    if (!this.object.pageTop) {
+      isValid = false;
+      this.object.inValidPageTop = true;
+    } else {
+      this.object.inValidPageTop = false;
+    }
+    if (!this.object.pageBottom) {
+      isValid = false;
+      this.object.inValidPageBottom = true;
+    } else {
+      this.object.inValidPageBottom = false;
+    }
+    if (!this.object.pageLeft) {
+      isValid = false;
+      this.object.inValidPageLeft = true;
+    } else {
+      this.object.inValidPageLeft = false;
+    }
+    if (!this.object.pageRight) {
+      isValid = false;
+      this.object.inValidPageRight = true;
+    } else {
+      this.object.inValidPageRight = false;
+    }
+    if (!this.object.tableGap) {
+      isValid = false;
+      this.object.inValidTableGap = true;
+    } else {
+      this.object.inValidTableGap = false;
+    }
+    if (!this.object.fontSize) {
+      isValid = false;
+      this.object.inValidFontSize = true;
+    } else {
+      this.object.inValidFontSize = false;
     }
 
     if (this.object.scholastic.selected) {
@@ -261,6 +339,14 @@ export class ReportCardSettingsComponent implements OnInit, OnDestroy {
       showOverallMarks: this.object.showOverallMarks,
       showOverallGrade: this.object.showOverallGrade,
       showAttendance: this.object.showAttendance,
+      pageTop: this.object.pageTop,
+      pageBottom: this.object.pageBottom,
+      pageLeft: this.object.pageLeft,
+      pageRight: this.object.pageRight,
+      tableGap: this.object.tableGap,
+      fontSize: this.object.fontSize,
+      studentDetails: this.object.studentDetails.filter(sd => sd.selected)
+        .map(sd => this.studentDetailsValueEnumNameMap[sd.fieldName]),
       note: this.object.note.selected ? this.object.note.note : null
     };
   }
@@ -376,11 +462,28 @@ export class ReportCardSettingsComponent implements OnInit, OnDestroy {
       this.object.showOverallMarks = this.reportCard.showOverallMarks;
       this.object.showOverallGrade = this.reportCard.showOverallGrade;
       this.object.showAttendance = this.reportCard.showAttendance;
+      this.object.pageTop = this.reportCard.pageTop;
+      this.object.pageBottom = this.reportCard.pageBottom;
+      this.object.pageLeft = this.reportCard.pageLeft;
+      this.object.pageRight = this.reportCard.pageRight;
+      this.object.tableGap = this.reportCard.tableGap;
+      this.object.fontSize = this.reportCard.fontSize;
 
       if (this.reportCard.note) {
         this.object.note.selected = true;
         this.object.note.note = this.reportCard.note;
       }
+    }
+
+    if (this.reportCard.studentDetails && this.reportCard.studentDetails.length > 0) {
+      this.reportCard.studentDetails.reverse();
+      this.reportCard.studentDetails.forEach(sd => {
+        const index =  this.findWithAttr(this.object.studentDetails, 'fieldName', this.studentDetailsEnumValueMap[sd]);
+        const studentDetail = this.object.studentDetails[index];
+        studentDetail.selected = true;
+        this.object.studentDetails.splice(index, 1);
+        this.object.studentDetails.unshift(studentDetail);
+      });
     }
 
     if (!this.nonScholasticCoursesPresent) {
@@ -409,7 +512,20 @@ export class ReportCardSettingsComponent implements OnInit, OnDestroy {
       note: {
         selected: false,
         note: null,
-      }
+      },
+      pageTop: 1.0,
+      pageBottom: 1.0,
+      pageLeft: 1.5,
+      pageRight: 1.5,
+      tableGap: 0.5,
+      fontSize: 11,
+      studentDetails: Object.keys(this.studentDetailsValueDisplayNameMap).map(field => {
+        return {
+          selected: false,
+          fieldName: field,
+          displayName: this.studentDetailsValueDisplayNameMap[field]
+        };
+      })
     };
   }
 
@@ -432,7 +548,7 @@ export class ReportCardSettingsComponent implements OnInit, OnDestroy {
   }
 
   get nonScholasticSection() {
-    const nonScholastic = {
+    return {
       selected: true,
       courses: this.nonScholasticCourseForExam.slice(),
       exams: this.examList.filter(exam => this.getRcdIdForNonScholastic(exam.id)).map(exam => {
@@ -444,7 +560,6 @@ export class ReportCardSettingsComponent implements OnInit, OnDestroy {
         };
       }),
     };
-    return nonScholastic;
   }
 
   get scholasticCoursesPresent() {
@@ -505,6 +620,19 @@ export class ReportCardSettingsComponent implements OnInit, OnDestroy {
     } else {
       this.toastr.error('Invalid selection, please check and clear warning', 'Error', {closeButton: true});
     }
+  }
+
+  dragStudentDetail(event) {
+    moveItemInArray(this.object.studentDetails, event.previousIndex, event.currentIndex);
+  }
+
+  findWithAttr(array, attr, value) {
+    for (let i = 0; i < array.length; i += 1) {
+      if (array[i][attr] === value) {
+        return i;
+      }
+    }
+    return -1;
   }
 
   ngOnDestroy(): void {

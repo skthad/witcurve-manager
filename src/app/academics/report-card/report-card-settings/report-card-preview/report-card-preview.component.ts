@@ -20,6 +20,19 @@ export class ReportCardPreviewComponent implements OnInit, OnDestroy {
 
   htmlPreview = true;
 
+  studentDetailsDummyValue = {
+    studentName: 'Arthur Jr. Shelby',
+    standard: 'X',
+    admissionId: '109',
+    attendance: '35/25',
+    dateOfBirth: '06/06/1996',
+    rollNo: '13XE10058',
+    motherName: 'Polly Shelby',
+    fatherName: 'Arthur Sr. Shelby',
+    place: 'Birmingham',
+    date: '04/11/2019'
+  };
+
   requestObject = {
     'studentName': 'Chota Bheem',
     'standard': undefined,
@@ -31,6 +44,13 @@ export class ReportCardPreviewComponent implements OnInit, OnDestroy {
     'definingGrade': {},
     'colorForGrades': {},
     'note': null,
+    'pageTop': null,
+    'pageBottom': null,
+    'pageLeft': null,
+    'pageRight': null,
+    'tableGap': null,
+    'fontSize': null,
+    'studentDetails': [],
     'title': undefined,
     'scholastic': {
       'subjectsArray': [],
@@ -90,8 +110,23 @@ export class ReportCardPreviewComponent implements OnInit, OnDestroy {
     }
 
     if (object.note.selected) {
-      this.requestObject.note =  object.note.note;
+      this.requestObject.note = object.note.note;
     }
+
+    if (object.studentDetails) {
+      object.studentDetails.filter(sd => sd.selected).forEach(sd => {
+        const d = {};
+        d[sd.fieldName] = this.studentDetailsDummyValue[sd.fieldName];
+        this.requestObject.studentDetails.push(d);
+      });
+    }
+
+    this.requestObject.pageTop = object.pageTop;
+    this.requestObject.pageBottom = object.pageBottom;
+    this.requestObject.pageLeft = object.pageLeft;
+    this.requestObject.pageRight = object.pageRight;
+    this.requestObject.tableGap = object.tableGap;
+    this.requestObject.fontSize = object.fontSize;
 
     this.requestObject.schoolPrimaryColor = schoolPrimaryColorConfig ? schoolPrimaryColorConfig.fieldValue : '#ffffff';
   }
