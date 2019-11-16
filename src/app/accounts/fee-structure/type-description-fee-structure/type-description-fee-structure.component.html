@@ -1,10 +1,74 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-</head>
-<body>
-
-</body>
-</html>
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-sm-12 col-md-6">
+      <h3><b>Fee Type</b></h3>
+      <div>
+        <mat-form-field style="min-width: 250px;">
+          <input matInput placeholder="Type" type="text" [(ngModel)]="feeType">
+        </mat-form-field>
+        <span class="fa fa-plus pointer" (click)="addTypeOrDescription('FEE_TYPE', feeType)"> Add</span>
+      </div>
+      <div class="margin-top-15">
+        <div *ngFor="let feeDetail of feeTypesArray" class="fee-detail-div">
+          <span *ngIf="!feeDetail.edit">{{feeDetail.name}}</span>
+          <span class="float-right" *ngIf="!feeDetail.edit">
+            <i class="fa fa-pencil link margin-right-10" [title]="'Edit'" aria-hidden="true" style="font-size: 20px;" (click)="editFeeDetail(feeDetail)"></i>
+            <i class="fa fa-trash pointer" style="font-size: 20px;" (click)="deleteFeeDetail(feeDetail)"></i>
+          </span>
+          <mat-form-field *ngIf="feeDetail.edit">
+            <input matInput placeholder="Type" type="text" [(ngModel)]="feeDetail.name">
+          </mat-form-field>
+          <span class="float-right margin-top-20" *ngIf="feeDetail.edit">
+            <i class="fa fa-check link margin-right-10" [title]="'Edit'" aria-hidden="true" style="font-size: 20px;" (click)="saveEditFeeDetail(feeDetail)"></i>
+            <i class="fa fa-times pointer" style="font-size: 20px;" (click)="cancelEditFeeDetail(feeDetail)"></i>
+          </span>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-12 col-md-6">
+      <h3><b>Fee Description</b></h3>
+      <div>
+        <mat-form-field style="min-width: 250px;">
+          <input matInput placeholder="Description" type="text" [(ngModel)]="feeDesc">
+        </mat-form-field>
+        <span class="fa fa-plus pointer" (click)="addTypeOrDescription('FEE_DESCRIPTION', feeDesc)"> Add</span>
+      </div>
+      <div class="margin-top-15">
+        <div *ngFor="let feeDetail of feeDescArray" class="fee-detail-div">
+          <span *ngIf="!feeDetail.edit">{{feeDetail.name}}</span>
+          <span class="float-right" *ngIf="!feeDetail.edit">
+            <i class="fa fa-pencil link margin-right-10" [title]="'Edit'" aria-hidden="true" style="font-size: 20px;" (click)="editFeeDetail(feeDetail)"></i>
+            <i class="fa fa-trash pointer" style="font-size: 20px;" (click)="deleteFeeDetail(feeDetail)"></i>
+          </span>
+          <mat-form-field *ngIf="feeDetail.edit">
+            <input matInput placeholder="Description" type="text" [(ngModel)]="feeDetail.name">
+          </mat-form-field>
+          <span class="float-right margin-top-20" *ngIf="feeDetail.edit">
+            <i class="fa fa-check link margin-right-10" [title]="'Edit'" aria-hidden="true" style="font-size: 20px;" (click)="saveEditFeeDetail(feeDetail)"></i>
+            <i class="fa fa-times pointer" style="font-size: 20px;" (click)="cancelEditFeeDetail(feeDetail)"></i>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row margin-top-25">
+    <h3 class="text-center margin-bottom-10" style="width: 100%"><b>Assign fee and description</b></h3>
+    <div class="fee-assign-div">
+      <div class="fee-assign-type">
+        Type
+      </div>
+      <div class="fee-assign-desc">
+        Description
+      </div>
+    </div>
+    <div *ngFor="let feeDetail of feeTypesArray" class="fee-assign-div">
+      <div class="fee-assign-type">
+        {{feeDetail.name}}
+      </div>
+      <div class="fee-assign-desc">
+        {{feeDetail.name}}
+      </div>
+    </div>
+  </div>
+</div>
+<app-confirm-popup></app-confirm-popup>

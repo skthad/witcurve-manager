@@ -10,4 +10,12 @@ export class AccountsService {
   getFeeDetailsBySchoolInfo(schoolInfoId: any) {
     return this.http.get<any>(`${environment.apiUrl}/api/fee-details/school-info/${schoolInfoId}`);
   }
+
+  saveFeeDetailsBySchoolInfo(schoolInfoId: any, feeDetails: any[]) {
+    return this.http.post<any>(`${environment.apiUrl}/api/fee-details?schoolInfoId=${schoolInfoId}`, feeDetails);
+  }
+
+  deleteFeeDetail(id) {
+    return this.http.delete<any>(`${environment.apiUrl}/api/fee-details/${id}`);
+  }
 }
