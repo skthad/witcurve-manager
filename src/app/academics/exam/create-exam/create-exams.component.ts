@@ -760,7 +760,6 @@ export class CreateExamsComponent implements OnInit, OnDestroy {
 
   selectCourseSlots(grade) {
     this.selectedGrade = grade;
-    console.log(this.selectedGrade);
     const dialogRef = this.dialog.open(CourseAllocationDialogComponent, {
       disableClose: true,
       width: '800px',
@@ -877,7 +876,6 @@ export class CourseAllocationDialogComponent implements OnInit {
 
   thirdStepSubmit() {
     const courseData = this.getCourseDetailsData(this.courseSlotAllocationComp.getDateSlots());
-    console.log(this.examGradeStatus);
     if (courseData.existingCoursesDate.length > 0 || courseData.deleteEcdIds.length > 0) {
       this.examService.createExamCourseDetails(courseData.existingCoursesDate, this.examId).subscribe((res1) => {
         if (courseData.deleteEcdIds.length > 0) {
