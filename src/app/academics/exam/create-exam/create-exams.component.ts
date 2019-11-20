@@ -773,6 +773,7 @@ export class CreateExamsComponent implements OnInit, OnDestroy {
         activeSchoolClassList: this.activeSchoolClassList,
         examGradeStatus: this.examGradeStatus,
         examId: this.examId,
+        userContext: this.userContext,
       }
     });
 
@@ -847,6 +848,7 @@ export class CourseAllocationDialogComponent implements OnInit {
   activeSchoolClassList;
   examGradeStatus;
   examId;
+  userContext;
   @ViewChild(CourseSlotAllocationComponent) courseSlotAllocationComp: CourseSlotAllocationComponent ;
 
   constructor(
@@ -856,7 +858,7 @@ export class CourseAllocationDialogComponent implements OnInit {
     @Inject(MAT_DIALOG_DATA) public data: any) {}
 
   ngOnInit() {
-    this.selectedGrade = this.data.grade;
+    this.selectedGrade = this.data.selectedGrade;
     this.schoolInfoId = this.data.schoolInfoId;
     this.slotsData = this.data.slotsData;
     this.startDate = this.data.startDate;
@@ -865,6 +867,7 @@ export class CourseAllocationDialogComponent implements OnInit {
     this.activeSchoolClassList = this.data.activeSchoolClassList;
     this.examGradeStatus = this.data.examGradeStatus;
     this.examId = this.data.examId;
+    this.userContext = this.data.userContext;
   }
 
   onCancelClick(): void {
@@ -921,13 +924,9 @@ export class CourseAllocationDialogComponent implements OnInit {
               if (cou.ecdId) {
                 courseData.id = cou.ecdId;
                 existingCoursesDate.push(courseData);
-                if (cou.fullMarks) {
-                  this.examGradeStatus[grade] = true;
-                }
+                this.examGradeStatus[grade] = true;
               } else {
-                if (cou.fullMarks) {
-                  this.examGradeStatus[grade] = true;
-                }
+                this.examGradeStatus[grade] = true;
                 existingCoursesDate.push(courseData);
               }
             } else if (cou.ecdId) {

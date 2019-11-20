@@ -17,7 +17,7 @@ import { GlobalService } from '../../../_service/global.service';
     `
   ]
 })
-export class CourseSlotAllocationComponent implements OnInit, OnChanges {
+export class CourseSlotAllocationComponent implements OnInit {
   @Input() selectedGrade;
   @Input() schoolInfoId;
   @Input() slotsData;
@@ -26,12 +26,12 @@ export class CourseSlotAllocationComponent implements OnInit, OnChanges {
   @Input() endDate;
   @Input() initialDateSlots;
   @Input() activeSchoolClassList;
+  @Input() userContext;
   initialDateSlotsObj;
   courses = [];
   dateSlotsObj = {};
   dateArray = [];
   selectedCourseIds = [];
-  userContext: any;
   deleteEcdIds = {};
 
   constructor(private subjectService: SubjectService,
@@ -40,24 +40,10 @@ export class CourseSlotAllocationComponent implements OnInit, OnChanges {
               private toastr: ToastrService) {}
 
   ngOnInit() {
-    this.userContext = this.authenticationService.getUserContext();
     this.updateInitialDatesSlotsObject();
     this.gradeChanged();
     this.updateDatesArray();
     this.updateDatesAndSlots();
-  }
-
-  ngOnChanges(changes?: any) {
-    if ((changes.initialDateSlots && changes.initialDateSlots.currentValue)) {
-      this.updateInitialDatesSlotsObject();
-    }
-    if ((changes.grade && changes.grade.currentValue)) {
-      this.gradeChanged();
-    } else {
-      this.updateDatesArray();
-      this.updateDatesAndSlots();
-    }
-
   }
 
   updateInitialDatesSlotsObject() {
