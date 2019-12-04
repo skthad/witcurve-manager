@@ -50,7 +50,7 @@ export class ReportCardPreviewComponent implements OnInit, OnDestroy {
     'pageRight': null,
     'tableGap': null,
     'fontSize': null,
-    'studentDetails': [],
+    'studentDetails': {},
     'title': undefined,
     'scholastic': {
       'subjectsArray': [],
@@ -115,9 +115,7 @@ export class ReportCardPreviewComponent implements OnInit, OnDestroy {
 
     if (object.studentDetails) {
       object.studentDetails.filter(sd => sd.selected).forEach(sd => {
-        const d = {};
-        d[sd.fieldName] = this.studentDetailsDummyValue[sd.fieldName];
-        this.requestObject.studentDetails.push(d);
+        this.requestObject.studentDetails[sd.fieldName] = this.studentDetailsDummyValue[sd.fieldName];
       });
     }
 
