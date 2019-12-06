@@ -4,7 +4,7 @@
 
 export const environment = {
   production: false,
-  apiUrl: 'https://test.api.witcurve-app.com/witcurve-0.0.1-SNAPSHOT',
+  apiUrl: 'https://test.api.witcurve-app.com/witcurve',
   urlInstiMap: [{
     url: 'random.witcurve',
     schoolName: 'LEAD INDIA BHARAT RATNAS SCHOOL',
