@@ -15,3 +15,20 @@
 .fee-assign-desc {
   border-left: 0;
 }
+
+.hilighting-line {
+  width: 30px;
+  border: 2px solid black;
+  margin-left: 0px;
+  margin-top: 0px;
+}
+
+.fee-kinds-div {
+  background-color: #6FBCE9;
+  color: black;
+  text-align: center;
+  p {
+    margin-bottom: 0px;
+    font-weight: bold;
+  }
+}

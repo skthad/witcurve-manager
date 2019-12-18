@@ -14,7 +14,7 @@ import {ConfirmPopupService} from '../../../shared/confirm-popup/confirm-popup.s
 export class TypeDescriptionFeeStructureComponent implements OnInit, OnChanges, OnDestroy {
   @Input() userContext;
   @Input() schoolInfoId;
-  @ViewChild('stepper') stepper: MatStepper;
+  // @ViewChild('stepper') stepper: MatStepper;
   feeType;
   feeDesc;
   feeTypesArray = [];
