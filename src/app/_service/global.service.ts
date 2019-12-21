@@ -70,10 +70,12 @@ export class GlobalService {
       if (!time.includes(':')) {
         time = this.convertTimeValuetoTime(time);
       }
-      const hr = parseInt(time.split(':')[0], 10);
+      let hr = parseInt(time.split(':')[0], 10);
       const min = parseInt(time.split(':')[1], 10);
       const totalMin: number = min + duration;
-
+      if (time.includes('PM') && hr < 12) {
+        hr += 12;
+      }
       const x = Math.floor(totalMin / 60);
       const y = (totalMin % 60);
       const hrCurr = hr + x;
