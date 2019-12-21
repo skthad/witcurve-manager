@@ -1,14 +1,15 @@
 import {Routes} from '@angular/router';
 import {StaffAttendanceComponent} from './staff-attendance/staff-attendance.component';
-import {StudentPerformanceComponent} from './student-performance/student-performance.component';
 import {StaffPerformanceComponent} from './staff-performance/staff-performance.component';
 import {StudentAttendanceComponent} from './student-attendance/student-attendance.component';
 import { AnalyticsGuard } from '../_guards/analytics.guard';
+import {StudentsPerformanceDashboardComponent} from './student-performance/students-performance-dashboard/students-performance-dashboard.component';
+import {ClassStudentsPerformanceComponent} from './student-performance/class-students-performance/class-students-performance.component';
 
 const CHILD_ROUTES: Routes = [
   {
     path: '',
-    redirectTo: 'staff_directory',
+    redirectTo: 'student_performance',
     pathMatch: 'full'
   }, {
     path: 'staff_attendance',
@@ -36,12 +37,20 @@ const CHILD_ROUTES: Routes = [
     }
   }, {
     path: 'student_performance',
-    component: StudentPerformanceComponent,
+    component: StudentsPerformanceDashboardComponent,
     data: {
       authorities: [],
       pageTitle: 'student_performance.title',
       breadcrumb: 'Student Performance'
-    }
+    },
+  }, {
+    path: 'student_performance/:class',
+    component: ClassStudentsPerformanceComponent,
+    data: {
+      authorities: [],
+      pageTitle: 'student_performance.title',
+      breadcrumb: 'Class Performance'
+    },
   }
 ];
 
