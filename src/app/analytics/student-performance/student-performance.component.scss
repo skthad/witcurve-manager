@@ -18,3 +18,50 @@ div.filters {
   }
 }
 
+.chart-container {
+  display: flex;
+  justify-content: space-around;
+  align-items: stretch;
+  .chart-div {
+    flex: 1;
+  }
+  .class-student-filter-div {
+    flex: 0 0 275px;
+    min-height: 500px;
+    height: calc(100vh - 175px);
+    max-height: 700px;
+  }
+  #chartdiv {
+    width: 100%;
+    min-height: 500px;
+    height: calc(100vh - 175px);
+    max-height: 700px;
+  }
+  .performance-filter-div-header {
+    text-align: center;
+    color: #60C0FE;
+    border: 1px solid grey;
+    padding: 10px;
+    cursor: pointer;
+  }
+  .performance-filter-div-body {
+    border: 1px solid grey;
+    padding: 10px;
+    height: calc(100% - 55px);
+  }
+  .filter-part-1 {
+    height: 50%;
+    overflow-y: auto;
+    display: flex;
+    .section-filter, .subject-filter {
+      flex: 1;
+    }
+    .filter-header {
+      font-weight: bold;
+    }
+  }
+  .filter-part-2 {
+    overflow-y: auto;
+  }
+}
+

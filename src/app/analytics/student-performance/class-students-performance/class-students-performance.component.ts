@@ -2,7 +2,8 @@ import {AfterViewInit, Component, NgZone, OnDestroy, OnInit} from '@angular/core
 import * as am4core from '@amcharts/amcharts4/core';
 import * as am4charts from '@amcharts/amcharts4/charts';
 import am4themes_animated from '@amcharts/amcharts4/themes/animated';
-import {ActivatedRoute} from '@angular/router';
+import {ActivatedRoute, Router} from '@angular/router';
+import {GlobalConstantsService} from '../../../_service/global-constants.service';
 
 am4core.useTheme(am4themes_animated);
 
@@ -11,15 +12,98 @@ am4core.useTheme(am4themes_animated);
   templateUrl: './class-students-performance.component.html',
   styleUrls: ['../student-performance.component.scss']
 })
-export class ClassStudentsPerformanceComponent implements AfterViewInit, OnDestroy {
+export class ClassStudentsPerformanceComponent implements OnInit, AfterViewInit, OnDestroy {
   private amChart: am4charts.XYChart;
   grade;
+  classesNames: any;
+  selectedSection;
+  selectedSubjects;
+  selectedExamOrTest;
+  studentExamData = [
+    {
+      name: 'Rajesh Rathod',
+      section: 'A',
+      1: 93,
+      2: 87,
+      3: 94,
+      4: 93
+    }, {
+      name: 'Srujan Thadagoppulaa',
+      section: 'A',
+      1: 92,
+      2: 93,
+      3: 87,
+      4: 92
+    }, {
+      name: 'Kurra Chirudeep',
+      section: 'B',
+      1: 90,
+      2: 82,
+      3: 87,
+      4: 80
+    }, {
+      name: 'Ragava K',
+      section: 'A',
+      1: 87,
+      2: 80,
+      3: 87,
+      4: 80
+    }, {
+      name: 'yashwanth seelam',
+      section: 'A',
+      1: 85,
+      2: 79,
+      3: 85,
+      4: 78
+    }, {
+      name: 'shravan bharadwaja',
+      section: 'B',
+      1: 80,
+      2: 78,
+      3: 75,
+      4: 78
+    }, {
+      name: 'bharghav reddy',
+      section: 'B',
+      1: 45,
+      2: 46,
+      3: 50,
+      4: 48
+    }, {
+      name: 'Harsha kommar',
+      section: 'B',
+      1: 45,
+      2: 43,
+      3: 42,
+      4: 47
+    }, {
+      name: 'rama raju',
+      section: 'A',
+      1: 43,
+      2: 42,
+      3: 45,
+      4: 43
+    }, {
+      name: 'sathwik sai',
+      section: 'B',
+      1: 43,
+      2: 40,
+      3: 42,
+      4: 39
+    }
+  ];
 
   constructor( private route: ActivatedRoute,
-               private zone: NgZone) {
+               private globalConstantsService: GlobalConstantsService,
+               private zone: NgZone,
+               private router: Router) {
     this.route.params.subscribe(params => {
       this.grade = params.class;
     });
+  }
+
+  ngOnInit() {
+    this.classesNames = this.globalConstantsService.getClassWithNames();
   }
 
   ngAfterViewInit() {
@@ -29,29 +113,17 @@ export class ClassStudentsPerformanceComponent implements AfterViewInit, OnDestr
       chart.paddingRight = 20;
 
       const data = [ {
-        'year': '2003',
-        'europe': 2.5,
-        'namerica': 2.5,
-        'asia': 2.1,
-        'lamerica': 1.2,
-        'meast': 0.2,
-        'africa': 0.1
+        'year': 'Min',
+        'A': 25,
+        'B': 19,
       }, {
-        'year': '2004',
-        'europe': 2.6,
-        'namerica': 2.7,
-        'asia': 2.2,
-        'lamerica': 1.3,
-        'meast': 0.3,
-        'africa': 0.1
+        'year': 'Avg',
+        'A': 58,
+        'B': 51,
       }, {
-        'year': '2005',
-        'europe': 2.8,
-        'namerica': 2.9,
-        'asia': 2.4,
-        'lamerica': 1.4,
-        'meast': 0.3,
-        'africa': 0.1
+        'year': 'Max',
+        'A': 84,
+        'B': 75,
       } ];
 
       chart.data = data;
@@ -59,7 +131,7 @@ export class ClassStudentsPerformanceComponent implements AfterViewInit, OnDestr
       // Create axes
       const categoryAxis = chart.xAxes.push(new am4charts.CategoryAxis());
       categoryAxis.dataFields.category = 'year';
-      categoryAxis.title.text = 'Local country offices';
+      categoryAxis.title.text = `${this.classesNames[this.grade]} Marks`;
       categoryAxis.renderer.grid.template.location = 0;
       categoryAxis.renderer.minGridDistance = 20;
       categoryAxis.renderer.cellStartLocation = 0.1;
@@ -67,19 +139,21 @@ export class ClassStudentsPerformanceComponent implements AfterViewInit, OnDestr
 
       const  valueAxis = chart.yAxes.push(new am4charts.ValueAxis());
       valueAxis.min = 0;
-      valueAxis.title.text = 'Expenditure (M)';
+      valueAxis.title.text = 'Percentage (%)';
 
-      this.createSeries('europe', 'Europe', false, chart);
-      this.createSeries('namerica', 'North America', true, chart);
-      this.createSeries('asia', 'Asia', false, chart);
-      this.createSeries('lamerica', 'Latin America', true, chart);
-      this.createSeries('meast', 'Middle East', true, chart);
-      this.createSeries('africa', 'Africa', true, chart);
+      this.createSeries('A', 'A', false, chart);
+      this.createSeries('B', 'B', false, chart);
 
       // Add legend
       chart.legend = new am4charts.Legend();
+      chart.legend.position = 'right';
 
       this.amChart = chart;
+
+      const title = chart.titles.create();
+      title.text = 'Min & Max Chart';
+      title.fontSize = 25;
+      title.marginBottom = 25;
     });
   }
 
@@ -88,9 +162,13 @@ export class ClassStudentsPerformanceComponent implements AfterViewInit, OnDestr
     series.dataFields.valueY = field;
     series.dataFields.categoryX = 'year';
     series.name = name;
-    series.columns.template.tooltipText = '{name}: [bold]{valueY}[/]';
+    series.columns.template.tooltipText = '{name}: [bold]{valueY}[/]%';
     series.stacked = stacked;
     series.columns.template.width = am4core.percent(95);
+  }
+
+  goToDashboard() {
+    this.router.navigate([`/analytics/student_performance`]);
   }
 
   ngOnDestroy() {
