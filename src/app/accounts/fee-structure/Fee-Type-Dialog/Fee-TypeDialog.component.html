@@ -1,0 +1,13 @@
+<h3 mat-dialog-title>Fee-Type</h3>
+<mat-dialog-content>
+  Types
+  <br>
+  <mat-form-field>
+    <mat-select (selectionChange)="feeTypeSelect($event.value)">
+      <mat-option *ngFor="let feeType of feeNames" [value]="feeType.fee_type_id">{{feeType.fee_type}}</mat-option>
+    </mat-select>
+  </mat-form-field>
+  <mat-dialog-actions>
+    <button mat-flat-button color="warn" (click)="onSubmit()">Submit</button>
+  </mat-dialog-actions>
+</mat-dialog-content>

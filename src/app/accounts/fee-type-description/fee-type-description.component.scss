@@ -16,19 +16,16 @@
   border-left: 0;
 }
 
-.hilighting-line {
-  width: 30px;
-  border: 2px solid black;
-  margin-left: 0px;
-  margin-top: 0px;
+.table-heading {
+  //background-color: #5EC0FE;
+  //color: white;
+  font-weight: bold;
+  text-align: center;
+  padding-bottom: 0px;
 }
 
-.fee-kinds-div {
-  background-color: #6FBCE9;
-  color: black;
-  text-align: center;
-  p {
-    margin-bottom: 0px;
-    font-weight: bold;
-  }
+.fee-container {
+  height: 50vh;
+  overflow-y: scroll;
+  border: 1px solid lightgrey;
 }
