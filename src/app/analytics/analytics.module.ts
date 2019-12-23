@@ -5,12 +5,19 @@ import {MaterialModule} from '../material.module';
 import {RouterModule} from '@angular/router';
 import {ANALYTICS} from './analytics.route';
 import {GoogleChartsModule} from 'angular-google-charts';
-import {StudentPerformanceComponent} from './student-performance/student-performance.component';
 import {StudentAttendanceComponent} from './student-attendance/student-attendance.component';
 import {StaffPerformanceComponent} from './staff-performance/staff-performance.component';
+import {StudentsPerformanceDashboardComponent} from './student-performance/students-performance-dashboard/students-performance-dashboard.component';
+import {ClassStudentsPerformanceComponent} from './student-performance/class-students-performance/class-students-performance.component';
 
 @NgModule({
-  declarations: [StaffAttendanceComponent, StudentPerformanceComponent, StudentAttendanceComponent, StaffPerformanceComponent],
+  declarations: [
+    StaffAttendanceComponent,
+    StudentAttendanceComponent,
+    StaffPerformanceComponent,
+    StudentsPerformanceDashboardComponent,
+    ClassStudentsPerformanceComponent,
+  ],
   // providers: [S],
   imports: [
     WitcurveManagerSharedModule,
