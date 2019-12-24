@@ -649,6 +649,7 @@ export class StructureComponent implements OnInit {
   selectedYearId;
   showGrade = false;
   grades = [];
+  allGrades = [];
   selectedGradeId;
   displayButton = false;
   selectedFeeTypeIdInDialog;
@@ -689,10 +690,12 @@ export class StructureComponent implements OnInit {
 
   getGrades() {
     for (let i = 0 ; i < this.classes.length ; i++) {
-      this.grades[i] = {
-        'grade' : this.classes[i].grade,
-        'id': this.classes[i].id,
-      };
+      this.allGrades[i] = this.classes[i].grade;
+    }
+    for (let j = 0 ; j < this.allGrades.length ; j++ ) {
+      if (this.grades.indexOf(this.allGrades[j]) === -1) {
+        this.grades.push(this.allGrades[j]);
+      }
     }
   }
 

@@ -9,7 +9,7 @@
 <div [ngClass]="!showGrade?'display-none': '' " style="display: inline-block; margin-left: 3%">
   <mat-form-field>
     <mat-select placeholder="Select Class" (selectionChange)="selectedClassChanged($event.value)">
-      <mat-option *ngFor="let standard of grades" [value]="standard.id">{{standard.grade}}</mat-option>
+      <mat-option *ngFor="let standard of grades" [value]="standard">{{standard}}</mat-option>
     </mat-select>
   </mat-form-field>
 </div>
