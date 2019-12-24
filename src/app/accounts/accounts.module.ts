@@ -3,8 +3,8 @@ import {WitcurveManagerSharedModule} from '../shared';
 import {RouterModule} from '@angular/router';
 import {MaterialModule} from '../material.module';
 import {ACCOUNT_ROUTES} from './accounts.route';
-import {StructureComponent} from './fee-structure/fee-structure.component';
-import {TypeDescriptionComponent} from './fee-type-description/type-description-fee-structure.component';
+import {FeeStructureComponent} from './fee-structure/fee-structure.component';
+import {FeeTypeDescriptionComponent} from './fee-type-description/fee-type-description.component';
 
 import {FeeTypeDialogComponent} from './fee-structure/Fee-Type-Dialog/Fee-TypeDialog.component';
 import {AccountsComponent} from './accounts.component';
@@ -17,8 +17,8 @@ import {AccountsComponent} from './accounts.component';
   ],
   declarations: [
     AccountsComponent,
-    TypeDescriptionComponent,
-    StructureComponent,
+    FeeTypeDescriptionComponent,
+    FeeStructureComponent,
     FeeTypeDialogComponent
   ],
   entryComponents: [FeeTypeDialogComponent],

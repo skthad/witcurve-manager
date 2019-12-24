@@ -1,11 +1,9 @@
 import {Component, Input, OnInit} from '@angular/core';
 import * as moment from 'moment';
-import { MatDialog, MatDialogRef } from '@angular/material/dialog';
+import { MatDialog } from '@angular/material/dialog';
 import {FeeTypeDialogComponent} from './Fee-Type-Dialog/Fee-TypeDialog.component';
 import {AuthenticationService} from '../../_service/auth.service';
 import {Router} from '@angular/router';
-
-
 
 @Component({
   selector: 'app-structure',
@@ -13,7 +11,7 @@ import {Router} from '@angular/router';
   styleUrls: ['./fee-structure.component.scss']
 })
 
-export class StructureComponent implements OnInit {
+export class FeeStructureComponent implements OnInit {
   academicYearBySchoolInfo = [
     {
       'createdBy': 'wcadmin',
