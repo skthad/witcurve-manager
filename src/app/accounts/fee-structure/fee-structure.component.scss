@@ -1,0 +1,39 @@
+.fee_container {
+  border: 1px solid black;
+  height: 70vh;
+}
+
+.fee_left_container {
+  float: left;
+  height: 100%;
+  width: 20%;
+  text-align: center;
+  .fee_type_details {
+    border-bottom: 1px solid black;
+  }
+}
+
+.fee_right_container {
+  float: left;
+  height: 100%;
+  width: 80%;
+  border-left: 1px solid black;
+  padding: 15px;
+}
+
+.description_btn {
+  float: right;
+}
+
+table {
+  width: 100%;
+  margin-top: 10px;
+}
+table, td, th {
+  border: 1px solid black;
+  text-align: center;
+}
+
+h3 {
+  line-height: 2.2;
+}

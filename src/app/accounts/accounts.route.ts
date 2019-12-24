@@ -1,12 +1,20 @@
 import {Routes} from '@angular/router';
-import {NoticeComponent} from '../proxy/notice/notice.component';
-import {FeeStructureComponent} from './fee-structure/fee-structure.component';
+import { FeeStructureComponent } from './fee-structure/fee-structure.component';
+import {FeeTypeDescriptionComponent} from './fee-type-description/fee-type-description.component';
+import {AcademicsComponent} from '../academics/academics.component';
 
 const CHILD_ROUTES: Routes = [
   {
     path: '',
-    redirectTo: 'fee-structure',
+    redirectTo: 'fee-type',
     pathMatch: 'full'
+  }, {
+    path: 'fee-type',
+    component: FeeTypeDescriptionComponent,
+    data: {
+      authorities: [],
+      breadcrumb: 'Fee Type'
+    },
   }, {
     path: 'fee-structure',
     component: FeeStructureComponent,
@@ -20,6 +28,7 @@ const CHILD_ROUTES: Routes = [
 export const ACCOUNT_ROUTES: Routes = [
   {
     path: 'accounts',
+    component: AcademicsComponent,
     data: {
       authorities: [],
       breadcrumb: 'Accounts'

@@ -4,7 +4,10 @@ import {RouterModule} from '@angular/router';
 import {MaterialModule} from '../material.module';
 import {ACCOUNT_ROUTES} from './accounts.route';
 import {FeeStructureComponent} from './fee-structure/fee-structure.component';
-import {TypeDescriptionFeeStructureComponent}from './fee-structure/type-description-fee-structure/type-description-fee-structure.component';
+import {FeeTypeDescriptionComponent} from './fee-type-description/fee-type-description.component';
+
+import {FeeTypeDialogComponent} from './fee-structure/Fee-Type-Dialog/Fee-TypeDialog.component';
+import {AccountsComponent} from './accounts.component';
 
 @NgModule({
   imports: [
@@ -13,9 +16,12 @@ import {TypeDescriptionFeeStructureComponent}from './fee-structure/type-descript
     MaterialModule,
   ],
   declarations: [
+    AccountsComponent,
+    FeeTypeDescriptionComponent,
     FeeStructureComponent,
-    TypeDescriptionFeeStructureComponent
+    FeeTypeDialogComponent
   ],
+  entryComponents: [FeeTypeDialogComponent],
   providers: [],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })

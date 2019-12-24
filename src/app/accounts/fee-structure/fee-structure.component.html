@@ -1,10 +1,55 @@
-<mat-horizontal-stepper linear #stepper (selectionChange)="stepperChanged($event, stepper)">
-  <mat-step>
-    <app-type-description-fee-structure
-      [userContext]="userContext"
-      [schoolInfoId]="schoolInfoId"
-    >
-    </app-type-description-fee-structure>
-  </mat-step>
-</mat-horizontal-stepper>
+<div style="display: inline-block">
+  <mat-form-field>
+    <mat-select placeholder="Select Year"  (selectionChange)="selectedYearChanged($event.value)">
+      <mat-option *ngFor="let year of years" [value]="year.id">{{year.currentYear}} - {{year.followingYear}}</mat-option>
+    </mat-select>
+  </mat-form-field>
+</div>
+
+<div [ngClass]="!showGrade?'display-none': '' " style="display: inline-block; margin-left: 3%">
+  <mat-form-field>
+    <mat-select placeholder="Select Class" (selectionChange)="selectedClassChanged($event.value)">
+      <mat-option *ngFor="let standard of grades" [value]="standard">{{standard}}</mat-option>
+    </mat-select>
+  </mat-form-field>
+</div>
+
+<div [ngClass]="!displayButton?'display-none': '' " style="display: inline-block; margin-left: 3%">
+  <button mat-flat-button color="accent" [disabled]="disableAddType" (click)="selectInstallmentFromSessionAndClass()">+Add Type</button>
+</div>
+
+<div [ngClass]="!showFeeContainer?'display-none' : ''" class="fee_container">
+  <div class="fee_left_container">
+    <h3 class="fee_type_details" style="background-color: #DFDFDF">Fee-Types</h3>
+    <h3 class="fee_type_details">{{selectedFeeTypeNameInDialog}}</h3>
+  </div>
+  <div class="fee_right_container">
+    <div>Type:
+      <span style="margin-left: 40px; margin-top: 10px">
+        <mat-form-field>
+          <mat-select [(value)]="selectedFeeTypeIdInDialog" (selectionChange)="getFeeTypeFromDescription($event.value)">
+            <mat-option *ngFor="let feeType of allFeeTypes" [value]="feeType.id">{{feeType.name}}</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </span>
+      <button mat-flat-button color="accent" class="description_btn"> +&nbsp;Add Fee Description</button>
+    </div>
+    <div>
+      <table>
+        <tr>
+          <th colspan="3">Description</th>
+        </tr>
+        <tr>
+          <th>Name</th>
+          <th>Amount</th>
+          <th>Required</th>
+        </tr>
+      </table>
+
+    </div>
+  </div>
+</div>
+
+
+
 

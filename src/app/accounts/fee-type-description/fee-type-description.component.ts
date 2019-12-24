@@ -1,20 +1,19 @@
 import {Component, Input, OnChanges, OnDestroy, OnInit, SimpleChanges, ViewChild} from '@angular/core';
 import {Router} from '@angular/router';
-import {AccountsService} from '../../../_service/accounts.service';
-import {MatStepper} from '@angular/material';
+import {AccountsService} from '../../_service/accounts.service';
 import {ToastrService} from 'ngx-toastr';
 import {Subscription} from 'rxjs';
-import {ConfirmPopupService} from '../../../shared/confirm-popup/confirm-popup.service';
+import {ConfirmPopupService} from '../../shared/confirm-popup/confirm-popup.service';
+import {AuthenticationService} from '../../_service/auth.service';
 
 @Component({
   selector: 'app-type-description-fee-structure',
-  templateUrl: './type-description-fee-structure.component.html',
-  styleUrls: ['../fee-structure.scss'],
+  templateUrl: './fee-type-description.component.html',
+  styleUrls: ['./fee-type-description.component.scss'],
 })
-export class TypeDescriptionFeeStructureComponent implements OnInit, OnChanges, OnDestroy {
+export class FeeTypeDescriptionComponent implements OnInit, OnChanges, OnDestroy {
   @Input() userContext;
   @Input() schoolInfoId;
-  @ViewChild('stepper') stepper: MatStepper;
   feeType;
   feeDesc;
   feeTypesArray = [];
@@ -25,10 +24,17 @@ export class TypeDescriptionFeeStructureComponent implements OnInit, OnChanges, 
               private accountsService: AccountsService,
               private toastr: ToastrService,
               private confirmPopupService: ConfirmPopupService,
+              private authenticationService: AuthenticationService
   ) {
   }
 
   ngOnInit() {
+    this.userContext = this.authenticationService.getUserContext();
+    if (!this.userContext) {
+      this.router.navigate(['/']);
+    } else {
+      this.schoolInfoId = localStorage.getItem('schoolInfoId');
+    }
     this.subscriptionList.push(this.confirmPopupService.confirmDelete.subscribe((feeDetail) => {
       this.confirmRemoveFeeDetail(feeDetail);
     }));
@@ -58,6 +64,8 @@ export class TypeDescriptionFeeStructureComponent implements OnInit, OnChanges, 
         this.feeDescArray.push(feeDetail);
       }
     }
+    this.feeTypesArray.reverse();
+    this.feeDescArray.reverse();
   }
 
   addTypeOrDescription(feeType: string, value) {
