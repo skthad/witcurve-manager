@@ -642,7 +642,6 @@ export class StructureComponent implements OnInit {
     }
   ];
 
-
   @Input() userContext;
   @Input() schoolInfoId;
   years = [];
@@ -656,6 +655,9 @@ export class StructureComponent implements OnInit {
   selectedFeeTypeNameInDialog;
   showFeeContainer = false;
   disableAddType = false;
+  feeDescriptions = [];
+  rowCount = 0;
+  descRows = [];
 
   constructor(public dialog: MatDialog,
               private authenticationService: AuthenticationService,
@@ -672,6 +674,21 @@ export class StructureComponent implements OnInit {
     }
     this.getYears();
     this.getGrades();
+    this.getFeeDescriptionNameAndId();
+  }
+
+  getFeeDescriptionNameAndId() {
+    for (let i = 0 ; i < this.allDescriptionTypes.length; i++) {
+      this.feeDescriptions[i] = {
+        'name': this.allDescriptionTypes[i].name,
+        'id': this.allDescriptionTypes[i].id,
+      };
+    }
+  }
+
+  addDescRow() {
+    this.rowCount++;
+    this.descRows.length = this.rowCount;
   }
 
   getYears() {
@@ -752,4 +769,5 @@ export class StructureComponent implements OnInit {
       }
     }
   }
+
 }

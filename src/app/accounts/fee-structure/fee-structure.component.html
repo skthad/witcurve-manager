@@ -32,7 +32,7 @@
           </mat-select>
         </mat-form-field>
       </span>
-      <button mat-flat-button color="accent" class="description_btn"> +Add Fee-Description</button>
+      <button mat-flat-button color="accent" class="description_btn" (click)="addDescRow()"> +Add Fee-Description</button>
     </div>
     <div>
       <table>
@@ -44,11 +44,34 @@
           <th>Amount</th>
           <th>Required</th>
         </tr>
+        <ng-container *ngFor="let row of descRows">
+          <tr>
+            <td>
+              <mat-form-field>
+                <mat-select>
+                  <mat-option *ngFor="let descName of feeDescriptions" [value]="descName.id">{{descName.name}}</mat-option>
+                </mat-select>
+              </mat-form-field>
+            </td>
+            <td>
+              <mat-form-field>
+                <input matInput placeholder="Amount" type="number">
+                <span matPrefix>₹&nbsp;</span>
+<!--                <span matSuffix>.00</span>-->
+              </mat-form-field>
+            </td>
+            <td>
+              <mat-checkbox color="accent"></mat-checkbox>
+
+            </td>
+          </tr>
+        </ng-container>
       </table>
 
     </div>
   </div>
 </div>
+<button mat-flat-button color="accent" style="float: right; margin-right: 10px; margin-top: 5px">Save</button>
 
 
 
