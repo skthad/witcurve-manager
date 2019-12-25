@@ -32,12 +32,13 @@ export class DiaryComponent implements OnInit {
   minDate;
   maxDate = new Date();
   isToday = true;
+  isHolidaySelected = false;
+  holidayList = [];
 
   days = ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY', 'SUNDAY'];
 
-  constructor(private staffServece: StaffService,
+  constructor(private staffService: StaffService,
               private authenticationService: AuthenticationService,
-              private staffService: StaffService,
               private settingsService: SettingsService,
               private syllabusService: SyllabusService,
               private toastr: ToastrService,
@@ -60,14 +61,15 @@ export class DiaryComponent implements OnInit {
         this.isStaff = true;
         this.changeSelectedStaff(this.userContext.currentUser.staffDTO);
       }
+      this.holidayList = this.userContext.holidayList.map((data) => data.date);
     }
   }
 
   requestDataFromMultipleSources(): Observable<any[]> {
-    const request = [this.staffServece.getAllEventsOnGivenDateForSaff(this.selectedStaff.id, moment(this.selectedDate)
+    const request = [this.staffService.getAllEventsOnGivenDateForSaff(this.selectedStaff.id, moment(this.selectedDate)
       .format('YYYY-MM-DD'))];
     if (this.isToday) {
-      request.push(this.staffServece.getScdByTeacher(this.selectedStaff.id));
+      request.push(this.staffService.getScdByTeacher(this.selectedStaff.id));
     }
     return forkJoin(request);
   }
@@ -125,114 +127,119 @@ export class DiaryComponent implements OnInit {
 
   updatedDiaryData() {
     this.isToday =  moment(this.selectedDate).format('YYYY-MM-DD') ===  moment().format('YYYY-MM-DD');
-    this.diaryData = [];
-    this.isStaffChanged = false;
-    this.scdCourses = [];
-    this.requestDataFromMultipleSources().subscribe(responseList => {
-      this.isClassesAvailableForToday = false;
-      const courseContentRequests = [];
-      const eventIds = [];
-      if (this.isToday) {
+    if (!this.holidayList.includes(moment(this.selectedDate).format('YYYY-MM-DD'))) {
+      this.isHolidaySelected = false;
+      this.diaryData = [];
+      this.isStaffChanged = false;
+      this.scdCourses = [];
+      this.requestDataFromMultipleSources().subscribe(responseList => {
+        this.isClassesAvailableForToday = false;
+        const courseContentRequests = [];
+        const eventIds = [];
+        if (this.isToday) {
 
-        responseList[1].forEach((scd) => {
-          if (!this.scdCourses.includes(scd.courseTeacher.course.id)) {
-            this.scdCourses.push(scd.courseTeacher.course.id);
-          }
-        });
-
-        this.getCourseContent();
-
-        responseList[1].forEach((scd) => {
-          if (!scd.gsd.recess && scd.dayOfWeek === this.days[moment().isoWeekday() - 1]) {
-            this.isClassesAvailableForToday = true;
-            let isDiaryExist = false;
-            const endTime = this.globalSerive.addDurationToTime(scd.gsd.start, scd.gsd.duration);
-            const diaryObj = {
-              scd: scd,
-              courseId: scd.courseTeacher.course.id,
-              masterSubject: scd.courseTeacher.course.masterSubject,
-              masterDisplayName: scd.courseTeacher.course.displayName,
-              standardId: scd.gsd.standard.id,
-              standardName: this.globalSerive.getStandardNameFromStandardId(scd.gsd.standard.id),
-              standard: scd.gsd.standard.id,
-              periodStartTime: this.globalSerive.addAMorPMtoTime(scd.gsd.start),
-              periodEndTime: this.globalSerive.addAMorPMtoTime(endTime),
-            };
-            responseList[0].forEach((diaryUpdate) => {
-              if (diaryUpdate.type === 'DAILY_UPDATE' && scd.id === diaryUpdate.scd.id) {
-                courseContentRequests.push(this.staffService.getCourseContentsByEvent(diaryUpdate.id));
-                eventIds.push(diaryUpdate.id);
-                isDiaryExist = true;
-                this.diaryData.push({
-                  isNew: false,
-                  description: diaryUpdate.description,
-                  id: diaryUpdate.id,
-                  isEditable: this.userContext.currentUser.login === diaryUpdate.createdBy,
-                  ...diaryObj,
-                });
-              }
-            });
-            if (!isDiaryExist && scd.gsd.status === 'ACTIVE' && this.isToday) {
-              this.diaryData.push({
-                isNew: true,
-                scd: scd,
-                description: '',
-                ...diaryObj,
-              });
-            }
-          }
-        });
-      } else {
-        /***For previous days we just show what ever posted dialy updates***/
-        responseList[0].forEach((diaryUpdate) => {
-          if (diaryUpdate.type === 'DAILY_UPDATE') {
-            if (!this.scdCourses.includes(diaryUpdate.scd.courseTeacher.course.id)) {
-              this.scdCourses.push(diaryUpdate.scd.courseTeacher.course.id);
-            }
-          }
-        });
-
-        this.getCourseContent();
-
-        responseList[0].forEach((diaryUpdate) => {
-          if (diaryUpdate.type === 'DAILY_UPDATE') {
-            this.isClassesAvailableForToday = true;
-            const scd = diaryUpdate.scd;
+          responseList[1].forEach((scd) => {
             if (!this.scdCourses.includes(scd.courseTeacher.course.id)) {
               this.scdCourses.push(scd.courseTeacher.course.id);
             }
+          });
 
-            courseContentRequests.push(this.staffService.getCourseContentsByEvent(diaryUpdate.id));
-            eventIds.push(diaryUpdate.id);
+          this.getCourseContent();
 
-            const endTime = this.globalSerive.addDurationToTime(scd.gsd.start, scd.gsd.duration);
+          responseList[1].forEach((scd) => {
+            if (!scd.gsd.recess && scd.dayOfWeek === this.days[moment().isoWeekday() - 1]) {
+              this.isClassesAvailableForToday = true;
+              let isDiaryExist = false;
+              const endTime = this.globalSerive.addDurationToTime(scd.gsd.start, scd.gsd.duration);
+              const diaryObj = {
+                scd: scd,
+                courseId: scd.courseTeacher.course.id,
+                masterSubject: scd.courseTeacher.course.masterSubject,
+                masterDisplayName: scd.courseTeacher.course.displayName,
+                standardId: scd.gsd.standard.id,
+                standardName: this.globalSerive.getStandardNameFromStandardId(scd.gsd.standard.id),
+                standard: scd.gsd.standard.id,
+                periodStartTime: this.globalSerive.addAMorPMtoTime(scd.gsd.start),
+                periodEndTime: this.globalSerive.addAMorPMtoTime(endTime),
+              };
+              responseList[0].forEach((diaryUpdate) => {
+                if (diaryUpdate.type === 'DAILY_UPDATE' && scd.id === diaryUpdate.scd.id) {
+                  courseContentRequests.push(this.staffService.getCourseContentsByEvent(diaryUpdate.id));
+                  eventIds.push(diaryUpdate.id);
+                  isDiaryExist = true;
+                  this.diaryData.push({
+                    isNew: false,
+                    description: diaryUpdate.description,
+                    id: diaryUpdate.id,
+                    isEditable: this.userContext.currentUser.login === diaryUpdate.createdBy,
+                    ...diaryObj,
+                  });
+                }
+              });
+              if (!isDiaryExist && scd.gsd.status === 'ACTIVE' && this.isToday) {
+                this.diaryData.push({
+                  isNew: true,
+                  scd: scd,
+                  description: '',
+                  ...diaryObj,
+                });
+              }
+            }
+          });
+        } else {
+          /***For previous days we just show what ever posted dialy updates***/
+          responseList[0].forEach((diaryUpdate) => {
+            if (diaryUpdate.type === 'DAILY_UPDATE') {
+              if (!this.scdCourses.includes(diaryUpdate.scd.courseTeacher.course.id)) {
+                this.scdCourses.push(diaryUpdate.scd.courseTeacher.course.id);
+              }
+            }
+          });
 
-            const diaryObj = {
-              scd: scd,
-              courseId: scd.courseTeacher.course.id,
-              masterSubject: scd.courseTeacher.course.masterSubject,
-              masterDisplayName: scd.courseTeacher.course.displayName,
-              standardId: scd.gsd.standard.id,
-              standardName: this.globalSerive.getStandardNameFromStandardId(scd.gsd.standard.id),
-              standard: scd.gsd.standard.id,
-              periodStartTime: this.globalSerive.addAMorPMtoTime(scd.gsd.start),
-              periodEndTime: this.globalSerive.addAMorPMtoTime(endTime),
-            };
-            this.diaryData.push({
-              isNew: false,
-              description: diaryUpdate.description,
-              id: diaryUpdate.id,
-              isEditable: this.userContext.currentUser.login === diaryUpdate.createdBy,
-              ...diaryObj,
-            });
-          }
-        });
-      }
+          this.getCourseContent();
 
-      this.getCourseContentsForDiary(courseContentRequests, eventIds);
-    }, (err) => {
-      this.toastr.error(err, 'Error', { closeButton: true });
-    });
+          responseList[0].forEach((diaryUpdate) => {
+            if (diaryUpdate.type === 'DAILY_UPDATE') {
+              this.isClassesAvailableForToday = true;
+              const scd = diaryUpdate.scd;
+              if (!this.scdCourses.includes(scd.courseTeacher.course.id)) {
+                this.scdCourses.push(scd.courseTeacher.course.id);
+              }
+
+              courseContentRequests.push(this.staffService.getCourseContentsByEvent(diaryUpdate.id));
+              eventIds.push(diaryUpdate.id);
+
+              const endTime = this.globalSerive.addDurationToTime(scd.gsd.start, scd.gsd.duration);
+
+              const diaryObj = {
+                scd: scd,
+                courseId: scd.courseTeacher.course.id,
+                masterSubject: scd.courseTeacher.course.masterSubject,
+                masterDisplayName: scd.courseTeacher.course.displayName,
+                standardId: scd.gsd.standard.id,
+                standardName: this.globalSerive.getStandardNameFromStandardId(scd.gsd.standard.id),
+                standard: scd.gsd.standard.id,
+                periodStartTime: this.globalSerive.addAMorPMtoTime(scd.gsd.start),
+                periodEndTime: this.globalSerive.addAMorPMtoTime(endTime),
+              };
+              this.diaryData.push({
+                isNew: false,
+                description: diaryUpdate.description,
+                id: diaryUpdate.id,
+                isEditable: this.userContext.currentUser.login === diaryUpdate.createdBy,
+                ...diaryObj,
+              });
+            }
+          });
+        }
+
+        this.getCourseContentsForDiary(courseContentRequests, eventIds);
+      }, (err) => {
+        this.toastr.error(err, 'Error', { closeButton: true });
+      });
+    } else {
+      this.isHolidaySelected = true;
+    }
   }
 
   getCourseContentsForDiary(requests, eventIds) {
