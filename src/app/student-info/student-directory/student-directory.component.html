@@ -88,9 +88,16 @@
             </td>
           </ng-container>
 
-          <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
-          <tr mat-row *matRowDef="let row; columns: displayedColumns;">
-          </tr>
+          <ng-container *ngIf="!isTeachingStaff">
+            <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+          </ng-container>
+
+          <ng-container *ngIf="isTeachingStaff">
+            <tr mat-header-row *matHeaderRowDef="displayedColumnsTeacher; sticky: true"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumnsTeacher;"></tr>
+          </ng-container>
+
         </table>
 
         <mat-paginator [showFirstLastButtons]="true" #paginator [pageSizeOptions]="[10, 25, 50, 100]"></mat-paginator>
