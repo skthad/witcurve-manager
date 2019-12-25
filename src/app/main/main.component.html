@@ -271,7 +271,8 @@
                   &nbsp;Student Directory
                 </a>
                 <a [routerLink]="['/student_info/student_course']" class="side-nav-details"
-                   routerLinkActive="active">
+                   routerLinkActive="active"
+                   *ngIf="!authoritiesService.isTeachingStaff()">
                   &nbsp;Student Course Allocation
                 </a>
                 <a [routerLink]="['/student_info/student_attendance']" class="side-nav-details"
