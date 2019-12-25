@@ -4,9 +4,12 @@
       <div mat-card-avatar [ngClass]="studentInfo.gender && studentInfo.gender === 'FEMALE' ? 'she-avatar-image' : 'he-avatar-image'"></div>
       <div>{{studentInfo.firstName + ' ' + studentInfo.lastName }}&nbsp;<span>{{'(' + studentInfo.admissionId + ')'}}</span></div>
       <div class="flex1"></div>
-      <span class="pull-right inline-block font-18 link" [routerLink]="['/student_info/edit_student/' + studentId]"><i class="fa fa-pencil"></i></span>
-      &nbsp;&nbsp;
-      <a class="pull-right inline-block font-18 link-red" (click)="openDeleteDialog(studentInfo)"><i class="fa fa-trash link-red"></i></a>
+      <ng-container *ngIf="!isTeachingStaff">
+        <span class="pull-right inline-block font-18 link" [routerLink]="['/student_info/edit_student/' + studentId]">
+        <i class="fa fa-pencil"></i></span>
+        &nbsp;&nbsp;
+        <a class="pull-right inline-block font-18 link-red" (click)="openDeleteDialog(studentInfo)"><i class="fa fa-trash link-red"></i></a>
+      </ng-container>
     </h3>
     <div class="minor-info">
       <span>{{'Class: ' + standardInfo.grade + '-' +standardInfo.section}}</span>&nbsp;
