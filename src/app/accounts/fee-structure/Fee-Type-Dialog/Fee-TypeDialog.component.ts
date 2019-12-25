@@ -1,6 +1,5 @@
 import {Component, Inject, OnInit} from '@angular/core';
 import {MAT_DIALOG_DATA, MatDialogRef} from '@angular/material';
-import {StructureComponent} from '../fee-structure.component';
 
 @Component({
   selector: 'app-fee-type-dialog',
@@ -13,7 +12,7 @@ export class FeeTypeDialogComponent implements OnInit {
  feeNames = [];
  selectedFeeType;
 
- constructor(public dialogRef: MatDialogRef<StructureComponent>,
+ constructor(public dialogRef: MatDialogRef<FeeTypeDialogComponent>,
              @Inject(MAT_DIALOG_DATA) public data: any) {
  }
 

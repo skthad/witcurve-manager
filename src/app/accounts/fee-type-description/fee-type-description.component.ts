@@ -1,7 +1,6 @@
 import {Component, Input, OnChanges, OnDestroy, OnInit, SimpleChanges, ViewChild} from '@angular/core';
 import {Router} from '@angular/router';
 import {AccountsService} from '../../_service/accounts.service';
-import {MatStepper} from '@angular/material';
 import {ToastrService} from 'ngx-toastr';
 import {Subscription} from 'rxjs';
 import {ConfirmPopupService} from '../../shared/confirm-popup/confirm-popup.service';
@@ -9,13 +8,12 @@ import {AuthenticationService} from '../../_service/auth.service';
 
 @Component({
   selector: 'app-type-description-fee-structure',
-  templateUrl: './type-description-fee-structure.component.html',
+  templateUrl: './fee-type-description.component.html',
   styleUrls: ['./fee-type-description.component.scss'],
 })
-export class TypeDescriptionComponent implements OnInit, OnChanges, OnDestroy {
+export class FeeTypeDescriptionComponent implements OnInit, OnChanges, OnDestroy {
   @Input() userContext;
   @Input() schoolInfoId;
-  // @ViewChild('stepper') stepper: MatStepper;
   feeType;
   feeDesc;
   feeTypesArray = [];
