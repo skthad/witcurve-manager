@@ -62,7 +62,6 @@ export class DiaryComponent implements OnInit {
         this.changeSelectedStaff(this.userContext.currentUser.staffDTO);
       }
       this.holidayList = this.userContext.holidayList.map((data) => data.date);
-      console.log(this.holidayList);
     }
   }
 
