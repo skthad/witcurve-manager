@@ -50,7 +50,7 @@ div.filters {
     height: calc(100% - 55px);
   }
   .filter-part-1 {
-    height: 50%;
+    height: calc(50% - 5px);
     overflow-y: auto;
     display: flex;
     .section-filter, .subject-filter {
@@ -62,6 +62,11 @@ div.filters {
   }
   .filter-part-2 {
     overflow-y: auto;
+    height: calc(50% - 5px);
+    margin-top: 10px;
+    .filter-header {
+      font-weight: bold;
+    }
   }
 }
 

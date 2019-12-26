@@ -21,7 +21,7 @@
         </div>
         <div class="subject-filter">
           <div class="filter-header">Subjects</div>
-          <mat-radio-group [(ngModel)]="selectedSubjects" aria-label="Message to:">
+          <mat-radio-group [(ngModel)]="selectedSubjects" aria-label="Message to:" (ngModelChange)="filterChanged()">
             <mat-radio-button class="margin-top-10 margin-bottom-10" style="display: block" value="ENGLISH">English</mat-radio-button>
             <mat-radio-button class="margin-top-10 margin-bottom-10" style="display: block" value="HINDI">Hindi</mat-radio-button>
             <mat-radio-button class="margin-top-10 margin-bottom-10" style="display: block" value="MATHEMATICS">Mathematics</mat-radio-button>
