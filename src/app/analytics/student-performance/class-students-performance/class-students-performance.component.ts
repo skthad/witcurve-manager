@@ -19,6 +19,7 @@ export class ClassStudentsPerformanceComponent implements OnInit, AfterViewInit,
   selectedSection;
   selectedSubjects;
   selectedExamOrTest;
+  selectedAnalyzeType = 'GRADE';
   studentExamData = [
     {
       name: 'Rajesh Rathod',
@@ -92,7 +93,16 @@ export class ClassStudentsPerformanceComponent implements OnInit, AfterViewInit,
       4: 39
     }
   ];
-
+  gradeDiferentiate = {
+    'Grade A': '100 - 80 %',
+    'Grade B1': '70 - 80 %',
+    'Grade B2': '60 - 70 %',
+    'Grade C1': '50 - 60 %',
+    'Grade C2': '45 - 50 %',
+    'Grade D': '40 - 45 %',
+    'Grade E': '35 - 40 %',
+    'Grade F': ' < 35 %',
+  };
   constructor( private route: ActivatedRoute,
                private globalConstantsService: GlobalConstantsService,
                private zone: NgZone,
@@ -113,15 +123,15 @@ export class ClassStudentsPerformanceComponent implements OnInit, AfterViewInit,
       chart.paddingRight = 20;
 
       const data = [ {
-        'year': 'Min',
+        'markType': 'Min',
         'A': 25,
         'B': 19,
       }, {
-        'year': 'Avg',
+        'markType': 'Avg',
         'A': 58,
         'B': 51,
       }, {
-        'year': 'Max',
+        'markType': 'Max',
         'A': 84,
         'B': 75,
       } ];
@@ -130,14 +140,14 @@ export class ClassStudentsPerformanceComponent implements OnInit, AfterViewInit,
 
       // Create axes
       const categoryAxis = chart.xAxes.push(new am4charts.CategoryAxis());
-      categoryAxis.dataFields.category = 'year';
+      categoryAxis.dataFields.category = 'markType';
       categoryAxis.title.text = `${this.classesNames[this.grade]} Marks`;
       categoryAxis.renderer.grid.template.location = 0;
       categoryAxis.renderer.minGridDistance = 20;
       categoryAxis.renderer.cellStartLocation = 0.1;
       categoryAxis.renderer.cellEndLocation = 0.9;
 
-      const  valueAxis = chart.yAxes.push(new am4charts.ValueAxis());
+      const valueAxis = chart.yAxes.push(new am4charts.ValueAxis());
       valueAxis.min = 0;
       valueAxis.title.text = 'Percentage (%)';
 
@@ -148,19 +158,19 @@ export class ClassStudentsPerformanceComponent implements OnInit, AfterViewInit,
       chart.legend = new am4charts.Legend();
       chart.legend.position = 'right';
 
-      this.amChart = chart;
-
       const title = chart.titles.create();
       title.text = 'Min & Max Chart';
       title.fontSize = 25;
       title.marginBottom = 25;
+
+      this.amChart = chart;
     });
   }
 
   createSeries(field, name, stacked, chart) {
     const series = chart.series.push(new am4charts.ColumnSeries());
     series.dataFields.valueY = field;
-    series.dataFields.categoryX = 'year';
+    series.dataFields.categoryX = 'markType';
     series.name = name;
     series.columns.template.tooltipText = '{name}: [bold]{valueY}[/]%';
     series.stacked = stacked;
@@ -171,11 +181,147 @@ export class ClassStudentsPerformanceComponent implements OnInit, AfterViewInit,
     this.router.navigate([`/analytics/student_performance`]);
   }
 
+  filterChanged() {
+    this.showGradeChart();
+  }
+
+  disposeChart() {
+    if (this.amChart) {
+      this.amChart.dispose();
+    }
+  }
+
+  showPercentageChart() {
+    this.disposeChart();
+    setTimeout(() => {
+
+      const chart = am4core.create('grade-chartdiv', am4charts.XYChart);
+      chart.paddingRight = 20;
+
+      const data = [];
+      for (let i = 0; i < 101; i++) {
+        const students = Math.round(Math.random() * 10);
+        data.push({ percentage: i, value: students });
+      }
+      chart.data = data;
+
+      const categoryAxis = chart.xAxes.push(new am4charts.CategoryAxis());
+      categoryAxis.dataFields.category = 'percentage';
+      categoryAxis.title.text = `Percentage (%)`;
+      categoryAxis.renderer.grid.template.location = 0;
+      categoryAxis.minZoomCount = 3;
+      categoryAxis.renderer.minGridDistance = 80;
+
+      const valueAxis = chart.yAxes.push(new am4charts.ValueAxis());
+      valueAxis.title.text = 'No. of students';
+      valueAxis.tooltip.disabled = true;
+
+      const series = chart.series.push(new am4charts.LineSeries());
+      series.dataFields.categoryX = 'percentage';
+      series.dataFields.valueY = 'value';
+      series.tooltipText = '{valueY}';
+      series.tooltip.background.fillOpacity = 0.5;
+      series.fillOpacity = 0.2;
+
+      chart.cursor = new am4charts.XYCursor();
+      chart.cursor.xAxis = categoryAxis;
+
+      const scrollbarX = new am4core.Scrollbar();
+      scrollbarX.marginBottom = 20;
+      chart.scrollbarX = scrollbarX;
+
+      this.amChart = chart;
+
+      categoryAxis.events.on('startchanged', (ev) => this.valueAxisZoomed(ev));
+      categoryAxis.events.on('endchanged', (ev) => this.valueAxisZoomed(ev));
+    });
+  }
+
+  valueAxisZoomed(ev) {
+    console.log(ev);
+    const start = ev.target.minZoomed;
+    const end = ev.target.maxZoomed;
+    console.log('New range: ' + start + ' -- ' + end);
+  }
+
+  showGradeChart() {
+    this.disposeChart();
+    setTimeout(() => {
+      const chart = am4core.create('grade-chartdiv', am4charts.XYChart);
+
+      chart.data = [{
+        'grade': 'Grade A',
+        'students': 25
+      }, {
+        'grade': 'Grade B1',
+        'students': 15
+      }, {
+        'grade': 'Grade B2',
+        'students': 17
+      }, {
+        'grade': 'Grade C1',
+        'students': 30
+      }, {
+        'grade': 'Grade C2',
+        'students': 24
+      }, {
+        'grade': 'Grade D',
+        'students': 9
+      }, {
+        'grade': 'Grade E',
+        'students': 7
+      }, {
+        'grade': 'Grade F',
+        'students': 3
+      }];
+
+      const categoryAxis = chart.xAxes.push(new am4charts.CategoryAxis());
+      categoryAxis.dataFields.category = 'grade';
+      categoryAxis.renderer.grid.template.location = 0;
+      categoryAxis.renderer.minGridDistance = 30;
+
+      const valueAxis = chart.yAxes.push(new am4charts.ValueAxis());
+      valueAxis.title.text = 'No. of students';
+      valueAxis.tooltip.disabled = true;
+
+// Create series
+      const series = chart.series.push(new am4charts.ColumnSeries());
+      series.dataFields.valueY = 'students';
+      series.dataFields.categoryX = 'grade';
+      series.name = 'No. of students';
+      series.columns.template.tooltipText = '{categoryX}: [bold]{valueY}[/]';
+      series.columns.template.fillOpacity = .8;
+      series.columns.template.strokeOpacity = 0;
+      series.columns.template.fill = am4core.color('#cf0453');
+
+      const columnTemplate = series.columns.template;
+      columnTemplate.strokeWidth = 0;
+      columnTemplate.strokeOpacity = 0;
+
+      this.amChart = chart;
+
+      series.columns.template.events.on('hit', (ev) => {
+        console.log('clicked on ', ev.target);
+        console.log(ev);
+      });
+    });
+  }
+
+  analyzeByChanged() {
+    if (this.selectedAnalyzeType === 'GRADE') {
+      this.showGradeChart();
+    } else {
+      this.showPercentageChart();
+    }
+  }
+
+  getKeysFromObject(obj) {
+    return Object.keys(obj);
+  }
+
   ngOnDestroy() {
     this.zone.runOutsideAngular(() => {
-      if (this.amChart) {
-        this.amChart.dispose();
-      }
+      this.disposeChart();
     });
   }
 }
