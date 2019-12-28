@@ -119,7 +119,7 @@
               {{notice.standardName ? notice.standardName : "All Students & Staff"}}
             </span>
           </div>
-          <div class="d-inline-block float-right" style="position: relative; top: -13px;">
+          <div class="d-inline-block float-right" *ngIf="!isTeachingStaff" style="position: relative; top: -13px;">
             <button mat-raised-button color="primary" (click)="deleteNotice(notice)"
                     style="width: 150px;">Delete</button>
           </div>
