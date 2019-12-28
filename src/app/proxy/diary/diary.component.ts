@@ -52,6 +52,7 @@ export class DiaryComponent implements OnInit {
     } else {
       this.schoolInfoId = localStorage.getItem('schoolInfoId');
       this.minDate = new Date(this.userContext.currentSessionStartDate);
+      this.holidayList = this.userContext.holidayList.map((data) => data.date);
       if (this.userContext.currentUser.type !== 'TEACHING_STAFF') {
         this.isStaff = false;
         this.staffService.getActiveTeachingStaffListBySchoolInfoId().subscribe((data) => {
@@ -61,7 +62,6 @@ export class DiaryComponent implements OnInit {
         this.isStaff = true;
         this.changeSelectedStaff(this.userContext.currentUser.staffDTO);
       }
-      this.holidayList = this.userContext.holidayList.map((data) => data.date);
     }
   }
 
