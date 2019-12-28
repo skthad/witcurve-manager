@@ -4,6 +4,9 @@ import * as am4charts from '@amcharts/amcharts4/charts';
 import am4themes_animated from '@amcharts/amcharts4/themes/animated';
 import {ActivatedRoute, Router} from '@angular/router';
 import {GlobalConstantsService} from '../../../_service/global-constants.service';
+import {StaffService} from '../../../_service/staff.service';
+import {HttpClient} from '@angular/common/http';
+import {environment} from '../../../../environments/environment';
 
 am4core.useTheme(am4themes_animated);
 
@@ -103,9 +106,15 @@ export class ClassStudentsPerformanceComponent implements OnInit, AfterViewInit,
     'Grade E': '35 - 40 %',
     'Grade F': ' < 35 %',
   };
+  percentageChartZoomStartIndex;
+  percentageChartZoomEndIndex;
+  subscription;
+
   constructor( private route: ActivatedRoute,
                private globalConstantsService: GlobalConstantsService,
                private zone: NgZone,
+               private staffService: StaffService,
+               private http: HttpClient,
                private router: Router) {
     this.route.params.subscribe(params => {
       this.grade = params.class;
@@ -193,6 +202,8 @@ export class ClassStudentsPerformanceComponent implements OnInit, AfterViewInit,
 
   showPercentageChart() {
     this.disposeChart();
+    this.percentageChartZoomStartIndex = null;
+    this.percentageChartZoomEndIndex = null;
     setTimeout(() => {
 
       const chart = am4core.create('grade-chartdiv', am4charts.XYChart);
@@ -229,19 +240,29 @@ export class ClassStudentsPerformanceComponent implements OnInit, AfterViewInit,
       const scrollbarX = new am4core.Scrollbar();
       scrollbarX.marginBottom = 20;
       chart.scrollbarX = scrollbarX;
-
       this.amChart = chart;
 
-      categoryAxis.events.on('startchanged', (ev) => this.valueAxisZoomed(ev));
-      categoryAxis.events.on('endchanged', (ev) => this.valueAxisZoomed(ev));
+      categoryAxis.events.on('startendchanged', (ev) => this.valueAxisZoomed(ev));
     });
   }
 
   valueAxisZoomed(ev) {
-    console.log(ev);
-    const start = ev.target.minZoomed;
-    const end = ev.target.maxZoomed;
-    console.log('New range: ' + start + ' -- ' + end);
+    const axis = ev.target;
+    const start = axis.getPositionLabel(axis.start);
+    const end = axis.getPositionLabel(axis.end);
+    if (start !== this.percentageChartZoomStartIndex || end !== this.percentageChartZoomEndIndex) {
+      this.percentageChartZoomStartIndex = start;
+      this.percentageChartZoomEndIndex = end;
+      console.log('New range: ' + start + ' -- ' + end);
+      // if ( this.subscription ) {
+      //   this.subscription.unsubscribe();
+      // }
+      // const schoolInfoId = localStorage.getItem('schoolInfoId');
+      // this.subscription = this.http.get<any>(`${environment.apiUrl}/api/staff/school-info/${schoolInfoId}`)
+      //   .subscribe((data) => {
+      //     console.log(data);
+      //   });
+    }
   }
 
   showGradeChart() {
