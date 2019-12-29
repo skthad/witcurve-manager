@@ -4,6 +4,9 @@ import * as am4charts from '@amcharts/amcharts4/charts';
 import am4themes_animated from '@amcharts/amcharts4/themes/animated';
 import {ActivatedRoute, Router} from '@angular/router';
 import {GlobalConstantsService} from '../../../_service/global-constants.service';
+import {StaffService} from '../../../_service/staff.service';
+import {HttpClient} from '@angular/common/http';
+import {environment} from '../../../../environments/environment';
 
 am4core.useTheme(am4themes_animated);
 
@@ -93,6 +96,7 @@ export class ClassStudentsPerformanceComponent implements OnInit, AfterViewInit,
       4: 39
     }
   ];
+  updatedStudentList = this.studentExamData;
   gradeDiferentiate = {
     'Grade A': '100 - 80 %',
     'Grade B1': '70 - 80 %',
@@ -101,11 +105,17 @@ export class ClassStudentsPerformanceComponent implements OnInit, AfterViewInit,
     'Grade C2': '45 - 50 %',
     'Grade D': '40 - 45 %',
     'Grade E': '35 - 40 %',
-    'Grade F': ' < 35 %',
+    'Grade F': '0 - 35 %',
   };
+  percentageChartZoomStartIndex;
+  percentageChartZoomEndIndex;
+  subscription;
+
   constructor( private route: ActivatedRoute,
                private globalConstantsService: GlobalConstantsService,
                private zone: NgZone,
+               private staffService: StaffService,
+               private http: HttpClient,
                private router: Router) {
     this.route.params.subscribe(params => {
       this.grade = params.class;
@@ -193,6 +203,8 @@ export class ClassStudentsPerformanceComponent implements OnInit, AfterViewInit,
 
   showPercentageChart() {
     this.disposeChart();
+    this.percentageChartZoomStartIndex = null;
+    this.percentageChartZoomEndIndex = null;
     setTimeout(() => {
 
       const chart = am4core.create('grade-chartdiv', am4charts.XYChart);
@@ -229,19 +241,28 @@ export class ClassStudentsPerformanceComponent implements OnInit, AfterViewInit,
       const scrollbarX = new am4core.Scrollbar();
       scrollbarX.marginBottom = 20;
       chart.scrollbarX = scrollbarX;
-
       this.amChart = chart;
 
-      categoryAxis.events.on('startchanged', (ev) => this.valueAxisZoomed(ev));
-      categoryAxis.events.on('endchanged', (ev) => this.valueAxisZoomed(ev));
+      categoryAxis.events.on('startendchanged', (ev) => this.valueAxisZoomed(ev));
     });
   }
 
   valueAxisZoomed(ev) {
-    console.log(ev);
-    const start = ev.target.minZoomed;
-    const end = ev.target.maxZoomed;
-    console.log('New range: ' + start + ' -- ' + end);
+    const axis = ev.target;
+    const start = axis.getPositionLabel(axis.start);
+    const end = axis.getPositionLabel(axis.end);
+    if (start !== this.percentageChartZoomStartIndex || end !== this.percentageChartZoomEndIndex) {
+      this.percentageChartZoomStartIndex = start;
+      this.percentageChartZoomEndIndex = end;
+      if ( this.subscription ) {
+        this.subscription.unsubscribe();
+      }
+      const schoolInfoId = localStorage.getItem('schoolInfoId');
+      this.subscription = this.http.get<any>(`${environment.apiUrl}/api/staff/school-info/${schoolInfoId}`)
+        .subscribe(() => {
+          this.updateGradePercentTableData(start, end);
+        });
+    }
   }
 
   showGradeChart() {
@@ -301,8 +322,10 @@ export class ClassStudentsPerformanceComponent implements OnInit, AfterViewInit,
       this.amChart = chart;
 
       series.columns.template.events.on('hit', (ev) => {
-        console.log('clicked on ', ev.target);
-        console.log(ev);
+        const percents = this.gradeDiferentiate[ev.target.dataItem.dataContext['grade']].replace(' %', '');
+        const start = +percents.split(' - ')[0];
+        const end = +percents.split(' - ')[1];
+        this.updateGradePercentTableData(start, end);
       });
     });
   }
@@ -317,6 +340,48 @@ export class ClassStudentsPerformanceComponent implements OnInit, AfterViewInit,
 
   getKeysFromObject(obj) {
     return Object.keys(obj);
+  }
+
+  updateGradePercentTableData(start, end) {
+    if (start !== 0 && end !== 100) {
+      const selectedIndexs = [];
+      const studentNames = [
+        'Rajesh Rathod',
+        'Srujan Thadagoppulaa',
+        'Kurra Chirudeep',
+        'Ragava K',
+        'yashwanth seelam',
+        'shravan bharadwaja',
+        'bharghav reddy',
+        'Harsha kommar',
+        'rama raju',
+        'sathwik sai',
+      ];
+      this.updatedStudentList = [];
+      while (this.updatedStudentList.length < 5) {
+        const min = Math.ceil(end);
+        const max = Math.floor(start);
+        const percentage1 = Math.floor(Math.random() * (max - min + 1)) + min;
+        const percentage2 = Math.floor(Math.random() * (max - min + 1)) + min;
+        const percentage3 = Math.floor(Math.random() * (max - min + 1)) + min;
+        const percentage4 = Math.floor(Math.random() * (max - min + 1)) + min;
+        const index = Math.floor(Math.random() * Math.floor(9));
+        if (!selectedIndexs.includes(index) && studentNames[index]) {
+          selectedIndexs.push(index);
+          this.updatedStudentList.push({
+            name: studentNames[index],
+            1: percentage1,
+            2: percentage2,
+            3: percentage3,
+            4: percentage4,
+            section: this.studentExamData[index].section
+          });
+        }
+      }
+
+    } else {
+      this.updatedStudentList = this.studentExamData;
+    }
   }
 
   ngOnDestroy() {
