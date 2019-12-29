@@ -68,12 +68,12 @@
     </div>
   </div>
 </div>
-<div class="top-bottom-performances margin-top-15" *ngIf="!selectedSection">
+<div class="top-bottom-performances margin-top-15 margin-bottom-45" *ngIf="!selectedSection">
   <h2 class="witcurve-blue font-weight-bold margin-bottom-15">Top & Bottom Five Students</h2>
   <div>
-    <table class="table table-hover table-bordered classes-table">
+    <table class="table table-hover table-bordered classes-table text-center">
       <thead>
-      <tr>
+      <tr class="witcurve-blue">
         <th>Name</th>
         <th>Section</th>
         <th>Unit Test 1</th>
@@ -87,20 +87,35 @@
           <td>{{student.name}}</td>
           <td>{{student.section}}</td>
           <td>{{student[1]}}</td>
-          <td>{{student[2]}}</td>
-          <td>{{student[3]}}</td>
-          <td>{{student[4]}}</td>
+          <td>
+            {{student[2]}}
+            <mat-icon class="green-icon" *ngIf="student[2] > student[1]">arrow_upward</mat-icon>
+            <mat-icon class="red-icon" *ngIf="student[2] < student[1]">arrow_downward</mat-icon>
+            <mat-icon class="red-icon-hidden" *ngIf="student[2] === student[1]">arrow_downward</mat-icon>
+          </td>
+          <td>
+            {{student[3]}}
+            <mat-icon class="green-icon" *ngIf="student[3] > student[2]">arrow_upward</mat-icon>
+            <mat-icon class="red-icon" *ngIf="student[3] < student[2]">arrow_downward</mat-icon>
+            <mat-icon class="red-icon-hidden" *ngIf="student[3] === student[2]">arrow_downward</mat-icon>
+          </td>
+          <td>
+            {{student[4]}}
+            <mat-icon class="green-icon" *ngIf="student[4] > student[3]">arrow_upward</mat-icon>
+            <mat-icon class="red-icon" *ngIf="student[4] < student[3]">arrow_downward</mat-icon>
+            <mat-icon class="red-icon-hidden" *ngIf="student[4] === student[3]">arrow_downward</mat-icon>
+          </td>
         </tr>
       </tbody>
     </table>
   </div>
 </div>
-<div class="top-bottom-performances margin-top-40" *ngIf="selectedSection">
+<div class="top-bottom-performances margin-top-40 margin-bottom-45" *ngIf="selectedSection">
   <h2 class="witcurve-blue font-weight-bold margin-bottom-15">List of Students</h2>
   <div>
-    <table class="table table-hover table-bordered classes-table">
+    <table class="table table-hover table-bordered classes-table text-center">
       <thead>
-      <tr>
+      <tr class="witcurve-blue">
         <th>Name</th>
         <th>Section</th>
         <th>Unit Test 1</th>
@@ -110,13 +125,28 @@
       </tr>
       </thead>
       <tbody>
-      <tr *ngFor="let student of studentExamData">
+      <tr *ngFor="let student of updatedStudentList">
         <td>{{student.name}}</td>
         <td>{{student.section}}</td>
         <td>{{student[1]}}</td>
-        <td>{{student[2]}}</td>
-        <td>{{student[3]}}</td>
-        <td>{{student[4]}}</td>
+        <td>
+          {{student[2]}}
+          <mat-icon class="green-icon" *ngIf="student[2] > student[1]">arrow_upward</mat-icon>
+          <mat-icon class="red-icon" *ngIf="student[2] < student[1]">arrow_downward</mat-icon>
+          <mat-icon class="red-icon-hidden" *ngIf="student[2] === student[1]">arrow_downward</mat-icon>
+        </td>
+        <td>
+          {{student[3]}}
+          <mat-icon class="green-icon" *ngIf="student[3] > student[2]">arrow_upward</mat-icon>
+          <mat-icon class="red-icon" *ngIf="student[3] < student[2]">arrow_downward</mat-icon>
+          <mat-icon class="red-icon-hidden" *ngIf="student[3] === student[2]">arrow_downward</mat-icon>
+        </td>
+        <td>
+          {{student[4]}}
+          <mat-icon class="green-icon" *ngIf="student[4] > student[3]">arrow_upward</mat-icon>
+          <mat-icon class="red-icon" *ngIf="student[4] < student[3]">arrow_downward</mat-icon>
+          <mat-icon class="red-icon-hidden" *ngIf="student[4] === student[3]">arrow_downward</mat-icon>
+        </td>
       </tr>
       </tbody>
     </table>
