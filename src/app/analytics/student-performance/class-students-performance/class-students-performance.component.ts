@@ -343,7 +343,9 @@ export class ClassStudentsPerformanceComponent implements OnInit, AfterViewInit,
   }
 
   updateGradePercentTableData(start, end) {
-    if (start !== 0 && end !== 100) {
+    if (start === 0 && end === 100) {
+      this.updatedStudentList = this.studentExamData;
+    } else {
       const selectedIndexs = [];
       const studentNames = [
         'Rajesh Rathod',
@@ -378,9 +380,6 @@ export class ClassStudentsPerformanceComponent implements OnInit, AfterViewInit,
           });
         }
       }
-
-    } else {
-      this.updatedStudentList = this.studentExamData;
     }
   }
 
