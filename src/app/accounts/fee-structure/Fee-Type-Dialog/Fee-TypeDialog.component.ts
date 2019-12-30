@@ -9,7 +9,8 @@ import {MAT_DIALOG_DATA, MatDialogRef} from '@angular/material';
 
 export class FeeTypeDialogComponent implements OnInit {
  allFeeTypes;
- feeNames = [];
+ completeObject: any;
+ existingFeeId = [];
  selectedFeeType;
 
  constructor(public dialogRef: MatDialogRef<FeeTypeDialogComponent>,
@@ -18,20 +19,19 @@ export class FeeTypeDialogComponent implements OnInit {
 
   ngOnInit() {
    this.allFeeTypes = this.data.allFeeTypes;
-    this.getFeeTypeNames();
+   this.completeObject = this.data.completeObject;
+    this.getFeeExistingId();
+    // console.log(this.completeObject);
   }
 
- getFeeTypeNames() {
-    for (let i = 0 ; i < this.allFeeTypes.length ; i++) {
-      this.feeNames[i] = {
-        fee_type : this.allFeeTypes[i].name,
-        fee_type_id : this.allFeeTypes[i].id,
-      };
-    }
+  getFeeExistingId() {
+  for (let i = 0; i < this.completeObject.length; i++) {
+    this.existingFeeId.push(this.completeObject[i].feeTypeId);
   }
+ }
 
   feeTypeSelect(ev) {
-    this.selectedFeeType = ev;
+   this.selectedFeeType = ev;
   }
 
   onSubmit() {

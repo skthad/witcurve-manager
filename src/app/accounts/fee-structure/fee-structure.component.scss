@@ -3,23 +3,38 @@
   height: 70vh;
 }
 
+.fee_type_details {
+  border-bottom: 1px solid black;
+  display: block;
+  width: 100%;
+  button:active {
+    background-color: #0ebeff;
+  }
+}
+
 .fee_left_container {
   float: left;
   height: 100%;
   width: 20%;
   text-align: center;
-  .fee_type_details {
-    border-bottom: 1px solid black;
-  }
+  border-right: 1px solid black;
+}
+
+.active_fee_type {
+  background-color: #0ebeff;
 }
 
 .fee_right_container {
   float: left;
   height: 100%;
   width: 80%;
-  border-left: 1px solid black;
   padding: 15px;
   overflow-y: scroll;
+}
+
+.save_btn {
+  float: right;
+  margin-right: 5%;
 }
 
 .description_btn {
@@ -34,7 +49,14 @@ table, td, th {
   border: 1px solid black;
   text-align: center;
 }
+td {
+  width: 393px;
+  height: 67px;
+}
 
 h3 {
   line-height: 2.2;
+  list-style-type: none;
+  width: 100%;
 }
+

@@ -4,7 +4,9 @@
   <br>
   <mat-form-field>
     <mat-select (selectionChange)="feeTypeSelect($event.value)">
-      <mat-option *ngFor="let feeType of feeNames" [value]="feeType.fee_type_id">{{feeType.fee_type}}</mat-option>
+      <ng-container *ngFor="let feeType of allFeeTypes">
+        <mat-option *ngIf="!existingFeeId.includes(feeType.id)" [value]="feeType">{{feeType.name}}</mat-option>
+      </ng-container>
     </mat-select>
   </mat-form-field>
   <mat-dialog-actions>

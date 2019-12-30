@@ -1,6 +1,6 @@
 <div style="display: inline-block">
   <mat-form-field>
-    <mat-select placeholder="Select Year"  (selectionChange)="selectedYearChanged($event.value)">
+    <mat-select placeholder="Select Year" [(value)]="selectedYearId"  (selectionChange)="selectedYearChanged($event.value)">
       <mat-option *ngFor="let year of years" [value]="year.id">{{year.currentYear}} - {{year.followingYear}}</mat-option>
     </mat-select>
   </mat-form-field>
@@ -8,31 +8,47 @@
 
 <div [ngClass]="!showGrade?'display-none': '' " style="display: inline-block; margin-left: 3%">
   <mat-form-field>
-    <mat-select placeholder="Select Class" (selectionChange)="selectedClassChanged($event.value)">
+    <mat-select placeholder="Select Class" [(value)]="selectedGradeId" (selectionChange)="selectedClassChanged($event.value)">
       <mat-option *ngFor="let standard of grades" [value]="standard">{{standard}}</mat-option>
     </mat-select>
   </mat-form-field>
 </div>
 
-<div [ngClass]="!displayButton?'display-none': '' " style="display: inline-block; margin-left: 3%">
+<div [ngClass]="!displayAddType?'display-none': '' " style="display: inline-block; margin-left: 3%">
   <button mat-flat-button color="accent" [disabled]="disableAddType" (click)="selectInstallmentFromSessionAndClass()">+Add Type</button>
 </div>
 
 <div [ngClass]="!showFeeContainer?'display-none' : ''" class="fee_container">
   <div class="fee_left_container">
-    <h3 class="fee_type_details" style="background-color: #DFDFDF">Fee-Types</h3>
-    <h3 class="fee_type_details">{{selectedFeeTypeNameInDialog}}</h3>
+    <div>
+      <button mat-flat-button class="fee_type_details" *ngFor="let feeType of completeObject" (click)="onSelectingNewFeeTypeInLC(feeType)">{{feeType.feeTypeName}}</button>
+    </div>
   </div>
-  <div class="fee_right_container">
+  <div [ngClass]="!showDescriptionBox?'display-none' : ''" class="fee_right_container">
     <div>Type:
+
       <span style="margin-left: 40px; margin-top: 10px">
         <mat-form-field>
-          <mat-select [(value)]="selectedFeeTypeIdInDialog" (selectionChange)="getFeeTypeFromDescription($event.value)">
+          <mat-select [(value)]="selectedFeeTypeInLC" (selectionChange)="getFeeTypeFromDescription($event.value)">
             <mat-option *ngFor="let feeType of allFeeTypes" [value]="feeType.id">{{feeType.name}}</mat-option>
           </mat-select>
         </mat-form-field>
       </span>
-      <button mat-flat-button color="accent" class="description_btn"> +&nbsp;Add Fee Description</button>
+
+<!--      <span *ngIf="editMode" style="margin-left: 40px; margin-top: 10px">-->
+<!--        {{selectedFeeTypeNameInDialog}}-->
+<!--      </span>-->
+      <ng-container *ngIf="!isSaved">
+      <button mat-flat-button color="accent" class="description_btn" (click)="addDescRow()"> +&nbsp;Add Fee Description</button>
+
+      <button mat-raised-button color="accent" class="save_btn" (click)="onSaving()"> Save </button>
+      </ng-container>
+
+      <ng-container *ngIf="isSaved">
+        <button mat-flat-button color="accent" class="description_btn" (click)="onEdit()"> Edit </button>
+      </ng-container>
+
+<!--      <button *ngIf="editMode" mat-flat-button color="accent" class="description_btn" (click)="changeToEditMode()"> &nbsp;Edit</button>-->
     </div>
     <div>
       <table>
@@ -44,34 +60,77 @@
           <th>Amount</th>
           <th>Required</th>
         </tr>
-        <ng-container *ngFor="let row of descRows">
-          <tr>
-            <td>
-              <mat-form-field>
-                <mat-select>
-                  <mat-option *ngFor="let descName of feeDescriptions" [value]="descName.id">{{descName.name}}</mat-option>
-                </mat-select>
-              </mat-form-field>
-            </td>
-            <td>
-              <mat-form-field>
-                <input matInput placeholder="Amount" type="number">
-                <span matPrefix>₹&nbsp;</span>
-<!--                <span matSuffix>.00</span>-->
-              </mat-form-field>
-            </td>
-            <td>
-              <mat-checkbox color="accent"></mat-checkbox>
+<!--        <ng-container *ngIf="!isSaved">-->
+          <ng-container *ngFor="let row of existingFeeTypeDescRows; let i = index">
+            <tr>
+              <td>
+                <ng-container *ngIf="!isSaved">
+                  <mat-form-field>
+                    <mat-select [(value)]="row.feeDescriptionId" (selectionChange)="getSelectedDescId($event.value)">
+                        <mat-option *ngFor="let desc of allDescriptionTypes" [value]="desc.id">{{desc.name}}</mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                </ng-container>
+                <ng-container *ngIf="isSaved">
+                    <ng-container *ngFor="let desc of allDescriptionTypes">
+                      <ng-container *ngIf="row.feeDescriptionId === desc.id">
+                        {{desc.name}}
+                      </ng-container>
+                    </ng-container>
+                </ng-container>
+              </td>
+              <td>
+                <ng-container *ngIf="!isSaved">
+                  <mat-form-field>
+                  <input matInput placeholder="Amount" type="number" (input)="getAmount($event)" [(ngModel)]="row.amount">
+                  <span matPrefix>₹&nbsp;</span>
+  <!--                <span matSuffix>.00</span>-->
+                </mat-form-field>
+                </ng-container>
 
-            </td>
-          </tr>
-        </ng-container>
+                <ng-container *ngIf="isSaved">
+                  {{row.amount}}
+                </ng-container>
+              </td>
+              <td>
+                <ng-container *ngIf="!isSaved">
+                  <mat-checkbox color="accent" (change)="onChecked($event)" [(ngModel)]= "row.required"></mat-checkbox>
+                </ng-container>
+
+                <ng-container *ngIf="isSaved">
+                  <mat-checkbox color="accent" [(ngModel)]= "row.required" disabled></mat-checkbox>
+                </ng-container>
+              </td>
+            </tr>
+          </ng-container>
+<!--        </ng-container>-->
+
+<!--        <ng-container *ngIf="editMode">-->
+<!--          <ng-container *ngFor="let row of completeObject[0].sessionFeeDescriptions; let i = index">-->
+<!--            <tr>-->
+<!--              <td>-->
+<!--                <ng-container *ngFor="let descName of feeDescriptions">-->
+<!--                  <ng-container *ngIf="descName.id === completeObject[0].sessionFeeDescriptions[i].feeDescriptionId">-->
+<!--                    {{descName.name}}-->
+<!--                  </ng-container>-->
+<!--                </ng-container>-->
+<!--              </td>-->
+<!--              <td>-->
+<!--                {{completeObject[0].sessionFeeDescriptions[i].amount}}-->
+<!--              </td>-->
+<!--              <td>-->
+<!--                <mat-checkbox color="accent" [checked] = "completeObject[0].sessionFeeDescriptions[i].required" disabled></mat-checkbox>-->
+
+<!--              </td>-->
+<!--            </tr>-->
+<!--          </ng-container>-->
+<!--        </ng-container>-->
       </table>
 
     </div>
   </div>
 </div>
-<button mat-flat-button color="accent" style="float: right; margin-right: 10px; margin-top: 5px">Save</button>
+<!--<button *ngIf="!editMode" mat-flat-button color="accent" style="float: right; margin-right: 10px; margin-top: 5px" (click)="onSaving()">Save</button>-->
 
 
 
