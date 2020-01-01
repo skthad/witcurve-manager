@@ -7,9 +7,10 @@
   border-bottom: 1px solid black;
   display: block;
   width: 100%;
-  button:active {
-    background-color: #0ebeff;
-  }
+}
+
+.active_fee {
+    background-color: #0ebeff !important;
 }
 
 .fee_left_container {

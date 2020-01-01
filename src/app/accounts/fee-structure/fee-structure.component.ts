@@ -5,6 +5,7 @@ import {FeeTypeDialogComponent} from './Fee-Type-Dialog/Fee-TypeDialog.component
 import {AuthenticationService} from '../../_service/auth.service';
 import {Router} from '@angular/router';
 import {ToastrService} from 'ngx-toastr';
+import {TwoDigitDecimaNumberDirective} from '../../shared/directives/limt-two-decimals.directive';
 
 @Component({
   selector: 'app-structure',
@@ -729,16 +730,16 @@ export class FeeStructureComponent implements OnInit {
   selectedFeeTypeInLC;
   existingFeeTypeDescRows = []; // to store table rows
   existingDescIds = [];
-  selectedDescId;
+  selectedDescId: number = undefined;
   selectedDescName;
-  amount;
-  requied;
+  amount: number = undefined;
+  requied: boolean;
   currentFeeTypeId;
   currentFeeTypeName; // to display in LC after changing in RC
-  activeBackGround = false;
   checked;
   count;
   isSaved = true;
+  activefee = false;
 
 
 
@@ -771,6 +772,7 @@ export class FeeStructureComponent implements OnInit {
       // to remove up coming years
       if (this.years[i].currentYear > (new Date()).getFullYear()) {
         this.years.pop();
+        console.log(this.years);
       }
     }
   }
@@ -821,6 +823,7 @@ export class FeeStructureComponent implements OnInit {
     for (let i = 0; i < this.completeObject.length; i++) {
       if (this.selectedFeeTypeInLC === this.completeObject[i].feeTypeId) {
         this.existingFeeTypeDescRows = this.completeObject[i].sessionFeeDescriptions;
+        this.activefee = true;
       }
     }
     this.getExistingDescIds();
@@ -833,11 +836,20 @@ export class FeeStructureComponent implements OnInit {
   }
 
   addDescRow() {
-    this.existingFeeTypeDescRows.push({
-      'feeDescriptionId': this.selectedDescId,
-      'amount': this.amount,
-      'required': this.requied
-    });
+    let lastRow;
+    for (let i = 0; i < this.completeObject.length; i++) {
+      if (this.completeObject[i].feeTypeId === this.selectedFeeTypeInLC) {
+        lastRow = this.completeObject[i].sessionFeeDescriptions.length;
+        if (this.completeObject[i].sessionFeeDescriptions[lastRow - 1].feeDescriptionId &&
+          this.completeObject[i].sessionFeeDescriptions[lastRow - 1].amount) {
+          this.existingFeeTypeDescRows.push({
+            'feeDescriptionId': this.selectedDescId,
+            'amount': this.amount,
+            'required': this.requied
+          });
+        }
+      }
+    }
   }
 
   getSelectedDescId(ev) {
@@ -845,7 +857,7 @@ export class FeeStructureComponent implements OnInit {
   }
 
   getAmount(ev) {
-    this.amount = ev;
+      this.amount = Number(ev.data);
   }
 
   onChecked(ev) {
@@ -866,6 +878,7 @@ export class FeeStructureComponent implements OnInit {
       }
     }
   }
+
 
   onSaving() {
     this.count = 0;

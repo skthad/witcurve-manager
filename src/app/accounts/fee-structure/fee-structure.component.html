@@ -21,7 +21,7 @@
 <div [ngClass]="!showFeeContainer?'display-none' : ''" class="fee_container">
   <div class="fee_left_container">
     <div>
-      <button mat-flat-button class="fee_type_details" *ngFor="let feeType of completeObject" (click)="onSelectingNewFeeTypeInLC(feeType)">{{feeType.feeTypeName}}</button>
+      <button mat-flat-button class="fee_type_details" *ngFor="let feeType of completeObject; let i = index" [ngClass]="selectedFeeTypeInLC === feeType.feeTypeId?'active_fee': ''" (click)="onSelectingNewFeeTypeInLC(feeType)">{{feeType.feeTypeName}}</button>
     </div>
   </div>
   <div [ngClass]="!showDescriptionBox?'display-none' : ''" class="fee_right_container">
@@ -66,7 +66,7 @@
               <td>
                 <ng-container *ngIf="!isSaved">
                   <mat-form-field>
-                    <mat-select [(value)]="row.feeDescriptionId" (selectionChange)="getSelectedDescId($event.value)">
+                    <mat-select required placeholder="Description" [(value)]="row.feeDescriptionId" (selectionChange)="getSelectedDescId($event.value)">
                         <mat-option *ngFor="let desc of allDescriptionTypes" [value]="desc.id">{{desc.name}}</mat-option>
                     </mat-select>
                   </mat-form-field>
@@ -82,14 +82,14 @@
               <td>
                 <ng-container *ngIf="!isSaved">
                   <mat-form-field>
-                  <input matInput placeholder="Amount" type="number" (input)="getAmount($event)" [(ngModel)]="row.amount">
+                  <input matInput placeholder="Amount" required type="number" min="0" (input)="getAmount($event)" [(ngModel)]="row.amount" appTwoDigitDecimaNumber>
                   <span matPrefix>₹&nbsp;</span>
-  <!--                <span matSuffix>.00</span>-->
-                </mat-form-field>
+                  <!--                <span matSuffix>.00</span>-->
+                  </mat-form-field>
                 </ng-container>
 
                 <ng-container *ngIf="isSaved">
-                  {{row.amount}}
+                  ₹{{row.amount}}
                 </ng-container>
               </td>
               <td>
