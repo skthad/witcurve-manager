@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import {HttpClient} from '@angular/common/http';
 import {environment} from '../../environments/environment';
+import {any} from '@amcharts/amcharts4/.internal/core/utils/Array';
 
 @Injectable()
 export class AccountsService {
@@ -17,5 +18,25 @@ export class AccountsService {
 
   deleteFeeDetail(id) {
     return this.http.delete<any>(`${environment.apiUrl}/api/fee-details/${id}`);
+  }
+
+  getAcademicSessionBySchoolInfo(schoolInfoId: any) {
+    return this.http.get<any>(`${environment.apiUrl}/api/academic-session/school-info/${schoolInfoId}`);
+  }
+
+  getStandardListBySchoolInfoId(schoolInfoId: any) {
+    return this.http.get<any>(`${environment.apiUrl}/api/standards/school-info/${schoolInfoId}`);
+  }
+
+  getFeeTypesBySchoolInfoId(schoolInfoId: any) {
+    return this.http.get<any>(`${environment.apiUrl}/api/fee-details/school-info/${schoolInfoId}?type=FEE_TYPE`);
+  }
+
+  getFeeDescriptionsBySchoolInfoId(schoolInfoId: any) {
+    return this.http.get<any>(`${environment.apiUrl}/api/fee-details/school-info/${schoolInfoId}?type=FEE_DESCRIPTION`);
+  }
+
+  getByAcademicSessionIdAndGrade(schoolInfoId: any, selectedGrade: any) {
+    return this.http.get<any>(`${environment.apiUrl}/api/session-fee-structure/academic-session/${schoolInfoId}/grade/${selectedGrade}`);
   }
 }
