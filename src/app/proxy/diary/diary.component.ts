@@ -52,7 +52,7 @@ export class DiaryComponent implements OnInit {
     } else {
       this.schoolInfoId = localStorage.getItem('schoolInfoId');
       this.minDate = new Date(this.userContext.currentSessionStartDate);
-      this.holidayList = this.userContext.holidayList.map((data) => data.date);
+      this.holidayList = this.userContext.holidayList;
       if (this.userContext.currentUser.type !== 'TEACHING_STAFF') {
         this.isStaff = false;
         this.staffService.getActiveTeachingStaffListBySchoolInfoId().subscribe((data) => {
@@ -127,7 +127,7 @@ export class DiaryComponent implements OnInit {
 
   updatedDiaryData() {
     this.isToday =  moment(this.selectedDate).format('YYYY-MM-DD') ===  moment().format('YYYY-MM-DD');
-    if (!this.holidayList.includes(moment(this.selectedDate).format('YYYY-MM-DD'))) {
+    if (!this.isDateInBetweenHolidays(moment(this.selectedDate).format('YYYY-MM-DD'))) {
       this.isHolidaySelected = false;
       this.diaryData = [];
       this.isStaffChanged = false;
@@ -328,7 +328,7 @@ export class DiaryComponent implements OnInit {
         if (diaryData.selectedCourseContents && diaryData.selectedCourseContents.length > 0) {
           this.settingsService.unlinkCourseContent(data[0].id).subscribe((d) => {
             const courseContents = this.getCourseContentData(diaryData.selectedCourseContents, data[0].id);
-            this.settingsService.linkCourseContent(courseContents, data[0].id).subscribe((d) => {
+            this.settingsService.linkCourseContent(courseContents, data[0].id).subscribe(() => {
               this.toastr.success('Diary Updated', 'Success', {closeButton: true});
               this.updatedDiaryData();
             }, (err) => {
@@ -347,5 +347,15 @@ export class DiaryComponent implements OnInit {
         this.toastr.error(err, 'Error', { closeButton: true });
       });
     }
+  }
+
+  isDateInBetweenHolidays(date) {
+    for (const holiday of this.holidayList) {
+      if ((new Date(holiday.date).getTime() <= new Date(date).getTime() &&
+        new Date(holiday.endDate).getTime() >= new Date(date).getTime())) {
+        return true;
+      }
+    }
+    return false;
   }
 }
