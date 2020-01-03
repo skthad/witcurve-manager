@@ -189,6 +189,7 @@ export class FeeStructureComponent implements OnInit {
     //       'required': false
     //     }
     //   ],
+    //   'amount': 3000.0,
     // },
     // {
     //   'createdBy': 'wcadmin',
@@ -252,6 +253,7 @@ export class FeeStructureComponent implements OnInit {
   count;
   isSaved = true;
   activefee = false;
+  totalAmount = 0;
 
 
 
@@ -426,14 +428,23 @@ export class FeeStructureComponent implements OnInit {
       for (let i = 0; i < this.completeObject.length; i++) {
         if (this.selectedFeeTypeInLC === this.completeObject[i].feeTypeId) {
           this.completeObject[i].sessionFeeDescriptions = this.existingFeeTypeDescRows;
+          this.getTotalAmount();
+          this.completeObject[i].amount = Number(this.totalAmount);
+          this.totalAmount = 0;
         }
       }
       this.toastr.success('Saved', 'Success');
       this.isSaved = !this.isSaved;
     }
+    console.log(this.completeObject);
   }
 
   onEdit() {
     this.isSaved = !this.isSaved;
+  }
+  getTotalAmount() {
+    for (let i = 0; i < this.existingFeeTypeDescRows.length; i++) {
+      this.totalAmount = Number(this.existingFeeTypeDescRows[i].amount) + Number(this.totalAmount);
+    }
   }
 }
