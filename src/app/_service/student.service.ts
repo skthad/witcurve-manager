@@ -199,7 +199,6 @@ export class StudentService {
     for (const hd of holidayList) {
       const st = moment(hd.date, 'YYYY-MM-DD');
       const nd = moment(hd.endDate, 'YYYY-MM-DD').add(1, 'd');
-      console.log(st, nd);
       if (currentDate.isBetween(st, nd)) {
         return true;
       }
