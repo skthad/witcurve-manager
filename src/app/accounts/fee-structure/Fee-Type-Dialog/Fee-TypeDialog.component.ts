@@ -6,9 +6,9 @@ import {MAT_DIALOG_DATA, MatDialogRef} from '@angular/material';
   templateUrl: './Fee-TypeDialog.component.html',
 })
 
-
 export class FeeTypeDialogComponent implements OnInit {
  allFeeTypes;
+ // @todo change the name of completeObject
  completeObject: any;
  existingFeeId = [];
  selectedFeeType;
@@ -21,7 +21,6 @@ export class FeeTypeDialogComponent implements OnInit {
    this.allFeeTypes = this.data.allFeeTypes;
    this.completeObject = this.data.completeObject;
     this.getFeeExistingId();
-    // console.log(this.completeObject);
   }
 
   getFeeExistingId() {
