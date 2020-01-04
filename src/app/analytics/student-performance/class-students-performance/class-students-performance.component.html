@@ -30,8 +30,9 @@
     </div>
   </div>
   <div class="class-student-filter-div">
-    <div class="performance-filter-div-header inline-block" (click)="goToDashboard()">
+    <div class="performance-filter-div-header inline-block">
       <h2 class="witcurve-blue text-center">Analysis Filter</h2>
+      <span class="clear-filter-btn witcurve-blue pointer" (click)="clearFilter()" *ngIf="selectedExamOrTest || selectedSubjects || selectedSection">Clear</span>
     </div>
     <div class="performance-filter-div-body">
       <div class="filter-part-1">

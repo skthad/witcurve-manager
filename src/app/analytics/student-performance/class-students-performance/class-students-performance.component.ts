@@ -98,14 +98,14 @@ export class ClassStudentsPerformanceComponent implements OnInit, AfterViewInit,
   ];
   updatedStudentList = this.studentExamData;
   gradeDiferentiate = {
-    'Grade A': '100 - 80 %',
-    'Grade B1': '70 - 80 %',
-    'Grade B2': '60 - 70 %',
-    'Grade C1': '50 - 60 %',
-    'Grade C2': '45 - 50 %',
-    'Grade D': '40 - 45 %',
-    'Grade E': '35 - 40 %',
-    'Grade F': '0 - 35 %',
+    'A': '100 - 80 %',
+    'B1': '70 - 80 %',
+    'B2': '60 - 70 %',
+    'C1': '50 - 60 %',
+    'C2': '45 - 50 %',
+    'D': '40 - 45 %',
+    'E': '35 - 40 %',
+    'F': '0 - 35 %',
   };
   percentageChartZoomStartIndex;
   percentageChartZoomEndIndex;
@@ -128,53 +128,57 @@ export class ClassStudentsPerformanceComponent implements OnInit, AfterViewInit,
 
   ngAfterViewInit() {
     this.zone.runOutsideAngular(() => {
-      const chart = am4core.create('chartdiv', am4charts.XYChart);
-
-      chart.paddingRight = 20;
-
-      const data = [ {
-        'markType': 'Min',
-        'A': 25,
-        'B': 19,
-      }, {
-        'markType': 'Avg',
-        'A': 58,
-        'B': 51,
-      }, {
-        'markType': 'Max',
-        'A': 84,
-        'B': 75,
-      } ];
-
-      chart.data = data;
-
-      // Create axes
-      const categoryAxis = chart.xAxes.push(new am4charts.CategoryAxis());
-      categoryAxis.dataFields.category = 'markType';
-      categoryAxis.title.text = `${this.classesNames[this.grade]} Marks`;
-      categoryAxis.renderer.grid.template.location = 0;
-      categoryAxis.renderer.minGridDistance = 20;
-      categoryAxis.renderer.cellStartLocation = 0.1;
-      categoryAxis.renderer.cellEndLocation = 0.9;
-
-      const valueAxis = chart.yAxes.push(new am4charts.ValueAxis());
-      valueAxis.min = 0;
-      valueAxis.title.text = 'Percentage (%)';
-
-      this.createSeries('A', 'A', false, chart);
-      this.createSeries('B', 'B', false, chart);
-
-      // Add legend
-      chart.legend = new am4charts.Legend();
-      chart.legend.position = 'right';
-
-      const title = chart.titles.create();
-      title.text = 'Min & Max Chart';
-      title.fontSize = 25;
-      title.marginBottom = 25;
-
-      this.amChart = chart;
+      this.createAllSectionsBarChart();
     });
+  }
+
+  createAllSectionsBarChart() {
+    const chart = am4core.create('chartdiv', am4charts.XYChart);
+
+    chart.paddingRight = 20;
+
+    const data = [ {
+      'markType': 'Min',
+      'A': 25,
+      'B': 19,
+    }, {
+      'markType': 'Avg',
+      'A': 58,
+      'B': 51,
+    }, {
+      'markType': 'Max',
+      'A': 84,
+      'B': 75,
+    } ];
+
+    chart.data = data;
+
+    // Create axes
+    const categoryAxis = chart.xAxes.push(new am4charts.CategoryAxis());
+    categoryAxis.dataFields.category = 'markType';
+    categoryAxis.title.text = `${this.classesNames[this.grade]} Marks`;
+    categoryAxis.renderer.grid.template.location = 0;
+    categoryAxis.renderer.minGridDistance = 20;
+    categoryAxis.renderer.cellStartLocation = 0.1;
+    categoryAxis.renderer.cellEndLocation = 0.9;
+
+    const valueAxis = chart.yAxes.push(new am4charts.ValueAxis());
+    valueAxis.min = 0;
+    valueAxis.title.text = 'Percentage (%)';
+
+    this.createSeries('A', 'A', false, chart);
+    this.createSeries('B', 'B', false, chart);
+
+    // Add legend
+    chart.legend = new am4charts.Legend();
+    chart.legend.position = 'right';
+
+    const title = chart.titles.create();
+    title.text = 'Min & Max Chart';
+    title.fontSize = 25;
+    title.marginBottom = 25;
+
+    this.amChart = chart;
   }
 
   createSeries(field, name, stacked, chart) {
@@ -271,28 +275,28 @@ export class ClassStudentsPerformanceComponent implements OnInit, AfterViewInit,
       const chart = am4core.create('grade-chartdiv', am4charts.XYChart);
 
       chart.data = [{
-        'grade': 'Grade A',
+        'grade': 'A',
         'students': 25
       }, {
-        'grade': 'Grade B1',
+        'grade': 'B1',
         'students': 15
       }, {
-        'grade': 'Grade B2',
+        'grade': 'B2',
         'students': 17
       }, {
-        'grade': 'Grade C1',
+        'grade': 'C1',
         'students': 30
       }, {
-        'grade': 'Grade C2',
+        'grade': 'C2',
         'students': 24
       }, {
-        'grade': 'Grade D',
+        'grade': 'D',
         'students': 9
       }, {
-        'grade': 'Grade E',
+        'grade': 'E',
         'students': 7
       }, {
-        'grade': 'Grade F',
+        'grade': 'F',
         'students': 3
       }];
 
@@ -381,6 +385,17 @@ export class ClassStudentsPerformanceComponent implements OnInit, AfterViewInit,
         }
       }
     }
+  }
+
+  clearFilter() {
+    this.selectedSubjects = null;
+    this.selectedSection = null;
+    this.selectedExamOrTest = null;
+    this.selectedAnalyzeType = 'GRADE';
+    this.disposeChart();
+    setTimeout(() => {
+      this.createAllSectionsBarChart();
+    });
   }
 
   ngOnDestroy() {

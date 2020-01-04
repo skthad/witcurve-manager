@@ -55,8 +55,14 @@ div.filters {
     color: #60C0FE;
     border: 1px solid grey;
     padding: 10px;
-    cursor: pointer;
     width: 100%;
+    position: relative;
+    .clear-filter-btn {
+      position: absolute;
+      top: 0;
+      right: 3px;
+      font-size: 12px;
+    }
   }
   .performance-filter-div-body {
     border: 1px solid grey;
