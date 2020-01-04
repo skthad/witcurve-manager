@@ -32,6 +32,7 @@ export class FeeTypeDialogComponent implements OnInit {
 
   feeTypeSelect(ev) {
    this.selectedFeeType = ev;
+   console.log(ev);
   }
 
   onSubmit() {

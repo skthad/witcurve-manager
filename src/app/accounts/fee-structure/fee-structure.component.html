@@ -82,7 +82,7 @@
               <td>
                 <ng-container *ngIf="!isSaved">
                   <mat-form-field>
-                  <input matInput placeholder="Amount" required type="number" min="0" (input)="getAmount($event)" [(ngModel)]="row.amount" appTwoDigitDecimaNumber>
+                  <input matInput placeholder="Amount" required type="number" min="0" (input)="getAmount($event)" [(ngModel)]="row.amount" >
                   <span matPrefix>₹&nbsp;</span>
                   <!--                <span matSuffix>.00</span>-->
                   </mat-form-field>

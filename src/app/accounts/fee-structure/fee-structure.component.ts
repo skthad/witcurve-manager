@@ -18,215 +18,11 @@ export class FeeStructureComponent implements OnInit {
   academicYearBySchoolInfo = [];
   classes = [];
 
-  allFeeTypes = [
-    // {
-    //   'createdBy': '1000-cbse-admin',
-    //   'createdDate': '2019-11-16T15:04:04Z',
-    //   'lastModifiedBy': '1000-cbse-admin',
-    //   'lastModifiedDate': '2019-11-16T17:00:51Z',
-    //   'id': 9,
-    //   'schoolInfoId': 1000,
-    //   'name': 'Installment-1',
-    //   'type': 'FEE_TYPE'
-    // },
-    // {
-    //   'createdBy': '1000-cbse-admin',
-    //   'createdDate': '2019-11-24T16:35:36Z',
-    //   'lastModifiedBy': '1000-cbse-admin',
-    //   'lastModifiedDate': '2019-11-24T16:35:36Z',
-    //   'id': 10,
-    //   'schoolInfoId': 1000,
-    //   'name': 'Installment-2',
-    //   'type': 'FEE_TYPE'
-    // },
-    // {
-    //   'createdBy': '1000-cbse-admin',
-    //   'createdDate': '2019-11-25T13:29:19Z',
-    //   'lastModifiedBy': '1000-cbse-admin',
-    //   'lastModifiedDate': '2019-11-25T13:29:19Z',
-    //   'id': 11,
-    //   'schoolInfoId': 1000,
-    //   'name': 'Installment-3',
-    //   'type': 'FEE_TYPE'
-    // },
-    // {
-    //   'createdBy': 'wcadmin',
-    //   'createdDate': '2019-12-16T15:36:49Z',
-    //   'lastModifiedBy': 'wcadmin',
-    //   'lastModifiedDate': '2019-12-16T15:37:14Z',
-    //   'id': 20,
-    //   'schoolInfoId': 1000,
-    //   'name': 'Installment-4',
-    //   'type': 'FEE_TYPE'
-    // }
-  ];
+  allFeeTypes = [];
 
-  allDescriptionTypes = [
-    // {
-    //   'createdBy': '1000-cbse-admin',
-    //   'createdDate': '2019-11-16T14:40:57Z',
-    //   'lastModifiedBy': '1000-cbse-admin',
-    //   'lastModifiedDate': '2019-11-16T14:40:57Z',
-    //   'id': 5,
-    //   'schoolInfoId': 1000,
-    //   'name': 'Description-1',
-    //   'type': 'FEE_DESCRIPTION'
-    // },
-    // {
-    //   'createdBy': '1000-cbse-admin',
-    //   'createdDate': '2019-11-16T14:44:39Z',
-    //   'lastModifiedBy': '1000-cbse-admin',
-    //   'lastModifiedDate': '2019-11-16T16:53:32Z',
-    //   'id': 8,
-    //   'schoolInfoId': 1000,
-    //   'name': 'Description-2',
-    //   'type': 'FEE_DESCRIPTION'
-    // },
-    // {
-    //   'createdBy': 'wcadmin',
-    //   'createdDate': '2019-12-16T15:35:49Z',
-    //   'lastModifiedBy': 'wcadmin',
-    //   'lastModifiedDate': '2019-12-16T15:35:49Z',
-    //   'id': 18,
-    //   'schoolInfoId': 1000,
-    //   'name': 'Description-3',
-    //   'type': 'FEE_DESCRIPTION'
-    // },
-    // {
-    //   'createdBy': 'wcadmin',
-    //   'createdDate': '2019-12-16T15:35:49Z',
-    //   'lastModifiedBy': 'wcadmin',
-    //   'lastModifiedDate': '2019-12-16T15:35:49Z',
-    //   'id': 19,
-    //   'schoolInfoId': 1000,
-    //   'name': 'Description-4',
-    //   'type': 'FEE_DESCRIPTION'
-    // },
-    // {
-    //   'createdBy': 'wcadmin',
-    //   'createdDate': '2019-12-16T15:38:22Z',
-    //   'lastModifiedBy': 'wcadmin',
-    //   'lastModifiedDate': '2019-12-16T15:38:46Z',
-    //   'id': 21,
-    //   'schoolInfoId': 1000,
-    //   'name': 'Description-5',
-    //   'type': 'FEE_DESCRIPTION'
-    // },
-    // {
-    //   'createdBy': '1000-cbse-admin',
-    //   'createdDate': '2019-12-17T10:25:31Z',
-    //   'lastModifiedBy': '1000-cbse-admin',
-    //   'lastModifiedDate': '2019-12-17T10:25:31Z',
-    //   'id': 22,
-    //   'schoolInfoId': 1000,
-    //   'name': 'Description-6',
-    //   'type': 'FEE_DESCRIPTION'
-    // },
-    // {
-    //   'createdBy': '1000-cbse-admin',
-    //   'createdDate': '2019-12-17T10:25:43Z',
-    //   'lastModifiedBy': '1000-cbse-admin',
-    //   'lastModifiedDate': '2019-12-17T10:25:43Z',
-    //   'id': 23,
-    //   'schoolInfoId': 1000,
-    //   'name': 'Description-7',
-    //   'type': 'FEE_DESCRIPTION'
-    // },
-    // {
-    //   'createdBy': '1000-cbse-admin',
-    //   'createdDate': '2019-12-17T10:25:50Z',
-    //   'lastModifiedBy': '1000-cbse-admin',
-    //   'lastModifiedDate': '2019-12-17T10:25:50Z',
-    //   'id': 24,
-    //   'schoolInfoId': 1000,
-    //   'name': 'Description-8',
-    //   'type': 'FEE_DESCRIPTION'
-    // },
-    // {
-    //   'createdBy': '1000-cbse-admin',
-    //   'createdDate': '2019-12-17T10:25:54Z',
-    //   'lastModifiedBy': '1000-cbse-admin',
-    //   'lastModifiedDate': '2019-12-17T10:25:54Z',
-    //   'id': 25,
-    //   'schoolInfoId': 1000,
-    //   'name': 'Description-9',
-    //   'type': 'FEE_DESCRIPTION'
-    // }
-  ];
+  allDescriptionTypes = [];
 
-  completeObject: any = [
-    // {
-    //   'createdBy': 'wcadmin',
-    //   'createdDate': '2019-12-19T09:28:44Z',
-    //   'lastModifiedBy': 'wcadmin',
-    //   'lastModifiedDate': '2019-12-19T09:28:44Z',
-    //   'id': 1,
-    //   'sessionId': 1000,
-    //   'feeTypeId': 9,
-    //   'feeTypeName': 'Installment-1',
-    //   'grade': 'IX',
-    //   'sessionFeeDescriptions': [
-    //     {
-    //       'createdBy': 'wcadmin',
-    //       'createdDate': '2019-12-19T09:28:44Z',
-    //       'lastModifiedBy': 'wcadmin',
-    //       'lastModifiedDate': '2019-12-19T09:28:44Z',
-    //       'id': 1,
-    //       'feeDescriptionId': 5,
-    //       'feeDescriptionName': 'Description-1',
-    //       'amount': 1000.0,
-    //       'required': true
-    //     },
-    //     {
-    //       'createdBy': 'wcadmin',
-    //       'createdDate': '2019-12-19T09:28:44Z',
-    //       'lastModifiedBy': 'wcadmin',
-    //       'lastModifiedDate': '2019-12-19T09:28:44Z',
-    //       'id': 2,
-    //       'feeDescriptionId': 8,
-    //       'feeDescriptionName': 'Description-2',
-    //       'amount': 2000.0,
-    //       'required': false
-    //     }
-    //   ],
-    //   'amount': 3000.0,
-    // },
-    // {
-    //   'createdBy': 'wcadmin',
-    //   'createdDate': '2019-12-19T09:28:44Z',
-    //   'lastModifiedBy': 'wcadmin',
-    //   'lastModifiedDate': '2019-12-19T09:28:44Z',
-    //   'id': 1,
-    //   'sessionId': 1000,
-    //   'feeTypeId': 10,
-    //   'feeTypeName': 'Installment-2',
-    //   'grade': 'IX',
-    //   'sessionFeeDescriptions': [
-    //     {
-    //       'createdBy': 'wcadmin',
-    //       'createdDate': '2019-12-19T09:28:44Z',
-    //       'lastModifiedBy': 'wcadmin',
-    //       'lastModifiedDate': '2019-12-19T09:28:44Z',
-    //       'id': 1,
-    //       'feeDescriptionId': 18,
-    //       'feeDescriptionName': 'Description-3',
-    //       'amount': 10.0,
-    //       'required': true
-    //     },
-    //     {
-    //       'createdBy': 'wcadmin',
-    //       'createdDate': '2019-12-19T09:28:44Z',
-    //       'lastModifiedBy': 'wcadmin',
-    //       'lastModifiedDate': '2019-12-19T09:28:44Z',
-    //       'id': 2,
-    //       'feeDescriptionId': 19,
-    //       'amount': 20.0,
-    //       'required': true
-    //     }
-    //   ],
-    //   'amount': 30.0
-    // },
-  ];
+  completeObject: any = [];
 
   @Input() userContext;
   @Input() schoolInfoId;
@@ -240,7 +36,7 @@ export class FeeStructureComponent implements OnInit {
   showFeeContainer = false;
   disableAddType = false;
   showDescriptionBox = false;
-  selectedFeeTypeInLC;
+  selectedFeeTypeInLC; // which fee type is selected to  show in descblock
   existingFeeTypeDescRows = []; // to store table rows
   existingDescIds = [];
   selectedDescId: number = undefined;
@@ -254,6 +50,7 @@ export class FeeStructureComponent implements OnInit {
   isSaved = true;
   activefee = false;
   totalAmount = 0;
+  sendData = [];
 
 
 
@@ -273,7 +70,7 @@ export class FeeStructureComponent implements OnInit {
       this.schoolInfoId = localStorage.getItem('schoolInfoId');
     }
 
-    this.accountsService.getAcademicSessionBySchoolInfo(this.schoolInfoId).subscribe(data => {
+    this.accountsService.getAcademicSessionsBySchoolInfo(this.schoolInfoId).subscribe(data => {
       this.academicYearBySchoolInfo = data;
       this.getYears(); // initilize years array
     });
@@ -300,7 +97,6 @@ export class FeeStructureComponent implements OnInit {
       // to remove up coming years
       if (this.years[i].currentYear > (new Date()).getFullYear()) {
         this.years.pop();
-        console.log(this.years);
       }
     }
     this.accountsService.getStandardListBySchoolInfoId(this.schoolInfoId).subscribe(data => {
@@ -311,6 +107,11 @@ export class FeeStructureComponent implements OnInit {
 
   selectedYearChanged(yearId) {
     this.selectedYearId = yearId;
+    if (this.displayAddType) {
+      this.displayAddType = false;
+      this.showFeeContainer = false;
+      this.selectedGradeId = null;
+    }
     this.showGrade = true;
   }
 
@@ -327,9 +128,11 @@ export class FeeStructureComponent implements OnInit {
 
   selectedClassChanged(ev) {
     this.selectedGradeId = ev;
-    this.accountsService.getByAcademicSessionIdAndGrade(this.schoolInfoId, this.selectedGradeId).subscribe(data => {
+    this.accountsService.getByAcademicSessionIdAndGrade(this.selectedYearId, this.selectedGradeId).subscribe(data => {
       this.completeObject = data;
     });
+    this.selectedFeeTypeInLC = null;
+    this.showDescriptionBox = false;
     this.displayAddType = true;
     this.showFeeContainer = true;
   }
@@ -361,26 +164,40 @@ export class FeeStructureComponent implements OnInit {
         this.activefee = true;
       }
     }
-    this.getExistingDescIds();
+    // this.getExistingDescIds();
   }
 
-  getExistingDescIds() {
-    for (let i = 0; i < this.existingFeeTypeDescRows.length; i++) {
-      this.existingDescIds.push(this.existingFeeTypeDescRows[i].feeDescriptionId);
-    }
-  }
+  // getExistingDescIds() {
+  //   for (let i = 0; i < this.existingFeeTypeDescRows.length; i++) {
+  //     this.existingDescIds.push(this.existingFeeTypeDescRows[i].feeDescriptionId);
+  //   }
+  // }
 
   addDescRow() {
     let lastRow;
     for (let i = 0; i < this.completeObject.length; i++) {
       if (this.completeObject[i].feeTypeId === this.selectedFeeTypeInLC) {
+        if (this.completeObject[i].sessionFeeDescriptions.length > 1) {
         lastRow = this.completeObject[i].sessionFeeDescriptions.length;
         if (this.completeObject[i].sessionFeeDescriptions[lastRow - 1].feeDescriptionId &&
           this.completeObject[i].sessionFeeDescriptions[lastRow - 1].amount) {
           this.existingFeeTypeDescRows.push({
-            'feeDescriptionId': this.selectedDescId,
-            'amount': this.amount,
-            'required': this.requied
+            // 'feeDescriptionId': this.selectedDescId,
+            // 'amount': this.amount,
+            // 'required': this.requied
+            'feeDescriptionId': null,
+            'amount': null,
+            'required': false
+          });
+        }
+        } else {
+          this.existingFeeTypeDescRows.push({
+            // 'feeDescriptionId': this.selectedDescId,
+            // 'amount': this.amount,
+            // 'required': this.requied
+            'feeDescriptionId': null,
+            'amount': null,
+            'required': false
           });
         }
       }
@@ -388,15 +205,36 @@ export class FeeStructureComponent implements OnInit {
   }
 
   getSelectedDescId(ev) {
-    this.selectedDescId = ev.id;
+    let lastRow;
+    for (let i = 0; i < this.existingFeeTypeDescRows.length; i++) {
+      // if (this.completeObject[i].feeTypeId === this.selectedFeeTypeInLC) {
+        lastRow = this.existingFeeTypeDescRows.length;
+        this.existingFeeTypeDescRows[lastRow].feeDescriptionId = ev.id;
+      // }
+    }
+    // this.selectedDescId = ev.id;
   }
 
   getAmount(ev) {
-      this.amount = Number(ev.data);
+    let lastRow;
+    for (let i = 0; i < this.completeObject.length; i++) {
+      if (this.completeObject[i].feeTypeId === this.selectedFeeTypeInLC) {
+        lastRow = this.completeObject[i].sessionFeeDescriptions.length;
+        this.completeObject[i].sessionFeeDescriptions[lastRow].amount = ev.data;
+      }
+    }
+      // this.amount = Number(ev.data);
   }
 
   onChecked(ev) {
-    this.requied = ev.checked;
+    let lastRow;
+    for (let i = 0; i < this.completeObject.length; i++) {
+      if (this.completeObject[i].feeTypeId === this.selectedFeeTypeInLC) {
+        lastRow = this.completeObject[i].sessionFeeDescriptions.length;
+        this.completeObject[i].sessionFeeDescriptions[lastRow].required = ev.checked;
+      }
+    }
+    // this.requied = ev.checked;
   }
 
   getFeeTypeFromDescription(ev) {
@@ -430,10 +268,17 @@ export class FeeStructureComponent implements OnInit {
           this.completeObject[i].sessionFeeDescriptions = this.existingFeeTypeDescRows;
           this.getTotalAmount();
           this.completeObject[i].amount = Number(this.totalAmount);
+          this.sendData[0] = this.completeObject[i];
+          this.accountsService.saveOrUpdate(this.selectedGradeId, this.selectedYearId, this.sendData).subscribe(() => {
+            this.toastr.success('Saved', 'Success');
+            this.toastr.error('Saved', 'Success');
+          });
+          this.accountsService.getByAcademicSessionIdAndGrade(this.selectedYearId, this.selectedGradeId).subscribe(data => {
+            this.completeObject = data;
+          });
           this.totalAmount = 0;
         }
       }
-      this.toastr.success('Saved', 'Success');
       this.isSaved = !this.isSaved;
     }
     console.log(this.completeObject);
