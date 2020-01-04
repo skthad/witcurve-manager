@@ -34,7 +34,7 @@ div.filters {
         height: 100%;
       }
       .grade-chart-legend {
-        flex: 0 0 300px;
+        flex: 0 0 275px;
       }
     }
   }
@@ -66,7 +66,7 @@ div.filters {
   }
   .performance-filter-div-body {
     border: 1px solid grey;
-    padding: 10px;
+    padding: 10px 0 10px 10px;
     height: calc(100% - 55px);
   }
   .filter-part-1 {
@@ -81,7 +81,6 @@ div.filters {
     }
   }
   .filter-part-2 {
-    //overflow-y: auto;
     height: calc(50% - 8px);
     margin-top: 16px;
     display: flex;
@@ -95,6 +94,7 @@ div.filters {
   .filter-options-div {
     height: calc(100% - 20px);
     overflow-y: auto;
+    overflow-x: hidden;
   }
   .mat-radio-button {
     margin: 3px 0;
