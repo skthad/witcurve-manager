@@ -6,7 +6,6 @@ import {MAT_DIALOG_DATA, MatDialogRef} from '@angular/material';
   templateUrl: './Fee-TypeDialog.component.html',
 })
 
-
 export class FeeTypeDialogComponent implements OnInit {
  allFeeTypes;
  academicSessionAndGrade: any;
@@ -21,7 +20,6 @@ export class FeeTypeDialogComponent implements OnInit {
    this.allFeeTypes = this.data.allFeeTypes;
    this.academicSessionAndGrade = this.data.academicSessionAndGrade;
     this.getFeeExistingId();
-    // console.log(this.academicSessionAndGrade);
   }
 
   getFeeExistingId() {

@@ -5,7 +5,6 @@ import {FeeTypeDialogComponent} from './Fee-Type-Dialog/Fee-TypeDialog.component
 import {AuthenticationService} from '../../_service/auth.service';
 import {Router} from '@angular/router';
 import {ToastrService} from 'ngx-toastr';
-import {TwoDigitDecimaNumberDirective} from '../../shared/directives/limt-two-decimals.directive';
 import {AccountsService} from '../../_service/accounts.service';
 
 @Component({
@@ -19,9 +18,7 @@ export class FeeStructureComponent implements OnInit {
   classes = [];
 
   allFeeTypes = [];
-
   allDescriptionTypes = [];
-
   academicSessionAndGrade: any = [];
 
   @Input() userContext;
@@ -45,8 +42,6 @@ export class FeeStructureComponent implements OnInit {
   isSaved = true;
   activefee = false;
   sendData = [];
-
-
 
   constructor(public dialog: MatDialog,
               private authenticationService: AuthenticationService,
