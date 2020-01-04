@@ -21,6 +21,7 @@ export class ClassStudentsPerformanceComponent implements OnInit, AfterViewInit,
   classesNames: any;
   selectedSection;
   selectedSubjects;
+  metricSelected = 'EXAM';
   selectedExamOrTest;
   selectedAnalyzeType = 'GRADE';
   studentExamData = [
@@ -388,6 +389,7 @@ export class ClassStudentsPerformanceComponent implements OnInit, AfterViewInit,
   }
 
   clearFilter() {
+    this.metricSelected = 'EXAM';
     this.selectedSubjects = null;
     this.selectedSection = null;
     this.selectedExamOrTest = null;

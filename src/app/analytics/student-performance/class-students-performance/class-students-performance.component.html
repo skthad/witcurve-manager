@@ -55,15 +55,37 @@
         </div>
       </div>
       <div class="filter-part-2">
-        <div class="section-filter">
-          <div class="filter-header">Exams/Tests</div>
-          <mat-radio-group [(ngModel)]="selectedExamOrTest">
-            <mat-radio-button class="margin-top-10 margin-bottom-10" style="display: block" value="1">Unit Test 1</mat-radio-button>
-            <mat-radio-button class="margin-top-10 margin-bottom-10" style="display: block" value="2">Unit Test 2</mat-radio-button>
-            <mat-radio-button class="margin-top-10 margin-bottom-10" style="display: block" value="3">Quarterly</mat-radio-button>
-            <mat-radio-button class="margin-top-10 margin-bottom-10" style="display: block" value="4">Unit Test 3</mat-radio-button>
-            <mat-radio-button class="margin-top-10 margin-bottom-10" style="display: block" value="5">Half-Yearly</mat-radio-button>
+        <div class="metric-type-filter">
+          <div class="filter-header" style="visibility: hidden;">Type</div>
+          <mat-radio-group [(ngModel)]="metricSelected">
+            <mat-radio-button class="margin-top-10 margin-bottom-10" style="display: block" value="EXAM">Exam</mat-radio-button>
+            <mat-radio-button class="margin-top-10 margin-bottom-10" style="display: block" value="PERIODIC_TEST">Periodic Test</mat-radio-button>
+            <ng-container *ngIf="selectedSection">
+              <mat-radio-button class="margin-top-10 margin-bottom-10" style="display: block" value="TEST">Test</mat-radio-button>
+              <mat-radio-button class="margin-top-10 margin-bottom-10" style="display: block" value="ASSIGNMENT">Assignment</mat-radio-button>
+            </ng-container>
           </mat-radio-group>
+        </div>
+        <div class="metric-filter">
+          <ng-container *ngIf="metricSelected === 'EXAM'">
+            <div class="filter-header">Exams</div>
+            <mat-radio-group [(ngModel)]="selectedExamOrTest">
+              <mat-radio-button class="margin-top-10 margin-bottom-10" style="display: block" value="1">Unit Test 1</mat-radio-button>
+              <mat-radio-button class="margin-top-10 margin-bottom-10" style="display: block" value="2">Unit Test 2</mat-radio-button>
+              <mat-radio-button class="margin-top-10 margin-bottom-10" style="display: block" value="3">Quarterly</mat-radio-button>
+              <mat-radio-button class="margin-top-10 margin-bottom-10" style="display: block" value="4">Unit Test 3</mat-radio-button>
+              <mat-radio-button class="margin-top-10 margin-bottom-10" style="display: block" value="5">Half-Yearly</mat-radio-button>
+            </mat-radio-group>
+          </ng-container>
+          <ng-container *ngIf="metricSelected === 'PERIODIC_TEST'">
+            <div class="filter-header">Tests</div>
+            <mat-radio-group [(ngModel)]="selectedExamOrTest">
+              <mat-radio-button class="margin-top-10 margin-bottom-10" style="display: block" value="1">Periodic Test 1</mat-radio-button>
+              <mat-radio-button class="margin-top-10 margin-bottom-10" style="display: block" value="2">Periodic Test 2</mat-radio-button>
+              <mat-radio-button class="margin-top-10 margin-bottom-10" style="display: block" value="4">Periodic Test 3</mat-radio-button>
+            </mat-radio-group>
+          </ng-container>
+
         </div>
       </div>
     </div>

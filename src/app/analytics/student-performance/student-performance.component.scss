@@ -40,13 +40,13 @@ div.filters {
   }
   .class-student-filter-div {
     flex: 0 0 275px;
-    min-height: 500px;
+    min-height: 550px;
     height: calc(100vh - 175px);
     max-height: 700px;
   }
   #chartdiv {
     width: 100%;
-    min-height: 500px;
+    min-height: 550px;
     height: calc(100vh - 175px);
     max-height: 700px;
   }
@@ -84,8 +84,12 @@ div.filters {
     overflow-y: auto;
     height: calc(50% - 5px);
     margin-top: 10px;
+    display: flex;
     .filter-header {
       font-weight: bold;
+    }
+    .metric-type-filter, .metric-filter {
+      flex: 1;
     }
   }
 }
