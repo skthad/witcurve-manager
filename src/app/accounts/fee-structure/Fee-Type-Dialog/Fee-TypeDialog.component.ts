@@ -6,10 +6,10 @@ import {MAT_DIALOG_DATA, MatDialogRef} from '@angular/material';
   templateUrl: './Fee-TypeDialog.component.html',
 })
 
-
 export class FeeTypeDialogComponent implements OnInit {
  allFeeTypes;
- feeNames = [];
+ academicSessionAndGrade: any;
+ existingFeeId = [];
  selectedFeeType;
 
  constructor(public dialogRef: MatDialogRef<FeeTypeDialogComponent>,
@@ -18,20 +18,19 @@ export class FeeTypeDialogComponent implements OnInit {
 
   ngOnInit() {
    this.allFeeTypes = this.data.allFeeTypes;
-    this.getFeeTypeNames();
+   this.academicSessionAndGrade = this.data.academicSessionAndGrade;
+    this.getFeeExistingId();
   }
 
- getFeeTypeNames() {
-    for (let i = 0 ; i < this.allFeeTypes.length ; i++) {
-      this.feeNames[i] = {
-        fee_type : this.allFeeTypes[i].name,
-        fee_type_id : this.allFeeTypes[i].id,
-      };
-    }
+  getFeeExistingId() {
+  for (let i = 0; i < this.academicSessionAndGrade.length; i++) {
+    this.existingFeeId.push(this.academicSessionAndGrade[i].feeTypeId);
   }
+ }
 
   feeTypeSelect(ev) {
-    this.selectedFeeType = ev;
+   this.selectedFeeType = ev;
+   console.log(ev);
   }
 
   onSubmit() {

@@ -4,6 +4,8 @@ import { MatDialog } from '@angular/material/dialog';
 import {FeeTypeDialogComponent} from './Fee-Type-Dialog/Fee-TypeDialog.component';
 import {AuthenticationService} from '../../_service/auth.service';
 import {Router} from '@angular/router';
+import {ToastrService} from 'ngx-toastr';
+import {AccountsService} from '../../_service/accounts.service';
 
 @Component({
   selector: 'app-structure',
@@ -12,652 +14,40 @@ import {Router} from '@angular/router';
 })
 
 export class FeeStructureComponent implements OnInit {
-  academicYearBySchoolInfo = [
-    {
-      'createdBy': 'wcadmin',
-      'createdDate': '2019-12-18T10:11:27Z',
-      'lastModifiedBy': 'wcadmin',
-      'lastModifiedDate': '2019-12-18T10:11:27Z',
-      'id': 1005,
-      'startDate': '2018-03-02',
-      'schoolInfo': {
-        'createdDate': '2019-12-18T10:11:33.560Z',
-        'lastModifiedDate': '2019-12-18T10:11:33.560Z',
-        'id': 1000,
-        'school': {
-          'createdDate': '2019-12-18T10:11:33.560Z',
-          'lastModifiedDate': '2019-12-18T10:11:33.560Z',
-          'id': 1000,
-          'primaryBranch': false
-        },
-        'primaryBoard': false
-      },
-      'active': true
-    },
-    {
-      'createdBy': 'wcadmin',
-      'createdDate': '2019-03-24T15:18:24Z',
-      'lastModifiedBy': 'wcadmin',
-      'lastModifiedDate': '2019-03-24T15:18:24Z',
-      'id': 1000,
-      'startDate': '2019-03-01',
-      'schoolInfo': {
-        'createdDate': '2019-12-18T10:11:33.560Z',
-        'lastModifiedDate': '2019-12-18T10:11:33.560Z',
-        'id': 1000,
-        'school': {
-          'createdDate': '2019-12-18T10:11:33.560Z',
-          'lastModifiedDate': '2019-12-18T10:11:33.560Z',
-          'id': 1000,
-          'primaryBranch': false
-        },
-        'primaryBoard': false
-      },
-      'active': false
-    },
-    {
-      'createdBy': 'wcadmin',
-      'createdDate': '2019-03-24T15:26:08Z',
-      'lastModifiedBy': 'wcadmin',
-      'lastModifiedDate': '2019-03-24T15:26:08Z',
-      'id': 1002,
-      'startDate': '2020-03-15',
-      'schoolInfo': {
-        'createdDate': '2019-12-18T10:11:33.560Z',
-        'lastModifiedDate': '2019-12-18T10:11:33.560Z',
-        'id': 1000,
-        'school': {
-          'createdDate': '2019-12-18T10:11:33.560Z',
-          'lastModifiedDate': '2019-12-18T10:11:33.560Z',
-          'id': 1000,
-          'primaryBranch': false
-        },
-        'primaryBoard': false
-      },
-      'active': false
-    }
-  ];
-  classes = [
-    {
-      'createdBy': '1000-cbse-admin',
-      'createdDate': '2019-06-02T19:24:41Z',
-      'lastModifiedBy': '1000-cbse-admin',
-      'lastModifiedDate': '2019-06-02T19:24:41Z',
-      'id': 1039,
-      'schoolInfo': {
-        'createdDate': '2019-12-20T09:43:33.823Z',
-        'lastModifiedDate': '2019-12-20T09:43:33.823Z',
-        'id': 1000,
-        'school': {
-          'createdDate': '2019-12-20T09:43:33.823Z',
-          'lastModifiedDate': '2019-12-20T09:43:33.823Z',
-          'id': 1000,
-          'primaryBranch': false
-        },
-        'primaryBoard': false
-      },
-      'grade': 'NURSERY',
-      'section': 'A',
-      'active': true
-    },
-    {
-      'createdBy': '1000-cbse-admin',
-      'createdDate': '2019-12-04T11:39:14Z',
-      'lastModifiedBy': '1000-cbse-admin',
-      'lastModifiedDate': '2019-12-04T11:39:14Z',
-      'id': 1062,
-      'schoolInfo': {
-        'createdDate': '2019-12-20T09:43:33.823Z',
-        'lastModifiedDate': '2019-12-20T09:43:33.823Z',
-        'id': 1000,
-        'school': {
-          'createdDate': '2019-12-20T09:43:33.823Z',
-          'lastModifiedDate': '2019-12-20T09:43:33.823Z',
-          'id': 1000,
-          'primaryBranch': false
-        },
-        'primaryBoard': false
-      },
-      'grade': 'LKG',
-      'section': 'A',
-      'active': true
-    },
-    {
-      'createdBy': '1000-cbse-admin',
-      'createdDate': '2019-03-24T19:24:11Z',
-      'lastModifiedBy': '1000-cbse-admin',
-      'lastModifiedDate': '2019-03-24T19:24:11Z',
-      'id': 1001,
-      'schoolInfo': {
-        'createdDate': '2019-12-20T09:43:33.823Z',
-        'lastModifiedDate': '2019-12-20T09:43:33.823Z',
-        'id': 1000,
-        'school': {
-          'createdDate': '2019-12-20T09:43:33.823Z',
-          'lastModifiedDate': '2019-12-20T09:43:33.823Z',
-          'id': 1000,
-          'primaryBranch': false
-        },
-        'primaryBoard': false
-      },
-      'grade': 'LKG',
-      'section': 'B',
-      'active': true
-    },
-    {
-      'createdBy': '1000-cbse-admin',
-      'createdDate': '2019-04-09T16:33:59Z',
-      'lastModifiedBy': '1000-cbse-admin',
-      'lastModifiedDate': '2019-12-02T18:16:55Z',
-      'id': 1010,
-      'schoolInfo': {
-        'createdDate': '2019-12-20T09:43:33.823Z',
-        'lastModifiedDate': '2019-12-20T09:43:33.823Z',
-        'id': 1000,
-        'school': {
-          'createdDate': '2019-12-20T09:43:33.823Z',
-          'lastModifiedDate': '2019-12-20T09:43:33.823Z',
-          'id': 1000,
-          'primaryBranch': false
-        },
-        'primaryBoard': false
-      },
-      'grade': 'UKG',
-      'section': 'B',
-      'active': true
-    },
-    {
-      'createdBy': '1000-cbse-admin',
-      'createdDate': '2019-04-22T15:09:44Z',
-      'lastModifiedBy': '1000-cbse-admin',
-      'lastModifiedDate': '2019-04-22T15:09:44Z',
-      'id': 1012,
-      'schoolInfo': {
-        'createdDate': '2019-12-20T09:43:33.823Z',
-        'lastModifiedDate': '2019-12-20T09:43:33.823Z',
-        'id': 1000,
-        'school': {
-          'createdDate': '2019-12-20T09:43:33.823Z',
-          'lastModifiedDate': '2019-12-20T09:43:33.823Z',
-          'id': 1000,
-          'primaryBranch': false
-        },
-        'primaryBoard': false
-      },
-      'grade': 'I',
-      'section': 'A',
-      'active': true
-    },
-    {
-      'createdBy': '1000-cbse-admin',
-      'createdDate': '2019-04-07T07:28:15Z',
-      'lastModifiedBy': '1000-cbse-admin',
-      'lastModifiedDate': '2019-04-07T07:28:15Z',
-      'id': 1008,
-      'schoolInfo': {
-        'createdDate': '2019-12-20T09:43:33.823Z',
-        'lastModifiedDate': '2019-12-20T09:43:33.823Z',
-        'id': 1000,
-        'school': {
-          'createdDate': '2019-12-20T09:43:33.823Z',
-          'lastModifiedDate': '2019-12-20T09:43:33.823Z',
-          'id': 1000,
-          'primaryBranch': false
-        },
-        'primaryBoard': false
-      },
-      'grade': 'II',
-      'section': 'A',
-      'active': true
-    },
-    {
-      'createdBy': '1000-cbse-admin',
-      'createdDate': '2019-03-24T19:25:00Z',
-      'lastModifiedBy': '1000-cbse-admin',
-      'lastModifiedDate': '2019-03-28T19:18:57Z',
-      'id': 1005,
-      'schoolInfo': {
-        'createdDate': '2019-12-20T09:43:33.823Z',
-        'lastModifiedDate': '2019-12-20T09:43:33.823Z',
-        'id': 1000,
-        'school': {
-          'createdDate': '2019-12-20T09:43:33.823Z',
-          'lastModifiedDate': '2019-12-20T09:43:33.823Z',
-          'id': 1000,
-          'primaryBranch': false
-        },
-        'primaryBoard': false
-      },
-      'grade': 'III',
-      'section': 'A',
-      'classTeacherId': 1011,
-      'active': true
-    },
-    {
-      'createdBy': '1000-cbse-admin',
-      'createdDate': '2019-05-01T08:50:07Z',
-      'lastModifiedBy': '1000-cbse-admin',
-      'lastModifiedDate': '2019-05-01T08:50:07Z',
-      'id': 1017,
-      'schoolInfo': {
-        'createdDate': '2019-12-20T09:43:33.823Z',
-        'lastModifiedDate': '2019-12-20T09:43:33.823Z',
-        'id': 1000,
-        'school': {
-          'createdDate': '2019-12-20T09:43:33.823Z',
-          'lastModifiedDate': '2019-12-20T09:43:33.823Z',
-          'id': 1000,
-          'primaryBranch': false
-        },
-        'primaryBoard': false
-      },
-      'grade': 'IV',
-      'section': 'A',
-      'active': true
-    },
-    {
-      'createdBy': '1000-cbse-admin',
-      'createdDate': '2019-05-06T13:06:44Z',
-      'lastModifiedBy': '1000-cbse-admin',
-      'lastModifiedDate': '2019-05-20T09:05:36Z',
-      'id': 1018,
-      'schoolInfo': {
-        'createdDate': '2019-12-20T09:43:33.823Z',
-        'lastModifiedDate': '2019-12-20T09:43:33.823Z',
-        'id': 1000,
-        'school': {
-          'createdDate': '2019-12-20T09:43:33.823Z',
-          'lastModifiedDate': '2019-12-20T09:43:33.823Z',
-          'id': 1000,
-          'primaryBranch': false
-        },
-        'primaryBoard': false
-      },
-      'grade': 'V',
-      'section': 'A',
-      'classTeacherId': 1005,
-      'active': true
-    },
-    {
-      'createdBy': '1000-cbse-admin',
-      'createdDate': '2019-05-06T13:06:56Z',
-      'lastModifiedBy': '1000-cbse-admin',
-      'lastModifiedDate': '2019-05-06T13:06:56Z',
-      'id': 1019,
-      'schoolInfo': {
-        'createdDate': '2019-12-20T09:43:33.823Z',
-        'lastModifiedDate': '2019-12-20T09:43:33.823Z',
-        'id': 1000,
-        'school': {
-          'createdDate': '2019-12-20T09:43:33.823Z',
-          'lastModifiedDate': '2019-12-20T09:43:33.823Z',
-          'id': 1000,
-          'primaryBranch': false
-        },
-        'primaryBoard': false
-      },
-      'grade': 'V',
-      'section': 'B',
-      'active': true
-    },
-    {
-      'createdBy': '1000-cbse-admin',
-      'createdDate': '2019-05-18T09:15:36Z',
-      'lastModifiedBy': '1000-cbse-admin',
-      'lastModifiedDate': '2019-05-18T10:22:52Z',
-      'id': 1022,
-      'schoolInfo': {
-        'createdDate': '2019-12-20T09:43:33.823Z',
-        'lastModifiedDate': '2019-12-20T09:43:33.823Z',
-        'id': 1000,
-        'school': {
-          'createdDate': '2019-12-20T09:43:33.823Z',
-          'lastModifiedDate': '2019-12-20T09:43:33.823Z',
-          'id': 1000,
-          'primaryBranch': false
-        },
-        'primaryBoard': false
-      },
-      'grade': 'V',
-      'section': 'C',
-      'classTeacherId': 1040,
-      'active': true
-    },
-    {
-      'createdBy': '1000-cbse-admin',
-      'createdDate': '2019-05-12T15:44:40Z',
-      'lastModifiedBy': '1000-cbse-admin',
-      'lastModifiedDate': '2019-07-02T13:14:10Z',
-      'id': 1020,
-      'schoolInfo': {
-        'createdDate': '2019-12-20T09:43:33.823Z',
-        'lastModifiedDate': '2019-12-20T09:43:33.823Z',
-        'id': 1000,
-        'school': {
-          'createdDate': '2019-12-20T09:43:33.823Z',
-          'lastModifiedDate': '2019-12-20T09:43:33.823Z',
-          'id': 1000,
-          'primaryBranch': false
-        },
-        'primaryBoard': false
-      },
-      'grade': 'VI',
-      'section': 'A',
-      'classTeacherId': 1012,
-      'active': true
-    },
-    {
-      'createdBy': '1000-cbse-admin',
-      'createdDate': '2019-05-20T16:09:56Z',
-      'lastModifiedBy': '1000-cbse-admin',
-      'lastModifiedDate': '2019-05-20T16:09:56Z',
-      'id': 1024,
-      'schoolInfo': {
-        'createdDate': '2019-12-20T09:43:33.823Z',
-        'lastModifiedDate': '2019-12-20T09:43:33.823Z',
-        'id': 1000,
-        'school': {
-          'createdDate': '2019-12-20T09:43:33.823Z',
-          'lastModifiedDate': '2019-12-20T09:43:33.823Z',
-          'id': 1000,
-          'primaryBranch': false
-        },
-        'primaryBoard': false
-      },
-      'grade': 'VII',
-      'section': 'A',
-      'active': true
-    },
-    {
-      'createdBy': '1000-cbse-admin',
-      'createdDate': '2019-03-24T19:24:49Z',
-      'lastModifiedBy': '1000-cbse-admin',
-      'lastModifiedDate': '2019-03-24T19:24:49Z',
-      'id': 1004,
-      'schoolInfo': {
-        'createdDate': '2019-12-20T09:43:33.823Z',
-        'lastModifiedDate': '2019-12-20T09:43:33.823Z',
-        'id': 1000,
-        'school': {
-          'createdDate': '2019-12-20T09:43:33.823Z',
-          'lastModifiedDate': '2019-12-20T09:43:33.823Z',
-          'id': 1000,
-          'primaryBranch': false
-        },
-        'primaryBoard': false
-      },
-      'grade': 'VIII',
-      'section': 'A',
-      'active': true
-    },
-    {
-      'createdBy': '1000-cbse-admin',
-      'createdDate': '2019-05-19T13:40:37Z',
-      'lastModifiedBy': '1000-cbse-admin',
-      'lastModifiedDate': '2019-12-10T10:00:03Z',
-      'id': 1023,
-      'schoolInfo': {
-        'createdDate': '2019-12-20T09:43:33.823Z',
-        'lastModifiedDate': '2019-12-20T09:43:33.823Z',
-        'id': 1000,
-        'school': {
-          'createdDate': '2019-12-20T09:43:33.823Z',
-          'lastModifiedDate': '2019-12-20T09:43:33.823Z',
-          'id': 1000,
-          'primaryBranch': false
-        },
-        'primaryBoard': false
-      },
-      'grade': 'IX',
-      'section': 'A',
-      'classTeacherId': 1043,
-      'active': true
-    },
-    {
-      'createdBy': '1000-cbse-admin',
-      'createdDate': '2019-03-24T19:24:22Z',
-      'lastModifiedBy': '1000-cbse-admin',
-      'lastModifiedDate': '2019-12-13T08:48:08Z',
-      'id': 1002,
-      'schoolInfo': {
-        'createdDate': '2019-12-20T09:43:33.823Z',
-        'lastModifiedDate': '2019-12-20T09:43:33.823Z',
-        'id': 1000,
-        'school': {
-          'createdDate': '2019-12-20T09:43:33.823Z',
-          'lastModifiedDate': '2019-12-20T09:43:33.823Z',
-          'id': 1000,
-          'primaryBranch': false
-        },
-        'primaryBoard': false
-      },
-      'grade': 'X',
-      'section': 'A',
-      'classTeacherId': 1015,
-      'active': true
-    },
-    {
-      'createdBy': '1000-cbse-admin',
-      'createdDate': '2019-03-28T17:16:52Z',
-      'lastModifiedBy': '1000-cbse-admin',
-      'lastModifiedDate': '2019-04-22T17:45:40Z',
-      'id': 1006,
-      'schoolInfo': {
-        'createdDate': '2019-12-20T09:43:33.823Z',
-        'lastModifiedDate': '2019-12-20T09:43:33.823Z',
-        'id': 1000,
-        'school': {
-          'createdDate': '2019-12-20T09:43:33.823Z',
-          'lastModifiedDate': '2019-12-20T09:43:33.823Z',
-          'id': 1000,
-          'primaryBranch': false
-        },
-        'primaryBoard': false
-      },
-      'grade': 'X',
-      'section': 'B',
-      'active': true
-    },
-    {
-      'createdBy': '1000-cbse-admin',
-      'createdDate': '2019-09-15T16:24:31Z',
-      'lastModifiedBy': '1000-cbse-admin',
-      'lastModifiedDate': '2019-09-15T16:24:31Z',
-      'id': 1059,
-      'schoolInfo': {
-        'createdDate': '2019-12-20T09:43:33.823Z',
-        'lastModifiedDate': '2019-12-20T09:43:33.823Z',
-        'id': 1000,
-        'school': {
-          'createdDate': '2019-12-20T09:43:33.823Z',
-          'lastModifiedDate': '2019-12-20T09:43:33.823Z',
-          'id': 1000,
-          'primaryBranch': false
-        },
-        'primaryBoard': false
-      },
-      'grade': 'XI',
-      'section': 'A',
-      'active': true
-    },
-    {
-      'createdBy': '1000-cbse-admin',
-      'createdDate': '2019-09-15T16:24:39Z',
-      'lastModifiedBy': '1000-cbse-admin',
-      'lastModifiedDate': '2019-09-15T16:24:39Z',
-      'id': 1060,
-      'schoolInfo': {
-        'createdDate': '2019-12-20T09:43:33.823Z',
-        'lastModifiedDate': '2019-12-20T09:43:33.823Z',
-        'id': 1000,
-        'school': {
-          'createdDate': '2019-12-20T09:43:33.823Z',
-          'lastModifiedDate': '2019-12-20T09:43:33.823Z',
-          'id': 1000,
-          'primaryBranch': false
-        },
-        'primaryBoard': false
-      },
-      'grade': 'XI',
-      'section': 'B',
-      'active': true
-    }
-  ];
+  academicYearBySchoolInfo = [];
+  classes = [];
 
-  allFeeTypes = [
-    {
-      'createdBy': '1000-cbse-admin',
-      'createdDate': '2019-11-16T15:04:04Z',
-      'lastModifiedBy': '1000-cbse-admin',
-      'lastModifiedDate': '2019-11-16T17:00:51Z',
-      'id': 9,
-      'schoolInfoId': 1000,
-      'name': 'Admission',
-      'type': 'FEE_TYPE'
-    },
-    {
-      'createdBy': '1000-cbse-admin',
-      'createdDate': '2019-11-24T16:35:36Z',
-      'lastModifiedBy': '1000-cbse-admin',
-      'lastModifiedDate': '2019-11-24T16:35:36Z',
-      'id': 10,
-      'schoolInfoId': 1000,
-      'name': 'test',
-      'type': 'FEE_TYPE'
-    },
-    {
-      'createdBy': '1000-cbse-admin',
-      'createdDate': '2019-11-25T13:29:19Z',
-      'lastModifiedBy': '1000-cbse-admin',
-      'lastModifiedDate': '2019-11-25T13:29:19Z',
-      'id': 11,
-      'schoolInfoId': 1000,
-      'name': 'qtest',
-      'type': 'FEE_TYPE'
-    },
-    {
-      'createdBy': 'wcadmin',
-      'createdDate': '2019-12-16T15:36:49Z',
-      'lastModifiedBy': 'wcadmin',
-      'lastModifiedDate': '2019-12-16T15:37:14Z',
-      'id': 20,
-      'schoolInfoId': 1000,
-      'name': 'Fee Type 2',
-      'type': 'FEE_TYPE'
-    }
-  ];
-
-  allDescriptionTypes = [
-    {
-      'createdBy': '1000-cbse-admin',
-      'createdDate': '2019-11-16T14:40:57Z',
-      'lastModifiedBy': '1000-cbse-admin',
-      'lastModifiedDate': '2019-11-16T14:40:57Z',
-      'id': 5,
-      'schoolInfoId': 1000,
-      'name': 'fee',
-      'type': 'FEE_DESCRIPTION'
-    },
-    {
-      'createdBy': '1000-cbse-admin',
-      'createdDate': '2019-11-16T14:44:39Z',
-      'lastModifiedBy': '1000-cbse-admin',
-      'lastModifiedDate': '2019-11-16T16:53:32Z',
-      'id': 8,
-      'schoolInfoId': 1000,
-      'name': 'installment ',
-      'type': 'FEE_DESCRIPTION'
-    },
-    {
-      'createdBy': 'wcadmin',
-      'createdDate': '2019-12-16T15:35:49Z',
-      'lastModifiedBy': 'wcadmin',
-      'lastModifiedDate': '2019-12-16T15:35:49Z',
-      'id': 18,
-      'schoolInfoId': 1000,
-      'name': 'fee',
-      'type': 'FEE_DESCRIPTION'
-    },
-    {
-      'createdBy': 'wcadmin',
-      'createdDate': '2019-12-16T15:35:49Z',
-      'lastModifiedBy': 'wcadmin',
-      'lastModifiedDate': '2019-12-16T15:35:49Z',
-      'id': 19,
-      'schoolInfoId': 1000,
-      'name': 'fee1',
-      'type': 'FEE_DESCRIPTION'
-    },
-    {
-      'createdBy': 'wcadmin',
-      'createdDate': '2019-12-16T15:38:22Z',
-      'lastModifiedBy': 'wcadmin',
-      'lastModifiedDate': '2019-12-16T15:38:46Z',
-      'id': 21,
-      'schoolInfoId': 1000,
-      'name': 'Fee Desc 3',
-      'type': 'FEE_DESCRIPTION'
-    },
-    {
-      'createdBy': '1000-cbse-admin',
-      'createdDate': '2019-12-17T10:25:31Z',
-      'lastModifiedBy': '1000-cbse-admin',
-      'lastModifiedDate': '2019-12-17T10:25:31Z',
-      'id': 22,
-      'schoolInfoId': 1000,
-      'name': 'transport 1',
-      'type': 'FEE_DESCRIPTION'
-    },
-    {
-      'createdBy': '1000-cbse-admin',
-      'createdDate': '2019-12-17T10:25:43Z',
-      'lastModifiedBy': '1000-cbse-admin',
-      'lastModifiedDate': '2019-12-17T10:25:43Z',
-      'id': 23,
-      'schoolInfoId': 1000,
-      'name': 'transport',
-      'type': 'FEE_DESCRIPTION'
-    },
-    {
-      'createdBy': '1000-cbse-admin',
-      'createdDate': '2019-12-17T10:25:50Z',
-      'lastModifiedBy': '1000-cbse-admin',
-      'lastModifiedDate': '2019-12-17T10:25:50Z',
-      'id': 24,
-      'schoolInfoId': 1000,
-      'name': 'transport 2',
-      'type': 'FEE_DESCRIPTION'
-    },
-    {
-      'createdBy': '1000-cbse-admin',
-      'createdDate': '2019-12-17T10:25:54Z',
-      'lastModifiedBy': '1000-cbse-admin',
-      'lastModifiedDate': '2019-12-17T10:25:54Z',
-      'id': 25,
-      'schoolInfoId': 1000,
-      'name': 'transport 3',
-      'type': 'FEE_DESCRIPTION'
-    }
-  ];
-
+  allFeeTypes = [];
+  allDescriptionTypes = [];
+  academicSessionAndGrade: any = [];
 
   @Input() userContext;
   @Input() schoolInfoId;
-  years = [];
+  years = []; // stores all the years stores current year, following year and id
   selectedYearId;
   showGrade = false;
-  grades = [];
-  allGrades = [];
+  grades = []; // stores all grades with out duplicates
+  allGrades = []; // stores all grades may contain duplicates
   selectedGradeId;
-  displayButton = false;
-  selectedFeeTypeIdInDialog;
-  selectedFeeTypeNameInDialog;
+  displayAddType = false;
   showFeeContainer = false;
   disableAddType = false;
+  showDescriptionBox = false;
+  selectedFeeTypeInLC; // which fee type is selected to  show in descblock
+  existingFeeTypeDescRows = []; // to store table rows
+  currentFeeTypeId;
+  currentFeeTypeName; // to display in LC after changing in RC
+  checked;
+  count;
+  isSaved = true;
+  activefee = false;
+  sendData = [];
 
   constructor(public dialog: MatDialog,
               private authenticationService: AuthenticationService,
-              private router: Router) {
+              private router: Router,
+              private toastr: ToastrService,
+              private accountsService: AccountsService) {
   }
 
 
@@ -668,8 +58,22 @@ export class FeeStructureComponent implements OnInit {
     } else {
       this.schoolInfoId = localStorage.getItem('schoolInfoId');
     }
-    this.getYears();
-    this.getGrades();
+
+    this.accountsService.getAcademicSessionsBySchoolInfo(this.schoolInfoId).subscribe(data => {
+      this.academicYearBySchoolInfo = data;
+      this.getYears(); // initilize years array
+    });
+
+
+    this.accountsService.getFeeTypesBySchoolInfoId(this.schoolInfoId).subscribe( data => {
+      this.allFeeTypes = data;
+    });
+
+    this.accountsService.getFeeDescriptionsBySchoolInfoId(this.schoolInfoId).subscribe(data => {
+      this.allDescriptionTypes = data;
+    });
+
+    // this.getFeeDescriptionNameAndId();
   }
 
   getYears() {
@@ -684,6 +88,20 @@ export class FeeStructureComponent implements OnInit {
         this.years.pop();
       }
     }
+    this.accountsService.getStandardListBySchoolInfoId(this.schoolInfoId).subscribe(data => {
+      this.classes = data;
+      this.getGrades(); // intilize grades array
+    });
+  }
+
+  selectedYearChanged(yearId) {
+    this.selectedYearId = yearId;
+    if (this.displayAddType) {
+      this.displayAddType = false;
+      this.showFeeContainer = false;
+      this.selectedGradeId = null;
+    }
+    this.showGrade = true;
   }
 
   getGrades() {
@@ -697,57 +115,103 @@ export class FeeStructureComponent implements OnInit {
     }
   }
 
-
-  selectedYearChanged(ev) {
-    this.selectedYearId = ev;
-    this.displayGradeSelection();
-  }
-
-  displayGradeSelection() {
-    if (this.selectedYearId) {
-      this.showGrade = true;
-    }
+  getDataForAcedemicSessionAndClass() {
+    this.accountsService.getByAcademicSessionIdAndGrade(this.selectedYearId, this.selectedGradeId).subscribe(data => {
+      this.academicSessionAndGrade = data;
+    });
   }
 
   selectedClassChanged(ev) {
     this.selectedGradeId = ev;
-    this.displayAddButton();
+    this.getDataForAcedemicSessionAndClass();
+    this.selectedFeeTypeInLC = null;
+    this.showDescriptionBox = false;
+    this.displayAddType = true;
+    this.showFeeContainer = true;
   }
 
-  displayAddButton() {
-    if (this.selectedGradeId && this.selectedYearId) {
-      this.displayButton = true;
-    }
-  }
 
   selectInstallmentFromSessionAndClass() {
     const dialogRef = this.dialog.open(FeeTypeDialogComponent, {
       data: {
         allFeeTypes : this.allFeeTypes,
+        academicSessionAndGrade : this.academicSessionAndGrade,
       }
     });
     dialogRef.afterClosed().subscribe(result => {
-      this.selectedFeeTypeIdInDialog = result;
-      this.getSelectedFeeTypeName();
-      this.showFeeContainer = true;
-      this.disableAddType = true;
+      this.academicSessionAndGrade.push({
+        'feeTypeName': result.name,
+        'feeTypeId': result.id,
+        'sessionFeeDescriptions': []
+      });
     });
   }
 
-  getSelectedFeeTypeName() {
-    for ( let i = 0; i < this.allFeeTypes.length; i++) {
-     if (this.selectedFeeTypeIdInDialog === this.allFeeTypes[i].id) {
-       this.selectedFeeTypeNameInDialog = this.allFeeTypes[i].name;
-     }
-    }
-  }
-
-  getFeeTypeFromDescription(ev) {
-    this.selectedFeeTypeIdInDialog = ev;
-    for ( let i = 0; i < this.allFeeTypes.length; i++) {
-      if (this.selectedFeeTypeIdInDialog === this.allFeeTypes[i].id) {
-        this.selectedFeeTypeNameInDialog = this.allFeeTypes[i].name;
+  onSelectingNewFeeTypeInLC(feeType) {
+    this.currentFeeTypeId = feeType;
+    this.showDescriptionBox = true;
+    this.selectedFeeTypeInLC = feeType.feeTypeId;
+    for (let i = 0; i < this.academicSessionAndGrade.length; i++) {
+      if (this.selectedFeeTypeInLC === this.academicSessionAndGrade[i].feeTypeId) {
+        this.existingFeeTypeDescRows = this.academicSessionAndGrade[i].sessionFeeDescriptions;
+        this.activefee = true;
       }
     }
   }
+
+
+  addDescRow() {
+    this.existingFeeTypeDescRows.push({
+      'feeDescriptionId': null,
+      'amount': null,
+      'required': false
+    });
+  }
+
+  getFeeTypeFromDescription(ev) {
+    this.selectedFeeTypeInLC = ev;
+    for (let i = 0; i < this.allFeeTypes.length; i++) {
+      if (this.selectedFeeTypeInLC === this.allFeeTypes[i].id) {
+        this.currentFeeTypeName = this.allFeeTypes[i].name;
+      }
+    }
+    for (let i = 0; i < this.academicSessionAndGrade.length; i++) {
+      if (this.currentFeeTypeId === this.academicSessionAndGrade[i]) {
+        this.academicSessionAndGrade[i].feeTypeId = ev;
+        this.academicSessionAndGrade[i].feeTypeName = this.currentFeeTypeName;
+      }
+    }
+  }
+
+
+  onSaving() {
+    this.count = 0;
+    for (let i = 0; i < this.academicSessionAndGrade.length; i++) {
+      if (this.selectedFeeTypeInLC === this.academicSessionAndGrade[i].feeTypeId) {
+        this.count++;
+      }
+    }
+    if (this.count > 1) {
+      this.toastr.error('There are duplicate fee types', 'Duplicates');
+    } else {
+      for (let i = 0; i < this.academicSessionAndGrade.length; i++) {
+        if (this.selectedFeeTypeInLC === this.academicSessionAndGrade[i].feeTypeId) {
+          this.academicSessionAndGrade[i].sessionFeeDescriptions = this.existingFeeTypeDescRows;
+          this.sendData[0] = this.academicSessionAndGrade[i];
+          this.accountsService.saveOrUpdate(this.selectedGradeId, this.selectedYearId, this.sendData).subscribe(() => {
+            this.getDataForAcedemicSessionAndClass();
+            this.toastr.success('Updated Fee-Type', 'Success');
+          }, (err) => {
+            this.toastr.error('Something went Wrong', 'failed');
+          });
+        }
+      }
+      this.isSaved = !this.isSaved;
+    }
+  }
+
+  onEdit() {
+    this.isSaved = !this.isSaved;
+  }
+
 }
