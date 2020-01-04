@@ -21,7 +21,9 @@
 <div [ngClass]="!showFeeContainer?'display-none' : ''" class="fee_container">
   <div class="fee_left_container">
     <div>
-      <button mat-flat-button class="fee_type_details" *ngFor="let feeType of completeObject; let i = index" [ngClass]="selectedFeeTypeInLC === feeType.feeTypeId?'active_fee': ''" (click)="onSelectingNewFeeTypeInLC(feeType)">{{feeType.feeTypeName}}</button>
+      <button mat-flat-button class="fee_type_details" *ngFor="let feeType of academicSessionAndGrade"
+              [ngClass]="selectedFeeTypeInLC === feeType.feeTypeId?'active_fee': ''" (click)="onSelectingNewFeeTypeInLC(feeType)">
+        {{feeType.feeTypeName}}</button>
     </div>
   </div>
   <div [ngClass]="!showDescriptionBox?'display-none' : ''" class="fee_right_container">
@@ -50,10 +52,10 @@
 
 <!--      <button *ngIf="editMode" mat-flat-button color="accent" class="description_btn" (click)="changeToEditMode()"> &nbsp;Edit</button>-->
     </div>
-    <div>
+    <div class="table_scroll">
       <table>
         <tr>
-          <th colspan="3">Description</th>
+          <th colspan="3">Fee-Description</th>
         </tr>
         <tr>
           <th>Name</th>
@@ -66,7 +68,7 @@
               <td>
                 <ng-container *ngIf="!isSaved">
                   <mat-form-field>
-                    <mat-select required placeholder="Description" [(value)]="row.feeDescriptionId" (selectionChange)="getSelectedDescId($event.value)">
+                    <mat-select required placeholder="Description" [(value)]="row.feeDescriptionId">
                         <mat-option *ngFor="let desc of allDescriptionTypes" [value]="desc.id">{{desc.name}}</mat-option>
                     </mat-select>
                   </mat-form-field>
@@ -82,7 +84,7 @@
               <td>
                 <ng-container *ngIf="!isSaved">
                   <mat-form-field>
-                  <input matInput placeholder="Amount" required type="number" min="0" (input)="getAmount($event)" [(ngModel)]="row.amount" >
+                  <input matInput placeholder="Amount" required type="number" min="0" [(ngModel)]="row.amount" >
                   <span matPrefix>₹&nbsp;</span>
                   <!--                <span matSuffix>.00</span>-->
                   </mat-form-field>
@@ -94,11 +96,11 @@
               </td>
               <td>
                 <ng-container *ngIf="!isSaved">
-                  <mat-checkbox color="accent" (change)="onChecked($event)" [(ngModel)]= "row.required"></mat-checkbox>
+                  <mat-checkbox color="accent" [(ngModel)]= "row.required"></mat-checkbox>
                 </ng-container>
 
                 <ng-container *ngIf="isSaved">
-                  <mat-checkbox color="accent" [(ngModel)]= "row.required" disabled></mat-checkbox>
+                  <mat-checkbox color="accent" [(ngModel)]="row.required" disabled></mat-checkbox>
                 </ng-container>
               </td>
             </tr>

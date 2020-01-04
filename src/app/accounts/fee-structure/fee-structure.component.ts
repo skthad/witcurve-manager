@@ -22,7 +22,7 @@ export class FeeStructureComponent implements OnInit {
 
   allDescriptionTypes = [];
 
-  completeObject: any = [];
+  academicSessionAndGrade: any = [];
 
   @Input() userContext;
   @Input() schoolInfoId;
@@ -38,18 +38,12 @@ export class FeeStructureComponent implements OnInit {
   showDescriptionBox = false;
   selectedFeeTypeInLC; // which fee type is selected to  show in descblock
   existingFeeTypeDescRows = []; // to store table rows
-  existingDescIds = [];
-  selectedDescId: number = undefined;
-  selectedDescName;
-  amount: number = undefined;
-  requied: boolean;
   currentFeeTypeId;
   currentFeeTypeName; // to display in LC after changing in RC
   checked;
   count;
   isSaved = true;
   activefee = false;
-  totalAmount = 0;
   sendData = [];
 
 
@@ -126,11 +120,15 @@ export class FeeStructureComponent implements OnInit {
     }
   }
 
+  getDataForAcedemicSessionAndClass() {
+    this.accountsService.getByAcademicSessionIdAndGrade(this.selectedYearId, this.selectedGradeId).subscribe(data => {
+      this.academicSessionAndGrade = data;
+    });
+  }
+
   selectedClassChanged(ev) {
     this.selectedGradeId = ev;
-    this.accountsService.getByAcademicSessionIdAndGrade(this.selectedYearId, this.selectedGradeId).subscribe(data => {
-      this.completeObject = data;
-    });
+    this.getDataForAcedemicSessionAndClass();
     this.selectedFeeTypeInLC = null;
     this.showDescriptionBox = false;
     this.displayAddType = true;
@@ -142,11 +140,11 @@ export class FeeStructureComponent implements OnInit {
     const dialogRef = this.dialog.open(FeeTypeDialogComponent, {
       data: {
         allFeeTypes : this.allFeeTypes,
-        completeObject : this.completeObject,
+        academicSessionAndGrade : this.academicSessionAndGrade,
       }
     });
     dialogRef.afterClosed().subscribe(result => {
-      this.completeObject.push({
+      this.academicSessionAndGrade.push({
         'feeTypeName': result.name,
         'feeTypeId': result.id,
         'sessionFeeDescriptions': []
@@ -158,83 +156,21 @@ export class FeeStructureComponent implements OnInit {
     this.currentFeeTypeId = feeType;
     this.showDescriptionBox = true;
     this.selectedFeeTypeInLC = feeType.feeTypeId;
-    for (let i = 0; i < this.completeObject.length; i++) {
-      if (this.selectedFeeTypeInLC === this.completeObject[i].feeTypeId) {
-        this.existingFeeTypeDescRows = this.completeObject[i].sessionFeeDescriptions;
+    for (let i = 0; i < this.academicSessionAndGrade.length; i++) {
+      if (this.selectedFeeTypeInLC === this.academicSessionAndGrade[i].feeTypeId) {
+        this.existingFeeTypeDescRows = this.academicSessionAndGrade[i].sessionFeeDescriptions;
         this.activefee = true;
       }
     }
-    // this.getExistingDescIds();
   }
 
-  // getExistingDescIds() {
-  //   for (let i = 0; i < this.existingFeeTypeDescRows.length; i++) {
-  //     this.existingDescIds.push(this.existingFeeTypeDescRows[i].feeDescriptionId);
-  //   }
-  // }
 
   addDescRow() {
-    let lastRow;
-    for (let i = 0; i < this.completeObject.length; i++) {
-      if (this.completeObject[i].feeTypeId === this.selectedFeeTypeInLC) {
-        if (this.completeObject[i].sessionFeeDescriptions.length > 1) {
-        lastRow = this.completeObject[i].sessionFeeDescriptions.length;
-        if (this.completeObject[i].sessionFeeDescriptions[lastRow - 1].feeDescriptionId &&
-          this.completeObject[i].sessionFeeDescriptions[lastRow - 1].amount) {
-          this.existingFeeTypeDescRows.push({
-            // 'feeDescriptionId': this.selectedDescId,
-            // 'amount': this.amount,
-            // 'required': this.requied
-            'feeDescriptionId': null,
-            'amount': null,
-            'required': false
-          });
-        }
-        } else {
-          this.existingFeeTypeDescRows.push({
-            // 'feeDescriptionId': this.selectedDescId,
-            // 'amount': this.amount,
-            // 'required': this.requied
-            'feeDescriptionId': null,
-            'amount': null,
-            'required': false
-          });
-        }
-      }
-    }
-  }
-
-  getSelectedDescId(ev) {
-    let lastRow;
-    for (let i = 0; i < this.existingFeeTypeDescRows.length; i++) {
-      // if (this.completeObject[i].feeTypeId === this.selectedFeeTypeInLC) {
-        lastRow = this.existingFeeTypeDescRows.length;
-        this.existingFeeTypeDescRows[lastRow].feeDescriptionId = ev.id;
-      // }
-    }
-    // this.selectedDescId = ev.id;
-  }
-
-  getAmount(ev) {
-    let lastRow;
-    for (let i = 0; i < this.completeObject.length; i++) {
-      if (this.completeObject[i].feeTypeId === this.selectedFeeTypeInLC) {
-        lastRow = this.completeObject[i].sessionFeeDescriptions.length;
-        this.completeObject[i].sessionFeeDescriptions[lastRow].amount = ev.data;
-      }
-    }
-      // this.amount = Number(ev.data);
-  }
-
-  onChecked(ev) {
-    let lastRow;
-    for (let i = 0; i < this.completeObject.length; i++) {
-      if (this.completeObject[i].feeTypeId === this.selectedFeeTypeInLC) {
-        lastRow = this.completeObject[i].sessionFeeDescriptions.length;
-        this.completeObject[i].sessionFeeDescriptions[lastRow].required = ev.checked;
-      }
-    }
-    // this.requied = ev.checked;
+    this.existingFeeTypeDescRows.push({
+      'feeDescriptionId': null,
+      'amount': null,
+      'required': false
+    });
   }
 
   getFeeTypeFromDescription(ev) {
@@ -244,10 +180,10 @@ export class FeeStructureComponent implements OnInit {
         this.currentFeeTypeName = this.allFeeTypes[i].name;
       }
     }
-    for (let i = 0; i < this.completeObject.length; i++) {
-      if (this.currentFeeTypeId === this.completeObject[i]) {
-        this.completeObject[i].feeTypeId = ev;
-        this.completeObject[i].feeTypeName = this.currentFeeTypeName;
+    for (let i = 0; i < this.academicSessionAndGrade.length; i++) {
+      if (this.currentFeeTypeId === this.academicSessionAndGrade[i]) {
+        this.academicSessionAndGrade[i].feeTypeId = ev;
+        this.academicSessionAndGrade[i].feeTypeName = this.currentFeeTypeName;
       }
     }
   }
@@ -255,41 +191,32 @@ export class FeeStructureComponent implements OnInit {
 
   onSaving() {
     this.count = 0;
-    for (let i = 0; i < this.completeObject.length; i++) {
-      if (this.selectedFeeTypeInLC === this.completeObject[i].feeTypeId) {
+    for (let i = 0; i < this.academicSessionAndGrade.length; i++) {
+      if (this.selectedFeeTypeInLC === this.academicSessionAndGrade[i].feeTypeId) {
         this.count++;
       }
     }
     if (this.count > 1) {
       this.toastr.error('There are duplicate fee types', 'Duplicates');
     } else {
-      for (let i = 0; i < this.completeObject.length; i++) {
-        if (this.selectedFeeTypeInLC === this.completeObject[i].feeTypeId) {
-          this.completeObject[i].sessionFeeDescriptions = this.existingFeeTypeDescRows;
-          this.getTotalAmount();
-          this.completeObject[i].amount = Number(this.totalAmount);
-          this.sendData[0] = this.completeObject[i];
+      for (let i = 0; i < this.academicSessionAndGrade.length; i++) {
+        if (this.selectedFeeTypeInLC === this.academicSessionAndGrade[i].feeTypeId) {
+          this.academicSessionAndGrade[i].sessionFeeDescriptions = this.existingFeeTypeDescRows;
+          this.sendData[0] = this.academicSessionAndGrade[i];
           this.accountsService.saveOrUpdate(this.selectedGradeId, this.selectedYearId, this.sendData).subscribe(() => {
-            this.toastr.success('Saved', 'Success');
-            this.toastr.error('Saved', 'Success');
+            this.getDataForAcedemicSessionAndClass();
+            this.toastr.success('Updated Fee-Type', 'Success');
+          }, (err) => {
+            this.toastr.error('Something went Wrong', 'failed');
           });
-          this.accountsService.getByAcademicSessionIdAndGrade(this.selectedYearId, this.selectedGradeId).subscribe(data => {
-            this.completeObject = data;
-          });
-          this.totalAmount = 0;
         }
       }
       this.isSaved = !this.isSaved;
     }
-    console.log(this.completeObject);
   }
 
   onEdit() {
     this.isSaved = !this.isSaved;
   }
-  getTotalAmount() {
-    for (let i = 0; i < this.existingFeeTypeDescRows.length; i++) {
-      this.totalAmount = Number(this.existingFeeTypeDescRows[i].amount) + Number(this.totalAmount);
-    }
-  }
+
 }

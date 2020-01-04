@@ -1,6 +1,6 @@
 .fee_container {
   border: 1px solid black;
-  height: 70vh;
+  height: 71vh;
 }
 
 .fee_type_details {
@@ -30,7 +30,7 @@
   height: 100%;
   width: 80%;
   padding: 15px;
-  overflow-y: scroll;
+  padding-right: 0;
 }
 
 .save_btn {
@@ -40,6 +40,13 @@
 
 .description_btn {
   float: right;
+  margin-right: 15px;
+}
+
+.table_scroll {
+  overflow-y: scroll;
+  padding-right: 15px;
+  height: 430px;
 }
 
 table {
@@ -52,7 +59,11 @@ table, td, th {
 }
 td {
   width: 393px;
-  height: 67px;
+  height: 60px;
+}
+th {
+  height: 40px;
+  //background-color: rgb(133,170,205);
 }
 
 h3 {
