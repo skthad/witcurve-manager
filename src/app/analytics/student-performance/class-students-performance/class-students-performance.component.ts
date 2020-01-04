@@ -7,6 +7,11 @@ import {GlobalConstantsService} from '../../../_service/global-constants.service
 import {StaffService} from '../../../_service/staff.service';
 import {HttpClient} from '@angular/common/http';
 import {environment} from '../../../../environments/environment';
+import {forkJoin} from 'rxjs';
+import {ExamService} from '../../../_service/exam.service';
+import {AuthenticationService} from '../../../_service/auth.service';
+import * as moment from 'moment';
+import {GlobalService} from '../../../_service/global.service';
 
 am4core.useTheme(am4themes_animated);
 
@@ -17,11 +22,19 @@ am4core.useTheme(am4themes_animated);
 })
 export class ClassStudentsPerformanceComponent implements OnInit, AfterViewInit, OnDestroy {
   private amChart: am4charts.XYChart;
+
+  userContext;
+  schoolInfoId;
+  startDate;
+  endDate;
+
   grade;
   classesNames: any;
   selectedSection;
   selectedSubjects;
-  selectedExamOrTest;
+  metricSelected = 'EXAM';
+  selectedExam;
+  selectedPeriodicTest;
   selectedAnalyzeType = 'GRADE';
   studentExamData = [
     {
@@ -98,17 +111,22 @@ export class ClassStudentsPerformanceComponent implements OnInit, AfterViewInit,
   ];
   updatedStudentList = this.studentExamData;
   gradeDiferentiate = {
-    'Grade A': '100 - 80 %',
-    'Grade B1': '70 - 80 %',
-    'Grade B2': '60 - 70 %',
-    'Grade C1': '50 - 60 %',
-    'Grade C2': '45 - 50 %',
-    'Grade D': '40 - 45 %',
-    'Grade E': '35 - 40 %',
-    'Grade F': '0 - 35 %',
+    'A': '100 - 80 %',
+    'B1': '70 - 80 %',
+    'B2': '60 - 70 %',
+    'C1': '50 - 60 %',
+    'C2': '45 - 50 %',
+    'D': '40 - 45 %',
+    'E': '35 - 40 %',
+    'F': '0 - 35 %',
   };
   percentageChartZoomStartIndex;
   percentageChartZoomEndIndex;
+
+  examsList = [];
+  periodicTestsList = [];
+  courseList = [];
+  sectionsList = [];
   subscription;
 
   constructor( private route: ActivatedRoute,
@@ -116,6 +134,9 @@ export class ClassStudentsPerformanceComponent implements OnInit, AfterViewInit,
                private zone: NgZone,
                private staffService: StaffService,
                private http: HttpClient,
+               private examService: ExamService,
+               private authenticationService: AuthenticationService,
+               private globalService: GlobalService,
                private router: Router) {
     this.route.params.subscribe(params => {
       this.grade = params.class;
@@ -123,58 +144,94 @@ export class ClassStudentsPerformanceComponent implements OnInit, AfterViewInit,
   }
 
   ngOnInit() {
-    this.classesNames = this.globalConstantsService.getClassWithNames();
+    this.userContext = this.authenticationService.getUserContext();
+    if (!this.userContext) {
+      this.router.navigate(['/']);
+    } else {
+      this.classesNames = this.globalConstantsService.getClassWithNames();
+      this.schoolInfoId = localStorage.getItem('schoolInfoId');
+      this.startDate = moment(new Date(this.userContext.currentSessionStartDate)).format('YYYY-MM-DD');
+      this.endDate = moment(this.userContext.currentSessionEndDate).format('YYYY-MM-DD');
+      this.getInitialData();
+    }
+  }
+
+  getInitialData() {
+    this.sectionsList = [];
+    forkJoin(
+      this.examService.getAllExamsBySchoolInfoAndGrade(this.schoolInfoId, this.grade, this.startDate, this.endDate, ['RESULTS_DECLARED']),
+      this.staffService.getPeriodicTestsBySchoolInfoIdAndGrades(this.schoolInfoId, this.grade, this.startDate, this.endDate),
+      this.staffService.getCourseBySchoolInfoAndGrade(this.grade, this.schoolInfoId),
+      this.globalService.getStandardListForSchoolInfo()
+    ).subscribe((res) => {
+      this.examsList = res[0] && res[0].content ? res[0].content : [];
+      // @ts-ignore
+      this.periodicTestsList = res[1] && res[1].content ? res[1].content : [];
+      this.courseList = res[2];
+      res[3].map((section) => {
+        if (section.grade === this.grade) {
+          this.sectionsList.push({
+            section: section.section,
+            id: section.id
+          });
+        }
+      });
+    });
   }
 
   ngAfterViewInit() {
     this.zone.runOutsideAngular(() => {
-      const chart = am4core.create('chartdiv', am4charts.XYChart);
-
-      chart.paddingRight = 20;
-
-      const data = [ {
-        'markType': 'Min',
-        'A': 25,
-        'B': 19,
-      }, {
-        'markType': 'Avg',
-        'A': 58,
-        'B': 51,
-      }, {
-        'markType': 'Max',
-        'A': 84,
-        'B': 75,
-      } ];
-
-      chart.data = data;
-
-      // Create axes
-      const categoryAxis = chart.xAxes.push(new am4charts.CategoryAxis());
-      categoryAxis.dataFields.category = 'markType';
-      categoryAxis.title.text = `${this.classesNames[this.grade]} Marks`;
-      categoryAxis.renderer.grid.template.location = 0;
-      categoryAxis.renderer.minGridDistance = 20;
-      categoryAxis.renderer.cellStartLocation = 0.1;
-      categoryAxis.renderer.cellEndLocation = 0.9;
-
-      const valueAxis = chart.yAxes.push(new am4charts.ValueAxis());
-      valueAxis.min = 0;
-      valueAxis.title.text = 'Percentage (%)';
-
-      this.createSeries('A', 'A', false, chart);
-      this.createSeries('B', 'B', false, chart);
-
-      // Add legend
-      chart.legend = new am4charts.Legend();
-      chart.legend.position = 'right';
-
-      const title = chart.titles.create();
-      title.text = 'Min & Max Chart';
-      title.fontSize = 25;
-      title.marginBottom = 25;
-
-      this.amChart = chart;
+      this.createAllSectionsBarChart();
     });
+  }
+
+  createAllSectionsBarChart() {
+    const chart = am4core.create('chartdiv', am4charts.XYChart);
+
+    chart.paddingRight = 20;
+
+    const data = [ {
+      'markType': 'Min',
+      'A': 25,
+      'B': 19,
+    }, {
+      'markType': 'Avg',
+      'A': 58,
+      'B': 51,
+    }, {
+      'markType': 'Max',
+      'A': 84,
+      'B': 75,
+    } ];
+
+    chart.data = data;
+
+    // Create axes
+    const categoryAxis = chart.xAxes.push(new am4charts.CategoryAxis());
+    categoryAxis.dataFields.category = 'markType';
+    categoryAxis.title.text = `${this.classesNames[this.grade]} Marks`;
+    categoryAxis.renderer.grid.template.location = 0;
+    categoryAxis.renderer.minGridDistance = 20;
+    categoryAxis.renderer.cellStartLocation = 0.1;
+    categoryAxis.renderer.cellEndLocation = 0.9;
+
+    const valueAxis = chart.yAxes.push(new am4charts.ValueAxis());
+    valueAxis.min = 0;
+    valueAxis.title.text = 'Percentage (%)';
+
+    this.createSeries('A', 'A', false, chart);
+    this.createSeries('B', 'B', false, chart);
+
+    // Add legend
+    chart.legend = new am4charts.Legend();
+    chart.legend.position = 'right';
+
+    const title = chart.titles.create();
+    title.text = 'Min & Max Chart';
+    title.fontSize = 25;
+    title.marginBottom = 25;
+
+    this.amChart = chart;
   }
 
   createSeries(field, name, stacked, chart) {
@@ -271,28 +328,28 @@ export class ClassStudentsPerformanceComponent implements OnInit, AfterViewInit,
       const chart = am4core.create('grade-chartdiv', am4charts.XYChart);
 
       chart.data = [{
-        'grade': 'Grade A',
+        'grade': 'A',
         'students': 25
       }, {
-        'grade': 'Grade B1',
+        'grade': 'B1',
         'students': 15
       }, {
-        'grade': 'Grade B2',
+        'grade': 'B2',
         'students': 17
       }, {
-        'grade': 'Grade C1',
+        'grade': 'C1',
         'students': 30
       }, {
-        'grade': 'Grade C2',
+        'grade': 'C2',
         'students': 24
       }, {
-        'grade': 'Grade D',
+        'grade': 'D',
         'students': 9
       }, {
-        'grade': 'Grade E',
+        'grade': 'E',
         'students': 7
       }, {
-        'grade': 'Grade F',
+        'grade': 'F',
         'students': 3
       }];
 
@@ -381,6 +438,19 @@ export class ClassStudentsPerformanceComponent implements OnInit, AfterViewInit,
         }
       }
     }
+  }
+
+  clearFilter() {
+    this.metricSelected = 'EXAM';
+    this.selectedSubjects = null;
+    this.selectedSection = null;
+    this.selectedExam = null;
+    this.selectedPeriodicTest = null;
+    this.selectedAnalyzeType = 'GRADE';
+    this.disposeChart();
+    setTimeout(() => {
+      this.createAllSectionsBarChart();
+    });
   }
 
   ngOnDestroy() {

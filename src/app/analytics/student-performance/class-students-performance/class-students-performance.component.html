@@ -30,39 +30,87 @@
     </div>
   </div>
   <div class="class-student-filter-div">
-    <div class="performance-filter-div-header inline-block" (click)="goToDashboard()">
+    <div class="performance-filter-div-header inline-block">
       <h2 class="witcurve-blue text-center">Analysis Filter</h2>
+      <span class="clear-filter-btn witcurve-blue pointer" (click)="clearFilter()"
+            *ngIf="selectedExam || selectedPeriodicTest || selectedSubjects || selectedSection">Clear</span>
     </div>
     <div class="performance-filter-div-body">
       <div class="filter-part-1">
         <div class="section-filter">
           <div class="filter-header">Sections</div>
-          <mat-radio-group [(ngModel)]="selectedSection" (ngModelChange)="filterChanged()">
-            <mat-radio-button class="margin-top-10 margin-bottom-10" style="display: block" value="A">A</mat-radio-button>
-            <mat-radio-button class="margin-top-10 margin-bottom-10" style="display: block" value="B">B</mat-radio-button>
-          </mat-radio-group>
+          <div class="filter-options-div">
+            <mat-radio-group [(ngModel)]="selectedSection" (ngModelChange)="filterChanged()">
+              <mat-radio-button class="margin-top-10 margin-bottom-10"
+                                *ngFor="let section of sectionsList" style="display: block" value="{{section.id}}">
+                {{section.section}}
+              </mat-radio-button>
+            </mat-radio-group>
+          </div>
         </div>
         <div class="subject-filter">
           <div class="filter-header">Subjects</div>
-          <mat-radio-group [(ngModel)]="selectedSubjects">
-            <mat-radio-button class="margin-top-10 margin-bottom-10" style="display: block" value="ENGLISH">English</mat-radio-button>
-            <mat-radio-button class="margin-top-10 margin-bottom-10" style="display: block" value="HINDI">Hindi</mat-radio-button>
-            <mat-radio-button class="margin-top-10 margin-bottom-10" style="display: block" value="MATHEMATICS">Mathematics</mat-radio-button>
-            <mat-radio-button class="margin-top-10 margin-bottom-10" style="display: block" value="MORAL_SCIENCE">Moral Science</mat-radio-button>
-            <mat-radio-button class="margin-top-10 margin-bottom-10" style="display: block" value="SOCIAL_STUDIES">Social Studies</mat-radio-button>
-          </mat-radio-group>
+          <ng-container *ngIf="courseList.length > 0">
+            <div class="filter-options-div">
+              <mat-radio-group [(ngModel)]="selectedSubjects">
+                <mat-radio-button class="margin-top-10 margin-bottom-10" [title]="course.courseCode"
+                                  *ngFor="let course of courseList" style="display: block" value="{{course.id}}">
+                  {{course.masterSubject}}
+                </mat-radio-button>
+              </mat-radio-group>
+            </div>
+          </ng-container>
+          <ng-container *ngIf="courseList.length === 0">
+            <span>N/A</span>
+          </ng-container>
         </div>
       </div>
       <div class="filter-part-2">
-        <div class="section-filter">
-          <div class="filter-header">Exams/Tests</div>
-          <mat-radio-group [(ngModel)]="selectedExamOrTest">
-            <mat-radio-button class="margin-top-10 margin-bottom-10" style="display: block" value="1">Unit Test 1</mat-radio-button>
-            <mat-radio-button class="margin-top-10 margin-bottom-10" style="display: block" value="2">Unit Test 2</mat-radio-button>
-            <mat-radio-button class="margin-top-10 margin-bottom-10" style="display: block" value="3">Quarterly</mat-radio-button>
-            <mat-radio-button class="margin-top-10 margin-bottom-10" style="display: block" value="4">Unit Test 3</mat-radio-button>
-            <mat-radio-button class="margin-top-10 margin-bottom-10" style="display: block" value="5">Half-Yearly</mat-radio-button>
+        <div class="metric-type-filter">
+          <div class="filter-header" style="visibility: hidden;">Type</div>
+          <mat-radio-group [(ngModel)]="metricSelected">
+            <mat-radio-button class="margin-top-10 margin-bottom-10" style="display: block" value="EXAM">Exam</mat-radio-button>
+            <mat-radio-button class="margin-top-10 margin-bottom-10" style="display: block" value="PERIODIC_TEST">Periodic Test</mat-radio-button>
+            <ng-container *ngIf="selectedSection">
+              <mat-radio-button class="margin-top-10 margin-bottom-10" style="display: block" value="TEST">Test</mat-radio-button>
+              <mat-radio-button class="margin-top-10 margin-bottom-10" style="display: block" value="ASSIGNMENT">Assignment</mat-radio-button>
+            </ng-container>
           </mat-radio-group>
+        </div>
+        <div class="metric-filter">
+          <ng-container *ngIf="metricSelected === 'EXAM'">
+            <div class="filter-header">Exams</div>
+            <ng-container *ngIf="examsList.length > 0">
+              <div class="filter-options-div">
+                <mat-radio-group [(ngModel)]="selectedExam">
+                  <mat-radio-button class="margin-top-10 margin-bottom-10" *ngFor="let exam of examsList" style="display: block" value="{{exam.id}}">
+                    {{exam.name}}
+                  </mat-radio-button>
+                </mat-radio-group>
+              </div>
+            </ng-container>
+            <ng-container *ngIf="examsList.length === 0">
+              <span>N/A</span>
+            </ng-container>
+
+          </ng-container>
+          <ng-container *ngIf="metricSelected === 'PERIODIC_TEST'">
+            <div class="filter-header">Tests</div>
+            <ng-container *ngIf="periodicTestsList.length > 0">
+              <div class="filter-options-div">
+                <mat-radio-group [(ngModel)]="selectedPeriodicTest">
+                  <mat-radio-button class="margin-top-10 margin-bottom-10" *ngFor="let periodicTest of periodicTestsList" style="display: block"
+                                    value="{{periodicTest.bindingId}}">
+                    {{periodicTest.name}}
+                  </mat-radio-button>
+                </mat-radio-group>
+              </div>
+            </ng-container>
+            <ng-container *ngIf="periodicTestsList.length === 0">
+              <span>N/A</span>
+            </ng-container>
+          </ng-container>
+
         </div>
       </div>
     </div>

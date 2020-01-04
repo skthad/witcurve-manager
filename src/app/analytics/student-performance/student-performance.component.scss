@@ -34,19 +34,19 @@ div.filters {
         height: 100%;
       }
       .grade-chart-legend {
-        flex: 0 0 250px;
+        flex: 0 0 275px;
       }
     }
   }
   .class-student-filter-div {
     flex: 0 0 275px;
-    min-height: 500px;
+    min-height: 550px;
     height: calc(100vh - 175px);
     max-height: 700px;
   }
   #chartdiv {
     width: 100%;
-    min-height: 500px;
+    min-height: 550px;
     height: calc(100vh - 175px);
     max-height: 700px;
   }
@@ -55,17 +55,23 @@ div.filters {
     color: #60C0FE;
     border: 1px solid grey;
     padding: 10px;
-    cursor: pointer;
     width: 100%;
+    position: relative;
+    .clear-filter-btn {
+      position: absolute;
+      top: 0;
+      right: 3px;
+      font-size: 12px;
+    }
   }
   .performance-filter-div-body {
     border: 1px solid grey;
-    padding: 10px;
+    padding: 10px 0 10px 10px;
     height: calc(100% - 55px);
   }
   .filter-part-1 {
-    height: calc(50% - 5px);
-    overflow-y: auto;
+    height: calc(50% - 8px);
+    //overflow-y: auto;
     display: flex;
     .section-filter, .subject-filter {
       flex: 1;
@@ -75,12 +81,23 @@ div.filters {
     }
   }
   .filter-part-2 {
-    overflow-y: auto;
-    height: calc(50% - 5px);
-    margin-top: 10px;
+    height: calc(50% - 8px);
+    margin-top: 16px;
+    display: flex;
     .filter-header {
       font-weight: bold;
     }
+    .metric-type-filter, .metric-filter {
+      flex: 1;
+    }
+  }
+  .filter-options-div {
+    height: calc(100% - 20px);
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+  .mat-radio-button {
+    margin: 3px 0;
   }
 }
 
