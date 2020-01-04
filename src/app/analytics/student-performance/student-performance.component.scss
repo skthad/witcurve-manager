@@ -70,8 +70,8 @@ div.filters {
     height: calc(100% - 55px);
   }
   .filter-part-1 {
-    height: calc(50% - 5px);
-    overflow-y: auto;
+    height: calc(50% - 8px);
+    //overflow-y: auto;
     display: flex;
     .section-filter, .subject-filter {
       flex: 1;
@@ -81,9 +81,9 @@ div.filters {
     }
   }
   .filter-part-2 {
-    overflow-y: auto;
-    height: calc(50% - 5px);
-    margin-top: 10px;
+    //overflow-y: auto;
+    height: calc(50% - 8px);
+    margin-top: 16px;
     display: flex;
     .filter-header {
       font-weight: bold;
@@ -91,6 +91,13 @@ div.filters {
     .metric-type-filter, .metric-filter {
       flex: 1;
     }
+  }
+  .filter-options-div {
+    height: calc(100% - 20px);
+    overflow-y: auto;
+  }
+  .mat-radio-button {
+    margin: 3px 0;
   }
 }
 
