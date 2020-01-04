@@ -6,22 +6,19 @@
         <th class="mat-header-cell cdk-column-header-row-first-group mat-column-header-row-first-group" rowspan="2">Class</th>
         <th class="mat-header-cell cdk-column-header-row-first-group mat-column-header-row-first-group" rowspan="2">Section</th>
         <th class="mat-header-cell cdk-column-header-row-first-group mat-column-header-row-first-group" colspan="3">Strength</th>
-        <th class="mat-header-cell cdk-column-header-row-second-group mat-column-header-row-second-group"
-            [colSpan]="allGradesExamOrTestIds.length">Exams/Tests</th>
         <th class="mat-header-cell cdk-column-header-row-first-group mat-column-header-row-first-group" rowspan="2">Actions</th>
       </tr>
       <tr class="mat-header-row" ><!---->
         <th class="mat-header-cell cdk-column-position mat-column-position"
         > Male
+          <i class="fa fa-male margin-left-10" style="font-size: 14px;"></i>
         </th>
         <th class="mat-header-cell cdk-column-name mat-column-name"
         > Female
+          <i class="fa fa-female margin-left-10" style="font-size: 14px;"></i>
         </th>
         <th class="mat-header-cell cdk-column-symbol mat-column-symbol"
         > Total
-        </th>
-        <th class="mat-header-cell cdk-column-weight mat-column-weight" *ngFor="let examId of allGradesExamOrTestIds"
-        > {{examOrTestIdsWithLabels[examId]}}
         </th>
       </tr>
       </thead>
@@ -45,9 +42,6 @@
           </td>
           <td class="mat-cell cdk-column-position mat-column-position">
               {{strengthData[grade] && strengthData[grade][section] && strengthData[grade][section]['T'] ? strengthData[grade][section]['T'] : 'N/A'}}
-          </td>
-          <td class="mat-cell cdk-column-name mat-column-name" *ngFor="let examId of allGradesExamOrTestIds">
-            {{examData[grade] && examData[grade][section] && examData[grade][section][examId] ? examData[grade][section][examId] : 'N/A'}}
           </td>
           <ng-container *ngIf="$i === 0">
             <td class="mat-cell cdk-column-position mat-column-position"

@@ -1,56 +1,127 @@
 <div class="chart-container">
   <div class="chart-div">
-    <div id="chartdiv" ></div>
+    <div style="display: flex; justify-content: space-between">
+      <div class="witcurve-blue pointer" (click)="goToDashboard()">
+        <mat-icon aria-hidden="true" style="font-size: 12px; width: 5px">arrow_back_ios</mat-icon>
+        <mat-icon aria-hidden="true" style="font-size: 12px; width: 5px">arrow_back_ios</mat-icon>
+        <mat-icon aria-hidden="true" style="font-size: 12px; width: 5px">arrow_back_ios</mat-icon>
+        Back to dashboard
+      </div>
+      <div *ngIf="selectedSection" class="margin-right-10">
+        <span class="witcurve-blue font-weight-bold">Analyze by: &nbsp;&nbsp;</span>
+        <mat-radio-group [(ngModel)]="selectedAnalyzeType" (ngModelChange)="analyzeByChanged()">
+          <mat-radio-button value="GRADE">Grade</mat-radio-button>
+          &nbsp;&nbsp;
+          <mat-radio-button value="PERCENTAGE">Percentage</mat-radio-button>
+        </mat-radio-group>
+      </div>
+    </div>
+    <div id="chartdiv" *ngIf="!selectedSection"></div>
+    <div class="grade-chart-div" *ngIf="selectedSection">
+      <div id="grade-chartdiv"></div>
+      <div class="grade-chart-legend  text-center">
+        <h2 class="font-weight-bold witcurve-blue">{{classesNames[grade]}}</h2>
+        <div *ngFor="let marksGrade of getKeysFromObject(gradeDiferentiate)">
+          <p class="witcurve-blue">
+            {{marksGrade}}&nbsp;&nbsp;:&nbsp;&nbsp;{{gradeDiferentiate[marksGrade]}}
+          </p>
+        </div>
+      </div>
+    </div>
   </div>
   <div class="class-student-filter-div">
-    <div class="performance-filter-div-header" (click)="goToDashboard()">
-      <mat-icon aria-hidden="true" style="font-size: 12px; width: 5px">arrow_back_ios</mat-icon>
-      <mat-icon aria-hidden="true" style="font-size: 12px; width: 5px">arrow_back_ios</mat-icon>
-      <mat-icon aria-hidden="true" style="font-size: 12px; width: 5px">arrow_back_ios</mat-icon>
-      Back to dashboard
+    <div class="performance-filter-div-header inline-block">
+      <h2 class="witcurve-blue text-center">Analysis Filter</h2>
+      <span class="clear-filter-btn witcurve-blue pointer" (click)="clearFilter()"
+            *ngIf="selectedExam || selectedPeriodicTest || selectedSubjects || selectedSection">Clear</span>
     </div>
     <div class="performance-filter-div-body">
-      <h2 class="witcurve-blue text-center">Analysis Filter</h2>
       <div class="filter-part-1">
         <div class="section-filter">
           <div class="filter-header">Sections</div>
-          <mat-radio-group [(ngModel)]="selectedSection" aria-label="Message to:">
-            <mat-radio-button class="margin-top-10 margin-bottom-10" style="display: block" value="A">A</mat-radio-button>
-            <mat-radio-button class="margin-top-10 margin-bottom-10" style="display: block" value="B">B</mat-radio-button>
-          </mat-radio-group>
+          <div class="filter-options-div">
+            <mat-radio-group [(ngModel)]="selectedSection" (ngModelChange)="filterChanged()">
+              <mat-radio-button class="margin-top-10 margin-bottom-10"
+                                *ngFor="let section of sectionsList" style="display: block" value="{{section.id}}">
+                {{section.section}}
+              </mat-radio-button>
+            </mat-radio-group>
+          </div>
         </div>
         <div class="subject-filter">
           <div class="filter-header">Subjects</div>
-          <mat-radio-group [(ngModel)]="selectedSubjects" aria-label="Message to:">
-            <mat-radio-button class="margin-top-10 margin-bottom-10" style="display: block" value="ENGLISH">English</mat-radio-button>
-            <mat-radio-button class="margin-top-10 margin-bottom-10" style="display: block" value="HINDI">Hindi</mat-radio-button>
-            <mat-radio-button class="margin-top-10 margin-bottom-10" style="display: block" value="MATHEMATICS">Mathematics</mat-radio-button>
-            <mat-radio-button class="margin-top-10 margin-bottom-10" style="display: block" value="MORAL_SCIENCE">Moral Science</mat-radio-button>
-            <mat-radio-button class="margin-top-10 margin-bottom-10" style="display: block" value="SOCIAL_STUDIES">Social Studies</mat-radio-button>
-          </mat-radio-group>
+          <ng-container *ngIf="courseList.length > 0">
+            <div class="filter-options-div">
+              <mat-radio-group [(ngModel)]="selectedSubjects">
+                <mat-radio-button class="margin-top-10 margin-bottom-10" [title]="course.courseCode"
+                                  *ngFor="let course of courseList" style="display: block" value="{{course.id}}">
+                  {{course.masterSubject}}
+                </mat-radio-button>
+              </mat-radio-group>
+            </div>
+          </ng-container>
+          <ng-container *ngIf="courseList.length === 0">
+            <span>N/A</span>
+          </ng-container>
         </div>
       </div>
       <div class="filter-part-2">
-        <div class="section-filter">
-          <div class="filter-header">Exams/Tests</div>
-          <mat-radio-group [(ngModel)]="selectedExamOrTest" aria-label="Message to:">
-            <mat-radio-button class="margin-top-10 margin-bottom-10" style="display: block" value="1">Unit Test 1</mat-radio-button>
-            <mat-radio-button class="margin-top-10 margin-bottom-10" style="display: block" value="2">Unit Test 2</mat-radio-button>
-            <mat-radio-button class="margin-top-10 margin-bottom-10" style="display: block" value="3">Quarterly</mat-radio-button>
-            <mat-radio-button class="margin-top-10 margin-bottom-10" style="display: block" value="4">Unit Test 3</mat-radio-button>
-            <mat-radio-button class="margin-top-10 margin-bottom-10" style="display: block" value="5">Half-Yearly</mat-radio-button>
+        <div class="metric-type-filter">
+          <div class="filter-header" style="visibility: hidden;">Type</div>
+          <mat-radio-group [(ngModel)]="metricSelected">
+            <mat-radio-button class="margin-top-10 margin-bottom-10" style="display: block" value="EXAM">Exam</mat-radio-button>
+            <mat-radio-button class="margin-top-10 margin-bottom-10" style="display: block" value="PERIODIC_TEST">Periodic Test</mat-radio-button>
+            <ng-container *ngIf="selectedSection">
+              <mat-radio-button class="margin-top-10 margin-bottom-10" style="display: block" value="TEST">Test</mat-radio-button>
+              <mat-radio-button class="margin-top-10 margin-bottom-10" style="display: block" value="ASSIGNMENT">Assignment</mat-radio-button>
+            </ng-container>
           </mat-radio-group>
+        </div>
+        <div class="metric-filter">
+          <ng-container *ngIf="metricSelected === 'EXAM'">
+            <div class="filter-header">Exams</div>
+            <ng-container *ngIf="examsList.length > 0">
+              <div class="filter-options-div">
+                <mat-radio-group [(ngModel)]="selectedExam">
+                  <mat-radio-button class="margin-top-10 margin-bottom-10" *ngFor="let exam of examsList" style="display: block" value="{{exam.id}}">
+                    {{exam.name}}
+                  </mat-radio-button>
+                </mat-radio-group>
+              </div>
+            </ng-container>
+            <ng-container *ngIf="examsList.length === 0">
+              <span>N/A</span>
+            </ng-container>
+
+          </ng-container>
+          <ng-container *ngIf="metricSelected === 'PERIODIC_TEST'">
+            <div class="filter-header">Tests</div>
+            <ng-container *ngIf="periodicTestsList.length > 0">
+              <div class="filter-options-div">
+                <mat-radio-group [(ngModel)]="selectedPeriodicTest">
+                  <mat-radio-button class="margin-top-10 margin-bottom-10" *ngFor="let periodicTest of periodicTestsList" style="display: block"
+                                    value="{{periodicTest.bindingId}}">
+                    {{periodicTest.name}}
+                  </mat-radio-button>
+                </mat-radio-group>
+              </div>
+            </ng-container>
+            <ng-container *ngIf="periodicTestsList.length === 0">
+              <span>N/A</span>
+            </ng-container>
+          </ng-container>
+
         </div>
       </div>
     </div>
   </div>
 </div>
-<div class="top-bottom-performances">
+<div class="top-bottom-performances margin-top-15 margin-bottom-45" *ngIf="!selectedSection">
   <h2 class="witcurve-blue font-weight-bold margin-bottom-15">Top & Bottom Five Students</h2>
   <div>
-    <table class="table table-hover table-bordered classes-table">
+    <table class="table table-hover table-bordered classes-table text-center">
       <thead>
-      <tr>
+      <tr class="witcurve-blue">
         <th>Name</th>
         <th>Section</th>
         <th>Unit Test 1</th>
@@ -64,10 +135,67 @@
           <td>{{student.name}}</td>
           <td>{{student.section}}</td>
           <td>{{student[1]}}</td>
-          <td>{{student[2]}}</td>
-          <td>{{student[3]}}</td>
-          <td>{{student[4]}}</td>
+          <td>
+            {{student[2]}}
+            <mat-icon class="green-icon" *ngIf="student[2] > student[1]">arrow_upward</mat-icon>
+            <mat-icon class="red-icon" *ngIf="student[2] < student[1]">arrow_downward</mat-icon>
+            <mat-icon class="red-icon-hidden" *ngIf="student[2] === student[1]">arrow_downward</mat-icon>
+          </td>
+          <td>
+            {{student[3]}}
+            <mat-icon class="green-icon" *ngIf="student[3] > student[2]">arrow_upward</mat-icon>
+            <mat-icon class="red-icon" *ngIf="student[3] < student[2]">arrow_downward</mat-icon>
+            <mat-icon class="red-icon-hidden" *ngIf="student[3] === student[2]">arrow_downward</mat-icon>
+          </td>
+          <td>
+            {{student[4]}}
+            <mat-icon class="green-icon" *ngIf="student[4] > student[3]">arrow_upward</mat-icon>
+            <mat-icon class="red-icon" *ngIf="student[4] < student[3]">arrow_downward</mat-icon>
+            <mat-icon class="red-icon-hidden" *ngIf="student[4] === student[3]">arrow_downward</mat-icon>
+          </td>
         </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<div class="top-bottom-performances margin-top-40 margin-bottom-45" *ngIf="selectedSection">
+  <h2 class="witcurve-blue font-weight-bold margin-bottom-15">List of Students</h2>
+  <div>
+    <table class="table table-hover table-bordered classes-table text-center">
+      <thead>
+      <tr class="witcurve-blue">
+        <th>Name</th>
+        <th>Section</th>
+        <th>Unit Test 1</th>
+        <th>Unit Test 2</th>
+        <th>Quarterly</th>
+        <th>Unit Test 3</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr *ngFor="let student of updatedStudentList">
+        <td>{{student.name}}</td>
+        <td>{{student.section}}</td>
+        <td>{{student[1]}}</td>
+        <td>
+          {{student[2]}}
+          <mat-icon class="green-icon" *ngIf="student[2] > student[1]">arrow_upward</mat-icon>
+          <mat-icon class="red-icon" *ngIf="student[2] < student[1]">arrow_downward</mat-icon>
+          <mat-icon class="red-icon-hidden" *ngIf="student[2] === student[1]">arrow_downward</mat-icon>
+        </td>
+        <td>
+          {{student[3]}}
+          <mat-icon class="green-icon" *ngIf="student[3] > student[2]">arrow_upward</mat-icon>
+          <mat-icon class="red-icon" *ngIf="student[3] < student[2]">arrow_downward</mat-icon>
+          <mat-icon class="red-icon-hidden" *ngIf="student[3] === student[2]">arrow_downward</mat-icon>
+        </td>
+        <td>
+          {{student[4]}}
+          <mat-icon class="green-icon" *ngIf="student[4] > student[3]">arrow_upward</mat-icon>
+          <mat-icon class="red-icon" *ngIf="student[4] < student[3]">arrow_downward</mat-icon>
+          <mat-icon class="red-icon-hidden" *ngIf="student[4] === student[3]">arrow_downward</mat-icon>
+        </td>
+      </tr>
       </tbody>
     </table>
   </div>

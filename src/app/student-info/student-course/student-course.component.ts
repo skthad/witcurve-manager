@@ -52,6 +52,10 @@ export class StudentCourseComponent implements OnInit {
       this.router.navigate(['/']);
     } else {
       this.schoolInfoId = localStorage.getItem('schoolInfoId');
+      const userType = this.uc.currentUser.type;
+      if (userType === 'TEACHING_STAFF') {
+        this.router.navigate(['/student_info/student_directory']);
+      }
     }
   }
 

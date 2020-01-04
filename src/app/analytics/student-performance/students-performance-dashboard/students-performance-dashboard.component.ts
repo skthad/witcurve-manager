@@ -34,119 +34,6 @@ export class StudentsPerformanceDashboardComponent implements OnInit {
   endDate: any;
   schoolInfoId: any;
   userContext: any;
-  examData = {
-    NURSERY: {
-      A: {
-        10: '85',
-        35: '95'
-      }
-    },
-    LKG: {
-      A: {
-        10: '56',
-        35: '45'
-      }, B: {
-        10: '34',
-        21: '45'
-      }
-    },
-    UKG: {
-      B: {
-        35: '43',
-        45: '33'
-      }
-    },
-    I: {
-      A: {
-        10: '78',
-        21: '89'
-      }
-    },
-    II: {
-      A: {
-        35: '89',
-        45: '89'
-      }
-    },
-    III: {
-      A: {
-        10: '85',
-        45: '95'
-      }
-    },
-    IV: {
-      A: {
-        21: '67',
-        35: '56'
-      }
-    },
-    V: {
-      A: {
-        21: '85',
-        35: '95'
-      }, B: {
-        10: '85',
-        35: '95'
-      }, C: {
-        21: '85',
-        45: '95'
-      }
-    },
-    VI: {
-      A: {
-        35: '43',
-        45: '67'
-      }
-    },
-    VII: {
-      A: {
-        10: '34',
-        45: '43'
-      }
-    },
-    VIII: {
-      A: {
-        10: '78',
-        21: '23',
-        35: '89',
-        45: '63'
-      }
-    },
-    IX: {
-      A: {
-        10: '38',
-        21: '45',
-        35: '56',
-        45: '67'
-      }
-    },
-    X: {
-      A: {
-        10: '56',
-        21: '78',
-        35: '56',
-        45: '90'
-      }, B: {
-        10: '67',
-        21: '78',
-        35: '56',
-        45: '45',
-      }
-    },
-    XI: {
-      A: {
-        10: '85',
-        21: '95',
-        35: '67',
-        45: '95'
-      }, B: {
-        10: '56',
-        21: '78',
-        35: '34',
-        45: '67'
-      }
-    },
-  };
   strengthData = {
     NURSERY: {
       A: {
@@ -267,13 +154,6 @@ export class StudentsPerformanceDashboardComponent implements OnInit {
       }
     },
   };
-  allGradesExamOrTestIds = [10, 21, 35, 45];
-  examOrTestIdsWithLabels = {
-    10: 'unit test 1',
-    21: 'quarterly',
-    35: 'unit test 2',
-    45: 'unit test 3',
-  };
 
   ngOnInit() {
     this.userContext = this.authService.getUserContext();
@@ -290,7 +170,6 @@ export class StudentsPerformanceDashboardComponent implements OnInit {
       this.globalService.getStandardListForSchoolInfo()
     ).subscribe((res) => {
       this.updateStandardList(res[0]);
-      this.updateExamPercentages();
     });
   }
 
@@ -310,10 +189,6 @@ export class StudentsPerformanceDashboardComponent implements OnInit {
         this.completeDetailsObj[element.grade][element.section] = {};
       }
     });
-  }
-
-  updateExamPercentages() {
-
   }
 
   redirectToClass(grade) {

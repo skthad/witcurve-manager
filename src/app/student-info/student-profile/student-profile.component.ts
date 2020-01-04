@@ -6,6 +6,7 @@ import {forkJoin} from 'rxjs';
 import {ConfirmationDialogComponent} from '../../shared/confirmation-dialog/confirmation-dialog.component';
 import {MatDialog} from '@angular/material';
 import {ToastrService} from 'ngx-toastr';
+import {AuthenticationService} from '../../_service/auth.service';
 
 @Component({
   selector: 'app-student-profile',
@@ -36,8 +37,9 @@ export class StudentProfileComponent implements OnInit {
   };
   inboxType = 'MEETING_REQUEST';
   outboxType = 'MEETING_REQUEST';
+  isTeachingStaff = false;
 
-  constructor(private studentService: StudentService, private route: ActivatedRoute,
+  constructor(private studentService: StudentService, private route: ActivatedRoute, private authService: AuthenticationService,
               private toastr: ToastrService, public dialog: MatDialog, private router: Router) {
     this.route.params.subscribe(params => {
       this.studentId = params.id;
@@ -46,6 +48,13 @@ export class StudentProfileComponent implements OnInit {
   }
 
   ngOnInit() {
+    const uc = this.authService.getUserContext();
+    if (!uc) {
+      this.router.navigate(['/']);
+    } else {
+      const userType = uc.currentUser.type;
+      this.isTeachingStaff = userType === 'TEACHING_STAFF' ? true : false;
+    }
   }
 
   tabChanged(ev) {
