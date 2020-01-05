@@ -46,7 +46,7 @@
 .table_scroll {
   overflow-y: scroll;
   padding-right: 15px;
-  height: 430px;
+  height: calc(100% - 75.1px );
 }
 
 table {

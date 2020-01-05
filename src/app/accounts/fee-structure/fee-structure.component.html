@@ -37,20 +37,18 @@
         </mat-form-field>
       </span>
 
-<!--      <span *ngIf="editMode" style="margin-left: 40px; margin-top: 10px">-->
-<!--        {{selectedFeeTypeNameInDialog}}-->
-<!--      </span>-->
       <ng-container *ngIf="!isSaved">
       <button mat-flat-button color="accent" class="description_btn" (click)="addDescRow()"> +&nbsp;Add Fee Description</button>
 
       <button mat-raised-button color="accent" class="save_btn" (click)="onSaving()"> Save </button>
+      <button mat-raised-button color="accent" class="save_btn" (click)="onCanceling()"> Cancel </button>
       </ng-container>
 
       <ng-container *ngIf="isSaved">
         <button mat-flat-button color="accent" class="description_btn" (click)="onEdit()"> Edit </button>
       </ng-container>
 
-<!--      <button *ngIf="editMode" mat-flat-button color="accent" class="description_btn" (click)="changeToEditMode()"> &nbsp;Edit</button>-->
+
     </div>
     <div class="table_scroll">
       <table>
@@ -62,7 +60,7 @@
           <th>Amount</th>
           <th>Required</th>
         </tr>
-<!--        <ng-container *ngIf="!isSaved">-->
+
           <ng-container *ngFor="let row of existingFeeTypeDescRows; let i = index">
             <tr>
               <td>
@@ -74,11 +72,9 @@
                   </mat-form-field>
                 </ng-container>
                 <ng-container *ngIf="isSaved">
-                    <ng-container *ngFor="let desc of allDescriptionTypes">
-                      <ng-container *ngIf="row.feeDescriptionId === desc.id">
-                        {{desc.name}}
+                      <ng-container *ngIf="descIdName[row.feeDescriptionId]">
+                        {{descIdName[row.feeDescriptionId]}}
                       </ng-container>
-                    </ng-container>
                 </ng-container>
               </td>
               <td>
@@ -86,7 +82,6 @@
                   <mat-form-field>
                   <input matInput placeholder="Amount" required type="number" min="0" [(ngModel)]="row.amount" >
                   <span matPrefix>₹&nbsp;</span>
-                  <!--                <span matSuffix>.00</span>-->
                   </mat-form-field>
                 </ng-container>
 
@@ -110,8 +105,4 @@
     </div>
   </div>
 </div>
-<!--<button *ngIf="!editMode" mat-flat-button color="accent" style="float: right; margin-right: 10px; margin-top: 5px" (click)="onSaving()">Save</button>-->
-
-
-
 

@@ -42,6 +42,7 @@ export class FeeStructureComponent implements OnInit {
   isSaved = true;
   activefee = false;
   sendData = [];
+  descIdName: object = {};
 
   constructor(public dialog: MatDialog,
               private authenticationService: AuthenticationService,
@@ -49,7 +50,6 @@ export class FeeStructureComponent implements OnInit {
               private toastr: ToastrService,
               private accountsService: AccountsService) {
   }
-
 
   ngOnInit(): void {
     this.userContext = this.authenticationService.getUserContext();
@@ -72,8 +72,6 @@ export class FeeStructureComponent implements OnInit {
     this.accountsService.getFeeDescriptionsBySchoolInfoId(this.schoolInfoId).subscribe(data => {
       this.allDescriptionTypes = data;
     });
-
-    // this.getFeeDescriptionNameAndId();
   }
 
   getYears() {
@@ -128,8 +126,10 @@ export class FeeStructureComponent implements OnInit {
     this.showDescriptionBox = false;
     this.displayAddType = true;
     this.showFeeContainer = true;
+    for (let i = 0; i < this.allDescriptionTypes.length; i++) {
+      this.descIdName[this.allDescriptionTypes[i].id] = this.allDescriptionTypes[i].name;
+    }
   }
-
 
   selectInstallmentFromSessionAndClass() {
     const dialogRef = this.dialog.open(FeeTypeDialogComponent, {
@@ -158,7 +158,6 @@ export class FeeStructureComponent implements OnInit {
       }
     }
   }
-
 
   addDescRow() {
     this.existingFeeTypeDescRows.push({
@@ -208,6 +207,11 @@ export class FeeStructureComponent implements OnInit {
       }
       this.isSaved = !this.isSaved;
     }
+  }
+  onCanceling() {
+    this.showDescriptionBox = !this.showDescriptionBox;
+    this.selectedFeeTypeInLC = null;
+    this.getDataForAcedemicSessionAndClass();
   }
 
   onEdit() {
