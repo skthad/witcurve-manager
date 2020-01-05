@@ -52,7 +52,7 @@
           <div class="filter-header">Subjects</div>
           <ng-container *ngIf="courseList.length > 0">
             <div class="filter-options-div">
-              <mat-radio-group [(ngModel)]="selectedSubjects">
+              <mat-radio-group [(ngModel)]="selectedSubjects" (ngModelChange)="subjectChanged()">
                 <mat-radio-button class="margin-top-10 margin-bottom-10" [title]="course.courseCode"
                                   *ngFor="let course of courseList" style="display: block" value="{{course.id}}">
                   {{course.masterSubject}}
@@ -68,10 +68,10 @@
       <div class="filter-part-2">
         <div class="metric-type-filter">
           <div class="filter-header" style="visibility: hidden;">Type</div>
-          <mat-radio-group [(ngModel)]="metricSelected">
+          <mat-radio-group [(ngModel)]="metricSelected" (ngModelChange)="metricTypeChanged()">
             <mat-radio-button class="margin-top-10 margin-bottom-10" style="display: block" value="EXAM">Exam</mat-radio-button>
             <mat-radio-button class="margin-top-10 margin-bottom-10" style="display: block" value="PERIODIC_TEST">Periodic Test</mat-radio-button>
-            <ng-container *ngIf="selectedSection">
+            <ng-container *ngIf="selectedSection && selectedSubjects">
               <mat-radio-button class="margin-top-10 margin-bottom-10" style="display: block" value="TEST">Test</mat-radio-button>
               <mat-radio-button class="margin-top-10 margin-bottom-10" style="display: block" value="ASSIGNMENT">Assignment</mat-radio-button>
             </ng-container>
@@ -95,7 +95,7 @@
 
           </ng-container>
           <ng-container *ngIf="metricSelected === 'PERIODIC_TEST'">
-            <div class="filter-header">Tests</div>
+            <div class="filter-header">Periodic Tests</div>
             <ng-container *ngIf="periodicTestsList.length > 0">
               <div class="filter-options-div">
                 <mat-radio-group [(ngModel)]="selectedPeriodicTest">
@@ -107,6 +107,43 @@
               </div>
             </ng-container>
             <ng-container *ngIf="periodicTestsList.length === 0">
+              <span>N/A</span>
+            </ng-container>
+          </ng-container>
+          <ng-container *ngIf="metricSelected === 'TEST'">
+            <div class="filter-header">Tests</div>
+            <ng-container *ngIf="sectionTestOrAssignmentList[selectedSection] && sectionTestOrAssignmentList[selectedSection][selectedSubjects]
+            && sectionTestOrAssignmentList[selectedSection][selectedSubjects]['tests'].length > 0">
+              <div class="filter-options-div">
+                <mat-radio-group [(ngModel)]="selectedTest">
+                  <mat-radio-button class="margin-top-10 margin-bottom-10" *ngFor="let test of sectionTestOrAssignmentList[selectedSection][selectedSubjects]['tests']" style="display: block"
+                                    value="{{test.id}}">
+                    {{test.name}}
+                  </mat-radio-button>
+                </mat-radio-group>
+              </div>
+            </ng-container>
+            <ng-container *ngIf="!sectionTestOrAssignmentList[selectedSection] || !sectionTestOrAssignmentList[selectedSection][selectedSubjects]
+             || sectionTestOrAssignmentList[selectedSection][selectedSubjects]['tests'].length === 0">
+              <span>N/A</span>
+            </ng-container>
+          </ng-container>
+          <ng-container *ngIf="metricSelected === 'ASSIGNMENT'">
+            <div class="filter-header">Assignments</div>
+            <ng-container *ngIf="sectionTestOrAssignmentList[selectedSection] && sectionTestOrAssignmentList[selectedSection][selectedSubjects]
+             && sectionTestOrAssignmentList[selectedSection][selectedSubjects]['assignments'].length > 0">
+              <div class="filter-options-div">
+                <mat-radio-group [(ngModel)]="selectedAssignment">
+                  <mat-radio-button class="margin-top-10 margin-bottom-10"
+                                    *ngFor="let assignment of sectionTestOrAssignmentList[selectedSection][selectedSubjects]['assignments']" style="display: block"
+                                    value="{{assignment.id}}">
+                    {{assignment.name}}
+                  </mat-radio-button>
+                </mat-radio-group>
+              </div>
+            </ng-container>
+            <ng-container *ngIf="!sectionTestOrAssignmentList[selectedSection] || !sectionTestOrAssignmentList[selectedSection][selectedSubjects]
+             || sectionTestOrAssignmentList[selectedSection][selectedSubjects]['assignments'].length === 0">
               <span>N/A</span>
             </ng-container>
           </ng-container>

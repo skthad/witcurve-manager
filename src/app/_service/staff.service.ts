@@ -304,17 +304,20 @@ export class StaffService {
   }
 
   getTestsForStandardAndCourseInDateRange(standardId, courseId, startDate, endDate) {
-    return this.http.get<any>(`${environment.apiUrl}/api/events/standards/${standardId}/courses/${courseId}?eventStart=${startDate}&eventEnd=${endDate}&type=TEST`);
+    return this.http.get<any>(`${environment.apiUrl}/api/events/standards/${standardId}/courses/${courseId}?eventStart=${startDate}`
+      + `&eventEnd=${endDate}&type=TEST`);
   }
 
   getTestsForStandardAndCourseInDateRangeAndPage(staffId, standardId, courseId, startDate, endDate, page = null, size = null) {
     return this.http.get<any>(`${environment.apiUrl}/api/events/standards/${standardId}/courses/${courseId}?`
-      + `&eventStart=${startDate}&eventEnd=${endDate}&type=TEST&page=${page}&size=${size}` + (staffId ? `&staffId=${staffId}` : ``));
+      + `&eventStart=${startDate}&eventEnd=${endDate}&type=TEST`
+      + (page ? `&page=${page}` : ``) + (size ? `&size=${size}` : ``) + (staffId ? `&staffId=${staffId}` : ``));
   }
 
   getAssignmentsForStandardAndCourseInDateRangeAndPage(staffId, standardId, courseId, startDate, endDate, page = null, size = null) {
     return this.http.get<any>(`${environment.apiUrl}/api/events/standards/${standardId}/courses/${courseId}?`
-      + `&eventStart=${startDate}&eventEnd=${endDate}&type=ASSIGNMENT&page=${page}&size=${size}` + (staffId ? `&staffId=${staffId}` : ``));
+      + `&eventStart=${startDate}&eventEnd=${endDate}&type=ASSIGNMENT`
+      + (page ? `&page=${page}` : ``) + (size ? `&size=${size}` : ``) + (staffId ? `&staffId=${staffId}` : ``));
   }
 
   getCourseTrackByCourse(courseId, staffId) {
