@@ -35,6 +35,8 @@ export class ClassStudentsPerformanceComponent implements OnInit, AfterViewInit,
   metricSelected = 'EXAM';
   selectedExam;
   selectedPeriodicTest;
+  selectedTest;
+  selectedAssignment;
   selectedAnalyzeType = 'GRADE';
   studentExamData = [
     {
@@ -127,6 +129,7 @@ export class ClassStudentsPerformanceComponent implements OnInit, AfterViewInit,
   periodicTestsList = [];
   courseList = [];
   sectionsList = [];
+  sectionTestOrAssignmentList = {};
   subscription;
 
   constructor( private route: ActivatedRoute,
@@ -250,6 +253,40 @@ export class ClassStudentsPerformanceComponent implements OnInit, AfterViewInit,
 
   filterChanged() {
     this.showGradeChart();
+    this.getTestsAndAssignments();
+  }
+
+  subjectChanged() {
+    this.getTestsAndAssignments();
+  }
+
+  getTestsAndAssignments() {
+    if (this.selectedSection && this.selectedSubjects &&
+      (!this.sectionTestOrAssignmentList[this.selectedSection] ||
+        !this.sectionTestOrAssignmentList[this.selectedSection][this.selectedSubjects])) {
+      forkJoin(
+        this.staffService.getTestsForStandardAndCourseInDateRangeAndPage(null, this.selectedSection,
+          this.selectedSubjects, this.startDate, this.endDate),
+        this.staffService.getAssignmentsForStandardAndCourseInDateRangeAndPage(null, this.selectedSection,
+          this.selectedSubjects, this.startDate, this.endDate)
+      ).subscribe((res) => {
+        if (!this.sectionTestOrAssignmentList[this.selectedSection]) {
+          this.sectionTestOrAssignmentList[this.selectedSection] = {};
+        }
+        this.sectionTestOrAssignmentList[this.selectedSection][this.selectedSubjects] = {
+          tests: res[0].content,
+          assignments: res[1].content,
+        };
+        console.log(this.sectionTestOrAssignmentList);
+      });
+    }
+  }
+
+  metricTypeChanged() {
+    this.selectedExam = null;
+    this.selectedPeriodicTest = null;
+    this.selectedTest = null;
+    this.selectedAssignment = null;
   }
 
   disposeChart() {
@@ -446,6 +483,8 @@ export class ClassStudentsPerformanceComponent implements OnInit, AfterViewInit,
     this.selectedSection = null;
     this.selectedExam = null;
     this.selectedPeriodicTest = null;
+    this.selectedTest = null;
+    this.selectedAssignment = null;
     this.selectedAnalyzeType = 'GRADE';
     this.disposeChart();
     setTimeout(() => {
