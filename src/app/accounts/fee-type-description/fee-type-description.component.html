@@ -6,7 +6,7 @@
           <mat-form-field style="min-width: 300px; margin-right: 15px">
             <input matInput placeholder="Create Type (ex:Installment-1)" type="text" [(ngModel)]="feeType">
           </mat-form-field>
-          <button mat-flat-button color="accent"><span class="fa fa-plus pointer" (click)="addTypeOrDescription('FEE_TYPE', feeType)"> Add</span></button>
+          <button mat-flat-button color="accent" (click)="addTypeOrDescription('FEE_TYPE', feeType)"><span class="fa fa-plus pointer"> Add</span></button>
         </div>
           <div class="fee-detail-div fee-kinds-div table-heading"><p>Fee Types</p></div>
           <div class="fee-container">
@@ -32,7 +32,7 @@
             <mat-form-field style="min-width: 300px; margin-right: 15px">
               <input matInput placeholder="Create Description (ex:Tution, Transport)" type="text" [(ngModel)]="feeDesc">
             </mat-form-field>
-            <button mat-flat-button color="accent"><span class="fa fa-plus pointer" (click)="addTypeOrDescription('FEE_DESCRIPTION', feeDesc)"> Add</span></button>
+            <button mat-flat-button color="accent" (click)="addTypeOrDescription('FEE_DESCRIPTION', feeDesc)"><span class="fa fa-plus pointer"> Add</span></button>
           </div>
         <div class="fee-detail-div fee-kinds-div table-heading"><p>Fee Description</p></div>
         <div class="fee-container">

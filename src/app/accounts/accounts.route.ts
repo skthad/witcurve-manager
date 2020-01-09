@@ -2,6 +2,7 @@ import {Routes} from '@angular/router';
 import { FeeStructureComponent } from './fee-structure/fee-structure.component';
 import {FeeTypeDescriptionComponent} from './fee-type-description/fee-type-description.component';
 import {AcademicsComponent} from '../academics/academics.component';
+import {AssignFeeComponent} from './assign-fee/assign-fee.component';
 
 const CHILD_ROUTES: Routes = [
   {
@@ -21,6 +22,13 @@ const CHILD_ROUTES: Routes = [
     data: {
       authorities: [],
       breadcrumb: 'Fee Structure'
+    },
+  }, {
+    path: 'assign-fee',
+    component: AssignFeeComponent,
+    data: {
+      authorities: [],
+      breadcrumb: 'Assign Fee'
     },
   }
 ];

@@ -6,6 +6,8 @@ import {AuthenticationService} from '../../_service/auth.service';
 import {Router} from '@angular/router';
 import {ToastrService} from 'ngx-toastr';
 import {AccountsService} from '../../_service/accounts.service';
+import {ConfirmPopupService} from '../../shared/confirm-popup/confirm-popup.service';
+import {ConformationDialogComponent} from './conformation dialog/conformationDialog.component';
 
 @Component({
   selector: 'app-structure',
@@ -35,20 +37,20 @@ export class FeeStructureComponent implements OnInit {
   showDescriptionBox = false;
   selectedFeeTypeInLC; // which fee type is selected to  show in descblock
   existingFeeTypeDescRows = []; // to store table rows
-  currentFeeTypeId;
+  currentFeeTypeId; // it is not an id it contains Feetype from academicSessionAndGrade
   currentFeeTypeName; // to display in LC after changing in RC
   checked;
   count;
   isSaved = true;
-  activefee = false;
   sendData = [];
   descIdName: object = {};
+  existingFeeId = [];
 
   constructor(public dialog: MatDialog,
               private authenticationService: AuthenticationService,
               private router: Router,
               private toastr: ToastrService,
-              private accountsService: AccountsService) {
+              private accountsService: AccountsService,) {
   }
 
   ngOnInit(): void {
@@ -100,6 +102,7 @@ export class FeeStructureComponent implements OnInit {
       this.selectedGradeId = null;
     }
     this.showGrade = true;
+    this.disableAddType = false;
   }
 
   getGrades() {
@@ -121,11 +124,29 @@ export class FeeStructureComponent implements OnInit {
 
   selectedClassChanged(ev) {
     this.selectedGradeId = ev;
-    this.getDataForAcedemicSessionAndClass();
-    this.selectedFeeTypeInLC = null;
+    this.currentFeeTypeId = null;
+    this.existingFeeTypeDescRows = null;
     this.showDescriptionBox = false;
+    this.isSaved = true;
+    this.accountsService.getByAcademicSessionIdAndGrade(this.selectedYearId, this.selectedGradeId).subscribe(data => {
+      this.academicSessionAndGrade = data;
+      if (this.academicSessionAndGrade.length > 0) {
+        this.currentFeeTypeId = null;
+        this.existingFeeTypeDescRows = null;
+        this.currentFeeTypeId = this.academicSessionAndGrade[0];
+        this.selectedFeeTypeInLC = this.academicSessionAndGrade[0].feeTypeId;
+        this.existingFeeTypeDescRows = this.academicSessionAndGrade[0].sessionFeeDescriptions;
+        for (let i = 0; i < this.academicSessionAndGrade.length; i++) {
+          this.existingFeeId.push(this.academicSessionAndGrade[i].feeTypeId);
+        }
+        this.showDescriptionBox = true;
+      }
+    });
+    // this.selectedFeeTypeInLC = null;
+    // this.showDescriptionBox = true;
     this.displayAddType = true;
     this.showFeeContainer = true;
+    this.disableAddType = false;
     for (let i = 0; i < this.allDescriptionTypes.length; i++) {
       this.descIdName[this.allDescriptionTypes[i].id] = this.allDescriptionTypes[i].name;
     }
@@ -144,19 +165,47 @@ export class FeeStructureComponent implements OnInit {
         'feeTypeId': result.id,
         'sessionFeeDescriptions': []
       });
+      this.existingFeeId.push(result.id);
+      this.disableAddType = true;
+      this.selectedFeeTypeInLC = result.id;
+      this.currentFeeTypeId = this.academicSessionAndGrade[this.academicSessionAndGrade.length - 1];
+      this.existingFeeTypeDescRows = [];
+      this.addDescRow();
+      this.isSaved = false;
     });
   }
 
   onSelectingNewFeeTypeInLC(feeType) {
-    this.currentFeeTypeId = feeType;
-    this.showDescriptionBox = true;
-    this.selectedFeeTypeInLC = feeType.feeTypeId;
-    for (let i = 0; i < this.academicSessionAndGrade.length; i++) {
-      if (this.selectedFeeTypeInLC === this.academicSessionAndGrade[i].feeTypeId) {
-        this.existingFeeTypeDescRows = this.academicSessionAndGrade[i].sessionFeeDescriptions;
-        this.activefee = true;
+    if (!this.isSaved) {
+      const dialogRef = this.dialog.open(ConformationDialogComponent, {
+        width: '350px',
+      });
+      dialogRef.afterClosed().subscribe(result => {
+        if (result === 'continue') {
+          this.currentFeeTypeId = feeType;
+          this.showDescriptionBox = true;
+          this.selectedFeeTypeInLC = feeType.feeTypeId;
+          this.isSaved = true;
+          for (let i = 0; i < this.academicSessionAndGrade.length; i++) {
+            if (this.selectedFeeTypeInLC === this.academicSessionAndGrade[i].feeTypeId) {
+              this.existingFeeTypeDescRows = this.academicSessionAndGrade[i].sessionFeeDescriptions;
+            }
+          }
+        }
+      });
+    }
+    if (this.isSaved) {
+      this.currentFeeTypeId = feeType;
+      this.showDescriptionBox = true;
+      this.selectedFeeTypeInLC = feeType.feeTypeId;
+      this.isSaved = true;
+      for (let i = 0; i < this.academicSessionAndGrade.length; i++) {
+        if (this.selectedFeeTypeInLC === this.academicSessionAndGrade[i].feeTypeId) {
+          this.existingFeeTypeDescRows = this.academicSessionAndGrade[i].sessionFeeDescriptions;
+        }
       }
     }
+
   }
 
   addDescRow() {
@@ -178,6 +227,7 @@ export class FeeStructureComponent implements OnInit {
       if (this.currentFeeTypeId === this.academicSessionAndGrade[i]) {
         this.academicSessionAndGrade[i].feeTypeId = ev;
         this.academicSessionAndGrade[i].feeTypeName = this.currentFeeTypeName;
+        this.existingFeeId[i] = ev;
       }
     }
   }
@@ -200,6 +250,7 @@ export class FeeStructureComponent implements OnInit {
           this.accountsService.saveOrUpdate(this.selectedGradeId, this.selectedYearId, this.sendData).subscribe(() => {
             this.getDataForAcedemicSessionAndClass();
             this.toastr.success('Updated Fee-Type', 'Success');
+            this.disableAddType = true;
           }, (err) => {
             this.toastr.error('Something went Wrong', 'failed');
           });
@@ -209,9 +260,26 @@ export class FeeStructureComponent implements OnInit {
     }
   }
   onCanceling() {
-    this.showDescriptionBox = !this.showDescriptionBox;
+    this.showDescriptionBox = this.showDescriptionBox;
     this.selectedFeeTypeInLC = null;
-    this.getDataForAcedemicSessionAndClass();
+    this.isSaved = true;
+
+    this.accountsService.getByAcademicSessionIdAndGrade(this.selectedYearId, this.selectedGradeId).subscribe(data => {
+      this.academicSessionAndGrade = data;
+      if (this.academicSessionAndGrade.length > 0) {
+        this.currentFeeTypeId = null;
+        this.existingFeeTypeDescRows = null;
+        this.currentFeeTypeId = this.academicSessionAndGrade[0];
+        this.selectedFeeTypeInLC = this.academicSessionAndGrade[0].feeTypeId;
+        this.existingFeeTypeDescRows = this.academicSessionAndGrade[0].sessionFeeDescriptions;
+        for (let i = 0; i < this.academicSessionAndGrade.length; i++) {
+          this.existingFeeId[i] = this.academicSessionAndGrade[i].feeTypeId;
+        }
+        this.showDescriptionBox = true;
+      }
+    });
+    // this.getDataForAcedemicSessionAndClass();
+    this.disableAddType = false;
   }
 
   onEdit() {

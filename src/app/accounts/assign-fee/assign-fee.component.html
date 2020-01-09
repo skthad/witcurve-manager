@@ -1,0 +1,13 @@
+<div class="class-section-dropdown-divs">
+  <div class="class-dropdown-div">
+    <class-dropdown (classChanged)="changeClass($event)"></class-dropdown>
+  </div>
+  <div class="section-dropdown-div">
+    <sections-dropdown *ngIf="grade" [selectedSection]="standardId"
+                       [selectedGrade]="grade" (sectionChanged)="sectionChanged($event)"></sections-dropdown>
+  </div>
+</div>
+
+<div class="mat-elevation-z8">
+
+</div>
