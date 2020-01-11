@@ -8,6 +8,8 @@ import {FeeTypeDescriptionComponent} from './fee-type-description/fee-type-descr
 
 import {FeeTypeDialogComponent} from './fee-structure/Fee-Type-Dialog/Fee-TypeDialog.component';
 import {AccountsComponent} from './accounts.component';
+import {AssignFeeComponent} from './assign-fee/assign-fee.component';
+import {ConformationDialogComponent} from './fee-structure/conformation dialog/conformationDialog.component';
 
 @NgModule({
   imports: [
@@ -19,9 +21,11 @@ import {AccountsComponent} from './accounts.component';
     AccountsComponent,
     FeeTypeDescriptionComponent,
     FeeStructureComponent,
-    FeeTypeDialogComponent
+    FeeTypeDialogComponent,
+    AssignFeeComponent,
+    ConformationDialogComponent
   ],
-  entryComponents: [FeeTypeDialogComponent],
+  entryComponents: [FeeTypeDialogComponent, ConformationDialogComponent],
   providers: [],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
