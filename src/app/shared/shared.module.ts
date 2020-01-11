@@ -26,7 +26,7 @@ import {LoaderComponent} from './loader/loader.component';
 import { MultiDatePicker } from './multi-select-date-picker/multi-date-picker.component';
 import {ViewCalendarComponent} from './view-calendar/view-calendar.component';
 import {MultiSelectComponent} from './multi-select/multi-select.component';
-import {TwoDigitDecimaNumberDirective} from './directives/limt-two-decimals.directive';
+import {TwoDigitDecimalNumberDirective} from './directives/limt-two-decimals.directive';
 
 @NgModule({
   imports: [
@@ -44,7 +44,7 @@ import {TwoDigitDecimaNumberDirective} from './directives/limt-two-decimals.dire
     BulkActionsComponent,
     SelectClassSectionComponent,
     DisableControlDirective,
-    TwoDigitDecimaNumberDirective,
+    TwoDigitDecimalNumberDirective,
     SelectCSDialog,
     BreadcrumbComponent,
     NoRecordsComponent,
@@ -72,7 +72,7 @@ import {TwoDigitDecimaNumberDirective} from './directives/limt-two-decimals.dire
     BulkActionsComponent,
     SelectClassSectionComponent,
     DisableControlDirective,
-    TwoDigitDecimaNumberDirective,
+    TwoDigitDecimalNumberDirective,
     SelectCSDialog,
     BreadcrumbComponent,
     NoRecordsComponent,

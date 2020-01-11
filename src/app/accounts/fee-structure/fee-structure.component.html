@@ -84,13 +84,13 @@
               <td>
                 <ng-container *ngIf="!isSaved">
                   <mat-form-field>
-                  <input matInput placeholder="Amount" required type="number" min="0" [(ngModel)]="row.amount" >
-                  <span matPrefix>₹&nbsp;</span>
+                    <span matPrefix>₹&nbsp;</span>
+                    <input matInput placeholder="Amount" required min="0" [(ngModel)]="row.amount" appTwoDigitDecimalNumber>
                   </mat-form-field>
                 </ng-container>
 
                 <ng-container *ngIf="isSaved">
-                  ₹{{row.amount}}
+                  ₹&nbsp;{{row.amount}}
                 </ng-container>
               </td>
               <td>
