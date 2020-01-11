@@ -176,35 +176,38 @@ export class FeeStructureComponent implements OnInit {
   }
 
   onSelectingNewFeeTypeInLC(feeType) {
-    if (!this.isSaved) {
-      const dialogRef = this.dialog.open(ConformationDialogComponent, {
-        width: '350px',
-      });
-      dialogRef.afterClosed().subscribe(result => {
-        if (result === 'continue') {
-          this.currentFeeTypeId = feeType;
-          this.showDescriptionBox = true;
-          this.selectedFeeTypeInLC = feeType.feeTypeId;
-          this.isSaved = true;
-          for (let i = 0; i < this.academicSessionAndGrade.length; i++) {
-            if (this.selectedFeeTypeInLC === this.academicSessionAndGrade[i].feeTypeId) {
-              this.existingFeeTypeDescRows = this.academicSessionAndGrade[i].sessionFeeDescriptions;
+    if (feeType.feeTypeId !== this.selectedFeeTypeInLC) {
+      if (!this.isSaved) {
+        const dialogRef = this.dialog.open(ConformationDialogComponent, {
+          width: '350px',
+        });
+        dialogRef.afterClosed().subscribe(result => {
+          if (result === 'continue') {
+            this.currentFeeTypeId = feeType;
+            this.showDescriptionBox = true;
+            this.selectedFeeTypeInLC = feeType.feeTypeId;
+            this.isSaved = true;
+            for (let i = 0; i < this.academicSessionAndGrade.length; i++) {
+              if (this.selectedFeeTypeInLC === this.academicSessionAndGrade[i].feeTypeId) {
+                this.existingFeeTypeDescRows = this.academicSessionAndGrade[i].sessionFeeDescriptions;
+              }
             }
           }
-        }
-      });
-    }
-    if (this.isSaved) {
-      this.currentFeeTypeId = feeType;
-      this.showDescriptionBox = true;
-      this.selectedFeeTypeInLC = feeType.feeTypeId;
-      this.isSaved = true;
-      for (let i = 0; i < this.academicSessionAndGrade.length; i++) {
-        if (this.selectedFeeTypeInLC === this.academicSessionAndGrade[i].feeTypeId) {
-          this.existingFeeTypeDescRows = this.academicSessionAndGrade[i].sessionFeeDescriptions;
+        });
+      }
+      if (this.isSaved) {
+        this.currentFeeTypeId = feeType;
+        this.showDescriptionBox = true;
+        this.selectedFeeTypeInLC = feeType.feeTypeId;
+        this.isSaved = true;
+        for (let i = 0; i < this.academicSessionAndGrade.length; i++) {
+          if (this.selectedFeeTypeInLC === this.academicSessionAndGrade[i].feeTypeId) {
+            this.existingFeeTypeDescRows = this.academicSessionAndGrade[i].sessionFeeDescriptions;
+          }
         }
       }
     }
+
 
   }
 
