@@ -172,6 +172,7 @@ export class FeeStructureComponent implements OnInit {
       this.existingFeeTypeDescRows = [];
       this.addDescRow();
       this.isSaved = false;
+      this.showDescriptionBox = true;
     });
   }
 
@@ -253,7 +254,7 @@ export class FeeStructureComponent implements OnInit {
           this.accountsService.saveOrUpdate(this.selectedGradeId, this.selectedYearId, this.sendData).subscribe(() => {
             this.getDataForAcedemicSessionAndClass();
             this.toastr.success('Updated Fee-Type', 'Success');
-            this.disableAddType = true;
+            this.disableAddType = false;
           }, (err) => {
             this.toastr.error('Something went Wrong', 'failed');
           });
