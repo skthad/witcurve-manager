@@ -159,7 +159,7 @@
                 ---
               </ng-container>
               <ng-container *ngIf="isMarksEdit">
-                <input type="number" class="course-marks" [min]="0" [max]="selectedFullMarks"
+                <input type="text" class="course-marks" [max]="selectedFullMarks" maxlength="5"
                        [(ngModel)]="studentIdsWithMarksAndCourses[student.id].marks" />
               </ng-container>
             </ng-container>
