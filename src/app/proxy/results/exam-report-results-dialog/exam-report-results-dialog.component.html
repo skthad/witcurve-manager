@@ -59,10 +59,18 @@
                   </div>
                   <div>
                     <span *ngIf="!isMarksEdit" class="save-att" style="padding: 5px;" matTooltip="Add/Edit Marks" (click)="isMarksEdit = true">
-                      <i class="fa fa-pencil"></i>&nbsp;Add/Edit Marks</span>
+                      <i class="fa fa-pencil"></i>&nbsp;
+                      Add/Edit
+                      <span *ngIf="isNonScholasticCourseSelected">Grades</span>
+                      <span *ngIf="!isNonScholasticCourseSelected">Marks</span>
+                    </span>
 
                     <span *ngIf="isMarksEdit" class="save-att" matTooltip="Save Marks" (click)="saveCourseMarks()">
-                    <i class="fa fa-save"></i>&nbsp;Save Marks</span>
+                    <i class="fa fa-save"></i>&nbsp;
+                      Save
+                      <span *ngIf="isNonScholasticCourseSelected"> Grades</span>
+                      <span *ngIf="!isNonScholasticCourseSelected"> Marks</span>
+                    </span>
                   </div>
                 </div>
               </ng-container>
