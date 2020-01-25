@@ -405,7 +405,7 @@ export class ExamReportResultsDialogComponent implements OnInit {
     for (const studentId of students) {
       const studentMarksObj = this.getStudentMarksObj(studentId);
       if (studentMarksObj) {
-        if (studentMarksObj.marks <= fullMarks) {
+        if (this.isNonScholasticCourseSelected || studentMarksObj.marks <= fullMarks) {
           studentsMarksObj.push(studentMarksObj);
         } else {
           this.toastr.error(`Maximum marks for ${this.selectedCourseLabel} is ${fullMarks}`, 'Error', { closeButton: true });
@@ -415,7 +415,7 @@ export class ExamReportResultsDialogComponent implements OnInit {
       }
     }
     if (!hasError && (studentsMarksObj.length > 0 || this.deleteMainStudentMarksIds.length > 0)) {
-      this.examService.createStudentMarksForExamMByCourseIdAndRcdId(studentsMarksObj, rcdId, courseId)
+      this.examService.createStudentMarksForExamByCourseIdAndRcdId(studentsMarksObj, rcdId, courseId)
         .subscribe((res) => {
           if (this.deleteMainStudentMarksIds.length > 0) {
             this.examService.deleteStudentMarks(this.deleteMainStudentMarksIds).subscribe(() => {
@@ -451,6 +451,7 @@ export class ExamReportResultsDialogComponent implements OnInit {
       return {
         studentId: studentId,
         marks: this.studentIdsWithMarksAndCourses[studentId].marks,
+        courseGrade: this.studentIdsWithMarksAndCourses[studentId].marks,
         id: this.studentIdsWithMarksAndCourses[studentId].studentMarksId,
       };
     } else if ((this.studentIdsWithMarksAndCourses[studentId].marks === null &&

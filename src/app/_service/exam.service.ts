@@ -124,6 +124,10 @@ export class ExamService {
     return this.http.post<any>(`${environment.apiUrl}/api/student-marks?rcdId=${rcdId}&courseId=${courseId}`, body);
   }
 
+  createStudentMarksForExamByCourseIdAndRcdId(body, rcdId, courseId) {
+    return this.http.post<any>(`${environment.apiUrl}/api/course-grade?rcdId=${rcdId}&courseId=${courseId}`, body);
+  }
+
   deleteStudentMarks(ids = []) {
     return this.http.delete<any>(`${environment.apiUrl}/api/student-marks?ids=${ids}`);
   }
