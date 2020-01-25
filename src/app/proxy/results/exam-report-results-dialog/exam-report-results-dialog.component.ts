@@ -227,7 +227,7 @@ export class ExamReportResultsDialogComponent implements OnInit {
     const rcdId = courseDTO['rcdId'];
     const requests = [
       this.studentService.getStudentByStandardIdAndCourseId(courseDTO.standard.id, courseDTO.id),
-      this.examService.getStudentMarksByExamIdStandardIdAndRcdIdAndCourseId(this.examId, courseDTO.standard.id, rcdId, courseDTO.id)
+      this.examService.getStudentMarksByExamCourseRcdAndStandardId(this.examId, courseDTO.standard.id, rcdId, courseDTO.id)
     ];
     forkJoin(requests).subscribe((res) => {
       if (res[0]) {
@@ -243,9 +243,9 @@ export class ExamReportResultsDialogComponent implements OnInit {
       }
       if (res[1]) {
         for (const d of res[1]) {
-          this.studentIdsWithMarksAndCourses[d.studentId].marks = d.marks !== -1 ? d.marks : null;
+          this.studentIdsWithMarksAndCourses[d.studentId].marks = d.courseGrade !== -1 ? d.courseGrade : null;
           /**Added to check marks are removed while editing***/
-          this.studentIdsWithMarksAndCourses[d.studentId].marksCopy = d.marks !== -1 ? d.marks : null;
+          this.studentIdsWithMarksAndCourses[d.studentId].marksCopy = d.courseGrade !== -1 ? d.courseGrade : null;
           this.studentIdsWithMarksAndCourses[d.studentId].studentMarksId = d.id;
         }
       }
@@ -415,25 +415,47 @@ export class ExamReportResultsDialogComponent implements OnInit {
       }
     }
     if (!hasError && (studentsMarksObj.length > 0 || this.deleteMainStudentMarksIds.length > 0)) {
-      this.examService.createStudentMarksForExamByCourseIdAndRcdId(studentsMarksObj, rcdId, courseId)
-        .subscribe((res) => {
-          if (this.deleteMainStudentMarksIds.length > 0) {
-            this.examService.deleteStudentMarks(this.deleteMainStudentMarksIds).subscribe(() => {
+      if (this.isNonScholasticCourseSelected) {
+        this.examService.createStudentMarksForExamByCourseIdAndRcdId(studentsMarksObj, rcdId, courseId)
+          .subscribe((res) => {
+            if (this.deleteMainStudentMarksIds.length > 0) {
+              this.examService.deleteGradesByStudentIdAndCourseId(this.deleteMainStudentMarksIds).subscribe(() => {
                 this.isMarksEdit = false;
                 this.toastr.success(`Exam marks updated`, 'Success', { closeButton: true });
                 this.getMarksBasedOnSubject();
-            }, err => {
+              }, err => {
                 this.toastr.error(err, 'Error', { closeButton: true });
                 this.getMarksBasedOnSubject();
-            });
-          } else {
-            this.isMarksEdit = false;
-            this.toastr.success(`Exam marks updated`, 'Success', { closeButton: true });
-            this.getMarksBasedOnSubject();
-          }
-        }, err => {
-        this.toastr.error(err, 'Error', { closeButton: true });
-      });
+              });
+            } else {
+              this.isMarksEdit = false;
+              this.toastr.success(`Exam marks updated`, 'Success', { closeButton: true });
+              this.getMarksBasedOnSubject();
+            }
+          }, err => {
+            this.toastr.error(err, 'Error', { closeButton: true });
+          });
+      } else {
+        this.examService.createStudentMarksForExamMByCourseIdAndRcdId(studentsMarksObj, rcdId, courseId)
+          .subscribe((res) => {
+            if (this.deleteMainStudentMarksIds.length > 0) {
+              this.examService.deleteStudentMarks(this.deleteMainStudentMarksIds).subscribe(() => {
+                this.isMarksEdit = false;
+                this.toastr.success(`Exam marks updated`, 'Success', { closeButton: true });
+                this.getMarksBasedOnSubject();
+              }, err => {
+                this.toastr.error(err, 'Error', { closeButton: true });
+                this.getMarksBasedOnSubject();
+              });
+            } else {
+              this.isMarksEdit = false;
+              this.toastr.success(`Exam marks updated`, 'Success', { closeButton: true });
+              this.getMarksBasedOnSubject();
+            }
+          }, err => {
+            this.toastr.error(err, 'Error', { closeButton: true });
+          });
+      }
     }
   }
 

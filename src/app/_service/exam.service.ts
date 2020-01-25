@@ -75,6 +75,10 @@ export class ExamService {
     return this.http.get<any>(`${environment.apiUrl}/api/student-marks/exams/${examId}?standardId=${stdId}&rcdId=${rcdId}&courseId=${courseId}`);
   }
 
+  getStudentMarksByExamCourseRcdAndStandardId(examId, stdId, rcdId, courseId) {
+    return this.http.get<any>(`${environment.apiUrl}/api/course-grade/exams/${examId}?rcdId=${rcdId}&courseId=${courseId}&standardId=${stdId}`);
+  }
+
   getStudentMarksByExamIdEcdIdRcdIdAndStandardId(examId, ecdId, rcdId, stdId) {
     return this.http.get<any>(`${environment.apiUrl}/api/student-marks/exams/${examId}?ecdId=${ecdId}&standardId=${stdId}&rcdId=${rcdId}`);
   }
@@ -130,6 +134,10 @@ export class ExamService {
 
   deleteStudentMarks(ids = []) {
     return this.http.delete<any>(`${environment.apiUrl}/api/student-marks?ids=${ids}`);
+  }
+
+  deleteGradesByStudentIdAndCourseId(ids = []) {
+    return this.http.delete<any>(`${environment.apiUrl}/api/course-grade?ids=${ids}`);
   }
 
   updateStudentMarksForExam(body) {
