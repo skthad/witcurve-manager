@@ -475,7 +475,7 @@ export class ReportCardSettingsComponent implements OnInit, OnDestroy {
       }
     }
 
-    if (this.reportCard.studentDetails && this.reportCard.studentDetails.length > 0) {
+    if (this.reportCard && this.reportCard.studentDetails && this.reportCard.studentDetails.length > 0) {
       this.reportCard.studentDetails.reverse();
       this.reportCard.studentDetails.forEach(sd => {
         const index =  this.findWithAttr(this.object.studentDetails, 'fieldName', this.studentDetailsEnumValueMap[sd]);
@@ -624,6 +624,14 @@ export class ReportCardSettingsComponent implements OnInit, OnDestroy {
 
   dragStudentDetail(event) {
     moveItemInArray(this.object.studentDetails, event.previousIndex, event.currentIndex);
+  }
+
+  dragScholasticSubject(event) {
+    moveItemInArray(this.object.scholastic.courses, event.previousIndex, event.currentIndex);
+  }
+
+  dragNonScholasticSubject(event) {
+    moveItemInArray(this.object.nonScholastic.courses, event.previousIndex, event.currentIndex);
   }
 
   findWithAttr(array, attr, value) {
