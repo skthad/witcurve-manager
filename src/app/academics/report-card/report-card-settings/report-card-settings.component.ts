@@ -403,14 +403,24 @@ export class ReportCardSettingsComponent implements OnInit, OnDestroy {
       this.object.scholastic.courses.forEach(course => {
         if (selectedScholasticCoursesIds.indexOf(course.id) > -1) {
           course['selected'] = true;
+        } else {
+          selectedScholasticCoursesIds.push(course.id);
         }
+      });
+      this.object.scholastic.courses.sort((a, b) => {
+        return selectedScholasticCoursesIds.indexOf(a.id) - selectedScholasticCoursesIds.indexOf(b.id);
       });
 
       if (this.object.nonScholastic.courses) {
         this.object.nonScholastic.courses.forEach(course => {
           if (selectedNonScholasticCoursesIds.indexOf(course.id) > -1) {
             course['selected'] = true;
+          } else {
+            selectedNonScholasticCoursesIds.push(course.id);
           }
+        });
+        this.object.nonScholastic.courses.sort((a, b) => {
+          return selectedNonScholasticCoursesIds.indexOf(a.id) - selectedNonScholasticCoursesIds.indexOf(b.id);
         });
       } else {
         this.object.nonScholastic.selected = false;
