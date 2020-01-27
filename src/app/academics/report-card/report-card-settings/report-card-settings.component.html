@@ -111,9 +111,11 @@
                 entry should be selected</p>
             </div>
             <div class="col-md-9 row">
-              <div class="col-md-4 padding-5" *ngFor="let course of object.scholastic.courses">
-                <mat-checkbox [(ngModel)]="course['selected']"></mat-checkbox>
-                <span class="margin-left-10">{{course.displayName}}</span>
+              <div class="row" cdkDropList (cdkDropListDropped)="dragScholasticSubject($event)">
+                <div class="col-md-4 padding-5" *ngFor="let course of object.scholastic.courses" cdkDrag>
+                  <mat-checkbox [(ngModel)]="course['selected']"></mat-checkbox>
+                  <span class="margin-left-10">{{course.displayName}}</span>
+                </div>
               </div>
             </div>
           </div>
@@ -208,10 +210,16 @@
                 one entry should be selected</p>
             </div>
             <div class="col-md-9 row">
-              <div class="col-md-4 padding-5" *ngFor="let course of object.nonScholastic.courses">
-                <mat-checkbox [(ngModel)]="course['selected']"></mat-checkbox>
-                <span class="margin-left-10">{{course.displayName}}</span>
+              <div class="row" cdkDropList (cdkDropListDropped)="dragNonScholasticSubject($event)">
+                <div class="col-md-4 padding-5" *ngFor="let course of object.nonScholastic.courses" cdkDrag>
+                  <mat-checkbox [(ngModel)]="course['selected']"></mat-checkbox>
+                  <span class="margin-left-10">{{course.displayName}}</span>
+                </div>
               </div>
+              <!--<div class="col-md-4 padding-5" *ngFor="let course of object.nonScholastic.courses">-->
+                <!--<mat-checkbox [(ngModel)]="course['selected']"></mat-checkbox>-->
+                <!--<span class="margin-left-10">{{course.displayName}}</span>-->
+              <!--</div>-->
             </div>
           </div>
 

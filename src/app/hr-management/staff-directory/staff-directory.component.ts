@@ -89,7 +89,6 @@ export class StaffDirectoryComponent implements OnInit {
   }
 
   reActivateStaff(row) {
-    console.log(row);
     const dialogRef = this.dialog.open(ConfirmationDialogComponent, {
       width: '400px',
       data: 'Do you confirm reactivating staff named ' + row.name,
