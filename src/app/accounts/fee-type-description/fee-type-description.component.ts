@@ -16,6 +16,8 @@ export class FeeTypeDescriptionComponent implements OnInit, OnChanges, OnDestroy
   @Input() schoolInfoId;
   feeType;
   feeDesc;
+  disableFeeType = true;
+  disableFeeDesc = true;
   feeTypesArray = [];
   feeDescArray = [];
   subscriptionList: Subscription[] = [];
@@ -43,6 +45,21 @@ export class FeeTypeDescriptionComponent implements OnInit, OnChanges, OnDestroy
 
   ngOnChanges(changes: SimpleChanges): void {
     this.getFeeDetails();
+  }
+
+  buttonChangesFT (ev) {
+    if (ev.length > 0) {
+      this.disableFeeType = false;
+    } else {
+      this.disableFeeType = true;
+    }
+  }
+  buttonChangesFD (ev) {
+    if (ev.length > 0) {
+      this.disableFeeDesc = false;
+    } else {
+      this.disableFeeDesc = true;
+    }
   }
 
   getFeeDetails() {

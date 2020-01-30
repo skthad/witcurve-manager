@@ -45,12 +45,14 @@ export class FeeStructureComponent implements OnInit {
   sendData = [];
   descIdName: object = {};
   existingFeeId = [];
+  existingFeeDesc = [];
+  hasDup;
 
   constructor(public dialog: MatDialog,
               private authenticationService: AuthenticationService,
               private router: Router,
               private toastr: ToastrService,
-              private accountsService: AccountsService,) {
+              private accountsService: AccountsService, ) {
   }
 
   ngOnInit(): void {
@@ -142,8 +144,6 @@ export class FeeStructureComponent implements OnInit {
         this.showDescriptionBox = true;
       }
     });
-    // this.selectedFeeTypeInLC = null;
-    // this.showDescriptionBox = true;
     this.displayAddType = true;
     this.showFeeContainer = true;
     this.disableAddType = false;
@@ -208,8 +208,6 @@ export class FeeStructureComponent implements OnInit {
         }
       }
     }
-
-
   }
 
   addDescRow() {
@@ -236,32 +234,34 @@ export class FeeStructureComponent implements OnInit {
     }
   }
 
-
   onSaving() {
-    this.count = 0;
-    for (let i = 0; i < this.academicSessionAndGrade.length; i++) {
-      if (this.selectedFeeTypeInLC === this.academicSessionAndGrade[i].feeTypeId) {
-        this.count++;
-      }
-    }
-    if (this.count > 1) {
-      this.toastr.error('There are duplicate fee types', 'Duplicates');
-    } else {
       for (let i = 0; i < this.academicSessionAndGrade.length; i++) {
         if (this.selectedFeeTypeInLC === this.academicSessionAndGrade[i].feeTypeId) {
+          this.existingFeeDesc = [];
+          for (let j = 0; j < this.existingFeeTypeDescRows.length; j++) {
+            this.existingFeeDesc.push(this.existingFeeTypeDescRows[j].feeDescriptionId);
+          }
+          this.hasDup = null;
+          this.hasDup = this.existingFeeDesc.some((val, k) => {
+            return this.existingFeeDesc.indexOf(val) != k;
+          });
+          if (!this.hasDup) {
           this.academicSessionAndGrade[i].sessionFeeDescriptions = this.existingFeeTypeDescRows;
           this.sendData[0] = this.academicSessionAndGrade[i];
           this.accountsService.saveOrUpdate(this.selectedGradeId, this.selectedYearId, this.sendData).subscribe(() => {
             this.getDataForAcedemicSessionAndClass();
             this.toastr.success('Updated Fee-Type', 'Success');
             this.disableAddType = false;
+            this.isSaved = !this.isSaved;
           }, (err) => {
-            this.toastr.error('Something went Wrong', 'failed');
+            this.toastr.error('Fill the Empty Fields', 'failed');
           });
         }
+          if (this.hasDup) {
+            this.toastr.error('Has Duplicate Fee Descriptions');
+          }
+        }
       }
-      this.isSaved = !this.isSaved;
-    }
   }
   onCanceling() {
     this.showDescriptionBox = this.showDescriptionBox;
@@ -282,7 +282,6 @@ export class FeeStructureComponent implements OnInit {
         this.showDescriptionBox = true;
       }
     });
-    // this.getDataForAcedemicSessionAndClass();
     this.disableAddType = false;
   }
 
