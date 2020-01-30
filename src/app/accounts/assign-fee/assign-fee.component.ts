@@ -12,8 +12,8 @@ import {AccountsService} from '../../_service/accounts.service';
 export class AssignFeeComponent implements OnInit {
   @Input() userContext;
   @Input() schoolInfoId;
-  grade;
-  standardId;
+  grade; // Selected Grade
+  standardId; // Selected Section
   constructor(private router: Router,
               private authenticationService: AuthenticationService,
               private accountsService: AccountsService) {}
@@ -35,5 +35,6 @@ export class AssignFeeComponent implements OnInit {
   sectionChanged(ev) {
     this.standardId = null;
     this.standardId = ev;
+    console.log(this.standardId);
   }
 }
