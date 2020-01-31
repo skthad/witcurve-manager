@@ -3,6 +3,7 @@ import {Router} from '@angular/router';
 import {AuthenticationService} from '../../_service/auth.service';
 import {AccountsService} from '../../_service/accounts.service';
 import * as moment from 'moment';
+import {forkJoin} from 'rxjs';
 
 @Component({
   selector: 'app-assignFee',
@@ -15,9 +16,15 @@ export class AssignFeeComponent implements OnInit {
   @Input() schoolInfoId;
   grade; // Selected Grade
   standardId; // Selected Section
-  studentsData = []; // Stores data from getStudentsByStandardId
+  studentsDataRaw = []; // Stores data from getStudentsByStandardId
   academicYearBySchoolInfo = []; // Stores academic years
   currentAcademicSessionId; // stores current academic session id
+  studentsFeesDetails = []; // stores selected standard student fees Details
+  displayedColumns = ['admissionId', 'name', 'dateOfJoining'];
+  studentTableDetails = [];
+  dataSource;
+  displayTable = false;
+  moment = moment;
 
   constructor(private router: Router,
               private authenticationService: AuthenticationService,
@@ -35,17 +42,15 @@ export class AssignFeeComponent implements OnInit {
   changeClass(event) {
     this.grade = event;
     this.standardId = null;
+    this.displayTable = false;
   }
 
   sectionChanged(ev) {
     this.standardId = ev;
     this.findSessionId();
-    this.studentsData = null;
-    this.accountsService.getStudentsByStandardId(this.standardId).subscribe(data => {
-      this.studentsData = data;
-    });
   }
 
+  // stores current year Id in currentAcademicSessionId
   findSessionId() {
     this.currentAcademicSessionId = null;
     this.academicYearBySchoolInfo = null;
@@ -56,6 +61,31 @@ export class AssignFeeComponent implements OnInit {
           this.currentAcademicSessionId = this.academicYearBySchoolInfo[i].id;
         }
       }
+      this.getTableData();
     });
   }
+
+  // gets Table Data
+  getTableData() {
+    this.studentsDataRaw = null;
+    this.studentTableDetails = [];
+    forkJoin(
+      this.accountsService.getStudentsByStandardId(this.standardId),
+      this.accountsService.getByStandardIdAndSessionIdCopy(this.standardId , this.currentAcademicSessionId)
+    ).subscribe(([r1 , r2]) => {
+      this.studentsDataRaw = r1;
+      this.studentsFeesDetails = r2;
+      for (let i = 0; i < this.studentsDataRaw.length; i++) {
+        this.studentTableDetails.push({
+          'admissionId': this.studentsDataRaw[i].admissionId,
+          'name': this.studentsDataRaw[i].firstName,
+          'dateOfJoining':  this.moment(this.studentsDataRaw[i].admissionDate).format('DD/MM/YYYY'),
+        });
+      }
+      this.dataSource = this.studentTableDetails;
+      this.displayTable = true;
+    });
+  }
+
+
 }

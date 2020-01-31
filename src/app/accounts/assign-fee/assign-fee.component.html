@@ -8,6 +8,22 @@
   </div>
 </div>
 
-<div class="mat-elevation-z8">
+<div class="mat-elevation-z8" *ngIf="displayTable">
+  <mat-table #table [dataSource]="dataSource">
+    <ng-container matColumnDef="admissionId">
+      <mat-header-cell *matHeaderCellDef>Admission Id</mat-header-cell>
+      <mat-cell *matCellDef="let element">{{element.admissionId}}</mat-cell>
+    </ng-container>
+    <ng-container matColumnDef="name">
+      <mat-header-cell *matHeaderCellDef>Name</mat-header-cell>
+      <mat-cell *matCellDef="let element">{{element.name}}</mat-cell>
+    </ng-container>
+    <ng-container matColumnDef="dateOfJoining">
+      <mat-header-cell *matHeaderCellDef>Date of Joining</mat-header-cell>
+      <mat-cell *matCellDef="let element">{{element.dateOfJoining}}</mat-cell>
+    </ng-container>
+    <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+    <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+  </mat-table>
 
 </div>
