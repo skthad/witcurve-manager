@@ -30,7 +30,7 @@
           <h3><b>Fee Description</b></h3>
           <div>
             <mat-form-field style="min-width: 300px; margin-right: 15px">
-              <input matInput placeholder="Create Description (ex:Tution, Transport)" type="text" [(ngModel)]="feeDesc" (ngModelChange)="buttonChangesFD(feeDesc)">
+              <input matInput placeholder="Create Description (ex:Tuition, Transport)" type="text" [(ngModel)]="feeDesc" (ngModelChange)="buttonChangesFD(feeDesc)">
             </mat-form-field>
             <button mat-flat-button color="accent" [disabled]="disableFeeDesc" (click)="addTypeOrDescription('FEE_DESCRIPTION', feeDesc)"><span class="fa fa-plus pointer"> Add</span></button>
           </div>
