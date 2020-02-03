@@ -1,9 +1,10 @@
-import {Component, Input, OnInit} from '@angular/core';
+import {Component, Input, OnInit, ViewChild} from '@angular/core';
 import {Router} from '@angular/router';
 import {AuthenticationService} from '../../_service/auth.service';
 import {AccountsService} from '../../_service/accounts.service';
 import * as moment from 'moment';
 import {forkJoin} from 'rxjs';
+import {MatPaginator, MatSort, MatTableDataSource} from '@angular/material';
 
 @Component({
   selector: 'app-assignFee',
@@ -14,15 +15,15 @@ import {forkJoin} from 'rxjs';
 export class AssignFeeComponent implements OnInit {
   @Input() userContext;
   @Input() schoolInfoId;
+  @ViewChild(MatPaginator) paginator: MatPaginator;
+  @ViewChild(MatSort) sort: MatSort;
   grade; // Selected Grade
   standardId; // Selected Section
   studentsDataRaw = []; // Stores data from getStudentsByStandardId
-  academicYearBySchoolInfo = []; // Stores academic years
-  currentAcademicSessionId; // stores current academic session id
   studentsFeesDetails = []; // stores selected standard student fees Details
-  displayedColumns = ['admissionId', 'name', 'dateOfJoining'];
-  studentTableDetails = [];
-  dataSource;
+  displayedColumns = ['admissionId', 'name', 'dateOfJoining', 'totalFee', 'fullYearPayment', 'feePaid', 'dueAmount', 'action'];
+  studentTableDetails = []; // stores all the table details
+  dataSource: MatTableDataSource<any>;
   displayTable = false;
   moment = moment;
 
@@ -47,45 +48,62 @@ export class AssignFeeComponent implements OnInit {
 
   sectionChanged(ev) {
     this.standardId = ev;
-    this.findSessionId();
-  }
-
-  // stores current year Id in currentAcademicSessionId
-  findSessionId() {
-    this.currentAcademicSessionId = null;
-    this.academicYearBySchoolInfo = null;
-    this.accountsService.getAcademicSessionsBySchoolInfo(this.schoolInfoId).subscribe(data => {
-      this.academicYearBySchoolInfo = data;
-      for (let i = 0; i < this.academicYearBySchoolInfo.length; i++) {
-        if (Number(moment(new Date(this.academicYearBySchoolInfo[i].startDate)).format('YYYY')) === (new Date()).getFullYear()) {
-          this.currentAcademicSessionId = this.academicYearBySchoolInfo[i].id;
-        }
-      }
-      this.getTableData();
-    });
+    this.getTableData();
   }
 
   // gets Table Data
   getTableData() {
     this.studentsDataRaw = null;
+    this.studentsFeesDetails = null;
     this.studentTableDetails = [];
     forkJoin(
       this.accountsService.getStudentsByStandardId(this.standardId),
-      this.accountsService.getByStandardIdAndSessionIdCopy(this.standardId , this.currentAcademicSessionId)
+      this.accountsService.getSFSByStandardIdAndSessionId(this.standardId , this.userContext.currentAcademicSession.id)
     ).subscribe(([r1 , r2]) => {
       this.studentsDataRaw = r1;
       this.studentsFeesDetails = r2;
       for (let i = 0; i < this.studentsDataRaw.length; i++) {
-        this.studentTableDetails.push({
-          'admissionId': this.studentsDataRaw[i].admissionId,
-          'name': this.studentsDataRaw[i].firstName,
-          'dateOfJoining':  this.moment(this.studentsDataRaw[i].admissionDate).format('DD/MM/YYYY'),
-        });
+        if (this.studentsFeesDetails) {
+          for (let j = 0; j < this.studentsFeesDetails.length; j++) {
+            if (this.studentsDataRaw[i].id === this.studentsFeesDetails[j].studentId) {
+              this.studentTableDetails.push({
+                'admissionId': this.studentsDataRaw[i].admissionId,
+                'name': this.studentsDataRaw[i].firstName,
+                'dateOfJoining':  this.moment(this.studentsDataRaw[i].admissionDate).format('DD/MM/YYYY'),
+                'totalFee': this.studentsFeesDetails[j].totalAmount,
+                'fullYearPayment': this.studentsFeesDetails[j].totalAmount - this.studentsFeesDetails[j].totalOneTimeDiscount,
+                'feePaid': this.studentsFeesDetails[j].paidAmount,
+                'dueAmount': this.studentsFeesDetails[j].dueAmount
+              });
+            } else {
+              this.studentTableDetails.push({
+                'admissionId': this.studentsDataRaw[i].admissionId,
+                'name': this.studentsDataRaw[i].firstName,
+                'dateOfJoining':  this.moment(this.studentsDataRaw[i].admissionDate).format('DD/MM/YYYY'),
+                'totalFee': 'NA',
+                'fullYearPayment': 'NA',
+                'feePaid': 'NA',
+                'dueAmount': 'NA'
+              });
+            }
+          }
+        } else {
+          this.studentTableDetails.push({
+            'admissionId': this.studentsDataRaw[i].admissionId,
+            'name': this.studentsDataRaw[i].firstName,
+            'dateOfJoining':  this.moment(this.studentsDataRaw[i].admissionDate).format('DD/MM/YYYY'),
+            'totalFee': 'NA',
+            'fullYearPayment': 'NA',
+            'feePaid': 'NA',
+            'dueAmount': 'NA'
+          });
+        }
       }
-      this.dataSource = this.studentTableDetails;
+      console.log(this.studentTableDetails);
+      this.dataSource = new MatTableDataSource(this.studentTableDetails);
+      this.dataSource.paginator = this.paginator;
+      this.dataSource.sort = this.sort;
       this.displayTable = true;
     });
   }
-
-
 }

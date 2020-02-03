@@ -46,7 +46,7 @@ export class AccountsService {
   getStudentsByStandardId(standardId: any) {
     return this.http.get<any>(`${environment.apiUrl}/api/students/standards/${standardId}`);
   }
-  getByStandardIdAndSessionIdCopy(standardId: any, sessionId: number) {
-    return this.http.get<any>(`${environment.apiUrl}/api/fee-payment-record/standards/${standardId}/academic-session/${sessionId}`);
+  getSFSByStandardIdAndSessionId(standardId: any, sessionId: number) {
+    return this.http.get<any>(`${environment.apiUrl}/api/student-fee-structure/standards/${standardId}/academic-session/${sessionId}`);
   }
 }

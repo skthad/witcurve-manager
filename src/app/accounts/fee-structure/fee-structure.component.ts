@@ -178,7 +178,7 @@ export class FeeStructureComponent implements OnInit {
   }
 
   onSelectingNewFeeTypeInLC(feeType) {
-    this.getDataForAcedemicSessionAndClass();
+    // this.getDataForAcedemicSessionAndClass();
     if (feeType.feeTypeId !== this.selectedFeeTypeInLC) {
       if (!this.isSaved) {
         const dialogRef = this.dialog.open(ConformationDialogComponent, {
@@ -186,6 +186,8 @@ export class FeeStructureComponent implements OnInit {
         });
         dialogRef.afterClosed().subscribe(result => {
           if (result === 'continue') {
+            this.getDataForAcedemicSessionAndClass();
+            this.disableAddType = false;
             this.currentFeeTypeId = feeType;
             this.showDescriptionBox = true;
             this.selectedFeeTypeInLC = feeType.feeTypeId;

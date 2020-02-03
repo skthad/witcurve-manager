@@ -8,22 +8,53 @@
   </div>
 </div>
 
-<div class="mat-elevation-z8" *ngIf="displayTable">
-  <mat-table #table [dataSource]="dataSource">
+<div class="mat-elevation-z8" [ngClass]="!displayTable?'display-none':''">
+  <mat-table #table [dataSource]="dataSource" matSort>
+
     <ng-container matColumnDef="admissionId">
-      <mat-header-cell *matHeaderCellDef>Admission Id</mat-header-cell>
+      <mat-header-cell mat-sort-header *matHeaderCellDef>Admission Id</mat-header-cell>
       <mat-cell *matCellDef="let element">{{element.admissionId}}</mat-cell>
     </ng-container>
+
     <ng-container matColumnDef="name">
-      <mat-header-cell *matHeaderCellDef>Name</mat-header-cell>
+      <mat-header-cell mat-sort-header *matHeaderCellDef>Name</mat-header-cell>
       <mat-cell *matCellDef="let element">{{element.name}}</mat-cell>
     </ng-container>
+
     <ng-container matColumnDef="dateOfJoining">
-      <mat-header-cell *matHeaderCellDef>Date of Joining</mat-header-cell>
+      <mat-header-cell mat-sort-header *matHeaderCellDef>Date of Joining</mat-header-cell>
       <mat-cell *matCellDef="let element">{{element.dateOfJoining}}</mat-cell>
     </ng-container>
+
+    <ng-container matColumnDef="totalFee">
+    <mat-header-cell mat-sort-header *matHeaderCellDef>Total Fee</mat-header-cell>
+    <mat-cell *matCellDef="let element">{{element.totalFee}}</mat-cell>
+  </ng-container>
+
+    <ng-container matColumnDef="fullYearPayment">
+      <mat-header-cell mat-sort-header *matHeaderCellDef>Full Year Payment</mat-header-cell>
+      <mat-cell *matCellDef="let element">{{element.fullYearPayment}}</mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="feePaid">
+      <mat-header-cell mat-sort-header *matHeaderCellDef>Fee Paid</mat-header-cell>
+      <mat-cell *matCellDef="let element">{{element.feePaid}}</mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="dueAmount">
+      <mat-header-cell mat-sort-header *matHeaderCellDef>Due Amount</mat-header-cell>
+      <mat-cell *matCellDef="let element">{{element.dueAmount}}</mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="action">
+      <mat-header-cell *matHeaderCellDef>Action</mat-header-cell>
+      <mat-cell *matCellDef="let element">
+        <mat-icon>edit</mat-icon>
+      </mat-cell>
+    </ng-container>
+
     <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
     <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
   </mat-table>
-
+  <mat-paginator [pageSizeOptions]="[10, 25, 50, 100]" showFirstLastButtons></mat-paginator>
 </div>
