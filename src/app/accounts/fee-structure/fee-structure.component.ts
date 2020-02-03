@@ -130,6 +130,7 @@ export class FeeStructureComponent implements OnInit {
     this.existingFeeTypeDescRows = null;
     this.showDescriptionBox = false;
     this.isSaved = true;
+    this.existingFeeId = [];
     this.accountsService.getByAcademicSessionIdAndGrade(this.selectedYearId, this.selectedGradeId).subscribe(data => {
       this.academicSessionAndGrade = data;
       if (this.academicSessionAndGrade.length > 0) {
@@ -177,6 +178,7 @@ export class FeeStructureComponent implements OnInit {
   }
 
   onSelectingNewFeeTypeInLC(feeType) {
+    // this.getDataForAcedemicSessionAndClass();
     if (feeType.feeTypeId !== this.selectedFeeTypeInLC) {
       if (!this.isSaved) {
         const dialogRef = this.dialog.open(ConformationDialogComponent, {
@@ -184,6 +186,8 @@ export class FeeStructureComponent implements OnInit {
         });
         dialogRef.afterClosed().subscribe(result => {
           if (result === 'continue') {
+            this.getDataForAcedemicSessionAndClass();
+            this.disableAddType = false;
             this.currentFeeTypeId = feeType;
             this.showDescriptionBox = true;
             this.selectedFeeTypeInLC = feeType.feeTypeId;
