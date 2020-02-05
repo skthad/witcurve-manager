@@ -65,24 +65,25 @@ export class StaffPayrollComponent implements OnInit {
   }
 
   getAllStaffPayroll() {
-    this.staffService.getPayrollForAllStaffsBySchoolInfoId(this.selectedPayrollCycle.id)
-      .subscribe(data => {
-        this.staffPayrollList = data;
-      });
+    if (this.selectedPayrollCycle) {
+      this.staffService.getPayrollForAllStaffsBySchoolInfoId(this.selectedPayrollCycle.id)
+        .subscribe(data => {
+          this.staffPayrollList = data;
+        });
+      this.settingsService.getConfigSettingsForSchoolByTypes(this.schoolId, 'STAFF_ATTENDANCE')
+        .subscribe(attSettings => {
+          this.attendanceSettings = attSettings;
+          for (const setting of this.attendanceSettings) {
+            if (setting.fieldName === 'GRACE_PENALTY') {
+              this.gracePenaltyNumDays = setting.fieldValue;
+            }
 
-    this.settingsService.getConfigSettingsForSchoolByTypes(this.schoolId, 'STAFF_ATTENDANCE')
-      .subscribe(attSettings => {
-        this.attendanceSettings = attSettings;
-        for (const setting of this.attendanceSettings) {
-          if (setting.fieldName === 'GRACE_PENALTY') {
-            this.gracePenaltyNumDays = setting.fieldValue;
+            if (setting.fieldName === 'LATE_PENALTY') {
+              this.latePenaltyNumDays = setting.fieldValue;
+            }
           }
-
-          if (setting.fieldName === 'LATE_PENALTY') {
-            this.latePenaltyNumDays = setting.fieldValue;
-          }
-        }
-      });
+        });
+    }
   }
 
   viewPayslip(pcd) {
