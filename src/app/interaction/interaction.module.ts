@@ -13,6 +13,7 @@ import {ComposeAdminComponent} from './compose-admin/compose-admin.component';
 import { StaffLeaveApplicationComponent } from './staff-leave-application/staff-leave-application.component';
 import { ComposeLeaveApplicationComponent } from './staff-leave-application/compose-leave-application/compose-leave-application.component';
 import {TitleCasePipe} from '@angular/common';
+import {SurveyFormComponent} from './surveyForm/surveyform.component';
 
 @NgModule({
   imports: [
@@ -30,6 +31,7 @@ import {TitleCasePipe} from '@angular/common';
     ComposeAdminComponent,
     StaffLeaveApplicationComponent,
     ComposeLeaveApplicationComponent,
+    SurveyFormComponent
   ],
   entryComponents: [ComposeInAmComponent, ComposeAdminComponent, ComposeLeaveApplicationComponent],
   providers: [TitleCasePipe],
