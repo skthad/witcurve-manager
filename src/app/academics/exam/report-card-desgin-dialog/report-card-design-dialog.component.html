@@ -12,7 +12,7 @@
         <tr *ngFor="let g of examGrades">
           <td>{{g}}</td>
           <td>
-            <i class="fa fa-pencil link" (click)="changeGrade(g)"
+            <i matTooltip="Edit" class="fa fa-pencil link" (click)="changeGrade(g)"
                style="font-size: 20px;" aria-hidden="true"></i>
           </td>
         </tr>
@@ -31,9 +31,9 @@
         <tr>
           <th style="width: 10%"></th>
           <th style="width: 40%">Name</th>
-          <th style="width: 15%">Display Name</th>
-          <th style="width: 15%">Marks</th>
-          <th style="width: 10%">Order</th>
+          <th style="width: 15%">Display Name <mat-icon style="font-size: 14px" matTooltip="Used as Column Title in Scholastic area of Report card">info</mat-icon></th>
+          <th style="width: 15%">Marks <mat-icon style="font-size: 14px" matTooltip="Maximum marks for Table column in Report card">info</mat-icon></th>
+          <th style="width: 10%">Order<mat-icon style="font-size: 14px" matTooltip="It specifies the order in which the table columns should be displayed in Report card">info</mat-icon></th>
         </tr>
         </thead>
         <tbody>
@@ -166,8 +166,8 @@
             <td class="title-column">
               {{title}}
               <span class="pull-right">
-                  <i class="fa fa-trash link-red padding-5" (click)="deleteTitle(title)"></i>
-                  <i class="fa fa-eye link padding-5" (click)="previewAttribute(title)"></i>
+                  <i matTooltip="Delete" class="fa fa-trash link-red padding-5" (click)="deleteTitle(title)"></i>
+                  <i matTooltip="Preview" class="fa fa-eye link padding-5" (click)="previewAttribute(title)"></i>
                   <div class="example-handle padding-5" cdkDragHandle>
                     <i class="fa fa-arrows-alt display-none"></i>
                   </div>
@@ -183,7 +183,7 @@
               <div class="list-items">
                 <div class="list-item" *ngFor="let columnOrderNameMap of  attributeField.attributeTitleColumnMap[title] | keyvalue" [attr.title]="columnOrderNameMap.value">
                   <div>{{columnOrderNameMap.value}}</div>
-                  <i class="fa fa-trash link-red padding-5" (click)="deleteColumn(title, columnOrderNameMap.key)"></i><br>
+                  <i matTooltip="Delete" class="fa fa-trash link-red padding-5" (click)="deleteColumn(title, columnOrderNameMap.key)"></i><br>
                 </div>
               </div>
             </td>
@@ -197,8 +197,8 @@
               <div class="list-items">
                 <div class="list-item" *ngFor="let attributes of getAttributeFieldsForTitle(title)" [attr.title]="attributes.field">
                   <div>{{attributes.field}}</div>
-                  <i class="fa fa-lightbulb-o padding-5" [style.color]="attributes.highlight ? 'orange' : 'grey'" (click)="attributes.highlight = !attributes.highlight"></i>
-                  <i class="fa fa-trash link-red padding-5" (click)="deleteField(attributes.titleOrder, attributes.fieldOrder)"></i><br>
+                  <i [matTooltip]="attributes.highlight? 'Stop highlighting':'Highlight'" class="fa fa-lightbulb-o padding-5" [style.color]="attributes.highlight ? 'orange' : 'grey'" (click)="attributes.highlight = !attributes.highlight"></i>
+                  <i matTooltip="Delete" class="fa fa-trash link-red padding-5" (click)="deleteField(attributes.titleOrder, attributes.fieldOrder)"></i><br>
                 </div>
               </div>
             </td>

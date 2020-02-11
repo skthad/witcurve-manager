@@ -4,7 +4,7 @@
   </ng-container>
   <div class="wrapper create-exam-wrapper" *ngIf="displayOne && displayTwo && displayThree">
     <div class="all-exam-btn" style="text-align: right;">
-      <button mat-stroked-button class="btn-primary" (click)="goToAllExams()">
+      <button mat-stroked-button class="btn-primary" matTooltip="Comes back to Exams" (click)="goToAllExams()">
         ALL EXAMS
       </button>
     </div>
@@ -32,9 +32,9 @@
           </div>
           <br/>
           <div class="footer-button">
-            <button mat-raised-button class="btn-primary padding-sides-20" (click)="firstStepSubmit();">Save</button>
+            <button mat-raised-button matTooltip="Saves exam name and its duration" class="btn-primary padding-sides-20" (click)="firstStepSubmit();">Save</button>
             <button mat-raised-button class="btn-primary-border padding-sides-20 primary-btn-blue"
-                    (click)="stepper.next();">Next
+                    (click)="stepper.next();" matTooltip="Walk to next step">Next
             </button>
           </div>
         </form>
@@ -63,8 +63,8 @@
                   <mat-form-field>
                     <mat-select formControlName="timeAmPmSlotOne" required>
                       <div>
-                        <mat-option [value]="'AM'">AM</mat-option>
-                        <mat-option [value]="'PM'">PM</mat-option>
+                        <mat-option matTooltip="00:00 to 11:59" [value]="'AM'">AM</mat-option>
+                        <mat-option matTooltip="12:00 to 23:59" [value]="'PM'">PM</mat-option>
                       </div>
                     </mat-select>
                   </mat-form-field>
@@ -86,9 +86,9 @@
                   <mat-form-field>
                     <mat-select formControlName="timeAmPmEndSlotOne" required>
                       <div>
-                        <mat-option [value]=""></mat-option>
-                        <mat-option [value]="'AM'">AM</mat-option>
-                        <mat-option [value]="'PM'">PM</mat-option>
+                        <mat-option matTooltip="AM or PM" [value]=""></mat-option>
+                        <mat-option matTooltip="00:00 to 11:59" [value]="'AM'">AM</mat-option>
+                        <mat-option matTooltip="12:00 to 23:59" [value]="'PM'">PM</mat-option>
                       </div>
                     </mat-select>
                   </mat-form-field>
@@ -115,8 +115,8 @@
                   <mat-form-field>
                     <mat-select formControlName="timeAmPmSlotTwo">
                       <div>
-                        <mat-option [value]="'AM'">AM</mat-option>
-                        <mat-option [value]="'PM'">PM</mat-option>
+                        <mat-option matTooltip="00:00 to 11:59" [value]="'AM'">AM</mat-option>
+                        <mat-option matTooltip="12:00 to 23:59" [value]="'PM'">PM</mat-option>
                       </div>
                     </mat-select>
                   </mat-form-field>
@@ -138,8 +138,8 @@
                   <mat-form-field>
                     <mat-select formControlName="timeAmPmEndSlotTwo">
                       <div>
-                        <mat-option [value]="'AM'">AM</mat-option>
-                        <mat-option [value]="'PM'">PM</mat-option>
+                        <mat-option matTooltip="00:00 to 11:59" [value]="'AM'">AM</mat-option>
+                        <mat-option matTooltip="12:00 to 23:59" [value]="'PM'">PM</mat-option>
                       </div>
                     </mat-select>
                   </mat-form-field>
@@ -166,9 +166,9 @@
             [slotsData]="slotsData"
           ></app-exam-slot-adjustment>
           <div class="footer-button">
-            <button mat-raised-button class="btn-primary padding-sides-20" (click)="secondStepSubmit(null);">Save
+            <button mat-raised-button matTooltip="Saves slot timings with classes" class="btn-primary padding-sides-20" (click)="secondStepSubmit(null);">Save
             </button>
-            <button mat-raised-button class="btn-primary-border padding-sides-20 primary-btn-blue"
+            <button mat-raised-button matTooltip="Walk to next step" class="btn-primary-border padding-sides-20 primary-btn-blue"
                     (click)="stepper.next();">Next
             </button>
           </div>
@@ -178,10 +178,10 @@
         <ng-template matStepLabel>Review</ng-template>
         <div class="fourth-form" *ngIf="isSecondStepValid">
           <div class="fourth-step-header">
-            <i class="fa fa-check-circle" style="color: #79d979; font-size: 24px;" aria-hidden="true"></i> &nbsp;Subjects
+            <i matTooltip="Atleast one subject for the exam is added to the class" class="fa fa-check-circle" style="color: #79d979; font-size: 24px;" aria-hidden="true"></i> &nbsp;Subjects
             Assigned
             &nbsp;&nbsp;&nbsp;
-            <i class="fa fa-exclamation-circle" style="color: red; font-size: 24px;" aria-hidden="true"></i> &nbsp;Subjects
+            <i matTooltip="No subject for the exam is added to the class" class="fa fa-exclamation-circle" style="color: red; font-size: 24px;" aria-hidden="true"></i> &nbsp;Subjects
             Unassigned
           </div>
           <div class="class-select" style="width: 500px; margin: auto">
@@ -201,11 +201,11 @@
                      style="color: #79d979; font-size: 24px;" aria-hidden="true"></i>
                 </td>
                 <td *ngIf="!examGradeStatus[cl]">
-                  <i class="fa fa-exclamation-circle link" (click)="selectCourseSlots(cl)"
+                  <i matTooltip="Add subjects to the Exam Slots" class="fa fa-exclamation-circle link" (click)="selectCourseSlots(cl)"
                      style="color: red; font-size: 24px;" aria-hidden="true"></i>
                 </td>
                 <td style="width: 150px">
-                  <i class="fa fa-pencil link" (click)="setupReportCardDesign(cl)"
+                  <i matTooltip="Create blue print for Report Card" class="fa fa-pencil link" (click)="setupReportCardDesign(cl)"
                      style="font-size: 20px;" aria-hidden="true"></i>
                 </td>
               </tr>
@@ -217,7 +217,7 @@
             <!--<button mat-raised-button class="green-background" style="margin-left: 25px;"-->
             <!--(click)="publishExam(examId, examName)" matTooltip="Only after publish exam will be visibe to others">Publish-->
             <!--</button>-->
-            <button mat-stroked-button class="btn-primary" (click)="goToAllExams()">
+            <button matTooltip="Go to exams list screen" mat-stroked-button class="btn-primary" (click)="goToAllExams()">
               ALL EXAMS
             </button>
           </div>

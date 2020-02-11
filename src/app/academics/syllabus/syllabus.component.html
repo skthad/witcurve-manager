@@ -30,8 +30,8 @@
         <h3>
           {{selectedCourse.displayName + '(' + selectedCourse.courseCode + ')'}}
           <ng-container *ngIf="hasCurriculumSetupFullAccess">
-            <button *ngIf="!selectedCourse.contentPublished" mat-stroked-button style="margin-left: 20px;" (click)="updatePublishStatus(true)">Publish</button>
-            <button *ngIf="selectedCourse.contentPublished" mat-stroked-button style="margin-left: 20px;" (click)="updatePublishStatus(false)">Unpublish</button>
+            <button matTooltip="Display syllabus to Parents and Saff" matTooltipPosition="above" *ngIf="!selectedCourse.contentPublished" mat-stroked-button style="margin-left: 20px;" (click)="updatePublishStatus(true)">Publish</button>
+            <button *ngIf="selectedCourse.contentPublished" mat-stroked-button style="margin-left: 20px;" matTooltip="Stop displaying syllabus to parents and staff" matTooltipPosition="above" (click)="updatePublishStatus(false)">Unpublish</button>
           </ng-container>
           <ng-container *ngIf="!hasCurriculumSetupFullAccess">
             <span *ngIf="selectedCourse.contentPublished" style="margin-left: 20px;">status: <b>Published</b></span>
