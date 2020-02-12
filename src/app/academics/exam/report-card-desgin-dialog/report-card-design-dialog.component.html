@@ -31,9 +31,9 @@
         <tr>
           <th style="width: 10%"></th>
           <th style="width: 40%">Name</th>
-          <th style="width: 15%">Display Name <mat-icon style="font-size: 14px" matTooltip="Used as Column Title in Scholastic area of Report card">info</mat-icon></th>
-          <th style="width: 15%">Marks <mat-icon style="font-size: 14px" matTooltip="Maximum marks for Table column in Report card">info</mat-icon></th>
-          <th style="width: 10%">Order<mat-icon style="font-size: 14px" matTooltip="It specifies the order in which the table columns should be displayed in Report card">info</mat-icon></th>
+          <th style="width: 15%">Display Name<mat-icon style="font-size: 20px; position: relative; top: 4px" matTooltip="Used as Column Title in Scholastic area of Report card">info</mat-icon></th>
+          <th style="width: 15%">Marks<mat-icon style="font-size: 20px; position: relative; top: 4px" matTooltip="Maximum marks for Table column in Report card">info</mat-icon></th>
+          <th style="width: 10%">Order<mat-icon style="font-size: 20px; position: relative; top: 4px" matTooltip="It specifies the order in which the table columns should be displayed in Report card">info</mat-icon></th>
         </tr>
         </thead>
         <tbody>
@@ -130,7 +130,8 @@
         <div class="col-md-12 row">
         <span class="col-md-6 non-scholastic-header">
           <mat-checkbox style="margin-top: 2px" [(ngModel)]="nonScholasticField.selected"></mat-checkbox>
-          <h4 class="bold inline-block padding-left-10">Non-Scholastic:</h4>
+          <h4 class="bold inline-block padding-left-10">Non-Scholastic:<mat-icon style="position: relative; top: 4px; font-size: 20px"
+          matTooltip="Selecting this will allow Co-scholastic grades to be recorded for this exam">info</mat-icon></h4>
         </span>
           <span class="col-md-6 text-right">
           <mat-form-field *ngIf="nonScholasticField.selected" class="non-scholastic-mark">
@@ -151,7 +152,8 @@
     <!--Attributes Block-->
     <div class="block attribute-block" *ngIf="attributeField">
       <mat-checkbox style="margin-top: 2px" [(ngModel)]="attributeField.selected"></mat-checkbox>
-      <h4 class="bold inline-block padding-left-10">Attributes:</h4>
+      <h4 class="bold inline-block padding-left-10">Attributes:<mat-icon style="position: relative; top: 4px; font-size: 20px"
+        matTooltip="Select this to record additional information for this exam">info</mat-icon></h4>
       <div *ngIf="attributeField.selected">
         <table class="table table-bordered report-card-table">
           <thead>

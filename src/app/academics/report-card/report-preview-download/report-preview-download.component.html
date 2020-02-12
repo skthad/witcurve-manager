@@ -31,7 +31,7 @@
         <tbody>
         <tr *ngFor="let standard of standardList">
           <td>{{standard.section}}</td>
-          <td><i class="fa fa-eye link" aria-hidden="true" (click)="preview(standard)"></i></td>
+          <td><i matTooltip="Preview" class="fa fa-eye link" aria-hidden="true" (click)="preview(standard)"></i></td>
           <td>
             <ng-container *ngIf="doesNotExist(standard)">
               N/A
@@ -52,9 +52,9 @@
               <ng-container *ngIf="isSuccess(standard)">Re-</ng-container>Generate
             </button>
           </td>
-          <td><i class="fa fa-download" [ngClass]="isSuccess(standard) ? 'link' : 'disabled'" aria-hidden="true"
+          <td><i matTooltip="Downloads a Zip file of all Report cards" class="fa fa-download" [ngClass]="isSuccess(standard) ? 'link' : 'disabled'" aria-hidden="true"
                  (click)="downloadWithHeader(standard)"></i></td>
-          <td><i class="fa fa-download" [ngClass]="isSuccess(standard) ? 'link' : 'disabled'" aria-hidden="true"
+          <td><i matTooltip="Downloads a Zip file of all Report cards without the logo or school name"class="fa fa-download" [ngClass]="isSuccess(standard) ? 'link' : 'disabled'" aria-hidden="true"
                  (click)="downloadWithoutHeader(standard)"></i></td>
         </tr>
         </tbody>
