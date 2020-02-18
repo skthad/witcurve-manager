@@ -1,1 +1,136 @@
-<h1>Hello</h1>
+<div *ngIf="disaplayFirstpage">
+  <div style="display: block; height: 30px">
+
+    <div style="float: left">
+      <h3 style="display: inline-block">Filter: </h3>
+      <mat-checkbox class="filters_margin" [checked]="selectedCheckbox === 'ALL'" (change)="contentToBeDisplayedChenged('ALL')">All</mat-checkbox>
+      <mat-checkbox class="filters_margin" [checked]="selectedCheckbox === 'DRAFT'" (change)="contentToBeDisplayedChenged('DRAFT')">Draft</mat-checkbox>
+      <mat-checkbox class="filters_margin" [checked]="selectedCheckbox === 'PUBLISHED'" (change)="contentToBeDisplayedChenged('PUBLISHED')">Published</mat-checkbox>
+      <mat-checkbox class="filters_margin" [checked]="selectedCheckbox === 'CLOSED'" (change)="contentToBeDisplayedChenged('CLOSED')">Closed</mat-checkbox>
+    </div>
+
+    <div style="float: right">
+      <button mat-flat-button color="accent" (click)="creatNewForm()">Add New Form</button>
+    </div>
+
+  </div>
+  <hr style="margin-top: 50px"/>
+<!--  <div style="display: block">-->
+    <div style="float: left; margin: 20px" *ngFor="let form of listOfSurveyForms">
+      <ng-container *ngIf="selectedCheckbox === form.status">
+        <mat-card (click)="selectedSurvey(form.id)" style="width: 350px; height: 200px">
+          <mat-card-header>
+            <div mat-card-avatar *ngIf="form.status === 'DRAFT'">
+                <img src="../../../assets/images/draft.png" alt="Dr" height="50px"/>
+            </div>
+            <div mat-card-avatar *ngIf="form.status === 'PUBLISHED'">
+                <img src="../../../assets/images/published.png" alt="Dr" height="50px"/>
+            </div>
+            <div mat-card-avatar *ngIf="form.status === 'CLOSED'">
+                <img src="../../../assets/images/conducted.png" alt="Dr" height="50px"/>
+            </div>
+            <mat-card-title>
+              {{form.name}}
+            </mat-card-title>
+            <mat-card-subtitle>
+              {{form.status}}
+            </mat-card-subtitle>
+          </mat-card-header>
+          <mat-card-content>
+            {{form.description}}
+          </mat-card-content>
+        </mat-card>
+      </ng-container>
+      <ng-container *ngIf="selectedCheckbox === 'ALL'">
+        <mat-card (click)="selectedSurvey(form.id)" style="width: 350px; height: 200px">
+          <mat-card-header>
+            <div mat-card-avatar *ngIf="form.status === 'DRAFT'">
+                <img src="../../../assets/images/draft.png" alt="Dr" height="50px"/>
+            </div>
+            <div mat-card-avatar *ngIf="form.status === 'PUBLISHED'">
+                <img src="../../../assets/images/published.png" alt="Dr" height="50px"/>
+            </div>
+            <div mat-card-avatar *ngIf="form.status === 'CLOSED'">
+                <img src="../../../assets/images/conducted.png" alt="Dr" height="50px"/>
+            </div>
+            <mat-card-title>
+              {{form.name}}
+            </mat-card-title>
+            <mat-card-subtitle>
+              {{form.status}}
+            </mat-card-subtitle>
+          </mat-card-header>
+          <mat-card-content>
+            {{form.description}}
+          </mat-card-content>
+        </mat-card>
+      </ng-container>
+    </div>
+<!--  </div>-->
+</div>
+
+
+
+
+
+<div *ngIf="displaySeconPage">
+<!--  <div style="float: left">-->
+<!--  <div style="float: right; margin: 30px 50px">-->
+<!--    <button mat-flat-button color="accent" (click)="goToFirstPage()">All Forms</button>-->
+<!--  </div>-->
+<!--    <app-recipent (filterChanged)="recipentChanged($event)"></app-recipent>-->
+  <div class="margin-bottom-20">
+    Recipients:
+    <mat-checkbox class="filters_margin" [checked]="selectedFormDetails.type === 'ALL'">All</mat-checkbox>
+    <mat-checkbox class="filters_margin" [checked]="selectedFormDetails.type === 'STAFF'">All Staff</mat-checkbox>
+    <mat-checkbox class="filters_margin" [checked]="selectedFormDetails.type === 'PARENT'">All Students</mat-checkbox>
+    <mat-checkbox class="filters_margin" [checked]="selectedFormDetails.type === 'PARENT'">Section Wise Selection(Students)</mat-checkbox>
+
+    <div class="pull-right" style="margin-right: 30px">
+      <button mat-flat-button color="accent" (click)="goToFirstPage()">All Forms</button>
+    </div>
+  </div>
+<!--  </div>-->
+
+  <div style="clear: both">
+    <div style="float: left">
+      <mat-form-field style="width: 400px" appearance="outline">
+        <mat-label>Form Title</mat-label>
+        <input style="width: 400px" required [(ngModel)]="selectedFormDetails.name" type="text" matInput>
+      </mat-form-field>
+    </div>
+    <div style="float: left; margin-left: 100px">
+      <mat-form-field style="width: 600px" appearance="outline">
+        <mat-label>Form Description</mat-label>
+        <textarea matInput [(ngModel)]="selectedFormDetails.description" style="width: 600px"></textarea>
+      </mat-form-field>
+    </div>
+  </div>
+
+  <div style="float: right; margin-right: 30px; margin-top: 30px">
+    <button class="margin-right-10-important" mat-flat-button color="accent" matTooltip="Walk to Next Step"
+    (click)="onSavingFormTitleDesc()">Save</button>
+    <button mat-flat-button color="accent" matTooltip="Changes will be lost">Cancel</button>
+  </div>
+
+</div>
+
+<div style="margin-top: 200px" *ngIf="displayThirdStep">
+  <div class="pull-right">
+    <button mat-flat-button color="accent" (click)="openCreateSectionDialog(0)">Add Section</button>
+  </div>
+  <div>
+    <mat-accordion>
+      <mat-expansion-panel *ngFor="let section of selectedFormDetails.sections">
+        <mat-expansion-panel-header>
+          <mat-panel-title>
+            {{section.name}}
+          </mat-panel-title>
+          <mat-panel-description>
+            <mat-icon (click)="openCreateSectionDialog(section.order)">edit</mat-icon>
+          </mat-panel-description>
+        </mat-expansion-panel-header>
+      </mat-expansion-panel>
+    </mat-accordion>
+  </div>
+</div>

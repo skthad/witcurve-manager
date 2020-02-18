@@ -7,6 +7,38 @@ export class SurveyFormService {
   constructor(private http: HttpClient) { }
 
   getBySchoolInfoId(currentAcademicSessionId: any) {
-    return this.http.get<any>(`${environment.apiUrl}/api/survey-forms/school-info/${currentAcademicSessionId}?creator=SUPER_ADMIN`);
+    return this.http.get<any>(`${environment.apiUrl}/api/survey-forms/school-info/${currentAcademicSessionId}?creator=SCHOOL_BOARD`);
+  }
+
+  getById(formId) {
+    return this.http.get<any>(`${environment.apiUrl}/api/survey-forms/${formId}`);
+  }
+
+  createFormForAll(data) {
+    return this.http.post<any>(`${environment.apiUrl}/api/survey-forms`, data);
+  }
+
+  createFormforStandards(data) {
+    return this.http.post<any>(`${environment.apiUrl}/api/survey-forms`, data);
+  }
+
+  createFormForStaff(data) {
+    return this.http.post<any>(`${environment.apiUrl}/api/survey-forms`, data);
+  }
+
+  createFormForAllParents(data) {
+    return this.http.post<any>(`${environment.apiUrl}/api/survey-forms`, data);
+  }
+
+  updateForm(data: any) {
+    return this.http.put<any>(`${environment.apiUrl}/api/survey-forms`, data);
+  }
+
+  updateSurveySection(data: any) {
+    return this.http.put<any>(`${environment.apiUrl}/api/survey-forms/survey-sections`, data);
+  }
+
+  createSection(data: any) {
+    return this.http.post<any>(`${environment.apiUrl}/api/survey-forms/survey-sections`, data);
   }
 }
