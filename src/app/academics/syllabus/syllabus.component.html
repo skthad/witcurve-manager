@@ -30,7 +30,7 @@
         <h3>
           {{selectedCourse.displayName + '(' + selectedCourse.courseCode + ')'}}
           <ng-container *ngIf="hasCurriculumSetupFullAccess">
-            <button matTooltip="Display syllabus to Parents and Saff" matTooltipPosition="above" *ngIf="!selectedCourse.contentPublished" mat-stroked-button style="margin-left: 20px;" (click)="updatePublishStatus(true)">Publish</button>
+            <button matTooltip="Display syllabus to parents and staff" matTooltipPosition="above" *ngIf="!selectedCourse.contentPublished" mat-stroked-button style="margin-left: 20px;" (click)="updatePublishStatus(true)">Publish</button>
             <button *ngIf="selectedCourse.contentPublished" mat-stroked-button style="margin-left: 20px;" matTooltip="Stop displaying syllabus to parents and staff" matTooltipPosition="above" (click)="updatePublishStatus(false)">Unpublish</button>
           </ng-container>
           <ng-container *ngIf="!hasCurriculumSetupFullAccess">
@@ -62,9 +62,9 @@
                     Number of sub topics : {{cont.children.length}}
                     <div *ngIf="!selectedCourse.contentPublished">&nbsp;
                       <i (click)="saveTopic(cont.parent);$event.stopPropagation();" [class]="'fa font-16 link ' + (cont.parent.isEdit ? 'fa-save' : 'fa-pencil')"
-                         matTooltip="save/update"></i>&nbsp;&nbsp;
+                         matTooltip="Save/Update"></i>&nbsp;&nbsp;
                       <i (click)="deleteTopic(cont.parent, topicIndex);$event.stopPropagation();" class="fa fa-trash font-16 link-red"
-                         matTooltip="delete"></i>
+                         matTooltip="Delete"></i>
                     </div>
                   </mat-panel-description>
                 </mat-expansion-panel-header>
@@ -93,9 +93,9 @@
                             <!-- child content edit/delete-->
                             <mat-panel-description *ngIf="!selectedCourse.contentPublished" class="justify-content-end align-items-center">
                               <i (click)="saveSubTopic(cont, ch);$event.stopPropagation();" [class]="'fa font-16 link ' + (ch.isEdit ? 'fa-save' : 'fa-pencil')"
-                                 matTooltip="save/update"></i>&nbsp;&nbsp;
+                                 matTooltip="Save/Update"></i>&nbsp;&nbsp;
                               <i *ngIf="!ch.id" (click)="deleteSubTopic(cont, ch, i)" class="fa fa-trash font-16 link-red"
-                                 matTooltip="delete"></i>&nbsp;&nbsp;
+                                 matTooltip="Delete"></i>&nbsp;&nbsp;
                             </mat-panel-description>
                           </mat-expansion-panel-header>
 

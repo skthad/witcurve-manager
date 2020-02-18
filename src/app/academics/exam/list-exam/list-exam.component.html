@@ -61,13 +61,13 @@
                   *ngIf="exam.status === 'PUBLISHED' && isExamDateAfterToday(exam)"
           [ngClass]="buttonHideBasedOnteacher(exam) ? 'visibility-hidden': ''">View/Add Syllabus</button>
           <button mat-raised-button class="btn-primary" (click)="editReportCardDesign(exam)"
-                  *ngIf="!isTeachingStaff" matTooltip="Change or Edit the blue print for Report Card">Edit Result Structure</button>
+                  *ngIf="!isTeachingStaff" matTooltip="Change/Edit the blue print for report card">Edit Result Structure</button>
           <button mat-raised-button class="btn-primary-border primary-btn-blue" (click)="addOrViewSyllabus(exam, true)"
                   *ngIf="exam.status === 'PUBLISHED' && !isExamDateAfterToday(exam)"
                   [ngClass]="buttonHideBasedOnteacher(exam) ? 'visibility-hidden': ''">View Syllabus</button>
 
           <button mat-raised-button color="primary" class="padding-sides-45" (click)="showDeleteExamPopup(exam.id, exam.name)"
-                  *ngIf="exam.status === 'DRAFT'" matTooltip="Delete the Exam">Delete</button>
+                  *ngIf="exam.status === 'DRAFT'" matTooltip="Delete the exam">Delete</button>
         </div>
         <div class="exam-footer-view" *ngIf="exam.status === 'RESULTS_DECLARED'">
           <button mat-raised-button class="btn-primary-border padding-sides-45 primary-btn-blue" (click)="editExam(exam.grade, exam.id)">View</button>

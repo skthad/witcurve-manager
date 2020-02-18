@@ -48,7 +48,7 @@
         <p class="error-message font-weight-bold" *ngIf="!data.isShowGradesMarksValid">At-least one has to be checked</p>
       </td>
       <td>
-        <i matTooltip="Delete Manual Entry" *ngIf="data.fieldType === 'MANUAL_ENTRY'"
+        <i matTooltip="Delete manual entry" *ngIf="data.fieldType === 'MANUAL_ENTRY'"
            class="fa fa-trash link-red grade-trash pull-right font-24" (click)="deleteManualEntry($i, data)"></i>
       </td>
     </tr>
@@ -56,7 +56,7 @@
   <tr *ngIf="totalManualEntries < maxManualEntries">
     <td [colSpan]="6">
       <button mat-raised-button class="btn-primary padding-sides-45" (click)="addNewEntry()"
-              matTooltip="Click to add Manual Entry field for this exam">Add New Entry</button>
+              matTooltip="Click to add manual entry field for this exam">Add New Entry</button>
     </td>
   </tr>
   <tr *ngIf="totalFieldObj">
