@@ -41,4 +41,17 @@ export class SurveyFormService {
   createSection(data: any) {
     return this.http.post<any>(`${environment.apiUrl}/api/survey-forms/survey-sections`, data);
   }
+
+  deleteById(id: number) {
+    return this.http.delete<any>(`${environment.apiUrl}/api/survey-forms/survey-sections/${id}`);
+  }
+
+  // To get questions in sections
+  getByFormId(formId: number) {
+    return this.http.get<any>(`${environment.apiUrl}/api/survey-questions/survey-forms/${formId}`);
+  }
+
+  deleteQuestionById(questionId: number) {
+    return this.http.delete<any>(`${environment.apiUrl}/api/survey-questions/${questionId}`);
+  }
 }

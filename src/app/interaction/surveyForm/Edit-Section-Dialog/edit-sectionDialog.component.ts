@@ -5,14 +5,14 @@ import {SurveyFormService} from '../../../_service/surveyForm.service';
 import {ToastrService} from 'ngx-toastr';
 
 @Component({
-  selector: 'app-create-survey-section',
-  templateUrl: './create-sectionDialog.component.html',
+  selector: 'app-edit-survey-section',
+  templateUrl: './edit-sectionDialog.component.html',
 })
 
-export class CreateSectionDialogComponent implements OnInit {
+export class EditSectionDialogComponent implements OnInit {
   selectedFormDetails;
   rowNumber;
-  sectionName;
+
   constructor(public dialogRef: MatDialogRef<SurveyFormComponent>,
               private surveyFormService: SurveyFormService,
               private toastr: ToastrService,
@@ -22,17 +22,9 @@ export class CreateSectionDialogComponent implements OnInit {
   ngOnInit() {
     this.selectedFormDetails = this.data.selectedFormDetails;
     this.rowNumber = this.data.order;
-    // if (this.rowNumber !== 0) {
-    //       for (let i = 0; i < this.selectedFormDetails.sections.length; i++) {
-    //         if (this.rowNumber === this.selectedFormDetails.sections[i].order) {
-    //           this.sectionName = this.selectedFormDetails.sections[i].name;
-    //         }
-    //       }
-    //     }
   }
 
   onSavingSection() {
-    if (this.rowNumber !== 0) {
       for (let i = 0; i < this.selectedFormDetails.sections.length; i++) {
         if (this.rowNumber === this.selectedFormDetails.sections[i].order) {
           this.surveyFormService.updateSurveySection(this.selectedFormDetails.sections[i]).subscribe(() => {
@@ -43,7 +35,6 @@ export class CreateSectionDialogComponent implements OnInit {
           });
         }
       }
-    }
   }
   OnCancelling() {
     this.dialogRef.close(this.selectedFormDetails.id);

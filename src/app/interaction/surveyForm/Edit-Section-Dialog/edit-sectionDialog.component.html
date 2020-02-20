@@ -1,12 +1,12 @@
-<h3 mat-dialog-title>New Section</h3>
+<h3 mat-dialog-title>Edit Section Name</h3>
 <div mat-dialog-content>
     <mat-form-field>
       <mat-label>Section Title</mat-label>
-      <ng-container *ngFor="let section of selectedFormDetails.sections">
-        <ng-container *ngIf="section.order === rowNumber">
-          <input type="text" required matInput [(ngModel)]="section.name">
+        <ng-container *ngFor="let section of selectedFormDetails.sections">
+          <ng-container *ngIf="section.order === rowNumber">
+            <input type="text" required matInput [(ngModel)]="section.name">
+          </ng-container>
         </ng-container>
-      </ng-container>
     </mat-form-field>
 </div>
 <div mat-dialog-actions class="pull-right">

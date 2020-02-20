@@ -1,0 +1,11 @@
+<h3 mat-dialog-title>New Section</h3>
+<div mat-dialog-content>
+  <mat-form-field>
+    <mat-label>Section Title</mat-label>
+    <input type="text" matInput required [(ngModel)]="newSection.name">
+  </mat-form-field>
+</div>
+<div mat-dialog-actions class="pull-right">
+  <button class="margin-right-10-important" mat-flat-button color="accent" (click)="OnCancelling()">Cancel</button>
+  <button mat-flat-button color="accent" (click)="onSavingSection()">Save</button>
+</div>

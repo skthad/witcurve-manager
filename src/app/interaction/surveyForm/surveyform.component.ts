@@ -4,8 +4,9 @@ import {AuthenticationService} from '../../_service/auth.service';
 import {SurveyFormService} from '../../_service/surveyForm.service';
 import {ToastrService} from 'ngx-toastr';
 import {FeeTypeDialogComponent} from '../../accounts/fee-structure/Fee-Type-Dialog/Fee-TypeDialog.component';
-import {CreateSectionDialogComponent} from './Create-Section-Dialog/create-sectionDialog.component';
+import {EditSectionDialogComponent} from './Edit-Section-Dialog/edit-sectionDialog.component';
 import {MatDialog} from '@angular/material/dialog';
+import {CreateSectionComponent} from './Create-Section-Dialog/create-section.component';
 
 @Component({
   selector: 'app-survey-form',
@@ -25,8 +26,13 @@ export class SurveyFormComponent implements OnInit {
   selectedFormDetails = null;
   formName = null;
   formDescription = null;
+  keepSectionExpanded = false;
   formStatus = null;
   formType = null;
+  sectionsAndQuestions = [];
+  newQuestion = [];
+  editQuestion = false;
+  linearScaleVlaues;
 
   constructor(private router: Router,
               public dialog: MatDialog,
@@ -68,12 +74,15 @@ export class SurveyFormComponent implements OnInit {
   }
 
   selectedSurvey(formId) {
-    this.selectedFormDetails = null;
     this.surveyFormService.getById(formId).subscribe(data => {
       this.disaplayFirstpage = false;
       this.displaySeconPage = true;
       this.selectedFormDetails = data;
       if (this.selectedFormDetails.sections !== undefined) {
+        this.surveyFormService.getByFormId(formId).subscribe(r1 => {
+          this.sectionsAndQuestions = r1;
+          console.log(this.sectionsAndQuestions);
+        });
         this.displayThirdStep = true;
       }
     });
@@ -84,7 +93,7 @@ export class SurveyFormComponent implements OnInit {
     this.displaySeconPage = true;
     this.formName = null;
     this.formDescription = null;
-    this.formStatus = null;
+    // this.formStatus = null;
     this.formType = null;
     this.selectedFormDetails = null;
     this.selectedFormDetails = {
@@ -139,8 +148,8 @@ export class SurveyFormComponent implements OnInit {
     }
   }
 
-  openCreateSectionDialog(rowNumber) {
-    const dialogRef = this.dialog.open(CreateSectionDialogComponent, {
+  editCreateSectionDialog(rowNumber) {
+    const dialogRef = this.dialog.open(EditSectionDialogComponent, {
       width: '25%',
       data: {
         selectedFormDetails: this.selectedFormDetails,
@@ -152,5 +161,59 @@ export class SurveyFormComponent implements OnInit {
     });
   }
 
+  openCreateSectionDialog() {
+    const dialogRef = this.dialog.open(CreateSectionComponent, {
+      width: '25%',
+      data: {
+        selectedFormDetails: this.selectedFormDetails,
+      }
+    });
+    dialogRef.afterClosed().subscribe(result => {
+      this.selectedSurvey(result);
+    });
+  }
+
+  deleteSection(sectionId) {
+    this.surveyFormService.deleteById(sectionId).subscribe(() => {
+      this.toastr.success('Section deleted', 'Success');
+      this.selectedSurvey(this.selectedFormDetails.id);
+    }, (err) => {
+      this.toastr.error(err, 'Error');
+    });
+  }
+
+  deleteQuestion(questionId) {
+    this.surveyFormService.deleteQuestionById(questionId).subscribe(() => {
+      this.toastr.success('Question deleted');
+      this.selectedSurvey(this.selectedFormDetails.id);
+    }, (err) => {
+      this.toastr.error(err, 'Error');
+    });
+  }
+
+  editQuestionInSection() {
+    this.editQuestion = !this.editQuestion;
+  }
+
+  linearScaleChanged(question) {
+    this.linearScaleVlaues = 0;
+    if (question.minRatingValue) {
+      if (question.maxRatingValue) {
+        for (let i = 0; i < ((question.maxRatingValue - question.minRatingValue) / question.interval) + 1; i++) {
+          this.linearScaleVlaues = this.linearScaleVlaues + question.minRatingValue;
+          question.options[this.linearScaleVlaues] = '';
+        }
+      }
+    }
+  }
+
+  addnewQuestionToSectin(sectionId) {
+    this.sectionsAndQuestions.push({
+      'name': '',
+      'type': '',
+      'order': '',
+      'required': '',
+    });
+  }
 
 }

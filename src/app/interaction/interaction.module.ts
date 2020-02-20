@@ -14,7 +14,8 @@ import { StaffLeaveApplicationComponent } from './staff-leave-application/staff-
 import { ComposeLeaveApplicationComponent } from './staff-leave-application/compose-leave-application/compose-leave-application.component';
 import {TitleCasePipe} from '@angular/common';
 import {SurveyFormComponent} from './surveyForm/surveyform.component';
-import {CreateSectionDialogComponent} from './surveyForm/Create-Section-Dialog/create-sectionDialog.component';
+import {EditSectionDialogComponent} from './surveyForm/Edit-Section-Dialog/edit-sectionDialog.component';
+import {CreateSectionComponent} from './surveyForm/Create-Section-Dialog/create-section.component';
 
 @NgModule({
   imports: [
@@ -33,9 +34,11 @@ import {CreateSectionDialogComponent} from './surveyForm/Create-Section-Dialog/c
     StaffLeaveApplicationComponent,
     ComposeLeaveApplicationComponent,
     SurveyFormComponent,
-    CreateSectionDialogComponent
+    EditSectionDialogComponent,
+    CreateSectionComponent
   ],
-  entryComponents: [ComposeInAmComponent, ComposeAdminComponent, ComposeLeaveApplicationComponent, CreateSectionDialogComponent],
+  entryComponents: [ComposeInAmComponent, ComposeAdminComponent, ComposeLeaveApplicationComponent, EditSectionDialogComponent,
+    CreateSectionComponent],
   providers: [TitleCasePipe],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
