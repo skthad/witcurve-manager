@@ -20,8 +20,8 @@
           <h2 class="font-weight-bold">{{exam.name}}</h2>
         </div>
         <div class="col-md-6">
-          <mat-form-field>
-            <textarea matInput placeholder="Title" type="text" [(ngModel)]="object.title"></textarea>
+          <mat-form-field style="width: 380px !important;">
+            <textarea style="width: 380px" matInput placeholder="Title" type="text" [(ngModel)]="object.title"></textarea>
             <p class="error-message form-error font-weight-bold" *ngIf="object.inValidTitle">Title is required</p>
           </mat-form-field>
         </div>
@@ -104,7 +104,7 @@
         <ng-container *ngIf="object.scholastic.selected">
           <div class="row">
             <div class="col-md-3 font-weight-bold">
-              Subjects:
+              Subjects:<mat-icon style="font-size: 20px; position: relative; top:4px" matTooltip="Order can be changed by drag and drop">info</mat-icon>
               <p class="error-message form-error font-weight-bold" *ngIf="object.scholastic.courseNotSelected">Atleast
                 one course should be selected</p>
               <p class="error-message form-error font-weight-bold" *ngIf="object.scholastic.noEntrySelected">Atleast one
@@ -203,7 +203,7 @@
         <ng-container *ngIf="object.nonScholastic.selected">
           <div class="row">
             <div class="col-md-3 font-weight-bold">
-              Subjects:
+              Subjects:<mat-icon style="font-size: 20px; position: relative; top:4px" matTooltip="Order can be changed by drag and drop">info</mat-icon>
               <p class="error-message form-error font-weight-bold" *ngIf="object.nonScholastic.courseNotSelected">
                 Atleast one course should be selected</p>
               <p class="error-message form-error font-weight-bold" *ngIf="object.nonScholastic.noEntrySelected">Atleast

@@ -53,7 +53,7 @@
                     </div>
 
                     <div class="pull-right">
-                      <i *ngIf="isAdmin" (click)="deleteThread(m)" class="fa fa-trash link-red"></i>
+                      <i *ngIf="isAdmin" (click)="deleteThread(m)" matTooltip="Delete" class="fa fa-trash link-red"></i>
                     </div>
                   </div>
 
@@ -125,7 +125,7 @@
                   <div class="col-md-4">
                     {{getMessageDate(m, 'inbox')}}
                     <div class="pull-right">
-                      <i *ngIf="isAdmin" (click)="deleteThread(m)" class="fa fa-trash link-red"></i>
+                      <i *ngIf="isAdmin" (click)="deleteThread(m)" matTooltip="Delete" class="fa fa-trash link-red"></i>
                     </div>
                   </div>
                 </div>
@@ -194,7 +194,7 @@
                   <div class="col-md-4">
                     {{getMessageDate(m, 'inbox')}}
                     <div class="pull-right">
-                      <i *ngIf="isAdmin" (click)="deleteThread(m)" class="fa fa-trash link-red"></i>
+                      <i *ngIf="isAdmin" (click)="deleteThread(m)" matTooltip="Delete" class="fa fa-trash link-red"></i>
                     </div>
                   </div>
                 </div>
@@ -294,7 +294,7 @@
                       {{m.status}}
                     </div>
                     <div class="pull-right">
-                      <i *ngIf="isAdmin" (click)="deleteThread(m)" class="fa fa-trash link-red"></i>
+                      <i *ngIf="isAdmin" (click)="deleteThread(m)" matTooltip="Delete" class="fa fa-trash link-red"></i>
                     </div>
                   </div>
                 </div>
@@ -363,7 +363,7 @@
                   <div class="col-md-4">
                     {{getMessageDate(m, 'outbox')}}
                     <div class="pull-right">
-                      <i *ngIf="isAdmin" (click)="deleteThread(m)" class="fa fa-trash link-red"></i>
+                      <i *ngIf="isAdmin" (click)="deleteThread(m)" matTooltip="Delete" class="fa fa-trash link-red"></i>
                     </div>
                   </div>
                 </div>
@@ -432,7 +432,7 @@
                   <div class="col-md-4">
                     {{ moment(m.createdDate).format('DD/MM/YYYY hh:mmA')}}
                     <div class="pull-right">
-                      <i *ngIf="isAdmin" (click)="deleteThread(m)" class="fa fa-trash link-red"></i>
+                      <i *ngIf="isAdmin" (click)="deleteThread(m)" matTooltip="Delete" class="fa fa-trash link-red"></i>
                     </div>
                   </div>
                 </div>
@@ -484,7 +484,7 @@
                   <div class="col-md-4">
                     {{getMessageDate(m, 'outbox')}}
                     <div class="pull-right">
-                      <i *ngIf="isAdmin" (click)="deleteThread(m)" class="fa fa-trash link-red"></i>
+                      <i *ngIf="isAdmin" (click)="deleteThread(m)" matTooltip="Delete" class="fa fa-trash link-red"></i>
                     </div>
                   </div>
                 </div>
