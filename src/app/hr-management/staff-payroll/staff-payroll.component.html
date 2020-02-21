@@ -1,6 +1,6 @@
 <div class="staff-payroll">
   <div *ngIf="payrollCycleInfo?.length == 0">
-    <p class="font-24 bold">No payroll available for {{currentYear}}</p>
+    <p class="font-24 bold">Please provide payroll cycle details in General Settings to proceed</p>
   </div>
   <div class="main" *ngIf="payrollCycleInfo?.length != 0">
     <div class="selection">

@@ -8,7 +8,6 @@ import {SyllabusService} from '../../../_service/syllabus.service';
 import {forkJoin} from 'rxjs';
 import {ConfirmationDialogComponent} from '../../../shared/confirmation-dialog/confirmation-dialog.component';
 import {AttributePreviewDialogComponent} from './attribute-preview-dialog/attribute-preview-dialog.component';
-import {CdkDragDrop} from '@angular/cdk/drag-drop';
 
 @Component({
   selector: 'app-report-card-desgin-dialog',
@@ -23,7 +22,6 @@ export class ReportCardDesignDialogComponent implements OnInit {
   examGrades;
   nonScholasticCourses;
 
-  maxManualEntries = 3;
   newAttributeFields;
   defaultReportBody = [
     {
@@ -276,12 +274,11 @@ export class ReportCardDesignDialogComponent implements OnInit {
         if (this.checkValidity()) {
           const data = [];
           this.examReportDetails.forEach((detail) => {
-            if (detail.fieldType === 'MANUAL_ENTRY' || detail.fieldType === 'MAIN') {
+            if (detail.fieldType === 'MAIN') {
               data.push(detail);
             } else if (detail.fieldType === 'ATTRIBUTES') {
               data.push(detail);
-            } else if (detail.fieldType === 'NON_SCHOLASTIC') {
-              detail.courseDTOs = this.nonScholasticCourses.filter(course => course.selected);
+            } else if (detail.fieldType === 'MANUAL_ENTRY') {
               if (!detail.selected) {
                 if (detail.id) {
                   this.deleteManualEntriesIds.push(detail.id);
@@ -289,6 +286,9 @@ export class ReportCardDesignDialogComponent implements OnInit {
               } else {
                 data.push(detail);
               }
+            } else if (detail.fieldType === 'NON_SCHOLASTIC') {
+              detail.courseDTOs = this.nonScholasticCourses.filter(course => course.selected !== undefined);
+              data.push(detail);
             } else if (detail.fieldType === 'REMARKS') {
               data.push({
                 id: detail.id,
@@ -301,7 +301,6 @@ export class ReportCardDesignDialogComponent implements OnInit {
               });
             }
           });
-
           this.examService.deleteManualEntryReportCardDesignsByIds(this.deleteManualEntriesIds).subscribe(() => {
             this.examService.createOrUpdateReportCardExam(data, this.examId, this.grade).subscribe((res) => {
               this.setupExam(res);
