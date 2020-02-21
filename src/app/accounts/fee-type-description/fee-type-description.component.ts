@@ -94,9 +94,13 @@ export class FeeTypeDescriptionComponent implements OnInit, OnChanges, OnDestroy
       };
       this.accountsService.saveFeeDetailsBySchoolInfo(this.schoolInfoId, [feeDetail]).subscribe(() => {
         this.toastr.success(`Added fee ${feeType === 'FEE_TYPE' ? ' type' : ' description'}`, 'Success', { closeButton: true });
+        this.disableFeeType = true;
+        this.disableFeeDesc = true;
         this.getFeeDetails();
       }, (err) => {
         this.toastr.error(err, 'Error', { closeButton: true });
+        this.disableFeeType = false;
+        this.disableFeeDesc = false;
       });
     }
   }

@@ -42,4 +42,11 @@ export class AccountsService {
   saveOrUpdate(selectedGrade: any, selectedYearId: any, data: any) {
     return this.http.post<any>(`${environment.apiUrl}/api/session-fee-structure?grade=${selectedGrade}&sessionId=${selectedYearId}`, data);
   }
+
+  getStudentsByStandardId(standardId: any) {
+    return this.http.get<any>(`${environment.apiUrl}/api/students/standards/${standardId}`);
+  }
+  getSFSByStandardIdAndSessionId(standardId: any, sessionId: number) {
+    return this.http.get<any>(`${environment.apiUrl}/api/student-fee-structure/standards/${standardId}/academic-session/${sessionId}`);
+  }
 }

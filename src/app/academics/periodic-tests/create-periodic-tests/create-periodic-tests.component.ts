@@ -553,7 +553,7 @@ export class CreatePeriodicTestsComponent implements OnInit, OnDestroy {
       disableClose: true,
       width: '800px',
       data: {
-        selectedGrade: grade,
+        grade: grade,
         schoolInfoId: this.schoolInfoId,
         dates: this.selectedDates,
         testName: this.testName,

@@ -81,10 +81,10 @@
                 </mat-card-content>
                 <div class="diary-footer-view" *ngIf="isToday">
                   <button  mat-raised-button class="btn-primary padding-sides-45"
-                           *ngIf="diary.isNew" (click)="submitDiary(diary)">SUBMIT</button>
+                           *ngIf="diary.isNew" (click)="submitDiary(diary)" matTooltip="Broadcast dairy to parents">SUBMIT</button>
                   <button  mat-raised-button class="btn-primary padding-sides-45"
                            *ngIf="!diary.isNew" [ngClass]="!diary.isEditable ? 'visibility-hidden' : ''"
-                           (click)="submitDiary(diary)">UPDATE</button>
+                           (click)="submitDiary(diary)" matTooltip="Edit broadcasted dairy">UPDATE</button>
                 </div>
               </mat-card>
             </ng-container>
