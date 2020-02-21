@@ -15,7 +15,6 @@
 
   </div>
   <hr style="margin-top: 50px"/>
-<!--  <div style="display: block">-->
     <div style="float: left; margin: 20px" *ngFor="let form of listOfSurveyForms">
       <ng-container *ngIf="selectedCheckbox === form.status">
         <mat-card (click)="selectedSurvey(form.id)" style="width: 350px; height: 200px">
@@ -66,7 +65,6 @@
         </mat-card>
       </ng-container>
     </div>
-<!--  </div>-->
 </div>
 
 
@@ -123,42 +121,41 @@
 
   <div>
     <mat-accordion>
-      <mat-expansion-panel *ngFor="let section of selectedFormDetails.sections; let i =index" [expanded]="keepSectionExpanded">
+      <mat-expansion-panel *ngFor="let section of selectedFormDetails.sections">
         <mat-expansion-panel-header>
           <mat-panel-title>
             {{section.name}}
           </mat-panel-title>
-          <mat-panel-description>
-            {{section.id}}
-            <mat-icon (click)="addnewQuestionToSectin(section.id)" matTooltip="Add question">add</mat-icon>
-            <mat-icon (click)="editCreateSectionDialog(section.order)" matTooltip="Edit {{section.name}}">edit</mat-icon>
-            <mat-icon (click)="deleteSection(section.id)" matTooltip="Delete {{section.name}}">delete</mat-icon>
+          <mat-panel-description class="justify-content-end align-items-center">
+            <mat-icon class="margin-right-10-important" (click)="addNewQuestionToSectin(section.id)" matTooltip="Add question">add</mat-icon>
+            <mat-icon class="margin-right-10-important" (click)="editCreateSectionDialog(section.order)" matTooltip="Edit {{section.name}}">edit</mat-icon>
+            <mat-icon class="margin-right-10-important" (click)="deleteSection(section.id)" matTooltip="Delete {{section.name}}">delete</mat-icon>
           </mat-panel-description>
         </mat-expansion-panel-header>
           <div *ngIf="sectionsAndQuestions.length > 0">
             <mat-accordion>
-<!--              <div>-->
-                <mat-expansion-panel *ngFor="let question of sectionsAndQuestions">
-<!--                  <ng-container >-->
+              <div cdkDropList (cdkDropListDropped)="drop($event, section.id)">
+                <mat-expansion-panel cdkDrag *ngFor="let question of sectionsAndQuestions">
                     <mat-expansion-panel-header *ngIf="question.sectionId === section.id">
                       <mat-panel-title>
-                        <span *ngIf="!editQuestion">{{question.name}}</span>
-                        <span *ngIf="editQuestion">
-                          <mat-form-field>
-                            <mat-label>Question</mat-label>
-                            <input type="text" matInput [(ngModel)]="question.name">
-                          </mat-form-field>
-                        </span>
+                        {{question.name}}
                       </mat-panel-title>
-                      <mat-panel-description>
-                        <mat-icon (click)="editQuestionInSection()">edit</mat-icon>
-                        <mat-icon (click)="deleteQuestion(question.id)">delete</mat-icon>
+                      <mat-panel-description class="justify-content-end align-items-center">
+                        <mat-icon class="margin-right-10-important" (click)="editQuestionInSection(question.sectionId, question.id)">edit</mat-icon>
+                        <mat-icon class="margin-right-10-important" (click)="deleteQuestion(question.id)">delete</mat-icon>
                       </mat-panel-description>
                     </mat-expansion-panel-header>
                   <div class="row">
-                    <div class="col-md-8">
-                      <div *ngIf="question.type === 'SMALL_ANSWER'">
-
+<!--                    <div class="col-md-8">-->
+                      <div *ngIf="question.type === 'LONG_ANSWER'">
+                        <mat-form-field>
+                          <textarea matInput readonly value="Long Answer"></textarea>
+                        </mat-form-field>
+                      </div>
+                      <div *ngIf="question.type === 'SHORT_ANSWER'">
+                        <mat-form-field>
+                          <input matInput type="text" readonly value="Short Answer">
+                        </mat-form-field>
                       </div>
                       <div *ngIf="question.type === 'RATING'">
                         <div>
@@ -174,51 +171,18 @@
                           </span>
                         </div>
                       </div>
-                    </div>
-                    <div class="col-md-2">
-                      <mat-form-field appearance="outline">
-                        <mat-select [(ngModel)]="question.type">
-                          <mat-option value="SMALL_ANSWER">Small Answer</mat-option>
-                          <mat-option value="LONG_ANSWER">Long Answer</mat-option>
-                          <mat-option value="RATING">Rating</mat-option>
-                          <mat-option value="DICHOTOMOUS">Dichantomous</mat-option>
-                          <mat-option value="SINGLE_CHOICE">Multiple Choice</mat-option>
-                          <mat-option value="MULTIPLE_CHOICE">More then One Answer</mat-option>
-                        </mat-select>
-                      </mat-form-field>
-                    </div>
-                    <div class="col-md-2">
-                      <mat-icon matTooltip="Save" style="margin-left: 70px; margin-top: 19px">save</mat-icon>
-                    </div>
+<!--                    </div>-->
+<!--                    <div class="col-md-2">-->
+
+<!--                    </div>-->
+<!--                    <div class="col-md-2">-->
+
+<!--                    </div>-->
                   </div>
-<!--                  </ng-container>-->
                 </mat-expansion-panel>
-<!--              </div>-->
+              </div>
             </mat-accordion>
           </div>
-<!--        <div class="row" style="height: 250px">-->
-<!--          <div class="col-md-8">-->
-<!--            <mat-form-field class="width-100" appearance="outline">-->
-<!--              <mat-label>Question</mat-label>-->
-<!--              <input width="100%" type="text" matInput>-->
-<!--            </mat-form-field>-->
-<!--          </div>-->
-<!--          <div class="col-md-3">-->
-<!--            <mat-form-field appearance="outline">-->
-<!--              <mat-label>Select question Type</mat-label>-->
-<!--              <mat-select>-->
-<!--                <mat-option>Short Answer</mat-option>-->
-<!--                <mat-option>Paragraph</mat-option>-->
-<!--                <mat-option>Multiple Choice</mat-option>-->
-<!--                <mat-option>Drop Down</mat-option>-->
-<!--                <mat-option>Checklist</mat-option>-->
-<!--              </mat-select>-->
-<!--            </mat-form-field>-->
-<!--          </div>-->
-<!--          <div class="col-md-1">-->
-<!--            <mat-icon>save</mat-icon>-->
-<!--          </div>-->
-<!--        </div>-->
       </mat-expansion-panel>
     </mat-accordion>
   </div>

@@ -1,0 +1,55 @@
+import {Component, Inject, OnInit} from '@angular/core';
+import {MAT_DIALOG_DATA, MatDialogRef} from '@angular/material';
+import {SurveyFormComponent} from '../surveyform.component';
+import {SurveyFormService} from '../../../_service/surveyForm.service';
+import {ToastrService} from 'ngx-toastr';
+
+@Component({
+  selector: 'app-edit-question-Dialog-section',
+  templateUrl: './edit-questionDialog.component.html',
+})
+
+export class EditQuestionDialogComponent implements OnInit {
+  sectionId;
+  questionsInSection = [];
+  question = [];
+  questionArray = [];
+  questionId;
+  constructor(public dialogRef: MatDialogRef<SurveyFormComponent>,
+              private surveyFormService: SurveyFormService,
+              private toastr: ToastrService,
+              @Inject(MAT_DIALOG_DATA) public data: any) {
+    dialogRef.disableClose = true;
+
+  }
+
+  ngOnInit() {
+    this.sectionId = this.data.sectionId;
+    this.questionId = this.data.questionId;
+    this.surveyFormService.getBySectionId(this.sectionId).subscribe(r1 => {
+      this.questionsInSection = r1;
+      console.log(this.questionsInSection);
+      // for (let i = 0; i < this.questionsInSection.length; i++) {
+      //   if (this.questionsInSection[i].id === this.sectionId) {
+      //     this.question = this.questionsInSection[i];
+      //   }
+      // }
+    });
+  }
+
+  onUpdatingQuestion() {
+    // this.questionArray.push(this.question);
+    this.surveyFormService.updateQuestion(this.sectionId, this.questionsInSection).subscribe(() => {
+      this.toastr.success('Question Updated', 'Success');
+      this.dialogRef.close();
+    }, (err) => {
+      this.toastr.error(err, 'Error');
+    });
+  }
+
+
+  onCancelling() {
+    this.dialogRef.close();
+
+  }
+}

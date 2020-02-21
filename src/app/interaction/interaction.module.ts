@@ -16,12 +16,16 @@ import {TitleCasePipe} from '@angular/common';
 import {SurveyFormComponent} from './surveyForm/surveyform.component';
 import {EditSectionDialogComponent} from './surveyForm/Edit-Section-Dialog/edit-sectionDialog.component';
 import {CreateSectionComponent} from './surveyForm/Create-Section-Dialog/create-section.component';
+import {CreateQuestionDialogComponent} from './surveyForm/Create-QuestionDialog/create-questionDialog.component';
+import {EditQuestionDialogComponent} from './surveyForm/Edit-QuestionDialog/edit-questionDialog.component';
+import {DragDropModule} from '@angular/cdk/drag-drop';
 
 @NgModule({
   imports: [
     WitcurveManagerSharedModule,
     RouterModule.forChild([...INTERACTION_ROUTES]),
     MaterialModule,
+    DragDropModule,
   ],
   declarations: [
     SmsComponent,
@@ -35,10 +39,12 @@ import {CreateSectionComponent} from './surveyForm/Create-Section-Dialog/create-
     ComposeLeaveApplicationComponent,
     SurveyFormComponent,
     EditSectionDialogComponent,
-    CreateSectionComponent
+    CreateSectionComponent,
+    CreateQuestionDialogComponent,
+    EditQuestionDialogComponent
   ],
   entryComponents: [ComposeInAmComponent, ComposeAdminComponent, ComposeLeaveApplicationComponent, EditSectionDialogComponent,
-    CreateSectionComponent],
+    CreateSectionComponent, CreateQuestionDialogComponent, EditQuestionDialogComponent],
   providers: [TitleCasePipe],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })

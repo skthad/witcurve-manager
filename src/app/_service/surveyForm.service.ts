@@ -51,7 +51,20 @@ export class SurveyFormService {
     return this.http.get<any>(`${environment.apiUrl}/api/survey-questions/survey-forms/${formId}`);
   }
 
+  getBySectionId(sectionId: any) {
+    return this.http.get<any>(`${environment.apiUrl}/api/survey-questions/survey-sections/${sectionId}`);
+  }
+
   deleteQuestionById(questionId: number) {
     return this.http.delete<any>(`${environment.apiUrl}/api/survey-questions/${questionId}`);
+  }
+
+  saveQuestion(id: number , data: any) {
+    return this.http.post<any>(`${environment.apiUrl}/api/survey-questions?sectionId=${id}`, data);
+  }
+
+  updateQuestion(sectionId: number, data) {
+    return this.http.put<any>(`${environment.apiUrl}/api/survey-questions?sectionId=${sectionId}`, data);
+
   }
 }

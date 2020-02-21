@@ -1,0 +1,43 @@
+<h3 mat-dialog-title>Edit question</h3>
+<div mat-dialog-content>
+  <ng-containe *ngFor="let question of questionsInSection">
+    <ng-container *ngIf="question.id === questionId">
+      <mat-form-field style="display: block" appearance="outline">
+        <mat-select [(ngModel)]="question.type" disabled>
+    <!--      <mat-option></mat-option>-->
+          <mat-option value="SHORT_ANSWER">Small Answer</mat-option>
+          <mat-option value="LONG_ANSWER">Long Answer</mat-option>
+          <mat-option value="RATING">Rating</mat-option>
+          <mat-option value="DICHOTOMOUS">Dichantomous</mat-option>
+          <mat-option value="SINGLE_CHOICE">Multiple Choice</mat-option>
+          <mat-option value="MULTIPLE_CHOICE">More then One Answer</mat-option>
+        </mat-select>
+      </mat-form-field>
+      <ng-container *ngIf="question.type === 'SHORT_ANSWER'">
+        <mat-form-field style="display: block" appearance="outline">
+          <mat-label>Question</mat-label>
+          <input type="text" matInput [(ngModel)]="question.name">
+        </mat-form-field>
+        <mat-form-field style="display: block" appearance="outline">
+          <input matInput type="text" readonly value="Short Answer">
+        </mat-form-field>
+        <mat-checkbox [(ngModel)]="question.required">Required</mat-checkbox>
+      </ng-container>
+
+      <ng-container *ngIf="question.type === 'LONG_ANSWER'">
+        <mat-form-field style="display: block" appearance="">
+          <mat-label>Question</mat-label>
+          <input type="text" matInput [(ngModel)]="question.name">
+        </mat-form-field>
+        <mat-form-field style="display: block" appearance="outline">
+          <textarea matInput readonly value="Long Answer"></textarea>
+        </mat-form-field>
+        <mat-checkbox [(ngModel)]="question.required">Required</mat-checkbox>
+      </ng-container>
+    </ng-container>
+  </ng-containe>
+</div>
+<div mat-dialog-actions class="pull-right">
+  <button class="margin-right-10-important" mat-flat-button color="accent" (click)="onCancelling()">Cancel</button>
+  <button mat-flat-button color="accent" (click)="onUpdatingQuestion()">Update</button>
+</div>

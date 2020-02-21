@@ -1,0 +1,55 @@
+<h3 mat-dialog-title>Select Question Type</h3>
+<div mat-dialog-content>
+  <mat-form-field appearance="outline" *ngIf="!showQuestionTypeSection">
+    <mat-select [(ngModel)]="newQuestion.type" (selectionChange)="questionTypeChanged(newQuestion.type)">
+      <mat-option></mat-option>
+      <mat-option value="SHORT_ANSWER">Small Answer</mat-option>
+      <mat-option value="LONG_ANSWER">Long Answer</mat-option>
+      <mat-option value="RATING">Rating</mat-option>
+      <mat-option value="DICHOTOMOUS">Dichantomous</mat-option>
+      <mat-option value="SINGLE_CHOICE">Multiple Choice</mat-option>
+      <mat-option value="MULTIPLE_CHOICE">More then One Answer</mat-option>
+    </mat-select>
+  </mat-form-field>
+  <div *ngIf="showQuestionTypeSection">
+      <ng-container *ngIf="newQuestion.type === 'SHORT_ANSWER'">
+        <mat-form-field appearance="outline">
+          <input type="text" matInput placeholder="Question?" [(ngModel)]="newQuestion.name">
+        </mat-form-field>
+        <mat-form-field appearance="outline" style="display: block ;margin-top: -4px">
+          <input matInput type="text" placeholder=" Answer" readonly>
+        </mat-form-field>
+        <mat-checkbox [(ngModel)]="newQuestion.reqired">Required</mat-checkbox>
+      </ng-container>
+
+    <ng-container *ngIf="newQuestion.type === 'LONG_ANSWER'">
+      <mat-form-field appearance="outline">
+        <input type="text" matInput placeholder="Question?" [(ngModel)]="newQuestion.name">
+      </mat-form-field>
+      <mat-form-field appearance="outline" style="display: block ;margin-top: -4px">
+        <textarea matInput readonly> Long Answer</textarea>
+      </mat-form-field>
+      <mat-checkbox [(ngModel)]="newQuestion.required">Required</mat-checkbox>
+    </ng-container>
+
+<!--    <ng-container *ngIf="newQuestion.type === 'MULTIPLE_CHOICE'">-->
+<!--      <mat-form-field appearance="outline">-->
+<!--        <mat-label>Question</mat-label>-->
+<!--        <input type="text" matInput [(ngModel)]="newQuestion.name">-->
+<!--      </mat-form-field>-->
+<!--      <mat-radio-group style="display: block">-->
+<!--        <mat-radio-button *ngFor="let  option of radioOptions">-->
+<!--          <mat-form-field>-->
+<!--            <input type="text" matInput>-->
+<!--          </mat-form-field>-->
+<!--        </mat-radio-button>-->
+<!--        <button mat-flat-button color="accent" (click)="addNewOption()">Add option</button>-->
+<!--      </mat-radio-group>-->
+<!--    </ng-container>-->
+
+  </div>
+</div>
+<div mat-dialog-actions class="pull-right">
+  <button class="margin-right-10-important" mat-flat-button color="accent" (click)="onCancelling()">Cancel</button>
+  <button mat-flat-button color="accent" (click)="onSavingQuestion()">Save</button>
+</div>
