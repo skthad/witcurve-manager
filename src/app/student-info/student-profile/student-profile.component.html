@@ -6,9 +6,9 @@
       <div class="flex1"></div>
       <ng-container *ngIf="!isTeachingStaff">
         <span class="pull-right inline-block font-18 link" [routerLink]="['/student_info/edit_student/' + studentId]">
-        <i class="fa fa-pencil"></i></span>
+        <i matTooltip="View/Edit student profile" class="fa fa-pencil"></i></span>
         &nbsp;&nbsp;
-        <a class="pull-right inline-block font-18 link-red" (click)="openDeleteDialog(studentInfo)"><i class="fa fa-trash link-red"></i></a>
+        <a class="pull-right inline-block font-18 link-red" (click)="openDeleteDialog(studentInfo)"><i matTooltip="Delete student profile" class="fa fa-trash link-red"></i></a>
       </ng-container>
     </h3>
     <div class="minor-info">

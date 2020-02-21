@@ -40,7 +40,7 @@
             <button mat-raised-button class="btn-primary-border padding-sides-45 primary-btn-blue visibility-hidden"
                     matStepperPrevious>Back</button>
             <button mat-raised-button class="btn-primary-border padding-sides-45 primary-btn-blue float-right"
-                    (click)="firstStepSubmit(stepper)">Next</button>
+                    (click)="firstStepSubmit(stepper)" matTooltip="Walk to next step">Next</button>
           </div>
         </mat-step>
         <mat-step [stepControl]="secondFormGroup" editable="true" class="second-step">
@@ -71,11 +71,11 @@
           </table>
           <div class="footer-button">
             <button mat-raised-button class="btn-primary-border padding-sides-45 primary-btn-blue"
-                    matStepperPrevious>Back</button>
+                    matStepperPrevious matTooltip="Back to first step">Back</button>
             <button mat-raised-button class="btn-primary padding-sides-45"
-                    matStepperPrevious (click)="saveGradesDataForPeriodicTest(stepper, true)">Save</button>
+                    matStepperPrevious (click)="saveGradesDataForPeriodicTest(stepper, true)" matTooltip="Save selected classes and periodic test">Save</button>
             <button mat-raised-button class="btn-primary-border padding-sides-45 primary-btn-blue float-right"
-                    (click)="secondStepSubmit(stepper)">Next</button>
+                    (click)="secondStepSubmit(stepper)" matTooltip="Walk to next step">Next</button>
           </div>
         </mat-step>
         <mat-step [stepControl]="" class="third-step">
