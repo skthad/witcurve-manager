@@ -27,11 +27,23 @@
       <ng-container *ngIf="question.type === 'LONG_ANSWER'">
         <mat-form-field style="display: block" appearance="">
           <mat-label>Question</mat-label>
-          <input type="text" matInput [(ngModel)]="question.name">
+          <input type="text" matInput required [(ngModel)]="question.name">
         </mat-form-field>
         <mat-form-field style="display: block" appearance="outline">
           <textarea matInput readonly value="Long Answer"></textarea>
         </mat-form-field>
+        <mat-checkbox [(ngModel)]="question.required">Required</mat-checkbox>
+      </ng-container>
+
+      <ng-container *ngIf="question.type === 'DICHOTOMOUS'">
+        <mat-form-field>
+          <mat-label>Question</mat-label>
+          <input type="text" matInput required [(ngModel)]="question.name">
+        </mat-form-field>
+        <mat-radio-group style="display: block" disabled>
+          <mat-radio-button value="yes">Yes</mat-radio-button>
+          <mat-radio-button value="no">No</mat-radio-button>
+        </mat-radio-group>
         <mat-checkbox [(ngModel)]="question.required">Required</mat-checkbox>
       </ng-container>
     </ng-container>

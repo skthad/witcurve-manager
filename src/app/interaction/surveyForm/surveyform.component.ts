@@ -198,17 +198,17 @@ export class SurveyFormComponent implements OnInit {
     });
   }
 
-  linearScaleChanged(question) {
-    this.linearScaleVlaues = 0;
-    if (question.minRatingValue) {
-      if (question.maxRatingValue) {
-        for (let i = 0; i < ((question.maxRatingValue - question.minRatingValue) / question.interval) + 1; i++) {
-          this.linearScaleVlaues = this.linearScaleVlaues + question.minRatingValue;
-          question.options[this.linearScaleVlaues] = '';
-        }
-      }
-    }
-  }
+  // linearScaleChanged(question) {
+  //   this.linearScaleVlaues = 0;
+  //   if (question.minRatingValue) {
+  //     if (question.maxRatingValue) {
+  //       for (let i = 0; i < ((question.maxRatingValue - question.minRatingValue) / question.interval) + 1; i++) {
+  //         this.linearScaleVlaues = this.linearScaleVlaues + question.minRatingValue;
+  //         question.options[this.linearScaleVlaues] = '';
+  //       }
+  //     }
+  //   }
+  // }
 
   addNewQuestionToSectin(sectionId) {
     console.log(sectionId);

@@ -152,17 +152,23 @@
                           <textarea matInput readonly value="Long Answer"></textarea>
                         </mat-form-field>
                       </div>
+                      <div *ngIf="question.type === 'DICHOTOMOUS'">
+                        <mat-radio-group disabled>
+                          <mat-radio-button>Yes</mat-radio-button>
+                          <mat-radio-button>No</mat-radio-button>
+                        </mat-radio-group>
+                      </div>
                       <div *ngIf="question.type === 'SHORT_ANSWER'">
                         <mat-form-field>
                           <input matInput type="text" readonly value="Short Answer">
                         </mat-form-field>
                       </div>
                       <div *ngIf="question.type === 'RATING'">
-                        <div>
-                          <p>Min: <input style="width: 45px; border: 1px solid black" min="0" type="number" (input)="linearScaleChanged(question)" required [(ngModel)]="question.minRatingValue">
-                          to Max: <input style="width: 45px; border: 1px solid black" type="number" (input)="linearScaleChanged(question)" required [(ngModel)]="question.maxRatingValue">
-                          with Interval: <input style="width: 45px; border: 1px solid black" min="1" type="number" [(ngModel)]="question.interval"></p>
-                        </div>
+<!--                        <div>-->
+<!--                          <p>Min: <input style="width: 45px; border: 1px solid black" min="0" type="number" (input)="linearScaleChanged(question)" required [(ngModel)]="question.minRatingValue">-->
+<!--                          to Max: <input style="width: 45px; border: 1px solid black" type="number" (input)="linearScaleChanged(question)" required [(ngModel)]="question.maxRatingValue">-->
+<!--                          with Interval: <input style="width: 45px; border: 1px solid black" min="1" type="number" [(ngModel)]="question.interval"></p>-->
+<!--                        </div>-->
                         <div>
                           <span>
                             <ul *ngFor="let item of question.options | keyvalue">

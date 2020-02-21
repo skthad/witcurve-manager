@@ -17,7 +17,10 @@ questionsInSection = [];
   questionArray = [];
   firstQuestion = false;
   sectionId;
-  radioOptions = [''];
+  radioOptions = [];
+  radioData;
+  radioNumber = 1;
+  allowNewRadioOption = true;
 
   constructor(public dialogRef: MatDialogRef<SurveyFormComponent>,
               private surveyFormService: SurveyFormService,
@@ -47,15 +50,29 @@ questionsInSection = [];
 
   questionTypeChanged(type) {
     this.showQuestionTypeSection = !this.showQuestionTypeSection;
-    if (type === 'MULTIPLE_CHOICE') {
-      this.newQuestion.options = {};
-
-    }
+    // if (type === 'MULTIPLE_CHOICE') {
+    //   this.radioOptions.length = 1;
+    // }
   }
 
-
+  // addNewOption() {
+  //   // this.radioNumber++;
+  //   // this.radioOptions.length = this.radioNumber;
+  //   for (let i = 0; i < this.radioOptions.length; i++) {
+  //     this.newQuestion.options[this.radioNumber] = this.radioOptions[i];
+  //
+  //   }
+  //   this.radioNumber++;
+  //
+  //   this.radioData = null;
+  //   this.radioOptions.length = this.radioNumber;
+  //   console.log(this.newQuestion);
+  // }
 
   onSavingQuestion() {
+    if (this.newQuestion.type === 'MULTIPLE_CHOICE') {
+
+    }
     if (this.firstQuestion) {
       this.newQuestion.order = 1;
     }

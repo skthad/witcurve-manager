@@ -32,17 +32,29 @@
       <mat-checkbox [(ngModel)]="newQuestion.required">Required</mat-checkbox>
     </ng-container>
 
+    <ng-container *ngIf="newQuestion.type === 'DICHOTOMOUS'">
+      <mat-form-field>
+        <mat-label>Question</mat-label>
+        <input type="text" matInput [(ngModel)]="newQuestion.name">
+      </mat-form-field>
+      <mat-radio-group style="display: block" disabled>
+        <mat-radio-button value="yes">Yes</mat-radio-button>
+        <mat-radio-button value="no">No</mat-radio-button>
+      </mat-radio-group>
+    </ng-container>
+
 <!--    <ng-container *ngIf="newQuestion.type === 'MULTIPLE_CHOICE'">-->
 <!--      <mat-form-field appearance="outline">-->
 <!--        <mat-label>Question</mat-label>-->
 <!--        <input type="text" matInput [(ngModel)]="newQuestion.name">-->
 <!--      </mat-form-field>-->
-<!--      <mat-radio-group style="display: block">-->
-<!--        <mat-radio-button *ngFor="let  option of radioOptions">-->
+<!--      <mat-radio-group style="display: block" *ngFor="let  option of radioOptions">-->
+<!--        <mat-radio-button style="display: block" >-->
 <!--          <mat-form-field>-->
-<!--            <input type="text" matInput>-->
+<!--            <input type="text" matInput required [(ngModel)]="radioData">-->
 <!--          </mat-form-field>-->
 <!--        </mat-radio-button>-->
+<!--&lt;!&ndash;        {{newQuestion}}&ndash;&gt;-->
 <!--        <button mat-flat-button color="accent" (click)="addNewOption()">Add option</button>-->
 <!--      </mat-radio-group>-->
 <!--    </ng-container>-->
