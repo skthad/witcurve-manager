@@ -163,6 +163,26 @@
                           <input matInput type="text" readonly value="Short Answer">
                         </mat-form-field>
                       </div>
+
+                    <div  *ngIf="question.type === 'MULTIPLE_CHOICE'">
+                      <mat-radio-group disabled>
+                        <mat-radio-button style="display: block" *ngFor="let option of question.options | keyvalue">
+                          <mat-form-field style="display: block">
+                            <input type="text" readonly [value]="option.value" matInput>
+                          </mat-form-field>
+                        </mat-radio-button>
+                      </mat-radio-group>
+                    </div>
+
+                    <div  *ngIf="question.type === 'SINGLE_CHOICE'">
+                      <mat-radio-group disabled>
+                        <mat-radio-button style="display: block" *ngFor="let option of question.options | keyvalue">
+                          <mat-form-field style="display: block">
+                            <input type="text" readonly [value]="option.value" matInput>
+                          </mat-form-field>
+                        </mat-radio-button>
+                      </mat-radio-group>
+                    </div>
                       <div *ngIf="question.type === 'RATING'">
 <!--                        <div>-->
 <!--                          <p>Min: <input style="width: 45px; border: 1px solid black" min="0" type="number" (input)="linearScaleChanged(question)" required [(ngModel)]="question.minRatingValue">-->

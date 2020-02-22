@@ -18,9 +18,6 @@ questionsInSection = [];
   firstQuestion = false;
   sectionId;
   radioOptions = [];
-  radioData;
-  radioNumber = 1;
-  allowNewRadioOption = true;
 
   constructor(public dialogRef: MatDialogRef<SurveyFormComponent>,
               private surveyFormService: SurveyFormService,
@@ -50,29 +47,43 @@ questionsInSection = [];
 
   questionTypeChanged(type) {
     this.showQuestionTypeSection = !this.showQuestionTypeSection;
-    // if (type === 'MULTIPLE_CHOICE') {
-    //   this.radioOptions.length = 1;
-    // }
+    if (type === 'MULTIPLE_CHOICE') {
+      this.radioOptions.push('option1');
+    }
+
+    if (type === 'SINGLE_CHOICE') {
+      this.radioOptions.push('option1');
+    }
   }
 
-  // addNewOption() {
-  //   // this.radioNumber++;
-  //   // this.radioOptions.length = this.radioNumber;
-  //   for (let i = 0; i < this.radioOptions.length; i++) {
-  //     this.newQuestion.options[this.radioNumber] = this.radioOptions[i];
-  //
-  //   }
-  //   this.radioNumber++;
-  //
-  //   this.radioData = null;
-  //   this.radioOptions.length = this.radioNumber;
-  //   console.log(this.newQuestion);
-  // }
+  optionChanged(option , index) {
+    if (option !== '') {
+      this.radioOptions[index] = option;
+    }
+    if (option === '') {
+      this.radioOptions[index] = 'option' + index;
+    }
+  }
+
+  addNewRadioButton() {
+    this.radioOptions.push('option' + (this.radioOptions.length + 1));
+  }
 
   onSavingQuestion() {
     if (this.newQuestion.type === 'MULTIPLE_CHOICE') {
-
+      this.newQuestion.options = {};
+      for (let i = 0; i < this.radioOptions.length; i++) {
+        this.newQuestion.options[i + 1] = this.radioOptions[i];
+      }
     }
+
+    if (this.newQuestion.type === 'SINGLE_CHOICE') {
+      this.newQuestion.options = {};
+      for (let i = 0; i < this.radioOptions.length; i++) {
+        this.newQuestion.options[i + 1] = this.radioOptions[i];
+      }
+    }
+
     if (this.firstQuestion) {
       this.newQuestion.order = 1;
     }
@@ -81,7 +92,7 @@ questionsInSection = [];
       for (let i = 0; i < this.questionsInSection.length; i++) {
         if (this.questionsInSection[i].order >= this.questionNumber) {
           this.questionNumber = this.questionsInSection[i].order;
-          console.log(this.questionNumber);
+          // console.log(this.questionNumber);
         }
       }
       this.newQuestion.order = this.questionNumber + 1;

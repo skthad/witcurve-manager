@@ -15,6 +15,7 @@ export class EditQuestionDialogComponent implements OnInit {
   question = [];
   questionArray = [];
   questionId;
+  radioOptions = [];
   constructor(public dialogRef: MatDialogRef<SurveyFormComponent>,
               private surveyFormService: SurveyFormService,
               private toastr: ToastrService,
@@ -37,8 +38,18 @@ export class EditQuestionDialogComponent implements OnInit {
     });
   }
 
+  optionChanged(question, option, num) {
+    num = num + 1;
+    // console.log(question.options[num], num);
+    for (let i = 0; i < Object.keys(question.options).length; i++) {
+      question.options[num] = option;
+    }
+    // console.log(question.options.1);
+  }
+
   onUpdatingQuestion() {
-    // this.questionArray.push(this.question);
+    // // this.questionArray.push(this.question);
+    console.log(this.questionsInSection);
     this.surveyFormService.updateQuestion(this.sectionId, this.questionsInSection).subscribe(() => {
       this.toastr.success('Question Updated', 'Success');
       this.dialogRef.close();
