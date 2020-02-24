@@ -1,20 +1,19 @@
 import {Component, Input, OnInit} from '@angular/core';
 import {Router} from '@angular/router';
 import {AuthenticationService} from '../../_service/auth.service';
-import {SurveyFormService} from '../../_service/surveyForm.service';
+import {SurveyFormService} from '../../_service/survey-form.service';
 import {ToastrService} from 'ngx-toastr';
-import {FeeTypeDialogComponent} from '../../accounts/fee-structure/Fee-Type-Dialog/Fee-TypeDialog.component';
-import {EditSectionDialogComponent} from './Edit-Section-Dialog/edit-sectionDialog.component';
+import {EditSectionDialogComponent} from './edit-section-dialog/edit-section-dialog.component';
 import {MatDialog} from '@angular/material/dialog';
-import {CreateSectionComponent} from './Create-Section-Dialog/create-section.component';
-import {CreateQuestionDialogComponent} from './Create-QuestionDialog/create-questionDialog.component';
-import {EditQuestionDialogComponent} from './Edit-QuestionDialog/edit-questionDialog.component';
+import {CreateSectionComponent} from './create-section-dialog/create-section.component';
+import {CreateQuestionDialogComponent} from './create-question-dialog/create-question-dialog.component';
+import {EditQuestionDialogComponent} from './edit-question-dialog/edit-question-dialog.component';
 import {DragDropModule, moveItemInArray} from '@angular/cdk/drag-drop';
 
 @Component({
   selector: 'app-survey-form',
-  templateUrl: './surveyform.component.html',
-  styleUrls: ['./surveyform.component.scss']
+  templateUrl: './survey-form.component.html',
+  styleUrls: ['./survey-form.component.scss']
 })
 
 export class SurveyFormComponent implements OnInit {
@@ -22,9 +21,10 @@ export class SurveyFormComponent implements OnInit {
   @Input() schoolInfoId;
   selectedCheckbox = 'ALL';
   listOfSurveyForms = [];
-  disaplayFirstpage = true;
-  displaySeconPage = false;
+  displayFirstPage = true;
+  displaySecondPage = false;
   displayThirdStep = false;
+  displayEdit = false;
 
   selectedFormDetails = null;
   formName = null;
@@ -37,7 +37,7 @@ export class SurveyFormComponent implements OnInit {
   // editQuestion = false;
   linearScaleVlaues;
   selectedFormId;
-  currerntOrderNumber = 0;
+  currentOrderNumber = 0;
   newSectionArray = []; // Used in drop function to update particular section values
 
   constructor(private router: Router,
@@ -74,20 +74,21 @@ export class SurveyFormComponent implements OnInit {
     this.formStatus = null;
     this.formType = null;
     this.getSurveyFormList();
-    this.displaySeconPage = false;
+    this.displaySecondPage = false;
     this.displayThirdStep = false;
-    this.disaplayFirstpage = true;
+    this.displayFirstPage = true;
   }
 
   selectedSurvey(formId) {
     this.selectedFormId = formId;
     this.surveyFormService.getById(formId).subscribe(data => {
-      this.disaplayFirstpage = false;
-      this.displaySeconPage = true;
+      this.displayFirstPage = false;
+      this.displaySecondPage = true;
       this.selectedFormDetails = data;
       if (this.selectedFormDetails.sections !== undefined) {
         this.surveyFormService.getByFormId(formId).subscribe(r1 => {
           this.sectionsAndQuestions = r1;
+          this.displayEdit = true;
           // console.log(this.sectionsAndQuestions);
         });
         this.displayThirdStep = true;
@@ -96,10 +97,11 @@ export class SurveyFormComponent implements OnInit {
   }
 
   creatNewForm() {
-    this.disaplayFirstpage = false;
-    this.displaySeconPage = true;
+    this.displayFirstPage = false;
+    this.displaySecondPage = true;
     this.formName = null;
     this.formDescription = null;
+    this.displayEdit = false;
     // this.formStatus = null;
     this.formType = null;
     this.selectedFormDetails = null;
@@ -115,12 +117,17 @@ export class SurveyFormComponent implements OnInit {
     // console.log(this.selectedFormDetails);
   }
 
+  onEditingFormName() {
+    this.displayEdit = false;
+  }
+
   onSavingFormTitleDesc() {
     // console.log(this.selectedFormDetails);
     if (this.selectedFormDetails.id) {
       this.surveyFormService.updateForm(this.selectedFormDetails).subscribe(() => {
         this.toastr.success('Updated', 'Success');
         this.displayThirdStep = true;
+        this.displayEdit = true;
       }, (err) => {
         this.toastr.error(err);
       });
@@ -239,7 +246,7 @@ export class SurveyFormComponent implements OnInit {
 
   drop(event, sectionId) {
     console.log(event);
-    this.currerntOrderNumber = 0;
+    this.currentOrderNumber = 0;
     moveItemInArray(this.sectionsAndQuestions, event.previousIndex, event.currentIndex);
     for (let i = 0; i < this.sectionsAndQuestions.length; i++) {
       if (this.sectionsAndQuestions[i].sectionId === sectionId) {
@@ -247,13 +254,27 @@ export class SurveyFormComponent implements OnInit {
       }
     }
     for (let i = 0; i < this.sectionsAndQuestions.length; i++) {
-        this.currerntOrderNumber++;
-        this.sectionsAndQuestions[i].order = this.currerntOrderNumber;
+        this.currentOrderNumber++;
+        this.sectionsAndQuestions[i].order = this.currentOrderNumber;
     }
     this.surveyFormService.updateQuestion(sectionId, this.newSectionArray).subscribe(() => {
-      this.toastr.success('Questins are aligned', 'Success');
+      this.toastr.success('Questions are aligned', 'Success');
       this.newSectionArray = [];
       this.selectedSurvey(this.selectedFormId);
+    }, (err) => {
+      this.toastr.error(err, 'Error');
+    });
+  }
+
+  publishForm() {
+    this.surveyFormService.updateSurveyFormStatus(this.selectedFormId).subscribe(() => {
+      this.toastr.success('Form published', 'Success');
+      this.surveyFormService.getBySchoolInfoId(this.schoolInfoId).subscribe(data => {
+        this.listOfSurveyForms = data;
+        this.displayFirstPage = true;
+        this.displaySecondPage = false;
+        this.displayThirdStep = false;
+      });
     }, (err) => {
       this.toastr.error(err, 'Error');
     });

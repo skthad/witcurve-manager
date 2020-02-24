@@ -1,12 +1,12 @@
 import {Component, Inject, OnInit} from '@angular/core';
 import {MAT_DIALOG_DATA, MatDialogRef} from '@angular/material';
-import {SurveyFormComponent} from '../surveyform.component';
-import {SurveyFormService} from '../../../_service/surveyForm.service';
+import {SurveyFormComponent} from '../survey-form.component';
+import {SurveyFormService} from '../../../_service/survey-form.service';
 import {ToastrService} from 'ngx-toastr';
 
 @Component({
   selector: 'app-create-question-Dialog-section',
-  templateUrl: './create-questionDialog.component.html',
+  templateUrl: './create-question-dialog.component.html',
 })
 
 export class CreateQuestionDialogComponent implements OnInit {
@@ -62,6 +62,12 @@ questionsInSection = [];
     }
     if (option === '') {
       this.radioOptions[index] = 'option' + index;
+    }
+  }
+
+  removeOption(index) {
+    if (index > 0) {
+      this.radioOptions.splice(index, 1);
     }
   }
 

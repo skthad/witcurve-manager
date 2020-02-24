@@ -5,12 +5,12 @@
       <mat-form-field style="display: block" appearance="outline">
         <mat-select [(ngModel)]="question.type" disabled>
     <!--      <mat-option></mat-option>-->
-          <mat-option value="SHORT_ANSWER">Small Answer</mat-option>
-          <mat-option value="LONG_ANSWER">Long Answer</mat-option>
+          <mat-option value="SHORT_ANSWER">Short Answer</mat-option>
+          <mat-option value="LONG_ANSWER">Paragraph</mat-option>
           <mat-option value="RATING">Rating</mat-option>
-          <mat-option value="DICHOTOMOUS">Dichantomous</mat-option>
-          <mat-option value="SINGLE_CHOICE">Multiple Choice</mat-option>
-          <mat-option value="MULTIPLE_CHOICE">More then One Answer</mat-option>
+          <mat-option value="DICHOTOMOUS">yes or No</mat-option>
+          <mat-option value="SINGLE_CHOICE">Single Choice</mat-option>
+          <mat-option value="MULTIPLE_CHOICE">Multiple Choices</mat-option>
         </mat-select>
       </mat-form-field>
       <ng-container *ngIf="question.type === 'SHORT_ANSWER'">

@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import {Injectable} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
 import {environment} from '../../environments/environment';
 
@@ -32,6 +32,10 @@ export class SurveyFormService {
 
   updateForm(data: any) {
     return this.http.put<any>(`${environment.apiUrl}/api/survey-forms`, data);
+  }
+
+  updateSurveyFormStatus(formId: number) {
+    return this.http.patch<any>(`${environment.apiUrl}/api/survey-forms/${formId}?status=PUBLISHED`, {});
   }
 
   updateSurveySection(data: any) {

@@ -1,7 +1,7 @@
 import {Component, Inject, OnInit} from '@angular/core';
 import {MAT_DIALOG_DATA, MatDialogRef} from '@angular/material';
-import {SurveyFormComponent} from '../surveyform.component';
-import {SurveyFormService} from '../../../_service/surveyForm.service';
+import {SurveyFormComponent} from '../survey-form.component';
+import {SurveyFormService} from '../../../_service/survey-form.service';
 import {ToastrService} from 'ngx-toastr';
 
 @Component({

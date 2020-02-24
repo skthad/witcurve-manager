@@ -13,11 +13,11 @@ import {ComposeAdminComponent} from './compose-admin/compose-admin.component';
 import { StaffLeaveApplicationComponent } from './staff-leave-application/staff-leave-application.component';
 import { ComposeLeaveApplicationComponent } from './staff-leave-application/compose-leave-application/compose-leave-application.component';
 import {TitleCasePipe} from '@angular/common';
-import {SurveyFormComponent} from './surveyForm/surveyform.component';
-import {EditSectionDialogComponent} from './surveyForm/Edit-Section-Dialog/edit-sectionDialog.component';
-import {CreateSectionComponent} from './surveyForm/Create-Section-Dialog/create-section.component';
-import {CreateQuestionDialogComponent} from './surveyForm/Create-QuestionDialog/create-questionDialog.component';
-import {EditQuestionDialogComponent} from './surveyForm/Edit-QuestionDialog/edit-questionDialog.component';
+import {SurveyFormComponent} from './survey-form/survey-form.component';
+import {EditSectionDialogComponent} from './survey-form/edit-section-dialog/edit-section-dialog.component';
+import {CreateSectionComponent} from './survey-form/create-section-dialog/create-section.component';
+import {CreateQuestionDialogComponent} from './survey-form/create-question-dialog/create-question-dialog.component';
+import {EditQuestionDialogComponent} from './survey-form/edit-question-dialog/edit-question-dialog.component';
 import {DragDropModule} from '@angular/cdk/drag-drop';
 
 @NgModule({

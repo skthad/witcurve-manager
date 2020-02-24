@@ -42,7 +42,7 @@ import { AnalyticsGuard } from './_guards/analytics.guard';
 import {PdfViewerModule} from 'ng2-pdf-viewer';
 import {AccountsModule} from './accounts/accounts.module';
 import {AccountsService} from './_service/accounts.service';
-import {SurveyFormService} from './_service/surveyForm.service';
+import {SurveyFormService} from './_service/survey-form.service';
 
 const LoaderServices = [HTTPListener, HTTPStatus];
 

@@ -1,4 +1,4 @@
-<div *ngIf="disaplayFirstpage">
+<div *ngIf="displayFirstPage">
   <div style="display: block; height: 30px">
 
     <div style="float: left">
@@ -14,10 +14,10 @@
     </div>
 
   </div>
-  <hr style="margin-top: 50px"/>
+<!--  <hr style="margin-top: 50px"/>-->
     <div style="float: left; margin: 20px" *ngFor="let form of listOfSurveyForms">
       <ng-container *ngIf="selectedCheckbox === form.status">
-        <mat-card (click)="selectedSurvey(form.id)" style="width: 350px; height: 200px">
+        <mat-card (click)="selectedSurvey(form.id)" class="card_dimensions">
           <mat-card-header>
             <div mat-card-avatar *ngIf="form.status === 'DRAFT'">
                 <img src="../../../assets/images/draft.png" alt="Dr" height="50px"/>
@@ -41,7 +41,7 @@
         </mat-card>
       </ng-container>
       <ng-container *ngIf="selectedCheckbox === 'ALL'">
-        <mat-card (click)="selectedSurvey(form.id)" style="width: 350px; height: 200px">
+        <mat-card (click)="selectedSurvey(form.id)" class="card_dimensions">
           <mat-card-header>
             <div mat-card-avatar *ngIf="form.status === 'DRAFT'">
                 <img src="../../../assets/images/draft.png" alt="Dr" height="50px"/>
@@ -71,11 +71,11 @@
 
 
 
-<div *ngIf="displaySeconPage">
+<div *ngIf="displaySecondPage">
 <!--    <app-recipent (filterChanged)="recipentChanged($event)"></app-recipent>-->
 
-    <div class="width-100 margin-bottom-20" style="margin-left: 90%; margin-right: 30px">
-      <button mat-flat-button color="accent" (click)="goToFirstPage()">All Forms</button>
+    <div class="width-100 margin-bottom-20" style="width: 100%; height: 25px">
+      <button style="float: right" mat-flat-button color="accent" (click)="goToFirstPage()">All Forms</button>
     </div>
 
   <div style="width: 100%">
@@ -83,16 +83,19 @@
     <div style="display: inline-block">
       <mat-form-field style="width: 400px" appearance="outline">
         <mat-label>Form Title</mat-label>
-        <input style="width: 400px" required [(ngModel)]="selectedFormDetails.name" type="text" matInput>
+        <input [readonly]="displayEdit" style="width: 400px" required [(ngModel)]="selectedFormDetails.name" type="text" matInput>
       </mat-form-field>
     </div>
 
     <div style="margin-left: 100px; display: inline-block">
       <mat-form-field style="width: 600px" appearance="outline">
         <mat-label>Form Description</mat-label>
-        <textarea matInput [(ngModel)]="selectedFormDetails.description" style="width: 600px"></textarea>
+        <textarea [readonly]="displayEdit" matInput [(ngModel)]="selectedFormDetails.description" style="width: 600px"></textarea>
       </mat-form-field>
     </div>
+
+    <button style="display: inline-block; margin-left: 25px" mat-flat-button color="accent"
+    *ngIf="displayEdit" (click)="onEditingFormName()">Edit</button>
   </div>
 
   <div style="display: block">
@@ -103,20 +106,21 @@
     <mat-checkbox class="filters_margin" [checked]="selectedFormDetails.type === 'PARENT'">Section Wise Selection(Students)</mat-checkbox>
   </div>
 
-  <div style="width: 100%; margin-right: 30px; margin-left: 85%">
-    <button class="margin-right-10-important" mat-flat-button color="accent" matTooltip="Walk to Next Step"
+  <div style="width: 100%; height: 25px" *ngIf="!displayEdit">
+    <button class="margin-right-10-important pull-right" mat-flat-button color="accent" matTooltip="Walk to Next Step"
     (click)="onSavingFormTitleDesc()">Save</button>
-    <button mat-flat-button color="accent" matTooltip="Changes will be lost">Cancel</button>
+    <button class="pull-right margin-right-10-important" mat-flat-button color="accent" matTooltip="Changes will be lost">Cancel</button>
   </div>
-
 </div>
 
 <hr>
 
 <div style="margin-top: 20px" *ngIf="displayThirdStep">
 
-  <div class="width-100 margin-bottom-20" style="margin-left: 89%">
-    <button mat-flat-button color="accent" (click)="openCreateSectionDialog()">Add Section</button>
+  <div class="width-100 margin-bottom-20" style="width: 100%; height: 25px">
+    <button class="pull-right" mat-flat-button color="accent" (click)="publishForm()">Publish</button>
+    <button class="pull-right margin-right-10-important" mat-flat-button color="accent" (click)="openCreateSectionDialog()">Add Section</button>
+
   </div>
 
   <div>
@@ -141,12 +145,11 @@
                         {{question.name}}
                       </mat-panel-title>
                       <mat-panel-description class="justify-content-end align-items-center">
+                        <span *ngIf="question.required" class="margin-right-15">Required</span>
                         <mat-icon class="margin-right-10-important" (click)="editQuestionInSection(question.sectionId, question.id)">edit</mat-icon>
                         <mat-icon class="margin-right-10-important" (click)="deleteQuestion(question.id)">delete</mat-icon>
                       </mat-panel-description>
                     </mat-expansion-panel-header>
-                  <div class="row">
-<!--                    <div class="col-md-8">-->
                       <div *ngIf="question.type === 'LONG_ANSWER'">
                         <mat-form-field>
                           <textarea matInput readonly value="Long Answer"></textarea>
@@ -184,27 +187,19 @@
                       </mat-radio-group>
                     </div>
                       <div *ngIf="question.type === 'RATING'">
-<!--                        <div>-->
-<!--                          <p>Min: <input style="width: 45px; border: 1px solid black" min="0" type="number" (input)="linearScaleChanged(question)" required [(ngModel)]="question.minRatingValue">-->
-<!--                          to Max: <input style="width: 45px; border: 1px solid black" type="number" (input)="linearScaleChanged(question)" required [(ngModel)]="question.maxRatingValue">-->
-<!--                          with Interval: <input style="width: 45px; border: 1px solid black" min="1" type="number" [(ngModel)]="question.interval"></p>-->
-<!--                        </div>-->
+                        <div>
+                          <p>Min: <input style="width: 45px; border: 1px solid black" min="0" type="number" readonly required [(ngModel)]="question.minRatingValue">
+                          to Max: <input style="width: 45px; border: 1px solid black" type="number" readonly required [(ngModel)]="question.maxRatingValue">
+                          with Interval: <input style="width: 45px; border: 1px solid black" min="1" type="number" readonly [(ngModel)]="question.interval"></p>
+                        </div>
                         <div>
                           <span>
                             <ul *ngFor="let item of question.options | keyvalue">
-                              <li>{{item.key}} : <input [(ngModel)]="item.value"></li>
+                              <li>{{item.key}} : {{item.value}}</li>
                             </ul>
                           </span>
                         </div>
                       </div>
-<!--                    </div>-->
-<!--                    <div class="col-md-2">-->
-
-<!--                    </div>-->
-<!--                    <div class="col-md-2">-->
-
-<!--                    </div>-->
-                  </div>
                 </mat-expansion-panel>
               </div>
             </mat-accordion>

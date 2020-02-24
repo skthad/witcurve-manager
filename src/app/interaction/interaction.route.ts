@@ -8,7 +8,7 @@ import {AdminAnyGuard, SchoolTeacherGuard} from '../_guards/role-auth.guard';
 import {AdminViewForStaffInappComponent} from './admin-view-for-staff-inapp/admin-view-for-staff-inapp.component';
 import {AdminInAppMessagesComponent} from './admin-in-app-messages/admin-in-app-messages.component';
 import {StaffLeaveApplicationComponent} from './staff-leave-application/staff-leave-application.component';
-import {SurveyFormComponent} from './surveyForm/surveyform.component';
+import {SurveyFormComponent} from './survey-form/survey-form.component';
 
 const CHILD_ROUTES: Routes = [
   {
