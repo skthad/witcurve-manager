@@ -287,11 +287,16 @@ export class ReportCardDesignDialogComponent implements OnInit {
                 data.push(detail);
               }
             } else if (detail.fieldType === 'NON_SCHOLASTIC') {
+              console.log(detail);
+
               // detail.courseDTOs = this.nonScholasticCourses.filter(course => course.selected !== undefined);
               this.nonScholasticCourses.map(course => {
+                course.courseDTOs = [];
+                console.log(course);
+                console.log('-------------------');
                 if (course.selected !== undefined) {
                   data.push({
-                    ...detail,
+                    'fieldType': 'NON_SCHOLASTIC',
                     ...course
                   });
                 }
@@ -309,16 +314,16 @@ export class ReportCardDesignDialogComponent implements OnInit {
             }
           });
           console.log(data);
-          // this.examService.deleteManualEntryReportCardDesignsByIds(this.deleteManualEntriesIds).subscribe(() => {
-          //   this.examService.createOrUpdateReportCardExam(data, this.examId, this.grade).subscribe((res) => {
-          //     this.setupExam(res);
-          //     this.toastr.success('Added/updated report card', 'Success', {closeButton: true});
-          //   }, err => {
-          //     this.toastr.error(err, 'Error', { closeButton: true });
-          //   });
-          // }, err => {
-          //   this.toastr.error(err, 'Error', { closeButton: true });
-          // });
+          this.examService.deleteManualEntryReportCardDesignsByIds(this.deleteManualEntriesIds).subscribe(() => {
+            this.examService.createOrUpdateReportCardExam(data, this.examId, this.grade).subscribe((res) => {
+              this.setupExam(res);
+              this.toastr.success('Added/updated report card', 'Success', {closeButton: true});
+            }, err => {
+              this.toastr.error(err, 'Error', { closeButton: true });
+            });
+          }, err => {
+            this.toastr.error(err, 'Error', { closeButton: true });
+          });
         }
       }
     });
