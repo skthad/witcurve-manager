@@ -51,11 +51,21 @@ export class SurveyFormService {
   }
 
   // To get questions in sections
-  getByFormId(formId: number) {
+  getFormSummary(formId: number) {
+    return this.http.get<any>(`${environment.apiUrl}/api/survey-forms/form-summary/${formId}`);
+  }
+
+  // To get questions in sections
+  getQuestionsByFormId(formId: number) {
     return this.http.get<any>(`${environment.apiUrl}/api/survey-questions/survey-forms/${formId}`);
   }
 
-  getBySectionId(sectionId: any) {
+  // To get questions in sections
+  getAnswersByFormId(formId: number, userId) {
+    return this.http.get<any>(`${environment.apiUrl}/api/survey-answers/survey-forms/${formId}/user/${userId}`);
+  }
+
+  getQuestionsBySectionId(sectionId: any) {
     return this.http.get<any>(`${environment.apiUrl}/api/survey-questions/survey-sections/${sectionId}`);
   }
 

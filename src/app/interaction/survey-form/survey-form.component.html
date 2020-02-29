@@ -17,7 +17,7 @@
 <!--  <hr style="margin-top: 50px"/>-->
     <div style="float: left; margin: 20px" *ngFor="let form of listOfSurveyForms">
       <ng-container *ngIf="selectedCheckbox === form.status">
-        <mat-card (click)="selectedSurvey(form.id)" class="card_dimensions">
+        <mat-card (click)="selectedSurvey(form.id, form.status)" class="card_dimensions">
           <mat-card-header>
             <div mat-card-avatar *ngIf="form.status === 'DRAFT'">
                 <img src="../../../assets/images/draft.png" alt="Dr" height="50px"/>
@@ -41,7 +41,7 @@
         </mat-card>
       </ng-container>
       <ng-container *ngIf="selectedCheckbox === 'ALL'">
-        <mat-card (click)="selectedSurvey(form.id)" class="card_dimensions">
+        <mat-card (click)="selectedSurvey(form.id, form.status)" class="card_dimensions">
           <mat-card-header>
             <div mat-card-avatar *ngIf="form.status === 'DRAFT'">
                 <img src="../../../assets/images/draft.png" alt="Dr" height="50px"/>
@@ -68,10 +68,23 @@
 </div>
 
 
-
-
-
-<div *ngIf="displaySecondPage">
+<div *ngIf="displaySecondPage && isPublished">
+  <div class="width-100 margin-bottom-20" style="width: 100%; height: 25px">
+    <span class="font-24">{{selectedFormDetails.name}}</span>
+    <button style="float: right" mat-flat-button color="accent" (click)="goToFirstPage()">All Forms</button>
+  </div>
+  <div class="margin-top-10">
+    <span class="font-24">{{selectedFormDetails.description}}</span>
+  </div>
+  <published-survey-form
+    [userContext]="userContext"
+    [schoolInfoId]="schoolInfoId"
+    [formId]="selectedFormId"
+    [formDetails]="selectedFormDetails"
+  >
+  </published-survey-form>
+</div>
+<div *ngIf="displaySecondPage && !isPublished">
 <!--    <app-recipent (filterChanged)="recipentChanged($event)"></app-recipent>-->
 
     <div class="width-100 margin-bottom-20" style="width: 100%; height: 25px">
@@ -99,11 +112,8 @@
   </div>
 
   <div style="display: block">
-    Recipients:
-    <mat-checkbox class="filters_margin" [checked]="selectedFormDetails.type === 'ALL'">All</mat-checkbox>
-    <mat-checkbox class="filters_margin" [checked]="selectedFormDetails.type === 'STAFF'">All Staff</mat-checkbox>
-    <mat-checkbox class="filters_margin" [checked]="selectedFormDetails.type === 'PARENT'">All Students</mat-checkbox>
-    <mat-checkbox class="filters_margin" [checked]="selectedFormDetails.type === 'PARENT'">Section Wise Selection(Students)</mat-checkbox>
+    <app-recipent (filterChanged)="recipentChanged($event)" [addAllOption]="true" [addBackgroundW]="false"
+                  [selectedValue]="selectedFormType" [selectedStandardIds]="selectedStandardIds"></app-recipent>
   </div>
 
   <div style="width: 100%; height: 25px" *ngIf="!displayEdit">
@@ -115,7 +125,7 @@
 
 <hr>
 
-<div style="margin-top: 20px" *ngIf="displayThirdStep">
+<div style="margin-top: 20px" *ngIf="displayThirdStep && !isPublished">
 
   <div class="width-100 margin-bottom-20" style="width: 100%; height: 25px">
     <button class="pull-right" mat-flat-button color="accent" (click)="publishForm()">Publish</button>

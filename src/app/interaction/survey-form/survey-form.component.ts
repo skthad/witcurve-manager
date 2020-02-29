@@ -15,18 +15,20 @@ import {DragDropModule, moveItemInArray} from '@angular/cdk/drag-drop';
   templateUrl: './survey-form.component.html',
   styleUrls: ['./survey-form.component.scss']
 })
-
 export class SurveyFormComponent implements OnInit {
-  @Input() userContext;
-  @Input() schoolInfoId;
+  userContext;
+  schoolInfoId;
   selectedCheckbox = 'ALL';
   listOfSurveyForms = [];
   displayFirstPage = true;
   displaySecondPage = false;
+  isPublished = false;
   displayThirdStep = false;
   displayEdit = false;
 
   selectedFormDetails = null;
+  selectedFormType;
+  selectedStandardIds = [];
   formName = null;
   formDescription = null;
   // keepSectionExpanded = false;
@@ -69,24 +71,30 @@ export class SurveyFormComponent implements OnInit {
 
   goToFirstPage() {
     this.selectedFormDetails = null;
+    this.selectedFormType = null;
+    this.selectedStandardIds = [];
     this.formName = null;
     this.formDescription = null;
     this.formStatus = null;
     this.formType = null;
     this.getSurveyFormList();
     this.displaySecondPage = false;
+    this.isPublished = false;
     this.displayThirdStep = false;
     this.displayFirstPage = true;
   }
 
-  selectedSurvey(formId) {
+  selectedSurvey(formId, formStatus?) {
     this.selectedFormId = formId;
     this.surveyFormService.getById(formId).subscribe(data => {
       this.displayFirstPage = false;
       this.displaySecondPage = true;
+      this.isPublished = formStatus === 'PUBLISHED';
       this.selectedFormDetails = data;
-      if (this.selectedFormDetails.sections !== undefined) {
-        this.surveyFormService.getByFormId(formId).subscribe(r1 => {
+      this.selectedFormType = this.selectedFormDetails.type;
+      this.selectedStandardIds = this.selectedFormDetails.standardIds;
+      if (this.selectedFormDetails.sections !== undefined && !this.isPublished) {
+        this.surveyFormService.getQuestionsByFormId(formId).subscribe(r1 => {
           this.sectionsAndQuestions = r1;
           this.displayEdit = true;
           // console.log(this.sectionsAndQuestions);
@@ -98,7 +106,8 @@ export class SurveyFormComponent implements OnInit {
 
   creatNewForm() {
     this.displayFirstPage = false;
-    this.displaySecondPage = true;
+    this.displaySecondPage = false;
+    this.isPublished = false;
     this.formName = null;
     this.formDescription = null;
     this.displayEdit = false;
@@ -278,6 +287,38 @@ export class SurveyFormComponent implements OnInit {
     }, (err) => {
       this.toastr.error(err, 'Error');
     });
+  }
+
+  recipentChanged(option) {
+    this.selectedStandardIds = [];
+    const {type} = option;
+    switch (type) {
+      case 'staffs':
+        this.selectedFormDetails.type = 'STAFF';
+        break;
+      case 'allStudents':
+        this.selectedFormDetails.type = 'PARENT';
+        break;
+      case 'csFormatted':
+        const {value} = option;
+        value.map(obj => {
+          if (obj.sections) {
+            obj.sections.map(section => {
+              if (section.isSelected) {
+                this.selectedStandardIds.push(section.stdId);
+              }
+            });
+          }
+        });
+        this.selectedFormDetails.standardIds = this.selectedStandardIds;
+        break;
+      case 'selectStudents':
+        this.selectedFormDetails.type = 'PARENT';
+        break;
+      default :
+        this.selectedFormDetails.type = type.toUpperCase();
+        break;
+    }
   }
 
 }

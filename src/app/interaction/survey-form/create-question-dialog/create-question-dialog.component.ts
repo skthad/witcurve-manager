@@ -29,7 +29,7 @@ questionsInSection = [];
 
   ngOnInit() {
     this.sectionId = this.data.sectionId;
-    this.surveyFormService.getBySectionId(this.sectionId).subscribe(r1 => {
+    this.surveyFormService.getQuestionsBySectionId(this.sectionId).subscribe(r1 => {
       this.questionsInSection = r1;
       // console.log(r1);
       if (this.questionsInSection.length === 0) {

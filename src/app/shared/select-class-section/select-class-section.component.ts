@@ -1,4 +1,4 @@
-import {Component, EventEmitter, Inject, OnInit, Output, ViewEncapsulation} from '@angular/core';
+import {Component, EventEmitter, Inject, Input, OnInit, Output, ViewEncapsulation} from '@angular/core';
 import {MAT_DIALOG_DATA, MatDialog, MatDialogRef} from '@angular/material';
 import {GlobalService} from '../../_service/global.service';
 
@@ -17,11 +17,13 @@ export class SelectClassSectionComponent implements OnInit {
   selectedCS;
   dialogRef;
   @Output() selectedClass = new EventEmitter();
+  @Input() selectedStandardIds;
 
   constructor(public dialog: MatDialog,
               private globalService: GlobalService) {}
 
   ngOnInit() {
+    console.log(this.selectedStandardIds);
     this.updateGradeList();
   }
 
@@ -34,8 +36,8 @@ export class SelectClassSectionComponent implements OnInit {
   }
 
   openDialog(): void {
-    if (this.dialogRef) return;
-    this.dialogRef = this.dialog.open(SelectCSDialog, {
+    if (this.dialogRef) { return; }
+    this.dialogRef = this.dialog.open(SelectCSDialogComponent, {
       width: '400px',
       disableClose: true,
       data: {csFormatted: this.csFormatted}
@@ -94,11 +96,11 @@ export class SelectClassSectionComponent implements OnInit {
   ],
   encapsulation: ViewEncapsulation.None
 })
-export class SelectCSDialog {
+export class SelectCSDialogComponent {
   selectedClass;
 
   constructor(
-    public dialogRef: MatDialogRef<SelectCSDialog>,
+    public dialogRef: MatDialogRef<SelectCSDialogComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any) {
     const {csFormatted} = data;
   }

@@ -27,7 +27,7 @@ export class EditQuestionDialogComponent implements OnInit {
   ngOnInit() {
     this.sectionId = this.data.sectionId;
     this.questionId = this.data.questionId;
-    this.surveyFormService.getBySectionId(this.sectionId).subscribe(r1 => {
+    this.surveyFormService.getQuestionsBySectionId(this.sectionId).subscribe(r1 => {
       this.questionsInSection = r1;
       console.log(this.questionsInSection);
       // for (let i = 0; i < this.questionsInSection.length; i++) {
