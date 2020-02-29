@@ -5,7 +5,7 @@
       <div>{{staffInfo.firstName + ' ' + staffInfo.lastName}}&nbsp;<span>{{'(' + staffInfo.employeeId + ')'}}</span></div>
       <div class="flex1"></div>
       &nbsp;&nbsp;
-      <a class="pull-right inline-block link-red" (click)="openDeleteDialog(staffInfo)"><i class="fa fa-trash link-red"></i></a>
+      <a class="pull-right inline-block link-red" (click)="openDeleteDialog(staffInfo)"><i matTooltip="Delete profile" class="fa fa-trash link-red"></i></a>
     </h3>
   </div>
   <mat-horizontal-stepper [linear]="formType === 'add'" #stepper (selectionChange)="changeStepper($event)">

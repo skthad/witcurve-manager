@@ -48,7 +48,7 @@
                     <!------If no course is added this button will appear----->
                     <div *ngIf="!isCourseAndTeacherAvailable(timeTable, day) && userAccessHasWrite"
                          class="course-teacher-fa-td" (click)="sendDetailsForToolTip(timeTable.details[day], day, $timeTableIndex)">
-                      <i class="fa fa-plus-circle"></i>
+                      <i matTooltip="Fill current slot" class="fa fa-plus-circle"></i>
                     </div>
                   </ng-container>
                   <ng-container *ngIf="timeTable['details'][day]['courseTeacherObjs'] &&
@@ -58,10 +58,10 @@
                         <div *ngIf="tDeDay && tDeDay.courseTeacherObj" class="course-teacher-td"
                              [ngClass]="timeTable['details'][day]['courseTeacherObjs'] && timeTable['details'][day]['courseTeacherObjs'].length > 1 ? 'multiple-in-same-slot-td': ''">
                           <div class="delete-scd-div" *ngIf="timeTable.details[day].scdId && userAccessHasWrite">
-                            <i class="fa fa-trash pointer" (click)="deleteScd(tDeDay.scdId, tDeDay.courseTeacherObj.course.courseCode, tDeDay.teacherName)" style="font-size: 14px;"></i>
+                            <i matTooltip="Empty current slot" class="fa fa-trash pointer" (click)="deleteScd(tDeDay.scdId, tDeDay.courseTeacherObj.course.courseCode, tDeDay.teacherName)" style="font-size: 14px;"></i>
                           </div>
                           <div class="edit-scd-div" *ngIf="timeTable.details[day].scdId && userAccessHasWrite">
-                            <i class="fa fa-pencil pointer" (click)="sendDetailsForToolTip(tDeDay, day, $timeTableIndex)"
+                            <i matTooltip="Edit current slot" class="fa fa-pencil pointer" (click)="sendDetailsForToolTip(tDeDay, day, $timeTableIndex)"
                                style="font-size: 14px;"></i>
                           </div>
                           <div>

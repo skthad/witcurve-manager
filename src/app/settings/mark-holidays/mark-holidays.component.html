@@ -7,7 +7,7 @@
           <b>{{h.name}}&nbsp;</b><small>({{moment(h.date).format('DD/MM/YYYY')}}</small>
           <small *ngIf="h.endDate">{{' - ' + moment(h.endDate).format('DD/MM/YYYY')}})</small>
           <small *ngIf="!h.endDate">)</small>
-          <span class="link-red pull-right" (click)="deleteHoliday(h, i)"><i class="fa fa-trash"></i></span>
+          <span class="link-red pull-right" (click)="deleteHoliday(h, i)"><i matTooltip="Remove {{h.name}} as an holiday" class="fa fa-trash"></i></span>
         </h4>
         <div *ngIf="h.type !== 'HOLIDAY'" class="nav-pills">{{'Grade: ' + (h.grade ? h.grade : 'All')}}</div>
         <div>{{'Event Type: ' + h.type.split('_').join(' ')}}</div>

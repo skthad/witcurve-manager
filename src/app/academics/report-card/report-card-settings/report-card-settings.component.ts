@@ -306,7 +306,8 @@ export class ReportCardSettingsComponent implements OnInit, OnDestroy {
       scholasticCourses: this.object.scholastic.selected ? this.object.scholastic.courses
         .filter(course => course.selected).map(course => {
           return {
-            id: course.id
+            id: course.id,
+            selected: true,
           };
         }) : undefined,
       scholasticDetails: this.object.scholastic.selected ? this.allManualAndMainEntries

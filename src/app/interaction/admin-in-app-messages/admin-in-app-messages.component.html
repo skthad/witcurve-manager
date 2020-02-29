@@ -27,7 +27,7 @@
             <div class="col-md-4">
               {{getMessageDate(m, 'inbox')}}
               <div class="pull-right">
-                <i (click)="deleteThread(m)" class="fa fa-trash link-red"></i>
+                <i (click)="deleteThread(m)" matTooltip="Delete" class="fa fa-trash link-red"></i>
               </div>
             </div>
           </div>
@@ -103,7 +103,7 @@
             <div class="col-md-4">
               {{getMessageDate(m, 'outbox')}}
               <div class="pull-right">
-                <i (click)="deleteThread(m)" class="fa fa-trash link-red"></i>
+                <i (click)="deleteThread(m)" matTooltip="Delete" class="fa fa-trash link-red"></i>
               </div>
             </div>
           </div>

@@ -12,7 +12,7 @@
         <tr *ngFor="let g of examGrades">
           <td>{{g}}</td>
           <td>
-            <i class="fa fa-pencil link" (click)="changeGrade(g)"
+            <i matTooltip="Edit" class="fa fa-pencil link" (click)="changeGrade(g)"
                style="font-size: 20px;" aria-hidden="true"></i>
           </td>
         </tr>
@@ -31,9 +31,9 @@
         <tr>
           <th style="width: 10%"></th>
           <th style="width: 40%">Name</th>
-          <th style="width: 15%">Display Name</th>
-          <th style="width: 15%">Marks</th>
-          <th style="width: 10%">Order</th>
+          <th style="width: 15%">Display Name<mat-icon style="font-size: 20px; position: relative; top: 4px" matTooltip="Used as column title in scholastic area of report card">info</mat-icon></th>
+          <th style="width: 15%">Marks<mat-icon style="font-size: 20px; position: relative; top: 4px" matTooltip="Maximum marks for table column in report card">info</mat-icon></th>
+          <th style="width: 10%">Order<mat-icon style="font-size: 20px; position: relative; top: 4px" matTooltip="It specifies the order in which the table columns should be displayed in report card">info</mat-icon></th>
         </tr>
         </thead>
         <tbody>
@@ -78,7 +78,7 @@
         <ng-container *ngFor="let data of manualFields;">
           <tr>
             <td class="center">
-              <i matTooltip="Delete Manual Entry" class="fa fa-trash link-red grade-trash font-24"
+              <i matTooltip="Delete manual entry" class="fa fa-trash link-red grade-trash font-24"
                  (click)="deleteManualEntry(data)"></i>
             </td>
             <td>
@@ -112,7 +112,7 @@
         <tr>
           <td [colSpan]="6" class="text-center">
             <button mat-raised-button class="btn-primary padding-sides-45"
-                    matTooltip="Click to add Manual Entry field for this exam"
+                    matTooltip="Click to add manual entry field for this exam"
                     (click)="addNewEntry()">Add Manual Entry</button>
           </td>
         </tr>
@@ -130,7 +130,8 @@
         <div class="col-md-12 row">
         <span class="col-md-6 non-scholastic-header">
           <mat-checkbox style="margin-top: 2px" [(ngModel)]="nonScholasticField.selected"></mat-checkbox>
-          <h4 class="bold inline-block padding-left-10">Non-Scholastic:</h4>
+          <h4 class="bold inline-block padding-left-10">Non-Scholastic:<mat-icon style="position: relative; top: 4px; font-size: 20px"
+          matTooltip="Selecting this will allow co-scholastic grades to be recorded for this exam">info</mat-icon></h4>
         </span>
           <span class="col-md-6 text-right">
           <mat-form-field *ngIf="nonScholasticField.selected" class="non-scholastic-mark">
@@ -151,7 +152,8 @@
     <!--Attributes Block-->
     <div class="block attribute-block" *ngIf="attributeField">
       <mat-checkbox style="margin-top: 2px" [(ngModel)]="attributeField.selected"></mat-checkbox>
-      <h4 class="bold inline-block padding-left-10">Attributes:</h4>
+      <h4 class="bold inline-block padding-left-10">Attributes:<mat-icon style="position: relative; top: 4px; font-size: 20px"
+        matTooltip="Select this to record additional information for this exam">info</mat-icon></h4>
       <div *ngIf="attributeField.selected">
         <table class="table table-bordered report-card-table">
           <thead>
@@ -166,8 +168,8 @@
             <td class="title-column">
               {{title}}
               <span class="pull-right">
-                  <i class="fa fa-trash link-red padding-5" (click)="deleteTitle(title)"></i>
-                  <i class="fa fa-eye link padding-5" (click)="previewAttribute(title)"></i>
+                  <i matTooltip="Delete" class="fa fa-trash link-red padding-5" (click)="deleteTitle(title)"></i>
+                  <i matTooltip="Preview" class="fa fa-eye link padding-5" (click)="previewAttribute(title)"></i>
                   <div class="example-handle padding-5" cdkDragHandle>
                     <i class="fa fa-arrows-alt display-none"></i>
                   </div>
@@ -183,7 +185,7 @@
               <div class="list-items">
                 <div class="list-item" *ngFor="let columnOrderNameMap of  attributeField.attributeTitleColumnMap[title] | keyvalue" [attr.title]="columnOrderNameMap.value">
                   <div>{{columnOrderNameMap.value}}</div>
-                  <i class="fa fa-trash link-red padding-5" (click)="deleteColumn(title, columnOrderNameMap.key)"></i><br>
+                  <i matTooltip="Delete" class="fa fa-trash link-red padding-5" (click)="deleteColumn(title, columnOrderNameMap.key)"></i><br>
                 </div>
               </div>
             </td>
@@ -197,8 +199,8 @@
               <div class="list-items">
                 <div class="list-item" *ngFor="let attributes of getAttributeFieldsForTitle(title)" [attr.title]="attributes.field">
                   <div>{{attributes.field}}</div>
-                  <i class="fa fa-lightbulb-o padding-5" [style.color]="attributes.highlight ? 'orange' : 'grey'" (click)="attributes.highlight = !attributes.highlight"></i>
-                  <i class="fa fa-trash link-red padding-5" (click)="deleteField(attributes.titleOrder, attributes.fieldOrder)"></i><br>
+                  <i [matTooltip]="attributes.highlight? 'Stop highlighting':'Highlight'" class="fa fa-lightbulb-o padding-5" [style.color]="attributes.highlight ? 'orange' : 'grey'" (click)="attributes.highlight = !attributes.highlight"></i>
+                  <i matTooltip="Delete" class="fa fa-trash link-red padding-5" (click)="deleteField(attributes.titleOrder, attributes.fieldOrder)"></i><br>
                 </div>
               </div>
             </td>
