@@ -1,4 +1,4 @@
-import {Component, Input, OnInit} from '@angular/core';
+import {Component, Input, OnDestroy, OnInit} from '@angular/core';
 import {Router} from '@angular/router';
 import {MatDialog} from '@angular/material/dialog';
 import {AuthenticationService} from '../../../_service/auth.service';
@@ -13,44 +13,84 @@ import * as am4charts from '@amcharts/amcharts4/charts';
   templateUrl: './published-survey-form.component.html',
   styleUrls: ['../survey-form.component.scss']
 })
-export class PublishedSurveyFormComponent implements OnInit {
+export class PublishedSurveyFormComponent implements OnInit, OnDestroy {
   @Input() userContext;
   @Input() schoolInfoId;
   @Input() formId;
   @Input() formDetails;
   responsesCount = 3;
   userId;
-
-  trueFalseData = [{
-    'option': 'Below 18',
-    'value': 501.9
-  }, {
-    'option': 'Below 40',
-    'value': 301.9
-  }];
+  questionsArray = [];
+  questions = {};
+  allCharts = [];
 
   constructor(private toastr: ToastrService,
               private surveyFormService: SurveyFormService) {
   }
 
   ngOnInit(): void {
-    console.log(this.userContext);
     this.userId = this.userContext.currentUser.id;
     this.getFormQuestionsAndAnswers();
   }
 
   getFormQuestionsAndAnswers() {
-    console.log(this.formDetails);
     forkJoin(
-      this.surveyFormService.getFormSummary(this.formId),
       this.surveyFormService.getQuestionsByFormId(this.formId),
-      this.surveyFormService.getAnswersByFormId(this.formId, this.userId),
-    ).subscribe(([r1, r2, r3]) => {
-      this.createPieChart(this.trueFalseData, 'question-1', 'option', 'value');
-      console.log(r1);
+      this.surveyFormService.getFormSummary(this.formId),
+    ).subscribe(([r1, r2]) => {
+      this.questionsArray = r1;
+      r1.map((ques) => {
+        this.questions[ques.id] = ques;
+        if (r2[ques.id]) {
+          setTimeout(() => {
+            this.drawChart(ques, r2[ques.id]);
+          });
+        }
+      });
+      console.log(this.questions);
       console.log(r2);
-      console.log(r3);
     });
+  }
+
+  drawChart(question, map) {
+    const {type, id} = question;
+    const {mapOfAnswerAndCount} = map;
+    switch (type) {
+      case 'DICHOTOMOUS':
+      case 'SINGLE_CHOICE':
+        const keys = Object.keys(mapOfAnswerAndCount);
+        const chartData = keys.map(key => {
+          return {
+            'NAME': key,
+            'VALUE': mapOfAnswerAndCount[key],
+          };
+        });
+        this.createPieChart(chartData, `question-${id}`, 'NAME', 'VALUE');
+        break;
+      case 'MULTIPLE_CHOICE':
+        const keys1 = Object.keys(mapOfAnswerAndCount);
+        const barChartData = keys1.map(key => {
+          return {
+            'NAME': key,
+            'VALUE': mapOfAnswerAndCount[key],
+          };
+        });
+        this.createBarChart(barChartData, `question-${id}`, 'NAME', 'VALUE');
+        break;
+      case 'RATING':
+        const ratingKeys = Object.keys(mapOfAnswerAndCount);
+        const {options} = question;
+        const ratingBarChartData = Object.keys(options).map(option => {
+          return {
+            'NAME': options[option],
+            'VALUE': mapOfAnswerAndCount[option],
+          };
+        });
+        this.createBarChart(ratingBarChartData, `question-${id}`, 'NAME', 'VALUE');
+        break;
+      default:
+        break;
+    }
   }
 
   createPieChart(data, chartId, categoryName, valueName) {
@@ -59,6 +99,42 @@ export class PublishedSurveyFormComponent implements OnInit {
     const pieSeries = chart.series.push(new am4charts.PieSeries());
     pieSeries.dataFields.value = valueName;
     pieSeries.dataFields.category = categoryName;
+    this.allCharts.push(chart);
+  }
+
+  createBarChart(data, chartId, categoryName, valueName) {
+    const chart = am4core.create(chartId, am4charts.XYChart);
+// Add data
+    chart.data = data;
+    const categoryAxis = chart.xAxes.push(new am4charts.CategoryAxis());
+    categoryAxis.dataFields.category = categoryName;
+    categoryAxis.renderer.grid.template.location = 0;
+    categoryAxis.renderer.cellStartLocation = 0.3;
+    categoryAxis.renderer.cellEndLocation = 0.7;
+    categoryAxis.renderer.minGridDistance = 30;
+
+    const valueAxis = chart.yAxes.push(new am4charts.ValueAxis());
+    valueAxis.renderer.grid.template.location = 0;
+
+// Create series
+    const series = chart.series.push(new am4charts.ColumnSeries());
+    series.dataFields.valueY = valueName;
+    series.dataFields.categoryX = categoryName;
+    series.columns.template.tooltipText = '{categoryX}: [bold]{valueY}[/]';
+    series.columns.template.fillOpacity = .8;
+
+    const columnTemplate = series.columns.template;
+    columnTemplate.strokeWidth = 1;
+    columnTemplate.strokeOpacity = 1;
+    this.allCharts.push(chart);
+  }
+
+  disposeChart() {
+    this.allCharts.map(chart => {
+      if (chart) {
+        chart.dispose();
+      }
+    });
   }
 
   tabChanged(ev) {
@@ -67,5 +143,9 @@ export class PublishedSurveyFormComponent implements OnInit {
     } else if (ev.index === 1) {
       console.log('second page');
     }
+  }
+
+  ngOnDestroy(): void {
+    this.disposeChart();
   }
 }

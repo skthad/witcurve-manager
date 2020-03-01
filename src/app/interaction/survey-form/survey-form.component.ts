@@ -254,7 +254,6 @@ export class SurveyFormComponent implements OnInit {
   }
 
   drop(event, sectionId) {
-    console.log(event);
     this.currentOrderNumber = 0;
     moveItemInArray(this.sectionsAndQuestions, event.previousIndex, event.currentIndex);
     for (let i = 0; i < this.sectionsAndQuestions.length; i++) {

@@ -20,6 +20,7 @@ import {CreateQuestionDialogComponent} from './survey-form/create-question-dialo
 import {EditQuestionDialogComponent} from './survey-form/edit-question-dialog/edit-question-dialog.component';
 import {DragDropModule} from '@angular/cdk/drag-drop';
 import {PublishedSurveyFormComponent} from './survey-form/published-survey-form/published-survey-form.component';
+import { PublishedSurveyResponsesComponent } from './survey-form/published-survey-form/published-survey-responses.component';
 
 @NgModule({
   imports: [
@@ -43,7 +44,8 @@ import {PublishedSurveyFormComponent} from './survey-form/published-survey-form/
     CreateSectionComponent,
     CreateQuestionDialogComponent,
     EditQuestionDialogComponent,
-    PublishedSurveyFormComponent
+    PublishedSurveyFormComponent,
+    PublishedSurveyResponsesComponent
   ],
   entryComponents: [ComposeInAmComponent, ComposeAdminComponent, ComposeLeaveApplicationComponent, EditSectionDialogComponent,
     CreateSectionComponent, CreateQuestionDialogComponent, EditQuestionDialogComponent],

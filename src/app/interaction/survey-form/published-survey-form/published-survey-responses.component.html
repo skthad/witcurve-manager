@@ -1,0 +1,80 @@
+<div>
+  <div>
+    <div>
+      <h2 class="margin-bottom-10 margin-top-15">{{user['userName']}}</h2>
+      <mat-accordion>
+        <mat-expansion-panel *ngFor="let section of formDetails.sections">
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              {{section.name}}
+            </mat-panel-title>
+          </mat-expansion-panel-header>
+          <div *ngIf="sectionsAndQuestions.length > 0">
+            <mat-accordion>
+              <div>
+                <mat-expansion-panel *ngFor="let question of sectionsAndQuestions">
+                  <mat-expansion-panel-header *ngIf="question.sectionId === section.id">
+                    <mat-panel-title>
+                      {{question.name}}
+                    </mat-panel-title>
+                  </mat-expansion-panel-header>
+                  <div *ngIf="question.type === 'LONG_ANSWER'">
+                    <mat-form-field>
+                      <textarea matInput readonly [value]="getAnswer(question)"></textarea>
+                    </mat-form-field>
+                  </div>
+                  <div *ngIf="question.type === 'DICHOTOMOUS'">
+                    <mat-radio-group disabled>
+                      <mat-radio-button [checked]="getAnswer(question) === 'YES'" [value]="'YES'">Yes</mat-radio-button>
+                      <mat-radio-button [checked]="getAnswer(question) === 'FALSE'"  [value]="'FALSE'">No</mat-radio-button>
+                    </mat-radio-group>
+                  </div>
+                  <div *ngIf="question.type === 'SHORT_ANSWER'">
+                    <mat-form-field>
+                      <input matInput type="text" readonly [defaultValue]="getAnswer(question)">
+                    </mat-form-field>
+                  </div>
+
+                  <div  *ngIf="question.type === 'MULTIPLE_CHOICE'">
+                    <mat-radio-group disabled>
+                      <mat-radio-button style="display: block" *ngFor="let option of question.options | keyvalue"
+                                        [value]="option.value"
+                                        [checked]="getAnswer(question).includes(option.value)">
+                        <mat-form-field style="display: block">
+                          <input type="text" readonly [value]="option.value" matInput>
+                        </mat-form-field>
+                      </mat-radio-button>
+                    </mat-radio-group>
+                  </div>
+
+                  <div  *ngIf="question.type === 'SINGLE_CHOICE'">
+                    <mat-radio-group disabled>
+                      <mat-radio-button style="display: block" *ngFor="let option of question.options | keyvalue" [value]="option.value"
+                                        [checked]="option.value  === getAnswer(question)">
+                        <mat-form-field style="display: block">
+                          <input type="text" readonly [value]="option.value" matInput>
+                        </mat-form-field>
+                      </mat-radio-button>
+                    </mat-radio-group>
+                  </div>
+                  <div *ngIf="question.type === 'RATING'">
+                    <div>
+                      <p>{{getAnswer(question)}}: {{question.options[getAnswer(question)] }}</p>
+                    </div>
+                  </div>
+                </mat-expansion-panel>
+              </div>
+            </mat-accordion>
+          </div>
+        </mat-expansion-panel>
+      </mat-accordion>
+    </div>
+    <div class="margin-top-15">
+      <mat-paginator #paginator [showFirstLastButtons]="true" [length]="totalElements"
+                     [pageSize]="size"
+                     (page)="pageChanged($event)">
+      </mat-paginator>
+    </div>
+
+  </div>
+</div>

@@ -79,6 +79,9 @@ export class SurveyFormService {
 
   updateQuestion(sectionId: number, data) {
     return this.http.put<any>(`${environment.apiUrl}/api/survey-questions?sectionId=${sectionId}`, data);
+  }
 
+  getSurveySumissionWithAnswersByFormId(formId: number, page: number = 0, size: number = 1) {
+    return this.http.get<any>(`${environment.apiUrl}/api/survey-submissions/survey-summary/survey-form/${formId}?page=${page}&size=${size}`);
   }
 }
