@@ -58,6 +58,23 @@ export class EditQuestionDialogComponent implements OnInit {
     });
   }
 
+  ratingSubInputChange(question) {
+    const {minRatingValue, maxRatingValue, interval} = question;
+    if (minRatingValue !== null && maxRatingValue !== null && interval !== null) {
+      if (!question.options) {
+        question.options = {};
+      }
+      if (minRatingValue < maxRatingValue && interval <= (maxRatingValue - minRatingValue)) {
+        for (let i = minRatingValue; i <= maxRatingValue; i += interval) {
+          question.options[i] = null;
+        }
+      }
+    }
+  }
+
+  changeOption(option, question) {
+    question.options[option.key] = option.value;
+  }
 
   onCancelling() {
     this.dialogRef.close();

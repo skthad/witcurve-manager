@@ -13,6 +13,29 @@
           <mat-option value="MULTIPLE_CHOICE">Multiple Choices</mat-option>
         </mat-select>
       </mat-form-field>
+      <ng-container *ngIf="question.type === 'RATING'">
+        <mat-form-field style="display: block" appearance="outline">
+          <mat-label>Question</mat-label>
+          <input type="text" matInput [(ngModel)]="question.name">
+        </mat-form-field>
+        <div style="display: block">
+          Min: <mat-form-field><input type="number" required [(ngModel)]="question.minRatingValue"
+                                      (ngModelChange)="ratingSubInputChange(question)" matInput></mat-form-field>
+          to
+          Max: <mat-form-field><input type="number" required [(ngModel)]="question.maxRatingValue"
+                                      (ngModelChange)="ratingSubInputChange(question)" matInput></mat-form-field>
+          with
+          Interval: <mat-form-field><input type="number" required [(ngModel)]="question.interval"
+                                           (ngModelChange)="ratingSubInputChange(question)" matInput></mat-form-field>
+        </div>
+        <div *ngFor="let option of question.options | keyvalue">
+          <span class="margin-right-10">{{option.key}}: </span>
+          <mat-form-field>
+            <input  type="text" required (change)="changeOption(option, question)" [(ngModel)]="option.value" matInput>
+          </mat-form-field>
+        </div>
+        <mat-checkbox [(ngModel)]="question.required">Required</mat-checkbox>
+      </ng-container>
       <ng-container *ngIf="question.type === 'SHORT_ANSWER'">
         <mat-form-field style="display: block" appearance="outline">
           <mat-label>Question</mat-label>

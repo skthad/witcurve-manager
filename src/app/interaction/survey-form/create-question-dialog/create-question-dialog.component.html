@@ -76,20 +76,29 @@
       <button mat-flat-button color="accent" (click)="addNewRadioButton()">Add new option</button>
     </ng-container>
 
-<!--    <ng-container *ngIf="newQuestion.type === 'RATING'">-->
-<!--      <mat-form-field appearance="outline">-->
-<!--        <mat-label>Question</mat-label>-->
-<!--        <input type="text" required matInput [(ngModel)]="newQuestion.name">-->
-<!--      </mat-form-field>-->
-<!--      <div style="display: block">-->
-<!--      Min: <input style="border: 1px solid black" type="number" required [(ngModel)]="newQuestion.minRatingValue">-->
-<!--      Max: <input style="border: 1px solid black" type="number" required [(ngModel)]="newQuestion.maxRatingValue">-->
-<!--      Interval: <input style="border: 1px solid black" type="number" required [(ngModel)]="newQuestion.interval">-->
-<!--      </div>-->
-<!--      <div>-->
-<!--        -->
-<!--      </div>-->
-<!--    </ng-container>-->
+    <ng-container *ngIf="newQuestion.type === 'RATING'">
+      <mat-form-field appearance="outline">
+        <mat-label>Question</mat-label>
+        <input type="text" required matInput [(ngModel)]="newQuestion.name">
+      </mat-form-field>
+      <div style="display: block">
+        Min: <mat-form-field><input type="number" required [(ngModel)]="newQuestion.minRatingValue"
+                    (ngModelChange)="ratingSubInputChange(newQuestion)" matInput></mat-form-field>
+        to
+        Max: <mat-form-field><input type="number" required [(ngModel)]="newQuestion.maxRatingValue"
+                    (ngModelChange)="ratingSubInputChange(newQuestion)" matInput></mat-form-field>
+        with
+        Interval: <mat-form-field><input type="number" required [(ngModel)]="newQuestion.interval"
+                                         (ngModelChange)="ratingSubInputChange(newQuestion)" matInput></mat-form-field>
+      </div>
+      <div *ngFor="let option of newQuestion.options | keyvalue">
+        <span class="margin-right-10">{{option.key}}: </span>
+        <mat-form-field>
+          <input  type="text" required (change)="changeOption(option, newQuestion)" [(ngModel)]="option.value" matInput>
+        </mat-form-field>
+      </div>
+      <mat-checkbox [(ngModel)]="newQuestion.required">Required</mat-checkbox>
+    </ng-container>
 
   </div>
 </div>
