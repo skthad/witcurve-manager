@@ -1,25 +1,25 @@
 <div [ngClass]="addBackgroundW ? 'background-w' : ''">
   <div class="inline-block bold">Recipients:&nbsp;&nbsp;</div>
   <div class="inline-block check" *ngIf="addAllOption">
-    <mat-checkbox class="example-margin" [(ngModel)]="allOption" (change)="allOptionsChanged()">
+    <mat-checkbox class="example-margin" [(ngModel)]="allOption" (change)="allOptionsChanged()" [disabled]="!isEditMode">
       All
     </mat-checkbox>
   </div>
   <div class="inline-block check" *ngIf="hasStaffNoticeFullAccess">
-    <mat-checkbox class="example-margin" [(ngModel)]="staffs" (change)="staffChanged()">
+    <mat-checkbox class="example-margin" [(ngModel)]="staffs" (change)="staffChanged()" [disabled]="!isEditMode">
       All Staff
     </mat-checkbox>
   </div>
   <div class="inline-block margin-left-15" *ngIf="hasAllStudentNoticeFullAccess || (hasStudentNoticeFullAccess && !isNoticePage)">
-    <mat-checkbox class="example-margin" [(ngModel)]="allStudents" (change)="allStudentsChecked()">
+    <mat-checkbox class="example-margin" [(ngModel)]="allStudents" (change)="allStudentsChecked()" [disabled]="!isEditMode">
       <ng-container *ngIf="isNoticePage">All Staff & Students</ng-container>
       <ng-container *ngIf="!isNoticePage">All Students</ng-container>
     </mat-checkbox>
   </div>
   <div class="inline-block margin-left-15" *ngIf="hasAllStudentNoticeFullAccess || (hasStudentNoticeFullAccess && !isNoticePage)">
-    <mat-checkbox class="example-margin section-wise-button" [(ngModel)]="selectStudents" (change)="selectStudentsChecked()">
+    <mat-checkbox class="example-margin section-wise-button" [(ngModel)]="selectStudents" (change)="selectStudentsChecked()" [disabled]="!isEditMode">
       <div (click)="selectClassClick($event)">
-        <select-class-section (selectedClass)="classesSelected($event)" [selectedStandardIds]="selectedStandardIds"></select-class-section>
+        <select-class-section [isEditMode]="isEditMode" (selectedClass)="classesSelected($event)" [selectedStandardIds]="selectedStandardIds"></select-class-section>
       </div>
     </mat-checkbox>
   </div>
@@ -37,7 +37,7 @@
       <ng-container *ngFor="let s of std.sections">
         <div class="unit-c-s" *ngIf="s.isSelected">
           {{std.grade + ' ' +s.section}}
-          <span class="fa fa-close tag-d" (click)="unitCsUnChecked(s)"></span>
+          <span class="fa fa-close tag-d" *ngIf="isEditMode" (click)="unitCsUnChecked(s)"></span>
         </div>
       </ng-container>
     </div>

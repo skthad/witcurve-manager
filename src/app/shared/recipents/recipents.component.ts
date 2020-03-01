@@ -50,6 +50,7 @@ export class RecipentsComponent implements OnInit, OnDestroy {
   @Input() addBackgroundW = true;
   @Input() selectedValue;
   @Input() selectedStandardIds;
+  @Input() isEditMode = true;
 
   constructor(private recipentService: RecipentService) {}
 
@@ -67,6 +68,7 @@ export class RecipentsComponent implements OnInit, OnDestroy {
     this.staffs = false;
     this.allStudents = false;
     this.selectStudents = false;
+    this.allOption = false;
     this.csFormatted = [];
     this.selectClassSectionComponent.setAllUnselected();
   }
@@ -130,6 +132,7 @@ export class RecipentsComponent implements OnInit, OnDestroy {
   selectClassClick(e) {
     e.preventDefault();
     this.allStudents = false;
+    this.allOption = false;
   }
 
   allOptionsChanged() {
@@ -145,6 +148,7 @@ export class RecipentsComponent implements OnInit, OnDestroy {
   }
 
   staffChanged() {
+    this.allOption = false;
     if (this.isNoticePage) {
       this.allStudents = false;
     }
@@ -155,6 +159,7 @@ export class RecipentsComponent implements OnInit, OnDestroy {
   }
 
   allStudentsChecked() {
+    this.allOption = false;
     this.selectStudents = false;
     if (this.isNoticePage) {
       this.staffs = false;
@@ -188,16 +193,19 @@ export class RecipentsComponent implements OnInit, OnDestroy {
   }
 
   selectStudentsChecked() {
-    if (this.selectStudents) {
-      this.allStudents = false;
-      this.selectClassSectionComponent.openDialog();
-    } else {
-      this.setInitialData();
+    if (this.isEditMode) {
+      if (this.selectStudents) {
+        this.allStudents = false;
+        this.allOption = false;
+        this.selectClassSectionComponent.openDialog();
+      } else {
+        this.setInitialData();
+      }
+      this.filterChanged.emit({
+        type: 'selectStudents',
+        value: this.selectStudents
+      });
     }
-    this.filterChanged.emit({
-      type: 'selectStudents',
-      value: this.selectStudents
-    });
   }
 
   ngOnDestroy() {

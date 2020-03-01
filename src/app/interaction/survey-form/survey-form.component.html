@@ -85,8 +85,6 @@
   </published-survey-form>
 </div>
 <div *ngIf="displaySecondPage && !isPublished">
-<!--    <app-recipent (filterChanged)="recipentChanged($event)"></app-recipent>-->
-
     <div class="width-100 margin-bottom-20" style="width: 100%; height: 25px">
       <button style="float: right" mat-flat-button color="accent" (click)="goToFirstPage()">All Forms</button>
     </div>
@@ -113,7 +111,7 @@
 
   <div style="display: block">
     <app-recipent (filterChanged)="recipentChanged($event)" [addAllOption]="true" [addBackgroundW]="false"
-                  [selectedValue]="selectedFormType" [selectedStandardIds]="selectedStandardIds"></app-recipent>
+                  [selectedValue]="selectedFormType" [selectedStandardIds]="selectedStandardIds" [isEditMode]="false"></app-recipent>
   </div>
 
   <div style="width: 100%; height: 25px" *ngIf="!displayEdit">
@@ -141,7 +139,7 @@
             {{section.name}}
           </mat-panel-title>
           <mat-panel-description class="justify-content-end align-items-center">
-            <mat-icon class="margin-right-10-important" (click)="addNewQuestionToSectin(section.id)" matTooltip="Add question">add</mat-icon>
+            <mat-icon class="margin-right-10-important" (click)="addNewQuestionToSection(section.id)" matTooltip="Add question">add</mat-icon>
             <mat-icon class="margin-right-10-important" (click)="editCreateSectionDialog(section.order)" matTooltip="Edit {{section.name}}">edit</mat-icon>
             <mat-icon class="margin-right-10-important" (click)="deleteSection(section.id)" matTooltip="Delete {{section.name}}">delete</mat-icon>
           </mat-panel-description>

@@ -18,12 +18,12 @@ export class SelectClassSectionComponent implements OnInit {
   dialogRef;
   @Output() selectedClass = new EventEmitter();
   @Input() selectedStandardIds;
+  @Input() isEditMode = true;
 
   constructor(public dialog: MatDialog,
               private globalService: GlobalService) {}
 
   ngOnInit() {
-    console.log(this.selectedStandardIds);
     this.updateGradeList();
   }
 
@@ -36,11 +36,20 @@ export class SelectClassSectionComponent implements OnInit {
   }
 
   openDialog(): void {
-    if (this.dialogRef) { return; }
+    if (this.dialogRef || !this.isEditMode) { return; }
+    this.csFormatted.map(cls => {
+      cls.sections.map(section => {
+        if (this.selectedStandardIds.includes(section.stdId)) {
+          section.isSelected = true;
+        }
+      });
+    });
     this.dialogRef = this.dialog.open(SelectCSDialogComponent, {
       width: '400px',
       disableClose: true,
-      data: {csFormatted: this.csFormatted}
+      data: {
+        csFormatted: this.csFormatted,
+      },
     });
 
     this.dialogRef.afterClosed().subscribe(result => {
@@ -85,6 +94,31 @@ export class SelectClassSectionComponent implements OnInit {
 
     this.gradeList = gradeList;
     this.csFormatted = csFormatted;
+
+    const alreadyExistingCsFormatted = [];
+    const alreadyExistingCsFormattedObj = {};
+    this.csFormatted.map(cls => {
+      cls.sections.map(section => {
+        if (this.selectedStandardIds.includes(section.stdId)) {
+          section.isSelected = true;
+          if (!alreadyExistingCsFormattedObj[cls.grade]) {
+            alreadyExistingCsFormattedObj[cls.grade] = [];
+          }
+          alreadyExistingCsFormattedObj[cls.grade].push(Object.assign({}, section));
+        }
+      });
+    });
+    Object.keys(alreadyExistingCsFormattedObj).map(grade => {
+      alreadyExistingCsFormatted.push({
+        grade,
+        sections: alreadyExistingCsFormattedObj[grade]
+      });
+    });
+    if (alreadyExistingCsFormatted && alreadyExistingCsFormatted.length > 0) {
+      setTimeout(() => {
+        this.selectedClass.emit(alreadyExistingCsFormatted);
+      }, 1000);
+    }
   }
 }
 

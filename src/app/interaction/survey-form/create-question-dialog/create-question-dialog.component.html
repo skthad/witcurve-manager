@@ -82,13 +82,13 @@
         <input type="text" required matInput [(ngModel)]="newQuestion.name">
       </mat-form-field>
       <div style="display: block">
-        Min: <mat-form-field><input type="number" required [(ngModel)]="newQuestion.minRatingValue"
+        Min: <mat-form-field style="width: 75px;"><input type="number" required [(ngModel)]="newQuestion.minRatingValue"
                     (ngModelChange)="ratingSubInputChange(newQuestion)" matInput></mat-form-field>
         to
-        Max: <mat-form-field><input type="number" required [(ngModel)]="newQuestion.maxRatingValue"
+        Max: <mat-form-field style="width: 75px;"><input type="number" required [(ngModel)]="newQuestion.maxRatingValue"
                     (ngModelChange)="ratingSubInputChange(newQuestion)" matInput></mat-form-field>
         with
-        Interval: <mat-form-field><input type="number" required [(ngModel)]="newQuestion.interval"
+        Interval: <mat-form-field style="width: 75px;"><input type="number" required [(ngModel)]="newQuestion.interval"
                                          (ngModelChange)="ratingSubInputChange(newQuestion)" matInput></mat-form-field>
       </div>
       <div *ngFor="let option of newQuestion.options | keyvalue">

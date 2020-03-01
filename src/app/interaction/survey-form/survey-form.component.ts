@@ -97,7 +97,6 @@ export class SurveyFormComponent implements OnInit {
         this.surveyFormService.getQuestionsByFormId(formId).subscribe(r1 => {
           this.sectionsAndQuestions = r1;
           this.displayEdit = true;
-          // console.log(this.sectionsAndQuestions);
         });
         this.displayThirdStep = true;
       }
@@ -106,7 +105,7 @@ export class SurveyFormComponent implements OnInit {
 
   creatNewForm() {
     this.displayFirstPage = false;
-    this.displaySecondPage = false;
+    this.displaySecondPage = true;
     this.isPublished = false;
     this.formName = null;
     this.formDescription = null;
@@ -123,7 +122,6 @@ export class SurveyFormComponent implements OnInit {
       'schoolInfoId': this.schoolInfoId,
       'standards': []
     };
-    // console.log(this.selectedFormDetails);
   }
 
   onEditingFormName() {
@@ -131,7 +129,6 @@ export class SurveyFormComponent implements OnInit {
   }
 
   onSavingFormTitleDesc() {
-    // console.log(this.selectedFormDetails);
     if (this.selectedFormDetails.id) {
       this.surveyFormService.updateForm(this.selectedFormDetails).subscribe(() => {
         this.toastr.success('Updated', 'Success');
@@ -226,8 +223,7 @@ export class SurveyFormComponent implements OnInit {
   //   }
   // }
 
-  addNewQuestionToSectin(sectionId) {
-    console.log(sectionId);
+  addNewQuestionToSection(sectionId) {
     const dialogRef = this.dialog.open(CreateQuestionDialogComponent, {
       width: '50%',
       data: {
