@@ -35,10 +35,10 @@
     To:
     <div class="inline-block" *ngFor="let std of csFormatted">
       <ng-container *ngFor="let s of std.sections">
-        <div class="unit-c-s" *ngIf="s.isSelected">
+        <span class="unit-c-s" style="margin-right: 10px;border: 1px solid #999999;border-radius: 5px;padding: 5px 10px;" *ngIf="s.isSelected">
           {{std.grade + ' ' +s.section}}
           <span class="fa fa-close tag-d" *ngIf="isEditMode" (click)="unitCsUnChecked(s)"></span>
-        </div>
+        </span>
       </ng-container>
     </div>
   </ng-container>

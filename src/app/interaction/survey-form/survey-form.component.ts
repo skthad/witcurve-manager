@@ -25,6 +25,7 @@ export class SurveyFormComponent implements OnInit {
   isPublished = false;
   displayThirdStep = false;
   displayEdit = false;
+  isNewForm = false;
 
   selectedFormDetails = null;
   selectedFormType;
@@ -79,6 +80,7 @@ export class SurveyFormComponent implements OnInit {
     this.formType = null;
     this.getSurveyFormList();
     this.displaySecondPage = false;
+    this.isNewForm = false;
     this.isPublished = false;
     this.displayThirdStep = false;
     this.displayFirstPage = true;
@@ -88,6 +90,7 @@ export class SurveyFormComponent implements OnInit {
     this.selectedFormId = formId;
     this.surveyFormService.getById(formId).subscribe(data => {
       this.displayFirstPage = false;
+      this.isNewForm = false;
       this.displaySecondPage = true;
       this.isPublished = formStatus === 'PUBLISHED';
       this.selectedFormDetails = data;
@@ -110,6 +113,7 @@ export class SurveyFormComponent implements OnInit {
     this.formName = null;
     this.formDescription = null;
     this.displayEdit = false;
+    this.isNewForm = true;
     // this.formStatus = null;
     this.formType = null;
     this.selectedFormDetails = null;
@@ -134,37 +138,47 @@ export class SurveyFormComponent implements OnInit {
         this.toastr.success('Updated', 'Success');
         this.displayThirdStep = true;
         this.displayEdit = true;
+        this.isNewForm = false;
       }, (err) => {
         this.toastr.error(err);
       });
+      return;
     }
-    if ((this.selectedFormDetails.type === 'ALL') && !this.selectedFormDetails.id) {
+    if ((this.selectedFormDetails.type === 'ALL')) {
       this.surveyFormService.createFormForAll(this.selectedFormDetails).subscribe(() => {
         this.toastr.success('New Form Created', 'Success');
+        this.isNewForm = false;
       }, (err) => {
         this.toastr.error(err);
       });
+      return;
     }
-    if ((this.selectedFormDetails.type === 'STAFF') && !this.selectedFormDetails.id) {
+    if ((this.selectedFormDetails.type === 'STAFF')) {
       this.surveyFormService.createFormForStaff(this.selectedFormDetails).subscribe(() => {
         this.toastr.success('New Form Created', 'Success');
+        this.isNewForm = false;
       }, (err) => {
         this.toastr.error(err);
       });
     }
-    if ((this.selectedFormDetails.standards !== undefined) && !this.selectedFormDetails.id) {
+    if (this.selectedFormDetails.type === 'PARENT' && this.selectedFormDetails.standardIds
+      && this.selectedFormDetails.standardIds.length > 0) {
       this.surveyFormService.createFormforStandards(this.selectedFormDetails).subscribe(() => {
         this.toastr.success('New Form Created', 'Success');
+        this.isNewForm = false;
       }, (err) => {
         this.toastr.error(err);
       });
+      return;
     }
-    if ((this.selectedFormDetails.standards === undefined) && !this.selectedFormDetails.id) {
+    if (this.selectedFormDetails.type === 'PARENT' && !this.selectedFormDetails.standardIds) {
       this.surveyFormService.createFormForAllParents(this.selectedFormDetails).subscribe(() => {
         this.toastr.success('New Form Created', 'Success');
+        this.isNewForm = false;
       }, (err) => {
         this.toastr.error(err);
       });
+      return;
     }
   }
 
@@ -309,6 +323,7 @@ export class SurveyFormComponent implements OnInit {
         break;
       case 'selectStudents':
         this.selectedFormDetails.type = 'PARENT';
+        delete this.selectedFormDetails['standardIds'];
         break;
       default :
         this.selectedFormDetails.type = type.toUpperCase();
