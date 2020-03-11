@@ -66,10 +66,6 @@ export class SurveyFormComponent implements OnInit {
     });
   }
 
-  contentToBeDisplayedChenged(ev) {
-    this.selectedCheckbox = ev;
-  }
-
   goToFirstPage() {
     this.selectedFormDetails = null;
     this.selectedFormType = null;
