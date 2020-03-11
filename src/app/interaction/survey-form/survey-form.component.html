@@ -17,8 +17,8 @@
 
   </div>
 <!--  <hr style="margin-top: 50px"/>-->
-    <div style="float: left; margin: 20px" *ngFor="let form of listOfSurveyForms">
-      <ng-container *ngIf="selectedCheckbox === form.status">
+  <ng-container *ngFor="let form of listOfSurveyForms" >
+    <div style="float: left; margin: 20px" *ngIf="selectedCheckbox === 'ALL' || selectedCheckbox === form.status">
         <mat-card (click)="selectedSurvey(form.id, form.status)" class="card_dimensions">
           <mat-card-header>
             <div mat-card-avatar *ngIf="form.status === 'DRAFT'">
@@ -41,32 +41,9 @@
             {{form.description}}
           </mat-card-content>
         </mat-card>
-      </ng-container>
-      <ng-container *ngIf="selectedCheckbox === 'ALL'">
-        <mat-card (click)="selectedSurvey(form.id, form.status)" class="card_dimensions">
-          <mat-card-header>
-            <div mat-card-avatar *ngIf="form.status === 'DRAFT'">
-                <img src="../../../assets/images/draft.png" alt="Dr" height="50px"/>
-            </div>
-            <div mat-card-avatar *ngIf="form.status === 'PUBLISHED'">
-                <img src="../../../assets/images/published.png" alt="Dr" height="50px"/>
-            </div>
-            <div mat-card-avatar *ngIf="form.status === 'CLOSED'">
-                <img src="../../../assets/images/conducted.png" alt="Dr" height="50px"/>
-            </div>
-            <mat-card-title>
-              {{form.name}}
-            </mat-card-title>
-            <mat-card-subtitle>
-              {{form.status}}
-            </mat-card-subtitle>
-          </mat-card-header>
-          <mat-card-content>
-            {{form.description}}
-          </mat-card-content>
-        </mat-card>
-      </ng-container>
     </div>
+  </ng-container>
+
 </div>
 
 
