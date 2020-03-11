@@ -3,10 +3,12 @@
 
     <div style="float: left">
       <h3 style="display: inline-block">Filter: </h3>
-      <mat-checkbox class="filters_margin" [checked]="selectedCheckbox === 'ALL'" (change)="contentToBeDisplayedChenged('ALL')">All</mat-checkbox>
-      <mat-checkbox class="filters_margin" [checked]="selectedCheckbox === 'DRAFT'" (change)="contentToBeDisplayedChenged('DRAFT')">Draft</mat-checkbox>
-      <mat-checkbox class="filters_margin" [checked]="selectedCheckbox === 'PUBLISHED'" (change)="contentToBeDisplayedChenged('PUBLISHED')">Published</mat-checkbox>
-      <mat-checkbox class="filters_margin" [checked]="selectedCheckbox === 'CLOSED'" (change)="contentToBeDisplayedChenged('CLOSED')">Closed</mat-checkbox>
+      <mat-radio-group [(ngModel)]="selectedCheckbox">
+        <mat-radio-button class="filters_margin" value="ALL">All</mat-radio-button>
+        <mat-radio-button class="filters_margin" value="DRAFT">Draft</mat-radio-button>
+        <mat-radio-button class="filters_margin" value="PUBLISHED">Published</mat-radio-button>
+        <mat-radio-button class="filters_margin" value="CLOSED">Closed</mat-radio-button>
+      </mat-radio-group>
     </div>
 
     <div style="float: right">
