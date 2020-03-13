@@ -9,6 +9,7 @@ import {CreateSectionComponent} from './create-section-dialog/create-section.com
 import {CreateQuestionDialogComponent} from './create-question-dialog/create-question-dialog.component';
 import {EditQuestionDialogComponent} from './edit-question-dialog/edit-question-dialog.component';
 import {DragDropModule, moveItemInArray} from '@angular/cdk/drag-drop';
+import {forkJoin} from 'rxjs';
 
 @Component({
   selector: 'app-survey-form',
@@ -42,6 +43,15 @@ export class SurveyFormComponent implements OnInit {
   selectedFormId;
   currentOrderNumber = 0;
   newSectionArray = []; // Used in drop function to update particular section values
+  isTeachingStaff = false;
+  sectionsIndex = 0;
+  sectionsInForm = []; // Stores section Id and as key value
+  showAnswerPage = false;
+  questionsInSection = [];
+  answersInSection = [];
+  saveAnswer = [];
+  idsOfAnsweredQuestions = [];
+  numberOfOptionsForRating;
 
   constructor(private router: Router,
               public dialog: MatDialog,
@@ -61,8 +71,113 @@ export class SurveyFormComponent implements OnInit {
   }
 
   getSurveyFormList() {
-    this.surveyFormService.getBySchoolInfoId(this.schoolInfoId).subscribe(data => {
-      this.listOfSurveyForms = data;
+    if (this.userContext.currentUser.type === 'TEACHING_STAFF') {
+      // console.log(this.userContext.currentUser.id);
+      this.isTeachingStaff = true;
+      this.surveyFormService.getSurveyFormForStaff(this.userContext.currentUser.id).subscribe(data => {
+        this.listOfSurveyForms = data;
+      });
+    } else {
+      this.surveyFormService.getBySchoolInfoId(this.schoolInfoId).subscribe(data => {
+        this.listOfSurveyForms = data;
+      });
+    }
+  }
+
+  contentToBeDisplayedChanged(ev) {
+    this.selectedCheckbox = ev;
+  }
+
+  answeringSection(form) {
+    for (let i = 0; i < form.sections.length; i++) {
+      this.sectionsInForm.push({
+        'id': form.sections[i].id,
+        'name': form.sections[i].name,
+        'description': form.description,
+        'formId': form.id,
+        'formName': form.name
+      });
+    }
+    console.log(this.sectionsInForm);
+    this.showAnswerPage = true;
+    this.getQuestionsInSectionUsingId();
+  }
+  optionsChanged(ev, value, index) {
+    if (ev.checked) {
+      this.answersInSection[index].answers.push(value);
+    }
+    if (!ev.checked) {
+      this.answersInSection[index].answers.splice(this.answersInSection[index].answers.indexOf(value), 1);
+    }
+  }
+
+  getQuestionsInSectionUsingId() {
+    console.log('sectionId:' + this.sectionsInForm[this.sectionsIndex].id + ' ;userId:' + this.userContext.currentUser.id);
+    forkJoin(
+      this.surveyFormService.getBySectionId(this.sectionsInForm[this.sectionsIndex].id),
+      this.surveyFormService.getBySectionIdandUserId(this.sectionsInForm[this.sectionsIndex].id, this.userContext.currentUser.id)
+    ).subscribe(([r1, r2]) => {
+      this.questionsInSection = r1;
+      for (let i = 0; i < this.questionsInSection.length; i++) {
+        if (this.questionsInSection[i].type === 'RATING') {
+          // this.numberOfOptionsForRating =
+        }
+      }
+      if (r2.length === 0) {
+        // console.log('=0');
+        this.answersArray(r2);
+
+
+      } else {
+        // console.log('>0');
+        // this.answersInSection = r2;
+        for (let i = 0; i < r2.length; i++) {
+          this.idsOfAnsweredQuestions.push(r2[i].questionId);
+        }
+        console.log(this.idsOfAnsweredQuestions);
+
+        for (let i = 0; i < this.questionsInSection.length; i++) {
+          this.answersInSection.push({
+            'questionId': this.questionsInSection[i].id,
+            'answers': []
+          });
+          if (this.idsOfAnsweredQuestions.includes(this.answersInSection[i].questionId)) {
+            // this.answersInSection[i].id = this.questionsInSection[i].id;
+            for (let j = 0; j < r2.length; j++) {
+              if (r2[j].questionId === this.answersInSection[i].questionId) {
+                this.answersInSection[i].answers = r2[j].answers;
+                this.answersInSection[i].id = r2[j].id;
+              }
+            }
+          }
+        }
+        console.log(this.answersInSection);
+      }
+    });
+  }
+
+  answersArray(r2) {
+    for (let i = 0; i < this.questionsInSection.length; i++) {
+      this.answersInSection.push({
+        'questionId': this.questionsInSection[i].id,
+        'answers': []
+      });
+    }
+  }
+
+  nextSection() {
+
+    for (let i = 0; i < this.answersInSection.length; i++) {
+      if (this.answersInSection[i].answers.length !== 0) {
+        // this.answersInSection.splice(i, 1);
+        this.saveAnswer.push(this.answersInSection[i]);
+      }
+    }
+    console.log(this.saveAnswer);
+    this.surveyFormService.saveAnswer(this.userContext.currentUser.id, this.saveAnswer).subscribe(() => {
+      this.toastr.success('Answers saved', 'Success');
+    }, err => {
+      this.toastr.error(err, 'error');
     });
   }
 

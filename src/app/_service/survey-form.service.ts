@@ -30,6 +30,10 @@ export class SurveyFormService {
     return this.http.post<any>(`${environment.apiUrl}/api/survey-forms`, data);
   }
 
+  getSurveyFormForStaff(staffId) {
+    return this.http.get<any>(`${environment.apiUrl}/api/survey-forms/staff/${staffId}`);
+  }
+
   updateForm(data: any) {
     return this.http.put<any>(`${environment.apiUrl}/api/survey-forms`, data);
   }
@@ -83,5 +87,21 @@ export class SurveyFormService {
 
   getSurveySumissionWithAnswersByFormId(formId: number, page: number = 0, size: number = 1) {
     return this.http.get<any>(`${environment.apiUrl}/api/survey-submissions/survey-summary/survey-form/${formId}?page=${page}&size=${size}`);
+  }
+
+  getBySectionId(sectionId) {
+    return this.http.get<any>(`${environment.apiUrl}/api/survey-questions/survey-sections/${sectionId}`);
+  }
+
+  getByFormId(formId) {
+    return this.http.get<any>(`${environment.apiUrl}/api/survey-questions/survey-forms/${formId}`);
+  }
+
+  getBySectionIdandUserId(sectionId: number, userId: number) {
+    return this.http.get<any>(`${environment.apiUrl}/api/survey-answers/survey-sections/${sectionId}/user/${userId}`);
+  }
+
+  saveAnswer(userId, data) {
+    return this.http.post<any>(`${environment.apiUrl}/api/survey-answers?userId=${userId}`, data);
   }
 }

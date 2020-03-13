@@ -1,5 +1,5 @@
 <div *ngIf="displayFirstPage">
-  <div style="display: block; height: 30px">
+  <div style="display: block; height: 30px" *ngIf="!isTeachingStaff">
 
     <div style="float: left">
       <h3 style="display: inline-block">Filter: </h3>
@@ -17,33 +17,57 @@
 
   </div>
 <!--  <hr style="margin-top: 50px"/>-->
-  <ng-container *ngFor="let form of listOfSurveyForms" >
-    <div style="float: left; margin: 20px" *ngIf="selectedCheckbox === 'ALL' || selectedCheckbox === form.status">
-        <mat-card (click)="selectedSurvey(form.id, form.status)" class="card_dimensions">
-          <mat-card-header>
-            <div mat-card-avatar *ngIf="form.status === 'DRAFT'">
-                <img src="../../../assets/images/draft.png" alt="Dr" height="50px"/>
-            </div>
-            <div mat-card-avatar *ngIf="form.status === 'PUBLISHED'">
-                <img src="../../../assets/images/published.png" alt="Dr" height="50px"/>
-            </div>
-            <div mat-card-avatar *ngIf="form.status === 'CLOSED'">
-                <img src="../../../assets/images/conducted.png" alt="Dr" height="50px"/>
-            </div>
-            <mat-card-title>
-              {{form.name}}
-            </mat-card-title>
-            <mat-card-subtitle>
-              {{form.status}}
-            </mat-card-subtitle>
-          </mat-card-header>
-          <mat-card-content>
-            {{form.description}}
-          </mat-card-content>
-        </mat-card>
+  <ng-container *ngIf="!isTeachingStaff">
+    <ng-container *ngFor="let form of listOfSurveyForms" >
+      <div style="float: left; margin: 20px" *ngIf="selectedCheckbox === 'ALL' || selectedCheckbox === form.status">
+          <mat-card (click)="selectedSurvey(form.id, form.status)" class="card_dimensions">
+            <mat-card-header>
+              <div mat-card-avatar *ngIf="form.status === 'DRAFT'">
+                  <img src="../../../assets/images/draft.png" alt="Dr" height="50px"/>
+              </div>
+              <div mat-card-avatar *ngIf="form.status === 'PUBLISHED'">
+                  <img src="../../../assets/images/published.png" alt="Dr" height="50px"/>
+              </div>
+              <div mat-card-avatar *ngIf="form.status === 'CLOSED'">
+                  <img src="../../../assets/images/conducted.png" alt="Dr" height="50px"/>
+              </div>
+              <mat-card-title>
+                {{form.name}}
+              </mat-card-title>
+              <mat-card-subtitle>
+                {{form.status}}
+              </mat-card-subtitle>
+            </mat-card-header>
+            <mat-card-content>
+              {{form.description}}
+            </mat-card-content>
+          </mat-card>
+      </div>
+    </ng-container>
+  </ng-container>
+  <ng-container *ngIf="isTeachingStaff && !showAnswerPage">
+    <div style="float: left; margin: 20px" *ngFor="let form of listOfSurveyForms">
+      <mat-card class="card_dimensions" (click)="answeringSection(form)">
+        <mat-card-header>
+          <div mat-card-avatar>
+            <mat-icon>description</mat-icon>
+          </div>
+          <mat-card-title>
+            {{form.name}}
+          </mat-card-title>
+          <mat-card-subtitle>
+            {{'Status'}}
+          </mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          {{form.description}}
+        </mat-card-content>
+        <mat-card-action>
+          <button mat-flat-button color="accent">Submit</button>
+        </mat-card-action>
+      </mat-card>
     </div>
   </ng-container>
-
 </div>
 
 
@@ -194,6 +218,70 @@
           </div>
       </mat-expansion-panel>
     </mat-accordion>
+  </div>
+
+</div>
+
+<div *ngIf="showAnswerPage">
+  <div style="display: inline-block">
+    <h2>{{sectionsInForm[sectionsIndex].formName}}</h2>
+    <h3>{{sectionsInForm[sectionsIndex].description}}</h3>
+  </div>
+  <div class="pull-right">
+    <button mat-flat-button color="accent">AllForms</button>
+  </div>
+
+  <div class="padding-15">
+    <h2>{{sectionsInForm[sectionsIndex].name}}</h2>
+
+    <ng-container>
+      <div class="margin-bottom-10" style="height: 100%; width: 100%" *ngFor="let question of questionsInSection; let i = index">
+        <h3>{{question.name}}</h3>
+        <ng-container *ngIf="question.type === 'SHORT_ANSWER'">
+          <mat-form-field>
+            <mat-label>Answer</mat-label>
+            <input type="text" matInput [(ngModel)]="answersInSection[i].answers[0]">
+          </mat-form-field>
+          {{answersInSection[i].answers[0]}}
+        </ng-container>
+        <ng-container *ngIf="question.type === 'LONG_ANSWER'">
+          <mat-form-field>
+            <mat-label>Answer</mat-label>
+            <textarea matInput [(ngModel)]="answersInSection[i].answers[0]"></textarea>
+          </mat-form-field>
+        </ng-container>
+        <ng-container *ngIf="question.type === 'DICHOTOMOUS'">
+          <mat-radio-group [(ngModel)]="answersInSection[i].answers[0]">
+            <mat-radio-button style="display: block" value="TRUE">Yes</mat-radio-button>
+            <mat-radio-button style="display: block" value="FALSE">No</mat-radio-button>
+          </mat-radio-group>
+        </ng-container>
+        <ng-container *ngIf="question.type === 'SINGLE_CHOICE'">
+          <mat-radio-group [(ngModel)]="answersInSection[i].answers[0]">
+            <ng-container *ngFor="let option of question.options | keyvalue">
+              <mat-radio-button style="display: block" [value]="option.value">
+                {{option.value}}
+              </mat-radio-button>
+            </ng-container>
+          </mat-radio-group>
+        </ng-container>
+        <ng-container *ngIf="question.type === 'MULTIPLE_CHOICE'">
+          <ng-container *ngFor="let option of question.options | keyvalue; let j = index">
+            <mat-checkbox style="display: block" (change)="optionsChanged($event, option.value, i)" [checked]="answersInSection[i].answers.includes(option.value)" >{{option.value}}</mat-checkbox>
+          </ng-container>
+        </ng-container>
+        <ng-container *ngIf="question.type === 'RATING'">
+          <ng-container *ngFor="let option of question.options | keyvalue">
+            <ul>
+              <li style="display: inline-block">{{option.key}}</li>
+            </ul>
+          </ng-container>
+        </ng-container>
+      </div>
+      <div class="pull-right">
+        <button mat-flat-button color="accent" (click)="nextSection()">Next</button>
+      </div>
+    </ng-container>
   </div>
 
 </div>
