@@ -104,4 +104,8 @@ export class SurveyFormService {
   saveAnswer(userId, data) {
     return this.http.post<any>(`${environment.apiUrl}/api/survey-answers?userId=${userId}`, data);
   }
+
+  createSubmissionRecord(data) {
+    return this.http.post<any>(`${environment.apiUrl}/api/survey-submissions`, data);
+  }
 }

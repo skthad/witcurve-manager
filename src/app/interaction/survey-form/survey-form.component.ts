@@ -51,6 +51,8 @@ export class SurveyFormComponent implements OnInit {
   answersInSection = [];
   saveAnswer = [];
   idsOfAnsweredQuestions = [];
+  numberOfSections;
+  teacherFormSubmission = false;
   numberOfOptionsForRating;
 
   constructor(private router: Router,
@@ -76,6 +78,13 @@ export class SurveyFormComponent implements OnInit {
       this.isTeachingStaff = true;
       this.surveyFormService.getSurveyFormForStaff(this.userContext.currentUser.id).subscribe(data => {
         this.listOfSurveyForms = data;
+        for (let i = 0; i < this.listOfSurveyForms.length; i++) {
+          if (this.listOfSurveyForms[i].userIds.includes(this.userContext.currentUser.id)) {
+            this.listOfSurveyForms[i].formStatus = 'SUBMITTED';
+          } else {
+            this.listOfSurveyForms[i].formStatus = 'NOT SUBMITTED';
+          }
+        }
       });
     } else {
       this.surveyFormService.getBySchoolInfoId(this.schoolInfoId).subscribe(data => {
@@ -89,6 +98,13 @@ export class SurveyFormComponent implements OnInit {
   }
 
   answeringSection(form) {
+    this.sectionsInForm = [];
+    if (form.formStatus === 'SUBMITTED') {
+      this.teacherFormSubmission = true;
+    } else {
+      this.teacherFormSubmission = false;
+    }
+    this.numberOfSections = form.sections.length - 1;
     for (let i = 0; i < form.sections.length; i++) {
       this.sectionsInForm.push({
         'id': form.sections[i].id,
@@ -112,17 +128,17 @@ export class SurveyFormComponent implements OnInit {
   }
 
   getQuestionsInSectionUsingId() {
-    console.log('sectionId:' + this.sectionsInForm[this.sectionsIndex].id + ' ;userId:' + this.userContext.currentUser.id);
+    // console.log('sectionId:' + this.sectionsInForm[this.sectionsIndex].id + ' ;userId:' + this.userContext.currentUser.id);
     forkJoin(
       this.surveyFormService.getBySectionId(this.sectionsInForm[this.sectionsIndex].id),
       this.surveyFormService.getBySectionIdandUserId(this.sectionsInForm[this.sectionsIndex].id, this.userContext.currentUser.id)
     ).subscribe(([r1, r2]) => {
       this.questionsInSection = r1;
-      for (let i = 0; i < this.questionsInSection.length; i++) {
-        if (this.questionsInSection[i].type === 'RATING') {
-          // this.numberOfOptionsForRating =
-        }
-      }
+      // for (let i = 0; i < this.questionsInSection.length; i++) {
+      //   if (this.questionsInSection[i].type === 'RATING') {
+      //     // this.numberOfOptionsForRating =
+      //   }
+      // }
       if (r2.length === 0) {
         // console.log('=0');
         this.answersArray(r2);
@@ -131,11 +147,12 @@ export class SurveyFormComponent implements OnInit {
       } else {
         // console.log('>0');
         // this.answersInSection = r2;
+        this.idsOfAnsweredQuestions = [];
         for (let i = 0; i < r2.length; i++) {
           this.idsOfAnsweredQuestions.push(r2[i].questionId);
         }
         console.log(this.idsOfAnsweredQuestions);
-
+        this.answersInSection = [];
         for (let i = 0; i < this.questionsInSection.length; i++) {
           this.answersInSection.push({
             'questionId': this.questionsInSection[i].id,
@@ -157,6 +174,7 @@ export class SurveyFormComponent implements OnInit {
   }
 
   answersArray(r2) {
+    this.answersInSection = [];
     for (let i = 0; i < this.questionsInSection.length; i++) {
       this.answersInSection.push({
         'questionId': this.questionsInSection[i].id,
@@ -165,19 +183,43 @@ export class SurveyFormComponent implements OnInit {
     }
   }
 
-  nextSection() {
+  showAllForms() {
+    this.showAnswerPage = false;
+    this.sectionsIndex = 0;
+  }
 
+  previousSection() {
+    if (this.sectionsIndex !== 0) {
+      this.sectionsIndex--;
+      this.getQuestionsInSectionUsingId();
+    }
+  }
+
+  nextSection(ls?) {
+    this.saveAnswer = [];
     for (let i = 0; i < this.answersInSection.length; i++) {
       if (this.answersInSection[i].answers.length !== 0) {
-        // this.answersInSection.splice(i, 1);
         this.saveAnswer.push(this.answersInSection[i]);
       }
     }
-    console.log(this.saveAnswer);
     this.surveyFormService.saveAnswer(this.userContext.currentUser.id, this.saveAnswer).subscribe(() => {
-      this.toastr.success('Answers saved', 'Success');
+      // this.toastr.success('Answers saved', 'Success');
+      if (ls === 'lastSection') {
+        this.showAllForms();
+      } else {
+        this.sectionsIndex++;
+        this.getQuestionsInSectionUsingId();
+      }
     }, err => {
-      this.toastr.error(err, 'error');
+      this.toastr.error(err, 'Error');
+    });
+  }
+
+  submitForm(form) {
+    this.surveyFormService.createSubmissionRecord({'userId': this.userContext.currentUser.id, 'formId': form.id}).subscribe(() => {
+      this.toastr.success('Form Submitted');
+    }, err => {
+      this.toastr.error(err, 'Error');
     });
   }
 
