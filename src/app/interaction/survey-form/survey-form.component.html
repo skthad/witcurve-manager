@@ -224,42 +224,43 @@
 
 <div *ngIf="showAnswerPage" class="teacher_section">
   <div style="display: inline-block">
-    <h2>{{sectionsInForm[sectionsIndex].formName}}</h2>
+    <h2 style="font-weight: 900">{{sectionsInForm[sectionsIndex].formName}}</h2>
     <h5>{{sectionsInForm[sectionsIndex].description}}</h5>
   </div>
   <div class="pull-right">
     <button mat-flat-button color="accent" (click)="showAllForms()">AllForms</button>
   </div>
 
-  <div class="padding-15">
-    <h2 style="text-align: center; margin-bottom: 10px">{{sectionsInForm[sectionsIndex].name}}</h2>
+  <div class="padding-15" style="border: 1px solid black">
+    <h2 style="text-align: center; margin-bottom: 10px; font-weight: 700">{{sectionsInForm[sectionsIndex].name}}</h2>
 
     <ng-container>
-      <div class="margin-bottom-10" style="height: 100%; width: 100%" *ngFor="let question of questionsInSection; let i = index">
-        <h3><span *ngIf="question.required">*</span>{{question.name}}</h3>
+      <div class="space_btw_questions" *ngFor="let question of questionsInSection; let i = index">
+        <h3 class="question"><span>{{i + 1}}) &nbsp;&nbsp;</span><span *ngIf="question.required">*</span>{{question.name}}</h3>
         <ng-container *ngIf="question.type === 'SHORT_ANSWER'">
-          <mat-form-field>
+          <mat-form-field appearance="outline" style="width: 100%">
             <mat-label>Answer</mat-label>
-            <input type="text" maxlength="80" [readonly]="teacherFormSubmission" matInput [(ngModel)]="answersInSection[i].answers[0]">
+            <input width="100%" type="text" maxlength="80" [readonly]="teacherFormSubmission" #shortAnswer matInput [(ngModel)]="answersInSection[i].answers[0]">
+            <mat-hint align="end">{{shortAnswer.value.length}}/80</mat-hint>
           </mat-form-field>
-          {{answersInSection[i].answers[0]}}
         </ng-container>
         <ng-container *ngIf="question.type === 'LONG_ANSWER'">
-          <mat-form-field>
+          <mat-form-field appearance="outline" style="width: 100%">
             <mat-label>Answer</mat-label>
-            <textarea matInput maxlength="500" [readonly]="teacherFormSubmission" [(ngModel)]="answersInSection[i].answers[0]"></textarea>
+            <textarea width="100%" matInput maxlength="500" #longAnswer [readonly]="teacherFormSubmission" [(ngModel)]="answersInSection[i].answers[0]"></textarea>
+            <mat-hint align="end">{{longAnswer.value.length}}/500</mat-hint>
           </mat-form-field>
         </ng-container>
         <ng-container *ngIf="question.type === 'DICHOTOMOUS'">
           <mat-radio-group [(ngModel)]="answersInSection[i].answers[0]" [disabled]="teacherFormSubmission">
-            <mat-radio-button style="display: block" value="TRUE">Yes</mat-radio-button>
-            <mat-radio-button style="display: block" value="FALSE">No</mat-radio-button>
+            <mat-radio-button class="answers_margin" style="display: block" value="TRUE">Yes</mat-radio-button>
+            <mat-radio-button class="answers_margin" style="display: block" value="FALSE">No</mat-radio-button>
           </mat-radio-group>
         </ng-container>
         <ng-container *ngIf="question.type === 'SINGLE_CHOICE'">
           <mat-radio-group [(ngModel)]="answersInSection[i].answers[0]" [disabled]="teacherFormSubmission">
             <ng-container *ngFor="let option of question.options | keyvalue">
-              <mat-radio-button style="display: block" [value]="option.value">
+              <mat-radio-button class="answers_margin" style="display: block" [value]="option.value">
                 {{option.value}}
               </mat-radio-button>
             </ng-container>
@@ -267,24 +268,18 @@
         </ng-container>
         <ng-container *ngIf="question.type === 'MULTIPLE_CHOICE'">
           <ng-container *ngFor="let option of question.options | keyvalue; let j = index">
-            <mat-checkbox [disabled]="teacherFormSubmission" style="display: block" (change)="optionsChanged($event, option.value, i)" [checked]="answersInSection[i].answers.includes(option.value)" >{{option.value}}</mat-checkbox>
+            <mat-checkbox class="answers_margin" [disabled]="teacherFormSubmission" style="display: block" (change)="optionsChanged($event, option.value, i)" [checked]="answersInSection[i].answers.includes(option.value)" >{{option.value}}</mat-checkbox>
           </ng-container>
         </ng-container>
-<!--        <ng-container *ngIf="question.type === 'RATING'">-->
-<!--          <ng-container *ngFor="let option of question.options | keyvalue">-->
-<!--            <ul>-->
-<!--              <li style="display: inline-block">{{option.key}}</li>-->
-<!--            </ul>-->
-<!--          </ng-container>-->
-<!--        </ng-container>-->
       </div>
-      <div class="pull-left" *ngIf="sectionsIndex !== 0">
+      <div style="text-align: center">{{sectionsIndex + 1}} of {{numberOfSections + 1}}</div>
+      <div class="pull-left section_navigation" *ngIf="sectionsIndex !== 0">
         <button mat-flat-button color="accent" (click)="previousSection()">Back</button>
       </div>
-      <div class="pull-right" *ngIf="sectionsIndex !== numberOfSections">
+      <div class="pull-right section_navigation" *ngIf="sectionsIndex !== numberOfSections">
         <button mat-flat-button color="accent" (click)="nextSection()">Next</button>
       </div>
-      <div class="pull-right" *ngIf="sectionsIndex === numberOfSections">
+      <div class="pull-right section_navigation" *ngIf="sectionsIndex === numberOfSections">
         <button mat-flat-button color="accent" (click)="nextSection('lastSection')">Save</button>
       </div>
     </ng-container>

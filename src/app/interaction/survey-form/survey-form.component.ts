@@ -93,10 +93,6 @@ export class SurveyFormComponent implements OnInit {
     }
   }
 
-  contentToBeDisplayedChanged(ev) {
-    this.selectedCheckbox = ev;
-  }
-
   answeringSection(form) {
     this.sectionsInForm = [];
     if (form.formStatus === 'SUBMITTED') {
@@ -202,17 +198,30 @@ export class SurveyFormComponent implements OnInit {
         this.saveAnswer.push(this.answersInSection[i]);
       }
     }
-    this.surveyFormService.saveAnswer(this.userContext.currentUser.id, this.saveAnswer).subscribe(() => {
-      // this.toastr.success('Answers saved', 'Success');
+
+    if (this.teacherFormSubmission === false) {
+      this.surveyFormService.saveAnswer(this.userContext.currentUser.id, this.saveAnswer).subscribe(() => {
+        // this.toastr.success('Answers saved', 'Success');
+        if (ls === 'lastSection') {
+          this.showAllForms();
+        } else {
+          this.sectionsIndex++;
+          this.getQuestionsInSectionUsingId();
+        }
+      }, err => {
+        this.toastr.error(err, 'Error');
+      });
+    }
+
+    if (this.teacherFormSubmission === true) {
       if (ls === 'lastSection') {
         this.showAllForms();
       } else {
         this.sectionsIndex++;
         this.getQuestionsInSectionUsingId();
       }
-    }, err => {
-      this.toastr.error(err, 'Error');
-    });
+    }
+
   }
 
   submitForm(form) {
