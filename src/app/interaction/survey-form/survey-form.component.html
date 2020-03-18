@@ -50,7 +50,7 @@
       <mat-card class="card_dimensions" (click)="answeringSection(form)">
         <mat-card-header>
           <div mat-card-avatar>
-            <mat-icon>description</mat-icon>
+            <img src="../../../assets/images/contract.png" alt="Dr" height="40px"/>
           </div>
           <mat-card-title>
             {{form.name}}
@@ -59,11 +59,12 @@
             {{form.formStatus}}
           </mat-card-subtitle>
         </mat-card-header>
-        <mat-card-content>
+        <mat-card-content style="height: 50px">
           <p>{{form.description}}</p>
         </mat-card-content>
         <mat-card-action>
-          <button mat-flat-button color="accent" (click)="submitForm(form); $event.stopPropagation()">Submit</button>
+          <button mat-flat-button color="accent"
+                  *ngIf="form.formStatus !== 'SUBMITTED'" (click)="submitForm(form); $event.stopPropagation()">Submit</button>
         </mat-card-action>
       </mat-card>
     </div>
@@ -222,8 +223,8 @@
 
 </div>
 
-<div *ngIf="showAnswerPage" class="teacher_section">
-  <div style="display: inline-block">
+<div *ngIf="showAnswerPage" class="teacher_section mat-elevation-z8">
+  <div style="display: inline-block; min-height: 40px">
     <h2 style="font-weight: 900">{{sectionsInForm[sectionsIndex].formName}}</h2>
     <h5>{{sectionsInForm[sectionsIndex].description}}</h5>
   </div>
@@ -238,14 +239,14 @@
       <div class="space_btw_questions" *ngFor="let question of questionsInSection; let i = index">
         <h3 class="question"><span>{{i + 1}}) &nbsp;&nbsp;</span><span *ngIf="question.required">*</span>{{question.name}}</h3>
         <ng-container *ngIf="question.type === 'SHORT_ANSWER'">
-          <mat-form-field appearance="outline" style="width: 100%">
+          <mat-form-field appearance="outline" style="width: 100%" class="answers_margin">
             <mat-label>Answer</mat-label>
             <input width="100%" type="text" maxlength="80" [readonly]="teacherFormSubmission" #shortAnswer matInput [(ngModel)]="answersInSection[i].answers[0]">
             <mat-hint align="end">{{shortAnswer.value.length}}/80</mat-hint>
           </mat-form-field>
         </ng-container>
         <ng-container *ngIf="question.type === 'LONG_ANSWER'">
-          <mat-form-field appearance="outline" style="width: 100%">
+          <mat-form-field appearance="outline" style="width: 100%" class="answers_margin">
             <mat-label>Answer</mat-label>
             <textarea width="100%" matInput maxlength="500" #longAnswer [readonly]="teacherFormSubmission" [(ngModel)]="answersInSection[i].answers[0]"></textarea>
             <mat-hint align="end">{{longAnswer.value.length}}/500</mat-hint>
@@ -272,16 +273,17 @@
           </ng-container>
         </ng-container>
       </div>
-      <div style="text-align: center">{{sectionsIndex + 1}} of {{numberOfSections + 1}}</div>
       <div class="pull-left section_navigation" *ngIf="sectionsIndex !== 0">
         <button mat-flat-button color="accent" (click)="previousSection()">Back</button>
       </div>
       <div class="pull-right section_navigation" *ngIf="sectionsIndex !== numberOfSections">
         <button mat-flat-button color="accent" (click)="nextSection()">Next</button>
       </div>
-      <div class="pull-right section_navigation" *ngIf="sectionsIndex === numberOfSections">
-        <button mat-flat-button color="accent" (click)="nextSection('lastSection')">Save</button>
+      <div class="pull-right section_navigation" *ngIf="(sectionsIndex === numberOfSections) && !teacherFormSubmission">
+        <button mat-flat-button color="accent" (click)="nextSection('lastSection')">Submit Form</button>
       </div>
+      <div style="text-align: center">{{sectionsIndex + 1}} of {{numberOfSections + 1}}</div>
+<!--      <br>-->
     </ng-container>
   </div>
 

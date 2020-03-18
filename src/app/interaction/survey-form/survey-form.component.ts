@@ -130,11 +130,6 @@ export class SurveyFormComponent implements OnInit {
       this.surveyFormService.getBySectionIdandUserId(this.sectionsInForm[this.sectionsIndex].id, this.userContext.currentUser.id)
     ).subscribe(([r1, r2]) => {
       this.questionsInSection = r1;
-      // for (let i = 0; i < this.questionsInSection.length; i++) {
-      //   if (this.questionsInSection[i].type === 'RATING') {
-      //     // this.numberOfOptionsForRating =
-      //   }
-      // }
       if (r2.length === 0) {
         // console.log('=0');
         this.answersArray(r2);
@@ -203,7 +198,12 @@ export class SurveyFormComponent implements OnInit {
       this.surveyFormService.saveAnswer(this.userContext.currentUser.id, this.saveAnswer).subscribe(() => {
         // this.toastr.success('Answers saved', 'Success');
         if (ls === 'lastSection') {
-          this.showAllForms();
+          this.surveyFormService.createSubmissionRecord({'userId': this.userContext.currentUser.id, 'formId': this.sectionsInForm[this.sectionsIndex].formId}).subscribe(() => {
+            this.toastr.success('Form Submitted', 'Success');
+            this.showAllForms();
+          }, err => {
+            this.toastr.error(err, 'Error');
+          });
         } else {
           this.sectionsIndex++;
           this.getQuestionsInSectionUsingId();
