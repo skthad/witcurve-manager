@@ -382,6 +382,10 @@
                    class="side-nav-details" routerLinkActive="active">
                   &nbsp;My Mail
                 </a>
+                <a [routerLink]="['/interaction/survey']"
+                   class="side-nav-details" routerLinkActive="active">
+                   Survey Form
+                </a>
                 <a *ngIf="authoritiesService.isTeachingStaff()" [routerLink]="['/interaction/staff_leave_application']"
                    class="side-nav-details" routerLinkActive="active">
                   &nbsp;Leave Application

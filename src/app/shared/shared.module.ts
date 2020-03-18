@@ -7,7 +7,7 @@ import {SectionsSelectComponent} from './sections-select/sections-select.compone
 import {ConfirmPopupComponent} from './confirm-popup/confirm-popup.component';
 import {ConfirmPopupService} from './confirm-popup/confirm-popup.service';
 import {ToastrModule} from 'ngx-toastr';
-import {SelectClassSectionComponent, SelectCSDialog} from './select-class-section/select-class-section.component';
+import {SelectClassSectionComponent, SelectCSDialogComponent} from './select-class-section/select-class-section.component';
 import {MaterialModule} from '../material.module';
 import {BreadcrumbComponent} from './breadcrumb/breadcrumb.component';
 import {RouterModule} from '@angular/router';
@@ -45,7 +45,7 @@ import {TwoDigitDecimalNumberDirective} from './directives/limt-two-decimals.dir
     SelectClassSectionComponent,
     DisableControlDirective,
     TwoDigitDecimalNumberDirective,
-    SelectCSDialog,
+    SelectCSDialogComponent,
     BreadcrumbComponent,
     NoRecordsComponent,
     ClassDropdownComponent,
@@ -59,7 +59,7 @@ import {TwoDigitDecimalNumberDirective} from './directives/limt-two-decimals.dir
     ViewCalendarComponent,
     MultiSelectComponent
   ],
-  entryComponents: [SelectClassSectionComponent, SelectCSDialog, ConfirmationDialogComponent, MultiSelectComponent],
+  entryComponents: [SelectClassSectionComponent, SelectCSDialogComponent, ConfirmationDialogComponent, MultiSelectComponent],
   providers: [
     ConfirmPopupService,
     RecipentService
@@ -73,7 +73,7 @@ import {TwoDigitDecimalNumberDirective} from './directives/limt-two-decimals.dir
     SelectClassSectionComponent,
     DisableControlDirective,
     TwoDigitDecimalNumberDirective,
-    SelectCSDialog,
+    SelectCSDialogComponent,
     BreadcrumbComponent,
     NoRecordsComponent,
     ClassDropdownComponent,

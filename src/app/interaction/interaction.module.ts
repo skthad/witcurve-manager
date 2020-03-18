@@ -13,12 +13,21 @@ import {ComposeAdminComponent} from './compose-admin/compose-admin.component';
 import { StaffLeaveApplicationComponent } from './staff-leave-application/staff-leave-application.component';
 import { ComposeLeaveApplicationComponent } from './staff-leave-application/compose-leave-application/compose-leave-application.component';
 import {TitleCasePipe} from '@angular/common';
+import {SurveyFormComponent} from './survey-form/survey-form.component';
+import {EditSectionDialogComponent} from './survey-form/edit-section-dialog/edit-section-dialog.component';
+import {CreateSectionComponent} from './survey-form/create-section-dialog/create-section.component';
+import {CreateQuestionDialogComponent} from './survey-form/create-question-dialog/create-question-dialog.component';
+import {EditQuestionDialogComponent} from './survey-form/edit-question-dialog/edit-question-dialog.component';
+import {DragDropModule} from '@angular/cdk/drag-drop';
+import {PublishedSurveyFormComponent} from './survey-form/published-survey-form/published-survey-form.component';
+import { PublishedSurveyResponsesComponent } from './survey-form/published-survey-form/published-survey-responses.component';
 
 @NgModule({
   imports: [
     WitcurveManagerSharedModule,
     RouterModule.forChild([...INTERACTION_ROUTES]),
     MaterialModule,
+    DragDropModule,
   ],
   declarations: [
     SmsComponent,
@@ -30,8 +39,16 @@ import {TitleCasePipe} from '@angular/common';
     ComposeAdminComponent,
     StaffLeaveApplicationComponent,
     ComposeLeaveApplicationComponent,
+    SurveyFormComponent,
+    EditSectionDialogComponent,
+    CreateSectionComponent,
+    CreateQuestionDialogComponent,
+    EditQuestionDialogComponent,
+    PublishedSurveyFormComponent,
+    PublishedSurveyResponsesComponent
   ],
-  entryComponents: [ComposeInAmComponent, ComposeAdminComponent, ComposeLeaveApplicationComponent],
+  entryComponents: [ComposeInAmComponent, ComposeAdminComponent, ComposeLeaveApplicationComponent, EditSectionDialogComponent,
+    CreateSectionComponent, CreateQuestionDialogComponent, EditQuestionDialogComponent],
   providers: [TitleCasePipe],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })

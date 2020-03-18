@@ -29,6 +29,7 @@ import { RecipentService } from './recipent.service';
   ]
 })
 export class RecipentsComponent implements OnInit, OnDestroy {
+  allOption = false;
   staffs = false;
   allStudents = false;
   selectStudents = false;
@@ -45,8 +46,14 @@ export class RecipentsComponent implements OnInit, OnDestroy {
   @Input() isNoticePage = false;
   @Input() classTeacherStandardId;
   @Input() classTeacherStandardName;
+  @Input() addAllOption = false;
+  @Input() addBackgroundW = true;
+  @Input() selectedValue;
+  @Input() selectedStandardIds;
+  @Input() isEditMode = true;
 
   constructor(private recipentService: RecipentService) {}
+
   ngOnInit() {
     this.subscriptionList.push(this.recipentService.recipentUpdated.subscribe(() => {
       this.setInitialData();
@@ -54,12 +61,14 @@ export class RecipentsComponent implements OnInit, OnDestroy {
     if (this.isClassTeacher && this.hasStudentNoticeFullAccess && this.isNoticePage) {
       this.standardSelectedByClassTeacher();
     }
+    this.updateSelectedValue();
   }
 
   setInitialData() {
     this.staffs = false;
     this.allStudents = false;
     this.selectStudents = false;
+    this.allOption = false;
     this.csFormatted = [];
     this.selectClassSectionComponent.setAllUnselected();
   }
@@ -75,13 +84,13 @@ export class RecipentsComponent implements OnInit, OnDestroy {
       this.filterChanged.emit({
         type: 'selectStudents',
         value: this.selectStudents
-      })
+      });
     } else {
       this.selectStudents = false;
       this.filterChanged.emit({
         type: 'selectStudents',
         value: this.selectStudents
-      })
+      });
     }
   }
 
@@ -95,11 +104,11 @@ export class RecipentsComponent implements OnInit, OnDestroy {
     this.filterChanged.emit({
       type: 'csFormatted',
       value: csFormatted
-    })
+    });
     this.filterChanged.emit({
       type: 'selectStudents',
       value: this.classTeacherStandardOptionChecked
-    })
+    });
     this.classTeacherStandardOptionChecked = false;
   }
 
@@ -123,19 +132,34 @@ export class RecipentsComponent implements OnInit, OnDestroy {
   selectClassClick(e) {
     e.preventDefault();
     this.allStudents = false;
+    this.allOption = false;
+  }
+
+  allOptionsChanged() {
+    if (this.addAllOption) {
+      this.allStudents = false;
+      this.selectStudents = false;
+      this.staffs = false;
+      this.filterChanged.emit({
+        type: 'all',
+        value: this.allOption
+      });
+    }
   }
 
   staffChanged() {
+    this.allOption = false;
     if (this.isNoticePage) {
       this.allStudents = false;
     }
     this.filterChanged.emit({
       type: 'staffs',
       value: this.staffs
-    })
+    });
   }
 
   allStudentsChecked() {
+    this.allOption = false;
     this.selectStudents = false;
     if (this.isNoticePage) {
       this.staffs = false;
@@ -143,20 +167,45 @@ export class RecipentsComponent implements OnInit, OnDestroy {
     this.filterChanged.emit({
       type: 'allStudents',
       value: this.allStudents
-    })
+    });
+  }
+
+  updateSelectedValue() {
+    if (this.selectedValue) {
+      switch (this.selectedValue) {
+        case 'ALL':
+          this.allOption = true;
+          break;
+        case 'PARENT':
+          if (this.selectedStandardIds && this.selectedStandardIds.length > 0) {
+            this.selectStudents = true;
+          } else {
+            this.allStudents = true;
+          }
+          break;
+        case 'STAFF':
+          this.staffs = true;
+          break;
+        default:
+          break;
+      }
+    }
   }
 
   selectStudentsChecked() {
-    if (this.selectStudents) {
-      this.allStudents = false;
-      this.selectClassSectionComponent.openDialog();
-    } else {
-      this.setInitialData();
+    if (this.isEditMode) {
+      if (this.selectStudents) {
+        this.allStudents = false;
+        this.allOption = false;
+        this.selectClassSectionComponent.openDialog();
+      } else {
+        this.setInitialData();
+      }
+      this.filterChanged.emit({
+        type: 'selectStudents',
+        value: this.selectStudents
+      });
     }
-    this.filterChanged.emit({
-      type: 'selectStudents',
-      value: this.selectStudents
-    })
   }
 
   ngOnDestroy() {
