@@ -43,7 +43,6 @@ import {PdfViewerModule} from 'ng2-pdf-viewer';
 import {AccountsModule} from './accounts/accounts.module';
 import {AccountsService} from './_service/accounts.service';
 import {SurveyFormService} from './_service/survey-form.service';
-import {NgxStarRatingModule} from 'ngx-star-rating';
 
 const LoaderServices = [HTTPListener, HTTPStatus];
 
@@ -71,7 +70,6 @@ const LoaderServices = [HTTPListener, HTTPStatus];
     WitcurveManagerHomeModule,
     PdfViewerModule,
     AccountsModule,
-    NgxStarRatingModule,
   ],
   providers: [
     AuthenticationService,

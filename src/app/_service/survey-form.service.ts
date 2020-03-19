@@ -89,7 +89,7 @@ export class SurveyFormService {
     return this.http.get<any>(`${environment.apiUrl}/api/survey-submissions/survey-summary/survey-form/${formId}?page=${page}&size=${size}`);
   }
 
-  getBySectionId(sectionId) {
+  getSurveyQuestionsBySectionId(sectionId) {
     return this.http.get<any>(`${environment.apiUrl}/api/survey-questions/survey-sections/${sectionId}`);
   }
 
@@ -97,7 +97,7 @@ export class SurveyFormService {
     return this.http.get<any>(`${environment.apiUrl}/api/survey-questions/survey-forms/${formId}`);
   }
 
-  getBySectionIdandUserId(sectionId: number, userId: number) {
+  getSurveyAnswersBySectionIdandUserId(sectionId: number, userId: number) {
     return this.http.get<any>(`${environment.apiUrl}/api/survey-answers/survey-sections/${sectionId}/user/${userId}`);
   }
 
