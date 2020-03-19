@@ -93,10 +93,6 @@ export class SurveyFormComponent implements OnInit {
     }
   }
 
-  contentToBeDisplayedChanged(ev) {
-    this.selectedCheckbox = ev;
-  }
-
   answeringSection(form) {
     this.sectionsInForm = [];
     if (form.formStatus === 'SUBMITTED') {
@@ -134,11 +130,6 @@ export class SurveyFormComponent implements OnInit {
       this.surveyFormService.getBySectionIdandUserId(this.sectionsInForm[this.sectionsIndex].id, this.userContext.currentUser.id)
     ).subscribe(([r1, r2]) => {
       this.questionsInSection = r1;
-      // for (let i = 0; i < this.questionsInSection.length; i++) {
-      //   if (this.questionsInSection[i].type === 'RATING') {
-      //     // this.numberOfOptionsForRating =
-      //   }
-      // }
       if (r2.length === 0) {
         // console.log('=0');
         this.answersArray(r2);
@@ -202,17 +193,35 @@ export class SurveyFormComponent implements OnInit {
         this.saveAnswer.push(this.answersInSection[i]);
       }
     }
-    this.surveyFormService.saveAnswer(this.userContext.currentUser.id, this.saveAnswer).subscribe(() => {
-      // this.toastr.success('Answers saved', 'Success');
+
+    if (this.teacherFormSubmission === false) {
+      this.surveyFormService.saveAnswer(this.userContext.currentUser.id, this.saveAnswer).subscribe(() => {
+        // this.toastr.success('Answers saved', 'Success');
+        if (ls === 'lastSection') {
+          this.surveyFormService.createSubmissionRecord({'userId': this.userContext.currentUser.id, 'formId': this.sectionsInForm[this.sectionsIndex].formId}).subscribe(() => {
+            this.toastr.success('Form Submitted', 'Success');
+            this.showAllForms();
+          }, err => {
+            this.toastr.error(err, 'Error');
+          });
+        } else {
+          this.sectionsIndex++;
+          this.getQuestionsInSectionUsingId();
+        }
+      }, err => {
+        this.toastr.error(err, 'Error');
+      });
+    }
+
+    if (this.teacherFormSubmission === true) {
       if (ls === 'lastSection') {
         this.showAllForms();
       } else {
         this.sectionsIndex++;
         this.getQuestionsInSectionUsingId();
       }
-    }, err => {
-      this.toastr.error(err, 'Error');
-    });
+    }
+
   }
 
   submitForm(form) {
