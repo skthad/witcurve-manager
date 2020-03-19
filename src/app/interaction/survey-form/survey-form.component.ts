@@ -52,7 +52,7 @@ export class SurveyFormComponent implements OnInit {
   saveAnswer = [];
   idsOfAnsweredQuestions = [];
   numberOfSections;
-  teacherFormSubmission = false;
+  teacherFormSubmitted = false;
   numberOfOptionsForRating;
 
   constructor(private router: Router,
@@ -74,7 +74,6 @@ export class SurveyFormComponent implements OnInit {
 
   getSurveyFormList() {
     if (this.userContext.currentUser.type === 'TEACHING_STAFF') {
-      // console.log(this.userContext.currentUser.id);
       this.isTeachingStaff = true;
       this.surveyFormService.getSurveyFormForStaff(this.userContext.currentUser.id).subscribe(data => {
         this.listOfSurveyForms = data;
@@ -95,10 +94,11 @@ export class SurveyFormComponent implements OnInit {
 
   answeringSection(form) {
     this.sectionsInForm = [];
+    this.sectionsIndex = 0;
     if (form.formStatus === 'SUBMITTED') {
-      this.teacherFormSubmission = true;
+      this.teacherFormSubmitted = true;
     } else {
-      this.teacherFormSubmission = false;
+      this.teacherFormSubmitted = false;
     }
     this.numberOfSections = form.sections.length - 1;
     for (let i = 0; i < form.sections.length; i++) {
@@ -110,7 +110,6 @@ export class SurveyFormComponent implements OnInit {
         'formName': form.name
       });
     }
-    console.log(this.sectionsInForm);
     this.showAnswerPage = true;
     this.getQuestionsInSectionUsingId();
   }
@@ -124,44 +123,39 @@ export class SurveyFormComponent implements OnInit {
   }
 
   getQuestionsInSectionUsingId() {
-    // console.log('sectionId:' + this.sectionsInForm[this.sectionsIndex].id + ' ;userId:' + this.userContext.currentUser.id);
-    forkJoin(
-      this.surveyFormService.getBySectionId(this.sectionsInForm[this.sectionsIndex].id),
-      this.surveyFormService.getBySectionIdandUserId(this.sectionsInForm[this.sectionsIndex].id, this.userContext.currentUser.id)
-    ).subscribe(([r1, r2]) => {
-      this.questionsInSection = r1;
-      if (r2.length === 0) {
-        // console.log('=0');
-        this.answersArray(r2);
-
-
-      } else {
-        // console.log('>0');
-        // this.answersInSection = r2;
-        this.idsOfAnsweredQuestions = [];
-        for (let i = 0; i < r2.length; i++) {
-          this.idsOfAnsweredQuestions.push(r2[i].questionId);
-        }
-        console.log(this.idsOfAnsweredQuestions);
-        this.answersInSection = [];
-        for (let i = 0; i < this.questionsInSection.length; i++) {
-          this.answersInSection.push({
-            'questionId': this.questionsInSection[i].id,
-            'answers': []
-          });
-          if (this.idsOfAnsweredQuestions.includes(this.answersInSection[i].questionId)) {
-            // this.answersInSection[i].id = this.questionsInSection[i].id;
-            for (let j = 0; j < r2.length; j++) {
-              if (r2[j].questionId === this.answersInSection[i].questionId) {
-                this.answersInSection[i].answers = r2[j].answers;
-                this.answersInSection[i].id = r2[j].id;
+    if (this.sectionsInForm.length > this.sectionsIndex) {
+      forkJoin(
+          this.surveyFormService.getSurveyQuestionsBySectionId(this.sectionsInForm[this.sectionsIndex].id),
+          this.surveyFormService.getSurveyAnswersBySectionIdandUserId(this.sectionsInForm[this.sectionsIndex].id,
+              this.userContext.currentUser.id)
+      ).subscribe(([r1, r2]) => {
+        this.questionsInSection = r1;
+        if (r2.length === 0) {
+          this.answersArray(r2);
+        } else {
+          this.idsOfAnsweredQuestions = [];
+          for (let i = 0; i < r2.length; i++) {
+            this.idsOfAnsweredQuestions.push(r2[i].questionId);
+          }
+          this.answersInSection = [];
+          for (let i = 0; i < this.questionsInSection.length; i++) {
+            this.answersInSection.push({
+              'questionId': this.questionsInSection[i].id,
+              'answers': []
+            });
+            if (this.idsOfAnsweredQuestions.includes(this.answersInSection[i].questionId)) {
+              for (let j = 0; j < r2.length; j++) {
+                if (r2[j].questionId === this.answersInSection[i].questionId) {
+                  this.answersInSection[i].answers = r2[j].answers;
+                  this.answersInSection[i].id = r2[j].id;
+                }
               }
             }
           }
         }
-        console.log(this.answersInSection);
-      }
-    });
+      });
+    }
+
   }
 
   answersArray(r2) {
@@ -194,11 +188,12 @@ export class SurveyFormComponent implements OnInit {
       }
     }
 
-    if (this.teacherFormSubmission === false) {
+    if (this.teacherFormSubmitted === false) {
       this.surveyFormService.saveAnswer(this.userContext.currentUser.id, this.saveAnswer).subscribe(() => {
         // this.toastr.success('Answers saved', 'Success');
         if (ls === 'lastSection') {
-          this.surveyFormService.createSubmissionRecord({'userId': this.userContext.currentUser.id, 'formId': this.sectionsInForm[this.sectionsIndex].formId}).subscribe(() => {
+          this.surveyFormService.createSubmissionRecord({'userId': this.userContext.currentUser.id,
+            'formId': this.sectionsInForm[this.sectionsIndex].formId}).subscribe(() => {
             this.toastr.success('Form Submitted', 'Success');
             this.showAllForms();
           }, err => {
@@ -213,7 +208,7 @@ export class SurveyFormComponent implements OnInit {
       });
     }
 
-    if (this.teacherFormSubmission === true) {
+    if (this.teacherFormSubmitted === true) {
       if (ls === 'lastSection') {
         this.showAllForms();
       } else {
@@ -423,6 +418,18 @@ export class SurveyFormComponent implements OnInit {
     dialogRef.afterClosed().subscribe(() => {
       this.selectedSurvey(this.selectedFormId);
     });
+  }
+
+  getRatingValue(i) {
+    if (this.answersInSection[i].answers && this.answersInSection[i].answers.length > 0) {
+      return this.answersInSection[i].answers[0];
+    } else {
+      return 0;
+    }
+  }
+
+  setRating($event, i) {
+    this.answersInSection[i].answers = [$event];
   }
 
   drop(event, sectionId) {

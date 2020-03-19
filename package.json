@@ -42,6 +42,7 @@
     "ngx-color-picker": "^8.1.0",
     "ngx-daterangepicker-material": "^2.0.2",
     "ngx-mat-select-search": "^1.5.2",
+    "ngx-stars": "^1.4.3",
     "ngx-toastr": "^6.1.4",
     "rxjs": "~6.3.3",
     "rxjs-compat": "~6.1.0",

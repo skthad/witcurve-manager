@@ -49,10 +49,14 @@ questionsInSection = [];
     this.showQuestionTypeSection = !this.showQuestionTypeSection;
     if (type === 'MULTIPLE_CHOICE') {
       this.radioOptions.push('option1');
-    }
-
-    if (type === 'SINGLE_CHOICE') {
+    } else if (type === 'SINGLE_CHOICE') {
       this.radioOptions.push('option1');
+    } else if (type === 'RATING') {
+      console.log(this.newQuestion);
+      this.newQuestion.interval = 1;
+      this.newQuestion.minRatingValue = 1;
+      this.newQuestion.maxRatingValue = 5;
+      this.ratingSubInputChange(this.newQuestion);
     }
   }
 

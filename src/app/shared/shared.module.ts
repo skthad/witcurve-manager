@@ -27,6 +27,7 @@ import { MultiDatePicker } from './multi-select-date-picker/multi-date-picker.co
 import {ViewCalendarComponent} from './view-calendar/view-calendar.component';
 import {MultiSelectComponent} from './multi-select/multi-select.component';
 import {TwoDigitDecimalNumberDirective} from './directives/limt-two-decimals.directive';
+import {NgxStarsModule} from 'ngx-stars';
 
 @NgModule({
   imports: [
@@ -35,6 +36,7 @@ import {TwoDigitDecimalNumberDirective} from './directives/limt-two-decimals.dir
     MaterialModule,
     NgxMatSelectSearchModule,
     RouterModule,
+    NgxStarsModule,
     ToastrModule.forRoot(),
   ],
   declarations: [
@@ -57,7 +59,7 @@ import {TwoDigitDecimalNumberDirective} from './directives/limt-two-decimals.dir
     LoaderComponent,
     MultiDatePicker,
     ViewCalendarComponent,
-    MultiSelectComponent
+    MultiSelectComponent,
   ],
   entryComponents: [SelectClassSectionComponent, SelectCSDialogComponent, ConfirmationDialogComponent, MultiSelectComponent],
   providers: [
@@ -85,6 +87,7 @@ import {TwoDigitDecimalNumberDirective} from './directives/limt-two-decimals.dir
     LoaderComponent,
     MultiDatePicker,
     ViewCalendarComponent,
+    NgxStarsModule,
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 
