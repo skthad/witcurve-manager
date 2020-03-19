@@ -81,7 +81,7 @@
         <mat-label>Question</mat-label>
         <input type="text" required matInput [(ngModel)]="newQuestion.name">
       </mat-form-field>
-      <div style="display: block">
+      <div style="display: none">
         Min: <mat-form-field style="width: 75px;"><input type="number" required [(ngModel)]="newQuestion.minRatingValue"
                     (ngModelChange)="ratingSubInputChange(newQuestion)" matInput></mat-form-field>
         to
