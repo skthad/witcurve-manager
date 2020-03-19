@@ -4837,6 +4837,12 @@ ngx-mat-select-search@^1.5.2:
   dependencies:
     tslib "^1.9.0"
 
+ngx-star-rating@^0.0.1:
+  version "0.0.1"
+  resolved "https://registry.yarnpkg.com/ngx-star-rating/-/ngx-star-rating-0.0.1.tgz#29e0c3a8d877f091a58ad0f6c6a2270ff810c1d5"
+  dependencies:
+    tslib "^1.9.0"
+
 ngx-toastr@^6.1.4:
   version "6.5.0"
   resolved "https://registry.yarnpkg.com/ngx-toastr/-/ngx-toastr-6.5.0.tgz#d6a528b3229bf3a4d570c0e7523a3391b87dc4ef"
