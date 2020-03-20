@@ -31,12 +31,10 @@ questionsInSection = [];
     this.sectionId = this.data.sectionId;
     this.surveyFormService.getQuestionsBySectionId(this.sectionId).subscribe(r1 => {
       this.questionsInSection = r1;
-      // console.log(r1);
       if (this.questionsInSection.length === 0) {
         this.firstQuestion = true;
       }
     });
-
 
     this.newQuestion = {
       'name': '',
@@ -46,13 +44,20 @@ questionsInSection = [];
   }
 
   questionTypeChanged(type) {
-    this.showQuestionTypeSection = !this.showQuestionTypeSection;
+    this.showQuestionTypeSection = true;
+    this.newQuestion.name = '';
+    this.newQuestion.required = false;
+    this.radioOptions = [];
+    this.newQuestion.options = {};
     if (type === 'MULTIPLE_CHOICE') {
-      this.radioOptions.push('option1');
+      this.radioOptions.push('option 1');
+      this.radioOptions.push('option 2');
+      this.newQuestion.options[0] = 'option 1';
+      this.newQuestion.options[1] = 'option 2';
     } else if (type === 'SINGLE_CHOICE') {
-      this.radioOptions.push('option1');
+      this.radioOptions.push('option 1');
+      this.newQuestion.options[0] = 'option 1';
     } else if (type === 'RATING') {
-      console.log(this.newQuestion);
       this.newQuestion.interval = 1;
       this.newQuestion.minRatingValue = 1;
       this.newQuestion.maxRatingValue = 5;
@@ -71,15 +76,27 @@ questionsInSection = [];
 
   removeOption(index) {
     if (index > 0) {
+      const existingOptions = [];
+      Object.keys(this.newQuestion.options).map(optionKey => {
+        existingOptions.push(this.newQuestion.options[optionKey]);
+      });
+      console.log(existingOptions);
       this.radioOptions.splice(index, 1);
+      existingOptions.splice(index, 1);
+      this.newQuestion.options = {};
+      existingOptions.map((option, i) => {
+        this.newQuestion.options[i] = option;
+      });
     }
   }
 
   addNewRadioButton() {
-    this.radioOptions.push('option' + (this.radioOptions.length + 1));
+    this.radioOptions.push('option ' + (this.radioOptions.length + 1));
+    this.newQuestion.options[this.radioOptions.length - 1] = '';
   }
 
   onSavingQuestion() {
+    this.showQuestionTypeSection = false;
     if (this.newQuestion.type === 'MULTIPLE_CHOICE') {
       this.newQuestion.options = {};
       for (let i = 0; i < this.radioOptions.length; i++) {
@@ -102,7 +119,6 @@ questionsInSection = [];
       for (let i = 0; i < this.questionsInSection.length; i++) {
         if (this.questionsInSection[i].order >= this.questionNumber) {
           this.questionNumber = this.questionsInSection[i].order;
-          // console.log(this.questionNumber);
         }
       }
       this.newQuestion.order = this.questionNumber + 1;
@@ -134,6 +150,7 @@ questionsInSection = [];
   }
 
   onCancelling() {
+    this.showQuestionTypeSection = false;
     this.dialogRef.close();
   }
 }

@@ -243,6 +243,14 @@ export class SurveyFormComponent implements OnInit {
     this.displayFirstPage = true;
   }
 
+  cancelSurvey(selectedFormId) {
+    if (!this.isNewForm) {
+      this.selectedFormId(selectedFormId);
+    } else {
+      this.goToFirstPage();
+    }
+  }
+
   selectedSurvey(formId, formStatus?) {
     this.selectedFormId = formId;
     this.surveyFormService.getById(formId).subscribe(data => {
@@ -283,6 +291,8 @@ export class SurveyFormComponent implements OnInit {
       'schoolInfoId': this.schoolInfoId,
       'standards': []
     };
+    this.selectedFormId = null;
+    this.sectionsAndQuestions = [];
   }
 
   onEditingFormName() {
