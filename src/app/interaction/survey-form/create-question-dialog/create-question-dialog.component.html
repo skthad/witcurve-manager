@@ -24,12 +24,13 @@
 <!--    </ng-container>-->
 
     <ng-container *ngIf="newQuestion.type === 'MULTIPLE_CHOICE' || newQuestion.type === 'SINGLE_CHOICE'">
+      <button class="float-right" mat-flat-button color="accent" (click)="addNewRadioButton()">Add new option</button>
       <mat-radio-group style="display: block" disabled>
         <ng-container *ngFor="let option of radioOptions; let i = index">
           <p>
             {{option}}:
-            <mat-form-field appearance="outline" style="width: 150px">
-              <input type="text" matInput required placeholder="Question?" [(ngModel)]="newQuestion.options[i]">
+            <mat-form-field appearance="outline" style="width: 250px">
+              <input type="text" matInput required [(ngModel)]="newQuestion.options[i + 1]">
             </mat-form-field>
             <mat-icon *ngIf="radioOptions.length > (newQuestion.type === 'SINGLE_CHOICE' ? 1 : 2)" (click)="removeOption(i)">delete</mat-icon>
           </p>
@@ -41,7 +42,6 @@
 <!--          </mat-radio-button>-->
         </ng-container>
       </mat-radio-group>
-      <button class="float-right" mat-flat-button color="accent" (click)="addNewRadioButton()">Add new option</button>
     </ng-container>
 
     <ng-container *ngIf="newQuestion.type === 'RATING'">

@@ -52,25 +52,16 @@ questionsInSection = [];
     if (type === 'MULTIPLE_CHOICE') {
       this.radioOptions.push('option 1');
       this.radioOptions.push('option 2');
-      this.newQuestion.options[0] = 'option 1';
-      this.newQuestion.options[1] = 'option 2';
+      this.newQuestion.options[1] = '';
+      this.newQuestion.options[2] = '';
     } else if (type === 'SINGLE_CHOICE') {
       this.radioOptions.push('option 1');
-      this.newQuestion.options[0] = 'option 1';
+      this.newQuestion.options[1] = '';
     } else if (type === 'RATING') {
       this.newQuestion.interval = 1;
       this.newQuestion.minRatingValue = 1;
       this.newQuestion.maxRatingValue = 5;
       this.ratingSubInputChange(this.newQuestion);
-    }
-  }
-
-  optionChanged(option , index) {
-    if (option !== '') {
-      this.radioOptions[index] = option;
-    }
-    if (option === '') {
-      this.radioOptions[index] = 'option' + index;
     }
   }
 
@@ -80,7 +71,6 @@ questionsInSection = [];
       Object.keys(this.newQuestion.options).map(optionKey => {
         existingOptions.push(this.newQuestion.options[optionKey]);
       });
-      console.log(existingOptions);
       this.radioOptions.splice(index, 1);
       existingOptions.splice(index, 1);
       this.newQuestion.options = {};
@@ -91,25 +81,13 @@ questionsInSection = [];
   }
 
   addNewRadioButton() {
+    this.newQuestion.options[this.radioOptions.length + 1] = '';
     this.radioOptions.push('option ' + (this.radioOptions.length + 1));
-    this.newQuestion.options[this.radioOptions.length - 1] = '';
+    console.log(this.newQuestion);
   }
 
   onSavingQuestion() {
     this.showQuestionTypeSection = false;
-    if (this.newQuestion.type === 'MULTIPLE_CHOICE') {
-      this.newQuestion.options = {};
-      for (let i = 0; i < this.radioOptions.length; i++) {
-        this.newQuestion.options[i + 1] = this.radioOptions[i];
-      }
-    }
-
-    if (this.newQuestion.type === 'SINGLE_CHOICE') {
-      this.newQuestion.options = {};
-      for (let i = 0; i < this.radioOptions.length; i++) {
-        this.newQuestion.options[i + 1] = this.radioOptions[i];
-      }
-    }
 
     if (this.firstQuestion) {
       this.newQuestion.order = 1;
@@ -127,7 +105,7 @@ questionsInSection = [];
     this.questionArray.push(this.newQuestion);
     this.surveyFormService.saveQuestion(this.data.sectionId, this.questionArray).subscribe(data => {
       this.toastr.success('Question Saved', 'Success');
-      this.dialogRef.close();
+      this.dialogRef.close('saved');
     }, (err) => {
       this.toastr.error(err , 'Error');
     });

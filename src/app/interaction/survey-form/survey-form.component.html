@@ -200,11 +200,11 @@
                       </mat-radio-group>
                     </div>
                       <div *ngIf="question.type === 'RATING'">
-                        <div>
-                          <p>Min: <input style="width: 45px; border: 1px solid black" min="0" type="number" readonly required [(ngModel)]="question.minRatingValue">
-                          to Max: <input style="width: 45px; border: 1px solid black" type="number" readonly required [(ngModel)]="question.maxRatingValue">
-                          with Interval: <input style="width: 45px; border: 1px solid black" min="1" type="number" readonly [(ngModel)]="question.interval"></p>
-                        </div>
+<!--                        <div>-->
+<!--                          <p>Min: <input style="width: 45px; border: 1px solid black" min="0" type="number" readonly required [(ngModel)]="question.minRatingValue">-->
+<!--                          to Max: <input style="width: 45px; border: 1px solid black" type="number" readonly required [(ngModel)]="question.maxRatingValue">-->
+<!--                          with Interval: <input style="width: 45px; border: 1px solid black" min="1" type="number" readonly [(ngModel)]="question.interval"></p>-->
+<!--                        </div>-->
                         <div>
                           <span>
                             <ul *ngFor="let item of question.options | keyvalue">
