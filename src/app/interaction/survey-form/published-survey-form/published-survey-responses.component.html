@@ -55,11 +55,9 @@
                   </div>
                   <div *ngIf="question.type === 'RATING'">
                     <div>
-                      <p>{{getAnswer(question)}}:
                         <ngx-stars [readonly]="true" [size]="2" [initialStars]="getAnswer(question)" [color]="'#ffdd44'"
                                    [wholeStars]="true"></ngx-stars>
                         {{question.options[getAnswer(question)] }}
-                      </p>
                     </div>
                   </div>
                 </mat-expansion-panel>
