@@ -18,7 +18,7 @@ export class PublishedSurveyFormComponent implements OnInit, OnDestroy {
   @Input() schoolInfoId;
   @Input() formId;
   @Input() formDetails;
-  responsesCount = 3;
+  responsesCount;
   userId;
   questionsArray = [];
   questions = {};
@@ -37,18 +37,20 @@ export class PublishedSurveyFormComponent implements OnInit, OnDestroy {
     forkJoin(
       this.surveyFormService.getQuestionsByFormId(this.formId),
       this.surveyFormService.getFormSummary(this.formId),
-    ).subscribe(([r1, r2]) => {
+      this.surveyFormService.getSurveySumissionWithAnswersByFormId(this.formId, 0),
+    ).subscribe(([r1, r2, r3]) => {
       this.questionsArray = r1;
       r1.map((ques) => {
         this.questions[ques.id] = ques;
-        if (r2[ques.id]) {
+        if (r2 && r2[ques.id]) {
           setTimeout(() => {
             this.drawChart(ques, r2[ques.id]);
           });
         }
+        if (r3) {
+          this.responsesCount = r3.totalElements;
+        }
       });
-      console.log(this.questions);
-      console.log(r2);
     });
   }
 

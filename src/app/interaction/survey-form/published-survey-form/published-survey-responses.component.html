@@ -18,21 +18,17 @@
                       {{question.name}}
                     </mat-panel-title>
                   </mat-expansion-panel-header>
-                  <div *ngIf="question.type === 'LONG_ANSWER'">
-                    <mat-form-field>
-                      <textarea matInput readonly [value]="getAnswer(question)"></textarea>
-                    </mat-form-field>
+                  <div *ngIf="question.type === 'LONG_ANSWER' || question.type === 'SHORT_ANSWER'">
+<!--                    <mat-form-field style="width: 90%">-->
+<!--                      <textarea matInput readonly [value]="getAnswer(question)"></textarea>-->
+<!--                    </mat-form-field>-->
+                    <p style="border-bottom: 1px solid lightgrey;margin-bottom: 5px;">{{getAnswer(question)}}</p>
                   </div>
                   <div *ngIf="question.type === 'DICHOTOMOUS'">
                     <mat-radio-group disabled>
                       <mat-radio-button [checked]="getAnswer(question) === 'YES'" [value]="'YES'">Yes</mat-radio-button>
                       <mat-radio-button [checked]="getAnswer(question) === 'FALSE'"  [value]="'FALSE'">No</mat-radio-button>
                     </mat-radio-group>
-                  </div>
-                  <div *ngIf="question.type === 'SHORT_ANSWER'">
-                    <mat-form-field>
-                      <input matInput type="text" readonly [defaultValue]="getAnswer(question)">
-                    </mat-form-field>
                   </div>
 
                   <div  *ngIf="question.type === 'MULTIPLE_CHOICE'">
@@ -59,7 +55,11 @@
                   </div>
                   <div *ngIf="question.type === 'RATING'">
                     <div>
-                      <p>{{getAnswer(question)}}: {{question.options[getAnswer(question)] }}</p>
+                      <p>{{getAnswer(question)}}:
+                        <ngx-stars [readonly]="true" [size]="2" [initialStars]="getAnswer(question)" [color]="'#ffdd44'"
+                                   [wholeStars]="true"></ngx-stars>
+                        {{question.options[getAnswer(question)] }}
+                      </p>
                     </div>
                   </div>
                 </mat-expansion-panel>
