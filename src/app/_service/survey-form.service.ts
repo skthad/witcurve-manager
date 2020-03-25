@@ -38,8 +38,8 @@ export class SurveyFormService {
     return this.http.put<any>(`${environment.apiUrl}/api/survey-forms`, data);
   }
 
-  updateSurveyFormStatus(formId: number) {
-    return this.http.patch<any>(`${environment.apiUrl}/api/survey-forms/${formId}?status=PUBLISHED`, {});
+  updateSurveyFormStatus(formId: number, status) {
+    return this.http.patch<any>(`${environment.apiUrl}/api/survey-forms/${formId}?status=${status}`, {});
   }
 
   updateSurveySection(data: any) {

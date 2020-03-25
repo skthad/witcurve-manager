@@ -1,5 +1,6 @@
 <div>
-  <mat-tab-group mat-stretch-tabs (selectedTabChange)="tabChanged($event)" #tabGroup>
+  <button [disabled]="formDetails.status === 'CLOSED'" style="display: inline-block; float: right" (click)="endSurvey()" mat-flat-button color="accent">Close</button>
+  <mat-tab-group (selectedTabChange)="tabChanged($event)" #tabGroup style="display: inline">
     <mat-tab class="margin-top-10">
       <ng-template mat-tab-label>
         &nbsp;Summary
