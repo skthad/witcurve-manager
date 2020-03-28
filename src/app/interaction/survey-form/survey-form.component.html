@@ -20,7 +20,7 @@
   <ng-container *ngIf="!isTeachingStaff">
     <ng-container *ngFor="let form of listOfSurveyForms" >
       <div style="float: left; margin: 20px" *ngIf="selectedCheckbox === 'ALL' || selectedCheckbox === form.status">
-          <mat-card (click)="selectedSurvey(form.id, form.status)" class="card_dimensions">
+          <mat-card (click)="selectedSurvey(form.id, form.status)" class="card_dimensions" style="margin-bottom: 10%">
             <mat-card-header>
               <div mat-card-avatar *ngIf="form.status === 'DRAFT'">
                   <img src="../../../assets/images/draft.png" alt="Dr" height="50px"/>
@@ -59,20 +59,20 @@
             {{form.formStatus}}
           </mat-card-subtitle>
         </mat-card-header>
-        <mat-card-content style="height: 50px">
+        <mat-card-content style="min-height: 50px">
           <p>{{form.description}}</p>
         </mat-card-content>
-        <mat-card-action>
+        <mat-card-actions>
           <button mat-flat-button color="accent"
                   *ngIf="form.formStatus !== 'SUBMITTED'" (click)="submitForm(form); $event.stopPropagation()">Submit</button>
-        </mat-card-action>
+        </mat-card-actions>
       </mat-card>
     </div>
   </ng-container>
 </div>
 
 
-<div *ngIf="displaySecondPage && isPublished">
+<div *ngIf="displaySecondPage && (isPublished || isClosed)">
   <div class="width-100 margin-bottom-20" style="width: 100%; height: 25px">
     <span class="font-24">{{selectedFormDetails.name}}</span>
     <button style="float: right" mat-flat-button color="accent" (click)="goToFirstPage()">All Forms</button>

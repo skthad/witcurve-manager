@@ -24,6 +24,7 @@ export class SurveyFormComponent implements OnInit {
   displayFirstPage = true;
   displaySecondPage = false;
   isPublished = false;
+  isClosed = false;
   displayThirdStep = false;
   displayEdit = false;
   isNewForm = false;
@@ -239,6 +240,7 @@ export class SurveyFormComponent implements OnInit {
     this.displaySecondPage = false;
     this.isNewForm = false;
     this.isPublished = false;
+    this.isClosed = false;
     this.displayThirdStep = false;
     this.displayFirstPage = true;
   }
@@ -258,6 +260,7 @@ export class SurveyFormComponent implements OnInit {
       this.isNewForm = false;
       this.displaySecondPage = true;
       this.isPublished = formStatus === 'PUBLISHED';
+      this.isClosed = formStatus === 'CLOSED';
       this.selectedFormDetails = data;
       this.selectedFormType = this.selectedFormDetails.type;
       this.selectedStandardIds = this.selectedFormDetails.standardIds;
@@ -275,6 +278,7 @@ export class SurveyFormComponent implements OnInit {
     this.displayFirstPage = false;
     this.displaySecondPage = true;
     this.isPublished = false;
+    this.isClosed = false;
     this.formName = null;
     this.formDescription = null;
     this.displayEdit = false;
@@ -458,7 +462,7 @@ export class SurveyFormComponent implements OnInit {
   }
 
   publishForm() {
-    this.surveyFormService.updateSurveyFormStatus(this.selectedFormId).subscribe(() => {
+    this.surveyFormService.updateSurveyFormStatus(this.selectedFormId, 'PUBLISHED').subscribe(() => {
       this.toastr.success('Form published', 'Success');
       this.surveyFormService.getBySchoolInfoId(this.schoolInfoId).subscribe(data => {
         this.listOfSurveyForms = data;
@@ -503,6 +507,5 @@ export class SurveyFormComponent implements OnInit {
         break;
     }
   }
-
 }
 

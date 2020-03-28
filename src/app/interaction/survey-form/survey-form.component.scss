@@ -47,3 +47,11 @@
   height: 295px;
   width: 100%;
 }
+
+:host ::ng-deep .mat-tab-header {
+  display: flex;
+  overflow: hidden;
+  position: relative;
+  width: 26%;
+  flex-shrink: 0;
+}
