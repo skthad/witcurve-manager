@@ -40,7 +40,7 @@
     "moment": "^2.23.0",
     "ng2-pdf-viewer": "^5.3.4",
     "ngx-color-picker": "^8.1.0",
-    "ngx-daterangepicker-material": "^2.0.2",
+    "ngx-daterangepicker-material": "^2.2.0",
     "ngx-mat-select-search": "^1.5.2",
     "ngx-stars": "^1.4.3",
     "ngx-toastr": "^6.1.4",

@@ -4894,9 +4894,10 @@ ngx-color-picker@^8.1.0:
   version "8.2.0"
   resolved "https://registry.yarnpkg.com/ngx-color-picker/-/ngx-color-picker-8.2.0.tgz#36b2e7f173e006f680dea39743d0bfc6c2531454"
 
-ngx-daterangepicker-material@^2.0.2:
+ngx-daterangepicker-material@^2.2.0:
   version "2.2.0"
   resolved "https://registry.yarnpkg.com/ngx-daterangepicker-material/-/ngx-daterangepicker-material-2.2.0.tgz#39951ca453b5f91611fb9a0eb239a9bb79142868"
+  integrity sha512-rw1UdRPeWoM52fgeYJYox+gkWEDt3+swk2qB/tb8tLYJJa2nW3DectHWGNQ+ysWp9SD9bhi8i0V8ARd0XjjqvA==
   dependencies:
     tslib "^1.9.0"
 
