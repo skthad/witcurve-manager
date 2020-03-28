@@ -20,7 +20,7 @@
   <ng-container *ngIf="!isTeachingStaff">
     <ng-container *ngFor="let form of listOfSurveyForms" >
       <div style="float: left; margin: 20px" *ngIf="selectedCheckbox === 'ALL' || selectedCheckbox === form.status">
-          <mat-card (click)="selectedSurvey(form.id, form.status)" class="card_dimensions" style="margin-bottom: 10%">
+          <mat-card (click)="selectedSurvey(form.id, form.status)" class="card_dimensions">
             <mat-card-header>
               <div mat-card-avatar *ngIf="form.status === 'DRAFT'">
                   <img src="../../../assets/images/draft.png" alt="Dr" height="50px"/>
@@ -40,6 +40,11 @@
             </mat-card-header>
             <mat-card-content>
               {{form.description}}
+              <div>
+              Recipients: <span style="margin-right: 5px" *ngFor="let cls of form.recipients">
+                {{cls}}
+              </span>
+              </div>
             </mat-card-content>
           </mat-card>
       </div>

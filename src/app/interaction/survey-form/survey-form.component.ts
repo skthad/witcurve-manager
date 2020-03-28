@@ -28,6 +28,7 @@ export class SurveyFormComponent implements OnInit {
   displayThirdStep = false;
   displayEdit = false;
   isNewForm = false;
+  standardsInSchool = [];
 
   selectedFormDetails = null;
   selectedFormType;
@@ -70,7 +71,11 @@ export class SurveyFormComponent implements OnInit {
     } else {
       this.schoolInfoId = localStorage.getItem('schoolInfoId');
     }
-    this.getSurveyFormList();
+
+    this.surveyFormService.getStandardListBySchoolInfoId(this.schoolInfoId).subscribe(data => {
+      this.standardsInSchool = data;
+      this.getSurveyFormList();
+    });
   }
 
   getSurveyFormList() {
@@ -89,6 +94,31 @@ export class SurveyFormComponent implements OnInit {
     } else {
       this.surveyFormService.getBySchoolInfoId(this.schoolInfoId).subscribe(data => {
         this.listOfSurveyForms = data;
+        for (let i = 0; i < this.listOfSurveyForms.length; i++) {
+          this.listOfSurveyForms[i].recipients = [];
+          switch (this.listOfSurveyForms[i].type) {
+            case 'ALL':
+              this.listOfSurveyForms[i].recipients = ['All'];
+              break;
+            case 'STAFF':
+              this.listOfSurveyForms[i].recipients = ['STAFF'];
+              break;
+            case 'PARENT':
+              if (this.listOfSurveyForms[i].standardIds.length === 0) {
+                this.listOfSurveyForms[i].recipients = ['PARENTS'];
+              } else {
+                for (let j = 0; j < this.listOfSurveyForms[i].standardIds.length; j++) {
+                  for (let k = 0; k < this.standardsInSchool.length; k++) {
+                    if (this.listOfSurveyForms[i].standardIds[j] === this.standardsInSchool[k].id) {
+                      this.listOfSurveyForms[i].recipients[j] = this.standardsInSchool[k].grade + this.standardsInSchool[k].section;
+                      // this.listOfSurveyForms[i].recipients.push(this.standardsInSchool[k].grade + this.standardsInSchool[k].section);
+                    }
+                  }
+                }
+              }
+              break;
+          }
+        }
       });
     }
   }
