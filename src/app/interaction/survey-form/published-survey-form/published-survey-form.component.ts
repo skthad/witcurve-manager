@@ -150,4 +150,12 @@ export class PublishedSurveyFormComponent implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     this.disposeChart();
   }
+
+  endSurvey() {
+    this.surveyFormService.updateSurveyFormStatus(this.formId, 'CLOSED').subscribe(() => {
+      this.toastr.success('Survey Closed', 'Success');
+    }, err => {
+      this.toastr.error(err, 'Error');
+    });
+  }
 }
