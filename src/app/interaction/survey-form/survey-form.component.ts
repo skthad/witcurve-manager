@@ -245,6 +245,14 @@ export class SurveyFormComponent implements OnInit {
     this.displayFirstPage = true;
   }
 
+  cancelSurvey(selectedFormId) {
+    if (!this.isNewForm) {
+      this.selectedFormId(selectedFormId);
+    } else {
+      this.goToFirstPage();
+    }
+  }
+
   selectedSurvey(formId, formStatus?) {
     this.selectedFormId = formId;
     this.surveyFormService.getById(formId).subscribe(data => {
@@ -287,6 +295,8 @@ export class SurveyFormComponent implements OnInit {
       'schoolInfoId': this.schoolInfoId,
       'standards': []
     };
+    this.selectedFormId = null;
+    this.sectionsAndQuestions = [];
   }
 
   onEditingFormName() {
@@ -352,7 +362,9 @@ export class SurveyFormComponent implements OnInit {
       }
     });
     dialogRef.afterClosed().subscribe(result => {
-      this.selectedSurvey(result);
+      if (result) {
+        this.selectedSurvey(result);
+      }
     });
   }
 
@@ -386,18 +398,6 @@ export class SurveyFormComponent implements OnInit {
     });
   }
 
-  // linearScaleChanged(question) {
-  //   this.linearScaleVlaues = 0;
-  //   if (question.minRatingValue) {
-  //     if (question.maxRatingValue) {
-  //       for (let i = 0; i < ((question.maxRatingValue - question.minRatingValue) / question.interval) + 1; i++) {
-  //         this.linearScaleVlaues = this.linearScaleVlaues + question.minRatingValue;
-  //         question.options[this.linearScaleVlaues] = '';
-  //       }
-  //     }
-  //   }
-  // }
-
   addNewQuestionToSection(sectionId) {
     const dialogRef = this.dialog.open(CreateQuestionDialogComponent, {
       width: '50%',
@@ -405,8 +405,10 @@ export class SurveyFormComponent implements OnInit {
         sectionId: sectionId,
       }
     });
-    dialogRef.afterClosed().subscribe(() => {
-      this.selectedSurvey(this.selectedFormId);
+    dialogRef.afterClosed().subscribe((res) => {
+      if (res) {
+        this.selectedSurvey(this.selectedFormId);
+      }
     });
   }
 
@@ -419,8 +421,10 @@ export class SurveyFormComponent implements OnInit {
         questionId: questionId,
       }
     });
-    dialogRef.afterClosed().subscribe(() => {
-      this.selectedSurvey(this.selectedFormId);
+    dialogRef.afterClosed().subscribe((res) => {
+      if (res) {
+        this.selectedSurvey(this.selectedFormId);
+      }
     });
   }
 

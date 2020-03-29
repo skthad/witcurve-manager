@@ -3,6 +3,7 @@ import {MAT_DIALOG_DATA, MatDialogRef} from '@angular/material';
 import {SurveyFormComponent} from '../survey-form.component';
 import {SurveyFormService} from '../../../_service/survey-form.service';
 import {ToastrService} from 'ngx-toastr';
+import {GlobalService} from '../../../_service/global.service';
 
 @Component({
   selector: 'app-edit-survey-section',
@@ -16,11 +17,13 @@ export class EditSectionDialogComponent implements OnInit {
   constructor(public dialogRef: MatDialogRef<SurveyFormComponent>,
               private surveyFormService: SurveyFormService,
               private toastr: ToastrService,
+              private globalService: GlobalService,
               @Inject(MAT_DIALOG_DATA) public data: any) {
     dialogRef.disableClose = true;
   }
+
   ngOnInit() {
-    this.selectedFormDetails = this.data.selectedFormDetails;
+    this.selectedFormDetails = this.globalService.copyObj(this.data.selectedFormDetails);
     this.rowNumber = this.data.order;
   }
 
@@ -36,7 +39,8 @@ export class EditSectionDialogComponent implements OnInit {
         }
       }
   }
+
   OnCancelling() {
-    this.dialogRef.close(this.selectedFormDetails.id);
+    this.dialogRef.close();
   }
 }

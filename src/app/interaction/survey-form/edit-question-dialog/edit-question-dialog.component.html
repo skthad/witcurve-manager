@@ -4,7 +4,6 @@
     <ng-container *ngIf="question.id === questionId">
       <mat-form-field style="display: block" appearance="outline">
         <mat-select [(ngModel)]="question.type" disabled>
-    <!--      <mat-option></mat-option>-->
           <mat-option value="SHORT_ANSWER">Short Answer</mat-option>
           <mat-option value="LONG_ANSWER">Paragraph</mat-option>
           <mat-option value="RATING">Rating</mat-option>
@@ -14,11 +13,11 @@
         </mat-select>
       </mat-form-field>
       <ng-container *ngIf="question.type === 'RATING'">
-        <mat-form-field style="display: block" appearance="outline">
+        <mat-form-field style="display: block" appearance="outline" style="width: 90%">
           <mat-label>Question</mat-label>
           <input type="text" matInput [(ngModel)]="question.name">
         </mat-form-field>
-        <div style="display: block">
+        <div style="display: none">
           Min: <mat-form-field style="width: 75px;"><input type="number" required [(ngModel)]="question.minRatingValue"
                                       (ngModelChange)="ratingSubInputChange(question)" matInput></mat-form-field>
           to
@@ -36,67 +35,27 @@
         </div>
         <mat-checkbox [(ngModel)]="question.required">Required</mat-checkbox>
       </ng-container>
-      <ng-container *ngIf="question.type === 'SHORT_ANSWER'">
-        <mat-form-field style="display: block" appearance="outline">
+      <ng-container *ngIf="question.type === 'SHORT_ANSWER' || question.type === 'LONG_ANSWER' || question.type === 'DICHOTOMOUS'">
+        <mat-form-field style="display: block" appearance="outline" style="width: 90%">
           <mat-label>Question</mat-label>
           <input type="text" matInput [(ngModel)]="question.name">
         </mat-form-field>
-        <mat-form-field style="display: block" appearance="outline">
-          <input matInput type="text" readonly value="Short Answer">
-        </mat-form-field>
         <mat-checkbox [(ngModel)]="question.required">Required</mat-checkbox>
       </ng-container>
 
-      <ng-container *ngIf="question.type === 'LONG_ANSWER'">
-        <mat-form-field style="display: block" appearance="">
+      <ng-container *ngIf="question.type === 'MULTIPLE_CHOICE' || question.type === 'SINGLE_CHOICE'">
+        <mat-form-field style="width: 90%">
           <mat-label>Question</mat-label>
           <input type="text" matInput required [(ngModel)]="question.name">
         </mat-form-field>
-        <mat-form-field style="display: block" appearance="outline">
-          <textarea matInput readonly value="Long Answer"></textarea>
-        </mat-form-field>
-        <mat-checkbox [(ngModel)]="question.required">Required</mat-checkbox>
-      </ng-container>
-
-      <ng-container *ngIf="question.type === 'DICHOTOMOUS'">
-        <mat-form-field>
-          <mat-label>Question</mat-label>
-          <input type="text" matInput required [(ngModel)]="question.name">
-        </mat-form-field>
-        <mat-radio-group style="display: block" disabled>
-          <mat-radio-button value="yes">Yes</mat-radio-button>
-          <mat-radio-button value="no">No</mat-radio-button>
-        </mat-radio-group>
-        <mat-checkbox [(ngModel)]="question.required">Required</mat-checkbox>
-      </ng-container>
-
-      <ng-container *ngIf="question.type === 'MULTIPLE_CHOICE'">
-        <mat-form-field>
-          <mat-label>Question</mat-label>
-          <input type="text" matInput required [(ngModel)]="question.name">
-        </mat-form-field>
-        <mat-radio-group style="display: block">
-          <mat-radio-button style="display: block" *ngFor="let option of question.options | keyvalue; let i = index" [value]="option.value" (change)="optionChanged(question, option.value, i)">
-            <mat-form-field>
-              <input type="text" matInput [(ngModel)]="option.value">
+        <div *ngFor="let optionKey of getKeys(question.options); let i = index">
+          <p>
+            option {{i + 1}}:
+            <mat-form-field appearance="outline" style="width: 250px">
+              <input type="text" matInput required [(ngModel)]="question.options[optionKey]">
             </mat-form-field>
-          </mat-radio-button>
-        </mat-radio-group>
-        <mat-checkbox [(ngModel)]="question.required">Required</mat-checkbox>
-      </ng-container>
-
-      <ng-container *ngIf="question.type === 'SINGLE_CHOICE'">
-        <mat-form-field>
-          <mat-label>Question</mat-label>
-          <input type="text" matInput required [(ngModel)]="question.name">
-        </mat-form-field>
-        <mat-radio-group style="display: block">
-          <mat-radio-button style="display: block" *ngFor="let option of question.options | keyvalue; let i = index" [value]="option.value" (change)="optionChanged(question, option.value, i)">
-            <mat-form-field>
-              <input type="text" matInput [(ngModel)]="option.value">
-            </mat-form-field>
-          </mat-radio-button>
-        </mat-radio-group>
+          </p>
+        </div>
         <mat-checkbox [(ngModel)]="question.required">Required</mat-checkbox>
       </ng-container>
     </ng-container>
