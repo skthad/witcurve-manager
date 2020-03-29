@@ -108,4 +108,8 @@ export class SurveyFormService {
   createSubmissionRecord(data) {
     return this.http.post<any>(`${environment.apiUrl}/api/survey-submissions`, data);
   }
+
+  getStandardListBySchoolInfoId(schoolId: any) {
+    return this.http.get<any>(`${environment.apiUrl}/api/standards/school-info/${schoolId}`);
+  }
 }
