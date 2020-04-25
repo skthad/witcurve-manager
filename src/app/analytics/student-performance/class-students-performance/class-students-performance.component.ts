@@ -12,7 +12,7 @@ import {ExamService} from '../../../_service/exam.service';
 import {AuthenticationService} from '../../../_service/auth.service';
 import * as moment from 'moment';
 import {GlobalService} from '../../../_service/global.service';
-
+import {examsData, PeriodicTestsData} from '../chart-data';
 am4core.useTheme(am4themes_animated);
 
 @Component({
@@ -38,80 +38,7 @@ export class ClassStudentsPerformanceComponent implements OnInit, AfterViewInit,
   selectedTest;
   selectedAssignment;
   selectedAnalyzeType = 'GRADE';
-  studentExamData = [
-    {
-      name: 'Rajesh Rathod',
-      section: 'A',
-      1: 93,
-      2: 87,
-      3: 94,
-      4: 93
-    }, {
-      name: 'Srujan Thadagoppulaa',
-      section: 'A',
-      1: 92,
-      2: 93,
-      3: 87,
-      4: 92
-    }, {
-      name: 'Kurra Chirudeep',
-      section: 'B',
-      1: 90,
-      2: 82,
-      3: 87,
-      4: 80
-    }, {
-      name: 'Ragava K',
-      section: 'A',
-      1: 87,
-      2: 80,
-      3: 87,
-      4: 80
-    }, {
-      name: 'yashwanth seelam',
-      section: 'A',
-      1: 85,
-      2: 79,
-      3: 85,
-      4: 78
-    }, {
-      name: 'shravan bharadwaja',
-      section: 'B',
-      1: 80,
-      2: 78,
-      3: 75,
-      4: 78
-    }, {
-      name: 'bharghav reddy',
-      section: 'B',
-      1: 45,
-      2: 46,
-      3: 50,
-      4: 48
-    }, {
-      name: 'Harsha kommar',
-      section: 'B',
-      1: 45,
-      2: 43,
-      3: 42,
-      4: 47
-    }, {
-      name: 'rama raju',
-      section: 'A',
-      1: 43,
-      2: 42,
-      3: 45,
-      4: 43
-    }, {
-      name: 'sathwik sai',
-      section: 'B',
-      1: 43,
-      2: 40,
-      3: 42,
-      4: 39
-    }
-  ];
-  updatedStudentList = this.studentExamData;
+  updatedStudentList = [];
   gradeDiferentiate = {
     'A': '100 - 80 %',
     'B1': '70 - 80 %',
@@ -125,12 +52,14 @@ export class ClassStudentsPerformanceComponent implements OnInit, AfterViewInit,
   percentageChartZoomStartIndex;
   percentageChartZoomEndIndex;
 
-  examsList = [];
-  periodicTestsList = [];
+  examsList = examsData;
+  periodicTestsList = PeriodicTestsData;
   courseList = [];
   sectionsList = [];
+  barChartData = [];
   sectionTestOrAssignmentList = {};
   subscription;
+  showTopAndBottom = true;
 
   constructor( private route: ActivatedRoute,
                private globalConstantsService: GlobalConstantsService,
@@ -167,9 +96,9 @@ export class ClassStudentsPerformanceComponent implements OnInit, AfterViewInit,
       this.staffService.getCourseBySchoolInfoAndGrade(this.grade, this.schoolInfoId),
       this.globalService.getStandardListForSchoolInfo()
     ).subscribe((res) => {
-      this.examsList = res[0] && res[0].content ? res[0].content : [];
+      // this.examsList = res[0] && res[0].content ? res[0].content : [];
       // @ts-ignore
-      this.periodicTestsList = res[1] && res[1].content ? res[1].content : [];
+      // this.periodicTestsList = res[1] && res[1].content ? res[1].content : [];
       this.courseList = res[2];
       res[3].map((section) => {
         if (section.grade === this.grade) {
@@ -177,6 +106,8 @@ export class ClassStudentsPerformanceComponent implements OnInit, AfterViewInit,
             section: section.section,
             id: section.id
           });
+          this.formBarChartDate();
+          this.clearFilter();
         }
       });
     });
@@ -184,8 +115,32 @@ export class ClassStudentsPerformanceComponent implements OnInit, AfterViewInit,
 
   ngAfterViewInit() {
     this.zone.runOutsideAngular(() => {
-      this.createAllSectionsBarChart();
+      // this.createAllSectionsBarChart();
     });
+  }
+
+  formBarChartDate() {
+    const markTypes = ['Min', 'Avg', 'Max'];
+    this.barChartData = [];
+    markTypes.forEach((type) => {
+      let min = 10;
+      let max = 25;
+      if (type === 'Avg') {
+        min = 30;
+        max = 45;
+      } else if (type === 'Max') {
+        min = 75;
+        max = 90
+      }
+      const data = {};
+      this.sectionsList.map((section) => {
+        data[section.section] = this.randomIntFromInterval(min, max);
+      })
+      this.barChartData.push({
+        'markType': type,
+        ...data
+      })
+    })
   }
 
   createAllSectionsBarChart() {
@@ -193,21 +148,7 @@ export class ClassStudentsPerformanceComponent implements OnInit, AfterViewInit,
 
     chart.paddingRight = 20;
 
-    const data = [ {
-      'markType': 'Min',
-      'A': 25,
-      'B': 19,
-    }, {
-      'markType': 'Avg',
-      'A': 58,
-      'B': 51,
-    }, {
-      'markType': 'Max',
-      'A': 84,
-      'B': 75,
-    } ];
-
-    chart.data = data;
+    chart.data = this.barChartData;
 
     // Create axes
     const categoryAxis = chart.xAxes.push(new am4charts.CategoryAxis());
@@ -221,10 +162,10 @@ export class ClassStudentsPerformanceComponent implements OnInit, AfterViewInit,
     const valueAxis = chart.yAxes.push(new am4charts.ValueAxis());
     valueAxis.min = 0;
     valueAxis.title.text = 'Percentage (%)';
-
-    this.createSeries('A', 'A', false, chart);
-    this.createSeries('B', 'B', false, chart);
-
+    this.sectionsList.map((section) => {
+      const sec = section.section;
+      this.createSeries(sec, sec, false, chart);
+    });
     // Add legend
     chart.legend = new am4charts.Legend();
     chart.legend.position = 'right';
@@ -252,12 +193,30 @@ export class ClassStudentsPerformanceComponent implements OnInit, AfterViewInit,
   }
 
   filterChanged() {
+    this.selectedAnalyzeType = 'GRADE';
     this.showGradeChart();
     this.getTestsAndAssignments();
+    this.updateGradePercentTableData(0, 100);
   }
 
   subjectChanged() {
+    this.selectedAnalyzeType = 'GRADE';
+    this.showGradeChart();
     this.getTestsAndAssignments();
+    this.updateGradePercentTableData(0, 100);
+  }
+
+  metricTypeChanged() {
+    this.selectedExam = null;
+    this.selectedPeriodicTest = null;
+    this.selectedTest = null;
+    this.selectedAssignment = null;
+  }
+
+  periodicTestOrExamChanged() {
+    this.selectedAnalyzeType = 'GRADE';
+    this.showGradeChart();
+    this.updateGradePercentTableData(0, 100);
   }
 
   getTestsAndAssignments() {
@@ -277,16 +236,8 @@ export class ClassStudentsPerformanceComponent implements OnInit, AfterViewInit,
           tests: res[0].content,
           assignments: res[1].content,
         };
-        console.log(this.sectionTestOrAssignmentList);
       });
     }
-  }
-
-  metricTypeChanged() {
-    this.selectedExam = null;
-    this.selectedPeriodicTest = null;
-    this.selectedTest = null;
-    this.selectedAssignment = null;
   }
 
   disposeChart() {
@@ -359,36 +310,24 @@ export class ClassStudentsPerformanceComponent implements OnInit, AfterViewInit,
     }
   }
 
+  getGradeChartData() {
+    const graphGrades = ['A', 'B1', 'B2', 'C1', 'C2', 'D', 'E', 'F'];
+    const data = [];
+    graphGrades.forEach(gr => {
+      data.push({
+        grade: gr,
+        'students': this.randomIntFromInterval(0, 30)
+      })
+    })
+    return data;
+  }
+
   showGradeChart() {
     this.disposeChart();
     setTimeout(() => {
       const chart = am4core.create('grade-chartdiv', am4charts.XYChart);
 
-      chart.data = [{
-        'grade': 'A',
-        'students': 25
-      }, {
-        'grade': 'B1',
-        'students': 15
-      }, {
-        'grade': 'B2',
-        'students': 17
-      }, {
-        'grade': 'C1',
-        'students': 30
-      }, {
-        'grade': 'C2',
-        'students': 24
-      }, {
-        'grade': 'D',
-        'students': 9
-      }, {
-        'grade': 'E',
-        'students': 7
-      }, {
-        'grade': 'F',
-        'students': 3
-      }];
+      chart.data = this.getGradeChartData();
 
       const categoryAxis = chart.xAxes.push(new am4charts.CategoryAxis());
       categoryAxis.dataFields.category = 'grade';
@@ -437,42 +376,66 @@ export class ClassStudentsPerformanceComponent implements OnInit, AfterViewInit,
   }
 
   updateGradePercentTableData(start, end) {
-    if (start === 0 && end === 100) {
-      this.updatedStudentList = this.studentExamData;
+    const studentNames = [
+      'Rajesh Rathod',
+      'Srujan Thadagoppula',
+      'Kurra Chirudeep',
+      'Ragava K',
+      'yashwanth seelam',
+      'Shravan bharadwaja',
+      'Sharghav reddy',
+      'Harsha kommar',
+      'Rama raju',
+      'Sathwik sai',
+      'Mohammad kaif',
+      'Kishore Reddy',
+      'Rama krishna',
+      'Rajesh kumar',
+      'Mohan Rao',
+      'Avinash varma',
+      'Dileep Kumar',
+      'Gandhi',
+      'Rahul B'
+    ];
+    const selectedIndexs = [];
+    this.updatedStudentList = [];
+    let min = 50;
+    let max = 100;
+    if (start !== 0 || end !== 100) {
+      this.showTopAndBottom = false;
+      min = Math.ceil(end);
+      max = Math.floor(start);
+      this.updateStudentsList(min, max, this.randomIntFromInterval(1, 5), studentNames, selectedIndexs);
     } else {
-      const selectedIndexs = [];
-      const studentNames = [
-        'Rajesh Rathod',
-        'Srujan Thadagoppulaa',
-        'Kurra Chirudeep',
-        'Ragava K',
-        'yashwanth seelam',
-        'shravan bharadwaja',
-        'bharghav reddy',
-        'Harsha kommar',
-        'rama raju',
-        'sathwik sai',
-      ];
-      this.updatedStudentList = [];
-      while (this.updatedStudentList.length < 5) {
-        const min = Math.ceil(end);
-        const max = Math.floor(start);
-        const percentage1 = Math.floor(Math.random() * (max - min + 1)) + min;
-        const percentage2 = Math.floor(Math.random() * (max - min + 1)) + min;
-        const percentage3 = Math.floor(Math.random() * (max - min + 1)) + min;
-        const percentage4 = Math.floor(Math.random() * (max - min + 1)) + min;
-        const index = Math.floor(Math.random() * Math.floor(9));
-        if (!selectedIndexs.includes(index) && studentNames[index]) {
-          selectedIndexs.push(index);
-          this.updatedStudentList.push({
-            name: studentNames[index],
-            1: percentage1,
-            2: percentage2,
-            3: percentage3,
-            4: percentage4,
-            section: this.studentExamData[index].section
-          });
-        }
+      this.showTopAndBottom = true;
+      this.updateStudentsList(min, max, 5, studentNames, selectedIndexs);
+      min = 5;
+      max = 45;
+      this.updateStudentsList(min, max, 10, studentNames, selectedIndexs);
+    }
+  }
+
+  updateStudentsList(min, max, maxLengthCount, studentNames, selectedIndexs) {
+
+    const randomSectionIndex = this.sectionsList.length > 0 ?
+      this.randomIntFromInterval(0, this.sectionsList.length - 1) : 0;
+
+    while (this.updatedStudentList.length < maxLengthCount) {
+      const percentage1 = this.randomIntFromInterval(min, max);
+      const percentage2 = this.randomIntFromInterval(min, max);
+      const percentage3 = this.randomIntFromInterval(min, max);
+      const percentage4 = this.randomIntFromInterval(min, max);
+      const index = this.randomIntFromInterval(0, 18);
+      if (!selectedIndexs.includes(index) && studentNames[index]) {
+        selectedIndexs.push(index);
+        this.updatedStudentList.push({
+          name: studentNames[index],
+          1: percentage1,
+          2: percentage2,
+          3: percentage3,
+          4: percentage4,
+          section: this.sectionsList[randomSectionIndex].section
+        });
       }
     }
   }
@@ -490,6 +453,11 @@ export class ClassStudentsPerformanceComponent implements OnInit, AfterViewInit,
     setTimeout(() => {
       this.createAllSectionsBarChart();
     });
+    this.updateGradePercentTableData(0, 100);
+  }
+
+  randomIntFromInterval(min, max) {
+    return Math.floor(Math.random() * (max - min + 1) + min);
   }
 
   ngOnDestroy() {
